@@ -1,260 +1,244 @@
 # Módulo 7: Funciones de ventana (Window Functions): ranking, acumulados y LAG/LEAD
 
+**Objetivo:** calcular rankings, acumulados y comparaciones sin perder el detalle.
+
 **Vienes de:** [Módulo 6: Subconsultas, EXISTS y consultas legibles con CTEs (WITH y recursivas)](/curso/sql/6).
 
 **Sigues con:** [Módulo 8: Índices B-Tree, compuestos, covering y lectura de EXPLAIN QUERY PLAN](/curso/sql/8).
 
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/sql/aurora/m07 && cd ~/labs/sql/aurora/m07
+```
+
+Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la base desde cero; puedes repetirlo cuantas veces quieras.
+
+`m07/tienda.sql`
+
+```sql
+CREATE TABLE productos (
+  id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
+);
+INSERT INTO productos VALUES
+  (1,'TEC-01','Teclado','Periféricos',9000,12,10), (2,'MOU-01','Mouse','Periféricos',4000,30,NULL),
+  (3,'MON-01','Monitor','Pantallas',65000,5,0),     (4,'CAB-01','Cable HDMI','Accesorios',1500,0,NULL),
+  (5,'LAP-01','Portátil','Equipos',250000,3,5),     (6,'SOP-01','Soporte','Accesorios',3500,8,NULL);
+
+CREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, email TEXT UNIQUE, ciudad TEXT);
+INSERT INTO clientes VALUES (1,'Ana','ana@example.com','Bogotá'), (2,'Luis','luis@example.com','Medellín'),
+  (3,'Sofía','sofia@example.com','Cali'), (4,'Mateo','mateo@example.com',NULL);
+
+CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  fecha TEXT NOT NULL, estado TEXT NOT NULL);
+INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
+  (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
+
+CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
+  precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
+INSERT INTO items_pedido VALUES (1,1,1,9000), (1,2,2,4000), (2,3,1,65000), (3,5,1,250000),
+  (3,6,1,3500), (4,2,1,4000), (4,3,2,65000), (5,4,3,1500);
+```
+
+```bash
+rm -f aurora.db
+sqlite3 aurora.db < tienda.sql
+sqlite3 -box aurora.db "SELECT COUNT(*) AS productos FROM productos;"
+```
+
+```salida
+┌───────────┐
+│ productos │
+├───────────┤
+│ 6         │
+└───────────┘
+```
+
 ## Aprende construyendo
 
-### Tema 1: Qué es OVER (PARTITION BY): calcular agregados sin colapsar filas · Avanzado · 50 min
+### Tema 1: OVER (PARTITION BY): agregar sin colapsar filas · Integración · 40 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- usar `avg(...) over (partition by categoria)`: Conserva cada fila individual y añade el contexto grupal
-- calcular el porcentaje que aporta cada producto al valor de su categoría: Analítica limpia en una sola pasada
-- ejecutar sobre `aurora.db`: Compara cada producto contra el promedio de su categoría
+`GROUP BY` deja una fila por grupo. Una **función de ventana** calcula sobre el grupo y **conserva cada fila**.
 
-**Problema real:** Sin ventanas, tendrías que hacer una CTE agrupada y luego volver a hacer `JOIN` contra la misma tabla.
+`SUM(x) OVER (PARTITION BY categoria)` pone en cada fila el total de su categoría. `OVER ()` vacío usa todo el resultado.
 
-**Modelo mental:** Una ventana `OVER (PARTITION BY categoria)` mira a los vecinos de la misma categoría sin borrar ninguna fila individual.
+Se calculan después de `WHERE` y `GROUP BY`, así que no puedes filtrar por ellas en `WHERE`: envuelve la consulta en una CTE.
 
-#### Cómo funciona
+#### Ejemplos
 
-```mermaid
-flowchart LR
-  Row["Cada producto"] -->|"OVER (PARTITION BY categoria)"| Win["Ve promedio y ranking de su categoría"]
+```animacion
+sqlx07-over
 ```
 
-1. **Usar `AVG(...) OVER (PARTITION BY categoria)`:** Conserva cada fila individual y añade el contexto grupal.
-2. **Calcular el porcentaje que aporta cada producto al valor de su categoría:** Analítica limpia en una sola pasada.
-3. **Ejecutar sobre `aurora.db`:** Compara cada producto contra el promedio de su categoría.
-
-#### Conceptos clave
-- **Función de ventana:** Función analítica que calcula un resultado sobre un conjunto de filas relacionadas (`OVER (...)`) sin colapsar el número de filas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `22_ventana_promedio.sql`:
+`m07/ventana.sql`
 
 ```sql
-SELECT categoria, sku, nombre,
-       ROUND(precio_centavos / 100.0, 2) AS precio_usd,
-       ROUND(AVG(precio_centavos) OVER (PARTITION BY categoria) / 100.0, 2) AS prom_categoria_usd
+SELECT nombre, categoria, stock,
+       SUM(stock) OVER (PARTITION BY categoria)          AS de_su_categoria,
+       ROUND(100.0 * stock / SUM(stock) OVER (), 1)      AS pct_total
 FROM productos
-ORDER BY categoria, precio_centavos DESC;
+ORDER BY categoria, nombre;
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 22_ventana_promedio.sql
+sqlite3 -box aurora.db < ventana.sql
 ```
 
-Cada producto de `Tecnologia` muestra su propio precio junto al promedio real de `Tecnologia` (`141.13`).
-
-**Salida esperada:**
-```text
-5 filas conservadas con el promedio de su categoría en cada fila
+```salida
+┌────────────┬─────────────┬───────┬─────────────────┬───────────┐
+│   nombre   │  categoria  │ stock │ de_su_categoria │ pct_total │
+├────────────┼─────────────┼───────┼─────────────────┼───────────┤
+│ Cable HDMI │ Accesorios  │ 0     │ 8               │ 0.0       │
+│ Soporte    │ Accesorios  │ 8     │ 8               │ 13.8      │
+│ Portátil   │ Equipos     │ 3     │ 3               │ 5.2       │
+│ Monitor    │ Pantallas   │ 5     │ 5               │ 8.6       │
+│ Mouse      │ Periféricos │ 30    │ 42              │ 51.7      │
+│ Teclado    │ Periféricos │ 12    │ 42              │ 20.7      │
+└────────────┴─────────────┴───────┴─────────────────┴───────────┘
 ```
 
-> **Trampa común:** Intentar filtrar una función de ventana directamente en `WHERE` (`WHERE ROW_NUMBER() OVER (...) = 1`): SQL exige envolverla primero en una CTE y filtrar fuera.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Recuerda el orden lógico:** Las funciones de ventana se evalúan en la etapa de `SELECT`, después de `WHERE` y `GROUP BY`.
+1. Ejecuta el ejemplo: siguen las 6 filas.
+2. Añade `AVG(precio_centavos) OVER (PARTITION BY categoria)`.
 
-#### Ejercicio verificable 1
-¿Qué diferencia principal existe entre `GROUP BY` y `OVER (PARTITION BY ...)`?
+**Si no ves eso:** las ventanas existen en SQLite desde la versión 3.25.
 
-**Respuesta esperada:** GROUP BY colapsa múltiples filas en una por grupo, mientras OVER (PARTITION BY ...) conserva cada fila individual añadiendo el cálculo de su grupo
+### Tema 2: Top N por grupo: ROW_NUMBER, RANK y DENSE_RANK · Integración · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Top-N por grupo con ROW_NUMBER, RANK y DENSE_RANK · Avanzado · 50 min
+Las tres numeran filas dentro de cada partición según `ORDER BY`. Se diferencian en los **empates**.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+`ROW_NUMBER` da números distintos; `RANK` repite y **salta**; `DENSE_RANK` repite sin saltar.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- distinguir `row_number` (1,2,3), `rank` (1,1,3) y `dense_rank` (1,1,2): Elige según cómo quieras tratar empates
-- envolver en cte y filtrar `where pos <= 2`: Patrón universal Top-N por grupo
-- probar en `aurora.db`: Devuelve top 2 de Tecnología más los de Bebidas y Hogar
+Para el Top 2 de cada grupo, numera en una CTE y filtra fuera. Con `ROW_NUMBER` añade un desempate para que el resultado no cambie entre ejecuciones.
 
-**Problema real:** Usar `LIMIT 2` solo devuelve los 2 más caros de toda la tienda, dejando fuera a Bebidas y Hogar.
+#### Ejemplos
 
-**Modelo mental:** `ROW_NUMBER()` numera `1, 2, 3...` reiniciando en `1` dentro de cada categoría (`PARTITION BY categoria`); luego filtras `WHERE pos <= 2` fuera de la CTE.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Win["ROW_NUMBER() OVER (PARTITION BY categoria ORDER BY precio DESC)"] --> Filter["WHERE pos <= 2"]
+```animacion
+sqlx07-rank
 ```
 
-1. **Distinguir `ROW_NUMBER` (1,2,3), `RANK` (1,1,3) y `DENSE_RANK` (1,1,2):** Elige según cómo quieras tratar empates.
-2. **Envolver en CTE y filtrar `WHERE pos <= 2`:** Patrón universal Top-N por grupo.
-3. **Probar en `aurora.db`:** Devuelve top 2 de Tecnología más los de Bebidas y Hogar.
-
-#### Conceptos clave
-- **`ROW_NUMBER()` vs `DENSE_RANK()`:** `ROW_NUMBER` asigna posiciones únicas sin empates; `DENSE_RANK` da la misma posición a empates sin saltar el siguiente número.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `23_top_n_categoria.sql`:
+`m07/ranking.sql`
 
 ```sql
-WITH ranking AS (
-  SELECT categoria, sku, nombre, precio_centavos,
-         ROW_NUMBER() OVER (PARTITION BY categoria ORDER BY precio_centavos DESC, id ASC) AS pos
-  FROM productos
-)
-SELECT categoria, pos, sku, nombre, ROUND(precio_centavos / 100.0, 2) AS precio_usd
-FROM ranking
-WHERE pos <= 2
-ORDER BY categoria, pos;
-```
+CREATE TEMP TABLE ventas (vendedor TEXT, equipo TEXT, monto INTEGER);
+INSERT INTO ventas VALUES ('Ana','norte',90), ('Beto','norte',90), ('Caro','sur',80), ('Dani','norte',70);
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+SELECT vendedor, monto,
+       ROW_NUMBER() OVER (ORDER BY monto DESC, vendedor) AS row_number,
+       RANK()       OVER (ORDER BY monto DESC)           AS rank,
+       DENSE_RANK() OVER (ORDER BY monto DESC)           AS dense_rank
+FROM ventas;
+
+WITH numeradas AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY equipo ORDER BY monto DESC, vendedor) AS puesto FROM ventas
+)
+SELECT equipo, vendedor, monto FROM numeradas WHERE puesto = 1;
+```
 
 ```bash
-sqlite3 -header -column aurora.db < 23_top_n_categoria.sql
+sqlite3 -box aurora.db < ranking.sql
 ```
 
-Obtienes los 2 productos más caros por categoría de forma exacta y sin subconsultas correlacionadas lentas.
-
-**Salida esperada:**
-```text
-Bebidas (1), Hogar (1), Tecnologia (pos 1 Monitor, pos 2 Teclado)
+```salida
+┌──────────┬───────┬────────────┬──────┬────────────┐
+│ vendedor │ monto │ row_number │ rank │ dense_rank │
+├──────────┼───────┼────────────┼──────┼────────────┤
+│ Ana      │ 90    │ 1          │ 1    │ 1          │
+│ Beto     │ 90    │ 2          │ 1    │ 1          │
+│ Caro     │ 80    │ 3          │ 3    │ 2          │
+│ Dani     │ 70    │ 4          │ 4    │ 3          │
+└──────────┴───────┴────────────┴──────┴────────────┘
+┌────────┬──────────┬───────┐
+│ equipo │ vendedor │ monto │
+├────────┼──────────┼───────┤
+│ norte  │ Ana      │ 90    │
+│ sur    │ Caro     │ 80    │
+└────────┴──────────┴───────┘
 ```
 
-> **Trampa común:** Olvidar un criterio de desempate (`id ASC`) en `ORDER BY` de `ROW_NUMBER()`: dos productos con mismo precio pueden alternar posición.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **En PostgreSQL / BigQuery / Snowflake:** Algunos motores modernos añaden `QUALIFY pos <= 2` como atajo de la CTE, pero la CTE funciona en 100 % de motores SQL.
+1. Ejecuta el ejemplo y mira la fila de Caro: 3, 3 y 2.
+2. Cambia a Top 2 por equipo.
 
-#### Ejercicio verificable 2
-Si dos productos empatan en el primer lugar, ¿qué posiciones asignan `RANK()` frente a `DENSE_RANK()` al tercer producto?
+**Si no ves eso:** `TEMP` borra la tabla al cerrar, por eso puedes repetirlo.
 
-**Respuesta esperada:** RANK() asigna 3 (salta el 2) y DENSE_RANK() asigna 2 (sin saltos)
+### Tema 3: Acumulados, LAG y LEAD · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 3: Acumulados corrientes y comparaciones entre filas con LAG y LEAD · Avanzado · 50 min
+`SUM(x) OVER (ORDER BY fecha)` es un **acumulado**: cada fila suma las anteriores y ella.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+`LAG` mira la fila anterior y `LEAD` la siguiente; sirven para variaciones. La primera fila no tiene anterior y da `NULL`.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- usar `lag(creado_en)` particionado por `cliente_id`: Compara cada compra con la compra anterior del mismo cliente
-- calcular total acumulado con `sum(...) over (order by creado_en, id rows between unbounded preceding and current row)`: Control explícito del marco de ventana
-- ejecutar sobre `aurora.db`: Muestra el historial evolutivo de compras
+El marco por defecto junta las filas **empatadas** en el orden. Para un acumulado fila a fila usa `ROWS UNBOUNDED PRECEDING` y un orden único.
 
-**Problema real:** Calcular variaciones respecto a la fila anterior con Self-Join es lento y frágil cuando hay huecos en los IDs.
+#### Ejemplos
 
-**Modelo mental:** `LAG(columna)` mira la fila anterior dentro de la ventana y `LEAD(columna)` mira la siguiente; `SUM(...) OVER (ORDER BY ...)` calcula el acumulado corriendo.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  P1["Pedido 1 (2026-01-10)"] -->|"LAG(creado_en)"| P2["Pedido 2 (2026-02-14 · anterior: 2026-01-10)"]
+```animacion
+sqlx07-lag
 ```
 
-1. **Usar `LAG(creado_en)` particionado por `cliente_id`:** Compara cada compra con la compra anterior del mismo cliente.
-2. **Calcular total acumulado con `SUM(...) OVER (ORDER BY creado_en, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)`:** Control explícito del marco de ventana.
-3. **Ejecutar sobre `aurora.db`:** Muestra el historial evolutivo de compras.
-
-#### Conceptos clave
-- **`LAG` / `LEAD`:** Funciones de ventana que acceden al valor de una fila anterior (`LAG`) o posterior (`LEAD`) sin hacer Self-Join.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `24_acumulado_y_lag.sql`:
+`m07/acumulado.sql`
 
 ```sql
-WITH totales AS (
-  SELECT p.id, p.cliente_id, p.creado_en,
-         SUM(i.cantidad * i.precio_unitario_centavos) AS total_centavos
-  FROM pedidos p
-  JOIN items_pedido i ON i.pedido_id = p.id
-  GROUP BY p.id, p.cliente_id, p.creado_en
+WITH mensual AS (
+  SELECT strftime('%Y-%m', p.fecha) AS mes, SUM(i.cantidad * i.precio_unitario_centavos) AS total
+  FROM pedidos p JOIN items_pedido i ON i.pedido_id = p.id
+  WHERE p.estado = 'PAGADO'
+  GROUP BY mes
 )
-SELECT id AS pedido_id, cliente_id, creado_en,
-       LAG(creado_en) OVER (PARTITION BY cliente_id ORDER BY creado_en, id) AS compra_anterior,
-       ROUND(SUM(total_centavos) OVER (ORDER BY creado_en, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) / 100.0, 2) AS acumulado_usd
-FROM totales
-ORDER BY creado_en, id;
+SELECT mes, total,
+       SUM(total) OVER (ORDER BY mes ROWS UNBOUNDED PRECEDING) AS acumulado,
+       total - LAG(total) OVER (ORDER BY mes)                  AS variacion
+FROM mensual;
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 24_acumulado_y_lag.sql
+sqlite3 -box aurora.db < acumulado.sql
 ```
 
-El pedido 2 de Ana muestra automáticamente `compra_anterior = 2026-01-10` y el acumulado sube de `59.70` -> `149.60` -> `233.50`.
-
-**Salida esperada:**
-```text
-Pedido 1 (59.70) -> Pedido 2 (anterior 2026-01-10, acum 149.60) -> Pedido 3 (acum 233.50)
+```salida
+┌─────────┬────────┬───────────┬───────────┐
+│   mes   │ total  │ acumulado │ variacion │
+├─────────┼────────┼───────────┼───────────┤
+│ 2026-01 │ 17000  │ 17000     │           │
+│ 2026-02 │ 387500 │ 404500    │ 370500    │
+└─────────┴────────┴───────────┴───────────┘
 ```
 
-**Trampa común:** Omitir `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` cuando hay fechas repetidas: el marco por defecto (`RANGE`) suma todas las filas empatadas juntas.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **¿Puedo dar valor por defecto a `LAG`?** Sí: `LAG(creado_en, 1, "Primera compra") OVER (...)`.
+1. Ejecuta el ejemplo: enero no tiene variación.
+2. Añade `LEAD(total)` para ver el mes siguiente.
 
-#### Ejercicio verificable 3
-¿Para qué sirve la función de ventana `LAG(creado_en) OVER (PARTITION BY cliente_id ORDER BY creado_en)`?
+**Si no ves eso:** solo cuentan los pedidos pagados.
 
-**Respuesta esperada:** Para obtener la fecha de la compra inmediatamente anterior del mismo cliente sin hacer un Self-Join
-
-</details>
-
-#### Detecta el error
-Alguien ejecuta `UPDATE usuarios SET activo = false;` olvidando la cláusula `WHERE` fuera de una transacción. ¿Qué práctica de seguridad previa (`BEGIN; SELECT ...;`) evita el desastre?
-
-## Autoevaluación interactiva
+## Autoevaluación del capítulo
 
 ```practica
-id: sqm7-rownum
-pregunta: `ROW_NUMBER() OVER (ORDER BY ...)` asigna…
-opciones:
-- [x] un número correlativo por fila según el orden
-- la suma total
-- el promedio
-- un NULL
-pista: Numera filas.
-solucion: Enumera 1,2,3… dentro de la ventana según el ORDER BY.
+id: sql7-rank
+pregunta: Dos filas empatan en el puesto 1. ¿Qué número da RANK a la siguiente?
+texto: 3
+paso: RANK salta los puestos ocupados.
+paso: 1, 1 y luego 3.
 ```
 
 ```practica
-id: sqm7-vs
-pregunta: Una función de ventana se diferencia de GROUP BY en que…
-opciones:
-- [x] no colapsa las filas: cada fila conserva su detalle
-- borra columnas
-- solo cuenta
-- no usa ORDER BY
-pista: Mantiene el detalle.
-solucion: Calcula sobre un conjunto de filas pero devuelve un valor por cada fila.
+id: sql7-lag
+pregunta: ¿Qué función mira la fila anterior?
+texto: LAG
+paso: LEAD mira hacia delante.
+paso: Respuesta: LAG.
 ```
+
+## Qué sigue
+
+En el [módulo 8](/curso/sql/8) haces que las consultas sean rápidas.

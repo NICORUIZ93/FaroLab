@@ -1,253 +1,261 @@
 # Módulo 2: El misterio de NULL, funciones de texto/fecha y lógica con CASE
 
+**Objetivo:** no caer en las trampas de `NULL`, clasificar filas y transformar textos, números y fechas.
+
 **Vienes de:** [Módulo 1: Filtrar, ordenar y paginar resultados: WHERE, ORDER BY y LIMIT](/curso/sql/1).
 
 **Sigues con:** [Módulo 3: Resumir datos con agregaciones: COUNT, SUM, AVG, GROUP BY y HAVING](/curso/sql/3).
 
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/sql/aurora/m02 && cd ~/labs/sql/aurora/m02
+```
+
+Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la base desde cero; puedes repetirlo cuantas veces quieras.
+
+`m02/tienda.sql`
+
+```sql
+CREATE TABLE productos (
+  id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
+);
+INSERT INTO productos VALUES
+  (1,'TEC-01','Teclado','Periféricos',9000,12,10), (2,'MOU-01','Mouse','Periféricos',4000,30,NULL),
+  (3,'MON-01','Monitor','Pantallas',65000,5,0),     (4,'CAB-01','Cable HDMI','Accesorios',1500,0,NULL),
+  (5,'LAP-01','Portátil','Equipos',250000,3,5),     (6,'SOP-01','Soporte','Accesorios',3500,8,NULL);
+
+CREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, email TEXT UNIQUE, ciudad TEXT);
+INSERT INTO clientes VALUES (1,'Ana','ana@example.com','Bogotá'), (2,'Luis','luis@example.com','Medellín'),
+  (3,'Sofía','sofia@example.com','Cali'), (4,'Mateo','mateo@example.com',NULL);
+
+CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  fecha TEXT NOT NULL, estado TEXT NOT NULL);
+INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
+  (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
+
+CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
+  precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
+INSERT INTO items_pedido VALUES (1,1,1,9000), (1,2,2,4000), (2,3,1,65000), (3,5,1,250000),
+  (3,6,1,3500), (4,2,1,4000), (4,3,2,65000), (5,4,3,1500);
+```
+
+```bash
+rm -f aurora.db
+sqlite3 aurora.db < tienda.sql
+sqlite3 -box aurora.db "SELECT COUNT(*) AS productos FROM productos;"
+```
+
+```salida
+┌───────────┐
+│ productos │
+├───────────┤
+│ 6         │
+└───────────┘
+```
+
 ## Aprende construyendo
 
-### Tema 1: Entender NULL: por qué = NULL nunca funciona y cómo usar IS NULL y COALESCE · Básico · 40 min
+### Tema 1: NULL: el dato que falta · Fundamentos · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- añadir columna opcional `descuento_pct` a `productos`: Permitimos `NULL` cuando el producto no está en oferta
-- filtrar ausencias con `is null` / `is not null`: Nunca uses `= NULL` ni `<> NULL`
-- proteger cálculos con `coalesce(descuento_pct, 0)`: En SQL, `1490 - NULL` da `NULL` si no lo proteges
+`NULL` significa «no se sabe». No es cero ni texto vacío.
 
-**Problema real:** Alguien busca `WHERE descuento_pct = NULL` y SQL devuelve cero filas aunque haya cientos de filas vacías.
+Cualquier comparación con `NULL` da `NULL`, ni verdadero ni falso, y `WHERE` solo deja pasar lo verdadero. Por eso `= NULL` nunca encuentra nada: usa `IS NULL`.
 
-#### Cómo funciona
+`COALESCE(a, b)` devuelve el primer valor que no sea `NULL`. Las cuentas con `NULL` dan `NULL`.
 
-```mermaid
-flowchart LR
-  N["descuento_pct = NULL"] -->|"COALESCE(descuento_pct, 0)"| Safe["0 (número seguro para cálculos)"]
+Trampa: `descuento_pct <> 10` tampoco incluye las filas sin descuento.
+
+#### Ejemplos
+
+```animacion
+sqlx02-null
 ```
 
-1. **Añadir columna opcional `descuento_pct` a `productos`:** Permitimos `NULL` cuando el producto no está en oferta.
-2. **Filtrar ausencias con `IS NULL` / `IS NOT NULL`:** Nunca uses `= NULL` ni `<> NULL`.
-3. **Proteger cálculos con `COALESCE(descuento_pct, 0)`:** En SQL, `1490 - NULL` da `NULL` si no lo proteges.
-
-#### Conceptos clave
-- **`NULL`:** Ausencia de valor conocido; no equivale a `0` ni a texto vacío `""`.
-- **`COALESCE(a, b)`:** Devuelve el primer valor que no sea `NULL` de la lista.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `07_null_y_coalesce.sql`:
+`m02/nulos.sql`
 
 ```sql
-ALTER TABLE productos ADD COLUMN descuento_pct INTEGER;
-UPDATE productos SET descuento_pct = 10 WHERE sku = 'CAF-001';
+SELECT COUNT(*) AS con_igual FROM productos WHERE descuento_pct = NULL;
+SELECT COUNT(*) AS con_is_null FROM productos WHERE descuento_pct IS NULL;
+SELECT COUNT(*) AS distintos_de_10 FROM productos WHERE descuento_pct <> 10;      -- olvida los NULL
 
-SELECT sku,
-       COALESCE(descuento_pct, 0) AS descuento_seguro,
-       precio_centavos - (precio_centavos * COALESCE(descuento_pct, 0) / 100) AS precio_final
+SELECT nombre, precio_centavos,
+       precio_centavos * (100 - descuento_pct) / 100                AS mal,
+       precio_centavos * (100 - COALESCE(descuento_pct, 0)) / 100   AS bien
+FROM productos WHERE id <= 3;
+```
+
+```bash
+sqlite3 -box aurora.db < nulos.sql
+```
+
+```salida
+┌───────────┐
+│ con_igual │
+├───────────┤
+│ 0         │
+└───────────┘
+┌─────────────┐
+│ con_is_null │
+├─────────────┤
+│ 3           │
+└─────────────┘
+┌─────────────────┐
+│ distintos_de_10 │
+├─────────────────┤
+│ 2               │
+└─────────────────┘
+┌─────────┬─────────────────┬───────┬───────┐
+│ nombre  │ precio_centavos │  mal  │ bien  │
+├─────────┼─────────────────┼───────┼───────┤
+│ Teclado │ 9000            │ 8100  │ 8100  │
+│ Mouse   │ 4000            │       │ 4000  │
+│ Monitor │ 65000           │ 65000 │ 65000 │
+└─────────┴─────────────────┴───────┴───────┘
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo: el Mouse no tiene precio en la columna `mal`.
+2. Escribe la condición que cuenta «sin 10 % de descuento», incluyendo los `NULL`.
+
+**Si no ves eso:** un `NULL` se ve como una celda vacía.
+
+### Tema 2: Clasificar con CASE · Fundamentos · 35 min
+
+#### Explicación
+
+`CASE WHEN condición THEN valor ... ELSE otro END` es el «si... entonces» de SQL. Se evalúa en orden y gana la **primera** condición verdadera.
+
+Sin `ELSE`, lo que no cumple queda en `NULL`.
+
+Sirve en `SELECT`, en `ORDER BY` y dentro de agregados.
+
+#### Ejemplos
+
+```animacion
+sqlx02-case
+```
+
+`m02/case.sql`
+
+```sql
+SELECT nombre, stock,
+       CASE WHEN stock = 0 THEN 'agotado'
+            WHEN stock < 6 THEN 'pocas'
+            ELSE 'disponible' END AS estado
 FROM productos
-WHERE descuento_pct IS NULL OR descuento_pct > 0;
+ORDER BY CASE WHEN stock = 0 THEN 0 ELSE 1 END, stock;      -- agotados primero
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 07_null_y_coalesce.sql
+sqlite3 -box aurora.db < case.sql
 ```
 
-Si quitas `COALESCE`, el `precio_final` de los productos sin oferta se volvería `NULL`. Con `COALESCE`, todos calculan exacto.
-
-**Salida esperada:**
-```text
-CAF-001 con 10% -> 1341; resto con 0% -> precio completo exacto
+```salida
+┌────────────┬───────┬────────────┐
+│   nombre   │ stock │   estado   │
+├────────────┼───────┼────────────┤
+│ Cable HDMI │ 0     │ agotado    │
+│ Portátil   │ 3     │ pocas      │
+│ Monitor    │ 5     │ pocas      │
+│ Soporte    │ 8     │ disponible │
+│ Teclado    │ 12    │ disponible │
+│ Mouse      │ 30    │ disponible │
+└────────────┴───────┴────────────┘
 ```
 
-> **Trampa común:** Sumar o restar columnas nullable sin `COALESCE`: cualquier operación aritmética con `NULL` contamina todo el resultado a `NULL`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Si corres este archivo dos veces:** `ALTER TABLE ADD COLUMN` avisa que la columna ya existe; en la práctica real las migraciones se corren una sola vez.
+1. Ejecuta el ejemplo.
+2. **Rompe y comprueba · 2 min:** pon `stock < 6` antes que `stock = 0`. El cable agotado sale como «pocas».
 
-#### Ejercicio verificable 1
-¿Qué operador SQL debes usar en lugar de `= NULL` para encontrar filas donde una columna está vacía?
+**Si no ves eso:** cada `CASE` termina en `END`.
 
-**Respuesta esperada:** IS NULL
+### Tema 3: Texto, números y fechas · Aplicación · 40 min
 
-</details>
+#### Explicación
 
-### Tema 2: Clasificar filas dinámicamente con CASE WHEN · Básico · 40 min
+`||` une textos; `UPPER`, `LOWER`, `LENGTH`, `SUBSTR`, `TRIM` y `REPLACE` los transforman.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Entre enteros la división **corta** los decimales: `7 / 2` da `3`. Divide por `100.0` para conservarlos y usa `ROUND`.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- ordenar las condiciones de más estricta a más general: SQL devuelve el primer `WHEN` que se cumpla
-- incluir siempre `else`: Sin `ELSE`, las filas no cubiertas devuelven `NULL`
-- cerrar siempre con `end as alias`: Da nombre limpio a la columna calculada
+SQLite guarda las fechas como texto `AAAA-MM-DD`, que ordena bien. `strftime` extrae partes y `date(x, '+30 days')` calcula.
 
-**Problema real:** Traer miles de filas crudas a la aplicación solo para clasificarlas en etiquetas simples desperdicia red y memoria.
+#### Ejemplos
 
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Stock["stock"] --> C{"CASE WHEN"}
-  C -->|"= 0"| A["Agotado"]
-  C -->|"< 10"| B["Reponer pronto"]
-  C -->|"ELSE"| D["Disponible"]
+```animacion
+sqlx02-funciones
 ```
 
-1. **Ordenar las condiciones de más estricta a más general:** SQL devuelve el primer `WHEN` que se cumpla.
-2. **Incluir siempre `ELSE`:** Sin `ELSE`, las filas no cubiertas devuelven `NULL`.
-3. **Cerrar siempre con `END AS alias`:** Da nombre limpio a la columna calculada.
-
-#### Conceptos clave
-- **`CASE WHEN`:** Expresión condicional estándar de SQL para transformar valores según reglas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `08_case_when.sql`:
+`m02/funciones.sql`
 
 ```sql
-SELECT sku, nombre, stock,
-  CASE
-    WHEN stock = 0 THEN 'Agotado'
-    WHEN stock < 10 THEN 'Reponer pronto'
-    ELSE 'Disponible'
-  END AS estado_inventario
-FROM productos
-ORDER BY stock ASC;
+SELECT 9050 / 100 AS entera, 9050 / 100.0 AS real;
+SELECT UPPER(SUBSTR(nombre, 1, 3)) || '-' || id AS codigo, LENGTH(nombre) AS letras FROM productos WHERE id <= 2;
+SELECT id, strftime('%Y-%m', fecha) AS mes, date(fecha, '+30 days') AS vence FROM pedidos WHERE id <= 3;
+SELECT TRIM('  hola  ') || '!' AS limpio, REPLACE('a-b-c', '-', '/') AS cambiado;
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 08_case_when.sql
+sqlite3 -box aurora.db < funciones.sql
 ```
 
-Cada producto recibe su etiqueta exacta de inventario directamente desde el motor SQL.
-
-**Salida esperada:**
-```text
-Monitor y Teclado marcados como Reponer pronto; Taza, Raton y Cafe como Disponible
+```salida
+┌────────┬──────┐
+│ entera │ real │
+├────────┼──────┤
+│ 90     │ 90.5 │
+└────────┴──────┘
+┌────────┬────────┐
+│ codigo │ letras │
+├────────┼────────┤
+│ TEC-1  │ 7      │
+│ MOU-2  │ 5      │
+└────────┴────────┘
+┌────┬─────────┬────────────┐
+│ id │   mes   │   vence    │
+├────┼─────────┼────────────┤
+│ 1  │ 2026-01 │ 2026-02-14 │
+│ 2  │ 2026-01 │ 2026-02-19 │
+│ 3  │ 2026-02 │ 2026-03-05 │
+└────┴─────────┴────────────┘
+┌────────┬──────────┐
+│ limpio │ cambiado │
+├────────┼──────────┤
+│ hola!  │ a/b/c    │
+└────────┴──────────┘
 ```
 
-> **Trampa común:** Olvidar `ELSE` en un `CASE`: cualquier fila fuera de los casos devuelve `NULL` silenciosamente.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Error `near "AS": syntax error`:** Revisa que escribiste `END` antes de `AS estado_inventario`.
+1. Ejecuta el ejemplo.
+2. Muestra el email de cada cliente sin el dominio con `SUBSTR` e `INSTR`.
 
-#### Ejercicio verificable 2
-¿Qué devuelve una expresión `CASE WHEN` si ninguna condición se cumple y no escribiste una cláusula `ELSE`?
+**Si no ves eso:** en PostgreSQL las funciones de fecha se llaman distinto (`to_char`, `interval`).
 
-**Respuesta esperada:** NULL
-
-</details>
-
-### Tema 3: Funciones esenciales de texto, matemáticas y fechas · Básico · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- normalizar texto con `upper(trim(...))`: Útil tanto en proyecciones como en comparaciones
-- redondear solo al presentar con `round(..., 2)`: Mantén centavos enteros en almacenamiento
-- usar fechas iso-8601 (`yyyy-mm-dd`): Se ordenan alfabéticamente igual que cronológicamente
-
-**Problema real:** Reportes con textos mal escritos (`" cafe "`, `"CAFE"`) dividen las estadísticas en grupos duplicados.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Val["nombre + precio_centavos"] --> Fn["UPPER / ROUND / DATE('now')"] --> Out["Reporte limpio"]
-```
-
-1. **Normalizar texto con `UPPER(TRIM(...))`:** Útil tanto en proyecciones como en comparaciones.
-2. **Redondear solo al presentar con `ROUND(..., 2)`:** Mantén centavos enteros en almacenamiento.
-3. **Usar fechas ISO-8601 (`YYYY-MM-DD`):** Se ordenan alfabéticamente igual que cronológicamente.
-
-#### Conceptos clave
-- **Función escalar:** Función SQL que recibe valores de una fila y produce un único valor transformado por fila.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `09_funciones_escalares.sql`:
-
-```sql
-SELECT UPPER(sku) AS sku_norm,
-       LENGTH(nombre) AS largo_nombre,
-       ROUND(precio_centavos / 100.0, 2) AS precio_usd,
-       DATE('now') AS fecha_consulta
-FROM productos;
-```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
-
-```bash
-sqlite3 -header -column aurora.db < 09_funciones_escalares.sql
-```
-
-Fíjate en `100.0` (con punto decimal): en SQLite dividir `1490 / 100` daría división entera `14`, mientras `1490 / 100.0` produce `14.9`.
-
-**Salida esperada:**
-```text
-Tabla con SKU normalizado, largo del nombre, precio con 2 decimales y fecha actual
-```
-
-**Trampa común:** Aplicar funciones sobre una columna indexada en el `WHERE` (ej. `WHERE LOWER(sku) = "caf-001"`): impide usar el índice normal.
-
-**Si algo falla:**
-- **Diferencia con PostgreSQL:** En PostgreSQL la fecha actual es `CURRENT_DATE` y el operador de concatenación `||` es igual al de SQLite.
-
-#### Ejercicio verificable 3
-En SQLite, ¿por qué dividimos `precio_centavos / 100.0` en lugar de `precio_centavos / 100`?
-
-**Respuesta esperada:** Porque dividir dos enteros realiza división entera y truncaría los centavos
-
-</details>
-
-#### Detecta el error
-Una consulta hace `SELECT *` con `JOIN` sin índice en la clave foránea y tarda 8 segundos al crecer la tabla. ¿Cómo verificas el *Seq Scan* con `EXPLAIN ANALYZE`?
-
-## Autoevaluación interactiva
+## Autoevaluación del capítulo
 
 ```practica
-id: sqm2-null
-pregunta: `columna = NULL` en una comparación da…
-opciones:
-- [x] desconocido (hay que usar IS NULL)
-- verdadero
-- falso
-- cero
-pista: NULL es «desconocido».
-solucion: NULL no se compara con `=`; se usa `IS NULL` / `IS NOT NULL`.
+id: sql2-isnull
+pregunta: ¿Qué operador encuentra las filas sin valor?
+texto: IS NULL
+paso: La igualdad no sirve con NULL.
+paso: Se escribe IS NULL.
 ```
 
 ```practica
-id: sqm2-case
-pregunta: `CASE WHEN ... THEN ... END` sirve para…
-opciones:
-- [x] devolver valores según condiciones (como un if)
-- crear tablas
-- borrar filas
-- ordenar
-pista: Es el «if» de SQL.
-solucion: Evalúa condiciones y devuelve un valor por cada caso.
+id: sql2-division
+pregunta: ¿Cuánto da 7 / 2 entre enteros en SQL?
+texto: 3
+paso: Se descartan los decimales.
+paso: Respuesta: 3.
 ```
+
+## Qué sigue
+
+En el [módulo 3](/curso/sql/3) resumes muchas filas en una.

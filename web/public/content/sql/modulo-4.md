@@ -1,288 +1,249 @@
 # Módulo 4: Diseño relacional desde cero: normalización (1FN–3FN) y claves foráneas
 
+**Objetivo:** repartir los datos en tablas sin repeticiones y dejar que la base impida los datos imposibles.
+
 **Vienes de:** [Módulo 3: Resumir datos con agregaciones: COUNT, SUM, AVG, GROUP BY y HAVING](/curso/sql/3).
 
 **Sigues con:** [Módulo 5: Combinar tablas a fondo: INNER JOIN, LEFT JOIN, self-join y trampas de multiplicación](/curso/sql/5).
 
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/sql/aurora/m04 && cd ~/labs/sql/aurora/m04
+```
+
+Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la base desde cero; puedes repetirlo cuantas veces quieras.
+
+`m04/tienda.sql`
+
+```sql
+CREATE TABLE productos (
+  id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
+);
+INSERT INTO productos VALUES
+  (1,'TEC-01','Teclado','Periféricos',9000,12,10), (2,'MOU-01','Mouse','Periféricos',4000,30,NULL),
+  (3,'MON-01','Monitor','Pantallas',65000,5,0),     (4,'CAB-01','Cable HDMI','Accesorios',1500,0,NULL),
+  (5,'LAP-01','Portátil','Equipos',250000,3,5),     (6,'SOP-01','Soporte','Accesorios',3500,8,NULL);
+
+CREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, email TEXT UNIQUE, ciudad TEXT);
+INSERT INTO clientes VALUES (1,'Ana','ana@example.com','Bogotá'), (2,'Luis','luis@example.com','Medellín'),
+  (3,'Sofía','sofia@example.com','Cali'), (4,'Mateo','mateo@example.com',NULL);
+
+CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  fecha TEXT NOT NULL, estado TEXT NOT NULL);
+INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
+  (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
+
+CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
+  precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
+INSERT INTO items_pedido VALUES (1,1,1,9000), (1,2,2,4000), (2,3,1,65000), (3,5,1,250000),
+  (3,6,1,3500), (4,2,1,4000), (4,3,2,65000), (5,4,3,1500);
+```
+
+```bash
+rm -f aurora.db
+sqlite3 aurora.db < tienda.sql
+sqlite3 -box aurora.db "SELECT COUNT(*) AS productos FROM productos;"
+```
+
+```salida
+┌───────────┐
+│ productos │
+├───────────┤
+│ 6         │
+└───────────┘
+```
+
 ## Aprende construyendo
 
-### Tema 1: Por qué no meter todo en una tabla gigante (1FN, 2FN y 3FN sin fórmulas raras) · Intermedio · 50 min
+### Tema 1: Por qué no una sola tabla gigante (1FN, 2FN y 3FN) · Aplicación · 50 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- activar `pragma foreign_keys = on;` en sqlite: Asegura que SQLite rechace claves foráneas inexistentes
-- crear `clientes`, `pedidos` e `items_pedido` en `aurora.db`: Modela una relación muchos-a-muchos (N:M) real entre pedidos y productos
-- guardar `precio_unitario_centavos` en `items_pedido`: Así un cambio futuro de precio en `productos` no altera facturas históricas
+Si cada fila de una venta repite el nombre y el email del cliente, cambiar un email obliga a cambiar muchas filas; olvidar una deja datos que se contradicen.
 
-**Problema real:** Una tabla plana con «cliente_email, producto_1, producto_2, producto_3» no soporta 10 productos y duplica datos por todas partes.
+**1FN:** un valor por celda, sin listas. **2FN:** cada columna depende de la clave completa. **3FN:** ninguna columna depende de otra que no es clave.
 
-**Modelo mental:** Normalizar hasta **3FN** significa tres reglas simples de sentido común: **1FN** (un solo dato por celda, sin listas separadas por coma), **2FN** (cada dato depende de toda la clave) y **3FN** (cada tabla guarda solo lo suyo: clientes en `clientes`, productos en `productos`, compras en `pedidos`).
+En la práctica: cada cosa (cliente, producto, pedido) en su tabla, y las demás la señalan con su `id`.
 
-#### Cómo funciona
+#### Ejemplos
 
-```mermaid
-flowchart LR
-  Cli["clientes (id, nombre, email)"] -->|"1:N"| Ped["pedidos (id, cliente_id, fecha)"]
-  Ped -->|"1:N"| It["items_pedido (pedido_id, producto_id, cantidad)"]
-  Prod["productos (id, sku)"] -->|"1:N"| It
+```animacion
+sqlx04-normalizar
 ```
 
-1. **Activar `PRAGMA foreign_keys = ON;` en SQLite:** Asegura que SQLite rechace claves foráneas inexistentes.
-2. **Crear `clientes`, `pedidos` e `items_pedido` en `aurora.db`:** Modela una relación muchos-a-muchos (N:M) real entre pedidos y productos.
-3. **Guardar `precio_unitario_centavos` en `items_pedido`:** Así un cambio futuro de precio en `productos` no altera facturas históricas.
-
-#### Conceptos clave
-- **`FOREIGN KEY`:** Regla que exige que el ID guardado en una tabla exista realmente en la tabla padre.
-- **Tabla puente (`items_pedido`):** Tabla intermedia que resuelve una relación muchos-a-muchos (un pedido tiene muchos productos y un producto está en muchos pedidos).
-
-[Laboratorio visual interactivo: Explorador de INNER, LEFT, RIGHT y FULL JOIN](/visuals/temas/sql/joins-e-indices.html)
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `13_modelo_relacional.sql`:
+`m04/ancha.sql`
 
 ```sql
+CREATE TABLE ventas (cliente TEXT, email TEXT, producto TEXT);
+INSERT INTO ventas VALUES ('Ana', 'ana@example.com', 'Teclado'), ('Ana', 'ana@example.com', 'Mouse');
+UPDATE ventas SET email = 'ana@nuevo.com' WHERE rowid = 1;          -- se olvidó la otra fila
+SELECT cliente, COUNT(DISTINCT email) AS emails_de_ana FROM ventas GROUP BY cliente;
+
+CREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT, email TEXT);
+CREATE TABLE ventas2 (cliente_id INTEGER REFERENCES clientes(id), producto TEXT);
+INSERT INTO clientes VALUES (1, 'Ana', 'ana@example.com');
+INSERT INTO ventas2 VALUES (1, 'Teclado'), (1, 'Mouse');
+UPDATE clientes SET email = 'ana@nuevo.com' WHERE id = 1;
+SELECT COUNT(DISTINCT c.email) AS emails_de_ana_normalizado FROM ventas2 v JOIN clientes c ON c.id = v.cliente_id;
+```
+
+```bash
+rm -f ancha.db
+sqlite3 -box ancha.db < ancha.sql
+```
+
+```salida
+┌─────────┬───────────────┐
+│ cliente │ emails_de_ana │
+├─────────┼───────────────┤
+│ Ana     │ 2             │
+└─────────┴───────────────┘
+┌───────────────────────────┐
+│ emails_de_ana_normalizado │
+├───────────────────────────┤
+│ 1                         │
+└───────────────────────────┘
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo: la tabla ancha acaba con dos emails para la misma persona.
+2. Diseña en papel las tablas de una biblioteca: libros, socios y préstamos.
+
+**Si no ves eso:** este ejemplo usa su propia base, `ancha.db`, y la recrea cada vez.
+
+### Tema 2: Claves foráneas e integridad referencial · Aplicación · 45 min
+
+#### Explicación
+
+Una **clave foránea** (`REFERENCES`) exige que el valor exista en la otra tabla. Así no quedan pedidos de clientes inexistentes.
+
+En SQLite hay que activarla **en cada conexión**: `PRAGMA foreign_keys = ON;`. En PostgreSQL siempre está activa.
+
+Al borrar el padre puedes prohibirlo (por defecto), borrar en cascada (`ON DELETE CASCADE`) o dejar `NULL`.
+
+#### Ejemplos
+
+```animacion
+sqlx04-fk
+```
+
+**Ejemplo 1 · La tienda del curso** ya tiene las claves declaradas.
+
+`m04/fk.sql`
+
+```sql
+PRAGMA foreign_keys = OFF;
+INSERT INTO pedidos VALUES (90, 999, '2026-04-01', 'PENDIENTE');      -- el cliente 999 no existe
+SELECT COUNT(*) AS huerfanos FROM pedidos p WHERE NOT EXISTS (SELECT 1 FROM clientes c WHERE c.id = p.cliente_id);
+DELETE FROM pedidos WHERE id = 90;
+
 PRAGMA foreign_keys = ON;
-
-CREATE TABLE IF NOT EXISTS clientes (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  nombre TEXT NOT NULL,
-  email TEXT NOT NULL UNIQUE
-);
-
-CREATE TABLE IF NOT EXISTS pedidos (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  cliente_id INTEGER NOT NULL REFERENCES clientes(id),
-  estado TEXT NOT NULL DEFAULT 'PAGADO',
-  creado_en TEXT NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS items_pedido (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  pedido_id INTEGER NOT NULL REFERENCES pedidos(id) ON DELETE CASCADE,
-  producto_id INTEGER NOT NULL REFERENCES productos(id),
-  cantidad INTEGER NOT NULL CHECK (cantidad > 0),
-  precio_unitario_centavos INTEGER NOT NULL CHECK (precio_unitario_centavos >= 0)
-);
+INSERT INTO pedidos VALUES (91, 999, '2026-04-01', 'PENDIENTE');      -- error
+DELETE FROM clientes WHERE id = 1;                                    -- error: tiene pedidos
+SELECT COUNT(*) AS clientes FROM clientes;
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 aurora.db < 13_modelo_relacional.sql && sqlite3 aurora.db ".tables"
+sqlite3 -box aurora.db < fk.sql
 ```
 
-Acabas de crear el modelo relacional profesional de Tienda Aurora dentro de `aurora.db`.
-
-**Salida esperada:**
-```text
-clientes  items_pedido  pedidos  productos
+```salida
+┌───────────┐
+│ huerfanos │
+├───────────┤
+│ 1         │
+└───────────┘
+Runtime error near line 7: FOREIGN KEY constraint failed (19)
+Runtime error near line 8: FOREIGN KEY constraint failed (19)
+┌──────────┐
+│ clientes │
+├──────────┤
+│ 4        │
+└──────────┘
 ```
 
-> **Trampa común:** Olvidar guardar el precio histórico en `items_pedido`: si subes el precio del café el próximo mes, tus ventas pasadas cambiarían de total.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **SQLite no valida claves foráneas por defecto:** Recuerda ejecutar `PRAGMA foreign_keys = ON;` en cada conexión (en PostgreSQL siempre están activas).
+1. Ejecuta el ejemplo: dos errores de clave foránea y siguen los 4 clientes.
+2. Borra a Mateo (id 4): sí se puede, no tiene pedidos.
 
-#### Ejercicio verificable 1
-¿Por qué guardamos `precio_unitario_centavos` dentro de `items_pedido` aunque `productos` ya tiene `precio_centavos`?
+**Si no ves eso:** el `PRAGMA` va antes y fuera de una transacción.
 
-**Respuesta esperada:** Para conservar el precio exacto al que se vendió el producto en ese momento histórico aunque el catálogo cambie después
+### Tema 3: CHECK, UNIQUE compuesto y DEFAULT · Aplicación · 40 min
 
-</details>
+#### Explicación
 
-### Tema 2: Poblar clientes, pedidos e ítems verificando integridad referencial · Intermedio · 45 min
+Las reglas de negocio puestas en la base se cumplen **aunque el programa tenga un error**.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+`CHECK` valida una condición, `UNIQUE (a, b)` impide repetir la **pareja** y `DEFAULT` rellena lo que no se envía.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- insertar 3 clientes (incluyendo 1 cliente sin pedidos todavía): Nos permitirá ver la diferencia real entre `INNER JOIN` y `LEFT JOIN`
-- insertar 3 pedidos con múltiples ítems: Usando IDs reales de `productos` en `aurora.db`
-- verificar conteo en las 4 tablas: Confirmas que toda la tienda tiene datos coherentes
+Guarda el precio en el ítem del pedido: el del catálogo cambia, el de la venta no.
 
-**Problema real:** Intentar insertar un pedido con `cliente_id = 999` que no existe rompe la integridad si no hay `FOREIGN KEY`.
+#### Ejemplos
 
-**Modelo mental:** La clave foránea es un guardia en la puerta de `pedidos`: comprueba que el `cliente_id` exista en `clientes` antes de aceptar la compra.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Ins["INSERT pedidos (cliente_id=1)"] --> FK{"¿Existe cliente 1?"}
-  FK -->|"Sí"| Ok["Guardado"]
-  FK -->|"No"| Err["FOREIGN KEY constraint failed"]
+```animacion
+sqlx04-reglas
 ```
 
-1. **Insertar 3 clientes (incluyendo 1 cliente sin pedidos todavía):** Nos permitirá ver la diferencia real entre `INNER JOIN` y `LEFT JOIN`.
-2. **Insertar 3 pedidos con múltiples ítems:** Usando IDs reales de `productos` en `aurora.db`.
-3. **Verificar conteo en las 4 tablas:** Confirmas que toda la tienda tiene datos coherentes.
-
-#### Conceptos clave
-- **Integridad referencial:** Garantía de que no existen filas huérfanas apuntando a registros inexistentes.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `14_datos_pedidos.sql`:
+`m04/reglas.sql`
 
 ```sql
-PRAGMA foreign_keys = ON;
-INSERT OR IGNORE INTO clientes (id, nombre, email) VALUES
-  (1, 'Ana Lopez', 'ana@aurora.com'),
-  (2, 'Luis Perez', 'luis@aurora.com'),
-  (3, 'Sofia Ruiz', 'sofia@aurora.com');
-
-INSERT OR IGNORE INTO pedidos (id, cliente_id, estado, creado_en) VALUES
-  (1, 1, 'PAGADO', '2026-01-10'),
-  (2, 1, 'PAGADO', '2026-02-14'),
-  (3, 2, 'ENVIADO', '2026-02-20');
-
-INSERT OR IGNORE INTO items_pedido (id, pedido_id, producto_id, cantidad, precio_unitario_centavos) VALUES
-  (1, 1, 1, 2, 1490),
-  (2, 1, 2, 1, 2990),
-  (3, 2, 3, 1, 8990),
-  (4, 3, 1, 1, 1490),
-  (5, 3, 4, 2, 3450);
-
-SELECT (SELECT COUNT(*) FROM clientes) AS clientes, (SELECT COUNT(*) FROM pedidos) AS pedidos, (SELECT COUNT(*) FROM items_pedido) AS items;
+CREATE TABLE cupones_usados (
+  cupon      TEXT    NOT NULL,
+  cliente_id INTEGER NOT NULL,
+  cantidad   INTEGER NOT NULL DEFAULT 1 CHECK (cantidad > 0),
+  UNIQUE (cupon, cliente_id)                 -- cada cliente usa cada cupón una vez
+);
+INSERT INTO cupones_usados (cupon, cliente_id) VALUES ('HOLA10', 1), ('HOLA10', 2);
+INSERT INTO cupones_usados (cupon, cliente_id) VALUES ('HOLA10', 1);             -- repetido
+INSERT INTO cupones_usados (cupon, cliente_id, cantidad) VALUES ('X', 1, 0);     -- inválido
+SELECT * FROM cupones_usados;
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 14_datos_pedidos.sql
+sqlite3 -box aurora.db < reglas.sql
 ```
 
-Fíjate en Sofía (`id = 3`): existe como cliente pero aún no tiene pedidos, lo cual será clave en el próximo módulo.
-
-**Salida esperada:**
-```text
-clientes  pedidos  items
-3         3        5
+```salida
+Runtime error near line 8: UNIQUE constraint failed: cupones_usados.cupon, cupones_usados.cliente_id (19)
+Runtime error near line 9: CHECK constraint failed: cantidad > 0 (19)
+┌────────┬────────────┬──────────┐
+│ cupon  │ cliente_id │ cantidad │
+├────────┼────────────┼──────────┤
+│ HOLA10 │ 1          │ 1        │
+│ HOLA10 │ 2          │ 1        │
+└────────┴────────────┴──────────┘
 ```
 
-> **Trampa común:** Usar `ON DELETE CASCADE` sin pensar en `clientes -> pedidos`: borrar un cliente borraría su historial contable y fiscal. Úsalo solo en hijos dependientes como `pedidos -> items_pedido`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Error `FOREIGN KEY constraint failed`:** Asegúrate de haber ejecutado `13_modelo_relacional.sql` y que los IDs referenciados existen.
+1. Ejecuta el ejemplo: entran dos filas y fallan dos.
+2. Cambia el precio de un producto y comprueba que `items_pedido` conserva el antiguo.
 
-#### Ejercicio verificable 2
-¿Por qué `ON DELETE CASCADE` tiene sentido entre `pedidos` e `items_pedido`, pero suele evitarse entre `clientes` y `pedidos`?
+**Si no ves eso:** borra la tabla `cupones_usados` antes de repetir.
 
-**Respuesta esperada:** Porque los ítems no existen sin su pedido, mientras borrar un cliente no debería destruir el historial financiero de pedidos
-
-</details>
-
-### Tema 3: Restricciones de negocio: CHECK, UNIQUE compuesto y valores DEFAULT · Intermedio · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- añadir índice único compuesto `(pedido_id, producto_id)`: Blinda `items_pedido` contra duplicados
-- preferir `check` para estados permitidos: Ejemplo: `estado IN ("PENDIENTE","PAGADO","ENVIADO","CANCELADO")`
-- comprobar las reglas con `.schema`: Inspecciona el contrato real guardado en `aurora.db`
-
-**Problema real:** Dos peticiones concurrentes insertan dos filas duplicadas del mismo producto dentro del mismo pedido.
-
-**Modelo mental:** Un `UNIQUE(pedido_id, producto_id)` impide duplicar el mismo producto en el mismo pedido obligando a sumar la `cantidad`.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Write["INSERT duplicado"] --> UQ["UNIQUE(pedido_id, producto_id)"] --> Block["Rechazado automáticamente"]
-```
-
-1. **Añadir índice único compuesto `(pedido_id, producto_id)`:** Blinda `items_pedido` contra duplicados.
-2. **Preferir `CHECK` para estados permitidos:** Ejemplo: `estado IN ("PENDIENTE","PAGADO","ENVIADO","CANCELADO")`.
-3. **Comprobar las reglas con `.schema`:** Inspecciona el contrato real guardado en `aurora.db`.
-
-#### Conceptos clave
-- **Restricción `UNIQUE` compuesta:** Impide que se repita la misma combinación de dos o más columnas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `15_restricciones.sql`:
-
-```sql
-CREATE UNIQUE INDEX IF NOT EXISTS uq_pedido_producto
-ON items_pedido (pedido_id, producto_id);
-
-SELECT name, tbl_name FROM sqlite_master WHERE type = 'index' AND name = 'uq_pedido_producto';
-```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
-
-```bash
-sqlite3 -header -column aurora.db < 15_restricciones.sql
-```
-
-Ahora ni siquiera un error de concurrencia puede meter dos líneas distintas para el mismo café dentro del mismo pedido.
-
-**Salida esperada:**
-```text
-name                tbl_name
-uq_pedido_producto  items_pedido
-```
-
-**Trampa común:** Confiar solo en validaciones `if` del código backend sin restricciones en base de datos.
-
-**Si algo falla:**
-- **¿Puedo añadir `CHECK` en PostgreSQL después de crear la tabla?** Sí, con `ALTER TABLE pedidos ADD CONSTRAINT chk_estado CHECK (...)`.
-
-#### Ejercicio verificable 3
-¿Qué garantiza `CREATE UNIQUE INDEX uq_pedido_producto ON items_pedido (pedido_id, producto_id)`?
-
-**Respuesta esperada:** Impide insertar dos filas del mismo producto dentro de un mismo pedido y acelera búsquedas por esas columnas
-
-</details>
-
-#### Detecta el error
-Alguien ejecuta `UPDATE usuarios SET activo = false;` olvidando la cláusula `WHERE` fuera de una transacción. ¿Qué práctica de seguridad previa (`BEGIN; SELECT ...;`) evita el desastre?
-
-## Autoevaluación interactiva
+## Autoevaluación del capítulo
 
 ```practica
-id: sqm4-fk
-pregunta: Una clave foránea (FK) referencia…
-opciones:
-- [x] la clave primaria de otra tabla
-- cualquier texto
-- un índice
-- una vista
-pista: Enlaza tablas.
-solucion: La FK garantiza que el valor exista como PK en la tabla referenciada.
+id: sql4-fk
+pregunta: ¿Qué se activa en SQLite para que se cumplan las claves foráneas?
+texto: foreign_keys
+paso: Es un PRAGMA.
+paso: PRAGMA foreign_keys = ON.
 ```
 
 ```practica
-id: sqm4-3fn
-pregunta: La normalización busca…
-opciones:
-- [x] evitar datos repetidos e inconsistencias
-- hacer la consulta más lenta
-- mezclar todo en una tabla
-- borrar claves
-pista: Menos redundancia.
-solucion: Separa los datos para que cada hecho viva en un solo lugar.
+id: sql4-precio
+pregunta: ¿El precio de venta se copia en el ítem del pedido? Responde sí o no.
+texto: sí
+paso: El catálogo cambia con el tiempo.
+paso: La venta debe conservar su precio.
 ```
+
+## Qué sigue
+
+En el [módulo 5](/curso/sql/5) vuelves a unir lo que separaste.

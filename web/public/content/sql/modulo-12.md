@@ -1,258 +1,244 @@
 # Módulo 12: Seguridad SQL, backups verificados y migraciones sin caídas (Expand & Contract)
 
+**Objetivo:** evitar inyecciones, recuperar datos y cambiar el esquema sin detener el servicio.
+
 **Vienes de:** [Módulo 11: Datos semiestructurados (JSON/JSONB), búsqueda de texto completo (FTS5) y particionamiento](/curso/sql/11).
 
 **Sigues con:** [Módulo 13: Modelado dimensional para analítica: esquema estrella](/curso/sql/13).
 
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/sql/aurora/m12 && cd ~/labs/sql/aurora/m12
+```
+
+Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la base desde cero; puedes repetirlo cuantas veces quieras.
+
+`m12/tienda.sql`
+
+```sql
+CREATE TABLE productos (
+  id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
+);
+INSERT INTO productos VALUES
+  (1,'TEC-01','Teclado','Periféricos',9000,12,10), (2,'MOU-01','Mouse','Periféricos',4000,30,NULL),
+  (3,'MON-01','Monitor','Pantallas',65000,5,0),     (4,'CAB-01','Cable HDMI','Accesorios',1500,0,NULL),
+  (5,'LAP-01','Portátil','Equipos',250000,3,5),     (6,'SOP-01','Soporte','Accesorios',3500,8,NULL);
+
+CREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, email TEXT UNIQUE, ciudad TEXT);
+INSERT INTO clientes VALUES (1,'Ana','ana@example.com','Bogotá'), (2,'Luis','luis@example.com','Medellín'),
+  (3,'Sofía','sofia@example.com','Cali'), (4,'Mateo','mateo@example.com',NULL);
+
+CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  fecha TEXT NOT NULL, estado TEXT NOT NULL);
+INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
+  (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
+
+CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
+  precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
+INSERT INTO items_pedido VALUES (1,1,1,9000), (1,2,2,4000), (2,3,1,65000), (3,5,1,250000),
+  (3,6,1,3500), (4,2,1,4000), (4,3,2,65000), (5,4,3,1500);
+```
+
+```bash
+rm -f aurora.db
+sqlite3 aurora.db < tienda.sql
+sqlite3 -box aurora.db "SELECT COUNT(*) AS productos FROM productos;"
+```
+
+```salida
+┌───────────┐
+│ productos │
+├───────────┤
+│ 6         │
+└───────────┘
+```
+
 ## Aprende construyendo
 
-### Tema 1: Prevenir SQL Injection y aplicar principio de mínimo privilegio · Avanzado · 45 min
+### Tema 1: SQL Injection y mínimo privilegio · Experto · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- usar siempre placeholders (`?`, `$1`, `:sku`) desde tu aplicación: Jamás construyas SQL concatenando entradas del usuario
-- separar usuarios en postgresql: usuario de migración vs usuario de aplicación: La app solo necesita `SELECT, INSERT, UPDATE, DELETE`, nunca `DROP TABLE` ni `SUPERUSER`
-- verificar integridad interna de `aurora.db` con `pragma integrity_check`: Detecta corrupción de disco a tiempo
+Hay **inyección** cuando el texto del usuario se pega dentro de la consulta y pasa a ser código.
 
-**Problema real:** Un código arma `"SELECT * FROM clientes WHERE email = '" + input + "'"` y alguien envía `' OR '1'='1` extrayendo todos los clientes.
+La defensa es la **consulta parametrizada**: la consulta lleva `?` y los valores viajan aparte. Escapar comillas a mano no basta.
 
-**Modelo mental:** Una **consulta parametrizada** (`WHERE email = ?` o `$1`) separa físicamente el código SQL de los datos: aunque el usuario escriba `DROP TABLE`, el motor lo trata como una palabra inofensiva.
+**Mínimo privilegio:** la aplicación usa un usuario con solo los permisos que necesita, nunca el dueño de la base.
 
-#### Cómo funciona
+#### Ejemplos
 
-```mermaid
-flowchart LR
-  Bad["Concatenar strings -> SQL Injection"] -.-> Fix["Prepared Statement ($1 / ?) -> Datos aislados del código"]
+```animacion
+sqlx12-inyeccion
 ```
 
-1. **Usar SIEMPRE placeholders (`?`, `$1`, `:sku`) desde tu aplicación:** Jamás construyas SQL concatenando entradas del usuario.
-2. **Separar usuarios en PostgreSQL: usuario de migración vs usuario de aplicación:** La app solo necesita `SELECT, INSERT, UPDATE, DELETE`, nunca `DROP TABLE` ni `SUPERUSER`.
-3. **Verificar integridad interna de `aurora.db` con `PRAGMA integrity_check`:** Detecta corrupción de disco a tiempo.
+Este laboratorio ataca **tu propia base local**. Probar inyecciones en sistemas ajenos sin permiso es delito.
 
-#### Conceptos clave
-- **SQL Injection:** Ataque que inyecta sintaxis SQL maliciosa a través de entradas no parametrizadas.
-- **Mínimo privilegio:** Otorgar a la aplicación únicamente los permisos SQL estrictamente necesarios para operar.
+`m12/inyeccion.py`
 
-</details>
+```python
+import sqlite3
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+db = sqlite3.connect("aurora.db")
+entrada = "x' OR '1'='1"          # lo que escribe un atacante
 
-#### Implementación paso a paso
+mala = f"SELECT * FROM productos WHERE nombre = '{entrada}'"
+print("consulta:", mala)
+print("concatenada:", len(db.execute(mala).fetchall()), "filas")
 
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `37_integridad_y_seguridad.sql`:
+buena = "SELECT * FROM productos WHERE nombre = ?"
+print("parametrizada:", len(db.execute(buena, (entrada,)).fetchall()), "filas")
+
+solo_lectura = sqlite3.connect("file:aurora.db?mode=ro", uri=True)
+try:
+    solo_lectura.execute("DELETE FROM productos")
+except sqlite3.OperationalError as error:
+    print("solo lectura:", error)
+```
+
+```bash
+python3 inyeccion.py
+```
+
+```salida
+consulta: SELECT * FROM productos WHERE nombre = 'x' OR '1'='1'
+concatenada: 6 filas
+parametrizada: 0 filas
+solo lectura: attempt to write a readonly database
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo y lee la consulta que se formó.
+2. Cambia `entrada` a `Mouse`: las dos devuelven una fila.
+
+**Si no ves eso:** en Windows el comando puede ser `python` en vez de `python3`.
+
+### Tema 2: Backups consistentes y restauración probada · Experto · 50 min
+
+#### Explicación
+
+Copiar el archivo de una base en uso puede dar una copia rota. `.backup` de SQLite hace una copia **consistente** en caliente; en PostgreSQL se usa `pg_dump`.
+
+Un backup que nunca se ha restaurado no está probado. Restaura en otro archivo, ejecuta `PRAGMA integrity_check` y compara conteos.
+
+Guarda copias fuera del servidor y decide cuántos datos puedes perder (**RPO**) y cuánto puedes tardar (**RTO**).
+
+#### Ejemplos
+
+```animacion
+sqlx12-backup
+```
+
+`m12/restaurar.sh`
+
+```bash
+sqlite3 aurora.db ".backup copia.db"
+sqlite3 aurora.db "DELETE FROM items_pedido; DELETE FROM productos;"    # el desastre
+echo "en producción: $(sqlite3 aurora.db 'SELECT COUNT(*) FROM productos;')"
+
+cp copia.db restaurada.db
+echo "integridad: $(sqlite3 restaurada.db 'PRAGMA integrity_check;')"
+echo "restaurados: $(sqlite3 restaurada.db 'SELECT COUNT(*) FROM productos;')"
+cp restaurada.db aurora.db                                              # producción recuperada
+```
+
+```bash
+bash restaurar.sh
+```
+
+```salida
+en producción: 0
+integridad: ok
+restaurados: 6
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo.
+2. **Rompe y comprueba · 2 min:** mueve la línea `.backup` debajo del `DELETE`. Los restaurados pasan a 0: la copia llegó tarde.
+
+**Si no ves eso:** repite el punto de partida para recuperar la tienda.
+
+### Tema 3: Migraciones sin caída: Expand & Contract · Experto · 45 min
+
+#### Explicación
+
+Renombrar una columna de golpe rompe la versión de la aplicación que aún está desplegada.
+
+**Expand & Contract** lo hace en pasos: 1) añadir lo nuevo, 2) copiar los datos y escribir en ambos, 3) cambiar las lecturas, 4) borrar lo viejo cuando nadie lo use.
+
+Cada paso es compatible con el anterior, así que puedes volver atrás.
+
+#### Ejemplos
+
+```animacion
+sqlx12-expand
+```
+
+`m12/migrar.sql`
 
 ```sql
-PRAGMA integrity_check;
-PRAGMA foreign_key_check;
-```
+-- 1. Expandir: la aplicación vieja sigue funcionando
+ALTER TABLE productos ADD COLUMN precio_pesos REAL;
+CREATE TRIGGER sincroniza AFTER UPDATE OF precio_centavos ON productos
+BEGIN UPDATE productos SET precio_pesos = NEW.precio_centavos / 100.0 WHERE id = NEW.id; END;
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+-- 2. Rellenar y verificar
+UPDATE productos SET precio_pesos = precio_centavos / 100.0 WHERE precio_pesos IS NULL;
+UPDATE productos SET precio_centavos = 9500 WHERE id = 1;       -- escritura de la app vieja
+SELECT COUNT(*) AS pendientes FROM productos WHERE precio_pesos IS NOT precio_centavos / 100.0;
+
+-- 3 y 4. Desplegada la app nueva, se contrae
+DROP TRIGGER sincroniza;
+ALTER TABLE productos DROP COLUMN precio_centavos;
+SELECT sku, precio_pesos FROM productos WHERE id = 1;
+```
 
 ```bash
-sqlite3 aurora.db < 37_integridad_y_seguridad.sql
+sqlite3 -box aurora.db < migrar.sql
 ```
 
-`integrity_check` devuelve `ok` y `foreign_key_check` no devuelve filas, confirmando que no existe ni un solo registro corrupto ni huérfano en `aurora.db`.
-
-**Salida esperada:**
-```text
-ok
+```salida
+┌────────────┐
+│ pendientes │
+├────────────┤
+│ 0          │
+└────────────┘
+┌────────┬──────────────┐
+│  sku   │ precio_pesos │
+├────────┼──────────────┤
+│ TEC-01 │ 95.0         │
+└────────┴──────────────┘
 ```
 
-> **Trampa común:** Conectar tu API web con el usuario `postgres` superusuario porque «es más fácil configurar».
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Si una tabla recibe nombres de columna dinámicos en `ORDER BY`:** Los parámetros `$1` no sirven para identificadores; valida contra una lista blanca cerrada (`const ALLOWED = new Set(["precio", "nombre"])`).
+1. Ejecuta el ejemplo: `pendientes` es 0 antes de contraer.
+2. Explica qué pasaría si borras la columna antes de desplegar la aplicación nueva.
 
-#### Ejercicio verificable 1
-¿Por qué las consultas parametrizadas (`?` / `$1`) neutralizan la inyección SQL?
+**Si no ves eso:** `DROP COLUMN` necesita SQLite 3.35 o posterior.
 
-**Respuesta esperada:** Porque el motor compila la estructura SQL por separado y trata los parámetros estrictamente como datos literales, nunca como comandos ejecutables
-
-</details>
-
-### Tema 2: Backups en caliente consistentes y prueba obligatoria de restauración · Avanzado · 50 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- generar respaldo consistente con `.backup`: Seguro incluso en modo WAL con lectores activos
-- probar la restauración verificando `integrity_check` y conteo de pedidos: Confirma que el backup sirve de verdad
-- conocer pitr (point-in-time recovery) en postgresql: Combina backup base + archivado WAL para volver al segundo exacto antes de un borrado accidental
-
-**Problema real:** Se rompe el disco de producción, intentan restaurar el backup diario y descubren que llevaba 3 meses vacío.
-
-**Modelo mental:** Un backup profesional usa el mecanismo consistente del motor (`.backup` en SQLite, `pg_dump`/`pg_basebackup` en PostgreSQL) y se verifica restaurándolo en una copia temporal.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  DB["aurora.db (en vivo)"] -->|"sqlite3 .backup"| Bkp["backup_aurora.db"]
-  Bkp -->|"PRAGMA integrity_check"| Ver["Restauración verificada (ok)"]
-```
-
-1. **Generar respaldo consistente con `.backup`:** Seguro incluso en modo WAL con lectores activos.
-2. **Probar la restauración verificando `integrity_check` y conteo de pedidos:** Confirma que el backup sirve de verdad.
-3. **Conocer PITR (Point-in-Time Recovery) en PostgreSQL:** Combina backup base + archivado WAL para volver al segundo exacto antes de un borrado accidental.
-
-#### Conceptos clave
-- **PITR (Point-in-Time Recovery):** Capacidad de restaurar una base de datos a un instante exacto (por ejemplo, 1 minuto antes de un error humano).
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `38_verificar_backup.sh`:
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-sqlite3 aurora.db ".backup 'backup_aurora.db'"
-sqlite3 backup_aurora.db "PRAGMA integrity_check;"
-sqlite3 backup_aurora.db "SELECT COUNT(*) AS pedidos_respaldados FROM pedidos;"
-```
-
-**Nombres que aparecen aquí por primera vez:**
-
-- `bash`: la terminal que interpreta el guion.
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
-
-```bash
-bash 38_verificar_backup.sh
-```
-
-Creas `backup_aurora.db` en caliente, verificas su integridad estructural (`ok`) y confirmas que contiene todos tus pedidos.
-
-**Salida esperada:**
-```text
-ok
-4
-```
-
-> **Trampa común:** Guardar los backups en el mismo disco duro que la base de datos principal: si muere el disco, pierdes ambos.
-
-**Si algo falla:**
-- **En PostgreSQL:** Usa `pg_dump -Fc` (formato custom comprimido) y `pg_restore` para restauraciones rápidas y selectivas.
-
-#### Ejercicio verificable 2
-¿Por qué no debes copiar `aurora.db` usando un simple `cp` mientras una aplicación está escribiendo en modo WAL?
-
-**Respuesta esperada:** Porque puede copiar páginas a medio escribir o sin el archivo -wal, dejando un backup corrupto; debe usarse .backup
-
-</details>
-
-### Tema 3: Migraciones sin tiempo de inactividad: patrón Expand & Contract · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- añadir columnas nuevas siempre nullable o con `default`: Operación instantánea en PostgreSQL 11+ y SQLite
-- en postgresql, crear índices con `create index concurrently`: Evita bloquear escrituras mientras se construye el índice
-- versionar cada migración en orden (`v001__...`, `v002__...`): Permite despliegues repetibles con Flyway, Liquibase o Prisma
-
-**Problema real:** Un `ALTER TABLE pedidos ADD COLUMN ... NOT NULL` sin valor por defecto bloquea toda la tabla durante minutos tumbando las ventas.
-
-**Modelo mental:** **Expand & Contract** divide cualquier cambio rompedor en 3 pasos seguros sin cortes: **1. Expandir** (añades la columna nueva manteniendo la vieja), **2. Migrar** (código escribe en ambas y rellenas datos antiguos), **3. Contraer** (cuando ya nadie usa la vieja, la borras).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  E["1. Expand: añadir columna nueva"] --> M["2. Migrate: doble escritura + backfill"] --> C["3. Contract: borrar columna vieja"]
-```
-
-1. **Añadir columnas nuevas siempre nullable o con `DEFAULT`:** Operación instantánea en PostgreSQL 11+ y SQLite.
-2. **En PostgreSQL, crear índices con `CREATE INDEX CONCURRENTLY`:** Evita bloquear escrituras mientras se construye el índice.
-3. **Versionar cada migración en orden (`V001__...`, `V002__...`):** Permite despliegues repetibles con Flyway, Liquibase o Prisma.
-
-#### Conceptos clave
-- **Expand & Contract:** Estrategia en 3 fases para evolucionar esquemas SQL sin caídas ni romper réplicas activas durante despliegues graduales.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `39_migracion_expand.sql`:
-
-```sql
--- Fase 1 (Expand): añadir columna nueva segura con valor por defecto sin romper consultas existentes
-CREATE TABLE IF NOT EXISTS historial_migraciones (
-  version TEXT PRIMARY KEY,
-  descripcion TEXT NOT NULL,
-  aplicada_en TEXT NOT NULL DEFAULT (datetime('now'))
-);
-INSERT OR IGNORE INTO historial_migraciones (version, descripcion)
-VALUES ('V001', 'Esquema inicial, indices, vistas, FTS5 y auditoria de Tienda Aurora');
-
-SELECT version, descripcion FROM historial_migraciones;
-```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
-
-```bash
-sqlite3 -header -column aurora.db < 39_migracion_expand.sql
-```
-
-Así funciona exactamente la tabla interna de control de migraciones (`flyway_schema_history` / `_prisma_migrations`) de las herramientas profesionales.
-
-**Salida esperada:**
-```text
-V001  Esquema inicial, indices, vistas, FTS5 y auditoria de Tienda Aurora
-```
-
-**Trampa común:** Ejecutar `CREATE INDEX` normal sobre una tabla de 50 millones de filas en horario laboral en PostgreSQL: bloquea todos los `INSERT`/`UPDATE` hasta terminar (usa `CONCURRENTLY`).
-
-**Si algo falla:**
-- **Backfill seguro:** Actualiza filas antiguas en lotes pequeños de 1 000–5 000 filas con pausas breves para no saturar el disco.
-
-#### Ejercicio verificable 3
-¿Por qué en el patrón Expand & Contract no renombramos ni borramos una columna en uso durante el mismo despliegue?
-
-**Respuesta esperada:** Porque durante un despliegue gradual conviven instancias viejas y nuevas de la app, y borrar la columna rompería las instancias anteriores
-
-</details>
-
-#### Detecta el error
-Una consulta filtra `WHERE fecha_baja = NULL` y devuelve 0 filas aunque hay decenas de registros sin fecha de baja. ¿Por qué `= NULL` siempre evalúa a `UNKNOWN` frente a `IS NULL`?
-
-## Autoevaluación interactiva
+## Autoevaluación del capítulo
 
 ```practica
-id: sqm12-exp
-pregunta: La estrategia «Expand & Contract» en migraciones evita…
-opciones:
-- [x] caídas: primero añades, luego migras, luego quitas
-- hacer backups
-- usar índices
-- normalizar
-pista: En dos fases compatibles.
-solucion: Cambios compatibles hacia atrás primero, y se elimina lo viejo al final, sin downtime.
+id: sql12-param
+pregunta: ¿Qué símbolo marca un parámetro en sqlite3 de Python?
+texto: ?
+paso: El valor viaja aparte de la consulta.
+paso: Respuesta: ?.
 ```
 
 ```practica
-id: sqm12-backup
-pregunta: Un backup «verificado» significa…
-opciones:
-- [x] que probaste restaurarlo y funciona
-- que ocupa poco
-- que está cifrado
-- que es reciente
-pista: Backup sin restaurar = ilusión.
-solucion: Solo sirve si confirmaste que se puede restaurar.
+id: sql12-backup
+pregunta: ¿Un backup sin restauración probada está verificado? Responde sí o no.
+texto: no
+paso: Solo restaurar demuestra que sirve.
+paso: Respuesta: no.
 ```
+
+## Qué sigue
+
+En el [módulo 13](/curso/sql/13) modelas datos para analizarlos.

@@ -1,262 +1,254 @@
 # Módulo 5: Combinar tablas a fondo: INNER JOIN, LEFT JOIN, self-join y trampas de multiplicación
 
+**Objetivo:** volver a unir las tablas sin perder filas ni inflar totales.
+
 **Vienes de:** [Módulo 4: Diseño relacional desde cero: normalización (1FN–3FN) y claves foráneas](/curso/sql/4).
 
 **Sigues con:** [Módulo 6: Subconsultas, EXISTS y consultas legibles con CTEs (WITH y recursivas)](/curso/sql/6).
 
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/sql/aurora/m05 && cd ~/labs/sql/aurora/m05
+```
+
+Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la base desde cero; puedes repetirlo cuantas veces quieras.
+
+`m05/tienda.sql`
+
+```sql
+CREATE TABLE productos (
+  id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
+);
+INSERT INTO productos VALUES
+  (1,'TEC-01','Teclado','Periféricos',9000,12,10), (2,'MOU-01','Mouse','Periféricos',4000,30,NULL),
+  (3,'MON-01','Monitor','Pantallas',65000,5,0),     (4,'CAB-01','Cable HDMI','Accesorios',1500,0,NULL),
+  (5,'LAP-01','Portátil','Equipos',250000,3,5),     (6,'SOP-01','Soporte','Accesorios',3500,8,NULL);
+
+CREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, email TEXT UNIQUE, ciudad TEXT);
+INSERT INTO clientes VALUES (1,'Ana','ana@example.com','Bogotá'), (2,'Luis','luis@example.com','Medellín'),
+  (3,'Sofía','sofia@example.com','Cali'), (4,'Mateo','mateo@example.com',NULL);
+
+CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  fecha TEXT NOT NULL, estado TEXT NOT NULL);
+INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
+  (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
+
+CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
+  precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
+INSERT INTO items_pedido VALUES (1,1,1,9000), (1,2,2,4000), (2,3,1,65000), (3,5,1,250000),
+  (3,6,1,3500), (4,2,1,4000), (4,3,2,65000), (5,4,3,1500);
+```
+
+```bash
+rm -f aurora.db
+sqlite3 aurora.db < tienda.sql
+sqlite3 -box aurora.db "SELECT COUNT(*) AS productos FROM productos;"
+```
+
+```salida
+┌───────────┐
+│ productos │
+├───────────┤
+│ 6         │
+└───────────┘
+```
+
 ## Aprende construyendo
 
-### Tema 1: INNER JOIN multi-tabla: reconstruir la factura completa de un pedido · Intermedio · 50 min
+### Tema 1: INNER JOIN de varias tablas · Aplicación · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- usar alias cortos y claros (`c`, `p`, `i`, `pr`): Evita ambigüedad cuando varias tablas tienen columna `id`
-- unir las 4 tablas en cadena: Muestra cliente, fecha, SKU, cantidad y subtotal de línea
-- calcular el total por pedido con `group by`: Suma `cantidad * precio_unitario_centavos` por pedido
+`JOIN` combina filas de dos tablas cuando se cumple la condición de `ON`, casi siempre clave foránea igual a clave primaria.
 
-**Problema real:** Usar la sintaxis vieja con comas (`FROM a, b WHERE a.id = b.a_id`) facilita olvidar una condición y provocar un producto cartesiano gigante.
+`INNER JOIN` solo devuelve las parejas que **existen** en ambos lados.
 
-**Modelo mental:** Un `INNER JOIN` es un engranaje que encaja dos tablas usando una llave común (`p.cliente_id = c.id`): solo salen las filas que encuentran pareja en ambos lados.
+Usa alias cortos (`p`, `c`) y escribe siempre de qué tabla viene cada columna. Si olvidas el `ON`, obtienes todas las combinaciones.
 
-#### Cómo funciona
+[Laboratorio visual de JOIN e índices](/visuals/temas/sql/joins-e-indices.html)
 
-```mermaid
-flowchart LR
-  C["clientes c"] -->|"JOIN p.cliente_id=c.id"| P["pedidos p"]
-  P -->|"JOIN i.pedido_id=p.id"| I["items_pedido i"]
-  I -->|"JOIN pr.id=i.producto_id"| PR["productos pr"]
+#### Ejemplos
+
+```animacion
+sqlx05-inner
 ```
 
-1. **Usar alias cortos y claros (`c`, `p`, `i`, `pr`):** Evita ambigüedad cuando varias tablas tienen columna `id`.
-2. **Unir las 4 tablas en cadena:** Muestra cliente, fecha, SKU, cantidad y subtotal de línea.
-3. **Calcular el total por pedido con `GROUP BY`:** Suma `cantidad * precio_unitario_centavos` por pedido.
-
-#### Conceptos clave
-- **`INNER JOIN`:** Combina filas de dos tablas conservando únicamente aquellas donde la condición `ON` coincide en ambas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `16_inner_join_factura.sql`:
+`m05/factura.sql`
 
 ```sql
-SELECT p.id AS pedido_id,
-       c.nombre AS cliente,
-       pr.sku,
-       i.cantidad,
-       ROUND((i.cantidad * i.precio_unitario_centavos) / 100.0, 2) AS subtotal_usd
+SELECT c.nombre AS cliente, pr.nombre AS producto, i.cantidad,
+       i.cantidad * i.precio_unitario_centavos AS subtotal
 FROM pedidos p
-INNER JOIN clientes c ON c.id = p.cliente_id
-INNER JOIN items_pedido i ON i.pedido_id = p.id
-INNER JOIN productos pr ON pr.id = i.producto_id
-ORDER BY p.id, pr.sku;
-```
+JOIN clientes c      ON c.id = p.cliente_id
+JOIN items_pedido i  ON i.pedido_id = p.id
+JOIN productos pr    ON pr.id = i.producto_id
+WHERE p.id = 1;
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+SELECT COUNT(*) AS sin_on FROM clientes, pedidos;      -- todas las combinaciones
+```
 
 ```bash
-sqlite3 -header -column aurora.db < 16_inner_join_factura.sql
+sqlite3 -box aurora.db < factura.sql
 ```
 
-En una sola consulta legible reconstruiste las 5 líneas de factura de todos los pedidos de `aurora.db`.
-
-**Salida esperada:**
-```text
-5 líneas mostrando pedidos 1, 2 (Ana Lopez) y 3 (Luis Perez) con sus SKUs y subtotales
+```salida
+┌─────────┬──────────┬──────────┬──────────┐
+│ cliente │ producto │ cantidad │ subtotal │
+├─────────┼──────────┼──────────┼──────────┤
+│ Ana     │ Teclado  │ 1        │ 9000     │
+│ Ana     │ Mouse    │ 2        │ 8000     │
+└─────────┴──────────┴──────────┴──────────┘
+┌────────┐
+│ sin_on │
+├────────┤
+│ 20     │
+└────────┘
 ```
 
-> **Trampa común:** Escribir un `JOIN` olvidando la cláusula `ON` (o cruzando columnas equivocadas): multiplica N × M filas.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`ambiguous column name: id`:** Prefija siempre la columna con el alias de su tabla (`p.id`, `c.id`).
+1. Ejecuta el ejemplo: 4 clientes por 5 pedidos dan 20 combinaciones.
+2. Muestra la factura del pedido 3.
 
-#### Ejercicio verificable 1
-¿Por qué `Sofia Ruiz` (cliente 3) NO aparece en el resultado de un `INNER JOIN` entre `clientes` y `pedidos`?
+**Si no ves eso:** «ambiguous column name» significa que falta el alias delante.
 
-**Respuesta esperada:** Porque Sofía aún no tiene filas en pedidos y INNER JOIN solo conserva registros con coincidencia en ambas tablas
+### Tema 2: LEFT JOIN y encontrar lo que falta · Aplicación · 40 min
 
-</details>
+#### Explicación
 
-### Tema 2: LEFT JOIN y el patrón Anti-Join para encontrar lo que falta · Intermedio · 50 min
+`LEFT JOIN` conserva **todas** las filas de la izquierda; donde no hay pareja, las columnas de la derecha quedan en `NULL`.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Filtrar `WHERE derecha.id IS NULL` devuelve las que no tienen pareja: el *anti-join*.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- listar todos los clientes con su conteo de pedidos (`count(p.id)`): ¡Ojo! Usa `COUNT(p.id)` y NO `COUNT(*)`, o Sofía saldrá con `1` en vez de `0`
-- aplicar el patrón anti-join (`where p.id is null`): Encuentra clientes sin compras en milisegundos
-- mover filtros opcionales de la tabla derecha dentro del `on`: Así no pierdes las filas sin coincidencia
+Cuidado: una condición sobre la tabla derecha en `WHERE` convierte el `LEFT JOIN` en `INNER`. Ponla en el `ON`.
 
-**Problema real:** Usar `LEFT JOIN` pero poner un filtro de la tabla derecha en el `WHERE` (`WHERE p.estado = "PAGADO"`) lo convierte accidentalmente en `INNER JOIN`.
+#### Ejemplos
 
-**Modelo mental:** `LEFT JOIN` conserva **todas** las filas de la tabla izquierda (`clientes`); si no tienen pedido a la derecha, rellena esas columnas con `NULL`. Luego `WHERE p.id IS NULL` deja únicamente a quienes no compraron.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  C["Todos los clientes (Ana, Luis, Sofia)"] -->|"LEFT JOIN pedidos"| R["Sofia sale con p.id = NULL"]
-  R -->|"WHERE p.id IS NULL"| Anti["Solo Sofia Ruiz"]
+```animacion
+sqlx05-left
 ```
 
-1. **Listar todos los clientes con su conteo de pedidos (`COUNT(p.id)`):** ¡Ojo! Usa `COUNT(p.id)` y NO `COUNT(*)`, o Sofía saldrá con `1` en vez de `0`.
-2. **Aplicar el patrón Anti-Join (`WHERE p.id IS NULL`):** Encuentra clientes sin compras en milisegundos.
-3. **Mover filtros opcionales de la tabla derecha dentro del `ON`:** Así no pierdes las filas sin coincidencia.
-
-#### Conceptos clave
-- **`LEFT JOIN`:** Conserva todas las filas de la tabla izquierda y rellena con `NULL` la derecha cuando no hay coincidencia.
-- **Anti-Join:** Patrón `LEFT JOIN ... WHERE derecha.id IS NULL` (o `NOT EXISTS`) para hallar registros sin relación.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `17_left_join_clientes.sql`:
+`m05/left.sql`
 
 ```sql
-SELECT c.nombre,
-       COUNT(p.id) AS total_pedidos
-FROM clientes c
-LEFT JOIN pedidos p ON p.cliente_id = c.id
-GROUP BY c.id, c.nombre
-ORDER BY total_pedidos DESC, c.nombre ASC;
-```
+SELECT c.nombre AS sin_pedidos FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id WHERE p.id IS NULL;
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+SELECT 'con_where' AS forma, COUNT(DISTINCT c.id) AS clientes
+FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id WHERE p.estado = 'PAGADO'
+UNION ALL
+SELECT 'con_on', COUNT(DISTINCT c.id)
+FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id AND p.estado = 'PAGADO';
+```
 
 ```bash
-sqlite3 -header -column aurora.db < 17_left_join_clientes.sql
+sqlite3 -box aurora.db < left.sql
 ```
 
-Observa que `Sofia Ruiz` aparece ahora con `total_pedidos = 0` gracias a `LEFT JOIN` y `COUNT(p.id)`.
-
-**Salida esperada:**
-```text
-Ana Lopez: 2 | Luis Perez: 1 | Sofia Ruiz: 0
+```salida
+┌─────────────┐
+│ sin_pedidos │
+├─────────────┤
+│ Mateo       │
+└─────────────┘
+┌───────────┬──────────┐
+│   forma   │ clientes │
+├───────────┼──────────┤
+│ con_where │ 2        │
+│ con_on    │ 4        │
+└───────────┴──────────┘
 ```
 
-> **Trampa común:** Usar `COUNT(*)` tras un `LEFT JOIN`: cuenta la fila con `NULL` como `1` pedido falso para Sofía.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **¿Qué pasa si filtro `WHERE p.estado = "PAGADO"` en el `LEFT JOIN`?** Descarta a Sofía porque `NULL = "PAGADO"` es falso; ponlo en `ON p.cliente_id = c.id AND p.estado = "PAGADO"`.
+1. Ejecuta el ejemplo.
+2. Encuentra los productos que nunca se han vendido.
 
-#### Ejercicio verificable 2
-Al contar pedidos por cliente con `LEFT JOIN`, ¿por qué debemos usar `COUNT(p.id)` en lugar de `COUNT(*)`?
+**Si no ves eso:** comprueba con una columna que nunca sea `NULL`, como el `id`.
 
-**Respuesta esperada:** Porque COUNT(*) contaría la fila sin coincidencia como 1, mientras COUNT(p.id) ignora el NULL y devuelve 0 correctamente
+### Tema 3: Multiplicación de totales (fan-out) y self-join · Integración · 50 min
 
-</details>
+#### Explicación
 
-### Tema 3: Trampa de fan-out (multiplicación de totales) y Self-Join · Intermedio · 45 min
+Si unes un pedido con sus ítems, la fila del pedido se **repite** por cada ítem. Sumar entonces una columna del pedido la cuenta varias veces.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Regla: agrega **antes** de unir, o suma solo columnas del lado «muchos».
 
-#### Objetivos
-Al terminar este tema sabrás:
-- verificar siempre el conteo de filas tras cada `join`: Si creció inesperadamente, detectaste fan-out
-- comparar pares de productos de la misma categoría con self-join: Une una tabla consigo misma usando dos alias (`p1`, `p2`) y `p1.id < p2.id`
-- evitar pares espejados `(a,b)` y `(b,a)`: La condición `p1.id < p2.id` evita duplicados y compararse consigo mismo
+Un **self-join** une una tabla consigo misma con dos alias: por ejemplo, empleados y sus jefes.
 
-**Problema real:** El reporte mensual de ventas muestra el doble de ingresos reales porque un pedido con 3 ítems se cruzó con 2 pagos parciales generando 6 filas.
+#### Ejemplos
 
-**Modelo mental:** Si dos tablas hijas cuelgan del mismo padre, **pre-agrega** cada hija por separado (en subconsulta o CTE) antes de unirlas para mantener granularidad `1:1`.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  P["pedidos"] -->|"1:N"| I["items (3 filas)"]
-  P -->|"1:N"| Bad["Cruzar directo -> 3x2=6 filas (MAL)"]
+```animacion
+sqlx05-fanout
 ```
 
-1. **Verificar siempre el conteo de filas tras cada `JOIN`:** Si creció inesperadamente, detectaste fan-out.
-2. **Comparar pares de productos de la misma categoría con Self-Join:** Une una tabla consigo misma usando dos alias (`p1`, `p2`) y `p1.id < p2.id`.
-3. **Evitar pares espejados `(A,B)` y `(B,A)`:** La condición `p1.id < p2.id` evita duplicados y compararse consigo mismo.
-
-#### Conceptos clave
-- **Fan-out:** Multiplicación indeseada de filas al unir dos tablas `1:N` simultáneamente, inflando sumas y conteos.
-- **Self-Join:** Unión de una tabla consigo misma usando dos alias distintos para comparar filas entre sí.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `18_self_join_pares.sql`:
+`m05/fanout.sql`
 
 ```sql
-SELECT p1.sku AS sku_a, p2.sku AS sku_b, p1.categoria
-FROM productos p1
-INNER JOIN productos p2
-  ON p1.categoria = p2.categoria
- AND p1.id < p2.id
-ORDER BY p1.sku, p2.sku;
-```
+CREATE TABLE envios (pedido_id INTEGER, envio INTEGER);
+INSERT INTO envios VALUES (1, 1000);
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+SELECT 'inflado' AS forma, SUM(e.envio) AS envio
+FROM envios e JOIN items_pedido i ON i.pedido_id = e.pedido_id
+UNION ALL
+SELECT 'correcto', SUM(e.envio)
+FROM envios e
+JOIN (SELECT pedido_id, SUM(cantidad) AS unidades FROM items_pedido GROUP BY pedido_id) t
+  ON t.pedido_id = e.pedido_id;
+
+CREATE TABLE empleados (id INTEGER PRIMARY KEY, nombre TEXT, jefe_id INTEGER);
+INSERT INTO empleados VALUES (1, 'Marta', NULL), (2, 'Iván', 1), (3, 'Rosa', 1);
+SELECT e.nombre AS empleado, j.nombre AS jefe
+FROM empleados e LEFT JOIN empleados j ON j.id = e.jefe_id;
+```
 
 ```bash
-sqlite3 -header -column aurora.db < 18_self_join_pares.sql
+sqlite3 -box aurora.db < fanout.sql
 ```
 
-Genera todos los pares únicos de productos de `Tecnologia` (ideal para sugerencias «combina estos dos productos») sin repetir pares invertidos.
-
-**Salida esperada:**
-```text
-TEC-003 + RAT-004 | TEC-003 + MON-005 | RAT-004 + MON-005
+```salida
+┌──────────┬───────┐
+│  forma   │ envio │
+├──────────┼───────┤
+│ inflado  │ 2000  │
+│ correcto │ 1000  │
+└──────────┴───────┘
+┌──────────┬───────┐
+│ empleado │ jefe  │
+├──────────┼───────┤
+│ Marta    │       │
+│ Iván     │ Marta │
+│ Rosa     │ Marta │
+└──────────┴───────┘
 ```
 
-**Trampa común:** Escribir `p1.id <> p2.id` en un Self-Join: devuelve cada pareja dos veces (`A-B` y `B-A`).
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Recuerda para reportes con múltiples hijos:** Agrega primero cada tabla hija por `pedido_id` usando CTEs (siguiente módulo).
+1. Ejecuta el ejemplo: el pedido 1 tiene dos ítems y por eso el envío salía doble.
+2. Muestra solo quienes dependen de Marta.
 
-#### Ejercicio verificable 3
-En un Self-Join para listar parejas únicas sin repetir `(A,B)` y `(B,A)`, ¿qué condición debes usar entre `p1.id` y `p2.id`?
+**Si no ves eso:** borra `aurora.db` y repite el punto de partida.
 
-**Respuesta esperada:** p1.id < p2.id
-
-</details>
-
-#### Detecta el error
-Una consulta hace `SELECT *` con `JOIN` sin índice en la clave foránea y tarda 8 segundos al crecer la tabla. ¿Cómo verificas el *Seq Scan* con `EXPLAIN ANALYZE`?
-
-## Autoevaluación interactiva
+## Autoevaluación del capítulo
 
 ```practica
-id: sqm5-left
-pregunta: `A LEFT JOIN B` conserva…
-opciones:
-- [x] todas las filas de A, con NULL donde B no casa
-- solo las que casan
-- todas las de B
-- ninguna
-pista: Left = la izquierda manda.
-solucion: Mantiene todas las filas de la tabla izquierda aunque no haya pareja en B.
+id: sql5-left
+pregunta: ¿Qué JOIN conserva las filas sin pareja de la tabla izquierda?
+texto: LEFT JOIN
+paso: INNER las descarta.
+paso: Respuesta: LEFT JOIN.
 ```
 
 ```practica
-id: sqm5-mult
-pregunta: La «trampa de multiplicación» en JOINs ocurre cuando…
-opciones:
-- [x] una fila casa con varias y los totales se inflan
-- faltan índices
-- usas LIMIT
-- ordenas mal
-pista: Relaciones 1-a-muchos.
-solucion: Un JOIN 1-a-muchos duplica filas y puede inflar sumas; cuidado al agregar.
+id: sql5-fanout
+pregunta: Un pedido con envío 1000 tiene 3 ítems. Si unes y sumas el envío, ¿cuánto sale?
+texto: 3000
+paso: La fila del pedido se repite 3 veces.
+paso: 3 por 1000.
 ```
+
+## Qué sigue
+
+En el [módulo 6](/curso/sql/6) anidas consultas y las nombras.

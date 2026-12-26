@@ -9,34 +9,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Qué es una tabla, una fila y una columna (tu primera libreta digital)",
+     "title": "Qué es una tabla, una fila y una columna",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 1,
-      "fragment": "tema-1-que-es-una-tabla-una-fila-y-una-columna-tu-primera-libreta-digital"
+      "fragment": "tema-1-que-es-una-tabla-una-fila-y-una-columna"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Insertar tus primeros productos y leerlos con SELECT",
+     "title": "Insertar y leer con SELECT",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 2,
-      "fragment": "tema-2-insertar-tus-primeros-productos-y-leerlos-con-select"
+      "fragment": "tema-2-insertar-y-leer-con-select"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Actualizar y borrar filas con cuidado usando UPDATE y DELETE",
+     "title": "Actualizar y borrar con cuidado",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 3,
-      "fragment": "tema-3-actualizar-y-borrar-filas-con-cuidado-usando-update-y-delete"
+      "fragment": "tema-3-actualizar-y-borrar-con-cuidado"
      },
      "sources": [],
      "courseSources": []
@@ -50,34 +50,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Condiciones con WHERE, AND, OR y paréntesis obligatorios",
+     "title": "Condiciones con WHERE, AND, OR y paréntesis",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 1,
-      "fragment": "tema-1-condiciones-con-where-and-or-y-parentesis-obligatorios"
+      "fragment": "tema-1-condiciones-con-where-and-or-y-parentesis"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ordenar con varios criterios (ORDER BY) y paginar con LIMIT",
+     "title": "Ordenar y paginar",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 2,
-      "fragment": "tema-2-ordenar-con-varios-criterios-order-by-y-paginar-con-limit"
+      "fragment": "tema-2-ordenar-y-paginar"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Eliminar duplicados con DISTINCT y entender el orden lógico de ejecución",
+     "title": "DISTINCT y el orden lógico de ejecución",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 3,
-      "fragment": "tema-3-eliminar-duplicados-con-distinct-y-entender-el-orden-logico-de-ejecucion"
+      "fragment": "tema-3-distinct-y-el-orden-logico-de-ejecucion"
      },
      "sources": [],
      "courseSources": []
@@ -91,34 +91,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Entender NULL: por qué = NULL nunca funciona y cómo usar IS NULL y COALESCE",
+     "title": "NULL: el dato que falta",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 1,
-      "fragment": "tema-1-entender-null-por-que-null-nunca-funciona-y-como-usar-is-null-y-coalesce"
+      "fragment": "tema-1-null-el-dato-que-falta"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Clasificar filas dinámicamente con CASE WHEN",
+     "title": "Clasificar con CASE",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 2,
-      "fragment": "tema-2-clasificar-filas-dinamicamente-con-case-when"
+      "fragment": "tema-2-clasificar-con-case"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Funciones esenciales de texto, matemáticas y fechas",
+     "title": "Texto, números y fechas",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 3,
-      "fragment": "tema-3-funciones-esenciales-de-texto-matematicas-y-fechas"
+      "fragment": "tema-3-texto-numeros-y-fechas"
      },
      "sources": [],
      "courseSources": []
@@ -132,34 +132,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Funciones de agregación: COUNT, SUM, AVG, MIN y MAX",
+     "title": "COUNT, SUM, AVG, MIN y MAX",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 1,
-      "fragment": "tema-1-funciones-de-agregacion-count-sum-avg-min-y-max"
+      "fragment": "tema-1-count-sum-avg-min-y-max"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Agrupar por categoría con GROUP BY",
+     "title": "Agrupar con GROUP BY",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 2,
-      "fragment": "tema-2-agrupar-por-categoria-con-group-by"
+      "fragment": "tema-2-agrupar-con-group-by"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "WHERE vs HAVING: filtrar antes o después de agrupar",
+     "title": "WHERE frente a HAVING",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 3,
-      "fragment": "tema-3-where-vs-having-filtrar-antes-o-despues-de-agrupar"
+      "fragment": "tema-3-where-frente-a-having"
      },
      "sources": [],
      "courseSources": []
@@ -173,34 +173,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Por qué no meter todo en una tabla gigante (1FN, 2FN y 3FN sin fórmulas raras)",
+     "title": "Por qué no una sola tabla gigante (1FN, 2FN y 3FN)",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 1,
-      "fragment": "tema-1-por-que-no-meter-todo-en-una-tabla-gigante-1fn-2fn-y-3fn-sin-formulas-raras"
+      "fragment": "tema-1-por-que-no-una-sola-tabla-gigante-1fn-2fn-y-3fn"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Poblar clientes, pedidos e ítems verificando integridad referencial",
+     "title": "Claves foráneas e integridad referencial",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 2,
-      "fragment": "tema-2-poblar-clientes-pedidos-e-items-verificando-integridad-referencial"
+      "fragment": "tema-2-claves-foraneas-e-integridad-referencial"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Restricciones de negocio: CHECK, UNIQUE compuesto y valores DEFAULT",
+     "title": "CHECK, UNIQUE compuesto y DEFAULT",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 3,
-      "fragment": "tema-3-restricciones-de-negocio-check-unique-compuesto-y-valores-default"
+      "fragment": "tema-3-check-unique-compuesto-y-default"
      },
      "sources": [],
      "courseSources": []
@@ -214,34 +214,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "INNER JOIN multi-tabla: reconstruir la factura completa de un pedido",
+     "title": "INNER JOIN de varias tablas",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 1,
-      "fragment": "tema-1-inner-join-multi-tabla-reconstruir-la-factura-completa-de-un-pedido"
+      "fragment": "tema-1-inner-join-de-varias-tablas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "LEFT JOIN y el patrón Anti-Join para encontrar lo que falta",
+     "title": "LEFT JOIN y encontrar lo que falta",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 2,
-      "fragment": "tema-2-left-join-y-el-patron-anti-join-para-encontrar-lo-que-falta"
+      "fragment": "tema-2-left-join-y-encontrar-lo-que-falta"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Trampa de fan-out (multiplicación de totales) y Self-Join",
+     "title": "Multiplicación de totales (fan-out) y self-join",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 3,
-      "fragment": "tema-3-trampa-de-fan-out-multiplicacion-de-totales-y-self-join"
+      "fragment": "tema-3-multiplicacion-de-totales-fan-out-y-self-join"
      },
      "sources": [],
      "courseSources": []
@@ -255,34 +255,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Subconsultas con EXISTS frente a IN (y la trampa de NOT IN con NULL)",
+     "title": "Subconsultas, EXISTS, IN y la trampa de NOT IN",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 1,
-      "fragment": "tema-1-subconsultas-con-exists-frente-a-in-y-la-trampa-de-not-in-con-null"
+      "fragment": "tema-1-subconsultas-exists-in-y-la-trampa-de-not-in"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "CTEs (WITH): dividir consultas complejas en pasos legibles",
+     "title": "CTEs (WITH): pasos con nombre",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 2,
-      "fragment": "tema-2-ctes-with-dividir-consultas-complejas-en-pasos-legibles"
+      "fragment": "tema-2-ctes-with-pasos-con-nombre"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "CTEs recursivas: recorrer jerarquías y generar series de fechas",
+     "title": "CTEs recursivas: jerarquías y series",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 3,
-      "fragment": "tema-3-ctes-recursivas-recorrer-jerarquias-y-generar-series-de-fechas"
+      "fragment": "tema-3-ctes-recursivas-jerarquias-y-series"
      },
      "sources": [],
      "courseSources": []
@@ -296,34 +296,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Qué es OVER (PARTITION BY): calcular agregados sin colapsar filas",
+     "title": "OVER (PARTITION BY): agregar sin colapsar filas",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 1,
-      "fragment": "tema-1-que-es-over-partition-by-calcular-agregados-sin-colapsar-filas"
+      "fragment": "tema-1-over-partition-by-agregar-sin-colapsar-filas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Top-N por grupo con ROW_NUMBER, RANK y DENSE_RANK",
+     "title": "Top N por grupo: ROW_NUMBER, RANK y DENSE_RANK",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 2,
-      "fragment": "tema-2-top-n-por-grupo-con-row-number-rank-y-dense-rank"
+      "fragment": "tema-2-top-n-por-grupo-row-number-rank-y-dense-rank"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Acumulados corrientes y comparaciones entre filas con LAG y LEAD",
+     "title": "Acumulados, LAG y LEAD",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 3,
-      "fragment": "tema-3-acumulados-corrientes-y-comparaciones-entre-filas-con-lag-y-lead"
+      "fragment": "tema-3-acumulados-lag-y-lead"
      },
      "sources": [],
      "courseSources": []
@@ -337,34 +337,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Cómo funciona un índice B-Tree y cómo leer EXPLAIN QUERY PLAN",
+     "title": "Índice B-Tree y EXPLAIN QUERY PLAN",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 1,
-      "fragment": "tema-1-como-funciona-un-indice-b-tree-y-como-leer-explain-query-plan"
+      "fragment": "tema-1-indice-b-tree-y-explain-query-plan"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Regla del prefijo izquierdo en índices compuestos y consultas sargables",
+     "title": "Índices compuestos y consultas sargables",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-regla-del-prefijo-izquierdo-en-indices-compuestos-y-consultas-sargables"
+      "fragment": "tema-2-indices-compuestos-y-consultas-sargables"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Covering Index (Index-Only Scan): responder sin tocar la tabla",
+     "title": "Covering index: responder sin tocar la tabla",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 3,
-      "fragment": "tema-3-covering-index-index-only-scan-responder-sin-tocar-la-tabla"
+      "fragment": "tema-3-covering-index-responder-sin-tocar-la-tabla"
      },
      "sources": [],
      "courseSources": []
@@ -378,34 +378,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Propiedades ACID y transacciones atómicas (BEGIN / COMMIT / ROLLBACK)",
+     "title": "ACID y transacciones: todo o nada",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 1,
-      "fragment": "tema-1-propiedades-acid-y-transacciones-atomicas-begin-commit-rollback"
+      "fragment": "tema-1-acid-y-transacciones-todo-o-nada"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Niveles de aislamiento (Read Committed, Repeatable Read, Serializable) y MVCC",
+     "title": "Niveles de aislamiento y MVCC",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 2,
-      "fragment": "tema-2-niveles-de-aislamiento-read-committed-repeatable-read-serializable-y-mvcc"
+      "fragment": "tema-2-niveles-de-aislamiento-y-mvcc"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Bloqueos pesimistas (FOR UPDATE), optimistas (version) y prevención de deadlocks",
+     "title": "Bloqueo pesimista, optimista y deadlocks",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 3,
-      "fragment": "tema-3-bloqueos-pesimistas-for-update-optimistas-version-y-prevencion-de-deadlocks"
+      "fragment": "tema-3-bloqueo-pesimista-optimista-y-deadlocks"
      },
      "sources": [],
      "courseSources": []
@@ -419,34 +419,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Vistas (VIEW): simplificar consultas repetitivas y proteger columnas sensibles",
+     "title": "Vistas: consultas con nombre y columnas protegidas",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 1,
-      "fragment": "tema-1-vistas-view-simplificar-consultas-repetitivas-y-proteger-columnas-sensibles"
+      "fragment": "tema-1-vistas-consultas-con-nombre-y-columnas-protegidas"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Triggers: auditoría automática de cambios críticos de precio",
+     "title": "Triggers: auditoría automática de precios",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 2,
-      "fragment": "tema-2-triggers-auditoria-automatica-de-cambios-criticos-de-precio"
+      "fragment": "tema-2-triggers-auditoria-automatica-de-precios"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Procedimientos almacenados y cuándo dejar lógica en SQL vs en el backend",
+     "title": "Funciones y procedimientos, y qué lógica dejar en el backend",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 3,
-      "fragment": "tema-3-procedimientos-almacenados-y-cuando-dejar-logica-en-sql-vs-en-el-backend"
+      "fragment": "tema-3-funciones-y-procedimientos-y-que-logica-dejar-en-el-backend"
      },
      "sources": [],
      "courseSources": []
@@ -460,34 +460,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Columnas JSON / JSONB para atributos variables de productos",
+     "title": "JSON para atributos variables",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 1,
-      "fragment": "tema-1-columnas-json-jsonb-para-atributos-variables-de-productos"
+      "fragment": "tema-1-json-para-atributos-variables"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Búsqueda de texto completo (Full-Text Search con FTS5 / tsvector)",
+     "title": "Búsqueda de texto completo con FTS5",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 2,
-      "fragment": "tema-2-busqueda-de-texto-completo-full-text-search-con-fts5-tsvector"
+      "fragment": "tema-2-busqueda-de-texto-completo-con-fts5"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Particionamiento de tablas masivas y archivado histórico",
+     "title": "Particionamiento y archivado",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 3,
-      "fragment": "tema-3-particionamiento-de-tablas-masivas-y-archivado-historico"
+      "fragment": "tema-3-particionamiento-y-archivado"
      },
      "sources": [],
      "courseSources": []
@@ -501,34 +501,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Prevenir SQL Injection y aplicar principio de mínimo privilegio",
+     "title": "SQL Injection y mínimo privilegio",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 1,
-      "fragment": "tema-1-prevenir-sql-injection-y-aplicar-principio-de-minimo-privilegio"
+      "fragment": "tema-1-sql-injection-y-minimo-privilegio"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Backups en caliente consistentes y prueba obligatoria de restauración",
+     "title": "Backups consistentes y restauración probada",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 2,
-      "fragment": "tema-2-backups-en-caliente-consistentes-y-prueba-obligatoria-de-restauracion"
+      "fragment": "tema-2-backups-consistentes-y-restauracion-probada"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Migraciones sin tiempo de inactividad: patrón Expand & Contract",
+     "title": "Migraciones sin caída: Expand & Contract",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 3,
-      "fragment": "tema-3-migraciones-sin-tiempo-de-inactividad-patron-expand-contract"
+      "fragment": "tema-3-migraciones-sin-caida-expand-contract"
      },
      "sources": [],
      "courseSources": []
@@ -542,12 +542,12 @@
    "topicCount": 1,
    "topics": [
     {
-     "title": "Hechos y dimensiones: el esquema estrella",
+     "title": "Hechos, dimensiones y grano",
      "status": "actual",
      "current": {
       "module": "13",
       "order": 1,
-      "fragment": "tema-1-hechos-y-dimensiones-el-esquema-estrella"
+      "fragment": "tema-1-hechos-dimensiones-y-grano"
      },
      "sources": [],
      "courseSources": []
@@ -602,34 +602,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Tablero ejecutivo integral: ingresos, ticket medio y participación por categoría",
+     "title": "Tablero ejecutivo: ingresos, ticket medio y participación",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 1,
-      "fragment": "tema-1-tablero-ejecutivo-integral-ingresos-ticket-medio-y-participacion-por-categoria"
+      "fragment": "tema-1-tablero-ejecutivo-ingresos-ticket-medio-y-participacion"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Análisis de retención y recurrencia de clientes (RFM simplificado)",
+     "title": "Retención y recurrencia: RFM simplificado",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 2,
-      "fragment": "tema-2-analisis-de-retencion-y-recurrencia-de-clientes-rfm-simplificado"
+      "fragment": "tema-2-retencion-y-recurrencia-rfm-simplificado"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Auditoría final de rendimiento, integridad y cierre del proyecto SQL",
+     "title": "Auditoría final: integridad, plan y entrega",
      "status": "actual",
      "current": {
       "module": "15",
       "order": 3,
-      "fragment": "tema-3-auditoria-final-de-rendimiento-integridad-y-cierre-del-proyecto-sql"
+      "fragment": "tema-3-auditoria-final-integridad-plan-y-entrega"
      },
      "sources": [],
      "courseSources": []

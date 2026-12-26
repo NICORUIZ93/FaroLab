@@ -238,6 +238,21 @@ import { RX07_CONTEXT, RX07_HOOKS } from './codigo-vivo/react-m07-v4';
 import { RX08_QUERY, RX08_MUTACION } from './codigo-vivo/react-m08-v4';
 import { RX09_MEMO, RX09_PRUEBAS, RX09_PROYECTO } from './codigo-vivo/react-m09-v4';
 import { JLOG15_NIVELES, JLOG15_MDC, JLOG15_ARCHIVO } from './codigo-vivo/java-m15-v4';
+import { SQLX00_TABLA, SQLX00_INSERT, SQLX00_UPDATE } from './codigo-vivo/sql-m00-v4';
+import { SQLX02_NULL, SQLX02_CASE, SQLX02_FUNCIONES } from './codigo-vivo/sql-m02-v4';
+import { SQLX03_CONTEO, SQLX03_GRUPOS, SQLX03_HAVING } from './codigo-vivo/sql-m03-v4';
+import { SQLX01_PARENTESIS, SQLX01_ORDEN, SQLX01_DISTINCT } from './codigo-vivo/sql-m01-v4';
+import { SQLX05_INNER, SQLX05_LEFT, SQLX05_FANOUT } from './codigo-vivo/sql-m05-v4';
+import { SQLX04_NORMALIZAR, SQLX04_FK, SQLX04_REGLAS } from './codigo-vivo/sql-m04-v4';
+import { SQLX06_NOTIN, SQLX06_CTE, SQLX06_RECURSIVA } from './codigo-vivo/sql-m06-v4';
+import { SQLX08_PLAN, SQLX08_COMPUESTO, SQLX08_COVERING } from './codigo-vivo/sql-m08-v4';
+import { SQLX09_ACID, SQLX09_AISLAMIENTO, SQLX09_BLOQUEOS } from './codigo-vivo/sql-m09-v4';
+import { SQLX11_JSON, SQLX11_FTS, SQLX11_PART } from './codigo-vivo/sql-m11-v4';
+import { SQLX12_INYECCION, SQLX12_BACKUP, SQLX12_EXPAND } from './codigo-vivo/sql-m12-v4';
+import { SQLX13_ESTRELLA } from './codigo-vivo/sql-m13-v4';
+import { SQLX15_TABLERO, SQLX15_RFM, SQLX15_AUDITORIA } from './codigo-vivo/sql-m15-v4';
+import { SQLX10_VISTA, SQLX10_TRIGGER, SQLX10_PROC } from './codigo-vivo/sql-m10-v4';
+import { SQLX07_OVER, SQLX07_RANK, SQLX07_LAG } from './codigo-vivo/sql-m07-v4';
 import { KM19OP_CRD, KM19OP_OPERATOR, KM19OP_RBAC } from './codigo-vivo/kubernetes-m19-operators';
 import { FL00_COMPOSE, FL00_CREDENCIALES, FL00_DIAGNOSTICO, FL00_PRIMER_SERVICIO } from './codigo-vivo/cloud-m00';
 import { FL01_COMPARTIR, FL01_OBJETOS, FL01_PREFIJOS, FL01_VERSIONADO } from './codigo-vivo/cloud-m01';
@@ -1499,6 +1514,49 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km19-crd': { title: ANIMATION_TITLES['km19-crd'], component: CodigoVivoComponent, inputs: { config: KM19OP_CRD } },
   'km19-operator': { title: ANIMATION_TITLES['km19-operator'], component: CodigoVivoComponent, inputs: { config: KM19OP_OPERATOR } },
   'km19-rbac': { title: ANIMATION_TITLES['km19-rbac'], component: CodigoVivoComponent, inputs: { config: KM19OP_RBAC } },
+  'sqlx07-over': { title: ANIMATION_TITLES['sqlx07-over'], component: CodigoVivoComponent, inputs: { config: SQLX07_OVER } },
+  'sqlx07-rank': { title: ANIMATION_TITLES['sqlx07-rank'], component: CodigoVivoComponent, inputs: { config: SQLX07_RANK } },
+  'sqlx07-lag': { title: ANIMATION_TITLES['sqlx07-lag'], component: CodigoVivoComponent, inputs: { config: SQLX07_LAG } },
+  'sqlx10-vista': { title: ANIMATION_TITLES['sqlx10-vista'], component: CodigoVivoComponent, inputs: { config: SQLX10_VISTA } },
+  'sqlx10-trigger': { title: ANIMATION_TITLES['sqlx10-trigger'], component: CodigoVivoComponent, inputs: { config: SQLX10_TRIGGER } },
+  'sqlx10-proc': { title: ANIMATION_TITLES['sqlx10-proc'], component: CodigoVivoComponent, inputs: { config: SQLX10_PROC } },
+  'sqlx15-tablero': { title: ANIMATION_TITLES['sqlx15-tablero'], component: CodigoVivoComponent, inputs: { config: SQLX15_TABLERO } },
+  'sqlx15-rfm': { title: ANIMATION_TITLES['sqlx15-rfm'], component: CodigoVivoComponent, inputs: { config: SQLX15_RFM } },
+  'sqlx15-auditoria': { title: ANIMATION_TITLES['sqlx15-auditoria'], component: CodigoVivoComponent, inputs: { config: SQLX15_AUDITORIA } },
+  'sqlx13-estrella': { title: ANIMATION_TITLES['sqlx13-estrella'], component: CodigoVivoComponent, inputs: { config: SQLX13_ESTRELLA } },
+  'sqlx12-inyeccion': { title: ANIMATION_TITLES['sqlx12-inyeccion'], component: CodigoVivoComponent, inputs: { config: SQLX12_INYECCION } },
+  'sqlx12-backup': { title: ANIMATION_TITLES['sqlx12-backup'], component: CodigoVivoComponent, inputs: { config: SQLX12_BACKUP } },
+  'sqlx12-expand': { title: ANIMATION_TITLES['sqlx12-expand'], component: CodigoVivoComponent, inputs: { config: SQLX12_EXPAND } },
+  'sqlx11-json': { title: ANIMATION_TITLES['sqlx11-json'], component: CodigoVivoComponent, inputs: { config: SQLX11_JSON } },
+  'sqlx11-fts': { title: ANIMATION_TITLES['sqlx11-fts'], component: CodigoVivoComponent, inputs: { config: SQLX11_FTS } },
+  'sqlx11-part': { title: ANIMATION_TITLES['sqlx11-part'], component: CodigoVivoComponent, inputs: { config: SQLX11_PART } },
+  'sqlx09-acid': { title: ANIMATION_TITLES['sqlx09-acid'], component: CodigoVivoComponent, inputs: { config: SQLX09_ACID } },
+  'sqlx09-aislamiento': { title: ANIMATION_TITLES['sqlx09-aislamiento'], component: CodigoVivoComponent, inputs: { config: SQLX09_AISLAMIENTO } },
+  'sqlx09-bloqueos': { title: ANIMATION_TITLES['sqlx09-bloqueos'], component: CodigoVivoComponent, inputs: { config: SQLX09_BLOQUEOS } },
+  'sqlx08-plan': { title: ANIMATION_TITLES['sqlx08-plan'], component: CodigoVivoComponent, inputs: { config: SQLX08_PLAN } },
+  'sqlx08-compuesto': { title: ANIMATION_TITLES['sqlx08-compuesto'], component: CodigoVivoComponent, inputs: { config: SQLX08_COMPUESTO } },
+  'sqlx08-covering': { title: ANIMATION_TITLES['sqlx08-covering'], component: CodigoVivoComponent, inputs: { config: SQLX08_COVERING } },
+  'sqlx06-notin': { title: ANIMATION_TITLES['sqlx06-notin'], component: CodigoVivoComponent, inputs: { config: SQLX06_NOTIN } },
+  'sqlx06-cte': { title: ANIMATION_TITLES['sqlx06-cte'], component: CodigoVivoComponent, inputs: { config: SQLX06_CTE } },
+  'sqlx06-recursiva': { title: ANIMATION_TITLES['sqlx06-recursiva'], component: CodigoVivoComponent, inputs: { config: SQLX06_RECURSIVA } },
+  'sqlx04-normalizar': { title: ANIMATION_TITLES['sqlx04-normalizar'], component: CodigoVivoComponent, inputs: { config: SQLX04_NORMALIZAR } },
+  'sqlx04-fk': { title: ANIMATION_TITLES['sqlx04-fk'], component: CodigoVivoComponent, inputs: { config: SQLX04_FK } },
+  'sqlx04-reglas': { title: ANIMATION_TITLES['sqlx04-reglas'], component: CodigoVivoComponent, inputs: { config: SQLX04_REGLAS } },
+  'sqlx05-inner': { title: ANIMATION_TITLES['sqlx05-inner'], component: CodigoVivoComponent, inputs: { config: SQLX05_INNER } },
+  'sqlx05-left': { title: ANIMATION_TITLES['sqlx05-left'], component: CodigoVivoComponent, inputs: { config: SQLX05_LEFT } },
+  'sqlx05-fanout': { title: ANIMATION_TITLES['sqlx05-fanout'], component: CodigoVivoComponent, inputs: { config: SQLX05_FANOUT } },
+  'sqlx01-parentesis': { title: ANIMATION_TITLES['sqlx01-parentesis'], component: CodigoVivoComponent, inputs: { config: SQLX01_PARENTESIS } },
+  'sqlx01-orden': { title: ANIMATION_TITLES['sqlx01-orden'], component: CodigoVivoComponent, inputs: { config: SQLX01_ORDEN } },
+  'sqlx01-distinct': { title: ANIMATION_TITLES['sqlx01-distinct'], component: CodigoVivoComponent, inputs: { config: SQLX01_DISTINCT } },
+  'sqlx03-conteo': { title: ANIMATION_TITLES['sqlx03-conteo'], component: CodigoVivoComponent, inputs: { config: SQLX03_CONTEO } },
+  'sqlx03-grupos': { title: ANIMATION_TITLES['sqlx03-grupos'], component: CodigoVivoComponent, inputs: { config: SQLX03_GRUPOS } },
+  'sqlx03-having': { title: ANIMATION_TITLES['sqlx03-having'], component: CodigoVivoComponent, inputs: { config: SQLX03_HAVING } },
+  'sqlx02-null': { title: ANIMATION_TITLES['sqlx02-null'], component: CodigoVivoComponent, inputs: { config: SQLX02_NULL } },
+  'sqlx02-case': { title: ANIMATION_TITLES['sqlx02-case'], component: CodigoVivoComponent, inputs: { config: SQLX02_CASE } },
+  'sqlx02-funciones': { title: ANIMATION_TITLES['sqlx02-funciones'], component: CodigoVivoComponent, inputs: { config: SQLX02_FUNCIONES } },
+  'sqlx00-tabla': { title: ANIMATION_TITLES['sqlx00-tabla'], component: CodigoVivoComponent, inputs: { config: SQLX00_TABLA } },
+  'sqlx00-insert': { title: ANIMATION_TITLES['sqlx00-insert'], component: CodigoVivoComponent, inputs: { config: SQLX00_INSERT } },
+  'sqlx00-update': { title: ANIMATION_TITLES['sqlx00-update'], component: CodigoVivoComponent, inputs: { config: SQLX00_UPDATE } },
   'jlog15-niveles': { title: ANIMATION_TITLES['jlog15-niveles'], component: CodigoVivoComponent, inputs: { config: JLOG15_NIVELES } },
   'jlog15-mdc': { title: ANIMATION_TITLES['jlog15-mdc'], component: CodigoVivoComponent, inputs: { config: JLOG15_MDC } },
   'jlog15-archivo': { title: ANIMATION_TITLES['jlog15-archivo'], component: CodigoVivoComponent, inputs: { config: JLOG15_ARCHIVO } },

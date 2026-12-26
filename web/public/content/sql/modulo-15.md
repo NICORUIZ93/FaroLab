@@ -1,270 +1,263 @@
 # Módulo 15: Proyecto final master SQL: tablero analítico completo y auditoría de rendimiento
 
+**Objetivo:** entregar un tablero de ventas verificado, con análisis de clientes y auditoría.
+
 **Vienes de:** [Módulo 14: Replicación y alta disponibilidad en PostgreSQL](/curso/sql/14).
+
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/sql/aurora/m15 && cd ~/labs/sql/aurora/m15
+```
+
+Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la base desde cero; puedes repetirlo cuantas veces quieras.
+
+`m15/tienda.sql`
+
+```sql
+CREATE TABLE productos (
+  id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
+);
+INSERT INTO productos VALUES
+  (1,'TEC-01','Teclado','Periféricos',9000,12,10), (2,'MOU-01','Mouse','Periféricos',4000,30,NULL),
+  (3,'MON-01','Monitor','Pantallas',65000,5,0),     (4,'CAB-01','Cable HDMI','Accesorios',1500,0,NULL),
+  (5,'LAP-01','Portátil','Equipos',250000,3,5),     (6,'SOP-01','Soporte','Accesorios',3500,8,NULL);
+
+CREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, email TEXT UNIQUE, ciudad TEXT);
+INSERT INTO clientes VALUES (1,'Ana','ana@example.com','Bogotá'), (2,'Luis','luis@example.com','Medellín'),
+  (3,'Sofía','sofia@example.com','Cali'), (4,'Mateo','mateo@example.com',NULL);
+
+CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  fecha TEXT NOT NULL, estado TEXT NOT NULL);
+INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
+  (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
+
+CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
+  precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
+INSERT INTO items_pedido VALUES (1,1,1,9000), (1,2,2,4000), (2,3,1,65000), (3,5,1,250000),
+  (3,6,1,3500), (4,2,1,4000), (4,3,2,65000), (5,4,3,1500);
+```
+
+```bash
+rm -f aurora.db
+sqlite3 aurora.db < tienda.sql
+sqlite3 -box aurora.db "SELECT COUNT(*) AS productos FROM productos;"
+```
+
+```salida
+┌───────────┐
+│ productos │
+├───────────┤
+│ 6         │
+└───────────┘
+```
 
 ## Aprende construyendo
 
-### Tema 1: Tablero ejecutivo integral: ingresos, ticket medio y participación por categoría · Avanzado · 60 min
+### Tema 1: Tablero ejecutivo: ingresos, ticket medio y participación · Experto · 60 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- calcular ventas netas y unidades por categoría: Usando siempre `precio_unitario_centavos` histórico de `items_pedido`
-- añadir `% del total` con `over ()`: Sin hacer una segunda consulta separada
-- ordenar de mayor a menor facturación: Entrega el cuadro de mando listo para BI o API
+Aquí juntas todo: JOINs, CTE, agregados y ventanas en **una sola fuente de verdad**.
 
-**Problema real:** Los directivos reciben hojas de cálculo manuales distintas de cada departamento porque no existe una consulta fuente única de verdad.
+Define antes las reglas: solo pedidos `PAGADO`, precio histórico de `items_pedido` y dinero en centavos enteros.
 
-**Modelo mental:** Una buena consulta maestra calcula totales por categoría en una CTE y añade el porcentaje de participación global con `SUM(...) OVER ()` en el paso final.
+**Ticket medio** es ingresos divididos entre pedidos, no entre líneas. La participación usa `SUM(...) OVER ()`.
 
-#### Cómo funciona
+**Entrega:** vista, consulta y una comprobación de que las partes suman el total.
 
-```mermaid
-flowchart LR
-  Raw["pedidos + items_pedido + productos"] --> CTE["CTE ventas_categoria"] --> Win["% participación OVER ()"]
+#### Ejemplos
+
+```animacion
+sqlx15-tablero
 ```
 
-1. **Calcular ventas netas y unidades por categoría:** Usando siempre `precio_unitario_centavos` histórico de `items_pedido`.
-2. **Añadir `% del total` con `OVER ()`:** Sin hacer una segunda consulta separada.
-3. **Ordenar de mayor a menor facturación:** Entrega el cuadro de mando listo para BI o API.
-
-#### Conceptos clave
-- **Fuente única de verdad:** Consulta o vista canónica que evita discrepancias de cálculo entre áreas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `40_tablero_ejecutivo.sql`:
+`m15/tablero.sql`
 
 ```sql
-WITH ventas_cat AS (
-  SELECT pr.categoria,
-         SUM(i.cantidad) AS unidades,
-         SUM(i.cantidad * i.precio_unitario_centavos) AS ingresos_centavos
-  FROM items_pedido i
-  JOIN productos pr ON pr.id = i.producto_id
-  GROUP BY pr.categoria
-)
-SELECT categoria,
-       unidades,
-       ROUND(ingresos_centavos / 100.0, 2) AS ingresos_usd,
-       ROUND(100.0 * ingresos_centavos / SUM(ingresos_centavos) OVER (), 1) AS participacion_pct
-FROM ventas_cat
-ORDER BY ingresos_centavos DESC;
-```
+CREATE VIEW ventas_pagadas AS
+SELECT p.id AS pedido_id, p.cliente_id, p.fecha, pr.categoria,
+       i.cantidad, i.cantidad * i.precio_unitario_centavos AS total
+FROM pedidos p
+JOIN items_pedido i ON i.pedido_id = p.id
+JOIN productos pr   ON pr.id = i.producto_id
+WHERE p.estado = 'PAGADO';
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+WITH por_categoria AS (
+  SELECT categoria, SUM(cantidad) AS unidades, SUM(total) AS ingresos FROM ventas_pagadas GROUP BY categoria
+)
+SELECT categoria, unidades, ingresos,
+       ROUND(100.0 * ingresos / SUM(ingresos) OVER (), 1) AS pct
+FROM por_categoria ORDER BY ingresos DESC;
+
+SELECT COUNT(DISTINCT pedido_id) AS pedidos, SUM(total) AS ingresos,
+       SUM(total) / COUNT(DISTINCT pedido_id) AS ticket_medio
+FROM ventas_pagadas;
+
+SELECT CASE WHEN (SELECT SUM(total) FROM ventas_pagadas) =
+                 (SELECT SUM(i.cantidad * i.precio_unitario_centavos) FROM items_pedido i
+                  JOIN pedidos p ON p.id = i.pedido_id WHERE p.estado = 'PAGADO')
+            THEN 'cuadra' ELSE 'NO CUADRA' END AS control;
+```
 
 ```bash
-sqlite3 -header -column aurora.db < 40_tablero_ejecutivo.sql
+sqlite3 -box aurora.db < tablero.sql
 ```
 
-En una sola consulta limpia tienes unidades, dólares exactos y porcentaje de participación sumando exactamente 100 %.
-
-**Salida esperada:**
-```text
-Tecnologia (~63.6%), Bebidas (~24.2%), Hogar (~12.1%)
+```salida
+┌─────────────┬──────────┬──────────┬──────┐
+│  categoria  │ unidades │ ingresos │ pct  │
+├─────────────┼──────────┼──────────┼──────┤
+│ Equipos     │ 1        │ 250000   │ 61.8 │
+│ Pantallas   │ 2        │ 130000   │ 32.1 │
+│ Periféricos │ 4        │ 21000    │ 5.2  │
+│ Accesorios  │ 1        │ 3500     │ 0.9  │
+└─────────────┴──────────┴──────────┴──────┘
+┌─────────┬──────────┬──────────────┐
+│ pedidos │ ingresos │ ticket_medio │
+├─────────┼──────────┼──────────────┤
+│ 3       │ 404500   │ 134833       │
+└─────────┴──────────┴──────────────┘
+┌─────────┐
+│ control │
+├─────────┤
+│ cuadra  │
+└─────────┘
 ```
 
-> **Trampa común:** Multiplicar por `100` en vez de `100.0` antes de dividir: en SQLite la división entera devolvería `0` para todas las categorías.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **División por cero si no hay ventas:** Usa `NULLIF(SUM(ingresos_centavos) OVER (), 0)` para evitar fallos en tablas vacías.
+1. Ejecuta el ejemplo: el control dice `cuadra`.
+2. Añade el ticket medio por mes.
 
-#### Ejercicio verificable 1
-¿Para qué sirve `NULLIF(denominador, 0)` al calcular porcentajes en SQL?
+**Si no ves eso:** si la vista ya existe, repite el punto de partida.
 
-**Respuesta esperada:** Convierte un 0 en NULL para evitar un error de división por cero cuando no existen filas
+### Tema 2: Retención y recurrencia: RFM simplificado · Experto · 60 min
 
-</details>
+#### Explicación
 
-### Tema 2: Análisis de retención y recurrencia de clientes (RFM simplificado) · Avanzado · 60 min
+**RFM** resume a cada cliente con tres números: **Recencia** (días desde su última compra), **Frecuencia** (cuántas compras) y **Monto** (cuánto gastó).
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Parte de `clientes` con `LEFT JOIN`: quien nunca compró también es información.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- pre-agregar totales por pedido antes de unir a `clientes`: Cero riesgo de fan-out
-- clasificar con `case when`: Etiqueta cada cliente como `VIP`, `Recurrente`, `Nuevo` o `Sin compras`
-- ordenar por gasto total descendente: Lista priorizada lista para CRM
+Usa una fecha de corte fija. Con `'now'` el informe cambiaría cada día y no podrías comprobarlo.
 
-**Problema real:** Enviar el mismo correo promocional a clientes VIP, nuevos y sin compras desperdicia presupuesto.
+#### Ejemplos
 
-**Modelo mental:** Un modelo RFM (Recencia, Frecuencia, Monetario) combina `MAX(creado_en)`, `COUNT(DISTINCT p.id)` y `SUM(...)` con `CASE WHEN` para segmentar automáticamente.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Cli["clientes + pedidos + items"] --> RFM["Recencia + Frecuencia + Monetario"] --> Seg["VIP / Activo / Sin compras"]
+```animacion
+sqlx15-rfm
 ```
 
-1. **Pre-agregar totales por pedido antes de unir a `clientes`:** Cero riesgo de fan-out.
-2. **Clasificar con `CASE WHEN`:** Etiqueta cada cliente como `VIP`, `Recurrente`, `Nuevo` o `Sin compras`.
-3. **Ordenar por gasto total descendente:** Lista priorizada lista para CRM.
-
-#### Conceptos clave
-- **RFM:** Segmentación de clientes basada en Recencia (última compra), Frecuencia (cuántos pedidos) y Monetario (cuánto gastó).
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `41_segmentacion_rfm.sql`:
+`m15/rfm.sql`
 
 ```sql
-WITH pedido_total AS (
-  SELECT pedido_id, SUM(cantidad * precio_unitario_centavos) AS total_c
-  FROM items_pedido GROUP BY pedido_id
-),
-rfm AS (
+WITH resumen AS (
   SELECT c.nombre,
-         COUNT(p.id) AS frecuencia,
-         MAX(p.creado_en) AS ultima_compra,
-         COALESCE(SUM(pt.total_c), 0) AS gasto_c
-  FROM clientes c
-  LEFT JOIN pedidos p ON p.cliente_id = c.id
-  LEFT JOIN pedido_total pt ON pt.pedido_id = p.id
+         CAST(julianday('2026-03-01') - julianday(MAX(v.fecha)) AS INTEGER) AS recencia_dias,
+         COUNT(DISTINCT v.pedido_id) AS frecuencia,
+         COALESCE(SUM(v.total), 0)   AS monto
+  FROM clientes c LEFT JOIN ventas_pagadas v ON v.cliente_id = c.id
   GROUP BY c.id, c.nombre
 )
-SELECT nombre, frecuencia, COALESCE(ultima_compra, 'N/A') AS ultima_compra,
-       ROUND(gasto_c / 100.0, 2) AS gasto_usd,
-       CASE
-         WHEN frecuencia = 0 THEN 'Sin compras'
-         WHEN gasto_c >= 10000 THEN 'VIP'
-         ELSE 'Activo'
-       END AS segmento
-FROM rfm
-ORDER BY gasto_c DESC;
+SELECT *,
+       CASE WHEN frecuencia = 0 THEN 'sin compras'
+            WHEN frecuencia > 1 THEN 'recurrente'
+            ELSE 'una compra' END AS segmento
+FROM resumen ORDER BY monto DESC, nombre;
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 41_segmentacion_rfm.sql
+sqlite3 -box aurora.db < rfm.sql
 ```
 
-Verás a Ana López como `VIP`, a Luis Pérez y Sofía Ruiz como `Activo` (gracias a la compra atómica de Sofía del Módulo 9).
-
-**Salida esperada:**
-```text
-Ana Lopez (VIP) | Luis Perez (Activo) | Sofia Ruiz (Activo)
+```salida
+┌────────┬───────────────┬────────────┬────────┬─────────────┐
+│ nombre │ recencia_dias │ frecuencia │ monto  │  segmento   │
+├────────┼───────────────┼────────────┼────────┼─────────────┤
+│ Ana    │ 26            │ 2          │ 270500 │ recurrente  │
+│ Sofía  │ 19            │ 1          │ 134000 │ una compra  │
+│ Luis   │               │ 0          │ 0      │ sin compras │
+│ Mateo  │               │ 0          │ 0      │ sin compras │
+└────────┴───────────────┴────────────┴────────┴─────────────┘
 ```
 
-> **Trampa común:** Olvidar `LEFT JOIN` y perder del reporte justamente a los clientes que todavía no compran.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **¿Puedo añadir `NTILE(4)`?** Sí: `NTILE(4) OVER (ORDER BY gasto_c DESC)` divide automáticamente tus clientes en 4 cuartiles.
+1. Ejecuta el ejemplo: hay 4 clientes, también los que no compraron.
+2. Cambia `LEFT JOIN` por `JOIN` y mira quién desaparece.
 
-#### Ejercicio verificable 2
-¿Qué mide cada letra de la segmentación analítica `RFM`?
+**Si no ves eso:** este tema usa la vista `ventas_pagadas` del tema 1.
 
-**Respuesta esperada:** Recencia (cuándo compró por última vez), Frecuencia (cuántas veces compró) y Monetario (cuánto dinero gastó)
+### Tema 3: Auditoría final: integridad, plan y entrega · Experto · 60 min
 
-</details>
+#### Explicación
 
-### Tema 3: Auditoría final de rendimiento, integridad y cierre del proyecto SQL · Avanzado · 60 min
+Antes de entregar, demuestra tres cosas: los datos son **íntegros**, las consultas usan **índices** y alguien más puede repetirlo.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+`PRAGMA integrity_check` revisa el archivo y `foreign_key_check` busca filas huérfanas. Con `EXPLAIN QUERY PLAN` mides antes y después de indexar.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- ejecutar `analyze;` sobre `aurora.db`: Actualiza las estadísticas internas del optimizador
-- comprobar integridad física y referencial: Cero corrupción y cero filas huérfanas
-- verificar que tu backup `backup_aurora.db` existe y pasa verificación: Cierre completo de cero a master
+**Entrega del proyecto:** los archivos `.sql`, sus salidas y un README que diga cómo reproducirlo.
 
-**Problema real:** Un sistema llega a producción con estadísticas vacías y el planificador elige un plan de ejecución malo.
+#### Ejemplos
 
-**Modelo mental:** `ANALYZE` recopila la distribución real de tus datos para que el optimizador elija siempre el mejor índice disponible.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  An["ANALYZE"] --> Int["PRAGMA integrity_check"] --> Plan["EXPLAIN QUERY PLAN"] --> Done["aurora.db lista para producción"]
+```animacion
+sqlx15-auditoria
 ```
 
-1. **Ejecutar `ANALYZE;` sobre `aurora.db`:** Actualiza las estadísticas internas del optimizador.
-2. **Comprobar integridad física y referencial:** Cero corrupción y cero filas huérfanas.
-3. **Verificar que tu backup `backup_aurora.db` existe y pasa verificación:** Cierre completo de cero a master.
-
-#### Conceptos clave
-- **`ANALYZE`:** Comando SQL que actualiza las estadísticas de distribución de filas e índices usadas por el planificador de consultas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `42_auditoria_final.sql`:
+`m15/auditoria.sql`
 
 ```sql
-ANALYZE;
+PRAGMA foreign_key_check;          -- sin salida: no hay filas huérfanas
 PRAGMA integrity_check;
-PRAGMA foreign_key_check;
-SELECT 'tablas' AS tipo, COUNT(*) AS total FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'
-UNION ALL
-SELECT 'vistas', COUNT(*) FROM sqlite_master WHERE type='view'
-UNION ALL
-SELECT 'indices', COUNT(*) FROM sqlite_master WHERE type='index' AND name NOT LIKE 'sqlite_%'
-UNION ALL
-SELECT 'triggers', COUNT(*) FROM sqlite_master WHERE type='trigger';
-```
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+EXPLAIN QUERY PLAN SELECT id FROM pedidos WHERE cliente_id = 1 AND estado = 'PAGADO';
+CREATE INDEX ix_pedidos_cliente ON pedidos (cliente_id, estado);
+EXPLAIN QUERY PLAN SELECT id FROM pedidos WHERE cliente_id = 1 AND estado = 'PAGADO';
+```
 
 ```bash
-sqlite3 -header -column aurora.db < 42_auditoria_final.sql
+sqlite3 -box aurora.db < auditoria.sql
 ```
 
-Confirmas de un vistazo todo el sistema SQL profesional que construiste desde cero en `~/labs/sql/tienda-aurora/aurora.db`.
-
-**Salida esperada:**
-```text
-ok + resumen con todas tus tablas, vistas, índices y triggers activos
+```salida
+┌─────────────────┐
+│ integrity_check │
+├─────────────────┤
+│ ok              │
+└─────────────────┘
+QUERY PLAN
+`--SCAN pedidos
+QUERY PLAN
+`--SEARCH pedidos USING COVERING INDEX ix_pedidos_cliente (cliente_id=? AND estado=?)
 ```
 
-**Trampa común:** Dejar tablas sin `ANALYZE` tras cargas masivas iniciales de millones de filas.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **¿Qué curso complementa directamente a SQL?** Puedes conectar esta base de datos a un backend en [Spring Boot](/curso/spring-boot/0) o desplegar PostgreSQL en contenedores con [Docker](/curso/docker/0).
+1. Ejecuta el ejemplo y compara los dos planes.
+2. Desde una carpeta nueva, sigue tu README: debes obtener las mismas cifras.
 
-#### Ejercicio verificable 3
-¿Qué tarea realiza el comando `ANALYZE` para ayudar al motor de base de datos a elegir mejores planes de ejecución?
+**Si no ves eso:** `integrity_check` distinto de `ok` indica un archivo dañado: restaura el backup.
 
-**Respuesta esperada:** Recopila y actualiza estadísticas de distribución de datos e índices para el optimizador de consultas
-
-</details>
-
-#### Detecta el error
-Alguien ejecuta `UPDATE usuarios SET activo = false;` olvidando la cláusula `WHERE` fuera de una transacción. ¿Qué práctica de seguridad previa (`BEGIN; SELECT ...;`) evita el desastre?
-
-## Práctica rápida
-
-Comprueba lo esencial de este capítulo:
+## Autoevaluación del capítulo
 
 ```practica
-id: sql15-groupby
-pregunta: ¿Qué cláusula agrupa filas para aplicar funciones de agregación (SUM, COUNT, AVG)?
-opciones:
-- ORDER BY
-- [x] GROUP BY
-- WHERE
-- HAVING
-pista: Va antes de HAVING y después de WHERE.
-paso: WHERE filtra filas y ORDER BY ordena, no agrupan.
-paso: GROUP BY agrupa filas con el mismo valor para agregarlas.
+id: sql15-ticket
+pregunta: El ticket medio divide los ingresos entre el número de ...
+texto: pedidos
+paso: No entre líneas de pedido.
+paso: Respuesta: pedidos.
 ```
+
+```practica
+id: sql15-left
+pregunta: ¿Qué JOIN conserva a los clientes sin compras? Responde con dos palabras.
+texto: LEFT JOIN
+paso: INNER JOIN los elimina.
+paso: Respuesta: LEFT JOIN.
+```
+
+## Qué sigue
+
+Has terminado SQL. Sigue con la [ruta de cursos](/curso/sql/0) y aplica este tablero a tus propios datos.

@@ -1,298 +1,230 @@
 # Módulo 0: Qué es una base de datos, tablas y tus primeros datos en SQLite
 
-> **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
-> - **Qué NO cubre (Fuente Única de Verdad):** **Es dueño único de SQL y modelado relacional.**
+**Objetivo:** crear tu primera base de datos, meter filas, leerlas y cambiarlas sin accidentes.
 
 **Sigues con:** [Módulo 1: Filtrar, ordenar y paginar resultados: WHERE, ORDER BY y LIMIT](/curso/sql/1).
 
-## Cómo empezar aquí
+## Punto de partida
 
-¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#sql)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+**Instala SQLite desde cero**
 
-Este curso usa **SQL**. Escribes las consultas en archivos `.sql` desde un editor como VS Code y las ejecutas en un cliente como **DB Browser for SQLite** o con `sqlite3` en la terminal. Lo que debes instalar está más abajo en este módulo.
+| Sistema | Cómo |
+|---|---|
+| Windows 10/11 | En PowerShell: `winget install -e --id SQLite.SQLite` |
+| macOS | Ya viene instalado; para la versión nueva, `brew install sqlite` |
+| Linux (Ubuntu/Debian) | `sudo apt update && sudo apt install -y sqlite3` |
+
+Comprueba con `sqlite3 --version`. Si dice que no encuentra el comando, cierra la terminal y abre otra. Necesitas la versión 3.37 o posterior. ¿Nunca has programado? Lee antes [Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#sql).
+
+```bash
+mkdir -p ~/labs/sql/aurora/m00 && cd ~/labs/sql/aurora/m00
+```
 
 ## Aprende construyendo
 
-### Tema 1: Qué es una tabla, una fila y una columna (tu primera libreta digital) · Básico · 35 min
+### Tema 1: Qué es una tabla, una fila y una columna · Fundamentos · 35 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- crear el archivo `01_crear_productos.sql`: Guardar tus comandos en archivos `.sql` te permite repetirlos sin errores
-- definir `primary key` y `not null`: Impide filas sin nombre o códigos repetidos
-- ejecutar `sqlite3 aurora.db < 01_crear_productos.sql`: Crea de verdad el archivo `aurora.db` dentro de `~/labs/sql/tienda-aurora`
+Una **base de datos** guarda información ordenada para buscarla y cambiarla sin perderla. **SQLite** la guarda entera en un archivo.
 
-**Problema real:** Guardar pedidos en archivos de texto sueltos hace imposible buscar rápido qué productos cuestan menos de 20 dólares o evitar repetir el mismo código.
+Una **tabla** se parece a una hoja: cada **columna** es un dato (nombre, precio) y cada **fila** es un registro (un producto).
 
-#### Cómo funciona
+A diferencia de una hoja, la tabla tiene **reglas**: el tipo de cada columna y restricciones como `NOT NULL` (obligatorio), `UNIQUE` (sin repetidos) y `PRIMARY KEY` (identifica la fila).
 
-```mermaid
-flowchart LR
-  DB["aurora.db (archivador)"] --> T["Tabla productos"]
-  T --> C["Columnas: id, sku, nombre, precio_centavos, stock"]
+El dinero se guarda en **centavos** enteros, así no hay errores de decimales.
+
+#### Ejemplos
+
+```animacion
+sqlx00-tabla
 ```
 
-1. **Crear el archivo `01_crear_productos.sql`:** Guardar tus comandos en archivos `.sql` te permite repetirlos sin errores.
-2. **Definir `PRIMARY KEY` y `NOT NULL`:** Impide filas sin nombre o códigos repetidos.
-3. **Ejecutar `sqlite3 aurora.db < 01_crear_productos.sql`:** Crea de verdad el archivo `aurora.db` dentro de `~/labs/sql/tienda-aurora`.
+**Ejemplo 1 · Tu primera tabla**. El bloque siguiente la crea en `aurora.db` y lista sus columnas.
 
-#### Conceptos clave
-- **Tabla SQL:** Estructura de filas y columnas con reglas claras de qué dato entra en cada columna.
-- **`PRIMARY KEY`:** Identificador único de cada fila (como el número de documento de una persona).
-
-#### Instalación del ambiente desde cero (Windows, macOS y Linux)
-
-No damos por instalada ninguna herramienta en tu equipo. Instala **SQLite 3 (cero servidores para arrancar) y Docker para PostgreSQL** según tu sistema operativo:
-
-| Sistema Operativo | Comando oficial de instalación |
-|---|---|
-| **Windows 11/10** (PowerShell) | `winget install -e --id SQLite.SQLite Docker.DockerDesktop` |
-| **macOS** (Terminal + Homebrew) | `brew install sqlite && brew install --cask docker` |
-| **Linux** (Ubuntu / Debian) | `sudo apt update && sudo apt install -y sqlite3 docker.io` |
-
-**Verificación rápida en tu terminal:**
-```bash
-sqlite3 --version
-```
-
-**Si la terminal dice "comando no encontrado" (`PATH`):** cierra y abre una terminal nueva tras instalar; en Windows verifica *Variables de entorno → Path*, y en macOS Apple Silicon comprueba que `/opt/homebrew/bin` esté cargado en `~/.zshrc`.
-
-#### Vista previa visual: Consulta relacional `SELECT` + `WHERE` sobre tablas reales
-
-Partimos de la tabla `pedidos`:
-
-| id | cliente | estado | total |
-|----|---------|--------|-------|
-| 1 | Ana | PAGADO | 145 |
-| 2 | Luis | PENDIENTE | 60 |
-| 3 | Sofía | PAGADO | 220 |
-| 4 | Mateo | CANCELADO | 95 |
-
-`SELECT * FROM pedidos;` devuelve las cuatro filas. Al añadir un `WHERE`, el motor solo deja pasar las que cumplen la condición:
+`m00/crear.sql`
 
 ```sql
-SELECT * FROM pedidos WHERE total > 100;
-```
-
-| id | cliente | estado | total |
-|----|---------|--------|-------|
-| 1 | Ana | PAGADO | 145 |
-| 3 | Sofía | PAGADO | 220 |
-
-```sql
-SELECT * FROM pedidos WHERE estado = 'PAGADO';
-```
-
-| id | cliente | estado | total |
-|----|---------|--------|-------|
-| 1 | Ana | PAGADO | 145 |
-| 3 | Sofía | PAGADO | 220 |
-
-[Laboratorio visual interactivo: SQL JOINs en vivo + Índice B-Tree vs Seq Scan](/visuals/temas/sql/joins-e-indices.html)
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-**Paso 1 — Crea la carpeta del proyecto** (solo la primera vez):
-
-```bash
-mkdir -p ~/labs/sql/tienda-aurora && cd ~/labs/sql/tienda-aurora
-```
-
-**Nombres que aparecen aquí por primera vez:**
-
-- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
-
-**Paso 2 — Crea el archivo `01_crear_productos.sql`** dentro de `~/labs/sql/tienda-aurora`:
-
-```sql
-CREATE TABLE IF NOT EXISTS productos (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  sku TEXT NOT NULL UNIQUE,
-  nombre TEXT NOT NULL,
-  categoria TEXT NOT NULL,
+CREATE TABLE productos (
+  id              INTEGER PRIMARY KEY,
+  sku             TEXT    NOT NULL UNIQUE,
+  nombre          TEXT    NOT NULL,
   precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0),
-  stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0)
-);
-```
+  stock           INTEGER NOT NULL DEFAULT 0
+) STRICT;                       -- STRICT: rechaza tipos equivocados
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+SELECT name AS columna, type AS tipo, "notnull" AS obligatoria FROM pragma_table_info('productos');
+```
 
 ```bash
-sqlite3 aurora.db < 01_crear_productos.sql && sqlite3 aurora.db ".tables"
+sqlite3 -box aurora.db < crear.sql
 ```
 
-Acabas de crear `aurora.db` y la tabla `productos`. Todos los módulos siguientes trabajarán sobre esta misma base de datos `aurora.db`.
-
-**Salida esperada:**
-```text
-productos
+```salida
+┌─────────────────┬─────────┬─────────────┐
+│     columna     │  tipo   │ obligatoria │
+├─────────────────┼─────────┼─────────────┤
+│ id              │ INTEGER │ 0           │
+│ sku             │ TEXT    │ 1           │
+│ nombre          │ TEXT    │ 1           │
+│ precio_centavos │ INTEGER │ 1           │
+│ stock           │ INTEGER │ 1           │
+└─────────────────┴─────────┴─────────────┘
 ```
 
-> **Trampa común:** Usar `REAL`/`FLOAT` para precios de dinero: los decimales binarios redondean mal; guardar centavos como `INTEGER` (ej. `1490` = `$14.90`) es exacto siempre.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **`sqlite3: command not found`:** Instala SQLite (`brew install sqlite` en macOS, `sudo apt install sqlite3` en Ubuntu o desde sqlite.org en Windows).
+1. Ejecuta el ejemplo: salen cinco columnas.
+2. **Rompe y comprueba · 2 min:** ejecútalo otra vez. SQLite responde que la tabla `productos` ya existe.
 
-#### Ejercicio verificable 1
-¿Qué restricción SQL garantiza que dos productos no puedan repetir el mismo `sku`?
+**Si no ves eso:** revisa que cada instrucción termine en `;`.
 
-**Respuesta esperada:** UNIQUE
+### Tema 2: Insertar y leer con SELECT · Fundamentos · 40 min
 
-</details>
+#### Explicación
 
-### Tema 2: Insertar tus primeros productos y leerlos con SELECT · Básico · 40 min
+`INSERT INTO` añade filas. Nombra las columnas: así el orden queda claro y las que tienen valor por defecto se pueden omitir.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+`SELECT columnas FROM tabla` las lee. `*` trae todas; en programas conviene nombrarlas.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- usar `insert or ignore` para poder re-ejecutar el script: Así nunca falla por clave duplicada si lo corres dos veces
-- nombrar columnas explícitamente en `select`: Es más claro y rápido que `SELECT *`
-- formatear la salida con `-header -column`: Hace que la terminal muestre una tabla ordenada y fácil de leer
+El texto va entre comillas **simples**. Las reglas de la tabla rechazan los datos malos.
 
-**Problema real:** Muchos principiantes usan `SELECT *` para todo y olvidan cómo elegir exactamente qué columnas mostrar.
+#### Ejemplos
 
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Ins["INSERT INTO productos"] --> DB["aurora.db"]
-  DB --> Sel["SELECT sku, nombre, precio_centavos"]
+```animacion
+sqlx00-insert
 ```
 
-1. **Usar `INSERT OR IGNORE` para poder re-ejecutar el script:** Así nunca falla por clave duplicada si lo corres dos veces.
-2. **Nombrar columnas explícitamente en `SELECT`:** Es más claro y rápido que `SELECT *`.
-3. **Formatear la salida con `-header -column`:** Hace que la terminal muestre una tabla ordenada y fácil de leer.
-
-#### Conceptos clave
-- **`INSERT INTO`:** Comando SQL para agregar una o más filas nuevas a una tabla.
-- **`SELECT`:** Comando SQL para consultar y proyectar columnas desde una o más tablas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `02_insertar_y_leer.sql`:
+`m00/insertar.sql`
 
 ```sql
-INSERT OR IGNORE INTO productos (sku, nombre, categoria, precio_centavos, stock) VALUES
-  ('CAF-001', 'Cafe Origen 250g', 'Bebidas', 1490, 40),
-  ('TAZ-002', 'Taza Ceramica', 'Hogar', 2990, 15),
-  ('TEC-003', 'Teclado Mecanico', 'Tecnologia', 8990, 8),
-  ('RAT-004', 'Raton Inalambrico', 'Tecnologia', 3450, 22),
-  ('MON-005', 'Monitor 27 pulgadas', 'Tecnologia', 29900, 0);
+INSERT INTO productos (sku, nombre, precio_centavos, stock) VALUES
+  ('TEC-01', 'Teclado', 9000, 12),
+  ('MOU-01', 'Mouse',   4000, 30);
+INSERT INTO productos (sku, nombre, precio_centavos) VALUES ('MON-01', 'Monitor', 65000);
 
-SELECT sku, nombre, precio_centavos, stock FROM productos;
+SELECT sku, nombre, precio_centavos / 100.0 AS precio, stock FROM productos;
+
+INSERT INTO productos (sku, nombre, precio_centavos) VALUES ('TEC-01', 'Otro', 1);        -- repetido
+INSERT INTO productos (sku, nombre, precio_centavos) VALUES ('CAB-01', 'Cable', -5);      -- negativo
+SELECT COUNT(*) AS filas FROM productos;
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 02_insertar_y_leer.sql
+sqlite3 -box aurora.db < insertar.sql
 ```
 
-Ahora tu base de datos `aurora.db` ya tiene 5 productos reales que usaremos y ampliaremos durante todo el curso.
-
-**Salida esperada:**
-```text
-sku      nombre               precio_centavos  stock
-CAF-001  Cafe Origen 250g     1490             40
-...
+```salida
+┌────────┬─────────┬────────┬───────┐
+│  sku   │ nombre  │ precio │ stock │
+├────────┼─────────┼────────┼───────┤
+│ TEC-01 │ Teclado │ 90.0   │ 12    │
+│ MOU-01 │ Mouse   │ 40.0   │ 30    │
+│ MON-01 │ Monitor │ 650.0  │ 0     │
+└────────┴─────────┴────────┴───────┘
+Runtime error near line 8: UNIQUE constraint failed: productos.sku (19)
+Runtime error near line 9: CHECK constraint failed: precio_centavos >= 0 (19)
+┌───────┐
+│ filas │
+├───────┤
+│ 3     │
+└───────┘
 ```
 
-> **Trampa común:** Olvidar listar las columnas en `INSERT INTO productos VALUES (...)`: si mañana añades una columna nueva a la tabla, el script se rompe.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **No salen encabezados en SQLite:** Añade `-header -column` al llamar a `sqlite3`.
+1. Ejecuta el ejemplo: dos errores y siguen siendo 3 filas. El Monitor tiene stock 0 por el `DEFAULT`.
+2. Añade un producto propio y vuelve a listar.
 
-#### Ejercicio verificable 2
-¿Por qué conviene escribir los nombres de columnas explícitos en `SELECT` en lugar de usar siempre `SELECT *`?
+**Si no ves eso:** ejecuta antes el ejemplo del tema 1, que crea la tabla.
 
-**Respuesta esperada:** Porque devuelve solo los datos necesarios, evita romper el código si cambia la tabla y reduce tráfico y memoria
+### Tema 3: Actualizar y borrar con cuidado · Fundamentos · 45 min
 
-</details>
+#### Explicación
 
-### Tema 3: Actualizar y borrar filas con cuidado usando UPDATE y DELETE · Básico · 40 min
+`UPDATE ... SET ... WHERE` cambia filas y `DELETE FROM ... WHERE` las borra.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Sin `WHERE` afectan a **toda la tabla**, sin preguntar.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- probar el filtro primero con `select`: Confirmas que coincide exactamente con 1 fila
-- ejecutar `update ... set ... where ...`: Repone 5 unidades de stock del monitor
-- comprobar el resultado final: Verificas el nuevo stock en `aurora.db`
+Hábito que salva: primero un `SELECT` con el mismo `WHERE` para ver qué tocarás, luego el cambio dentro de `BEGIN` y, si el número no es el esperado, `ROLLBACK`.
 
-**Problema real:** Un descuido sin cláusula `WHERE` (`DELETE FROM productos;` o `UPDATE productos SET stock = 0;`) borra o sobrescribe TODA la tabla en milisegundos.
+#### Ejemplos
 
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Check["1. SELECT ... WHERE sku='MON-005'"] --> Upd["2. UPDATE ... WHERE sku='MON-005'"]
+```animacion
+sqlx00-update
 ```
 
-1. **Probar el filtro primero con `SELECT`:** Confirmas que coincide exactamente con 1 fila.
-2. **Ejecutar `UPDATE ... SET ... WHERE ...`:** Repone 5 unidades de stock del monitor.
-3. **Comprobar el resultado final:** Verificas el nuevo stock en `aurora.db`.
-
-#### Conceptos clave
-- **`UPDATE` / `DELETE`:** Sentencias DML para modificar o eliminar filas existentes que cumplan el `WHERE`.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `03_actualizar_stock.sql`:
+`m00/cambiar.sql`
 
 ```sql
-UPDATE productos
-SET stock = stock + 5
-WHERE sku = 'MON-005';
+UPDATE productos SET stock = stock - 1 WHERE sku = 'TEC-01';
+SELECT changes() AS filas_cambiadas;
 
-SELECT sku, nombre, stock FROM productos WHERE sku = 'MON-005';
+BEGIN;
+DELETE FROM productos;                                   -- olvidaste el WHERE
+SELECT COUNT(*) AS dentro_de_la_transaccion FROM productos;
+ROLLBACK;                                                -- deshacer
+SELECT COUNT(*) AS despues_del_rollback FROM productos;
+
+DELETE FROM productos WHERE sku = 'MON-01';
+SELECT sku, stock FROM productos;
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 03_actualizar_stock.sql
+sqlite3 -box aurora.db < cambiar.sql
 ```
 
-Nota `stock = stock + 5`: lee el valor actual y le suma 5 de forma relativa en vez de sobrescribirlo con un número fijo.
-
-**Salida esperada:**
-```text
-sku      nombre               stock
-MON-005  Monitor 27 pulgadas  5
+```salida
+┌─────────────────┐
+│ filas_cambiadas │
+├─────────────────┤
+│ 1               │
+└─────────────────┘
+┌──────────────────────────┐
+│ dentro_de_la_transaccion │
+├──────────────────────────┤
+│ 0                        │
+└──────────────────────────┘
+┌──────────────────────┐
+│ despues_del_rollback │
+├──────────────────────┤
+│ 3                    │
+└──────────────────────┘
+┌────────┬───────┐
+│  sku   │ stock │
+├────────┼───────┤
+│ TEC-01 │ 11    │
+│ MOU-01 │ 30    │
+└────────┴───────┘
 ```
 
-**Trampa común:** Ejecutar `UPDATE` o `DELETE` sin `WHERE`: modifica o borra todas las filas de la tabla sin pedir confirmación.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Modifiqué todas las filas por accidente en práctica:** En producción usarás transacciones (`BEGIN; ... ROLLBACK;`), que aprenderás en el Módulo 9.
+1. Ejecuta el ejemplo y sigue los números: 0 dentro de la transacción y 3 después.
+2. **Rompe y comprueba · 2 min:** quita `BEGIN;` y `ROLLBACK;`. La tabla queda vacía. Recrea la base borrando `aurora.db` y repitiendo los temas.
 
-#### Ejercicio verificable 3
-¿Qué hábito simple evita borrar o sobrescribir accidentalmente toda una tabla con `DELETE` o `UPDATE`?
+**Si no ves eso:** `changes()` cuenta las filas de la última escritura.
 
-**Respuesta esperada:** Probar primero un SELECT con la misma cláusula WHERE para verificar exactamente qué filas coinciden
+## Autoevaluación del capítulo
 
-</details>
+```practica
+id: sql0-unique
+pregunta: ¿Qué restricción impide dos productos con el mismo sku?
+texto: UNIQUE
+paso: Es una regla sobre los valores repetidos.
+paso: Se llama UNIQUE.
+```
 
-#### Detecta el error
-Una consulta filtra `WHERE fecha_baja = NULL` y devuelve 0 filas aunque hay decenas de registros sin fecha de baja. ¿Por qué `= NULL` siempre evalúa a `UNKNOWN` frente a `IS NULL`?
+```practica
+id: sql0-where
+pregunta: ¿A cuántas filas afecta un DELETE sin WHERE?
+texto: todas
+paso: No hay condición que filtre.
+paso: Respuesta: todas.
+```
 
+## Qué sigue
+
+En el [módulo 1](/curso/sql/1) eliges qué filas quieres ver y en qué orden.
+
+**Para ir más allá:** [Documentación de SQLite](https://www.sqlite.org/lang.html)

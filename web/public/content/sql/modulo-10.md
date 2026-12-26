@@ -1,271 +1,272 @@
 # Módulo 10: Vistas (VIEW), Triggers de auditoría y funciones/procedimientos
 
+**Objetivo:** guardar en la base consultas, auditoría y operaciones que protegen los datos.
+
 **Vienes de:** [Módulo 9: Transacciones ACID, concurrencia, niveles de aislamiento y deadlocks](/curso/sql/9).
 
 **Sigues con:** [Módulo 11: Datos semiestructurados (JSON/JSONB), búsqueda de texto completo (FTS5) y particionamiento](/curso/sql/11).
 
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/sql/aurora/m10 && cd ~/labs/sql/aurora/m10
+```
+
+Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la base desde cero; puedes repetirlo cuantas veces quieras.
+
+`m10/tienda.sql`
+
+```sql
+CREATE TABLE productos (
+  id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
+);
+INSERT INTO productos VALUES
+  (1,'TEC-01','Teclado','Periféricos',9000,12,10), (2,'MOU-01','Mouse','Periféricos',4000,30,NULL),
+  (3,'MON-01','Monitor','Pantallas',65000,5,0),     (4,'CAB-01','Cable HDMI','Accesorios',1500,0,NULL),
+  (5,'LAP-01','Portátil','Equipos',250000,3,5),     (6,'SOP-01','Soporte','Accesorios',3500,8,NULL);
+
+CREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, email TEXT UNIQUE, ciudad TEXT);
+INSERT INTO clientes VALUES (1,'Ana','ana@example.com','Bogotá'), (2,'Luis','luis@example.com','Medellín'),
+  (3,'Sofía','sofia@example.com','Cali'), (4,'Mateo','mateo@example.com',NULL);
+
+CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  fecha TEXT NOT NULL, estado TEXT NOT NULL);
+INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
+  (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
+
+CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
+  precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
+INSERT INTO items_pedido VALUES (1,1,1,9000), (1,2,2,4000), (2,3,1,65000), (3,5,1,250000),
+  (3,6,1,3500), (4,2,1,4000), (4,3,2,65000), (5,4,3,1500);
+```
+
+```bash
+rm -f aurora.db
+sqlite3 aurora.db < tienda.sql
+sqlite3 -box aurora.db "SELECT COUNT(*) AS productos FROM productos;"
+```
+
+```salida
+┌───────────┐
+│ productos │
+├───────────┤
+│ 6         │
+└───────────┘
+```
+
 ## Aprende construyendo
 
-### Tema 1: Vistas (VIEW): simplificar consultas repetitivas y proteger columnas sensibles · Intermedio · 45 min
+### Tema 1: Vistas: consultas con nombre y columnas protegidas · Experto · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- crear `v_resumen_pedidos` sobre `aurora.db`: Unifica cliente, fecha, estado y total en dólares
-- consultar la vista como cualquier tabla normal: Permite aplicar `WHERE`, `ORDER BY` y `LIMIT` encima
-- conocer vistas materializadas en postgresql: Guardan el resultado precalculado en disco para dashboards masivos (`REFRESH MATERIALIZED VIEW`)
+Una **vista** es una consulta guardada con nombre. No copia datos: cada vez que la lees se ejecuta la consulta.
 
-**Problema real:** Cambias una columna interna y tienes que perseguir 15 consultas copiadas por todo el proyecto.
+Sirve para no repetir un JOIN largo y para mostrar solo las columnas permitidas.
 
-**Modelo mental:** Una **Vista** es una consulta guardada que se comporta como una tabla virtual: siempre muestra datos en vivo y puede ocultar columnas privadas (como contraseñas o emails).
+SQLite no tiene usuarios ni permisos. En PostgreSQL das `GRANT SELECT` sobre la vista y no sobre la tabla.
 
-#### Cómo funciona
+#### Ejemplos
 
-```mermaid
-flowchart LR
-  Tab["pedidos + clientes + items_pedido"] --> V["VIEW v_resumen_pedidos"] --> Rep["SELECT * FROM v_resumen_pedidos"]
+```animacion
+sqlx10-vista
 ```
 
-1. **Crear `v_resumen_pedidos` sobre `aurora.db`:** Unifica cliente, fecha, estado y total en dólares.
-2. **Consultar la vista como cualquier tabla normal:** Permite aplicar `WHERE`, `ORDER BY` y `LIMIT` encima.
-3. **Conocer Vistas Materializadas en PostgreSQL:** Guardan el resultado precalculado en disco para dashboards masivos (`REFRESH MATERIALIZED VIEW`).
-
-#### Conceptos clave
-- **`VIEW`:** Consulta almacenada bajo un nombre que actúa como tabla virtual siempre actualizada.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `31_vista_resumen.sql`:
+`m10/vista.sql`
 
 ```sql
-CREATE VIEW IF NOT EXISTS v_resumen_pedidos AS
-SELECT p.id AS pedido_id,
-       c.nombre AS cliente,
-       p.estado,
-       p.creado_en,
-       ROUND(SUM(i.cantidad * i.precio_unitario_centavos) / 100.0, 2) AS total_usd
-FROM pedidos p
-JOIN clientes c ON c.id = p.cliente_id
-JOIN items_pedido i ON i.pedido_id = p.id
-GROUP BY p.id, c.nombre, p.estado, p.creado_en;
+CREATE VIEW catalogo AS
+SELECT sku, nombre, precio_centavos / 100.0 AS precio,
+       CASE WHEN stock > 0 THEN 'disponible' ELSE 'agotado' END AS estado
+FROM productos;
 
-SELECT * FROM v_resumen_pedidos ORDER BY pedido_id;
+SELECT * FROM catalogo ORDER BY sku;
+UPDATE productos SET stock = 0 WHERE sku = 'TEC-01';
+SELECT sku, estado FROM catalogo WHERE sku = 'TEC-01';
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 31_vista_resumen.sql
+sqlite3 -box aurora.db < vista.sql
 ```
 
-Cualquier reporte o analista ahora consulta `v_resumen_pedidos` en una línea sin volver a escribir 3 `JOIN`s.
-
-**Salida esperada:**
-```text
-4 pedidos listados con cliente, estado, fecha y total_usd exacto
+```salida
+┌────────┬────────────┬────────┬────────────┐
+│  sku   │   nombre   │ precio │   estado   │
+├────────┼────────────┼────────┼────────────┤
+│ CAB-01 │ Cable HDMI │ 15.0   │ agotado    │
+│ LAP-01 │ Portátil   │ 2500.0 │ disponible │
+│ MON-01 │ Monitor    │ 650.0  │ disponible │
+│ MOU-01 │ Mouse      │ 40.0   │ disponible │
+│ SOP-01 │ Soporte    │ 35.0   │ disponible │
+│ TEC-01 │ Teclado    │ 90.0   │ disponible │
+└────────┴────────────┴────────┴────────────┘
+┌────────┬─────────┐
+│  sku   │ estado  │
+├────────┼─────────┤
+│ TEC-01 │ agotado │
+└────────┴─────────┘
 ```
 
-> **Trampa común:** Anidar vistas encima de vistas encima de vistas (4 niveles): oculta joins redundantes y vuelve imposible depurar el rendimiento.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Para modificar una vista:** Usa `DROP VIEW IF EXISTS v_resumen_pedidos; CREATE VIEW ...` (o `CREATE OR REPLACE VIEW` en PostgreSQL).
+1. Ejecuta el ejemplo: la vista refleja el cambio de stock al instante.
+2. Intenta `UPDATE catalogo SET precio = 1;`. SQLite responde que no puede modificar una vista.
 
-#### Ejercicio verificable 1
-¿Qué diferencia existe entre una `VIEW` normal y una `MATERIALIZED VIEW` (en PostgreSQL)?
+**Si no ves eso:** si la vista ya existe, repite el punto de partida.
 
-**Respuesta esperada:** La VIEW normal calcula los datos al vuelo en cada consulta, mientras la MATERIALIZED VIEW almacena físicamente el resultado precalculado y se actualiza con REFRESH
+### Tema 2: Triggers: auditoría automática de precios · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Triggers: auditoría automática de cambios críticos de precio · Avanzado · 45 min
+Un **trigger** es código que la base ejecuta sola ante un `INSERT`, `UPDATE` o `DELETE`. `OLD` es la fila antes y `NEW` la fila después.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Sirve para auditar: queda registro aunque el cambio se haga a mano, sin pasar por tu aplicación.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- crear la tabla `auditoria_precios` y el trigger `after update of precio_centavos`: Se dispara únicamente cuando cambia el precio, no al cambiar el stock
-- probar cambiando el precio del café: Verificas que la fila de auditoría aparece sola
-- restringir triggers a auditoría/integridad: Evita esconder reglas de negocio complejas o llamadas externas dentro de triggers
+Úsalos poco: actúan sin que se vean en el código del backend y complican las cargas masivas.
 
-**Problema real:** Un precio aparece en `$1.00` por error y nadie sabe cuándo ni cuál era el precio anterior.
+#### Ejemplos
 
-**Modelo mental:** Un **Trigger** es un sensor automático en la puerta de la tabla: apenas ocurre un `UPDATE` en `precio_centavos`, anota `OLD.precio_centavos` y `NEW.precio_centavos` en `auditoria_precios`.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Upd["UPDATE productos SET precio_centavos=..."] -->|"AFTER UPDATE"| Trg["Trigger trg_auditoria_precio"] --> Aud["INSERT auditoria_precios"]
+```animacion
+sqlx10-trigger
 ```
 
-1. **Crear la tabla `auditoria_precios` y el trigger `AFTER UPDATE OF precio_centavos`:** Se dispara únicamente cuando cambia el precio, no al cambiar el stock.
-2. **Probar cambiando el precio del café:** Verificas que la fila de auditoría aparece sola.
-3. **Restringir triggers a auditoría/integridad:** Evita esconder reglas de negocio complejas o llamadas externas dentro de triggers.
-
-#### Conceptos clave
-- **`TRIGGER`:** Bloque SQL que el motor ejecuta automáticamente antes o después de un `INSERT`, `UPDATE` o `DELETE`.
-- **`OLD` / `NEW`:** Referencias a los valores de la fila antes (`OLD`) y después (`NEW`) del cambio.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `32_trigger_auditoria.sql`:
+`m10/trigger.sql`
 
 ```sql
-CREATE TABLE IF NOT EXISTS auditoria_precios (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  sku TEXT NOT NULL,
-  precio_anterior INTEGER NOT NULL,
-  precio_nuevo INTEGER NOT NULL,
-  cambiado_en TEXT NOT NULL DEFAULT (datetime('now'))
+CREATE TABLE auditoria_precios (
+  id INTEGER PRIMARY KEY, sku TEXT, antes INTEGER, despues INTEGER, cuando TEXT DEFAULT CURRENT_TIMESTAMP
 );
-
-CREATE TRIGGER IF NOT EXISTS trg_auditoria_precio
-AFTER UPDATE OF precio_centavos ON productos
+CREATE TRIGGER audita_precio AFTER UPDATE OF precio_centavos ON productos
 WHEN OLD.precio_centavos <> NEW.precio_centavos
 BEGIN
-  INSERT INTO auditoria_precios (sku, precio_anterior, precio_nuevo)
-  VALUES (NEW.sku, OLD.precio_centavos, NEW.precio_centavos);
+  INSERT INTO auditoria_precios (sku, antes, despues) VALUES (OLD.sku, OLD.precio_centavos, NEW.precio_centavos);
 END;
 
-UPDATE productos SET precio_centavos = 1590 WHERE sku = 'CAF-001';
-SELECT sku, precio_anterior, precio_nuevo FROM auditoria_precios;
+UPDATE productos SET precio_centavos = 9900 WHERE sku = 'TEC-01';
+UPDATE productos SET precio_centavos = 9900 WHERE sku = 'TEC-01';  -- mismo precio: no anota
+UPDATE productos SET stock = 7 WHERE sku = 'TEC-01';               -- otra columna: no anota
+SELECT sku, antes, despues FROM auditoria_precios;
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 32_trigger_auditoria.sql
+sqlite3 -box aurora.db < trigger.sql
 ```
 
-Con la cláusula `WHEN OLD.precio_centavos <> NEW.precio_centavos`, si alguien actualiza con el mismo precio no ensucia la auditoría.
-
-**Salida esperada:**
-```text
-sku      precio_anterior  precio_nuevo
-CAF-001  1490             1590
+```salida
+┌────────┬───────┬─────────┐
+│  sku   │ antes │ despues │
+├────────┼───────┼─────────┤
+│ TEC-01 │ 9000  │ 9900    │
+└────────┴───────┴─────────┘
 ```
 
-> **Trampa común:** Poner lógica de negocio en cascada dentro de triggers que disparan otros triggers: vuelve el sistema imposible de depurar y probar.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Nota de diseño:** Mantén la lógica de negocio en tu backend versionado y reserva triggers para auditoría o sellos de tiempo (`updated_at`).
+1. Ejecuta el ejemplo: hay una sola fila de auditoría.
+2. **Rompe y comprueba · 2 min:** quita la línea `WHEN` y recrea la base. Aparecen dos filas.
 
-#### Ejercicio verificable 2
-En un trigger `AFTER UPDATE`, ¿qué contienen los registros especiales `OLD` y `NEW`?
+**Si no ves eso:** repite el punto de partida antes de volver a ejecutar.
 
-**Respuesta esperada:** OLD contiene los valores de la fila antes de la actualización y NEW contiene los valores después de la actualización
+### Tema 3: Funciones y procedimientos, y qué lógica dejar en el backend · Experto · 50 min
 
-</details>
+#### Explicación
 
-### Tema 3: Procedimientos almacenados y cuándo dejar lógica en SQL vs en el backend · Avanzado · 45 min
+PostgreSQL permite guardar código. Una **función** devuelve un valor y se usa dentro de un `SELECT`. Un **procedimiento** se invoca con `CALL` y puede controlar transacciones.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+En la base conviene lo que protege los datos sin importar quién escriba: integridad, auditoría y cambios atómicos.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- usar sql para agregaciones, filtros y migraciones masivas: Evita mover millones de filas por la red innecesariamente
-- usar el backend para reglas que cambian a menudo o llaman apis externas: Mejor testing, Git, CI/CD y escalado horizontal
-- documentar siempre las funciones sql dentro de migraciones versionadas: Nunca edites funciones a mano directo en producción
+Las reglas de negocio que cambian a menudo viven mejor en el backend: se prueban, se versionan y se despliegan con la aplicación.
 
-**Problema real:** Un equipo mete el 100 % de las reglas de la empresa en 400 procedimientos almacenados imposibles de versionar, depurar o escalar horizontalmente.
+#### Ejemplos
 
-**Modelo mental:** La base de datos es el recurso más difícil de escalar: déjale lo que hace mejor (integridad, agregaciones, operaciones intensivas de datos) y deja la orquestación de negocio en tu backend.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  DB["En SQL: integridad, joins, agregaciones, batches"] --- App["En Backend: reglas cambiantes, APIs, tests rápidos"]
+```animacion
+sqlx10-proc
 ```
 
-1. **Usar SQL para agregaciones, filtros y migraciones masivas:** Evita mover millones de filas por la red innecesariamente.
-2. **Usar el backend para reglas que cambian a menudo o llaman APIs externas:** Mejor testing, Git, CI/CD y escalado horizontal.
-3. **Documentar siempre las funciones SQL dentro de migraciones versionadas:** Nunca edites funciones a mano directo en producción.
+SQLite no tiene procedimientos: este ejemplo usa **PostgreSQL** en Docker.
 
-#### Conceptos clave
-- **Procedimiento almacenado:** Rutina escrita en el lenguaje procedural del motor (ej. PL/pgSQL) almacenada dentro de la base de datos.
+```bash
+docker rm -f pg > /dev/null 2>&1
+docker run -d --name pg -e POSTGRES_PASSWORD=solo-lab postgres:15-alpine > /dev/null
+sleep 6
+docker exec pg psql -U postgres -tAc "SHOW server_version_num" | cut -c1-2
+```
 
-</details>
+```salida
+15
+```
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `33_resumen_objetos.sql`:
+`m10/rutinas.sql`
 
 ```sql
-SELECT type, name, tbl_name
-FROM sqlite_master
-WHERE type IN ('table', 'view', 'trigger', 'index')
-  AND name NOT LIKE 'sqlite_%'
-ORDER BY type, name;
-```
+CREATE TABLE inventario (id int PRIMARY KEY, stock int NOT NULL);
+INSERT INTO inventario VALUES (1, 12);
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+CREATE FUNCTION con_iva(centavos int) RETURNS int
+LANGUAGE sql IMMUTABLE AS $$ SELECT round(centavos * 1.19)::int $$;
+
+CREATE PROCEDURE vender(p_id int, p_cantidad int) LANGUAGE plpgsql AS $$
+BEGIN
+  UPDATE inventario SET stock = stock - p_cantidad WHERE id = p_id AND stock >= p_cantidad;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'stock insuficiente';
+  END IF;
+END $$;
+
+SELECT con_iva(10000) AS total;
+CALL vender(1, 2);
+CALL vender(1, 50);
+SELECT stock FROM inventario WHERE id = 1;
+```
 
 ```bash
-sqlite3 -header -column aurora.db < 33_resumen_objetos.sql
+docker exec -i pg psql -U postgres -q < rutinas.sql 2>&1
+docker rm -f pg > /dev/null && echo "apagado"
 ```
 
-Inspeccionas todo el diccionario de datos (`sqlite_master`) que has ido construyendo paso a paso en `aurora.db`.
+```salida
+ total 
+-------
+ 11900
+(1 row)
 
-**Salida esperada:**
-```text
-Lista ordenada de índices, tablas, triggers y vistas creados en aurora.db
+ERROR:  stock insuficiente
+CONTEXT:  PL/pgSQL function vender(integer,integer) line 5 at RAISE
+ stock 
+-------
+    10
+(1 row)
+
+apagado
 ```
 
-**Trampa común:** Editar vistas o funciones directo en la base de datos de producción sin guardar el SQL en Git: en el próximo despliegue se pierden o quedan divergentes.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Equivalente en PostgreSQL:** Usa `information_schema.tables` o `\dt`, `\dv`, `\di` en `psql`.
+1. Ejecuta el ejemplo: el stock queda en 10, no en negativo.
+2. Cambia la segunda llamada a `CALL vender(1, 10)` y el stock queda en 0.
 
-#### Ejercicio verificable 3
-¿Por qué suele desaconsejarse poner toda la lógica de negocio cambiante dentro de procedimientos almacenados?
+**Si no ves eso:** el error de la segunda llamada es el resultado esperado.
 
-**Respuesta esperada:** Porque dificulta el versionado, las pruebas unitarias y el escalado horizontal, sobrecargando la base de datos
-
-</details>
-
-#### Detecta el error
-Alguien ejecuta `UPDATE usuarios SET activo = false;` olvidando la cláusula `WHERE` fuera de una transacción. ¿Qué práctica de seguridad previa (`BEGIN; SELECT ...;`) evita el desastre?
-
-## Autoevaluación interactiva
+## Autoevaluación del capítulo
 
 ```practica
-id: sqm10-view
-pregunta: Una VIEW (vista) es…
-opciones:
-- [x] una consulta guardada con nombre que se usa como tabla
-- una copia física de la tabla
-- un índice
-- un backup
-pista: Consulta con nombre.
-solucion: No guarda datos (normalmente); ejecuta su SELECT al consultarla.
+id: sql10-vista
+pregunta: ¿Una vista normal guarda una copia de los datos? Responde sí o no.
+texto: no
+paso: Se ejecuta la consulta cada vez.
+paso: Respuesta: no.
 ```
 
 ```practica
-id: sqm10-trigger
-pregunta: Un trigger de auditoría sirve para…
-opciones:
-- [x] registrar automáticamente cambios (INSERT/UPDATE/DELETE)
-- acelerar lecturas
-- crear vistas
-- ordenar
-pista: Se dispara con cambios.
-solucion: Ejecuta código automáticamente ante eventos en la tabla.
+id: sql10-old
+pregunta: En un trigger de UPDATE, ¿qué fila tiene los valores anteriores?
+texto: OLD
+paso: NEW tiene los nuevos.
+paso: Respuesta: OLD.
 ```
+
+## Qué sigue
+
+En el [módulo 11](/curso/sql/11) guardas JSON, buscas texto y partes tablas grandes.

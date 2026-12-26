@@ -1,250 +1,249 @@
 # Módulo 3: Resumir datos con agregaciones: COUNT, SUM, AVG, GROUP BY y HAVING
 
+**Objetivo:** convertir filas sueltas en reportes por grupo.
+
 **Vienes de:** [Módulo 2: El misterio de NULL, funciones de texto/fecha y lógica con CASE](/curso/sql/2).
 
 **Sigues con:** [Módulo 4: Diseño relacional desde cero: normalización (1FN–3FN) y claves foráneas](/curso/sql/4).
 
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/sql/aurora/m03 && cd ~/labs/sql/aurora/m03
+```
+
+Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la base desde cero; puedes repetirlo cuantas veces quieras.
+
+`m03/tienda.sql`
+
+```sql
+CREATE TABLE productos (
+  id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
+);
+INSERT INTO productos VALUES
+  (1,'TEC-01','Teclado','Periféricos',9000,12,10), (2,'MOU-01','Mouse','Periféricos',4000,30,NULL),
+  (3,'MON-01','Monitor','Pantallas',65000,5,0),     (4,'CAB-01','Cable HDMI','Accesorios',1500,0,NULL),
+  (5,'LAP-01','Portátil','Equipos',250000,3,5),     (6,'SOP-01','Soporte','Accesorios',3500,8,NULL);
+
+CREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, email TEXT UNIQUE, ciudad TEXT);
+INSERT INTO clientes VALUES (1,'Ana','ana@example.com','Bogotá'), (2,'Luis','luis@example.com','Medellín'),
+  (3,'Sofía','sofia@example.com','Cali'), (4,'Mateo','mateo@example.com',NULL);
+
+CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  fecha TEXT NOT NULL, estado TEXT NOT NULL);
+INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
+  (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
+
+CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
+  precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
+INSERT INTO items_pedido VALUES (1,1,1,9000), (1,2,2,4000), (2,3,1,65000), (3,5,1,250000),
+  (3,6,1,3500), (4,2,1,4000), (4,3,2,65000), (5,4,3,1500);
+```
+
+```bash
+rm -f aurora.db
+sqlite3 aurora.db < tienda.sql
+sqlite3 -box aurora.db "SELECT COUNT(*) AS productos FROM productos;"
+```
+
+```salida
+┌───────────┐
+│ productos │
+├───────────┤
+│ 6         │
+└───────────┘
+```
+
 ## Aprende construyendo
 
-### Tema 1: Funciones de agregación: COUNT, SUM, AVG, MIN y MAX · Intermedio · 45 min
+### Tema 1: COUNT, SUM, AVG, MIN y MAX · Aplicación · 40 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- distinguir `count(*)` de `count(columna)`: `COUNT(columna)` omite filas donde esa columna es `NULL`
-- calcular valor total del inventario `sum(precio_centavos * stock)`: Una sola pasada ultra rápida en el motor SQL
-- ver mínimo y máximo con `min` y `max`: Útiles para rangos de precio y fechas
+Una **agregación** convierte muchas filas en un valor.
 
-**Problema real:** Cargar toda la tabla en memoria de Java/JS solo para sumar un total tumba el servidor cuando hay millones de registros.
+`COUNT(*)` cuenta filas. `COUNT(columna)` cuenta las que **no** son `NULL`. `SUM`, `AVG`, `MIN` y `MAX` también ignoran los `NULL`.
 
-**Modelo mental:** Las funciones de agregación colapsan muchas filas en un solo número resumen.
+Por eso `AVG(descuento_pct)` promedia solo los que tienen descuento. Si sin descuento significa 0, dilo con `COALESCE`.
 
-#### Cómo funciona
+Sobre cero filas, `SUM` da `NULL`, no 0.
 
-```mermaid
-flowchart LR
-  Rows["5 filas de productos"] --> Agg["COUNT / SUM / AVG / MIN / MAX"] --> One["1 fila resumen"]
+#### Ejemplos
+
+```animacion
+sqlx03-conteo
 ```
 
-1. **Distinguir `COUNT(*)` de `COUNT(columna)`:** `COUNT(columna)` omite filas donde esa columna es `NULL`.
-2. **Calcular valor total del inventario `SUM(precio_centavos * stock)`:** Una sola pasada ultra rápida en el motor SQL.
-3. **Ver mínimo y máximo con `MIN` y `MAX`:** Útiles para rangos de precio y fechas.
-
-#### Conceptos clave
-- **Agregación:** Operación que combina múltiples filas en un único resultado resumido.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `10_agregaciones.sql`:
+`m03/agregados.sql`
 
 ```sql
-SELECT COUNT(*) AS total_productos,
-       SUM(stock) AS unidades_totales,
-       ROUND(SUM(precio_centavos * stock) / 100.0, 2) AS valor_inventario_usd,
-       ROUND(AVG(precio_centavos) / 100.0, 2) AS precio_promedio_usd
-FROM productos;
+SELECT COUNT(*) AS filas, COUNT(descuento_pct) AS con_descuento FROM productos;
+SELECT AVG(descuento_pct) AS promedio_de_los_que_tienen,
+       AVG(COALESCE(descuento_pct, 0)) AS promedio_de_todos FROM productos;
+SELECT MIN(precio_centavos) AS menor, MAX(precio_centavos) AS mayor,
+       SUM(precio_centavos * stock) / 100.0 AS valor_inventario FROM productos;
+SELECT SUM(stock) AS suma, COALESCE(SUM(stock), 0) AS suma_segura FROM productos WHERE categoria = 'Nada';
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 10_agregaciones.sql
+sqlite3 -box aurora.db < agregados.sql
 ```
 
-En una sola consulta obtienes el panorama financiero completo de Tienda Aurora.
-
-**Salida esperada:**
-```text
-1 fila con total_productos=5, unidades_totales, valor_inventario_usd y precio_promedio_usd
+```salida
+┌───────┬───────────────┐
+│ filas │ con_descuento │
+├───────┼───────────────┤
+│ 6     │ 3             │
+└───────┴───────────────┘
+┌────────────────────────────┬───────────────────┐
+│ promedio_de_los_que_tienen │ promedio_de_todos │
+├────────────────────────────┼───────────────────┤
+│ 5.0                        │ 2.5               │
+└────────────────────────────┴───────────────────┘
+┌───────┬────────┬──────────────────┐
+│ menor │ mayor  │ valor_inventario │
+├───────┼────────┼──────────────────┤
+│ 1500  │ 250000 │ 13310.0          │
+└───────┴────────┴──────────────────┘
+┌──────┬─────────────┐
+│ suma │ suma_segura │
+├──────┼─────────────┤
+│      │ 0           │
+└──────┴─────────────┘
 ```
 
-> **Trampa común:** Mezclar columnas sin agregar (`SELECT nombre, SUM(stock)`) sin `GROUP BY`: en PostgreSQL lanza error inmediato y en SQLite devuelve un `nombre` arbitrario.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Resultado `NULL` en `SUM`:** Si ninguna fila cumple el `WHERE`, `SUM` devuelve `NULL`; envuélvelo en `COALESCE(SUM(...), 0)`.
+1. Ejecuta el ejemplo y compara los dos promedios.
+2. Cuenta cuántos clientes tienen ciudad.
 
-#### Ejercicio verificable 1
-¿Qué diferencia existe entre `COUNT(*)` y `COUNT(descuento_pct)`?
+**Si no ves eso:** una celda vacía es `NULL`.
 
-**Respuesta esperada:** COUNT(*) cuenta todas las filas incluyendo NULL, mientras COUNT(descuento_pct) cuenta solo las filas donde esa columna no es NULL
+### Tema 2: Agrupar con GROUP BY · Aplicación · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Agrupar por categoría con GROUP BY · Intermedio · 45 min
+`GROUP BY` hace un grupo por cada valor distinto y calcula la agregación **dentro de cada uno**.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Regla: cada columna del `SELECT` está en el `GROUP BY` o va dentro de una agregación. SQLite permite saltársela y devuelve un valor cualquiera; PostgreSQL lo rechaza.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- regla de oro de `group by`: Toda columna del `SELECT` debe estar en `GROUP BY` o dentro de una función agregada (`SUM`, `COUNT`, `MAX`...)
-- ordenar grupos por su métrica (`order by valor_usd desc`): Muestra primero las categorías más importantes
-- combinar con `where` previo: Filtra filas individuales antes de armar las cubetas
+Para agrupar por mes, agrupa por la expresión que lo calcula.
 
-**Problema real:** Escribir 10 consultas separadas con `WHERE categoria = ...` es repetitivo y se queda obsoleto en cuanto nace una categoría nueva.
+#### Ejemplos
 
-**Modelo mental:** `GROUP BY categoria` reparte tus filas en cubetas (una cubeta por categoría) y calcula `COUNT`, `SUM` y `AVG` dentro de cada cubeta por separado.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Rows["productos"] -->|"GROUP BY categoria"| B1["Bebidas"]
-  Rows --> B2["Hogar"]
-  Rows --> B3["Tecnologia"]
+```animacion
+sqlx03-grupos
 ```
 
-1. **Regla de oro de `GROUP BY`:** Toda columna del `SELECT` debe estar en `GROUP BY` o dentro de una función agregada (`SUM`, `COUNT`, `MAX`...).
-2. **Ordenar grupos por su métrica (`ORDER BY valor_usd DESC`):** Muestra primero las categorías más importantes.
-3. **Combinar con `WHERE` previo:** Filtra filas individuales antes de armar las cubetas.
-
-#### Conceptos clave
-- **`GROUP BY`:** Cláusula que particiona filas por valores iguales para calcular agregaciones por grupo.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `11_group_by.sql`:
+`m03/grupos.sql`
 
 ```sql
-SELECT categoria,
-       COUNT(*) AS cantidad_skus,
-       SUM(stock) AS stock_total,
-       ROUND(SUM(precio_centavos * stock) / 100.0, 2) AS valor_usd
-FROM productos
+SELECT categoria, COUNT(*) AS productos, SUM(stock) AS unidades
+FROM productos GROUP BY categoria ORDER BY unidades DESC, categoria;
+
+SELECT strftime('%Y-%m', fecha) AS mes, COUNT(*) AS pedidos
+FROM pedidos WHERE estado = 'PAGADO' GROUP BY mes ORDER BY mes;
+```
+
+```bash
+sqlite3 -box aurora.db < grupos.sql
+```
+
+```salida
+┌─────────────┬───────────┬──────────┐
+│  categoria  │ productos │ unidades │
+├─────────────┼───────────┼──────────┤
+│ Periféricos │ 2         │ 42       │
+│ Accesorios  │ 2         │ 8        │
+│ Pantallas   │ 1         │ 5        │
+│ Equipos     │ 1         │ 3        │
+└─────────────┴───────────┴──────────┘
+┌─────────┬─────────┐
+│   mes   │ pedidos │
+├─────────┼─────────┤
+│ 2026-01 │ 1       │
+│ 2026-02 │ 2       │
+└─────────┴─────────┘
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo.
+2. Agrupa los pedidos por `estado`.
+
+**Si no ves eso:** una categoría sin productos no aparece: no hay filas que agrupar.
+
+### Tema 3: WHERE frente a HAVING · Aplicación · 40 min
+
+#### Explicación
+
+`WHERE` filtra **filas antes** de agrupar. `HAVING` filtra **grupos después**.
+
+Una condición sobre una columna suelta va en `WHERE`; una sobre una agregación, en `HAVING`.
+
+Filtrar pronto es más barato: se agrupan menos filas.
+
+#### Ejemplos
+
+```animacion
+sqlx03-having
+```
+
+`m03/having.sql`
+
+```sql
+SELECT categoria, SUM(stock) AS unidades FROM productos
+WHERE precio_centavos < 100000          -- filas: fuera los equipos caros
 GROUP BY categoria
-ORDER BY valor_usd DESC;
-```
+HAVING SUM(stock) > 5                   -- grupos: solo con existencias
+ORDER BY unidades DESC;
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+SELECT categoria FROM productos WHERE SUM(stock) > 5 GROUP BY categoria;   -- error a propósito
+```
 
 ```bash
-sqlite3 -header -column aurora.db < 11_group_by.sql
+sqlite3 -box aurora.db < having.sql
 ```
 
-Ves exactamente cuánto dinero tiene invertido la tienda en Tecnología, Bebidas y Hogar.
-
-**Salida esperada:**
-```text
-3 filas agrupadas: Tecnologia, Bebidas, Hogar ordenadas por valor_usd
+```salida
+┌─────────────┬──────────┐
+│  categoria  │ unidades │
+├─────────────┼──────────┤
+│ Periféricos │ 42       │
+│ Accesorios  │ 8        │
+└─────────────┴──────────┘
+Parse error near line 7: misuse of aggregate: SUM()
+  SELECT categoria FROM productos WHERE SUM(stock) > 5 GROUP BY categoria;   -- 
+                          error here ---^
 ```
 
-> **Trampa común:** Agrupar por `nombre` en vez de `categoria` y esperar totales por categoría.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Error en PostgreSQL `must appear in the GROUP BY clause`:** Añade la columna faltante al `GROUP BY` o agrégala con `MAX`/`MIN`/`SUM`.
+1. Ejecuta el ejemplo: el error del final es intencionado.
+2. Lista las categorías con más de un producto.
 
-#### Ejercicio verificable 2
-¿Qué regla deben cumplir todas las columnas que aparecen en `SELECT` cuando usas `GROUP BY`?
+**Si no ves eso:** el orden es `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`.
 
-**Respuesta esperada:** Cada columna debe aparecer en el GROUP BY o estar envuelta dentro de una función de agregación
-
-</details>
-
-### Tema 3: WHERE vs HAVING: filtrar antes o después de agrupar · Intermedio · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- usar `where` para filtrar filas antes del grupo: Reduce trabajo antes de agrupar
-- usar `having` solo para condiciones sobre agregaciones (`count`, `sum`, `avg`): Filtra grupos completos
-- combinar ambos en la misma consulta: Muestra categorías activas con más de 1 SKU en inventario
-
-**Problema real:** Escribir `WHERE COUNT(*) > 1` da error de sintaxis porque `WHERE` corre antes de agrupar.
-
-**Modelo mental:** `WHERE` filtra **productos individuales** antes de meterlos a las cubetas; `HAVING` filtra **cubetas ya armadas** según su total o conteo.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  W["WHERE stock > 0 (filas)"] --> G["GROUP BY categoria"] --> H["HAVING COUNT(*) >= 2 (grupos)"]
-```
-
-1. **Usar `WHERE` para filtrar filas antes del grupo:** Reduce trabajo antes de agrupar.
-2. **Usar `HAVING` solo para condiciones sobre agregaciones (`COUNT`, `SUM`, `AVG`):** Filtra grupos completos.
-3. **Combinar ambos en la misma consulta:** Muestra categorías activas con más de 1 SKU en inventario.
-
-#### Conceptos clave
-- **`HAVING`:** Cláusula que filtra grupos resultantes de `GROUP BY` evaluando expresiones agregadas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `12_having.sql`:
-
-```sql
-SELECT categoria, COUNT(*) AS skus, SUM(stock) AS stock_total
-FROM productos
-WHERE stock > 0
-GROUP BY categoria
-HAVING COUNT(*) >= 2;
-```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
-
-```bash
-sqlite3 -header -column aurora.db < 12_having.sql
-```
-
-Solo `Tecnologia` cumple tener al menos 2 productos con stock positivo.
-
-**Salida esperada:**
-```text
-categoria   skus  stock_total
-Tecnologia  3     35
-```
-
-**Trampa común:** Poner en `HAVING` condiciones de filas normales (como `HAVING categoria = "Hogar"`): funciona a veces pero desperdicia CPU agrupando filas que debían descartarse antes en `WHERE`.
-
-**Si algo falla:**
-- **Recuerda el orden:** `SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY -> LIMIT`.
-
-#### Ejercicio verificable 3
-¿Cuál es la diferencia fundamental entre `WHERE` y `HAVING`?
-
-**Respuesta esperada:** WHERE filtra filas individuales antes de agrupar y HAVING filtra grupos ya agregados después de GROUP BY
-
-</details>
-
-#### Detecta el error
-Una consulta filtra `WHERE fecha_baja = NULL` y devuelve 0 filas aunque hay decenas de registros sin fecha de baja. ¿Por qué `= NULL` siempre evalúa a `UNKNOWN` frente a `IS NULL`?
-
-## Autoevaluación interactiva
+## Autoevaluación del capítulo
 
 ```practica
-id: sqm3-count
-pregunta: ¿Qué función de agregación cuenta filas?
-texto: COUNT
-pista: Cinco letras.
-solucion: `COUNT(*)` cuenta filas; con `GROUP BY`, por grupo.
+id: sql3-count
+pregunta: La tabla tiene 6 filas y 3 con descuento NULL. ¿Cuánto da COUNT(descuento_pct)?
+texto: 3
+paso: COUNT de una columna ignora NULL.
+paso: 6 menos 3.
 ```
 
 ```practica
-id: sqm3-having
-pregunta: La diferencia entre WHERE y HAVING es…
-opciones:
-- [x] WHERE filtra filas; HAVING filtra grupos tras agregar
-- son idénticos
-- HAVING va antes de FROM
-- WHERE solo sirve con JOIN
-pista: HAVING actúa tras GROUP BY.
-solucion: `HAVING` filtra el resultado de las agregaciones por grupo.
+id: sql3-having
+pregunta: ¿Qué cláusula filtra por SUM(stock)?
+texto: HAVING
+paso: Es una condición sobre el grupo.
+paso: Respuesta: HAVING.
 ```
+
+## Qué sigue
+
+En el [módulo 4](/curso/sql/4) diseñas tablas relacionadas.

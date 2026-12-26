@@ -1,255 +1,255 @@
 # Módulo 8: Índices B-Tree, compuestos, covering y lectura de EXPLAIN QUERY PLAN
 
+**Objetivo:** leer el plan de una consulta y crear los índices que de verdad usa.
+
 **Vienes de:** [Módulo 7: Funciones de ventana (Window Functions): ranking, acumulados y LAG/LEAD](/curso/sql/7).
 
 **Sigues con:** [Módulo 9: Transacciones ACID, concurrencia, niveles de aislamiento y deadlocks](/curso/sql/9).
 
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/sql/aurora/m08 && cd ~/labs/sql/aurora/m08
+```
+
+Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la base desde cero; puedes repetirlo cuantas veces quieras.
+
+`m08/tienda.sql`
+
+```sql
+CREATE TABLE productos (
+  id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
+);
+INSERT INTO productos VALUES
+  (1,'TEC-01','Teclado','Periféricos',9000,12,10), (2,'MOU-01','Mouse','Periféricos',4000,30,NULL),
+  (3,'MON-01','Monitor','Pantallas',65000,5,0),     (4,'CAB-01','Cable HDMI','Accesorios',1500,0,NULL),
+  (5,'LAP-01','Portátil','Equipos',250000,3,5),     (6,'SOP-01','Soporte','Accesorios',3500,8,NULL);
+
+CREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, email TEXT UNIQUE, ciudad TEXT);
+INSERT INTO clientes VALUES (1,'Ana','ana@example.com','Bogotá'), (2,'Luis','luis@example.com','Medellín'),
+  (3,'Sofía','sofia@example.com','Cali'), (4,'Mateo','mateo@example.com',NULL);
+
+CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  fecha TEXT NOT NULL, estado TEXT NOT NULL);
+INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
+  (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
+
+CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
+  precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
+INSERT INTO items_pedido VALUES (1,1,1,9000), (1,2,2,4000), (2,3,1,65000), (3,5,1,250000),
+  (3,6,1,3500), (4,2,1,4000), (4,3,2,65000), (5,4,3,1500);
+```
+
+```bash
+rm -f aurora.db
+sqlite3 aurora.db < tienda.sql
+sqlite3 -box aurora.db "SELECT COUNT(*) AS productos FROM productos;"
+```
+
+```salida
+┌───────────┐
+│ productos │
+├───────────┤
+│ 6         │
+└───────────┘
+```
+
 ## Aprende construyendo
 
-### Tema 1: Cómo funciona un índice B-Tree y cómo leer EXPLAIN QUERY PLAN · Avanzado · 50 min
+### Tema 1: Índice B-Tree y EXPLAIN QUERY PLAN · Integración · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- medir antes con `explain query plan`: Confirma si aparece `SCAN` (lectura completa) o `SEARCH` (uso de índice)
-- crear el índice sobre `pedidos(cliente_id, creado_en)`: Acelera el historial de pedidos de cada cliente
-- medir después con `explain query plan`: Verificas objetivamente el cambio de `SCAN` a `SEARCH USING INDEX`
+Sin índice, buscar obliga a leer **toda la tabla** (`SCAN`). Un **índice** es una copia ordenada de una columna que permite saltar al dato (`SEARCH`).
 
-**Problema real:** La app va rápida con 100 pedidos en desarrollo, pero al llegar a 2 millones de pedidos cada búsqueda tarda 4 segundos.
+`EXPLAIN QUERY PLAN` muestra qué hará el motor sin ejecutar la consulta.
 
-**Modelo mental:** Un **índice B-Tree** es el índice alfabético al final de un libro: en vez de leer las 1 000 páginas (`SCAN`), saltas directo a la página exacta en 3 pasos (`SEARCH`).
+El índice no es gratis: ocupa disco y cada escritura lo actualiza. Créalo para búsquedas reales.
 
-#### Cómo funciona
+[Laboratorio visual de índices](/visuals/temas/sql/joins-e-indices.html)
 
-```mermaid
-flowchart LR
-  NoIdx["Sin índice: SCAN pedidos (lento O(n))"] -.->|"CREATE INDEX"| Idx["Con índice: SEARCH pedidos USING INDEX (rápido O(log n))"]
+#### Ejemplos
+
+```animacion
+sqlx08-plan
 ```
 
-1. **Medir ANTES con `EXPLAIN QUERY PLAN`:** Confirma si aparece `SCAN` (lectura completa) o `SEARCH` (uso de índice).
-2. **Crear el índice sobre `pedidos(cliente_id, creado_en)`:** Acelera el historial de pedidos de cada cliente.
-3. **Medir DESPUÉS con `EXPLAIN QUERY PLAN`:** Verificas objetivamente el cambio de `SCAN` a `SEARCH USING INDEX`.
+Este capítulo añade 50.000 eventos para que el plan importe.
 
-#### Conceptos clave
-- **`SCAN` vs `SEARCH`:** `SCAN` recorre toda la tabla; `SEARCH` salta directo mediante un índice.
-- **Índice B-Tree:** Estructura de árbol balanceado ordenada que permite búsquedas por igualdad (`=`) y rango (`<`, `>`, `BETWEEN`) en `O(log n)`.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `25_indices_explain.sql`:
+`m08/eventos.sql`
 
 ```sql
-CREATE INDEX IF NOT EXISTS idx_pedidos_cliente_fecha
-ON pedidos (cliente_id, creado_en DESC);
-
-EXPLAIN QUERY PLAN
-SELECT id, estado, creado_en
-FROM pedidos
-WHERE cliente_id = 1
-ORDER BY creado_en DESC;
+CREATE TABLE eventos (id INTEGER PRIMARY KEY, cliente_id INTEGER, tipo TEXT, fecha TEXT, monto INTEGER);
+WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 50000)
+INSERT INTO eventos
+SELECT i, i % 1000, CASE i % 5 WHEN 0 THEN 'compra' ELSE 'visita' END,
+       date('2026-01-01', '+' || (i % 365) || ' days'), i % 997
+FROM n;
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 aurora.db < 25_indices_explain.sql
+sqlite3 aurora.db < eventos.sql
 ```
 
-La salida muestra `SEARCH pedidos USING INDEX idx_pedidos_cliente_fecha (cliente_id=?)` y ni siquiera necesita ordenar en memoria porque el índice ya está ordenado por `creado_en DESC`.
+```salida
 
-**Salida esperada:**
-```text
-SEARCH pedidos USING INDEX idx_pedidos_cliente_fecha (cliente_id=?)
 ```
 
-> **Trampa común:** Crear 15 índices sobre una tabla donde se escriben miles de filas por segundo: cada `INSERT`/`UPDATE`/`DELETE` debe actualizar todos los índices, haciendo lentas las escrituras.
-
-**Si algo falla:**
-- **En PostgreSQL:** Usa `EXPLAIN (ANALYZE, BUFFERS) SELECT ...` para ver tiempos reales y páginas leídas de disco vs caché.
-
-#### Ejercicio verificable 1
-En `EXPLAIN QUERY PLAN`, ¿qué diferencia clave indica que tu índice está funcionando correctamente?
-
-**Respuesta esperada:** Cambiar de SCAN (recorrido completo de la tabla) a SEARCH USING INDEX
-
-</details>
-
-### Tema 2: Regla del prefijo izquierdo en índices compuestos y consultas sargables · Avanzado · 50 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- poner columnas de igualdad (`=`) antes que columnas de rango (`>`, `between`): Maximiza el aprovechamiento del B-Tree
-- escribir condiciones *sargables*: En vez de `WHERE strftime("%Y", creado_en) = "2026"`, escribe `WHERE creado_en >= "2026-01-01" AND creado_en < "2027-01-01"`
-- verificar el índice `(categoria, precio_centavos)` en `aurora.db`: Comprueba `SEARCH` con `EXPLAIN QUERY PLAN`
-
-**Problema real:** Un equipo crea `INDEX(fecha, cliente_id)` y luego busca por `WHERE cliente_id = 1` sin fecha, preguntándose por qué el índice no se usa.
-
-**Modelo mental:** Piensa en una guía telefónica ordenada por `(Apellido, Nombre)`: puedes buscar rápido por «López» o por «López, Ana», pero buscar a todas las «Ana» sin saber el apellido te obliga a leer todo el libro. Y recuerda la regla **Equality before Range**: pon primero columnas de `=` y luego las de rango (`>`, `BETWEEN`).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Idx["INDEX (categoria, precio_centavos)"] --> Ok["WHERE categoria='Tecnologia' AND precio > 5000 (USA ÍNDICE)"]
-  Idx --> Bad["WHERE precio > 5000 solo (NO USA PREFIJO)"]
-```
-
-1. **Poner columnas de igualdad (`=`) antes que columnas de rango (`>`, `BETWEEN`):** Maximiza el aprovechamiento del B-Tree.
-2. **Escribir condiciones *sargables*:** En vez de `WHERE strftime("%Y", creado_en) = "2026"`, escribe `WHERE creado_en >= "2026-01-01" AND creado_en < "2027-01-01"`.
-3. **Verificar el índice `(categoria, precio_centavos)` en `aurora.db`:** Comprueba `SEARCH` con `EXPLAIN QUERY PLAN`.
-
-#### Conceptos clave
-- **Prefijo izquierdo:** Un índice compuesto `(a, b, c)` acelera búsquedas por `(a)`, `(a, b)` o `(a, b, c)`, pero no por `(b)` solo.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `26_indice_compuesto.sql`:
-
-```sql
-CREATE INDEX IF NOT EXISTS idx_productos_cat_precio
-ON productos (categoria, precio_centavos);
-
-EXPLAIN QUERY PLAN
-SELECT sku, nombre, precio_centavos
-FROM productos
-WHERE categoria = 'Tecnologia' AND precio_centavos >= 5000;
-```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
-
-```bash
-sqlite3 aurora.db < 26_indice_compuesto.sql
-```
-
-Tanto `categoria = "Tecnologia"` (igualdad) como `precio_centavos >= 5000` (rango) se resuelven directamente navegando el B-Tree.
-
-**Salida esperada:**
-```text
-SEARCH productos USING INDEX idx_productos_cat_precio (categoria=? AND precio_centavos>?)
-```
-
-> **Trampa común:** Envolver la columna indexada en una función (`WHERE UPPER(categoria) = "TECNOLOGIA"`): anula el índice B-Tree normal.
-
-**Si algo falla:**
-- **Si necesitas buscar por `LOWER(email)`:** Crea un índice de expresión (`CREATE INDEX idx_email_lower ON clientes(LOWER(email))`).
-
-#### Ejercicio verificable 2
-En un índice compuesto `(categoria, precio_centavos)`, ¿por qué conviene colocar la columna usada con `=` antes que la columna usada con `>=`?
-
-**Respuesta esperada:** Porque el B-Tree agrupa primero por igualdad exacta y luego permite recorrer el rango contiguo eficientemente (Equality before Range)
-
-</details>
-
-### Tema 3: Covering Index (Index-Only Scan): responder sin tocar la tabla · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- probar una consulta cubierta por `idx_productos_cat_precio`: Observa las palabras `USING COVERING INDEX` en `EXPLAIN QUERY PLAN`
-- conocer `include (nombre)` en postgresql: Permite añadir columnas de carga útil sin inflar la clave de ordenamiento del B-Tree
-- no abusar de covering indexes gigantes: Aumentan el tamaño del índice en RAM y el costo de escritura
-
-**Problema real:** Una consulta frecuente sobre el catálogo realiza miles de lecturas aleatorias al disco solo para traer `nombre` y `precio_centavos`.
-
-**Modelo mental:** Un **Covering Index** es cuando el resumen de la portada ya tiene el precio y el nombre, así que ni siquiera abres el expediente interior (`USING COVERING INDEX`).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Q["SELECT categoria, precio_centavos"] -->|"USING COVERING INDEX"| Idx["Responde directo desde el índice"]
-```
-
-1. **Probar una consulta cubierta por `idx_productos_cat_precio`:** Observa las palabras `USING COVERING INDEX` en `EXPLAIN QUERY PLAN`.
-2. **Conocer `INCLUDE (nombre)` en PostgreSQL:** Permite añadir columnas de carga útil sin inflar la clave de ordenamiento del B-Tree.
-3. **No abusar de covering indexes gigantes:** Aumentan el tamaño del índice en RAM y el costo de escritura.
-
-#### Conceptos clave
-- **Covering Index:** Índice que incluye todas las columnas requeridas por una consulta, evitando leer la tabla principal (*Index-Only Scan*).
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `27_covering_index.sql`:
+`m08/plan.sql`
 
 ```sql
 EXPLAIN QUERY PLAN
-SELECT categoria, precio_centavos
-FROM productos
-WHERE categoria = 'Tecnologia';
-```
+SELECT COUNT(*) FROM eventos WHERE cliente_id = 42;
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+CREATE INDEX ix_eventos_cliente ON eventos (cliente_id);
+
+EXPLAIN QUERY PLAN
+SELECT COUNT(*) FROM eventos WHERE cliente_id = 42;
+SELECT COUNT(*) AS del_cliente_42 FROM eventos WHERE cliente_id = 42;
+```
 
 ```bash
-sqlite3 aurora.db < 27_covering_index.sql
+sqlite3 -box aurora.db < plan.sql
 ```
 
-Verás exactamente `USING COVERING INDEX idx_productos_cat_precio`: cero saltos a la tabla principal.
-
-**Salida esperada:**
-```text
-SEARCH productos USING COVERING INDEX idx_productos_cat_precio (categoria=?)
+```salida
+QUERY PLAN
+`--SCAN eventos
+QUERY PLAN
+`--SEARCH eventos USING COVERING INDEX ix_eventos_cliente (cliente_id=?)
+┌────────────────┐
+│ del_cliente_42 │
+├────────────────┤
+│ 50             │
+└────────────────┘
 ```
 
-**Trampa común:** Hacer `SELECT *` en una consulta optimizada: rompe el Covering Index y obliga a leer la tabla entera.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **En PostgreSQL:** Para que funcione `Index Only Scan`, `autovacuum` debe mantener actualizado el *visibility map* de la tabla.
+1. Ejecuta el ejemplo y compara los dos planes.
+2. Borra el índice con `DROP INDEX` y vuelve a mirar el plan.
 
-#### Ejercicio verificable 3
-¿Qué significa que `EXPLAIN QUERY PLAN` muestre `USING COVERING INDEX`?
+**Si no ves eso:** `eventos.sql` se carga una sola vez; repite el punto de partida si ya existía.
 
-**Respuesta esperada:** Que todas las columnas solicitadas por la consulta están dentro del índice y el motor no necesita acceder a la tabla principal
+### Tema 2: Índices compuestos y consultas sargables · Experto · 50 min
 
-</details>
+#### Explicación
 
-#### Detecta el error
-Una consulta hace `SELECT *` con `JOIN` sin índice en la clave foránea y tarda 8 segundos al crecer la tabla. ¿Cómo verificas el *Seq Scan* con `EXPLAIN ANALYZE`?
+Un índice `(cliente_id, fecha)` está ordenado primero por cliente y, dentro, por fecha. Sirve si filtras por `cliente_id`, o por los dos. **Solo por `fecha` no**: es la regla del prefijo izquierdo.
 
-## Autoevaluación interactiva
+Una condición es **sargable** si el índice puede usarse. Envolver la columna en una función (`substr(fecha,1,7)`) lo impide; escribe un rango.
+
+Orden habitual: primero las columnas con igualdad, después la de rango.
+
+#### Ejemplos
+
+```animacion
+sqlx08-compuesto
+```
+
+`m08/compuesto.sql`
+
+```sql
+DROP INDEX IF EXISTS ix_eventos_cliente;
+CREATE INDEX ix_cliente_fecha ON eventos (cliente_id, fecha);
+
+EXPLAIN QUERY PLAN
+SELECT * FROM eventos WHERE cliente_id = 42 AND fecha >= '2026-06-01';
+EXPLAIN QUERY PLAN
+SELECT * FROM eventos WHERE fecha = '2026-06-01';
+EXPLAIN QUERY PLAN
+SELECT * FROM eventos WHERE substr(fecha, 1, 7) = '2026-06';
+CREATE INDEX ix_fecha ON eventos (fecha);
+EXPLAIN QUERY PLAN
+SELECT * FROM eventos WHERE fecha >= '2026-06-01' AND fecha < '2026-07-01';
+```
+
+```bash
+sqlite3 -box aurora.db < compuesto.sql
+```
+
+```salida
+QUERY PLAN
+`--SEARCH eventos USING INDEX ix_cliente_fecha (cliente_id=? AND fecha>?)
+QUERY PLAN
+`--SCAN eventos
+QUERY PLAN
+`--SCAN eventos
+QUERY PLAN
+`--SEARCH eventos USING INDEX ix_fecha (fecha>? AND fecha<?)
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo y lee los cuatro planes en orden.
+2. Explica por qué el segundo no usa el índice compuesto.
+
+**Si no ves eso:** con estadísticas (`ANALYZE`) el motor puede elegir otro plan válido.
+
+### Tema 3: Covering index: responder sin tocar la tabla · Experto · 40 min
+
+#### Explicación
+
+Si el índice contiene **todas** las columnas que pide la consulta, el motor no necesita ir a la tabla: el plan dice `COVERING INDEX`.
+
+Por eso `SELECT *` sale caro: obliga a leer la fila entera.
+
+No metas todas las columnas en un índice; hazlo para las pocas consultas muy frecuentes.
+
+#### Ejemplos
+
+```animacion
+sqlx08-covering
+```
+
+`m08/covering.sql`
+
+```sql
+EXPLAIN QUERY PLAN
+SELECT fecha, monto FROM eventos WHERE cliente_id = 42;
+CREATE INDEX ix_cubre ON eventos (cliente_id, fecha, monto);
+EXPLAIN QUERY PLAN
+SELECT fecha, monto FROM eventos WHERE cliente_id = 42;
+```
+
+```bash
+sqlite3 -box aurora.db < covering.sql
+```
+
+```salida
+QUERY PLAN
+`--SEARCH eventos USING INDEX ix_cliente_fecha (cliente_id=?)
+QUERY PLAN
+`--SEARCH eventos USING COVERING INDEX ix_cubre (cliente_id=?)
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo.
+2. **Rompe y comprueba · 2 min:** cambia la última consulta a `SELECT *`. Desaparece `COVERING`.
+
+**Si no ves eso:** ejecuta antes los temas 1 y 2, que crean los índices anteriores.
+
+## Autoevaluación del capítulo
 
 ```practica
-id: sqm8-index
-pregunta: Un índice B-Tree acelera sobre todo…
-opciones:
-- [x] las búsquedas y ordenamientos (lecturas)
-- los INSERT masivos
-- el borrado de la tabla
-- la creación de columnas
-pista: Lecturas rápidas.
-solucion: Permite encontrar filas sin recorrer toda la tabla; ralentiza un poco las escrituras.
+id: sql8-prefijo
+pregunta: Con un índice (a, b), ¿sirve para filtrar solo por b? Responde sí o no.
+texto: no
+paso: El índice está ordenado primero por a.
+paso: Respuesta: no.
 ```
 
 ```practica
-id: sqm8-explain
-pregunta: `EXPLAIN QUERY PLAN` sirve para…
-opciones:
-- [x] ver cómo el motor ejecutará la consulta (y si usa índices)
-- ejecutar más rápido siempre
-- borrar el plan
-- crear índices solo
-pista: Muestra el plan.
-solucion: Revela si hay escaneos de tabla completos o uso de índices.
+id: sql8-scan
+pregunta: ¿Qué palabra del plan indica que se recorre toda la tabla?
+texto: SCAN
+paso: SEARCH usa el índice.
+paso: Respuesta: SCAN.
 ```
+
+## Qué sigue
+
+En el [módulo 9](/curso/sql/9) varias conexiones escriben a la vez.

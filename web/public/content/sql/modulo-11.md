@@ -1,266 +1,285 @@
 # Módulo 11: Datos semiestructurados (JSON/JSONB), búsqueda de texto completo (FTS5) y particionamiento
 
+**Objetivo:** manejar atributos variables, buscar texto y dividir tablas muy grandes.
+
 **Vienes de:** [Módulo 10: Vistas (VIEW), Triggers de auditoría y funciones/procedimientos](/curso/sql/10).
 
 **Sigues con:** [Módulo 12: Seguridad SQL, backups verificados y migraciones sin caídas (Expand & Contract)](/curso/sql/12).
 
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/sql/aurora/m11 && cd ~/labs/sql/aurora/m11
+```
+
+Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la base desde cero; puedes repetirlo cuantas veces quieras.
+
+`m11/tienda.sql`
+
+```sql
+CREATE TABLE productos (
+  id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
+);
+INSERT INTO productos VALUES
+  (1,'TEC-01','Teclado','Periféricos',9000,12,10), (2,'MOU-01','Mouse','Periféricos',4000,30,NULL),
+  (3,'MON-01','Monitor','Pantallas',65000,5,0),     (4,'CAB-01','Cable HDMI','Accesorios',1500,0,NULL),
+  (5,'LAP-01','Portátil','Equipos',250000,3,5),     (6,'SOP-01','Soporte','Accesorios',3500,8,NULL);
+
+CREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, email TEXT UNIQUE, ciudad TEXT);
+INSERT INTO clientes VALUES (1,'Ana','ana@example.com','Bogotá'), (2,'Luis','luis@example.com','Medellín'),
+  (3,'Sofía','sofia@example.com','Cali'), (4,'Mateo','mateo@example.com',NULL);
+
+CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+  fecha TEXT NOT NULL, estado TEXT NOT NULL);
+INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
+  (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
+
+CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
+  precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
+INSERT INTO items_pedido VALUES (1,1,1,9000), (1,2,2,4000), (2,3,1,65000), (3,5,1,250000),
+  (3,6,1,3500), (4,2,1,4000), (4,3,2,65000), (5,4,3,1500);
+```
+
+```bash
+rm -f aurora.db
+sqlite3 aurora.db < tienda.sql
+sqlite3 -box aurora.db "SELECT COUNT(*) AS productos FROM productos;"
+```
+
+```salida
+┌───────────┐
+│ productos │
+├───────────┤
+│ 6         │
+└───────────┘
+```
+
 ## Aprende construyendo
 
-### Tema 1: Columnas JSON / JSONB para atributos variables de productos · Avanzado · 50 min
+### Tema 1: JSON para atributos variables · Experto · 50 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- guardar atributos flexibles con `json(...)` y validarlos con `json_valid`: Impide JSON malformado en la BD
-- extraer campos con `json_extract(col, "$.origen")` (o `->>` en sqlite/postgresql): Filtra y proyecta valores internos
-- en postgresql indexar jsonb con índices gin: Permite búsquedas `@>` ultrarrápidas
+Cuando cada producto tiene atributos distintos, una columna **JSON** evita crear decenas de columnas vacías.
 
-**Problema real:** Un equipo guarda TODO el pedido dentro de un solo blob JSON perdiendo claves foráneas, tipos y velocidad en joins.
+`json_extract(col, '$.clave')` lee un valor y `json_set` lo cambia. PostgreSQL usa `jsonb` con los operadores `->>` y `@>`.
 
-**Modelo mental:** La regla híbrida master: columnas relacionales normales para lo fijo y relacional (`id`, `sku`, `precio_centavos`, `cliente_id`) + una columna `atributos_json` (`JSONB` en PostgreSQL) solo para propiedades variables por categoría.
+Lo que filtras, unes o validas siempre debe ser una columna normal. Un índice sobre la expresión acelera las claves muy consultadas.
 
-#### Cómo funciona
+#### Ejemplos
 
-```mermaid
-flowchart LR
-  Prod["productos"] --> Fix["Columnas fijas: id, sku, precio"]
-  Prod --> Dyn["JSON: { tueste: 'medio', origen: 'Colombia' }"]
+```animacion
+sqlx11-json
 ```
 
-1. **Guardar atributos flexibles con `json(...)` y validarlos con `json_valid`:** Impide JSON malformado en la BD.
-2. **Extraer campos con `json_extract(col, "$.origen")` (o `->>` en SQLite/PostgreSQL):** Filtra y proyecta valores internos.
-3. **En PostgreSQL indexar JSONB con índices GIN:** Permite búsquedas `@>` ultrarrápidas.
-
-#### Conceptos clave
-- **`JSONB` / JSON1:** Soporte nativo para almacenar y consultar documentos JSON estructurados dentro de SQL.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `34_json_atributos.sql`:
+`m11/json.sql`
 
 ```sql
-CREATE TABLE IF NOT EXISTS fichas_producto (
-  sku TEXT PRIMARY KEY REFERENCES productos(sku),
-  atributos TEXT NOT NULL CHECK (json_valid(atributos))
-);
+CREATE TABLE fichas (producto TEXT, datos TEXT CHECK (json_valid(datos)));
+INSERT INTO fichas VALUES
+  ('Teclado', '{"switch":"rojo","inalambrico":false}'),
+  ('Monitor', '{"pulgadas":27,"panel":"IPS"}');
 
-INSERT OR REPLACE INTO fichas_producto (sku, atributos) VALUES
-  ('CAF-001', '{"origen":"Colombia","tueste":"medio","gramos":250}'),
-  ('MON-005', '{"pulgadas":27,"panel":"IPS","hz":144}');
+SELECT producto, json_extract(datos, '$.switch') AS switch, json_extract(datos, '$.pulgadas') AS pulgadas
+FROM fichas;
 
-SELECT sku,
-       json_extract(atributos, '$.origen') AS origen,
-       json_extract(atributos, '$.hz') AS hz
-FROM fichas_producto;
+UPDATE fichas SET datos = json_set(datos, '$.pulgadas', 32) WHERE producto = 'Monitor';
+SELECT json_extract(datos, '$.pulgadas') AS nuevas FROM fichas WHERE producto = 'Monitor';
+
+CREATE INDEX ix_switch ON fichas (json_extract(datos, '$.switch'));
+EXPLAIN QUERY PLAN SELECT producto FROM fichas WHERE json_extract(datos, '$.switch') = 'rojo';
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 34_json_atributos.sql
+sqlite3 -box aurora.db < json.sql
 ```
 
-La restricción `CHECK (json_valid(atributos))` blinda la columna para que jamás entre JSON roto.
-
-**Salida esperada:**
-```text
-CAF-001 (origen=Colombia) | MON-005 (hz=144)
+```salida
+┌──────────┬────────┬──────────┐
+│ producto │ switch │ pulgadas │
+├──────────┼────────┼──────────┤
+│ Teclado  │ rojo   │          │
+│ Monitor  │        │ 27       │
+└──────────┴────────┴──────────┘
+┌────────┐
+│ nuevas │
+├────────┤
+│ 32     │
+└────────┘
+QUERY PLAN
+`--SEARCH fichas USING INDEX ix_switch (<expr>=?)
 ```
 
-> **Trampa común:** Meter claves foráneas o montos financieros dentro de JSON: pierdes integridad referencial y agregaciones rápidas.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Atajo moderno:** SQLite 3.38+ y PostgreSQL soportan `atributos ->> "$.origen"` (en PostgreSQL `atributos ->> "origen"`).
+1. Ejecuta el ejemplo: las claves que faltan salen vacías (`NULL`).
+2. Inserta `'{mal'`. La restricción `json_valid` lo rechaza.
 
-#### Ejercicio verificable 1
-¿Cuándo conviene usar una columna JSON/JSONB en lugar de columnas SQL tradicionales?
+**Si no ves eso:** las funciones JSON vienen incluidas desde SQLite 3.38.
 
-**Respuesta esperada:** Para atributos opcionales y variables por categoría que no participan en claves foráneas ni cálculos financieros principales
+### Tema 2: Búsqueda de texto completo con FTS5 · Experto · 50 min
 
-</details>
+#### Explicación
 
-### Tema 2: Búsqueda de texto completo (Full-Text Search con FTS5 / tsvector) · Avanzado · 50 min
+`LIKE '%palabra%'` recorre toda la tabla y no ordena por relevancia.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+**FTS5** crea un índice invertido: de cada palabra guarda en qué filas está. `MATCH` busca y `bm25` puntúa (cuanto menor, más relevante).
 
-#### Objetivos
-Al terminar este tema sabrás:
-- crear tabla virtual `productos_fts using fts5(...)`: Construye el índice invertido de texto
-- poblar desde `productos`: Indexa SKU, nombre y categoría
-- buscar con `match` y ordenar por `rank`: Respuesta en milisegundos con soporte de prefijos (`tecl*`)
+El tokenizador con `remove_diacritics` hace que «raton» encuentre «ratón». En PostgreSQL el equivalente es `tsvector` con un índice GIN.
 
-**Problema real:** El buscador de la tienda tarda 3 segundos por tecla y no encuentra «teclados» cuando el cliente escribe «teclado».
+#### Ejemplos
 
-**Modelo mental:** Un índice **Full-Text** (`FTS5` en SQLite, `tsvector + GIN` en PostgreSQL) funciona como un motor de búsqueda interno: tokeniza palabras en un índice invertido y rankea coincidencias por relevancia (`bm25`).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Q["MATCH 'cafe OR teclado'"] --> FTS["Índice invertido FTS5"] --> Res["Resultados ordenados por relevancia"]
+```animacion
+sqlx11-fts
 ```
 
-1. **Crear tabla virtual `productos_fts USING fts5(...)`:** Construye el índice invertido de texto.
-2. **Poblar desde `productos`:** Indexa SKU, nombre y categoría.
-3. **Buscar con `MATCH` y ordenar por `rank`:** Respuesta en milisegundos con soporte de prefijos (`tecl*`).
-
-#### Conceptos clave
-- **Índice invertido (Full-Text):** Mapa de cada palabra hacia los documentos que la contienen para búsquedas textuales instantáneas.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `35_busqueda_fts5.sql`:
+`m11/buscar.sql`
 
 ```sql
-CREATE VIRTUAL TABLE IF NOT EXISTS productos_fts USING fts5(sku, nombre, categoria);
-DELETE FROM productos_fts;
-INSERT INTO productos_fts (sku, nombre, categoria)
-SELECT sku, nombre, categoria FROM productos;
+CREATE VIRTUAL TABLE docs USING fts5(titulo, cuerpo, tokenize = 'unicode61 remove_diacritics 2');
+INSERT INTO docs VALUES
+  ('Ratón inalámbrico', 'Sensor óptico y batería recargable'),
+  ('Teclado mecánico', 'Cable USB, no inalámbrico'),
+  ('Base para portátil', 'Aluminio');
 
-SELECT sku, nombre
-FROM productos_fts
-WHERE productos_fts MATCH 'tecl* OR cafe'
-ORDER BY rank;
+SELECT titulo FROM docs WHERE docs MATCH 'raton';
+SELECT titulo FROM docs WHERE docs MATCH 'inalamb*' ORDER BY bm25(docs, 10.0, 1.0);
+SELECT titulo FROM docs WHERE docs MATCH 'inalambrico NOT cable';
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
 
 ```bash
-sqlite3 -header -column aurora.db < 35_busqueda_fts5.sql
+sqlite3 -box aurora.db < buscar.sql
 ```
 
-Encuentra tanto `Teclado Mecanico` (por prefijo `tecl*`) como `Cafe Origen` instantáneamente ordenados por relevancia.
-
-**Salida esperada:**
-```text
-CAF-001 Cafe Origen 250g | TEC-003 Teclado Mecanico
+```salida
+┌───────────────────┐
+│      titulo       │
+├───────────────────┤
+│ Ratón inalámbrico │
+└───────────────────┘
+┌───────────────────┐
+│      titulo       │
+├───────────────────┤
+│ Ratón inalámbrico │
+│ Teclado mecánico  │
+└───────────────────┘
+┌───────────────────┐
+│      titulo       │
+├───────────────────┤
+│ Ratón inalámbrico │
+└───────────────────┘
 ```
 
-> **Trampa común:** Olvidar sincronizar `productos_fts` cuando se inserta o actualiza `productos` (usa triggers o tabla de contenido externo).
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Equivalente en PostgreSQL:** `CREATE INDEX idx_fts ON productos USING GIN (to_tsvector("spanish", nombre));`.
+1. Ejecuta el ejemplo: el título pesa 10 veces más que el cuerpo.
+2. Busca `bateria AND optico`.
 
-#### Ejercicio verificable 2
-¿Por qué un índice Full-Text (`FTS5` o `GIN tsvector`) supera a `LIKE "%palabra%"` en buscadores de catálogo?
+**Si no ves eso:** `FTS5` viene activado en las distribuciones habituales de SQLite.
 
-**Respuesta esperada:** Porque usa un índice invertido que evita escanear toda la tabla y permite ordenar resultados por relevancia
+### Tema 3: Particionamiento y archivado · Experto · 50 min
 
-</details>
+#### Explicación
 
-### Tema 3: Particionamiento de tablas masivas y archivado histórico · Avanzado · 45 min
+**Particionar** divide una tabla lógica en varias físicas, por ejemplo una por año. La aplicación sigue consultando el mismo nombre.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Con el filtro por la clave de partición el motor lee solo las necesarias (**poda**). Sin ese filtro las lee todas.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- elegir particionamiento solo cuando una tabla supere decenas de gb: Antes de eso, buenos índices bastan
-- incluir siempre la clave de partición (`creado_en`) en el `where`: Activa *partition pruning* para ignorar particiones irrelevantes
-- eliminar datos antiguos con `detach` / `drop` de partición en vez de `delete` masivo: Cero fragmentación y milisegundos de ejecución
+Archivar es separar una partición (`DETACH`): es casi instantáneo, frente a un `DELETE` de millones de filas. No particiones tablas pequeñas.
 
-**Problema real:** Un `DELETE FROM auditoria WHERE creado_en < "2024-01-01"` bloquea la tabla durante 20 minutos y genera gigabytes de bloat.
+#### Ejemplos
 
-**Modelo mental:** El **particionamiento por rango de fechas** divide físicamente una tabla lógica (`pedidos`) en carpetas mensuales (`pedidos_2026_01`, `pedidos_2026_02`): consultar febrero solo abre esa carpeta (*partition pruning*) y archivar 2024 es un `DROP TABLE` instantáneo.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Root["pedidos (tabla padre)"] --> P1["pedidos_2026_01"]
-  Root --> P2["pedidos_2026_02"]
-  Root --> P3["pedidos_2026_03"]
+```animacion
+sqlx11-part
 ```
 
-1. **Elegir particionamiento solo cuando una tabla supere decenas de GB:** Antes de eso, buenos índices bastan.
-2. **Incluir siempre la clave de partición (`creado_en`) en el `WHERE`:** Activa *partition pruning* para ignorar particiones irrelevantes.
-3. **Eliminar datos antiguos con `DETACH` / `DROP` de partición en vez de `DELETE` masivo:** Cero fragmentación y milisegundos de ejecución.
+SQLite no particiona tablas: este ejemplo usa **PostgreSQL**.
 
-#### Conceptos clave
-- **Partition Pruning:** Optimización donde el motor descarta automáticamente las particiones que no coinciden con el rango de fechas de la consulta.
+```bash
+docker rm -f pg > /dev/null 2>&1
+docker run -d --name pg -e POSTGRES_PASSWORD=solo-lab postgres:15-alpine > /dev/null
+sleep 6
+docker exec pg psql -U postgres -tAc "SHOW server_version_num" | cut -c1-2
+```
 
-</details>
+```salida
+15
+```
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/sql/tienda-aurora` y crea o actualiza `36_particionamiento_diseno.sql`:
+`m11/particiones.sql`
 
 ```sql
--- Consulta por rango mensual (en PostgreSQL activa Partition Pruning sobre PARTITION BY RANGE (creado_en)):
-SELECT substr(creado_en, 1, 7) AS mes,
-       COUNT(*) AS total_pedidos
-FROM pedidos
-WHERE creado_en >= '2026-01-01' AND creado_en < '2026-04-01'
-GROUP BY mes
-ORDER BY mes;
-```
+CREATE TABLE ventas (fecha date NOT NULL, total int) PARTITION BY RANGE (fecha);
+CREATE TABLE ventas_2025 PARTITION OF ventas FOR VALUES FROM ('2025-01-01') TO ('2026-01-01');
+CREATE TABLE ventas_2026 PARTITION OF ventas FOR VALUES FROM ('2026-01-01') TO ('2027-01-01');
+INSERT INTO ventas VALUES ('2025-03-01', 100), ('2026-03-01', 200), ('2026-04-01', 300);
 
-Ejecuta en tu terminal dentro de `~/labs/sql/tienda-aurora`:
+SELECT tableoid::regclass AS particion, count(*) FROM ventas GROUP BY 1 ORDER BY 1;
+EXPLAIN (COSTS OFF) SELECT * FROM ventas WHERE fecha >= '2026-01-01';
+
+ALTER TABLE ventas DETACH PARTITION ventas_2025;
+SELECT count(*) AS quedan FROM ventas;
+SELECT count(*) AS archivadas FROM ventas_2025;
+```
 
 ```bash
-sqlite3 -header -column aurora.db < 36_particionamiento_diseno.sql
+docker exec -i pg psql -U postgres -q < particiones.sql 2>&1
+docker rm -f pg > /dev/null && echo "apagado"
 ```
 
-Esta agrupación mensual muestra cómo se distribuyen tus pedidos por partición de mes (`2026-01`, `2026-02`, `2026-03`).
+```salida
+  particion  | count 
+-------------+-------
+ ventas_2025 |     1
+ ventas_2026 |     2
+(2 rows)
 
-**Salida esperada:**
-```text
-2026-01: 1 | 2026-02: 2 | 2026-03: 1
+               QUERY PLAN                
+-----------------------------------------
+ Seq Scan on ventas_2026 ventas
+   Filter: (fecha >= '2026-01-01'::date)
+(2 rows)
+
+ quedan 
+--------
+      2
+(1 row)
+
+ archivadas 
+------------
+          1
+(1 row)
+
+apagado
 ```
 
-**Trampa común:** Particionar por `creado_en` pero consultar siempre por `id` sin fecha: el motor tendrá que abrir TODAS las particiones empeorando el rendimiento.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Regla de PostgreSQL:** Cualquier `PRIMARY KEY` o `UNIQUE` en una tabla particionada debe incluir la columna de partición.
+1. Ejecuta el ejemplo y mira qué tabla aparece en el plan.
+2. Quita el `WHERE` del `EXPLAIN`: aparecen las dos particiones.
 
-#### Ejercicio verificable 3
-¿Qué ventaja operativa ofrece eliminar datos históricos mediante `DROP` de una partición mensual frente a un `DELETE` masivo?
+**Si no ves eso:** una fecha sin partición (2027) se rechaza al insertar.
 
-**Respuesta esperada:** Se ejecuta casi al instante sin bloquear la tabla ni generar fragmentación masiva (bloat/VACUUM)
-
-</details>
-
-#### Detecta el error
-Una consulta hace `SELECT *` con `JOIN` sin índice en la clave foránea y tarda 8 segundos al crecer la tabla. ¿Cómo verificas el *Seq Scan* con `EXPLAIN ANALYZE`?
-
-## Autoevaluación interactiva
+## Autoevaluación del capítulo
 
 ```practica
-id: sqm11-fts
-pregunta: FTS (full-text search) sirve para…
-opciones:
-- [x] buscar palabras dentro de textos de forma eficiente
-- ordenar números
-- crear índices B-Tree
-- normalizar
-pista: Texto completo.
-solucion: Indexa el contenido para búsquedas por palabras y relevancia.
+id: sql11-fts
+pregunta: ¿Qué operador busca en una tabla FTS5?
+texto: MATCH
+paso: LIKE no usa el índice invertido.
+paso: Respuesta: MATCH.
 ```
 
 ```practica
-id: sqm11-json
-pregunta: Guardar JSON en una columna es útil cuando…
-opciones:
-- [x] los datos son semiestructurados y variables
-- siempre, en vez de tablas
-- para claves primarias
-- para índices
-pista: Semiestructurado.
-solucion: Flexible para datos irregulares; no sustituye el modelo relacional cuando hay estructura clara.
+id: sql11-poda
+pregunta: Sin filtrar por la clave de partición, ¿se leen todas las particiones? Responde sí o no.
+texto: sí
+paso: La poda necesita ese filtro.
+paso: Respuesta: sí.
 ```
+
+## Qué sigue
+
+En el [módulo 12](/curso/sql/12) proteges la base y cambias el esquema sin caídas.
