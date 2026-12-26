@@ -19,7 +19,7 @@ Revisado el 14 de diciembre de 2026. Documentación maestra de continuidad y arq
   - [x] M21 Automatización (2026-12-26): Scheduler con cola de muertos, Pipes con filtro y SES con plantillas, ejecutado completo desde cero.
   - [x] M22 Borde (2026-12-26): CloudFront (orígenes, rutas, cabeceras), ACM y vigilancia de vencimiento, ejecutado desde cero. WAF y la caché solo se guardan en Floci y la lección lo dice.
   - [x] M23 Auditoría (2026-12-26): CloudTrail (quién, archivos del rastro) y Verified Permissions con Cedar actúan; Config solo guarda la regla y la lección lo dice. Ejecutado desde cero.
-  - [ ] M24 Más bases: Aurora, DocumentDB, Neptune, OpenSearch y Redshift
+  - [x] M24 Más bases (2026-12-26): OpenSearch, DocumentDB, Neptune (Gremlin) y Redshift (COPY desde S3) con motores reales, ejecutado desde cero. Redshift corre sobre PostgreSQL y la lección lo dice. Aurora se ve en el M12.
   - [ ] M25 AppSync, MSK y Amazon MQ
   - [ ] M26 IA: S3 Vectors y Bedrock (respuesta simulada)
   - [ ] M27 Costos y respaldo

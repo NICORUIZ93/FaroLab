@@ -1249,6 +1249,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "24",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "OpenSearch: buscar como busca una persona",
+     "status": "actual",
+     "current": {
+      "module": "24",
+      "order": 1,
+      "fragment": "tema-1-opensearch-buscar-como-busca-una-persona"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "DocumentDB: registros que no son todos iguales",
+     "status": "actual",
+     "current": {
+      "module": "24",
+      "order": 2,
+      "fragment": "tema-2-documentdb-registros-que-no-son-todos-iguales"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Neptune: cuando la pregunta es «quién conoce a quién»",
+     "status": "actual",
+     "current": {
+      "module": "24",
+      "order": 3,
+      "fragment": "tema-3-neptune-cuando-la-pregunta-es-quien-conoce-a-quien"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Redshift: reportes sobre muchos datos, y cierre",
+     "status": "actual",
+     "current": {
+      "module": "24",
+      "order": 4,
+      "fragment": "tema-4-redshift-reportes-sobre-muchos-datos-y-cierre"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

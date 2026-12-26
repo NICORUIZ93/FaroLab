@@ -47,8 +47,8 @@ Que un emulador «soporte» un servicio puede significar cosas muy distintas. Po
 
 | Marca | Qué comprobamos | Servicios |
 | --- | --- | --- |
-| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 41 |
-| **Motor real** | Arranca un contenedor con el programa de verdad | 9 |
+| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 45 |
+| **Motor real** | Arranca un contenedor con el programa de verdad | 5 |
 | **Actúa** | Hace su trabajo y vimos el efecto | 9 |
 | **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 56 |
 | **Responde** | Contesta consultas; no creamos nada | 14 |
@@ -180,14 +180,14 @@ Elige según la **pregunta** que vas a hacer, no según la moda. Buscar por clav
 | ElastiCache | Caché Redis o Valkey | [Módulo 12](/curso/cloud/12) |
 | RDS Data API | SQL por HTTP, sin conexión abierta; útil desde Lambda | **Actúa** |
 | Aurora DSQL | PostgreSQL distribuido y sin servidor | **Motor real** |
-| DocumentDB | Documentos con la interfaz de MongoDB | **Motor real** |
-| Neptune | Grafos: quién conoce a quién | **Motor real** |
+| DocumentDB | Documentos con la interfaz de MongoDB | [Módulo 24](/curso/cloud/24) |
+| Neptune | Grafos: quién conoce a quién | [Módulo 24](/curso/cloud/24) |
 | MemoryDB | Redis que no pierde datos; sirve de base principal | **Motor real** |
 | Timestream para InfluxDB | Mediciones en el tiempo, como temperaturas | **Motor real** |
-| Redshift | Almacén para reportes muy grandes | **Motor real** |
+| Redshift | Almacén para reportes muy grandes | [Módulo 24](/curso/cloud/24) |
 | Redshift Data API | Consultar Redshift por HTTP | **Responde** |
 | Redshift Serverless | Redshift sin elegir servidores | **Guarda** |
-| OpenSearch | Buscar texto y analizar registros | **Motor real** |
+| OpenSearch | Buscar texto y analizar registros | [Módulo 24](/curso/cloud/24) |
 | Athena | SQL sobre archivos de S3 | [Módulo 17](/curso/cloud/17) |
 | Glue | Catálogo de tablas y trabajos de datos | [Módulo 17](/curso/cloud/17) |
 | Lake Formation | Permisos por tabla y columna en el lago | **Guarda** |

@@ -219,4 +219,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Rastro de auditoría con un borrado atribuido a una persona, permisos por pedido en Cedar y una comprobación de cumplimiento, en ~/labs/cloud/aurora/auditoria',
     ['aws']
   ),
+  m(24, 'Más bases de datos: cada pregunta, su motor', 'Más bases', 'Experto', '2 h 25 min', '#0f6d8c',
+    'Elige la base según la pregunta: busca con errores en OpenSearch, guarda fichas distintas en DocumentDB, recomienda con un grafo en Neptune y saca reportes en Redshift.',
+    ['OpenSearch: buscar como busca una persona', 'DocumentDB: registros distintos', 'Neptune: recorrer relaciones', 'Redshift: reportes y cierre'],
+    ['Encuentra un producto mal escrito', 'Recomienda a quién seguir', 'Carga un archivo de S3 y suma ventas por mes'],
+    ['¿Por qué el buscador no reemplaza a tu base principal?', '¿Cuándo una tabla es mejor que un grafo?'],
+    ['OpenSearch', 'DocumentDB', 'Neptune', 'Redshift', 'Gremlin'],
+    'Cuatro motores con datos de la tienda: buscador, fichas, recomendaciones y reporte mensual, en ~/labs/cloud/aurora/bases',
+    ['aws']
+  ),
 ];

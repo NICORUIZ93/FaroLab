@@ -3027,6 +3027,24 @@
         "title": "Config: revisar que todo cumpla, y cierre",
         "fragment": "tema-4-config-revisar-que-todo-cumpla-y-cierre"
       }
+    ],
+    "24": [
+      {
+        "title": "OpenSearch: buscar como busca una persona",
+        "fragment": "tema-1-opensearch-buscar-como-busca-una-persona"
+      },
+      {
+        "title": "DocumentDB: registros que no son todos iguales",
+        "fragment": "tema-2-documentdb-registros-que-no-son-todos-iguales"
+      },
+      {
+        "title": "Neptune: cuando la pregunta es «quién conoce a quién»",
+        "fragment": "tema-3-neptune-cuando-la-pregunta-es-quien-conoce-a-quien"
+      },
+      {
+        "title": "Redshift: reportes sobre muchos datos, y cierre",
+        "fragment": "tema-4-redshift-reportes-sobre-muchos-datos-y-cierre"
+      }
     ]
   },
   "control-1": {
