@@ -6628,6 +6628,32 @@
         "title": "Controlar el ritmo · Máster · 25 min",
         "fragment": "tema-5-controlar-el-ritmo-master-25-min"
       }
+    ],
+    "5": [
+      {
+        "title": "Una base de datos de verdad",
+        "fragment": "tema-1-una-base-de-datos-de-verdad"
+      },
+      {
+        "title": "Encontrar la consulta culpable",
+        "fragment": "tema-2-encontrar-la-consulta-culpable"
+      },
+      {
+        "title": "Poner el índice",
+        "fragment": "tema-3-poner-el-indice"
+      },
+      {
+        "title": "Consultas en bucle (N+1)",
+        "fragment": "tema-4-consultas-en-bucle-n-1"
+      },
+      {
+        "title": "El pool de conexiones",
+        "fragment": "tema-5-el-pool-de-conexiones"
+      },
+      {
+        "title": "Filas bloqueadas · Máster · 30 min",
+        "fragment": "tema-6-filas-bloqueadas-master-30-min"
+      }
     ]
   },
   "react": {

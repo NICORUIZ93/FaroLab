@@ -109,6 +109,7 @@ import { PC01_NUMEROS, PC01_PROMEDIO, PC01_PAUSA, PC01_RODILLA, PC01_UMBRAL } fr
 import { PC02_HUMO, PC02_CARGA, PC02_ESTRES, PC02_PICO, PC02_RESISTENCIA } from './codigo-vivo/pruebas-carga-2';
 import { PC03_TOKEN, PC03_CORRELACION, PC03_MEZCLA, PC03_SIN_CHECK, PC03_CACHE } from './codigo-vivo/pruebas-carga-3';
 import { PC04_PLAN, PC04_RESUMEN, PC04_AFIRMACION, PC04_CORRELACION, PC04_RITMO } from './codigo-vivo/pruebas-carga-4';
+import { PC05_MEDIR, PC05_CULPABLE, PC05_INDICE, PC05_BUCLE, PC05_POOL, PC05_BLOQUEO } from './codigo-vivo/pruebas-carga-5';
 import { MS21_PUERTAS, MS21_UNA, MS21_RECORRIDO, MS21_CAOS, MS21_AUDITORIA } from './codigo-vivo/microservicios-21';
 import { ANM_TRANSICIONES, ANM_ENTER_LEAVE, ANM_KEYFRAMES } from './codigo-vivo/angular-anim';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
@@ -1051,6 +1052,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'pc04-afirmacion': { title: ANIMATION_TITLES['pc04-afirmacion'], component: CodigoVivoComponent, inputs: { config: PC04_AFIRMACION } },
   'pc04-correlacion': { title: ANIMATION_TITLES['pc04-correlacion'], component: CodigoVivoComponent, inputs: { config: PC04_CORRELACION } },
   'pc04-ritmo': { title: ANIMATION_TITLES['pc04-ritmo'], component: CodigoVivoComponent, inputs: { config: PC04_RITMO } },
+  'pc05-medir': { title: ANIMATION_TITLES['pc05-medir'], component: CodigoVivoComponent, inputs: { config: PC05_MEDIR } },
+  'pc05-culpable': { title: ANIMATION_TITLES['pc05-culpable'], component: CodigoVivoComponent, inputs: { config: PC05_CULPABLE } },
+  'pc05-indice': { title: ANIMATION_TITLES['pc05-indice'], component: CodigoVivoComponent, inputs: { config: PC05_INDICE } },
+  'pc05-bucle': { title: ANIMATION_TITLES['pc05-bucle'], component: CodigoVivoComponent, inputs: { config: PC05_BUCLE } },
+  'pc05-pool': { title: ANIMATION_TITLES['pc05-pool'], component: CodigoVivoComponent, inputs: { config: PC05_POOL } },
+  'pc05-bloqueo': { title: ANIMATION_TITLES['pc05-bloqueo'], component: CodigoVivoComponent, inputs: { config: PC05_BLOQUEO } },
   'ms21-puertas': { title: ANIMATION_TITLES['ms21-puertas'], component: CodigoVivoComponent, inputs: { config: MS21_PUERTAS } },
   'ms21-una': { title: ANIMATION_TITLES['ms21-una'], component: CodigoVivoComponent, inputs: { config: MS21_UNA } },
   'ms21-recorrido': { title: ANIMATION_TITLES['ms21-recorrido'], component: CodigoVivoComponent, inputs: { config: MS21_RECORRIDO } },

@@ -305,6 +305,80 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "5",
+   "kind": "current",
+   "title": null,
+   "topicCount": 6,
+   "topics": [
+    {
+     "title": "Una base de datos de verdad",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 1,
+      "fragment": "tema-1-una-base-de-datos-de-verdad"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Encontrar la consulta culpable",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 2,
+      "fragment": "tema-2-encontrar-la-consulta-culpable"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Poner el índice",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 3,
+      "fragment": "tema-3-poner-el-indice"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Consultas en bucle (N+1)",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 4,
+      "fragment": "tema-4-consultas-en-bucle-n-1"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El pool de conexiones",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 5,
+      "fragment": "tema-5-el-pool-de-conexiones"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Filas bloqueadas · Máster · 30 min",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 6,
+      "fragment": "tema-6-filas-bloqueadas-master-30-min"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

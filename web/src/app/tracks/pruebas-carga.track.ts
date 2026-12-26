@@ -36,4 +36,11 @@ export const PRUEBAS_CARGA_MODULES: CourseModule[] = [
     [],
     ['JMeter 5.6', 'Docker Compose'],
     'Dominar: probar con JMeter sin engañarse.'),
+  m(5, 'Atascos en la base de datos', 'Base de datos', 'Integración', '2 h 40 min', '#b45309',
+    'Consultas sin índice, consultas en bucle, pool de conexiones y filas bloqueadas, medidos antes y después.',
+    ['Una base de datos de verdad', 'Encontrar la consulta culpable', 'Poner el índice', 'Consultas en bucle (N+1)', 'El pool de conexiones', 'Filas bloqueadas'],
+    ['Repite los ejemplos en tu computador'],
+    [],
+    ['PostgreSQL 18', 'k6 2.4', 'Docker Compose'],
+    'Dominar: encontrar y corregir atascos de base de datos.'),
 ];

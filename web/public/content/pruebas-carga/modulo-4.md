@@ -497,4 +497,4 @@ paso: El ritmo logrado es la capacidad real de esa prueba.
 
 ## Qué sigue
 
-El siguiente capítulo busca los atascos en la base de datos, la causa más común de lentitud.
+Continúa con [Módulo 5: Atascos en la base de datos](/curso/pruebas-carga/5), una de las causas más frecuentes de lentitud.
