@@ -1,17 +1,58 @@
 # Módulo 9: Seguridad, autenticación y roles
 
+**Objetivo:** que nadie entre sin identificarse y que cada programa pueda hacer **solo lo suyo**.
+
 **Vienes de:** [Módulo 8: Change Streams](/curso/mongodb/8).
 
 **Sigues con:** [Módulo 10: Réplicas, escalado y proyecto](/curso/mongodb/10).
 
-Una base sin autenticación es una puerta abierta. MongoDB trae **autenticación** (quién eres) y **control de acceso por roles** (qué puedes hacer). Aquí creas usuarios, les asignas roles con el mínimo privilegio y defines roles propios acotados a una colección.
+## Punto de partida
 
-**Necesitas:** una instancia de MongoDB donde puedas crear usuarios (con control de acceso habilitado).
+```bash
+mkdir -p ~/labs/mongodb/aurora/m09 && cd ~/labs/mongodb/aurora/m09
+```
 
-**Al terminar podrás:**
-- Habilitar autenticación y crear usuarios.
-- Asignar roles integrados con el mínimo privilegio.
-- Definir un rol propio limitado a ciertas acciones.
+Este capítulo usa otro Compose: un nodo **con autenticación**. La clave `solo-lab` es de práctica; en un servidor real genera claves largas y guárdalas fuera del código.
+
+`m09/docker-compose.yml`
+
+```yaml
+name: aurora-mongo
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: mongo
+    # crear el usuario raíz activa la autenticación
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: solo-lab      # solo para el laboratorio
+    ports: ["127.0.0.1:27017:27017"]            # solo accesible desde tu equipo
+    volumes: ["./:/lab"]
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --host $$(hostname) -u admin -p solo-lab --quiet --eval 'db.adminCommand({ping:1})'"]
+      interval: 2s
+      retries: 30
+```
+
+`m09/correr.sh`
+
+```bash
+#!/bin/bash
+# correr.sh <usuario> <archivo.js>: entra con ese usuario y ejecuta el archivo
+docker compose exec -T mongo mongosh tienda --quiet \
+  -u "$1" -p "${CLAVE:-solo-lab}" --authenticationDatabase admin --file "/lab/$2"
+```
+
+```bash
+docker rm -f mongo > /dev/null 2>&1
+docker compose up -d --wait > /dev/null 2>&1
+sleep 3
+docker compose exec -T mongo mongosh -u admin -p solo-lab --authenticationDatabase admin --quiet --eval "db.version().slice(0, 3)"
+```
+
+```salida
+7.0
+```
 
 ## Aprende construyendo
 
@@ -19,87 +60,228 @@ Una base sin autenticación es una puerta abierta. MongoDB trae **autenticación
 
 #### Explicación
 
-Con el control de acceso habilitado (`--auth`), nadie opera sin identificarse. Creas usuarios con `createUser`, cada uno con una contraseña y una lista de **roles**. MongoDB trae roles integrados como `read` (solo lectura), `readWrite` (lectura y escritura) y `dbAdmin`. La regla de oro: dar a cada usuario el **mínimo privilegio** que necesita, nunca más.
+**Autenticación** es demostrar quién eres. **Autorización** es qué puedes hacer.
+
+Sin autenticación, cualquiera que alcance el puerto lee y borra todo. Es una de las causas típicas de bases expuestas en internet.
+
+El administrador crea usuarios y no se usa en la aplicación. Cada programa tiene el suyo, con un **rol** como `readWrite` sobre una sola base.
+
+`authenticationDatabase` indica dónde está definido el usuario, no sobre qué base trabaja.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  U["createUser(reportes)"] --> R["rol de solo lectura"]
-  R --> A{"intenta escribir"}
-  A -->|denegado| X["sin permiso"]
+```animacion
+mdb09-usuarios
 ```
 
+**Ejemplo 1 · Intentar entrar sin credenciales**
+
+`m09/anonimo.js`
+
 ```js
-db.createUser({
-  user: 'reportes',
-  pwd: passwordPrompt(),
-  roles: [{ role: 'read', db: 'tienda' }],
-});
+try {
+  db.pedidos.find().toArray();
+} catch (e) {
+  console.log("anónimo:", e.codeName);
+}
+```
+
+```bash
+docker compose exec -T mongo mongosh tienda --quiet --file /lab/anonimo.js
 ```
 
 ```salida
-usuario 'reportes' creado con rol de solo lectura sobre 'tienda'
+anónimo: Unauthorized
+```
+
+**Ejemplo 2 · Un usuario para la aplicación**
+
+`m09/crear.js`
+
+```js
+db.pedidos.drop();
+db.pedidos.insertMany([{ cliente: "Ana", total: 90 }, { cliente: "Luis", total: 40 }]);
+db.getSiblingDB("admin").createUser({ user: "app", pwd: "solo-lab", roles: [{ role: "readWrite", db: "tienda" }] });
+console.log("usuario app creado");
+```
+
+`m09/usar.js`
+
+```js
+console.log("app lee", db.pedidos.countDocuments(), "pedidos");
+try {
+  db.getSiblingDB("nomina").sueldos.find().toArray();
+} catch (e) {
+  console.log("otra base:", e.codeName);
+}
+```
+
+```bash
+bash correr.sh admin crear.js
+bash correr.sh app usar.js
+```
+
+```salida
+usuario app creado
+app lee 2 pedidos
+otra base: Unauthorized
 ```
 
 #### Comprueba que funciona
 
-El usuario `reportes` puede consultar la base de la tienda pero no modificarla, porque su rol es `read`. Si intentara insertar o borrar, MongoDB rechazaría la operación por falta de permisos. Dar solo lectura a quien solo genera informes es exactamente el mínimo privilegio.
+1. Ejecuta los dos ejemplos.
+2. Explica por qué `app` no puede leer `nomina`: su rol nombra solo `tienda`.
 
-### Tema 2: Roles propios con privilegios acotados · Integración · 40 min
+**Si no ves eso:** si `crear.js` dice que el usuario ya existe, recrea el laboratorio con el primer bloque.
+
+### Tema 2: Roles propios con privilegios acotados · Integración · 45 min
 
 #### Explicación
 
-A veces los roles integrados son demasiado amplios. Con `createRole` defines un rol **a la medida**: exactamente qué **acciones** (`find`, `insert`, `update`…) sobre qué **recurso** (una base, una colección). Así un servicio de reportes puede leer solo la colección `pedidos`, y nada más. Es el mínimo privilegio llevado al detalle.
+Un **privilegio** une un **recurso** (base y colección) con **acciones** (`find`, `insert`, `update`, `remove`).
+
+`createRole` agrupa privilegios. Así un analista lee pedidos y nada más: **mínimo privilegio**.
+
+Para ocultar campos, crea una **vista** sin ellos y da permiso solo sobre la vista.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  CR["createRole(soloLectura)"] --> P["privilegio: find en pedidos"]
-  P --> U["createUser(reportes) con ese rol"]
+```animacion
+mdb09-rol
 ```
 
+**Ejemplo 1 · Un analista que no ve nombres**
+
+`m09/rol.js`
+
 ```js
-db.runCommand({ createRole: 'soloLectura',
-  privileges: [{ resource: { db: 'tienda', collection: 'pedidos' }, actions: ['find'] }],
-  roles: [] });
-db.runCommand({ createUser: 'reportes', pwd: 'x', roles: ['soloLectura'] });
-db.runCommand({ usersInfo: 'reportes' });
+db.createView("pedidos_publicos", "pedidos", [{ $project: { _id: 0, total: 1 } }]);
+const admin = db.getSiblingDB("admin");
+admin.createRole({
+  role: "verTotales",
+  privileges: [{ resource: { db: "tienda", collection: "pedidos_publicos" }, actions: ["find"] }],
+  roles: [],
+});
+admin.createUser({ user: "analista", pwd: "solo-lab", roles: ["verTotales"] });
+console.log("rol y usuario creados");
+```
+
+`m09/analista.js`
+
+```js
+console.log("ve:", db.pedidos_publicos.find().toArray().map(d => JSON.stringify(d)).join(","));
+function probar(nombre, accion) {
+  try {
+    accion();
+    console.log(`${nombre}: permitido`);
+  } catch (e) {
+    console.log(`${nombre}: ${e.codeName}`);
+  }
+}
+probar("escribir", () => db.pedidos.insertOne({ total: 1 }));
+probar("colección original", () => db.pedidos.findOne());
+```
+
+```bash
+bash correr.sh admin rol.js
+bash correr.sh analista analista.js
 ```
 
 ```salida
-USUARIO creado: reportes -> roles: ["soloLectura"]
+rol y usuario creados
+ve: {"total":90},{"total":40}
+escribir: Unauthorized
+colección original: Unauthorized
 ```
 
 #### Comprueba que funciona
 
-El rol `soloLectura` concede únicamente `find` sobre la colección `pedidos`, y el usuario `reportes` lo lleva. No puede tocar otras colecciones ni escribir. Definir roles acotados a acciones y recursos concretos es la diferencia entre "acceso de lectura a todo" y "leer exactamente lo que este servicio necesita".
+1. Ejecuta el ejemplo.
+2. **Rompe y comprueba · 2 min:** añade `"insert"` sobre `pedidos` a un privilegio nuevo y recrea el laboratorio: «escribir» pasa a permitido.
 
-## Qué sigue
+**Si no ves eso:** un rol se guarda en `admin`; vuelve a levantar el laboratorio para empezar limpio.
 
-En el **Módulo 10** cierras el curso: cómo MongoDB sobrevive a caídas (réplicas) y crece (sharding), con un proyecto final que junta modelado, consultas, agregación, índices, transacciones y lo que acabas de ver de validación, eventos y seguridad.
+### Tema 3: Rotar claves y quitar accesos · Experto · 35 min
+
+#### Explicación
+
+Las claves se **rotan**: se cambian cada cierto tiempo y siempre que se filtren. `updateUser` la cambia al momento.
+
+`revokeRolesFromUser` quita permisos y `dropUser` borra la cuenta.
+
+Para producción añade TLS (cifra la conexión), no publiques el puerto a internet y lee la clave de una variable de entorno o un gestor de secretos.
+
+En un conjunto de réplicas con autenticación, los nodos también se autentican entre sí, con un archivo de clave o certificados.
+
+#### Ejemplos
+
+```animacion
+mdb09-rotar
+```
+
+**Ejemplo 1 · Cambiar la clave de la aplicación**
+
+`m09/rotar.js`
+
+```js
+db.getSiblingDB("admin").updateUser("app", { pwd: "nueva-lab" });
+console.log("clave cambiada");
+```
+
+```bash
+bash correr.sh admin rotar.js
+bash correr.sh app usar.js 2>&1 | tail -1
+CLAVE=nueva-lab bash correr.sh app usar.js
+```
+
+```salida
+clave cambiada
+MongoServerError: Authentication failed.
+app lee 2 pedidos
+otra base: Unauthorized
+```
+
+En una aplicación real se crea primero un segundo usuario, se despliega la nueva clave y después se borra el viejo. Así no hay corte.
+
+**Ejemplo 2 · Apagar**
+
+```bash
+docker compose down > /dev/null 2>&1 && echo "apagado"
+```
+
+```salida
+apagado
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta los ejemplos.
+2. Di qué harías si la clave de `app` aparece en un repositorio: rotarla ya, porque borrar el texto no la invalida.
+
+**Si no ves eso:** `CLAVE=` va en la misma línea, delante del comando.
 
 ## Autoevaluación del capítulo
 
 ```practica
 id: mo9-minimo
-pregunta: A un usuario que solo genera informes, ¿qué rol le das (mínimo privilegio)?
+pregunta: ¿Qué rol das a un programa que solo lee una colección?
 opciones:
-- readWrite
-- [x] read (solo lectura)
-- dbAdmin
+- Un rol propio con find sobre esa colección *
 - root
-pista: Solo necesita consultar, no escribir.
-paso: El mínimo privilegio da solo lo necesario.
-paso: Para informes basta read (solo lectura).
+- readWriteAnyDatabase
+explicacion: Mínimo privilegio.
+paso: Solo necesita leer.
+paso: Solo en esa colección.
 ```
 
 ```practica
-id: mo9-createrole
-pregunta: ¿Qué comando crea un rol a la medida con acciones y recurso concretos?
-texto: createRole
-pista: Para privilegios más acotados que los roles integrados.
-paso: Los roles integrados (read, readWrite) pueden ser demasiado amplios.
-paso: createRole define acciones (find) sobre un recurso (una colección) exactos.
+id: mo9-filtrada
+pregunta: Una clave se filtró y borraste el texto del repositorio. ¿Basta? Responde sí o no.
+texto: no
+paso: Quien la copió todavía puede usarla.
+paso: Respuesta: no, hay que rotarla.
 ```
+
+## Qué sigue
+
+En el [módulo 10](/curso/mongodb/10) la base sigue en pie aunque caiga un servidor, y construyes la tienda completa.

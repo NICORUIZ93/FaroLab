@@ -1,129 +1,264 @@
 # Módulo 1: Documentos y CRUD
 
+**Objetivo:** crear, leer, actualizar y borrar documentos sabiendo qué respondió la base en cada paso.
+
 **Vienes de:** [Módulo 0: Orientación e instalación](/curso/mongodb/0).
 
-**Sigues con:** [Módulo 2: Modelado: embebido vs referencias](/curso/mongodb/2).
+**Sigues con:** [Módulo 2: Modelado](/curso/mongodb/2).
 
-CRUD son las cuatro operaciones que harás el 90% del tiempo: **C**rear, **L**eer (Read), **A**ctualizar (Update) y **B**orrar (Delete) documentos. Aquí las haces todas sobre una colección de pedidos, con datos reales.
+Estas cuatro operaciones se llaman **CRUD** (*create, read, update, delete*). Cada una tiene versión para uno (`One`) o para muchos (`Many`).
 
-**Necesitas:** MongoDB corriendo del [Módulo 0](/curso/mongodb/0).
+## Punto de partida
 
-**Al terminar podrás:**
-- Insertar y leer documentos en una colección.
-- Actualizar y borrar documentos por filtro.
-- Entender el `_id` y los tipos de datos.
+```bash
+mkdir -p ~/labs/mongodb/aurora/m01 && cd ~/labs/mongodb/aurora/m01
+```
+
+Solo necesitas Docker. El servidor arranca como **conjunto de réplicas** de un nodo, que más adelante exigen las transacciones.
+
+`m01/docker-compose.yml`
+
+```yaml
+name: aurora-mongo
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: mongo
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    volumes: ["./:/lab"]          # tus archivos .js, visibles dentro
+    healthcheck:
+      # inicia el conjunto de réplicas la primera vez
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status() } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}) }"]
+      interval: 2s
+      retries: 30
+```
+
+`m01/correr.sh`
+
+```bash
+#!/bin/bash
+# correr.sh <archivo.js>: ejecuta un archivo con mongosh dentro del contenedor
+docker compose exec -T mongo mongosh tienda --quiet --file "/lab/$1"
+```
+
+Si vienes de otro capítulo, apaga antes su contenedor: usa el mismo nombre y puerto.
+
+```bash
+docker rm -f mongo > /dev/null 2>&1
+docker compose up -d --wait > /dev/null 2>&1
+sleep 3
+docker compose exec -T mongo mongosh --quiet --eval "db.version().slice(0, 3)"
+```
+
+```salida
+7.0
+```
 
 ## Aprende construyendo
 
-### Tema 1: Insertar y leer documentos · Fundamentos · 30 min
+### Tema 1: Crear y leer · Fundamentos · 35 min
 
 #### Explicación
 
-Insertas con `insertOne` (un documento) o `insertMany` (varios), y lees con `find` (varios, con filtro) o `findOne` (el primero que coincida). Un filtro es un documento que describe lo que buscas: `{ estado: "PAGADO" }` trae los que tengan ese campo con ese valor. Sin filtro, `find({})` trae todo.
+`insertOne` e `insertMany` guardan documentos. `find` devuelve un **cursor** con todos los que cumplen un **filtro**; `findOne` devuelve el primero.
+
+El filtro es un documento: `{ estado: "PAGADO" }` significa «los que tengan ese valor». Dos campos a la vez significan **y**.
+
+El segundo argumento, la **proyección**, elige qué campos traer.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  I["insertMany([3 pedidos])"] --> C["colección pedidos"]
-  C --> F["countDocuments()"]
+```animacion
+mdb01-leer
 ```
 
+**Ejemplo 1 · Guardar varios a la vez**
+
+`m01/crear.js`
+
 ```js
-db.pedidos.insertMany([
-  { _id: 'P-001', cliente: 'Ana',  total: 45000, estado: 'PAGADO' },
-  { _id: 'P-002', cliente: 'Luis', total: 30000, estado: 'PENDIENTE' },
-  { _id: 'P-003', cliente: 'Ana',  total: 12000, estado: 'PAGADO' },
+db.pedidos.drop();
+const r = db.pedidos.insertMany([
+  { _id: "P-001", cliente: "Ana",  total: 45000,  estado: "PAGADO" },
+  { _id: "P-002", cliente: "Luis", total: 8000,   estado: "CREADO" },
+  { _id: "P-003", cliente: "Ana",  total: 120000, estado: "PAGADO" }
 ]);
-db.pedidos.countDocuments();
+console.log("guardados:", Object.keys(r.insertedIds).length);
+```
+
+```bash
+bash correr.sh crear.js
 ```
 
 ```salida
-insertados: 3
+guardados: 3
 ```
+
+**Ejemplo 2 · Filtrar y elegir campos**
+
+`m01/leer.js`
+
+```js
+db.pedidos.find({ estado: "PAGADO" }).forEach(p => console.log(p._id, p.total));
+console.log("de Ana y pagados:", db.pedidos.countDocuments({ cliente: "Ana", estado: "PAGADO" }));
+console.log(JSON.stringify(db.pedidos.findOne({ _id: "P-002" }, { _id: 0, cliente: 1, total: 1 })));
+console.log("no existe:", db.pedidos.findOne({ _id: "P-999" }));
+```
+
+```bash
+bash correr.sh leer.js
+```
+
+```salida
+P-001 45000
+P-003 120000
+de Ana y pagados: 2
+{"cliente":"Luis","total":8000}
+no existe: null
+```
+
+Cuando nada cumple el filtro, `findOne` devuelve `null`. No es un error: tu programa debe comprobarlo.
 
 #### Comprueba que funciona
 
-`countDocuments()` devolvió `3`: los tres pedidos quedaron guardados. Cada uno es un documento independiente dentro de la colección `pedidos`, y puedes leerlos con `db.pedidos.find({ cliente: 'Ana' })` para traer solo los de Ana.
+1. Ejecuta los dos archivos.
+2. **Rompe y comprueba · 2 min:** predice qué hace el filtro `{ total: "45000" }`, con comillas. No encuentra nada: el texto y el número no son iguales.
 
-### Tema 2: Actualizar y borrar · Fundamentos · 30 min
+**Si no ves eso:** ejecuta primero `crear.js`.
+
+### Tema 2: Actualizar · Fundamentos · 35 min
 
 #### Explicación
 
-`updateOne(filtro, cambio)` modifica el primer documento que coincide. El cambio usa operadores: `$set` fija un campo, `$inc` lo incrementa. Borrar es `deleteOne`/`deleteMany`. Las operaciones devuelven un resumen (`matchedCount`, `modifiedCount`) para que sepas si cambió algo: si `matchedCount` es 0, tu filtro no encontró nada.
+`updateOne` recibe un filtro y **operadores de actualización**. `$set` cambia campos; `$inc` suma; `$push` añade a una lista.
+
+La respuesta trae `matchedCount` (cuántos cumplían) y `modifiedCount` (cuántos cambiaron de verdad). Son distintos si el valor ya era ese.
+
+Con `upsert: true`, si no existe, lo crea.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  U["updateOne({_id:'P-002'}, {$set:{estado:'PAGADO'}})"] --> D["documento P-002"]
-  D --> V["findOne -> estado PAGADO"]
+```animacion
+mdb01-actualizar
 ```
 
+**Ejemplo 1 · $set, $inc, $push y upsert**
+
+`m01/actualizar.js`
+
 ```js
-db.pedidos.updateOne({ _id: 'P-002' }, { $set: { estado: 'PAGADO' } });
-db.pedidos.findOne({ _id: 'P-002' }).estado;
+const pagar = () => db.pedidos.updateOne({ _id: "P-002" }, { $set: { estado: "PAGADO" } });
+for (const vez of ["1ª", "2ª"]) {
+  const r = pagar();
+  console.log(vez + ": encontrados", r.matchedCount, "modificados", r.modifiedCount);
+}
+db.pedidos.updateOne({ _id: "P-002" }, { $inc: { total: 500 }, $push: { notas: "envío" } });
+console.log(JSON.stringify(db.pedidos.findOne({ _id: "P-002" })));
+
+const u = db.pedidos.updateOne({ _id: "P-004" },
+  { $set: { cliente: "Eva", total: 3000 }, $setOnInsert: { estado: "CREADO" } },
+  { upsert: true });
+console.log("creado por upsert:", u.upsertedCount);
+```
+
+```bash
+bash correr.sh actualizar.js
 ```
 
 ```salida
-P-002 tras update: PAGADO
+1ª: encontrados 1 modificados 1
+2ª: encontrados 1 modificados 0
+{"_id":"P-002","cliente":"Luis","total":8500,"estado":"PAGADO","notas":["envío"]}
+creado por upsert: 1
 ```
+
+`$inc` suma en el servidor: dos programas pueden sumar a la vez sin pisarse. Leer, sumar en tu código y guardar sí perdería cambios.
 
 #### Comprueba que funciona
 
-El pedido `P-002` pasó de `PENDIENTE` a `PAGADO`. Como filtramos por `_id`, cambió exactamente ese documento y ningún otro. Si hubieras querido cambiar varios a la vez (todos los de un cliente, por ejemplo), usarías `updateMany`.
+1. Ejecuta el ejemplo.
+2. Ejecútalo otra vez: el total vuelve a subir 500 y `creado por upsert` pasa a `0`.
 
-### Tema 3: Tipos de datos y `_id` · Fundamentos · 30 min
+**Si no ves eso:** ejecuta `crear.js` para volver al punto de partida.
+
+### Tema 3: Borrar con cuidado · Fundamentos · 20 min
 
 #### Explicación
 
-Un documento guarda tipos ricos: texto, números, booleanos, fechas, arreglos y hasta otros documentos anidados. Todo documento tiene un campo `_id` único que es su llave primaria; si no lo defines, MongoDB le pone un `ObjectId` generado automáticamente (un identificador de 12 bytes con marca de tiempo). Puedes elegir tu propio `_id` (como `'P-001'`) cuando tienes un identificador natural.
+`deleteOne` borra el primero que cumple; `deleteMany`, **todos**. No hay papelera.
+
+Regla: antes de borrar, ejecuta el **mismo filtro** con `countDocuments` y mira el número. Un filtro vacío `{}` borra la colección entera.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  A["insertOne sin _id"] --> B["Mongo genera ObjectId"]
-  C["insertOne con _id:'P-001'"] --> D["usa tu identificador"]
+```animacion
+mdb01-borrar
 ```
 
+**Ejemplo 1 · Contar y después borrar**
+
+`m01/borrar.js`
+
 ```js
-// sin _id: Mongo genera uno
-db.clientes.insertOne({ nombre: 'Ana' });
-// con _id propio y tipos variados
-db.clientes.insertOne({ _id: 'c-ana', nombre: 'Ana', activa: true, desde: new Date('2026-01-10'), tags: ['vip', 'bogota'] });
+const filtro = { estado: "CREADO" };
+console.log("van a borrarse:", db.pedidos.countDocuments(filtro));
+console.log("borrados:", db.pedidos.deleteMany(filtro).deletedCount);
+console.log("quedan:", db.pedidos.countDocuments({}));
+```
+
+```bash
+bash correr.sh borrar.js
 ```
 
 ```salida
-cliente sin _id -> _id: 6b298c23b9578452a0b289a7
-cliente c-ana   -> _id: "c-ana" tags: ["vip","bogota"] activa: true
+van a borrarse: 1
+borrados: 1
+quedan: 3
+```
+
+Muchas aplicaciones no borran: marcan `borrado: true` y filtran. Así se puede deshacer y auditar.
+
+**Ejemplo 2 · Apagar**
+
+```bash
+docker compose down > /dev/null 2>&1 && echo "apagado"
+```
+
+```salida
+apagado
 ```
 
 #### Comprueba que funciona
 
-El primer cliente recibió un `ObjectId` automático; el segundo usó `'c-ana'` como `_id` y guardó un booleano, una fecha y un arreglo sin ninguna definición previa de esquema. Esa flexibilidad de tipos y de forma es el corazón del modelo documental.
+1. Ejecuta los ejemplos en orden.
+2. Escribe el filtro que borraría solo los pedidos de Ana con total menor que 50000, y cuéntalos antes: `{ cliente: "Ana", total: { $lt: 50000 } }`.
 
-## Qué sigue
-
-En el **Módulo 2** viene la decisión más importante de MongoDB: cuándo meter datos **dentro** del documento (embebido) y cuándo guardarlos en otra colección (referencia).
+**Si no ves eso:** si `quedan` es otro número, repite desde `crear.js`.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: mo1-count
-pregunta: Tras insertar 3 pedidos con insertMany, ¿qué devuelve countDocuments()?
-respuesta: 3
-tolerancia: 0
-pista: Lo viste ejecutado en el módulo.
-paso: insertMany guardó tres documentos.
-paso: countDocuments() cuenta los de la colección: 3.
+id: mo1-matched
+pregunta: updateOne responde matchedCount 1 y modifiedCount 0. ¿Qué pasó?
+opciones:
+- El documento ya tenía ese valor *
+- No existía el documento
+- Hubo un error de conexión
+explicacion: Encontró el documento, pero no había nada que cambiar.
+paso: matched cuenta los que cumplen el filtro.
+paso: modified cuenta los que cambiaron.
 ```
 
 ```practica
-id: mo1-update
-pregunta: ¿Qué operador de updateOne FIJA el valor de un campo?
-texto: $set
-pista: "set" = fijar.
-paso: updateOne recibe un operador de modificación.
-paso: $set fija el campo al nuevo valor.
+id: mo1-inc
+pregunta: ¿Qué operador suma a un número directamente en el servidor?
+texto: $inc
+texto: inc
+paso: No leas y vuelvas a guardar.
+paso: El operador se llama $inc.
 ```
+
+## Qué sigue
+
+En el [módulo 2](/curso/mongodb/2) decides la forma de tus documentos: incrustar o referenciar.

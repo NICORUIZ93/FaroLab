@@ -1,109 +1,287 @@
 # Módulo 7: Validación de esquema
 
+**Objetivo:** que la base **rechace** documentos mal formados, venga de donde venga la escritura.
+
 **Vienes de:** [Módulo 6: Transacciones y consistencia](/curso/mongodb/6).
 
 **Sigues con:** [Módulo 8: Change Streams](/curso/mongodb/8).
 
-El esquema flexible de MongoDB es una ventaja, pero en producción no quieres que entre cualquier documento: un pedido sin cliente o con un total negativo corrompe tus datos. La **validación de esquema** (`$jsonSchema`) pone reglas que la base hace cumplir en cada inserción y actualización.
+## Punto de partida
 
-**Necesitas:** CRUD del [Módulo 1](/curso/mongodb/1).
+```bash
+mkdir -p ~/labs/mongodb/aurora/m07 && cd ~/labs/mongodb/aurora/m07
+```
 
-**Al terminar podrás:**
-- Definir un validador `$jsonSchema` en una colección.
-- Exigir campos obligatorios y tipos correctos.
-- Entender el nivel y la acción de validación.
+Solo necesitas Docker. El servidor arranca como **conjunto de réplicas** de un nodo, que más adelante exigen las transacciones.
+
+`m07/docker-compose.yml`
+
+```yaml
+name: aurora-mongo
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: mongo
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    volumes: ["./:/lab"]          # tus archivos .js, visibles dentro
+    healthcheck:
+      # inicia el conjunto de réplicas la primera vez
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status() } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}) }"]
+      interval: 2s
+      retries: 30
+```
+
+`m07/correr.sh`
+
+```bash
+#!/bin/bash
+# correr.sh <archivo.js>: ejecuta un archivo con mongosh dentro del contenedor
+docker compose exec -T mongo mongosh tienda --quiet --file "/lab/$1"
+```
+
+Si vienes de otro capítulo, apaga antes su contenedor: usa el mismo nombre y puerto.
+
+```bash
+docker rm -f mongo > /dev/null 2>&1
+docker compose up -d --wait > /dev/null 2>&1
+sleep 3
+docker compose exec -T mongo mongosh --quiet --eval "db.version().slice(0, 3)"
+```
+
+```salida
+7.0
+```
 
 ## Aprende construyendo
 
-### Tema 1: Un validador con $jsonSchema · Integración · 40 min
+### Tema 1: Un validador con $jsonSchema · Integración · 35 min
 
 #### Explicación
 
-Al crear la colección (o con `collMod`) le pasas un `validator` con `$jsonSchema`: una descripción de qué campos son **obligatorios** (`required`) y de qué **tipo** (`bsonType`) debe ser cada uno. A partir de ahí, MongoDB rechaza todo documento que no cumpla. Es tu red de seguridad contra datos malformados.
+MongoDB acepta cualquier forma de documento. Un **validador** es una regla que la colección comprueba en cada escritura.
+
+`$jsonSchema` describe la forma: `required` (campos obligatorios), `properties` (tipo y límites de cada uno) y `enum` (valores permitidos).
+
+`bsonType` usa los nombres de tipos de MongoDB: `string`, `int`, `long`, `decimal`, `date`, `object`, `array`.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  I["insertOne(doc)"] --> V{"¿cumple el jsonSchema?"}
-  V -->|sí| OK["se guarda"]
-  V -->|no| X["DocumentValidationFailure"]
+```animacion
+mdb07-validador
 ```
 
+**Ejemplo 1 · Reglas para los pedidos**
+
+`m07/reglas.js`
+
 ```js
-db.createCollection('pedidos', {
-  validator: { $jsonSchema: {
-    bsonType: 'object',
-    required: ['cliente', 'total'],
+var reglas = {
+  $jsonSchema: {
+    bsonType: "object",
+    required: ["cliente", "total", "estado"],
     properties: {
-      cliente: { bsonType: 'string' },
-      total: { bsonType: 'int', minimum: 0 },
+      cliente: { bsonType: "string", minLength: 1 },
+      total: { bsonType: "int", minimum: 0 },
+      estado: { enum: ["nuevo", "pagado", "enviado"] },
     },
-  } },
-});
-db.pedidos.insertOne({ cliente: 'Ana', total: 45000 });
+  },
+};
+function intentar(nombre, doc) {
+  try {
+    db.pedidos.insertOne(doc);
+    console.log(`${nombre}: insertado`);
+  } catch (e) {
+    console.log(`${nombre}: rechazado ${e.code}`);
+  }
+}
+```
+
+`m07/crear.js`
+
+```js
+load("/lab/reglas.js");
+db.pedidos.drop();
+db.createCollection("pedidos", { validator: reglas });
+intentar("pedido correcto", { cliente: "Ana", total: Int32(90), estado: "nuevo" });
+intentar("sin cliente", { total: Int32(90), estado: "nuevo" });
+intentar("total negativo", { cliente: "Ana", total: Int32(-1), estado: "nuevo" });
+intentar("total como texto", { cliente: "Ana", total: "90", estado: "nuevo" });
+intentar("estado inventado", { cliente: "Ana", total: Int32(90), estado: "perdido" });
+```
+
+```bash
+bash correr.sh crear.js
 ```
 
 ```salida
-VALIDO insertado: ok
+pedido correcto: insertado
+sin cliente: rechazado 121
+total negativo: rechazado 121
+total como texto: rechazado 121
+estado inventado: rechazado 121
 ```
+
+El código `121` es *Document failed validation*. `load` reutiliza las reglas y la función en los demás archivos.
 
 #### Comprueba que funciona
 
-El documento con `cliente` (texto) y `total` (entero ≥ 0) pasó. El validador vive en la colección, así que protege a **todas** las vías de escritura —tu app, un script, la consola—, no solo a una. Es una garantía del lado de la base, no de cada cliente.
+1. Ejecuta el ejemplo: entra uno y se rechazan cuatro.
+2. **Rompe y comprueba · 2 min:** borra `"cliente", ` de `required`. «sin cliente» pasa a insertado.
 
-### Tema 2: Rechazar lo inválido: tipos, rango y campos faltantes · Integración · 40 min
+**Si no ves eso:** el validador se fija al crear la colección; `crear.js` la borra primero.
+
+### Tema 2: Saber por qué se rechazó · Integración · 35 min
 
 #### Explicación
 
-El valor real aparece cuando llega un documento malo. Un `total` negativo viola `minimum: 0`; un documento sin `cliente` viola `required`. En ambos casos MongoDB lanza un **DocumentValidationFailure** y no guarda nada. Puedes elegir la **acción**: `error` (rechaza, por defecto) o `warn` (registra pero deja pasar, útil al migrar datos viejos).
+El mensaje «falló la validación» no dice qué campo está mal. El detalle viene en `errInfo`.
+
+Dentro, `schemaRulesNotSatisfied` lista cada regla incumplida: la palabra clave (`required`, `properties`) y el campo.
+
+Las reglas también se aplican al **actualizar**, no solo al insertar. Una actualización que dejaría el documento inválido falla y no cambia nada.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  A["total: -5"] --> R1["rechazado (minimum: 0)"]
-  B["sin campo cliente"] --> R2["rechazado (required)"]
+```animacion
+mdb07-detalle
 ```
 
+**Ejemplo 1 · Leer el motivo**
+
+`m07/detalle.js`
+
 ```js
-db.pedidos.insertOne({ cliente: 'Luis', total: -5 });   // viola minimum
-db.pedidos.insertOne({ cliente: 'Eva' });                // falta 'total'
+function motivos(error) {
+  for (const regla of error.errInfo.details.schemaRulesNotSatisfied) {
+    for (const p of regla.propertiesNotSatisfied ?? []) {
+      console.log("falla:", p.propertyName, `(${p.details.map(d => d.operatorName).join(", ")})`);
+    }
+    if (regla.missingProperties) console.log("faltan:", regla.missingProperties.join(", "));
+  }
+}
+try {
+  db.pedidos.insertOne({ total: Int32(-1), estado: "nuevo" });
+} catch (e) {
+  motivos(e);
+}
+try {
+  db.pedidos.updateOne({ cliente: "Ana" }, { $set: { total: Int32(-5) } });
+} catch (e) {
+  console.log("actualizar: rechazado", e.code, "| total sigue en", db.pedidos.findOne({ cliente: "Ana" }).total);
+}
+```
+
+```bash
+bash correr.sh detalle.js
 ```
 
 ```salida
-INVALIDO rechazado: DocumentValidationFailure (total<0)
-SIN campo requerido rechazado: DocumentValidationFailure
+falla: total (minimum)
+faltan: cliente
+actualizar: rechazado 121 | total sigue en 90
+```
+
+En tu aplicación, traduce ese detalle a un mensaje por campo. No devuelvas el error completo al usuario.
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo después del tema 1.
+2. Añade `cliente: ""` al primer documento y mira qué regla aparece.
+
+**Si no ves eso:** si no hay salida, la colección no existe con validador; ejecuta `crear.js`.
+
+### Tema 3: Poner reglas sobre datos que ya existen · Experto · 40 min
+
+#### Explicación
+
+`collMod` cambia el validador de una colección viva. **No revisa** los documentos que ya estaban.
+
+`validationLevel: "moderate"` no exige la regla al actualizar documentos que **ya** eran inválidos. Con `strict` (el valor por defecto) sí.
+
+`validationAction: "warn"` deja pasar y solo anota en el registro del servidor. Sirve para medir antes de bloquear.
+
+Para encontrar los antiguos, consulta con `$nor` sobre el mismo esquema.
+
+#### Ejemplos
+
+```animacion
+mdb07-migrar
+```
+
+**Ejemplo 1 · Exigir correo a clientes antiguos**
+
+`m07/migrar.js`
+
+```js
+db.clientes.drop();
+db.clientes.insertMany([{ nombre: "Ana", correo: "ana@example.com" }, { nombre: "Luis" }, { nombre: "Eva" }]);
+const regla = { $jsonSchema: { required: ["correo"], properties: { correo: { bsonType: "string", pattern: "@" } } } };
+
+db.runCommand({ collMod: "clientes", validator: regla, validationLevel: "moderate" });
+console.log("no cumplen:", db.clientes.countDocuments({ $nor: [regla] }));
+const r = db.clientes.updateOne({ nombre: "Luis" }, { $set: { ciudad: "Cali" } });
+console.log("moderate deja tocar a Luis:", r.modifiedCount === 1);
+
+db.clientes.find({ $nor: [regla] }).forEach(c =>
+  db.clientes.updateOne({ _id: c._id }, { $set: { correo: `${c.nombre.toLowerCase()}@pendiente.example.com` } }));
+console.log("no cumplen tras migrar:", db.clientes.countDocuments({ $nor: [regla] }));
+db.runCommand({ collMod: "clientes", validationLevel: "strict" });
+try {
+  db.clientes.insertOne({ nombre: "Sin" });
+} catch (e) {
+  console.log("nuevo sin correo: rechazado", e.code);
+}
+```
+
+```bash
+bash correr.sh migrar.js
+```
+
+```salida
+no cumplen: 2
+moderate deja tocar a Luis: true
+no cumplen tras migrar: 0
+nuevo sin correo: rechazado 121
+```
+
+Orden seguro: añadir la regla en modo suave, contar, corregir y recién entonces exigirla. Validar en la aplicación sigue siendo necesario para dar mensajes amables.
+
+**Ejemplo 2 · Apagar**
+
+```bash
+docker compose down > /dev/null 2>&1 && echo "apagado"
+```
+
+```salida
+apagado
 ```
 
 #### Comprueba que funciona
 
-Los dos documentos malos fueron rechazados: el de `total: -5` por romper el mínimo, y el que no traía `total` por faltar un campo obligatorio. Ninguno se guardó. Así la base garantiza que todo pedido almacenado tiene cliente y un total válido, sin depender de que cada parte de la app valide bien.
+1. Ejecuta el ejemplo.
+2. **Rompe y comprueba · 2 min:** cambia `moderate` por `strict`. La actualización de Luis lanza el error `121`.
 
-## Qué sigue
-
-En el **Módulo 8** reaccionas a los cambios en tiempo real con **Change Streams**: enterarte al instante cuando se inserta o cambia un documento, sin preguntar en bucle.
+**Si no ves eso:** el archivo borra la colección al empezar, así que puedes repetirlo.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: mo7-jsonschema
-pregunta: ¿Qué palabra clave define las reglas de validación de una colección?
-texto: $jsonSchema
-pista: Va dentro del validator de la colección.
-paso: El validator describe qué documentos se aceptan.
-paso: Se expresa con $jsonSchema (required, bsonType, minimum...).
+id: mo7-antiguos
+pregunta: ¿collMod revisa los documentos que ya existían? Responde sí o no.
+texto: no
+paso: La regla se comprueba al escribir.
+paso: Respuesta: no.
 ```
 
 ```practica
-id: mo7-rechazo
-pregunta: Con un validador que exige total entero ≥ 0, insertar { cliente: 'Luis', total: -5 } produce...
-opciones:
-- Se guarda igual
-- [x] Un DocumentValidationFailure: no se guarda
-- Un warning y se guarda
-- Un nuevo campo
-pista: -5 viola minimum: 0.
-paso: El validador comprueba el documento antes de guardarlo.
-paso: total -5 rompe minimum 0, así que lanza DocumentValidationFailure y no inserta.
+id: mo7-codigo
+pregunta: ¿Qué número de error devuelve un documento que no pasa la validación?
+texto: 121
+paso: Es el código de Document failed validation.
+paso: Respuesta: 121.
 ```
+
+## Qué sigue
+
+En el [módulo 8](/curso/mongodb/8) la base te avisa de cada cambio.

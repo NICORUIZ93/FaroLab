@@ -1,140 +1,262 @@
 # Módulo 6: Transacciones y consistencia
 
+**Objetivo:** lograr que varios cambios ocurran **todos o ninguno**, y saber cuándo no hace falta.
+
 **Vienes de:** [Módulo 5: Índices y rendimiento](/curso/mongodb/5).
 
 **Sigues con:** [Módulo 7: Validación de esquema](/curso/mongodb/7).
 
-A veces un cambio toca **dos documentos** y debe ser todo-o-nada: una transferencia que resta de una cuenta y suma a otra no puede quedarse a mitad. Para eso están las **transacciones**. Pero antes verás que, sobre **un solo** documento, MongoDB ya te da atomicidad gratis.
+## Punto de partida
 
-**Necesitas:** MongoDB como conjunto de réplicas (las transacciones lo requieren; con Docker, `mongo:7` en modo replica set, o un clúster de MongoDB Atlas).
+```bash
+mkdir -p ~/labs/mongodb/aurora/m06 && cd ~/labs/mongodb/aurora/m06
+```
 
-**Al terminar podrás:**
-- Aprovechar la atomicidad de las operaciones sobre un documento.
-- Hacer una transacción multi-documento todo-o-nada.
-- Entender qué garantiza (y qué no) la consistencia.
+Solo necesitas Docker. El servidor arranca como **conjunto de réplicas** de un nodo, que más adelante exigen las transacciones.
+
+`m06/docker-compose.yml`
+
+```yaml
+name: aurora-mongo
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: mongo
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    volumes: ["./:/lab"]          # tus archivos .js, visibles dentro
+    healthcheck:
+      # inicia el conjunto de réplicas la primera vez
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status() } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}) }"]
+      interval: 2s
+      retries: 30
+```
+
+`m06/correr.sh`
+
+```bash
+#!/bin/bash
+# correr.sh <archivo.js>: ejecuta un archivo con mongosh dentro del contenedor
+docker compose exec -T mongo mongosh tienda --quiet --file "/lab/$1"
+```
+
+Si vienes de otro capítulo, apaga antes su contenedor: usa el mismo nombre y puerto.
+
+```bash
+docker rm -f mongo > /dev/null 2>&1
+docker compose up -d --wait > /dev/null 2>&1
+sleep 3
+docker compose exec -T mongo mongosh --quiet --eval "db.version().slice(0, 3)"
+```
+
+```salida
+7.0
+```
 
 ## Aprende construyendo
 
-### Tema 1: Operaciones atómicas en un documento · Integración · 30 min
+### Tema 1: Un documento ya es atómico · Integración · 35 min
 
 #### Explicación
 
-Toda operación de escritura sobre **un** documento es atómica por sí sola: nadie ve un estado a medias. Un `$inc` que resta de un saldo o un `$push` que agrega a un arreglo se aplica entero o no se aplica. Por eso, si puedes modelar lo que cambia junto **dentro de un documento** (recordando el Módulo 2), muchas veces **no necesitas** una transacción.
+**Atómico** significa que no se ve a medias. Toda escritura sobre **un** documento lo es, aunque cambie varios campos.
+
+Poniendo la condición **en el filtro**, comprobar y cambiar son un solo paso. Así nunca se vende la última unidad dos veces.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  I["updateOne(A, {$inc:{saldo:-20000}})"] --> D["documento A"]
-  D --> R["atómico: 100000 -> 80000"]
+```animacion
+mdb06-atomico
 ```
 
+**Ejemplo 1 · No vender lo que no hay**
+
+`m06/atomico.js`
+
 ```js
-db.cuentas.updateOne({ _id: 'A' }, { $inc: { saldo: -20000 } });
-db.cuentas.findOne({ _id: 'A' }).saldo;
+db.inventario.drop();
+db.inventario.insertOne({ _id: "A1", stock: 3 });
+let vendidas = 0;
+for (let comprador = 1; comprador <= 10; comprador++) {
+  const r = db.inventario.updateOne({ _id: "A1", stock: { $gt: 0 } }, { $inc: { stock: -1 } });
+  vendidas += r.modifiedCount;
+}
+console.log("ventas logradas:", vendidas, "| stock final:", db.inventario.findOne().stock);
+```
+
+```bash
+bash correr.sh atomico.js
 ```
 
 ```salida
-T1 $inc atomico en 1 doc -> A: 80000
+ventas logradas: 3 | stock final: 0
 ```
+
+Los compradores van uno tras otro en este ejemplo. La garantía vale igual si llegan a la vez, porque el servidor aplica cada escritura completa sobre el documento.
 
 #### Comprueba que funciona
 
-El saldo de A pasó de 100 000 a 80 000 en una operación atómica: ningún lector pudo ver un valor intermedio. Para cambios que caben en un documento, esta atomicidad nativa te ahorra la complejidad de una transacción.
+1. Ejecuta el ejemplo.
+2. **Rompe y comprueba · 2 min:** quita `stock: { $gt: 0 }`. Se «venden» 10 y el stock queda en `-7`.
 
-### Tema 2: Transacciones multi-documento · Integración · 40 min
+**Si no ves eso:** el archivo reinicia el inventario en cada ejecución.
+
+### Tema 2: Transacciones entre documentos · Integración · 45 min
 
 #### Explicación
 
-Cuando el cambio toca **dos** documentos (restar de A, sumar a B), necesitas una **transacción**: o se aplican ambos o ninguno. Abres una **sesión**, llamas `withTransaction` y haces las operaciones con esa sesión; si todo va bien, se confirma (*commit*) junto. Requiere un conjunto de réplicas porque así es como MongoDB coordina el commit de forma durable.
+Una transferencia toca **dos** cuentas. Si el programa se cae entre ambas escrituras, el dinero desaparece.
+
+Una **transacción** las une: se confirman juntas (*commit*) o se deshacen (*abort*).
+
+`withTransaction` abre, confirma y **reintenta** si hay un conflicto temporal. Por eso la función no debe hacer cosas irrepetibles, como enviar un correo.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  T["withTransaction"] --> A["A -= 50000"]
-  T --> B["B += 50000"]
-  A --> C["commit: ambos o ninguno"]
-  B --> C
+```animacion
+mdb06-transaccion
 ```
 
+**Ejemplo 1 · Transferir dinero**
+
+`m06/transferir.js`
+
 ```js
-const ses = cli.startSession();
-await ses.withTransaction(async () => {
-  await cuentas.updateOne({ _id: 'A' }, { $inc: { saldo: -50000 } }, { session: ses });
-  await cuentas.updateOne({ _id: 'B' }, { $inc: { saldo: +50000 } }, { session: ses });
-});
+db.cuentas.drop();
+db.cuentas.insertMany([{ _id: "ana", saldo: 100 }, { _id: "luis", saldo: 0 }]);
+const saldos = () => db.cuentas.find().sort({ _id: 1 }).toArray().map(c => `${c._id} ${c.saldo}`).join(" | ");
+
+function transferir(monto) {
+  const sesion = db.getMongo().startSession();
+  const cuentas = sesion.getDatabase("tienda").cuentas;
+  try {
+    sesion.withTransaction(() => {
+      cuentas.updateOne({ _id: "luis" }, { $inc: { saldo: monto } });          // abono primero
+      const r = cuentas.updateOne({ _id: "ana", saldo: { $gte: monto } }, { $inc: { saldo: -monto } });
+      if (r.modifiedCount === 0) throw new Error("saldo insuficiente");
+    });
+    console.log(`transferir ${monto}:`, saldos());
+  } catch (e) {
+    console.log(`transferir ${monto}:`, e.message);
+  } finally {
+    sesion.endSession();
+  }
+}
+transferir(30);
+transferir(500);
+console.log("quedan:", saldos());
+```
+
+```bash
+bash correr.sh transferir.js
 ```
 
 ```salida
-tras transferir 50000 A->B: [{"_id":"A","saldo":50000},{"_id":"B","saldo":50000}]
+transferir 30: ana 70 | luis 30
+transferir 500: saldo insuficiente
+quedan: ana 70 | luis 30
 ```
+
+En la segunda, `luis` ya había recibido el abono dentro de la transacción. Al abortar, ese abono **desapareció**.
 
 #### Comprueba que funciona
 
-Partiendo de A=100 000 y B=0, la transacción dejó A=50 000 y B=50 000: los dos cambios se confirmaron juntos. El dinero nunca "desapareció" entre las dos operaciones, porque hasta el commit nadie ve ninguno de los cambios.
+1. Ejecuta el ejemplo.
+2. Explica qué habría pasado sin transacción: `luis` se quedaría con 500 que nadie pagó.
 
-### Tema 3: Consistencia (y rollback) · Integración · 30 min
+**Si no ves eso:** si dice que las transacciones exigen un conjunto de réplicas, usa el Compose de este capítulo.
+
+### Tema 3: Aislamiento y conflictos · Experto · 40 min
 
 #### Explicación
 
-El verdadero valor de la transacción aparece cuando algo **falla** a mitad. Si entre las dos operaciones hay un error (una excepción, una caída de red), la transacción se **aborta** y MongoDB **deshace** todo lo hecho dentro de ella (*rollback*): vuelve al estado previo. Así nunca queda un saldo restado sin su contraparte sumada.
+Dentro de una transacción ves tus cambios; **fuera nadie los ve** hasta el *commit*.
+
+Si dos transacciones escriben el mismo documento, la segunda recibe un **WriteConflict** y debe reintentarse.
+
+`writeConcern: "majority"` espera a que la mayoría de copias guarde el cambio. Las transacciones duran poco: por defecto se cortan a los 60 segundos.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  T["withTransaction"] --> A["A -= 50000"]
-  A --> X["✘ error a mitad"]
-  X --> R["abort + rollback: A vuelve a su saldo"]
+```animacion
+mdb06-conflicto
 ```
 
+**Ejemplo 1 · Dos sesiones sobre la misma cuenta**
+
+`m06/aislamiento.js`
+
 ```js
+db.cuentas.drop();
+db.cuentas.insertOne({ _id: "ana", saldo: 100 });
+const abrir = () => { const s = db.getMongo().startSession(); s.startTransaction({ writeConcern: { w: "majority" } });
+                      return [s, s.getDatabase("tienda").cuentas]; };
+const [uno, c1] = abrir();
+const [dos, c2] = abrir();
+
+c1.updateOne({ _id: "ana" }, { $set: { saldo: 50 } });
+console.log("dentro:", c1.findOne().saldo, "| fuera:", db.cuentas.findOne().saldo);
 try {
-  await ses.withTransaction(async () => {
-    await cuentas.updateOne({ _id: 'A' }, { $inc: { saldo: -50000 } }, { session: ses });
-    throw new Error('fallo de red al llamar al otro banco'); // revienta a mitad
-  });
-} catch (e) { /* la transacción se abortó sola */ }
+  c2.updateOne({ _id: "ana" }, { $set: { saldo: 80 } });
+} catch (e) {
+  console.log("conflicto:", e.codeName);
+  dos.abortTransaction();
+}
+uno.commitTransaction();
+console.log("después del commit, fuera:", db.cuentas.findOne().saldo);
+```
+
+```bash
+bash correr.sh aislamiento.js
 ```
 
 ```salida
-T3 transaccion: ABORTADA: fallo de red al llamar al otro banco
-T3 saldo de A tras el rollback (sin cambios): 80000
+dentro: 50 | fuera: 100
+conflicto: WriteConflict
+después del commit, fuera: 50
+```
+
+Si necesitas transacciones en casi cada operación, revisa el modelo: quizá esos datos deberían vivir en el mismo documento.
+
+**Ejemplo 2 · Apagar**
+
+```bash
+docker compose down > /dev/null 2>&1 && echo "apagado"
+```
+
+```salida
+apagado
 ```
 
 #### Comprueba que funciona
 
-La transacción intentó restar 50 000 de A y luego falló; al abortarse, el saldo de A quedó **igual** que antes (80 000), sin el descuento. Ese es el todo-o-nada: o se aplican todos los cambios, o ninguno. Sin transacción, A habría quedado con dinero restado y nadie lo habría recibido.
+1. Ejecuta los ejemplos.
+2. Di quién debe reintentar tras el conflicto: la segunda transacción, desde el principio y leyendo de nuevo.
 
-## Qué sigue
-
-En el **Módulo 7** cierras el curso: cómo MongoDB sobrevive a caídas (réplicas) y crece en datos (sharding), con un proyecto final que junta modelado, consultas, agregación, índices y transacciones.
+**Si no ves eso:** `withTransaction` reintenta solo; aquí se abre a mano para ver el error.
 
 ## Autoevaluación del capítulo
 
 ```practica
 id: mo6-atomico
-pregunta: Una escritura sobre UN solo documento en MongoDB es...
-opciones:
-- Siempre insegura
-- [x] Atómica por sí sola (nadie ve un estado a medias)
-- Lenta
-- Imposible sin transacción
-pista: Por eso a veces no hace falta transacción.
-paso: Toda operación sobre un documento se aplica entera o nada.
-paso: Si el cambio cabe en un documento, no necesitas transacción.
+pregunta: ¿Necesitas una transacción para cambiar dos campos del mismo documento? Responde sí o no.
+texto: no
+paso: La escritura sobre un documento es atómica.
+paso: Respuesta: no.
 ```
 
 ```practica
-id: mo6-replicaset
-pregunta: Las transacciones multi-documento en MongoDB requieren...
+id: mo6-abort
+pregunta: La segunda escritura de una transacción falla y se aborta. ¿Qué pasa con la primera?
 opciones:
-- Una sola máquina
-- [x] Un conjunto de réplicas (replica set)
-- Desactivar índices
-- Borrar la colección
-pista: Es como coordina MongoDB el commit durable.
-paso: Una transacción necesita un commit coordinado y durable.
-paso: Eso exige un replica set, no un nodo suelto.
+- Se deshace también *
+- Queda guardada
+- Se guarda a medias
+explicacion: Todo o nada.
+paso: Ambas pertenecen a la misma transacción.
+paso: Abortar descarta las dos.
 ```
+
+## Qué sigue
+
+En el [módulo 7](/curso/mongodb/7) la base rechaza documentos mal formados.

@@ -217,6 +217,17 @@ import { KM16_BASE, KM16_COMPONENTES, KM16_GENERADORES, KM16_OVERLAYS } from './
 import { KM17_DEBUG, KM17_DIAGNOSTICO, KM17_METRICAS, KM17_REGISTROS } from './codigo-vivo/kubernetes-m17';
 import { KM18_APPLICATION, KM18_CICLO, KM18_INSTALAR, KM18_REVERTIR } from './codigo-vivo/kubernetes-m18';
 import { KM19_API, KM19_BD, KM19_OPERAR, KM19_PRODUCCION } from './codigo-vivo/kubernetes-m19';
+import { MDB01_LEER, MDB01_ACTUALIZAR, MDB01_BORRAR } from './codigo-vivo/mongodb-m01-v4';
+import { MDB02_INCRUSTAR, MDB02_REFERENCIA, MDB02_LIMITE } from './codigo-vivo/mongodb-m02-v4';
+import { MDB03_OPERADORES, MDB03_LISTAS, MDB03_PAGINAS } from './codigo-vivo/mongodb-m03-v4';
+import { MDB04_GRUPO, MDB04_UNWIND, MDB04_INFORME } from './codigo-vivo/mongodb-m04-v4';
+import { MDB06_ATOMICO, MDB06_TRANSACCION, MDB06_CONFLICTO } from './codigo-vivo/mongodb-m06-v4';
+import { MDB05_INDICE, MDB05_ESR, MDB05_REGLAS } from './codigo-vivo/mongodb-m05-v4';
+import { MDB00_DOCUMENTO, MDB00_TIPOS } from './codigo-vivo/mongodb-m00-v4';
+import { MDB07_VALIDADOR, MDB07_DETALLE, MDB07_MIGRAR } from './codigo-vivo/mongodb-m07-v4';
+import { MDB08_WATCH, MDB08_FILTRO, MDB08_TOKEN } from './codigo-vivo/mongodb-m08-v4';
+import { MDB09_USUARIOS, MDB09_ROL, MDB09_ROTAR } from './codigo-vivo/mongodb-m09-v4';
+import { MDB10_CAIDA, MDB10_SHARD, MDB10_PROYECTO } from './codigo-vivo/mongodb-m10-v4';
 import { KM19OP_CRD, KM19OP_OPERATOR, KM19OP_RBAC } from './codigo-vivo/kubernetes-m19-operators';
 import { FL00_COMPOSE, FL00_CREDENCIALES, FL00_DIAGNOSTICO, FL00_PRIMER_SERVICIO } from './codigo-vivo/cloud-m00';
 import { FL01_COMPARTIR, FL01_OBJETOS, FL01_PREFIJOS, FL01_VERSIONADO } from './codigo-vivo/cloud-m01';
@@ -1480,6 +1491,38 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km19-crd': { title: ANIMATION_TITLES['km19-crd'], component: CodigoVivoComponent, inputs: { config: KM19OP_CRD } },
   'km19-operator': { title: ANIMATION_TITLES['km19-operator'], component: CodigoVivoComponent, inputs: { config: KM19OP_OPERATOR } },
   'km19-rbac': { title: ANIMATION_TITLES['km19-rbac'], component: CodigoVivoComponent, inputs: { config: KM19OP_RBAC } },
+  'mdb10-caida': { title: ANIMATION_TITLES['mdb10-caida'], component: CodigoVivoComponent, inputs: { config: MDB10_CAIDA } },
+  'mdb10-shard': { title: ANIMATION_TITLES['mdb10-shard'], component: CodigoVivoComponent, inputs: { config: MDB10_SHARD } },
+  'mdb10-proyecto': { title: ANIMATION_TITLES['mdb10-proyecto'], component: CodigoVivoComponent, inputs: { config: MDB10_PROYECTO } },
+  'mdb09-usuarios': { title: ANIMATION_TITLES['mdb09-usuarios'], component: CodigoVivoComponent, inputs: { config: MDB09_USUARIOS } },
+  'mdb09-rol': { title: ANIMATION_TITLES['mdb09-rol'], component: CodigoVivoComponent, inputs: { config: MDB09_ROL } },
+  'mdb09-rotar': { title: ANIMATION_TITLES['mdb09-rotar'], component: CodigoVivoComponent, inputs: { config: MDB09_ROTAR } },
+  'mdb08-watch': { title: ANIMATION_TITLES['mdb08-watch'], component: CodigoVivoComponent, inputs: { config: MDB08_WATCH } },
+  'mdb08-filtro': { title: ANIMATION_TITLES['mdb08-filtro'], component: CodigoVivoComponent, inputs: { config: MDB08_FILTRO } },
+  'mdb08-token': { title: ANIMATION_TITLES['mdb08-token'], component: CodigoVivoComponent, inputs: { config: MDB08_TOKEN } },
+  'mdb07-validador': { title: ANIMATION_TITLES['mdb07-validador'], component: CodigoVivoComponent, inputs: { config: MDB07_VALIDADOR } },
+  'mdb07-detalle': { title: ANIMATION_TITLES['mdb07-detalle'], component: CodigoVivoComponent, inputs: { config: MDB07_DETALLE } },
+  'mdb07-migrar': { title: ANIMATION_TITLES['mdb07-migrar'], component: CodigoVivoComponent, inputs: { config: MDB07_MIGRAR } },
+  'mdb00-documento': { title: ANIMATION_TITLES['mdb00-documento'], component: CodigoVivoComponent, inputs: { config: MDB00_DOCUMENTO } },
+  'mdb00-tipos': { title: ANIMATION_TITLES['mdb00-tipos'], component: CodigoVivoComponent, inputs: { config: MDB00_TIPOS } },
+  'mdb05-indice': { title: ANIMATION_TITLES['mdb05-indice'], component: CodigoVivoComponent, inputs: { config: MDB05_INDICE } },
+  'mdb05-esr': { title: ANIMATION_TITLES['mdb05-esr'], component: CodigoVivoComponent, inputs: { config: MDB05_ESR } },
+  'mdb05-reglas': { title: ANIMATION_TITLES['mdb05-reglas'], component: CodigoVivoComponent, inputs: { config: MDB05_REGLAS } },
+  'mdb06-atomico': { title: ANIMATION_TITLES['mdb06-atomico'], component: CodigoVivoComponent, inputs: { config: MDB06_ATOMICO } },
+  'mdb06-transaccion': { title: ANIMATION_TITLES['mdb06-transaccion'], component: CodigoVivoComponent, inputs: { config: MDB06_TRANSACCION } },
+  'mdb06-conflicto': { title: ANIMATION_TITLES['mdb06-conflicto'], component: CodigoVivoComponent, inputs: { config: MDB06_CONFLICTO } },
+  'mdb04-grupo': { title: ANIMATION_TITLES['mdb04-grupo'], component: CodigoVivoComponent, inputs: { config: MDB04_GRUPO } },
+  'mdb04-unwind': { title: ANIMATION_TITLES['mdb04-unwind'], component: CodigoVivoComponent, inputs: { config: MDB04_UNWIND } },
+  'mdb04-informe': { title: ANIMATION_TITLES['mdb04-informe'], component: CodigoVivoComponent, inputs: { config: MDB04_INFORME } },
+  'mdb03-operadores': { title: ANIMATION_TITLES['mdb03-operadores'], component: CodigoVivoComponent, inputs: { config: MDB03_OPERADORES } },
+  'mdb03-listas': { title: ANIMATION_TITLES['mdb03-listas'], component: CodigoVivoComponent, inputs: { config: MDB03_LISTAS } },
+  'mdb03-paginas': { title: ANIMATION_TITLES['mdb03-paginas'], component: CodigoVivoComponent, inputs: { config: MDB03_PAGINAS } },
+  'mdb02-incrustar': { title: ANIMATION_TITLES['mdb02-incrustar'], component: CodigoVivoComponent, inputs: { config: MDB02_INCRUSTAR } },
+  'mdb02-referencia': { title: ANIMATION_TITLES['mdb02-referencia'], component: CodigoVivoComponent, inputs: { config: MDB02_REFERENCIA } },
+  'mdb02-limite': { title: ANIMATION_TITLES['mdb02-limite'], component: CodigoVivoComponent, inputs: { config: MDB02_LIMITE } },
+  'mdb01-leer': { title: ANIMATION_TITLES['mdb01-leer'], component: CodigoVivoComponent, inputs: { config: MDB01_LEER } },
+  'mdb01-actualizar': { title: ANIMATION_TITLES['mdb01-actualizar'], component: CodigoVivoComponent, inputs: { config: MDB01_ACTUALIZAR } },
+  'mdb01-borrar': { title: ANIMATION_TITLES['mdb01-borrar'], component: CodigoVivoComponent, inputs: { config: MDB01_BORRAR } },
   'fl00-primer-servicio': { title: ANIMATION_TITLES['fl00-primer-servicio'], component: CodigoVivoComponent, inputs: { config: FL00_PRIMER_SERVICIO } },
   'fl00-credenciales': { title: ANIMATION_TITLES['fl00-credenciales'], component: CodigoVivoComponent, inputs: { config: FL00_CREDENCIALES } },
   'fl00-compose': { title: ANIMATION_TITLES['fl00-compose'], component: CodigoVivoComponent, inputs: { config: FL00_COMPOSE } },

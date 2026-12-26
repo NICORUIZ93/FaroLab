@@ -1,112 +1,400 @@
 # Módulo 10: Réplicas, escalado y proyecto
 
-**Vienes de:** [Módulo 9: Seguridad, autenticación y roles](/curso/mongodb/9).
+**Objetivo:** seguir funcionando cuando un servidor cae, repartir datos entre varios y juntar todo el curso en una tienda comprobada.
 
-Para cerrar: cómo MongoDB **no se cae** aunque muera un servidor (conjuntos de réplicas) y cómo **crece** cuando los datos no caben en una sola máquina (sharding). Montar un clúster real necesita varios nodos, así que aquí verás la arquitectura y la decisión; aplicarlo se hace en un clúster (Docker Compose o MongoDB Atlas). Termina con un proyecto que junta todo el curso.
+**Vienes de:** [Módulo 9: Seguridad y roles](/curso/mongodb/9).
 
-**Necesitas:** todo lo de los módulos 1 a 6.
+**Sigues con:** el final del curso. Este es su proyecto.
 
-**Al terminar podrás:**
-- Explicar qué hace un conjunto de réplicas ante una caída.
-- Entender el sharding y qué decide una buena clave de shard.
-- Armar un proyecto completo de tienda en MongoDB.
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/mongodb/aurora/m10 && cd ~/labs/mongodb/aurora/m10
+```
+
+Ahora hay **tres** servidores con una copia cada uno. Necesitas unos 2 GB de memoria libre para Docker.
+
+`m10/docker-compose.yml`
+
+```yaml
+name: aurora-mongo
+services:
+  m1:
+    image: mongo:7.0
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["./:/lab"]
+  m2:
+    image: mongo:7.0
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["./:/lab"]
+  m3:
+    image: mongo:7.0
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["./:/lab"]
+```
+
+`m10/correr.sh`
+
+```bash
+#!/bin/bash
+# correr.sh <archivo.js>: se conecta al conjunto entero y ejecuta el archivo
+docker compose exec -T "${NODO:-m1}" mongosh "mongodb://m1,m2,m3/tienda?replicaSet=rs0" \
+  --quiet --file "/lab/$1"
+```
+
+`m10/iniciar.js`
+
+```js
+rs.initiate({ _id: "rs0", members: [
+  { _id: 0, host: "m1:27017", priority: 2 },   // primario preferido
+  { _id: 1, host: "m2:27017" },
+  { _id: 2, host: "m3:27017" },
+] });
+while (rs.status().members.filter(m => m.stateStr === "SECONDARY").length < 2) sleep(500);
+while (!db.hello().isWritablePrimary) sleep(500);
+console.log("conjunto listo");
+```
+
+```bash
+docker rm -f mongo > /dev/null 2>&1
+docker compose up -d > /dev/null 2>&1
+sleep 5
+docker compose exec -T m1 mongosh --quiet --file /lab/iniciar.js
+```
+
+```salida
+conjunto listo
+```
 
 ## Aprende construyendo
 
-### Tema 1: Conjuntos de réplicas · Experto · 40 min
+### Tema 1: Conjuntos de réplicas y caída del primario · Integración · 45 min
 
 #### Explicación
 
-Un **conjunto de réplicas** son varios nodos con la **misma** data: uno **primario** (recibe las escrituras) y varios **secundarios** que copian al primario. Si el primario cae, los nodos restantes **eligen** un nuevo primario en segundos (una elección), y la base sigue disponible sin perder datos confirmados. Es, además, lo que habilita las transacciones del Módulo 6. En producción se usan tres nodos como mínimo.
+Un **conjunto de réplicas** son varios servidores con los mismos datos. Uno es **primario** y recibe las escrituras; los **secundarios** copian su registro.
+
+Si el primario cae, los demás **votan** otro. Hace falta mayoría: con tres nodos se tolera la caída de uno.
+
+`w: "majority"` confirma cuando la mayoría tiene el dato, así sobrevive a la elección.
+
+La aplicación se conecta con la lista de nodos y el nombre del conjunto, y encuentra sola al primario. Réplica no es copia de seguridad: un borrado también se replica.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  P["Primario (escrituras)"] --> S1["Secundario 1"]
-  P --> S2["Secundario 2"]
-  X["✘ cae el primario"] --> E["elección"]
-  E --> N["Secundario 1 pasa a Primario"]
+```animacion
+mdb10-caida
 ```
 
-Las escrituras van siempre al primario y se replican a los secundarios. Si el primario muere, los secundarios detectan que dejó de responder y eligen uno nuevo entre ellos; los clientes reconectan al nuevo primario de forma transparente. Puedes repartir **lecturas** a los secundarios para aliviar al primario, aceptando que podrían ir un instante atrasadas (consistencia eventual en esas lecturas).
+**Ejemplo 1 · Matar el primario**
+
+`m10/estado.js`
+
+```js
+console.log(rs.status().members.map(m => m.stateStr).sort().join(", "));
+```
+
+`m10/escribir.js`
+
+```js
+db.avisos.insertOne({ n: db.avisos.countDocuments() + 1 }, { writeConcern: { w: "majority" } });
+console.log("nuevo primario distinto de m1:", db.hello().primary !== "m1:27017");
+console.log("guardados:", db.avisos.countDocuments());
+```
+
+```bash
+bash correr.sh estado.js
+bash correr.sh escribir.js
+```
+
+```salida
+PRIMARY, SECONDARY, SECONDARY
+nuevo primario distinto de m1: false
+guardados: 1
+```
+
+```bash
+docker compose kill m1 > /dev/null 2>&1
+NODO=m2 bash correr.sh escribir.js
+```
+
+```salida
+nuevo primario distinto de m1: true
+guardados: 2
+```
+
+`kill` corta el proceso sin aviso, como un apagón. La escritura espera unos segundos a la elección y después entra.
+
+**Ejemplo 2 · El nodo vuelve**
+
+```bash
+docker compose start m1 > /dev/null 2>&1
+sleep 20
+bash correr.sh estado.js
+```
+
+```salida
+PRIMARY, SECONDARY, SECONDARY
+```
 
 #### Comprueba que funciona
 
-La prueba real es apagar el nodo primario de un clúster de tres y ver cómo, en segundos, otro toma el relevo y la aplicación sigue escribiendo. Esa tolerancia a fallos —y la durabilidad que da confirmar en varios nodos— es la razón por la que producción nunca corre con un solo nodo.
+1. Ejecuta los ejemplos. La primera escritura dice `false` y la segunda `true`.
+2. **Rompe y comprueba · 3 min:** mata `m1` y `m2`. Sin mayoría no hay primario y la escritura falla tras esperar. Vuelve a arrancarlos.
 
-### Tema 2: Sharding (escalado horizontal) · Experto · 40 min
+**Si no ves eso:** espera a que `estado.js` muestre dos `SECONDARY` antes de matar nada.
+
+### Tema 2: Sharding: repartir los datos · Experto · 50 min
 
 #### Explicación
 
-Cuando los datos o la carga superan a una sola máquina, **sharding** reparte la colección entre varios servidores (*shards*) según una **clave de shard**. Cada shard guarda un rango o un hash de esa clave. Una buena clave reparte la carga de forma pareja y permite dirigir cada consulta a pocos shards; una mala (como una fecha siempre creciente) concentra todas las escrituras en un solo shard (*hotspot*) y mata la ventaja.
+Las réplicas copian **todo**. El **sharding** **reparte**: cada *shard* guarda una parte, y **mongos** dirige cada consulta.
+
+La **clave de reparto** (*shard key*) decide dónde va cada documento. Con `hashed` los valores seguidos se dispersan.
+
+Una consulta que incluye la clave va a **un** shard. Sin ella se pregunta a **todos**.
+
+Elegir mal la clave cuesta caro. Antes de repartir, agota índices, modelo y un servidor mayor. Cada shard de producción es un conjunto de réplicas; aquí es un solo nodo para ahorrar memoria.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  R["router (mongos)"] --> S1["Shard 1: clientes A-H"]
-  R --> S2["Shard 2: clientes I-P"]
-  R --> S3["Shard 3: clientes Q-Z"]
+```animacion
+mdb10-shard
 ```
 
-El cliente habla con un router (`mongos`) que sabe en qué shard vive cada documento según la clave de shard y le enruta la consulta. Si eliges como clave algo con buena cardinalidad y acceso disperso (por ejemplo un hash del `clienteId`), las escrituras y lecturas se reparten; si eliges un contador creciente, todo cae en el último shard. Por eso la clave de shard es una decisión difícil de cambiar después.
+**Ejemplo 1 · Un clúster mínimo**
+
+`m10/sharding.yml`
+
+```yaml
+name: aurora-shard
+services:
+  cfg:
+    image: mongo:7.0
+    command: ["mongod", "--configsvr", "--replSet", "cfg", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+  s1:
+    image: mongo:7.0
+    command: ["mongod", "--shardsvr", "--replSet", "s1", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+  s2:
+    image: mongo:7.0
+    command: ["mongod", "--shardsvr", "--replSet", "s2", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+  mongos:                      # la puerta de entrada de la aplicación
+    image: mongo:7.0
+    command: ["mongos", "--configdb", "cfg/cfg:27017", "--bind_ip_all"]
+    volumes: ["./:/lab"]
+```
+
+`m10/repartir.js`
+
+```js
+sh.addShard("s1/s1:27017");
+sh.addShard("s2/s2:27017");
+sh.shardCollection("tienda.envios", { guia: "hashed" });
+db = db.getSiblingDB("tienda");
+db.envios.insertMany(Array.from({ length: 1000 }, (_, i) => ({ guia: `G-${i}`, ciudad: i % 2 ? "Cali" : "Bogotá" })));
+console.log("total por mongos:", db.envios.countDocuments());
+const cuantos = filtro => db.envios.find(filtro).explain().queryPlanner.winningPlan.shards.length;
+console.log("por guia:", cuantos({ guia: "G-7" }), "shard");
+console.log("por ciudad:", cuantos({ ciudad: "Cali" }), "shards");
+```
+
+```bash
+docker compose stop > /dev/null 2>&1
+docker compose -f sharding.yml up -d cfg s1 s2 > /dev/null 2>&1
+sleep 5
+for n in cfg s1 s2; do
+  extra=""; [ $n = cfg ] && extra=", configsvr: true"
+  docker compose -f sharding.yml exec -T $n mongosh --quiet --eval \
+    "rs.initiate({_id:'$n', members:[{_id:0, host:'$n:27017'}]$extra}).ok"
+done
+docker compose -f sharding.yml up -d mongos > /dev/null 2>&1
+sleep 10
+docker compose -f sharding.yml exec -T mongos mongosh --quiet --file /lab/repartir.js
+```
+
+```salida
+1
+1
+1
+total por mongos: 1000
+por guia: 1 shard
+por ciudad: 2 shards
+```
+
+Pregunta ahora a cada shard, sin pasar por mongos:
+
+```bash
+for n in s1 s2; do
+  echo "$n: $(docker compose -f sharding.yml exec -T $n mongosh tienda --quiet --eval "db.envios.countDocuments()")"
+done
+docker compose -f sharding.yml down > /dev/null 2>&1
+```
+
+```salida
+s1: 511
+s2: 489
+```
 
 #### Comprueba que funciona
 
-En un clúster con sharding, insertar muchos documentos los reparte entre los shards según la clave, y una consulta por esa clave toca solo el shard que la contiene en vez de todos. El indicador de una buena clave es ver carga y almacenamiento repartidos de forma pareja entre los shards, sin ninguno saturado.
+1. Ejecuta el ejemplo y suma las dos cuentas: dan 1000.
+2. Explica por qué buscar por `ciudad` consulta los dos shards: no es la clave de reparto.
 
-### Tema 3: Proyecto final · Experto · 40 min
+**Si no ves eso:** si `addShard` falla, los `rs.initiate` no respondieron `1`; repite el bloque desde `down`.
+
+### Tema 3: Proyecto: tienda que no pierde ni duplica · Experto · 60 min
 
 #### Explicación
 
-Junta todo el curso en una **tienda**: modela los pedidos con líneas **embebidas** y el cliente **referenciado** (Módulo 2); escribe las **consultas** del listado con operadores, proyección y paginación (Módulo 3); un reporte de **gasto por cliente** con agregación y `$lookup` (Módulo 4); crea los **índices** que tus consultas necesitan y confírmalos con `explain` (Módulo 5); y protege una operación de dos documentos con una **transacción** (Módulo 6).
+El proyecto junta el curso: **validador** (módulo 7), **índice único** (5), **transacción** (6), **agregación** (4) y **réplicas**.
+
+Requisitos: nunca vender sin stock, no cobrar dos veces la misma compra y conservar los datos si cae el primario.
+
+La prueba de aceptación no mira el código: comprueba los **datos**. Cada línea responde `OK` o `FALLA`.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  M["Modelo (M2)"] --> C["Consultas (M3)"]
-  C --> A["Agregación (M4)"]
-  A --> I["Índices (M5)"]
-  I --> T["Transacción (M6)"]
-  T --> E["tienda completa"]
+```animacion
+mdb10-proyecto
 ```
 
-Cada pieza ya la ejecutaste y verificaste a lo largo del curso: el pedido embebido se leyó en una sola consulta; el gasto por cliente dio Ana 57 000 y Luis 30 000; la consulta pasó de `COLLSCAN` a `IXSCAN`; y la transferencia quedó todo-o-nada. El proyecto es ensamblar esas piezas en un solo repositorio, con un `README` que explique cada decisión de modelado.
+**Paso 1 · La tienda**
+
+`m10/tienda.js`
+
+```js
+db.productos.drop();
+db.pedidos.drop();
+db.productos.insertMany([{ _id: "A1", precio: 30, stock: 5 }, { _id: "A2", precio: 100, stock: 1 }]);
+db.createCollection("pedidos", { validator: { $jsonSchema: {
+  required: ["referencia", "cliente", "sku", "unidades", "total"],
+  properties: { unidades: { bsonType: "int", minimum: 1 }, total: { bsonType: "int", minimum: 0 } },
+} } });
+db.pedidos.createIndex({ referencia: 1 }, { unique: true });
+console.log("tienda creada");
+```
+
+**Paso 2 · Comprar dentro de una transacción**
+
+`m10/comprar.js`
+
+```js
+function comprar(referencia, cliente, sku, unidades) {
+  const sesion = db.getMongo().startSession();
+  const t = sesion.getDatabase("tienda");
+  try {
+    sesion.withTransaction(() => {
+      const p = t.productos.findOneAndUpdate(
+        { _id: sku, stock: { $gte: unidades } }, { $inc: { stock: -unidades } });
+      if (!p) throw new Error("sin stock");
+      t.pedidos.insertOne({ referencia, cliente, sku, unidades: Int32(unidades), total: Int32(p.precio * unidades) });
+    }, { writeConcern: { w: "majority" } });
+    console.log(`${referencia} ${cliente}: comprado`);
+  } catch (e) {
+    console.log(`${referencia} ${cliente}: ${e.code === 11000 ? "repetida" : e.message}`);
+  } finally {
+    sesion.endSession();
+  }
+}
+comprar("r1", "Ana", "A1", 2);
+comprar("r2", "Luis", "A2", 1);
+comprar("r3", "Eva", "A2", 1);
+comprar("r1", "Ana", "A1", 2);     // el navegador reenvió la misma compra
+```
+
+**Paso 3 · Reporte y aceptación**
+
+`m10/verificar.js`
+
+```js
+db.pedidos.aggregate([{ $group: { _id: "$cliente", total: { $sum: "$total" } } }, { $sort: { _id: 1 } }])
+  .forEach(f => console.log("ventas", f._id, f.total));
+
+const revisar = (nombre, ok) => console.log(ok ? "OK" : "FALLA", nombre);
+const vendidas = sku => db.pedidos.find({ sku }).toArray().reduce((s, p) => s + p.unidades, 0);
+revisar("stock sin negativos", db.productos.countDocuments({ stock: { $lt: 0 } }) === 0);
+revisar("cada unidad cuadra", vendidas("A1") + db.productos.findOne({ _id: "A1" }).stock === 5
+                           && vendidas("A2") + db.productos.findOne({ _id: "A2" }).stock === 1
+                           && vendidas("A2") <= 1);
+revisar("sin compras repetidas", db.pedidos.countDocuments() === db.pedidos.distinct("referencia").length);
+```
+
+```bash
+docker compose up -d > /dev/null 2>&1
+sleep 20
+bash correr.sh tienda.js
+bash correr.sh comprar.js
+bash correr.sh verificar.js
+```
+
+```salida
+tienda creada
+r1 Ana: comprado
+r2 Luis: comprado
+r3 Eva: sin stock
+r1 Ana: repetida
+ventas Ana 60
+ventas Luis 100
+OK stock sin negativos
+OK cada unidad cuadra
+OK sin compras repetidas
+```
+
+**Paso 4 · La prueba de la caída**
+
+```bash
+docker compose kill m1 > /dev/null 2>&1
+NODO=m2 bash correr.sh verificar.js
+```
+
+```salida
+ventas Ana 60
+ventas Luis 100
+OK stock sin negativos
+OK cada unidad cuadra
+OK sin compras repetidas
+```
+
+**Paso 5 · Apagar**
+
+```bash
+docker compose down > /dev/null 2>&1 && echo "apagado"
+```
+
+```salida
+apagado
+```
 
 #### Comprueba que funciona
 
-Tu tienda está completa cuando: el modelo evita documentos que crecen sin límite, `explain` muestra `IXSCAN` en las consultas clave, el reporte de gasto cuadra con los datos, y la operación de dos documentos es atómica. Con eso dominas MongoDB de cero a experto: ya sabes modelar, consultar, agregar, optimizar y garantizar consistencia.
+1. Ejecuta los cinco pasos: tres `OK` antes y después de la caída.
+2. **Rompe y comprueba · 3 min:** quita `stock: { $gte: unidades }` de `comprar.js` y repite `tienda.js`, `comprar.js` y `verificar.js` con `bash correr.sh`. Aparece `FALLA stock sin negativos`. Si ya apagaste, antes ejecuta otra vez el arranque de «Punto de partida».
+3. Entrega tu versión con una mejora: un usuario de mínimo privilegio (módulo 9) o un aviso con Change Streams (módulo 8).
 
-## Qué sigue
-
-Terminaste **MongoDB de cero a experto**. El siguiente paso es tuyo: toma una app real tuya y lleva su persistencia a MongoDB aplicando estas decisiones de modelado, índices y consistencia.
+**Si no ves eso:** ejecuta `tienda.js` antes de comprar para empezar limpio.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: mo7-replica
-pregunta: Cuando cae el nodo PRIMARIO de un replica set, ¿qué pasa?
-opciones:
-- Se pierde la base de datos
-- [x] Los secundarios eligen un nuevo primario en segundos y el servicio sigue
-- Hay que restaurar un backup
-- Se detienen las lecturas para siempre
-pista: Alta disponibilidad por elección.
-paso: Los secundarios detectan que el primario no responde.
-paso: Eligen uno nuevo y la base sigue disponible sin perder datos confirmados.
+id: mo10-mayoria
+pregunta: Con tres nodos, ¿cuántos pueden caer y seguir habiendo primario?
+texto: 1
+paso: Hace falta mayoría: dos de tres.
+paso: Respuesta: 1.
 ```
 
 ```practica
-id: mo7-shardkey
-pregunta: En sharding, una MALA clave de shard (como un contador creciente) provoca...
+id: mo10-clave
+pregunta: En una colección repartida, una consulta no incluye la shard key. ¿Qué pasa?
 opciones:
-- Mejor rendimiento
-- [x] Un hotspot: todas las escrituras caen en un solo shard
-- Menos almacenamiento
-- Más réplicas
-pista: Concentra la carga en vez de repartirla.
-paso: Una clave creciente envía todo lo nuevo al mismo shard.
-paso: Ese shard se satura (hotspot) y se pierde la ventaja del sharding.
+- mongos pregunta a todos los shards *
+- Falla la consulta
+- Solo responde el primer shard
+explicacion: No se sabe dónde están los documentos.
+paso: La clave dice en qué shard está cada uno.
+paso: Sin ella hay que preguntar a todos.
 ```
+
+## Qué sigue
+
+Terminaste MongoDB. Repite la prueba de aceptación cada vez que cambies la tienda, y sigue con la ruta que necesites desde [el inicio del curso](/curso/mongodb/0).

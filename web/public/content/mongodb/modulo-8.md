@@ -1,17 +1,57 @@
 # Módulo 8: Change Streams
 
+**Objetivo:** que tu programa **se entere** de cada cambio sin preguntar en bucle, y que no pierda eventos al reiniciarse.
+
 **Vienes de:** [Módulo 7: Validación de esquema](/curso/mongodb/7).
 
-**Sigues con:** [Módulo 9: Seguridad, autenticación y roles](/curso/mongodb/9).
+**Sigues con:** [Módulo 9: Seguridad y roles](/curso/mongodb/9).
 
-¿Cómo se entera tu app de que alguien insertó o cambió un pedido, sin preguntar a la base cada segundo? Con **Change Streams**: MongoDB te **empuja** un evento por cada cambio, en tiempo real. Es la base para notificaciones, sincronización y arquitecturas orientadas a eventos.
+## Punto de partida
 
-**Necesitas:** MongoDB como conjunto de réplicas (Change Streams lo requieren, igual que las transacciones).
+```bash
+mkdir -p ~/labs/mongodb/aurora/m08 && cd ~/labs/mongodb/aurora/m08
+```
 
-**Al terminar podrás:**
-- Abrir un Change Stream con `watch()`.
-- Leer el evento de cambio y su documento.
-- Saber cuándo usarlos en vez de consultar en bucle.
+Solo necesitas Docker. El servidor arranca como **conjunto de réplicas** de un nodo, que más adelante exigen las transacciones.
+
+`m08/docker-compose.yml`
+
+```yaml
+name: aurora-mongo
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: mongo
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    volumes: ["./:/lab"]          # tus archivos .js, visibles dentro
+    healthcheck:
+      # inicia el conjunto de réplicas la primera vez
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status() } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}) }"]
+      interval: 2s
+      retries: 30
+```
+
+`m08/correr.sh`
+
+```bash
+#!/bin/bash
+# correr.sh <archivo.js>: ejecuta un archivo con mongosh dentro del contenedor
+docker compose exec -T mongo mongosh tienda --quiet --file "/lab/$1"
+```
+
+Si vienes de otro capítulo, apaga antes su contenedor: usa el mismo nombre y puerto.
+
+```bash
+docker rm -f mongo > /dev/null 2>&1
+docker compose up -d --wait > /dev/null 2>&1
+sleep 3
+docker compose exec -T mongo mongosh --quiet --eval "db.version().slice(0, 3)"
+```
+
+```salida
+7.0
+```
 
 ## Aprende construyendo
 
@@ -19,87 +59,217 @@
 
 #### Explicación
 
-`db.coleccion.watch()` abre un flujo que emite un evento cada vez que la colección cambia. Cada evento trae el `operationType` (`insert`, `update`, `delete`…) y, para inserciones, el `fullDocument`. Tu código reacciona a ese evento en lugar de consultar la base una y otra vez (*polling*), que desperdicia recursos y llega tarde.
+Un **Change Stream** es un cursor que entrega un **evento** por cada escritura: `insert`, `update`, `delete`.
+
+Se abre con `watch()`. Necesita un conjunto de réplicas, porque lee del registro de operaciones (**oplog**).
+
+El evento trae `operationType`, `documentKey` (el `_id`) y, según el caso, `fullDocument` o `updateDescription` con solo lo que cambió.
+
+Se abre **antes** de escribir: solo ve lo que ocurre después.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  W["db.pedidos.watch()"] --> E["espera cambios"]
-  I["insertOne(P-100)"] --> E
-  E --> EV["evento: insert + fullDocument"]
+```animacion
+mdb08-watch
 ```
 
+**Ejemplo 1 · Ver tres eventos**
+
+`m08/espera.js`
+
 ```js
-const cambios = db.pedidos.watch();
-cambios.on('change', (ev) => console.log(ev.operationType, ev.fullDocument));
-// en otra parte:
-db.pedidos.insertOne({ _id: 'P-100', estado: 'PAGADO' });
+// tryNext no bloquea: se reintenta un momento hasta que llegue el evento
+function siguiente(flujo) {
+  for (let i = 0; i < 50; i++) {
+    const evento = flujo.tryNext();
+    if (evento) return evento;
+    sleep(100);
+  }
+  return null;
+}
+```
+
+`m08/observar.js`
+
+```js
+load("/lab/espera.js");
+db.pedidos.drop();
+db.createCollection("pedidos");
+const flujo = db.pedidos.watch();
+
+db.pedidos.insertOne({ _id: 1, cliente: "Ana", total: 90, estado: "nuevo" });
+db.pedidos.updateOne({ _id: 1 }, { $set: { estado: "pagado" } });
+db.pedidos.deleteOne({ _id: 1 });
+
+let e = siguiente(flujo);
+console.log(e.operationType, "|", e.fullDocument.cliente, "|", e.fullDocument.total);
+e = siguiente(flujo);
+console.log(e.operationType, "|", JSON.stringify(e.updateDescription.updatedFields));
+e = siguiente(flujo);
+console.log(e.operationType, "|", e.fullDocument ?? "sin documento");
+flujo.close();
+```
+
+```bash
+bash correr.sh observar.js
 ```
 
 ```salida
-CHANGE STREAM evento: insert -> {"_id":"P-100","estado":"PAGADO"}
+insert | Ana | 90
+update | {"estado":"pagado"}
+delete | sin documento
 ```
+
+En una aplicación real el proceso queda escuchando. Aquí se cierra tras tres eventos para que el ejemplo termine.
 
 #### Comprueba que funciona
 
-En cuanto se insertó `P-100`, el Change Stream emitió un evento `insert` con el documento completo. Nadie preguntó a la base: ella avisó. Varios servicios pueden escuchar el mismo stream y reaccionar (facturar, notificar), igual que los eventos que viste en microservicios, pero nacidos de la base de datos.
+1. Ejecuta el ejemplo.
+2. **Rompe y comprueba · 2 min:** mueve el `watch()` debajo del `insertOne`. El primer evento ya no es `insert` y el archivo falla.
 
-### Tema 2: Cuándo usar Change Streams · Integración · 30 min
+**Si no ves eso:** sin `--replSet` en el Compose, `watch()` devuelve un error.
+
+### Tema 2: Filtrar y pedir el documento completo · Integración · 35 min
 
 #### Explicación
 
-Un Change Stream reemplaza el *polling* (preguntar «¿hay algo nuevo?» cada N segundos). Sirve para: actualizar una pantalla en vivo, sincronizar una caché o un índice de búsqueda, o disparar un flujo cuando cambia un dato. Puedes filtrarlos con un pipeline de agregación (`watch([{ $match: ... }])`) para recibir solo los cambios que te interesan, y reanudarlos tras una caída con un *resume token*.
+`watch()` recibe un *pipeline*: con `$match` solo llegan los eventos que te interesan y el resto no viaja.
+
+Una actualización no trae el documento entero. `fullDocument: "updateLookup"` lo busca **en el momento de leer**, así que puede incluir cambios posteriores.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  P["Polling: preguntar cada 5s"] --> D1["tarde y costoso"]
-  CS["Change Stream: la base empuja"] --> D2["al instante y eficiente"]
+```animacion
+mdb08-filtro
 ```
 
-Filtrando solo los pedidos que se marcan como pagados:
+**Ejemplo 1 · Avisar solo cuando se paga**
+
+`m08/filtrar.js`
 
 ```js
-const soloPagos = db.pedidos.watch([
-  { $match: { operationType: 'update', 'updateDescription.updatedFields.estado': 'PAGADO' } },
-]);
+load("/lab/espera.js");
+db.pedidos.drop();
+db.pedidos.insertMany([{ _id: 1, cliente: "Ana", estado: "nuevo" }, { _id: 2, cliente: "Luis", estado: "nuevo" }]);
+const flujo = db.pedidos.watch(
+  [{ $match: { "updateDescription.updatedFields.estado": "pagado" } }],
+  { fullDocument: "updateLookup" });
+
+db.pedidos.updateOne({ _id: 1 }, { $set: { nota: "frágil" } });   // no interesa
+db.pedidos.updateOne({ _id: 2 }, { $set: { estado: "pagado" } });
+const e = siguiente(flujo);
+console.log(`pagado: pedido ${e.documentKey._id} de ${e.fullDocument.cliente}`);
+flujo.close();
+```
+
+```bash
+bash correr.sh filtrar.js
 ```
 
 ```salida
-al marcar P-100 como PAGADO -> llega 1 evento; otros cambios (p. ej. cambio de dirección) no llegan
+pagado: pedido 2 de Luis
 ```
 
 #### Comprueba que funciona
 
-Con el `$match`, el stream entrega solo los eventos relevantes (un pedido que pasa a `PAGADO`), no todos los cambios. Frente al polling, llega al instante y no golpea la base con preguntas constantes. Y si tu consumidor se cae, el *resume token* le permite retomar desde donde quedó, sin perder eventos.
+1. Ejecuta el ejemplo: el cambio de `nota` no aparece.
+2. Cambia el filtro a `operationType: "insert"` e inserta un tercer pedido.
 
-## Qué sigue
+**Si no ves eso:** el campo del filtro va entre comillas porque tiene puntos.
 
-En el **Módulo 9** proteges la base: **autenticación y roles**, para que cada usuario o servicio acceda solo a lo que le corresponde.
+### Tema 3: Reanudar sin perder eventos · Experto · 45 min
+
+#### Explicación
+
+Cada evento trae un `_id` llamado **resume token**: la posición en el flujo.
+
+Si guardas el token después de procesar y reabres con `resumeAfter`, recibes lo ocurrido mientras estabas caído.
+
+Si el programa cae entre procesar y guardar, el evento **se repite**. Tu código debe poder procesarlo dos veces sin daño (**idempotente**).
+
+El oplog tiene tamaño limitado: tras una caída muy larga el token caduca y hay que reconstruir el estado desde la colección.
+
+Usa Change Streams para avisos, cachés o copias a un buscador. Si necesitas repartir trabajo entre muchos consumidores, usa una cola de mensajes.
+
+#### Ejemplos
+
+```animacion
+mdb08-token
+```
+
+**Ejemplo 1 · Simular una caída**
+
+`m08/reanudar.js`
+
+```js
+load("/lab/espera.js");
+db.envios.drop();
+db.marcas.drop();
+db.createCollection("envios");
+let flujo = db.envios.watch();
+db.envios.insertOne({ guia: "A" });
+let e = siguiente(flujo);
+console.log("procesado:", e.fullDocument.guia);
+db.marcas.updateOne({ _id: "avisos" }, { $set: { token: e._id } }, { upsert: true });
+flujo.close();                                  // el proceso «se cae»
+
+db.envios.insertOne({ guia: "B" });             // ocurre sin nadie escuchando
+db.envios.insertOne({ guia: "C" });
+
+flujo = db.envios.watch([], { resumeAfter: db.marcas.findOne({ _id: "avisos" }).token });
+for (let i = 0; i < 2; i++) console.log("recuperado:", siguiente(flujo).fullDocument.guia);
+flujo.close();
+```
+
+```bash
+bash correr.sh reanudar.js
+```
+
+```salida
+procesado: A
+recuperado: B
+recuperado: C
+```
+
+**Ejemplo 2 · Apagar**
+
+```bash
+docker compose down > /dev/null 2>&1 && echo "apagado"
+```
+
+```salida
+apagado
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta los ejemplos.
+2. **Rompe y comprueba · 2 min:** quita `resumeAfter`. No hay nada que recuperar y el archivo falla al leer un evento vacío.
+
+**Si no ves eso:** el token se guarda en la colección `marcas`, no en una variable.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: mo8-watch
-pregunta: ¿Qué método abre un Change Stream sobre una colección?
-texto: watch()
-texto: watch
-pista: "Observar" la colección.
-paso: El Change Stream escucha los cambios de la colección.
-paso: Se abre con db.coleccion.watch().
+id: mo8-token
+pregunta: ¿Qué guardas para continuar un Change Stream tras reiniciar?
+opciones:
+- El resume token, que es el _id del evento *
+- La hora del reloj del cliente
+- El número de documentos
+explicacion: Con resumeAfter se reanuda desde ese punto.
+paso: Cada evento trae su posición.
+paso: Se pasa de vuelta al abrir el flujo.
 ```
 
 ```practica
-id: mo8-polling
-pregunta: ¿Qué ventaja tiene un Change Stream frente al polling (preguntar cada N segundos)?
-opciones:
-- Usa más CPU
-- [x] Llega al instante y sin golpear la base con preguntas constantes
-- Necesita menos memoria de red
-- Funciona sin replica set
-pista: La base empuja; no preguntas tú.
-paso: El polling pregunta en bucle: tarde y costoso.
-paso: El Change Stream recibe el cambio en cuanto ocurre, sin preguntar.
+id: mo8-repetido
+pregunta: Si caes después de procesar pero antes de guardar el token, ¿el evento se repite? Responde sí o no.
+texto: sí
+paso: El token guardado es el anterior.
+paso: Respuesta: sí.
 ```
+
+## Qué sigue
+
+En el [módulo 9](/curso/mongodb/9) decides quién puede leer y escribir.

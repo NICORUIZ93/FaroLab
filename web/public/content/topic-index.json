@@ -6613,92 +6613,96 @@
   "mongodb": {
     "0": [
       {
-        "title": "Orientación: documentos frente a tablas",
-        "fragment": "tema-1-orientacion-documentos-frente-a-tablas"
+        "title": "Tu primer documento",
+        "fragment": "tema-1-tu-primer-documento"
+      },
+      {
+        "title": "Moverte por mongosh",
+        "fragment": "tema-2-moverte-por-mongosh"
       }
     ],
     "1": [
       {
-        "title": "Insertar y leer documentos",
-        "fragment": "tema-1-insertar-y-leer-documentos"
+        "title": "Crear y leer",
+        "fragment": "tema-1-crear-y-leer"
       },
       {
-        "title": "Actualizar y borrar",
-        "fragment": "tema-2-actualizar-y-borrar"
+        "title": "Actualizar",
+        "fragment": "tema-2-actualizar"
       },
       {
-        "title": "Tipos de datos y _id",
-        "fragment": "tema-3-tipos-de-datos-y-id"
+        "title": "Borrar con cuidado",
+        "fragment": "tema-3-borrar-con-cuidado"
       }
     ],
     "2": [
       {
-        "title": "Incrustar (embebido)",
-        "fragment": "tema-1-incrustar-embebido"
+        "title": "Incrustar",
+        "fragment": "tema-1-incrustar"
       },
       {
         "title": "Referenciar",
         "fragment": "tema-2-referenciar"
       },
       {
-        "title": "Cómo decidir",
-        "fragment": "tema-3-como-decidir"
+        "title": "Listas que crecen sin límite",
+        "fragment": "tema-3-listas-que-crecen-sin-limite"
       }
     ],
     "3": [
       {
-        "title": "Operadores de comparación",
-        "fragment": "tema-1-operadores-de-comparacion"
+        "title": "Comparar, incluir y combinar",
+        "fragment": "tema-1-comparar-incluir-y-combinar"
       },
       {
-        "title": "Proyección",
-        "fragment": "tema-2-proyeccion"
+        "title": "Buscar dentro de listas",
+        "fragment": "tema-2-buscar-dentro-de-listas"
       },
       {
-        "title": "Orden y paginación",
-        "fragment": "tema-3-orden-y-paginacion"
+        "title": "Ordenar y paginar",
+        "fragment": "tema-3-ordenar-y-paginar"
       }
     ],
     "4": [
       {
-        "title": "$match y $group",
-        "fragment": "tema-1-match-y-group"
+        "title": "Filtrar, calcular y agrupar",
+        "fragment": "tema-1-filtrar-calcular-y-agrupar"
       },
       {
-        "title": "$sort y acumuladores",
-        "fragment": "tema-2-sort-y-acumuladores"
+        "title": "Abrir listas y unir colecciones",
+        "fragment": "tema-2-abrir-listas-y-unir-colecciones"
       },
       {
-        "title": "Unir con $lookup",
-        "fragment": "tema-3-unir-con-lookup"
+        "title": "Informes: por mes y varios a la vez",
+        "fragment": "tema-3-informes-por-mes-y-varios-a-la-vez"
       }
     ],
     "5": [
       {
-        "title": "Crear índices y leer explain",
-        "fragment": "tema-1-crear-indices-y-leer-explain"
+        "title": "COLLSCAN contra IXSCAN",
+        "fragment": "tema-1-collscan-contra-ixscan"
       },
       {
-        "title": "Índices compuestos",
-        "fragment": "tema-2-indices-compuestos"
+        "title": "Índices compuestos: el orden importa",
+        "fragment": "tema-2-indices-compuestos-el-orden-importa"
       },
       {
-        "title": "Cuándo no indexar",
-        "fragment": "tema-3-cuando-no-indexar"
+        "title": "Índices que cumplen reglas",
+        "fragment": "tema-3-indices-que-cumplen-reglas"
       }
     ],
     "6": [
       {
-        "title": "Operaciones atómicas en un documento",
-        "fragment": "tema-1-operaciones-atomicas-en-un-documento"
+        "title": "Un documento ya es atómico",
+        "fragment": "tema-1-un-documento-ya-es-atomico"
       },
       {
-        "title": "Transacciones multi-documento",
-        "fragment": "tema-2-transacciones-multi-documento"
+        "title": "Transacciones entre documentos",
+        "fragment": "tema-2-transacciones-entre-documentos"
       },
       {
-        "title": "Consistencia (y rollback)",
-        "fragment": "tema-3-consistencia-y-rollback"
+        "title": "Aislamiento y conflictos",
+        "fragment": "tema-3-aislamiento-y-conflictos"
       }
     ],
     "7": [
@@ -6707,8 +6711,12 @@
         "fragment": "tema-1-un-validador-con-jsonschema"
       },
       {
-        "title": "Rechazar lo inválido: tipos, rango y campos faltantes",
-        "fragment": "tema-2-rechazar-lo-invalido-tipos-rango-y-campos-faltantes"
+        "title": "Saber por qué se rechazó",
+        "fragment": "tema-2-saber-por-que-se-rechazo"
+      },
+      {
+        "title": "Poner reglas sobre datos que ya existen",
+        "fragment": "tema-3-poner-reglas-sobre-datos-que-ya-existen"
       }
     ],
     "8": [
@@ -6717,8 +6725,12 @@
         "fragment": "tema-1-watch-y-el-evento-de-cambio"
       },
       {
-        "title": "Cuándo usar Change Streams",
-        "fragment": "tema-2-cuando-usar-change-streams"
+        "title": "Filtrar y pedir el documento completo",
+        "fragment": "tema-2-filtrar-y-pedir-el-documento-completo"
+      },
+      {
+        "title": "Reanudar sin perder eventos",
+        "fragment": "tema-3-reanudar-sin-perder-eventos"
       }
     ],
     "9": [
@@ -6729,20 +6741,24 @@
       {
         "title": "Roles propios con privilegios acotados",
         "fragment": "tema-2-roles-propios-con-privilegios-acotados"
+      },
+      {
+        "title": "Rotar claves y quitar accesos",
+        "fragment": "tema-3-rotar-claves-y-quitar-accesos"
       }
     ],
     "10": [
       {
-        "title": "Conjuntos de réplicas",
-        "fragment": "tema-1-conjuntos-de-replicas"
+        "title": "Conjuntos de réplicas y caída del primario",
+        "fragment": "tema-1-conjuntos-de-replicas-y-caida-del-primario"
       },
       {
-        "title": "Sharding (escalado horizontal)",
-        "fragment": "tema-2-sharding-escalado-horizontal"
+        "title": "Sharding: repartir los datos",
+        "fragment": "tema-2-sharding-repartir-los-datos"
       },
       {
-        "title": "Proyecto final",
-        "fragment": "tema-3-proyecto-final"
+        "title": "Proyecto: tienda que no pierde ni duplica",
+        "fragment": "tema-3-proyecto-tienda-que-no-pierde-ni-duplica"
       }
     ]
   },

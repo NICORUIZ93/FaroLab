@@ -1,131 +1,247 @@
 # Módulo 2: Modelado: embebido vs referencias
 
+**Objetivo:** decidir qué va dentro de un documento y qué va en otra colección, y comprobar las consecuencias.
+
 **Vienes de:** [Módulo 1: Documentos y CRUD](/curso/mongodb/1).
 
 **Sigues con:** [Módulo 3: Consultas y operadores](/curso/mongodb/3).
 
-Esta es **la** decisión de MongoDB: cuando un dato pertenece a otro (las líneas de un pedido, la dirección de un cliente), ¿lo metes **dentro** del documento (embebido) o lo guardas en otra colección y lo **referencias**? La respuesta correcta cambia el rendimiento de toda tu app.
+Hay una regla que guía todo: **lo que se lee junto, se guarda junto**. Modela pensando en las consultas de tu aplicación, no solo en los datos.
 
-**Necesitas:** CRUD del [Módulo 1](/curso/mongodb/1).
+## Punto de partida
 
-**Al terminar podrás:**
-- Incrustar datos relacionados dentro de un documento.
-- Referenciar otra colección cuando conviene.
-- Decidir entre ambas con una regla clara.
+```bash
+mkdir -p ~/labs/mongodb/aurora/m02 && cd ~/labs/mongodb/aurora/m02
+```
+
+Solo necesitas Docker. El servidor arranca como **conjunto de réplicas** de un nodo, que más adelante exigen las transacciones.
+
+`m02/docker-compose.yml`
+
+```yaml
+name: aurora-mongo
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: mongo
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    volumes: ["./:/lab"]          # tus archivos .js, visibles dentro
+    healthcheck:
+      # inicia el conjunto de réplicas la primera vez
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status() } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}) }"]
+      interval: 2s
+      retries: 30
+```
+
+`m02/correr.sh`
+
+```bash
+#!/bin/bash
+# correr.sh <archivo.js>: ejecuta un archivo con mongosh dentro del contenedor
+docker compose exec -T mongo mongosh tienda --quiet --file "/lab/$1"
+```
+
+Si vienes de otro capítulo, apaga antes su contenedor: usa el mismo nombre y puerto.
+
+```bash
+docker rm -f mongo > /dev/null 2>&1
+docker compose up -d --wait > /dev/null 2>&1
+sleep 3
+docker compose exec -T mongo mongosh --quiet --eval "db.version().slice(0, 3)"
+```
+
+```salida
+7.0
+```
 
 ## Aprende construyendo
 
-### Tema 1: Incrustar (embebido) · Aplicación · 30 min
+### Tema 1: Incrustar · Aplicación · 30 min
 
 #### Explicación
 
-**Incrustar** es meter los datos relacionados dentro del documento, como un arreglo de subdocumentos. Las líneas de un pedido viven dentro del pedido. Ventaja enorme: lees el pedido entero con **una sola** consulta, sin uniones. Es la opción por defecto cuando los datos "pertenecen" al documento y se leen juntos.
+**Incrustar** es guardar datos relacionados **dentro** del documento: las líneas dentro del pedido.
 
-```js
-{ _id: 'P-001', cliente: 'Ana',
-  lineas: [ { sku: 'A1', cant: 2, precio: 15000 },
-            { sku: 'B3', cant: 1, precio: 15000 } ] }
-```
+Ventajas: una sola lectura y una sola escritura **atómica** (o cambia todo el documento o nada).
+
+Es una **copia del momento**. El precio de una línea vendida no debe cambiar cuando cambie el catálogo: ahí copiar es lo correcto.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  Q["findOne(P-001)"] --> D["documento con lineas DENTRO"]
-  D --> R["1 lectura = pedido + sus lineas"]
+```animacion
+mdb02-incrustar
 ```
 
+**Ejemplo 1 · El pedido guarda lo que se vendió**
+
+`m02/incrustar.js`
+
 ```js
-const ped = await db.collection('pedidos').findOne({ _id: 'P-001' });
-console.log('1 sola lectura trae el pedido con', ped.lineas.length, 'lineas');
+db.dropDatabase();
+db.productos.insertOne({ _id: "A1", nombre: "Café", precio: 2000 });
+const prod = db.productos.findOne({ _id: "A1" });
+db.pedidos.insertOne({ _id: "P-001",
+  lineas: [{ sku: prod._id, nombre: prod.nombre, precio: prod.precio, cant: 2 }] });
+
+db.productos.updateOne({ _id: "A1" }, { $set: { precio: 2500 } });   // sube el café
+console.log("precio en catálogo:", db.productos.findOne().precio);
+console.log("precio en el pedido:", db.pedidos.findOne().lineas[0].precio);
+```
+
+```bash
+bash correr.sh incrustar.js
 ```
 
 ```salida
-EMBEBIDO: 1 sola lectura trae el pedido con 2 lineas
+precio en catálogo: 2500
+precio en el pedido: 2000
 ```
 
 #### Comprueba que funciona
 
-Una sola lectura trajo el pedido con sus 2 líneas dentro. En SQL esto serían dos tablas y un JOIN; aquí es un único documento. Para datos que siempre lees junto al padre y no crecen sin control, incrustar es más rápido y más simple.
+1. Ejecuta el ejemplo.
+2. Explica qué factura saldría mal si el pedido guardara solo el `sku`: mostraría 2500 por una venta hecha a 2000.
 
-### Tema 2: Referenciar · Aplicación · 30 min
+**Si no ves eso:** el archivo empieza borrando la base; ejecútalo completo.
+
+### Tema 2: Referenciar · Aplicación · 35 min
 
 #### Explicación
 
-**Referenciar** es guardar en otra colección y dejar solo un identificador (`clienteId: 'c-ana'`). Conviene cuando el dato es compartido por muchos (un cliente tiene muchos pedidos; no quieres copiar sus datos en cada uno), cuando crece sin límite, o cuando se consulta por su cuenta. El precio: para traer los datos del cliente hace falta una segunda lectura (o un `$lookup`, que verás en agregaciones).
+**Referenciar** es guardar solo el `_id` de otro documento, como una clave foránea.
+
+Úsalo cuando el dato **cambia** y debe verse actualizado, cuando lo comparten muchos documentos o cuando es grande y casi no se lee.
+
+Para juntarlos haces una segunda consulta o `$lookup`. MongoDB **no impide** que la referencia quede apuntando a nada.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  P["pedido {clienteId:'c-ana'}"] --> L["2a lectura"]
-  C["coleccion clientes"] --> L
-  L --> N["nombre del cliente"]
+```animacion
+mdb02-referencia
 ```
 
+**Ejemplo 1 · Un dato que cambia en un solo sitio**
+
+`m02/referencia.js`
+
 ```js
-const p2 = await db.collection('pedidos').findOne({ _id: 'P-001' });
-const cliente = await db.collection('clientes').findOne({ _id: p2.clienteId });
-console.log('para el nombre del cliente hace falta 2a lectura ->', cliente.nombre);
+db.clientes.insertOne({ _id: "C1", nombre: "Ana" });
+db.pedidos.updateOne({ _id: "P-001" }, { $set: { clienteId: "C1" } });
+db.clientes.updateOne({ _id: "C1" }, { $set: { nombre: "Ana María" } });
+
+const unir = () => db.pedidos.aggregate([
+  { $lookup: { from: "clientes", localField: "clienteId", foreignField: "_id", as: "cliente" } }
+]).next();
+console.log("P-001 lo pidió", unir().cliente[0].nombre);
+
+db.clientes.deleteOne({ _id: "C1" });
+console.log("tras borrar el cliente:", unir().cliente.length);
+```
+
+```bash
+bash correr.sh referencia.js
 ```
 
 ```salida
-REFERENCIA: para el nombre del cliente hace falta 2a lectura -> Ana
+P-001 lo pidió Ana María
+tras borrar el cliente: 0
 ```
+
+El pedido sigue apuntando a `C1`, que ya no existe. Cuidar las referencias es responsabilidad de tu aplicación.
 
 #### Comprueba que funciona
 
-El pedido solo guardó `clienteId`; para el nombre hubo que leer la colección `clientes` aparte. A cambio, los datos del cliente viven en un solo sitio: si Ana cambia de ciudad, lo actualizas una vez y todos sus pedidos quedan al día. Eso es lo que incrustar no te da.
+1. Ejecuta `incrustar.js` y luego `referencia.js`.
+2. Señala qué habrías copiado en el pedido para conservar a quién se facturó: el nombre del cliente en ese momento, además del `clienteId`.
 
-### Tema 3: Cómo decidir · Aplicación · 30 min
+**Si no ves eso:** si `insertOne` falla por `_id` repetido, empieza de nuevo con `incrustar.js`.
+
+### Tema 3: Listas que crecen sin límite · Integración · 30 min
 
 #### Explicación
 
-La regla práctica: **incrusta** cuando los datos se leen junto al padre, le pertenecen y están acotados (líneas de un pedido, que no serán miles). **Referencia** cuando el dato es compartido (un cliente, un producto del catálogo), crece sin tope (los comentarios de un post que recibe millones), o se consulta por sí solo. Lo peor es incrustar algo que crece sin límite: el documento se infla, se acerca al límite de 16 MB y cada lectura arrastra todo.
+Un documento no puede pasar de **16 MB**. Una lista que crece siempre (eventos de un sensor, comentarios de una publicación) acaba chocando con ese límite, y antes ya vuelve lentas las lecturas.
+
+Solución: una colección aparte donde cada elemento apunta al padre. Otra: guardar incrustados solo los **últimos** con `$slice`.
 
 #### Ejemplos
 
-```mermaid
-flowchart TD
-  P{"¿el dato se lee junto al padre, le pertenece y está acotado?"}
-  P -->|sí| E["Incrustar (embebido)"]
-  P -->|"no (compartido / crece / se consulta solo)"| R["Referenciar"]
+```animacion
+mdb02-limite
 ```
 
-Un pedido con sus líneas: **incrustar** (se leen juntos, están acotadas). El cliente del pedido: **referenciar** (es compartido por todos sus pedidos y se consulta solo). El historial de mensajes de un chat que crece sin fin: **referenciar** en su propia colección, nunca incrustar en el chat.
+**Ejemplo 1 · Chocar con el límite y evitarlo**
+
+`m02/limite.js`
+
+```js
+try {
+  db.log.insertOne({ datos: "x".repeat(17 * 1024 * 1024) });
+} catch (e) {
+  console.log("rechazado: más de 16 MB");
+}
+db.sensores.drop();
+for (let i = 1; i <= 5; i++) {
+  db.sensores.updateOne({ _id: "s1" },
+    { $push: { ultimos: { $each: [i], $slice: -3 } }, $inc: { total: 1 } },
+    { upsert: true });
+}
+const s = db.sensores.findOne();
+console.log("últimos:", JSON.stringify(s.ultimos), "| lecturas:", s.total);
+```
+
+```bash
+bash correr.sh limite.js
+```
+
+```salida
+rechazado: más de 16 MB
+últimos: [3,4,5] | lecturas: 5
+```
+
+El documento se mantiene pequeño y sabe cuántas lecturas hubo. El historial completo iría en su propia colección.
+
+**Ejemplo 2 · Apagar**
+
+```bash
+docker compose down > /dev/null 2>&1 && echo "apagado"
+```
+
+```salida
+apagado
+```
 
 #### Comprueba que funciona
 
-Aplicando la regla al mismo pedido: líneas embebidas (rápido de leer, acotado) y cliente referenciado (compartido, se actualiza una vez). Ese modelo mixto —embebido donde conviene, referencia donde toca— es el que usa casi toda app real de MongoDB.
+1. Ejecuta los ejemplos.
+2. Decide para los comentarios de un producto muy popular: colección `comentarios` con `productoId`, y si acaso los tres últimos incrustados.
 
-## Qué sigue
-
-En el **Módulo 3** aprendes a consultar esos documentos con operadores, a traer solo los campos que necesitas (proyección) y a ordenar y paginar resultados.
+**Si no ves eso:** comprueba que copiaste `$slice: -3` con el signo menos.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: mo2-embebido
-pregunta: Las líneas de un pedido que se leen siempre con él y están acotadas conviene...
+id: mo2-precio
+pregunta: ¿Por qué se copia el precio dentro de la línea del pedido?
 opciones:
-- Referenciarlas en otra colección
-- [x] Incrustarlas (embebido) dentro del documento del pedido
-- Guardarlas en un archivo
-- Duplicarlas en cada cliente
-pista: Se leen juntas y no crecen sin límite.
-paso: Incrustar permite leer el pedido entero en una sola consulta.
-paso: Es lo ideal cuando los datos pertenecen al padre y están acotados.
+- Porque debe conservar el precio del momento de la venta *
+- Porque MongoDB no permite referencias
+- Para ahorrar espacio
+explicacion: Es un dato histórico; no debe seguir al catálogo.
+paso: El catálogo cambia.
+paso: Lo vendido no.
 ```
 
 ```practica
-id: mo2-referencia
-pregunta: El cliente de un pedido, compartido por todos sus pedidos, conviene...
-opciones:
-- Incrustarlo en cada pedido
-- [x] Referenciarlo (guardar su id) en otra colección
-- Borrarlo
-- Ponerlo en el _id
-pista: Dato compartido y que se consulta por sí solo.
-paso: Incrustar el cliente lo duplicaría en cada pedido.
-paso: Referenciarlo lo mantiene en un solo sitio, fácil de actualizar.
+id: mo2-limite
+pregunta: ¿Cuál es el tamaño máximo de un documento en MongoDB, en MB?
+texto: 16
+texto: 16 MB
+paso: Es un límite fijo del servidor.
+paso: Son 16 MB.
 ```
+
+## Qué sigue
+
+En el [módulo 3](/curso/mongodb/3) consultas con comparaciones, listas, orden y paginación.
