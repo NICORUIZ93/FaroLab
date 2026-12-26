@@ -264,4 +264,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Política que bloquea recursos sin dueño, enlaces temporales, cola con reintento y secreto versionado, en ~/labs/cloud/aurora/azure',
     ['aws']
   ),
+  m(29, 'Google Cloud: archivos, mensajes, documentos y permisos', 'Google Cloud', 'Experto', '2 h 30 min', '#1a73e8',
+    'Guarda versiones en Cloud Storage, reparte avisos con Pub/Sub, evita cobros dobles en Firestore y comprueba permisos mínimos sobre un secreto, todo en un emulador local.',
+    ['Cloud Storage y generaciones', 'Pub/Sub, filtros y mensajes muertos', 'Firestore', 'Cuentas de servicio y secretos'],
+    ['Rechaza una escritura basada en datos viejos', 'Aparta un mensaje que siempre falla', 'Demuestra que la aplicación lee pero no escribe'],
+    ['¿Cómo evitas que dos procesos se pisen?', '¿Qué no comprueba este emulador sobre permisos?'],
+    ['Cloud Storage', 'Pub/Sub', 'Firestore', 'Secret Manager', 'IAM'],
+    'Archivo con versiones, avisos con filtro y reintentos, pagos sin duplicar y un secreto de solo lectura, en ~/labs/cloud/aurora/google',
+    ['aws']
+  ),
 ];

@@ -3117,6 +3117,24 @@
         "title": "Key Vault: secretos con historia, y cierre",
         "fragment": "tema-4-key-vault-secretos-con-historia-y-cierre"
       }
+    ],
+    "29": [
+      {
+        "title": "Cloud Storage: versiones y escrituras sin pisarse",
+        "fragment": "tema-1-cloud-storage-versiones-y-escrituras-sin-pisarse"
+      },
+      {
+        "title": "Pub/Sub: un aviso, varios receptores",
+        "fragment": "tema-2-pub-sub-un-aviso-varios-receptores"
+      },
+      {
+        "title": "Firestore: documentos que se consultan",
+        "fragment": "tema-3-firestore-documentos-que-se-consultan"
+      },
+      {
+        "title": "Cuentas de servicio y secretos, y cierre",
+        "fragment": "tema-4-cuentas-de-servicio-y-secretos-y-cierre"
+      }
     ]
   },
   "control-1": {
