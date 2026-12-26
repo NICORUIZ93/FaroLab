@@ -15,7 +15,7 @@ Revisado el 14 de diciembre de 2026. Documentación maestra de continuidad y arq
 - [/] **Ampliar el curso de Cloud a lo que ofrece Floci** (floci.io: AWS, Azure, GCP y OCI). Regla: solo entra lo que se comporta de verdad en Floci; si solo guarda datos, se dice. Hecho: M14 y M15 rehechos con ejecución real y **M17 Datos (Athena, Glue, Kinesis, Firehose)** (2026-12-24). Orden propuesto:
   - [x] M18 Mapa completo (2026-12-24): los 139 servicios que reporta Floci 2.7.0, probados y clasificados (laboratorio, motor real, actúa, guarda, responde, simulado, parcial).
   - [x] M19 Contenedores: ECR, EKS y autoescalado (2026-12-24), recorrido desde la página con los botones «Copiar» en una terminal limpia. EKS funciona; el fallo era del entorno (ver `tools/verificador-docker/k3s-eks.sh`)
-  - [ ] M20 Entrega continua: CodeBuild (funciona; exige que el rol exista), CodeDeploy y CodePipeline
+  - [x] M20 Entrega continua (2026-12-25): CodeBuild, CodeDeploy canario con validador y CodePipeline de 4 etapas, ejecutado completo desde cero. Los tres actúan de verdad en Floci 2.7.0.
   - [ ] M21 Automatización: Scheduler, Pipes y SES
   - [ ] M22 Borde: CloudFront, ACM y WAF
   - [ ] M23 Auditoría: CloudTrail, Config y Verified Permissions

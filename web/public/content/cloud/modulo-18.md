@@ -47,10 +47,10 @@ Que un emulador «soporte» un servicio puede significar cosas muy distintas. Po
 
 | Marca | Qué comprobamos | Servicios |
 | --- | --- | --- |
-| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 32 |
+| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 34 |
 | **Motor real** | Arranca un contenedor con el programa de verdad | 9 |
 | **Actúa** | Hace su trabajo y vimos el efecto | 14 |
-| **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 60 |
+| **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 58 |
 | **Responde** | Contesta consultas; no creamos nada | 14 |
 | **Simulado** | Devuelve una respuesta fija o inventada | 6 |
 | **Parcial** | Faltan operaciones que intentamos usar | 5 |
@@ -294,8 +294,8 @@ Aquí están las piezas que unen sistemas. Una regla simple: **SQS** si hay una 
 | AppConfig | Configuración que cambia sin desplegar | **Actúa** |
 | AppConfig Data | Lo que tu programa usa para leerla | **Actúa** |
 | CodeBuild | Compilar y probar en un contenedor | **Actúa** |
-| CodeDeploy | Desplegar poco a poco | **Guarda** |
-| CodePipeline | Encadenar compilar, probar y desplegar | **Guarda** |
+| CodeDeploy | Desplegar poco a poco | [Módulo 20](/curso/cloud/20) |
+| CodePipeline | Encadenar compilar, probar y desplegar | [Módulo 20](/curso/cloud/20) |
 | CodeArtifact | Repositorio privado de paquetes | **Guarda** |
 | CodeGuru Reviewer | Revisión automática de código | **Responde** |
 | Fault Injection Service | Provocar fallas a propósito para probar resistencia | **Guarda** |

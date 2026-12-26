@@ -1030,6 +1030,69 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "20",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "La aplicación y su puerta de producción",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 1,
+      "fragment": "tema-1-la-aplicacion-y-su-puerta-de-produccion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "CodeBuild: las pruebas deciden",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 2,
+      "fragment": "tema-2-codebuild-las-pruebas-deciden"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "CodeDeploy: soltar el cambio a unos pocos",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 3,
+      "fragment": "tema-3-codedeploy-soltar-el-cambio-a-unos-pocos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El validador: volver atrás solo",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 4,
+      "fragment": "tema-4-el-validador-volver-atras-solo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "CodePipeline: todo el camino, y cierre",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 5,
+      "fragment": "tema-5-codepipeline-todo-el-camino-y-cierre"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

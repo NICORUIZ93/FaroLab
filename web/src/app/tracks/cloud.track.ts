@@ -183,4 +183,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Imagen propia publicada en ECR y corriendo en EKS, y un servicio que escala solo, en ~/labs/cloud/aurora/contenedores',
     ['aws']
   ),
+  m(20, 'Entrega continua: CodeBuild, CodeDeploy y CodePipeline', 'Entrega continua', 'Experto', '3 h', '#0f6d8c',
+    'Lleva un cambio hasta producción sin copiar archivos a mano: pruebas en un contenedor limpio, despliegue canario, validador que vuelve atrás solo y un pipeline con aprobación.',
+    ['La aplicación y su puerta de producción', 'CodeBuild: las pruebas deciden', 'CodeDeploy: soltar el cambio a unos pocos', 'El validador: volver atrás solo', 'CodePipeline: todo el camino, y cierre'],
+    ['Atrapa un error de tarifa con una prueba en CodeBuild', 'Cancela solo un despliegue con precios sin sentido', 'Aprueba un cambio y míralo llegar a producción'],
+    ['¿Por qué los clientes llaman a un alias y no a un número de versión?', '¿Qué protege el canario que las pruebas no cubren?'],
+    ['CodeBuild', 'CodeDeploy', 'CodePipeline', 'Lambda', 'canario'],
+    'Pipeline de cuatro etapas que prueba, pide aprobación y despliega una función con canario, en ~/labs/cloud/aurora/entrega',
+    ['aws']
+  ),
 ];

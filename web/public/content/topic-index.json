@@ -2951,6 +2951,28 @@
         "title": "Grupos de máquinas que se reparan, y cierre",
         "fragment": "tema-4-grupos-de-maquinas-que-se-reparan-y-cierre"
       }
+    ],
+    "20": [
+      {
+        "title": "La aplicación y su puerta de producción",
+        "fragment": "tema-1-la-aplicacion-y-su-puerta-de-produccion"
+      },
+      {
+        "title": "CodeBuild: las pruebas deciden",
+        "fragment": "tema-2-codebuild-las-pruebas-deciden"
+      },
+      {
+        "title": "CodeDeploy: soltar el cambio a unos pocos",
+        "fragment": "tema-3-codedeploy-soltar-el-cambio-a-unos-pocos"
+      },
+      {
+        "title": "El validador: volver atrás solo",
+        "fragment": "tema-4-el-validador-volver-atras-solo"
+      },
+      {
+        "title": "CodePipeline: todo el camino, y cierre",
+        "fragment": "tema-5-codepipeline-todo-el-camino-y-cierre"
+      }
     ]
   },
   "control-1": {
