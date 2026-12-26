@@ -8,6 +8,8 @@
 
 ---
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ### Tema 1: Permisos de ubicación responsables y modelo sellado de GPS · Experto · 45 min
 
 #### Explicación

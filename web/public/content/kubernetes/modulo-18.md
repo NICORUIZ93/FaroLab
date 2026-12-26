@@ -8,6 +8,8 @@ Necesitas un clúster local, `kubectl`, Helm (capítulo 15), Kustomize (capítul
 
 **Sigues con:** [Módulo 19: Operators y CRDs: extender Kubernetes](/curso/kubernetes/19).
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Qué es GitOps e instalar Argo CD · Intermedio · 40 min

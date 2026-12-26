@@ -8,6 +8,8 @@
 
 Trabajas en `~/labs/docker/aurora`, la carpeta del curso (capítulo 0). Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo; los identificadores y las horas de tu máquina serán otros.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Los estados de un contenedor · Fundamentos · 35 min

@@ -8,6 +8,8 @@
 
 Trabajas en `~/labs/docker/aurora/proxy` con una API pequeña que creas aquí mismo; no necesitas nada de capítulos anteriores. Cada salida es la que dio Docker Engine 29.10 con Nginx 1.30 y OpenSSL 3.5 al ejecutar el ejemplo.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: El proxy inverso: una sola puerta de entrada · Intermedio · 40 min

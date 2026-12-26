@@ -8,6 +8,8 @@ Los permisos `rwx` del módulo 3 son **control de acceso discrecional** (DAC): e
 
 > **Nota:** este módulo se practica en un servidor con SELinux o AppArmor activos. En un contenedor sin ellos, los comandos `getenforce`/`aa-status` no existen; las salidas mostradas son de un host configurado y sirven de referencia.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: SELinux: contextos, modos y por qué root no basta · Avanzado · 40 min

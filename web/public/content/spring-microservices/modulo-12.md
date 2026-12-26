@@ -4,6 +4,11 @@
 
 **Para practicar:** el proyecto `reparto-ms` como quedó en el capítulo 11, con Docker encendido, `curl` y `python3`. Solo necesitas tres servicios: `auth-service`, `pedidos-service` y `notificaciones-service`.
 
+**Si un aviso tarda:** justo después de levantar todo desde cero, notificaciones puede demorar hasta 5 minutos en mostrar los primeros avisos, porque empezó a escuchar antes de que el tópico tuviera todas sus particiones. No se pierden; el capítulo 21 lo corrige.
+
+
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 **Vienes de:** [Módulo 11: Patrón Saga y acciones compensatorias](/curso/spring-microservices/11).
 
 **Sigues con:** [Módulo 13: Contenedores y Docker Compose](/curso/spring-microservices/13).

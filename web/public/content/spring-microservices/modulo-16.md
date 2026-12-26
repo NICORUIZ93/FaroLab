@@ -6,6 +6,8 @@
 
 **Sigues con:** [Módulo 17: Anti-patrones y migración incremental con Strangler Fig](/curso/spring-microservices/17).
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos · Experto · 15 min

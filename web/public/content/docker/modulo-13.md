@@ -8,6 +8,8 @@
 
 Trabajas en `~/labs/docker/aurora/imagenes`. No necesitas Java, Maven, Node ni Python en tu máquina: **todo se compila dentro de Docker**. Cada salida es la que dio Docker Engine 29.10 con Spring Boot 4.2.0, Angular 22.3, FastAPI 0.168 y Python 3.14 al ejecutar el ejemplo.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Java y Spring Boot: compilar con Maven y separar las capas · Experto · 50 min

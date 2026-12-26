@@ -6,6 +6,8 @@
 
 **Sigues con:** [Módulo 18: Integración de pasarela de pago en `pagos-service`](/curso/spring-microservices/18).
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: ¿son servicios de verdad? · Experto · 20 min

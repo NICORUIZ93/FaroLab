@@ -6,6 +6,8 @@
 
 ---
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ### Tema 1: Ensamblaje en el Composition Root (`AuroraBootstrapApp`) sin bloquear el arranque · Experto · 50 min
 
 #### Explicación

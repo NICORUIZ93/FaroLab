@@ -6,6 +6,8 @@
 
 **Sigues con:** [Módulo 12: Patrones de diseño y evolución de APIs en Java moderno](/curso/java/12).
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Anatomía de HttpClient reutilizable: HTTP/2 y timeouts de conexión y petición · Experto · 65 min

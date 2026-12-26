@@ -8,6 +8,8 @@
 
 Trabajas en `~/labs/docker/aurora/tienda`. Cada salida es la que dio Docker Engine 29.10 con **Docker Compose v5.8** al ejecutar el ejemplo.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Tu primer `compose.yaml` · Fundamentos · 45 min

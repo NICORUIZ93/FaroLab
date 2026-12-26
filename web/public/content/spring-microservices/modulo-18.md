@@ -8,6 +8,8 @@
 
 **Objetivo:** que ningún cargo se pierda: guardar el intento antes de cobrar, recibir el aviso firmado de la pasarela y conciliar lo que aun así no cuadre.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: el silencio no es un «no» · Experto · 25 min

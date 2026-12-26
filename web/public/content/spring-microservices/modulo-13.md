@@ -4,6 +4,9 @@
 
 **Para practicar:** el proyecto `reparto-ms` como quedó en el capítulo 12, con Docker encendido, `curl` y `python3`. Todos los comandos se ejecutan desde la carpeta `reparto-ms`. Antes de empezar, cierra los servicios y la pasarela que tengas abiertos en otras terminales, y apaga lo anterior con `docker compose down`.
 
+**Si un aviso tarda:** justo después de levantar todo desde cero, notificaciones puede demorar hasta 5 minutos en mostrar los primeros avisos, porque empezó a escuchar antes de que el tópico tuviera todas sus particiones. No se pierden; el capítulo 21 lo corrige.
+
+
 **Vienes de:** [Módulo 12: Evolución de contratos (Expand & Contract) y reproceso DLT](/curso/spring-microservices/12).
 
 **Sigues con:** [Módulo 14: Decisiones de arquitectura (ADR) y diagramas C4 en Git](/curso/spring-microservices/14).

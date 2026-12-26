@@ -4,6 +4,8 @@
 
 **Para practicar:** el proyecto `reparto-ms` como quedó en el capítulo 9, con Docker encendido, `curl` y `python3`. Cada servicio corre en su propia terminal; al cambiar su código lo detienes con Ctrl+C y lo vuelves a arrancar.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 **Vienes de:** [Módulo 9: Patrón Transactional Outbox y Debezium CDC](/curso/spring-microservices/9).
 
 **Sigues con:** [Módulo 11: Patrón Saga y acciones compensatorias](/curso/spring-microservices/11).

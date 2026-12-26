@@ -4,6 +4,8 @@
 
 **Para practicar:** el proyecto `reparto-ms` como quedó en el capítulo 6, con `docker compose up -d` en la raíz. Necesitas `curl`, `python3` y `openssl` (vienen en macOS y Linux; en Windows usa Git Bash). Cada servicio se arranca en su propia terminal, y al cambiar su código lo detienes con Ctrl+C y lo vuelves a arrancar.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 **Vienes de:** [Módulo 6: Resiliencia](/curso/spring-microservices/6).
 
 **Sigues con:** [Módulo 8: Observabilidad distribuida: métricas, trazas y logs](/curso/spring-microservices/8).

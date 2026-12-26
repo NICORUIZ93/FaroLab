@@ -8,6 +8,8 @@ Un solo servidor es un único punto de fallo: si se cae, la aplicación se cae. 
 
 > **Nota:** los comandos de los temas 1 y 2 son los de un montaje en servidores y sirven de referencia. En el tema 3 levantas un primario y dos réplicas reales con Docker, con la salida de la ejecución; ahí puedes probar también lo de los dos primeros.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Replicación por streaming: primario y réplica · Avanzado · 40 min

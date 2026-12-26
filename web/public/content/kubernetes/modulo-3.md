@@ -8,6 +8,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 **Sigues con:** [Módulo 4: ConfigMaps y Secrets: la configuración fuera de la imagen](/curso/kubernetes/4).
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: `ClusterIP`: la dirección estable dentro del clúster · Básico · 40 min

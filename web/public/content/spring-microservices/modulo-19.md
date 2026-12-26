@@ -149,7 +149,8 @@ ThreadingHTTPServer((os.environ.get('ESCUCHA', 'localhost'), 8099), Pasarela).se
 
 ```bash
 docker compose down -v
-docker compose up -d --wait pagos-service
+./gradlew bootJar
+docker compose up -d --build --wait pagos-service
 
 c() { curl -s -w ' -> %{http_code}\n' -X PUT -H 'Content-Type: application/json' -d "{\"valor\":$2}" localhost:8084/cobros/$1; }
 m() { curl -s -w '\n' -d "$1" localhost:8099/modo; }

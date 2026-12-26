@@ -8,6 +8,8 @@
 
 Trabajas en `~/labs/docker/aurora/buildkit`; todos los archivos están completos aquí. Cada salida es la que dio Docker Engine 29.10 con **Buildx 0.39** y **BuildKit 0.35** al ejecutar el ejemplo; los tiempos de tu máquina serán otros.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Montajes de caché: `RUN --mount=type=cache` · Intermedio · 40 min

@@ -6,6 +6,8 @@ Necesitas un clúster local con controlador de Ingress y metrics-server, `kubect
 
 **Vienes de:** [Módulo 19: Operators y CRDs: extender Kubernetes](/curso/kubernetes/19).
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: La arquitectura y la base de datos · Experto · 50 min

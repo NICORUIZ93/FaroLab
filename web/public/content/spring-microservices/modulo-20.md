@@ -8,6 +8,8 @@ Un cliente llama: «mi pedido estuvo un rato sin conductor, ¿qué pasó?». En 
 
 **Objetivo:** que `pedidos-service` guarde cada hecho, calcule el estado a partir de ellos y sirva el tablero desde una vista aparte.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: el UPDATE borra la historia · Experto · 20 min

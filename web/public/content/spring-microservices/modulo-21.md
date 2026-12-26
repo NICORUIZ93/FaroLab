@@ -6,6 +6,8 @@
 
 **Objetivo:** dejar una sola entrada, recorrer el sistema entero con un script y apagar piezas a propósito sin perder ni cobrar dos veces un pedido.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Dónde estamos: todas las puertas abiertas · Experto · 15 min

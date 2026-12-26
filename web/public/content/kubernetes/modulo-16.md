@@ -8,6 +8,8 @@ Necesitas un clúster local y `kubectl` (capítulo 0); Kustomize viene incluido 
 
 **Sigues con:** [Módulo 17: Observabilidad y depuración](/curso/kubernetes/17).
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: La base: YAML normal y un kustomization.yaml · Intermedio · 35 min

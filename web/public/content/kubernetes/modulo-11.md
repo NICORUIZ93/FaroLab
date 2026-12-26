@@ -8,6 +8,8 @@ Necesitas un clúster local con un controlador de Ingress (capítulo 10, tema 1)
 
 **Sigues con:** [Módulo 12: Seguridad I: ServiceAccounts y RBAC](/curso/kubernetes/12).
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Instalar cert-manager con Helm · Intermedio · 35 min

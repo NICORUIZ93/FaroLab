@@ -8,6 +8,8 @@
 
 Trabajas en `~/labs/docker/aurora`. En este capítulo la API de la Tienda Aurora pasa a **TypeScript** (la carpeta `api-ts/`): ahora hay que instalar dependencias y compilar, que es justo donde las capas y la caché importan. Cada salida es la que dio Docker Engine 29.10 al ejecutar el ejemplo.
 
+**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+
 ## Aprende construyendo
 
 ### Tema 1: Las capas de una imagen y `docker history` · Fundamentos · 35 min
