@@ -1184,6 +1184,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'km19-operar': 'Proyecto final: operar',
   'km19-crd': 'Operators: extender la API con un CRD propio',
   'km19-operator': 'Operators: el controlador que reconcilia el estado',
+  'km19-rbac': 'Operators: permisos mínimos para el controlador',
   'fl00-primer-servicio': 'Floci: tu primer servicio de nube',
   'fl00-credenciales': 'AWS CLI: a dónde llamar y como quién',
   'fl00-compose': 'Compose y persistencia',

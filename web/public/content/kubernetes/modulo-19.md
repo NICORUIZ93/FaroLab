@@ -1,25 +1,37 @@
 # Módulo 19: Operators y CRDs: extender Kubernetes
 
-**Objetivo:** dejar de ser solo usuario de Kubernetes y empezar a **extenderlo**. Primero con **CRDs** (CustomResourceDefinitions), que registran tipos de recurso propios de tu dominio (`kind: Backup`), y luego con **Operators**, controladores que observan esos recursos y **reconcilian** el estado real hacia el deseado, aplicando al mundo real el mismo patrón que Kubernetes usa internamente.
+**Objetivo:** crear un tipo de recurso propio (`Backup`) y programar el **operador** que lo hace realidad, con permisos mínimos.
 
 **Vienes de:** [Módulo 18: GitOps con Argo CD](/curso/kubernetes/18).
 
 **Sigues con:** [Módulo 20: Proyecto final: la Tienda Aurora en producción](/curso/kubernetes/20).
 
-> **Nota:** este módulo necesita un clúster Kubernetes. En este entorno no hay clúster activo; los manifiestos y las salidas de `kubectl` mostradas corresponden a un clúster real y sirven de referencia para reproducirlas (por ejemplo en kind o minikube).
+Necesitas un clúster local, `kubectl` (capítulo 0) y Python 3. Trabajas en `~/labs/kubernetes/aurora/operadores`. Las salidas son las de un clúster con Kubernetes 1.37.3 (k3s).
+
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/kubernetes/aurora/operadores && cd ~/labs/kubernetes/aurora/operadores
+kubectl create namespace aurora-op
+```
+
+```salida
+namespace/aurora-op created
+```
 
 ## Aprende construyendo
 
-### Tema 1: CRDs: un tipo de recurso propio en la API · Experto · 50 min
+### Tema 1: CRD: enseñar un tipo nuevo a la API · Experto · 40 min
 
 #### Explicación
 
-Kubernetes trae tipos nativos: `Pod`, `Deployment`, `Service`. Pero tu dominio tiene conceptos que no existen ahí: "un backup programado", "una base de datos gestionada", "un entorno de pruebas efímero". Un **CRD** (CustomResourceDefinition) **registra un tipo nuevo** en la API del clúster. Tras aplicarlo, `kubectl get backups` funciona igual que `kubectl get pods`: el recurso personalizado es ciudadano de primera clase.
+Kubernetes conoce `Pod`, `Deployment` o `Service`. No conoce «una copia de seguridad programada de la base de pedidos».
 
-El CRD define el **grupo**, el **nombre** (`kind: Backup`, plural `backups`) y un **esquema** OpenAPI que valida los campos del `spec` (por ejemplo `cada: "24h"`). A partir de ahí puedes **declarar** objetos de ese tipo y guardarlos en el clúster. Lo que el CRD **no** hace es actuar: guardar un `Backup` no crea ninguna copia; solo almacena la intención. De eso se encarga el Operator del siguiente tema.
+Un **CRD** (*CustomResourceDefinition*) registra ese tipo en la API. Desde entonces `kubectl` lo trata como a cualquier otro.
 
-- **`group` + `names.plural`:** dan nombre y espacio al recurso.
-- **`openAPIV3Schema`:** valida los campos del spec.
+El CRD incluye un **esquema**: qué campos existen, cuáles son obligatorios y qué valores valen. La API **rechaza** lo que no cumple.
+
+Un CRD **no hace nada**: solo guarda lo que deseas. De actuar se encarga el operador del tema 2.
 
 #### Ejemplos
 
@@ -27,32 +39,116 @@ El CRD define el **grupo**, el **nombre** (`kind: Backup`, plural `backups`) y u
 km19-crd
 ```
 
-**Registro del CRD en el clúster:**
+**Ejemplo 1 · Registrar el tipo y probar el esquema**
+
+`operadores/crd.yaml`
+
+```yaml
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: backups.aurora.io          # siempre <plural>.<grupo>
+spec:
+  group: aurora.io
+  scope: Namespaced
+  names: {kind: Backup, plural: backups, singular: backup, shortNames: [bk]}
+  versions:
+    - name: v1
+      served: true                  # la API atiende esta versión
+      storage: true                 # y así se guarda
+      subresources:
+        status: {}                  # el estado se escribe aparte del spec
+      additionalPrinterColumns:
+        - {name: Base, type: string, jsonPath: .spec.base}
+        - {name: Horario, type: string, jsonPath: .spec.horario}
+        - {name: Estado, type: string, jsonPath: .status.estado}
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: [spec]
+          properties:
+            spec:
+              type: object
+              required: [base, horario]
+              properties:
+                base: {type: string, pattern: "^[a-z][a-z0-9-]*$"}
+                horario: {type: string}
+                conservar: {type: integer, minimum: 1, maximum: 30, default: 7}
+            status:
+              type: object
+              properties:
+                estado: {type: string}
+                generacion: {type: integer}
+```
+
+`operadores/pedidos.yaml`
+
+```yaml
+apiVersion: aurora.io/v1
+kind: Backup
+metadata:
+  name: pedidos
+spec:
+  base: pedidos
+  horario: "0 2 * * *"       # todos los días a las 2:00
+```
+
+`operadores/malo.yaml`
+
+```yaml
+apiVersion: aurora.io/v1
+kind: Backup
+metadata:
+  name: malo
+spec:
+  base: pedidos
+  horario: "0 2 * * *"
+  conservar: 90              # el esquema permite 30 como máximo
+```
 
 ```bash
-kubectl apply -f backup-crd.yaml
-kubectl get crd backups.aurora.io
+kubectl apply -f crd.yaml
+kubectl wait --for=condition=Established crd/backups.aurora.io --timeout=60s
+kubectl apply -n aurora-op -f pedidos.yaml
+kubectl apply -n aurora-op -f malo.yaml 2>&1 | grep -o 'spec.conservar.*'
+kubectl get bk -n aurora-op
+echo "conservar: $(kubectl get bk pedidos -n aurora-op -o jsonpath='{.spec.conservar}')"
 ```
 
 ```salida
 customresourcedefinition.apiextensions.k8s.io/backups.aurora.io created
-NAME                  CREATED AT
-backups.aurora.io     2026-01-10T10:30:00Z
+customresourcedefinition.apiextensions.k8s.io/backups.aurora.io condition met
+backup.aurora.io/pedidos created
+spec.conservar: Invalid value: 90: spec.conservar in body should be less than or equal to 30
+NAME      BASE      HORARIO     ESTADO
+pedidos   pedidos   0 2 * * *
+conservar: 7
 ```
+
+La API rechazó `90` antes de guardarlo y puso `7` donde no dijiste nada. La columna `Estado` está vacía: **nadie ha hecho todavía la copia**.
 
 #### Comprueba que funciona
 
-Tras aplicar el CRD, ejecuta `kubectl get backups`: ya no da error "no resource type", devuelve una lista vacía (aún no hay objetos). Intenta crear un `Backup` con un campo que no está en el esquema: la API lo rechaza. Eso confirma que el CRD registró el tipo y que su esquema valida de verdad.
+1. Ejecuta el ejemplo.
+2. **Rompe y comprueba · 2 min:** cambia `base: pedidos` por `base: Pedidos` en `malo.yaml` y aplícalo. La API señala el `pattern`: no admite mayúsculas.
 
-### Tema 2: Operators: reconciliar el estado deseado · Experto · 50 min
+**Si no ves eso:** si dice `no matches for kind "Backup"`, el CRD aún no está listo; repite la línea `kubectl wait`.
+
+### Tema 2: El operador: hacer real lo que se declaró · Experto · 60 min
 
 #### Explicación
 
-Un CRD define un tipo, pero no actúa. El **Operator** es quien le da vida: un **controlador** que corre en el clúster, **observa** los objetos de tu CRD y ejecuta un **bucle de reconciliación**.
+Un **operador** es un programa que repite un ciclo, el **bucle de reconciliación**:
 
-Ese bucle lee el estado **deseado** (el `spec` del Backup), consulta el estado **real** (¿cuándo fue la última copia?) y, si no coinciden, **actúa** para acercarlos (crea la copia) y actualiza el `status`. Luego vuelve a mirar pasado un rato. Es el mismo patrón con el que Kubernetes mantiene el número de réplicas de un Deployment, ahora aplicado a tu dominio.
+1. Lee lo **deseado** (cada `Backup`).
+2. Mira lo **real** (¿existe su tarea programada?).
+3. Si difieren, **corrige**.
 
-Así automatizas conocimiento operativo (cómo respaldar, cómo recuperar, cómo escalar una base) dentro del propio clúster, en vez de dejarlo en runbooks que alguien ejecuta a mano.
+No reacciona a «órdenes», sino a diferencias. Por eso repara también lo que alguien borra a mano.
+
+Aquí cada `Backup` se convierte en un **CronJob**. El operador escribe en `status` lo que consiguió.
+
+`ownerReferences` marca al CronJob como **hijo** del `Backup`: si borras el padre, Kubernetes borra al hijo.
 
 #### Ejemplos
 
@@ -60,44 +156,295 @@ Así automatizas conocimiento operativo (cómo respaldar, cómo recuperar, cómo
 km19-operator
 ```
 
-**Declaras el objeto; el Operator lo hace realidad:**
+**Ejemplo 1 · Un operador sin librerías**
+
+La API de Kubernetes es HTTP. Este programa la llama directamente para que veas todo lo que ocurre.
+
+`operadores/operador.py`
+
+```python
+# Convierte cada Backup en un CronJob y corrige cualquier diferencia
+import json
+import os
+import ssl
+import time
+import urllib.error
+import urllib.request
+
+SA = "/var/run/secrets/kubernetes.io/serviceaccount"
+DENTRO = os.path.exists(SA + "/token")  # ¿corre dentro del clúster?
+API = "https://kubernetes.default.svc" if DENTRO else "http://127.0.0.1:8001"
+NS = "aurora-op"
+BACKUPS = f"/apis/aurora.io/v1/namespaces/{NS}/backups"
+CRONJOBS = f"/apis/batch/v1/namespaces/{NS}/cronjobs"
+
+
+def pedir(metodo, ruta, cuerpo=None, tipo="application/json"):
+    cabeceras, contexto = {"Content-Type": tipo}, None
+    if DENTRO:
+        cabeceras["Authorization"] = "Bearer " + open(SA + "/token").read()
+        contexto = ssl.create_default_context(cafile=SA + "/ca.crt")
+    datos = json.dumps(cuerpo).encode() if cuerpo else None
+    peticion = urllib.request.Request(API + ruta, datos, cabeceras, method=metodo)
+    try:
+        with urllib.request.urlopen(peticion, context=contexto) as respuesta:
+            return json.load(respuesta)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+
+
+def deseado(backup):
+    nombre, spec = backup["metadata"]["name"], backup["spec"]
+    orden = f"echo 'copia de {spec['base']}, se conservan {spec['conservar']}'"
+    return {
+        "apiVersion": "batch/v1", "kind": "CronJob",
+        "metadata": {"name": "copia-" + nombre, "ownerReferences": [{
+            "apiVersion": "aurora.io/v1", "kind": "Backup", "name": nombre,
+            "uid": backup["metadata"]["uid"], "controller": True}]},
+        "spec": {"schedule": spec["horario"], "jobTemplate": {"spec": {"template": {"spec": {
+            "restartPolicy": "Never", "containers": [{
+                "name": "copia", "image": "busybox:1.37", "command": ["sh", "-c", orden]}]}}}}}}
+
+
+def reconciliar(backup):
+    nombre = backup["metadata"]["name"]
+    quiero = deseado(backup)
+    hay = pedir("GET", f"{CRONJOBS}/copia-{nombre}")
+    orden = lambda c: c["spec"]["jobTemplate"]["spec"]["template"]["spec"]["containers"][0]["command"]
+    if hay is None:
+        pedir("POST", CRONJOBS, quiero)
+        print("creado copia-" + nombre, flush=True)
+    elif (hay["spec"]["schedule"], orden(hay)) != (quiero["spec"]["schedule"], orden(quiero)):
+        pedir("PATCH", f"{CRONJOBS}/copia-{nombre}", {"spec": quiero["spec"]},
+              "application/merge-patch+json")
+        print("corregido copia-" + nombre, flush=True)
+    estado = {"estado": "Programado", "generacion": backup["metadata"]["generation"]}
+    if backup.get("status") != estado:
+        pedir("PATCH", f"{BACKUPS}/{nombre}/status", {"status": estado},
+              "application/merge-patch+json")
+
+
+while True:
+    try:
+        for backup in pedir("GET", BACKUPS)["items"]:
+            reconciliar(backup)
+    except Exception as error:  # un fallo no detiene el bucle: se reintenta
+        print("error:", error, flush=True)
+    time.sleep(2)
+```
+
+`kubectl proxy` abre en tu equipo un acceso a la API con tu usuario. Así pruebas el operador antes de instalarlo.
 
 ```bash
-kubectl apply -f mi-backup.yaml
-kubectl get backup datos-diario -o jsonpath="{.status}"
+kubectl proxy --port=8001 > proxy.log 2>&1 &
+sleep 2
+python3 operador.py > operador.log 2>&1 &
+sleep 6
+cat operador.log
+kubectl get bk -n aurora-op
+kubectl get cronjob -n aurora-op -o custom-columns=NOMBRE:.metadata.name,HORARIO:.spec.schedule,DUENO:.metadata.ownerReferences[0].kind
 ```
 
 ```salida
-backup.aurora.io/datos-diario created
-{"ultimaCopia":"2026-01-10T10:30:00Z","estado":"OK"}
+creado copia-pedidos
+NAME      BASE      HORARIO     ESTADO
+pedidos   pedidos   0 2 * * *   Programado
+NOMBRE          HORARIO     DUENO
+copia-pedidos   0 2 * * *   Backup
 ```
 
-El `status` lo escribió el Operator tras reconciliar: tú solo declaraste *qué* quieres (`cada: 24h`), y el controlador se encargó del *cómo* y dejó constancia del resultado.
+**Ejemplo 2 · Romperlo a mano y cambiar de idea**
+
+```bash
+kubectl delete cronjob copia-pedidos -n aurora-op
+sleep 5
+kubectl patch bk pedidos -n aurora-op --type merge -p '{"spec":{"horario":"30 3 * * *"}}'
+sleep 5
+cat operador.log
+kubectl get cronjob copia-pedidos -n aurora-op -o jsonpath='{.spec.schedule}{"\n"}'
+kubectl create job prueba --from=cronjob/copia-pedidos -n aurora-op
+kubectl wait --for=condition=complete job/prueba -n aurora-op --timeout=90s
+kubectl logs job/prueba -n aurora-op
+```
+
+```salida
+cronjob.batch "copia-pedidos" deleted from aurora-op namespace
+backup.aurora.io/pedidos patched
+creado copia-pedidos
+creado copia-pedidos
+corregido copia-pedidos
+30 3 * * *
+job.batch/prueba created
+job.batch/prueba condition met
+copia de pedidos, se conservan 7
+```
+
+Nadie pidió reparar nada: el bucle vio que faltaba el CronJob y lo creó otra vez.
+
+La copia es un `echo` para centrarnos en el operador. En producción ese contenedor ejecutaría `pg_dump`, como en el capítulo 20.
 
 #### Comprueba que funciona
 
-Con el Operator corriendo, borra a mano la copia que creó y espera un ciclo de reconciliación: el Operator detecta la diferencia entre deseado y real y vuelve a crearla, dejando el `status` en `OK`. Esa autocorrección —sin que nadie intervenga— es la esencia del patrón Operator y lo que lo distingue de un simple script programado.
+1. Ejecuta los dos ejemplos.
+2. Explica por qué el operador compara antes de escribir: si escribiera siempre, generaría cambios sin parar y cargaría la API.
+
+**Si no ves eso:** si `operador.log` muestra `error:`, comprueba que `kubectl proxy` sigue corriendo en el puerto 8001.
+
+### Tema 3: Instalarlo en el clúster con permisos mínimos · Experto · 50 min
+
+#### Explicación
+
+Un operador de verdad corre **dentro** del clúster, como un Deployment. Si se cae, Kubernetes lo levanta.
+
+Allí no usa tu usuario. Usa una **ServiceAccount** a la que le das con **RBAC** exactamente los verbos que necesita, solo en su namespace.
+
+Fíjate en `backups/status`: escribir el estado es un permiso aparte. El operador no puede cambiar lo que tú pediste.
+
+`ownerReferences` hace la limpieza: no hace falta permiso para borrar CronJobs.
+
+#### Ejemplos
+
+```animacion
+km19-rbac
+```
+
+**Ejemplo 1 · Cuenta, permisos y Deployment**
+
+`operadores/despliegue.yaml`
+
+```yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: operador}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: operador}
+rules:
+  - apiGroups: [aurora.io]
+    resources: [backups]
+    verbs: [get, list]
+  - apiGroups: [aurora.io]
+    resources: [backups/status]
+    verbs: [patch]
+  - apiGroups: [batch]
+    resources: [cronjobs]
+    verbs: [get, create, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: operador}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: operador}
+subjects:
+  - {kind: ServiceAccount, name: operador}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: operador}
+spec:
+  replicas: 1                      # dos copias sin coordinar competirían
+  selector: {matchLabels: {app: operador}}
+  template:
+    metadata: {labels: {app: operador}}
+    spec:
+      serviceAccountName: operador
+      containers:
+        - name: operador
+          image: python:3.13-alpine
+          command: [python, /app/operador.py]
+          volumeMounts: [{name: codigo, mountPath: /app}]
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {memory: 64Mi}
+      volumes:
+        - name: codigo
+          configMap: {name: operador-codigo}
+```
+
+```bash
+kill %1 %2 2>/dev/null; wait 2>/dev/null     # detiene el operador local y el proxy
+kubectl create configmap operador-codigo --from-file=operador.py -n aurora-op
+kubectl apply -n aurora-op -f despliegue.yaml
+kubectl rollout status deployment/operador -n aurora-op --timeout=180s | tail -1
+for permiso in "create cronjobs" "delete cronjobs" "create backups" "get secrets"; do
+  echo "$permiso: $(kubectl auth can-i $permiso -n aurora-op --as=system:serviceaccount:aurora-op:operador)"
+done
+kubectl delete cronjob copia-pedidos -n aurora-op
+sleep 6
+kubectl logs deployment/operador -n aurora-op
+```
+
+```salida
+configmap/operador-codigo created
+serviceaccount/operador created
+role.rbac.authorization.k8s.io/operador created
+rolebinding.rbac.authorization.k8s.io/operador created
+deployment.apps/operador created
+deployment "operador" successfully rolled out
+create cronjobs: yes
+delete cronjobs: no
+create backups: no
+get secrets: no
+cronjob.batch "copia-pedidos" deleted from aurora-op namespace
+creado copia-pedidos
+```
+
+Ahora la reparación la hizo el operador del clúster, sin tu equipo.
+
+**Ejemplo 2 · Borrar el padre y limpiar**
+
+```bash
+kubectl delete bk pedidos -n aurora-op
+sleep 5
+kubectl get cronjob -n aurora-op
+kubectl delete namespace aurora-op
+kubectl delete -f crd.yaml
+```
+
+```salida
+backup.aurora.io "pedidos" deleted from aurora-op namespace
+No resources found in aurora-op namespace.
+namespace "aurora-op" deleted
+customresourcedefinition.apiextensions.k8s.io "backups.aurora.io" deleted
+```
+
+Al borrar el `Backup`, su CronJob desapareció solo. Borrar un CRD borra **todos** sus objetos: en producción es una operación delicada.
+
+Los operadores reales suelen escribirse con **Kubebuilder** u **Operator SDK**. Reciben avisos (*watch*) en lugar de preguntar cada dos segundos y eligen un líder si hay varias copias.
+
+#### Comprueba que funciona
+
+1. Ejecuta los dos ejemplos.
+2. **Rompe y comprueba · 5 min:** antes de limpiar, quita `create` de los verbos de `cronjobs`, aplica el archivo y borra el CronJob. En `kubectl logs` aparece `error: HTTP Error 403: Forbidden` y no se repara.
+3. Devuelve el permiso: el siguiente ciclo lo crea.
+
+**Si no ves eso:** si el Pod no arranca, mira `kubectl describe pod -n aurora-op -l app=operador`.
 
 ## Autoevaluación del capítulo
 
 ```practica
 id: km19-crd-rol
-pregunta: ¿Un CRD por sí solo ejecuta acciones (por ejemplo, crear la copia de un Backup)? Responde sí o no.
+pregunta: ¿Un CRD por sí solo crea la copia de seguridad de un Backup? Responde sí o no.
 texto: no
-paso: El CRD solo registra un tipo de recurso y valida su esquema; almacena la intención.
-paso: Quien actúa es el Operator (el controlador). El CRD por sí solo no hace nada. Respuesta: no.
+paso: El CRD registra el tipo y valida su esquema.
+paso: Quien actúa es el operador.
+explicacion: Sin operador, el objeto queda guardado y nada ocurre.
 ```
 
 ```practica
 id: km19-reconciliar
-pregunta: En una palabra, ¿cómo se llama el bucle del Operator que compara el estado deseado con el real y actúa para igualarlos?
-texto: reconciliación
-texto: reconciliacion
-texto: reconcile
-paso: El Operator observa el recurso, compara spec (deseado) contra el mundo real.
-paso: Si difieren, actúa para igualarlos y repite. Ese bucle se llama reconciliación.
+pregunta: Alguien borra a mano el CronJob. ¿Qué hace un operador bien escrito?
+opciones:
+- Detecta la diferencia en el siguiente ciclo y lo crea otra vez *
+- Espera a que vuelvas a aplicar el Backup
+- Borra el Backup para dejar todo igual
+explicacion: El bucle compara lo deseado con lo real, sin importar quién cambió qué.
+paso: Lo deseado sigue declarado.
+paso: Lo real ya no coincide, así que corrige.
 ```
 
 ## Qué sigue
 
-En el **Módulo 20** llevas la Tienda Aurora a producción, ya con la capacidad de extender el clúster con recursos y controladores propios cuando los tipos nativos no alcanzan.
+En el [módulo 20](/curso/kubernetes/20) llevas la Tienda Aurora a producción.

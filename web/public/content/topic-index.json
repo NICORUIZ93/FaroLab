@@ -6213,12 +6213,16 @@
     ],
     "19": [
       {
-        "title": "CRDs: un tipo de recurso propio en la API",
-        "fragment": "tema-1-crds-un-tipo-de-recurso-propio-en-la-api"
+        "title": "CRD: enseñar un tipo nuevo a la API",
+        "fragment": "tema-1-crd-ensenar-un-tipo-nuevo-a-la-api"
       },
       {
-        "title": "Operators: reconciliar el estado deseado",
-        "fragment": "tema-2-operators-reconciliar-el-estado-deseado"
+        "title": "El operador: hacer real lo que se declaró",
+        "fragment": "tema-2-el-operador-hacer-real-lo-que-se-declaro"
+      },
+      {
+        "title": "Instalarlo en el clúster con permisos mínimos",
+        "fragment": "tema-3-instalarlo-en-el-cluster-con-permisos-minimos"
       }
     ],
     "20": [

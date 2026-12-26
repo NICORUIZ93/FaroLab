@@ -1005,26 +1005,37 @@
    "id": "19",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
-     "title": "CRDs: un tipo de recurso propio en la API",
+     "title": "CRD: enseñar un tipo nuevo a la API",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 1,
-      "fragment": "tema-1-crds-un-tipo-de-recurso-propio-en-la-api"
+      "fragment": "tema-1-crd-ensenar-un-tipo-nuevo-a-la-api"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Operators: reconciliar el estado deseado",
+     "title": "El operador: hacer real lo que se declaró",
      "status": "actual",
      "current": {
       "module": "19",
       "order": 2,
-      "fragment": "tema-2-operators-reconciliar-el-estado-deseado"
+      "fragment": "tema-2-el-operador-hacer-real-lo-que-se-declaro"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Instalarlo en el clúster con permisos mínimos",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 3,
+      "fragment": "tema-3-instalarlo-en-el-cluster-con-permisos-minimos"
      },
      "sources": [],
      "courseSources": []

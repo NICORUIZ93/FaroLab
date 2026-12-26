@@ -217,7 +217,7 @@ import { KM16_BASE, KM16_COMPONENTES, KM16_GENERADORES, KM16_OVERLAYS } from './
 import { KM17_DEBUG, KM17_DIAGNOSTICO, KM17_METRICAS, KM17_REGISTROS } from './codigo-vivo/kubernetes-m17';
 import { KM18_APPLICATION, KM18_CICLO, KM18_INSTALAR, KM18_REVERTIR } from './codigo-vivo/kubernetes-m18';
 import { KM19_API, KM19_BD, KM19_OPERAR, KM19_PRODUCCION } from './codigo-vivo/kubernetes-m19';
-import { KM19OP_CRD, KM19OP_OPERATOR } from './codigo-vivo/kubernetes-m19-operators';
+import { KM19OP_CRD, KM19OP_OPERATOR, KM19OP_RBAC } from './codigo-vivo/kubernetes-m19-operators';
 import { FL00_COMPOSE, FL00_CREDENCIALES, FL00_DIAGNOSTICO, FL00_PRIMER_SERVICIO } from './codigo-vivo/cloud-m00';
 import { FL01_COMPARTIR, FL01_OBJETOS, FL01_PREFIJOS, FL01_VERSIONADO } from './codigo-vivo/cloud-m01';
 import { FL02_ESCRITURAS, FL02_INDICES, FL02_ITEMS, FL02_QUERY } from './codigo-vivo/cloud-m02';
@@ -1479,6 +1479,7 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km19-operar': { title: ANIMATION_TITLES['km19-operar'], component: CodigoVivoComponent, inputs: { config: KM19_OPERAR } },
   'km19-crd': { title: ANIMATION_TITLES['km19-crd'], component: CodigoVivoComponent, inputs: { config: KM19OP_CRD } },
   'km19-operator': { title: ANIMATION_TITLES['km19-operator'], component: CodigoVivoComponent, inputs: { config: KM19OP_OPERATOR } },
+  'km19-rbac': { title: ANIMATION_TITLES['km19-rbac'], component: CodigoVivoComponent, inputs: { config: KM19OP_RBAC } },
   'fl00-primer-servicio': { title: ANIMATION_TITLES['fl00-primer-servicio'], component: CodigoVivoComponent, inputs: { config: FL00_PRIMER_SERVICIO } },
   'fl00-credenciales': { title: ANIMATION_TITLES['fl00-credenciales'], component: CodigoVivoComponent, inputs: { config: FL00_CREDENCIALES } },
   'fl00-compose': { title: ANIMATION_TITLES['fl00-compose'], component: CodigoVivoComponent, inputs: { config: FL00_COMPOSE } },
