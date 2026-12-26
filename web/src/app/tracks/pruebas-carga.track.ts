@@ -15,4 +15,11 @@ export const PRUEBAS_CARGA_MODULES: CourseModule[] = [
     [],
     ['k6 2.4', 'Docker Compose'],
     'Dominar: leer los resultados de una prueba de carga.'),
+  m(2, 'Tipos de prueba: humo, carga, estrés, picos y resistencia', 'Tipos de prueba', 'Aplicación', '1 h 45 min', '#b45309',
+    'Qué pregunta responde cada prueba, escenarios de k6, modelo abierto y cerrado, recuperación después de un pico y fugas de memoria.',
+    ['Prueba de humo', 'Prueba de carga', 'Prueba de estrés y el modelo abierto', 'Prueba de picos y recuperación', 'Prueba de resistencia'],
+    ['Repite los ejemplos en tu computador'],
+    [],
+    ['k6 2.4', 'Docker Compose'],
+    'Dominar: elegir y escribir el tipo de prueba correcto.'),
 ];

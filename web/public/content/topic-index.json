@@ -6562,6 +6562,28 @@
         "title": "Decidir si pasa o no pasa",
         "fragment": "tema-5-decidir-si-pasa-o-no-pasa"
       }
+    ],
+    "2": [
+      {
+        "title": "Prueba de humo",
+        "fragment": "tema-1-prueba-de-humo"
+      },
+      {
+        "title": "Prueba de carga",
+        "fragment": "tema-2-prueba-de-carga"
+      },
+      {
+        "title": "Prueba de estrés y el modelo abierto",
+        "fragment": "tema-3-prueba-de-estres-y-el-modelo-abierto"
+      },
+      {
+        "title": "Prueba de picos y recuperación",
+        "fragment": "tema-4-prueba-de-picos-y-recuperacion"
+      },
+      {
+        "title": "Prueba de resistencia · Máster · 25 min",
+        "fragment": "tema-5-prueba-de-resistencia-master-25-min"
+      }
     ]
   },
   "react": {

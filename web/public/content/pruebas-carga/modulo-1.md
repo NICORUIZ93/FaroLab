@@ -315,4 +315,4 @@ paso: Los usuarios extra solo alargan la fila.
 
 ## Qué sigue
 
-El siguiente capítulo del curso enseña los tipos de prueba: carga, estrés, picos y resistencia.
+Continúa con [Módulo 2: Tipos de prueba](/curso/pruebas-carga/2).

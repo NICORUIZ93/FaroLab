@@ -116,6 +116,69 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "2",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "Prueba de humo",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 1,
+      "fragment": "tema-1-prueba-de-humo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba de carga",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 2,
+      "fragment": "tema-2-prueba-de-carga"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba de estrés y el modelo abierto",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 3,
+      "fragment": "tema-3-prueba-de-estres-y-el-modelo-abierto"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba de picos y recuperación",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 4,
+      "fragment": "tema-4-prueba-de-picos-y-recuperacion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba de resistencia · Máster · 25 min",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 5,
+      "fragment": "tema-5-prueba-de-resistencia-master-25-min"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],
