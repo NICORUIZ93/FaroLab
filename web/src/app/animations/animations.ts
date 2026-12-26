@@ -228,6 +228,16 @@ import { MDB07_VALIDADOR, MDB07_DETALLE, MDB07_MIGRAR } from './codigo-vivo/mong
 import { MDB08_WATCH, MDB08_FILTRO, MDB08_TOKEN } from './codigo-vivo/mongodb-m08-v4';
 import { MDB09_USUARIOS, MDB09_ROL, MDB09_ROTAR } from './codigo-vivo/mongodb-m09-v4';
 import { MDB10_CAIDA, MDB10_SHARD, MDB10_PROYECTO } from './codigo-vivo/mongodb-m10-v4';
+import { RX00_ARRANQUE, RX00_DATOS } from './codigo-vivo/react-m00-v4';
+import { RX01_JSX, RX01_PROPS, RX01_COMPONER } from './codigo-vivo/react-m01-v4';
+import { RX02_ESTADO, RX02_EVENTOS, RX02_INMUTABLE } from './codigo-vivo/react-m02-v4';
+import { RX03_CONDICIONAL, RX03_LISTA, RX03_KEY } from './codigo-vivo/react-m03-v4';
+import { RX04_EFECTO, RX04_FETCH, RX04_CARRERA } from './codigo-vivo/react-m04-v4';
+import { RX05_STORE, RX05_ACCIONES, RX05_COMPONENTES } from './codigo-vivo/react-m05-v4';
+import { RX06_RUTAS, RX06_PARAMS, RX06_FORMULARIO } from './codigo-vivo/react-m06-v4';
+import { RX07_CONTEXT, RX07_HOOKS } from './codigo-vivo/react-m07-v4';
+import { RX08_QUERY, RX08_MUTACION } from './codigo-vivo/react-m08-v4';
+import { RX09_MEMO, RX09_PRUEBAS, RX09_PROYECTO } from './codigo-vivo/react-m09-v4';
 import { KM19OP_CRD, KM19OP_OPERATOR, KM19OP_RBAC } from './codigo-vivo/kubernetes-m19-operators';
 import { FL00_COMPOSE, FL00_CREDENCIALES, FL00_DIAGNOSTICO, FL00_PRIMER_SERVICIO } from './codigo-vivo/cloud-m00';
 import { FL01_COMPARTIR, FL01_OBJETOS, FL01_PREFIJOS, FL01_VERSIONADO } from './codigo-vivo/cloud-m01';
@@ -1491,6 +1501,33 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km19-crd': { title: ANIMATION_TITLES['km19-crd'], component: CodigoVivoComponent, inputs: { config: KM19OP_CRD } },
   'km19-operator': { title: ANIMATION_TITLES['km19-operator'], component: CodigoVivoComponent, inputs: { config: KM19OP_OPERATOR } },
   'km19-rbac': { title: ANIMATION_TITLES['km19-rbac'], component: CodigoVivoComponent, inputs: { config: KM19OP_RBAC } },
+  'rx09-memo': { title: ANIMATION_TITLES['rx09-memo'], component: CodigoVivoComponent, inputs: { config: RX09_MEMO } },
+  'rx09-pruebas': { title: ANIMATION_TITLES['rx09-pruebas'], component: CodigoVivoComponent, inputs: { config: RX09_PRUEBAS } },
+  'rx09-proyecto': { title: ANIMATION_TITLES['rx09-proyecto'], component: CodigoVivoComponent, inputs: { config: RX09_PROYECTO } },
+  'rx08-query': { title: ANIMATION_TITLES['rx08-query'], component: CodigoVivoComponent, inputs: { config: RX08_QUERY } },
+  'rx08-mutacion': { title: ANIMATION_TITLES['rx08-mutacion'], component: CodigoVivoComponent, inputs: { config: RX08_MUTACION } },
+  'rx07-context': { title: ANIMATION_TITLES['rx07-context'], component: CodigoVivoComponent, inputs: { config: RX07_CONTEXT } },
+  'rx07-hooks': { title: ANIMATION_TITLES['rx07-hooks'], component: CodigoVivoComponent, inputs: { config: RX07_HOOKS } },
+  'rx06-rutas': { title: ANIMATION_TITLES['rx06-rutas'], component: CodigoVivoComponent, inputs: { config: RX06_RUTAS } },
+  'rx06-params': { title: ANIMATION_TITLES['rx06-params'], component: CodigoVivoComponent, inputs: { config: RX06_PARAMS } },
+  'rx06-formulario': { title: ANIMATION_TITLES['rx06-formulario'], component: CodigoVivoComponent, inputs: { config: RX06_FORMULARIO } },
+  'rx05-store': { title: ANIMATION_TITLES['rx05-store'], component: CodigoVivoComponent, inputs: { config: RX05_STORE } },
+  'rx05-acciones': { title: ANIMATION_TITLES['rx05-acciones'], component: CodigoVivoComponent, inputs: { config: RX05_ACCIONES } },
+  'rx05-componentes': { title: ANIMATION_TITLES['rx05-componentes'], component: CodigoVivoComponent, inputs: { config: RX05_COMPONENTES } },
+  'rx04-efecto': { title: ANIMATION_TITLES['rx04-efecto'], component: CodigoVivoComponent, inputs: { config: RX04_EFECTO } },
+  'rx04-fetch': { title: ANIMATION_TITLES['rx04-fetch'], component: CodigoVivoComponent, inputs: { config: RX04_FETCH } },
+  'rx04-carrera': { title: ANIMATION_TITLES['rx04-carrera'], component: CodigoVivoComponent, inputs: { config: RX04_CARRERA } },
+  'rx03-condicional': { title: ANIMATION_TITLES['rx03-condicional'], component: CodigoVivoComponent, inputs: { config: RX03_CONDICIONAL } },
+  'rx03-lista': { title: ANIMATION_TITLES['rx03-lista'], component: CodigoVivoComponent, inputs: { config: RX03_LISTA } },
+  'rx03-key': { title: ANIMATION_TITLES['rx03-key'], component: CodigoVivoComponent, inputs: { config: RX03_KEY } },
+  'rx02-estado': { title: ANIMATION_TITLES['rx02-estado'], component: CodigoVivoComponent, inputs: { config: RX02_ESTADO } },
+  'rx02-eventos': { title: ANIMATION_TITLES['rx02-eventos'], component: CodigoVivoComponent, inputs: { config: RX02_EVENTOS } },
+  'rx02-inmutable': { title: ANIMATION_TITLES['rx02-inmutable'], component: CodigoVivoComponent, inputs: { config: RX02_INMUTABLE } },
+  'rx01-jsx': { title: ANIMATION_TITLES['rx01-jsx'], component: CodigoVivoComponent, inputs: { config: RX01_JSX } },
+  'rx01-props': { title: ANIMATION_TITLES['rx01-props'], component: CodigoVivoComponent, inputs: { config: RX01_PROPS } },
+  'rx01-componer': { title: ANIMATION_TITLES['rx01-componer'], component: CodigoVivoComponent, inputs: { config: RX01_COMPONER } },
+  'rx00-arranque': { title: ANIMATION_TITLES['rx00-arranque'], component: CodigoVivoComponent, inputs: { config: RX00_ARRANQUE } },
+  'rx00-datos': { title: ANIMATION_TITLES['rx00-datos'], component: CodigoVivoComponent, inputs: { config: RX00_DATOS } },
   'mdb10-caida': { title: ANIMATION_TITLES['mdb10-caida'], component: CodigoVivoComponent, inputs: { config: MDB10_CAIDA } },
   'mdb10-shard': { title: ANIMATION_TITLES['mdb10-shard'], component: CodigoVivoComponent, inputs: { config: MDB10_SHARD } },
   'mdb10-proyecto': { title: ANIMATION_TITLES['mdb10-proyecto'], component: CodigoVivoComponent, inputs: { config: MDB10_PROYECTO } },

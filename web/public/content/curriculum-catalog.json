@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 2023,
+  "currentTopics": 2024,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 2023,
+  "provisionalTopics": 2024,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -2564,11 +2564,11 @@
    "id": "react",
    "asset": "content/curriculum-stacks/react.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 26,
+   "currentTopicCount": 27,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 26,
+   "topicCount": 27,
    "moduleCount": 10,
    "bookCount": 0,
    "courseCount": 0,
@@ -2578,7 +2578,7 @@
      "id": "0",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 2
     },
     {
      "id": "1",

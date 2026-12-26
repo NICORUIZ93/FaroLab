@@ -1,83 +1,249 @@
 # Módulo 0: Orientación e instalación
 
+**Objetivo:** instalar lo necesario, ver tu primera pantalla en React y entender la idea central de la librería.
+
 **Sigues con:** [Módulo 1: Componentes y JSX](/curso/react/1).
 
-Bienvenido a **React**, la librería más usada para construir interfaces web. Si vienes del curso de Angular, muchas ideas te sonarán —componentes, estado, consumo de API—, pero React es más pequeño y flexible: es una **librería** de UI, no un framework completo. Este curso te lleva de cero a experto: componentes, estado, efectos, Redux Toolkit, rutas y testing, todo con código ejecutado de verdad.
+**Antes de empezar:** conviene manejar variables, funciones, objetos y arreglos de JavaScript.
 
-## Instala el entorno desde cero
+## Punto de partida
 
-React se arranca con **Vite**, que crea y sirve el proyecto. Solo necesitas Node.js:
+**Instala Node.js desde cero** (versión 22 LTS o superior)
 
-- **Windows:** instala Node.js 22 LTS desde nodejs.org (el instalador `.msi`). Abre PowerShell y verifica con `node --version`.
-- **macOS:** con Homebrew, `brew install node`; o descarga el instalador de nodejs.org. Verifica con `node --version`.
-- **Linux (Ubuntu/Debian):** usa nvm (`curl ... | bash`, luego `nvm install 22`) o el paquete de tu distro. Verifica con `node --version`.
-- **Crear el proyecto (cualquier sistema):** `npm create vite@latest tienda-react -- --template react`, luego `cd tienda-react`, `npm install` y `npm run dev`. Abre el enlace que muestra (por defecto `http://localhost:5173`).
+- **Windows:** descarga el instalador `.msi` desde la web de Node.js y usa PowerShell o WSL.
+- **macOS:** `brew install node`, o el instalador `.pkg` de la web.
+- **Linux:** instala `nvm` y ejecuta `nvm install 22`.
 
-Si el navegador muestra la página de bienvenida de Vite, ya estás listo. Si `npm run dev` falla, borra `node_modules` y `package-lock.json` y reinstala con `npm install`.
+Comprueba con `node --version`. Si prefieres la plantilla oficial, `npm create vite@latest` crea un proyecto parecido; aquí lo escribes a mano para saber qué hace cada archivo.
 
-## React y Angular, lado a lado
+```bash
+mkdir -p ~/labs/react/aurora/m00 && cd ~/labs/react/aurora/m00
+```
 
-```preview
-<style>
-  .fila { display: flex; gap: 8px; }
-  .caja { flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; font-size: 13px; }
-  .caja.on { background: var(--accent); color: #fff; border-color: transparent; }
-  .info { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 8px; font-size: 13px; color: var(--fg); min-height: 48px; }
-</style>
-<div class="fila" id="fila">
-  <div class="caja on" data-k="react">React (librería)</div>
-  <div class="caja" data-k="angular">Angular (framework)</div>
-</div>
-<div class="info" id="info"></div>
-<script>
-  const txt = {
-    react: 'Librería de UI. Tú eliges el router, el estado global, el fetch. Componentes como funciones + JSX. Más pequeño y flexible.',
-    angular: 'Framework completo con router, formularios, inyección de dependencias y HttpClient incluidos. Más opinado y estructurado.'
-  };
-  const info = document.getElementById('info');
-  info.textContent = txt.react;
-  document.getElementById('fila').onclick = (e) => {
-    const c = e.target.closest('.caja'); if (!c) return;
-    document.querySelectorAll('#fila .caja').forEach(x => x.classList.toggle('on', x === c));
-    info.textContent = txt[c.dataset.k];
-  };
-</script>
+Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`m00/package.json`
+
+```json
+{
+  "name": "tienda-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "tsx": "4.23.16",
+    "jsdom": "31.3.0",
+    "global-jsdom": "31.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/user-event": "14.6.15"
+  }
+}
+```
+
+`m00/vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({ plugins: [react()] });
+```
+
+`m00/tsconfig.json`
+
+```json
+{
+  "compilerOptions": { "jsx": "react-jsx", "allowJs": true },
+  "include": ["src", "probar"]
+}
+```
+
+`m00/index.html`
+
+```html
+<!doctype html>
+<html lang="es">
+  <head><meta charset="UTF-8" /><title>Tienda Aurora</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+`m00/src/main.jsx`
+
+```jsx
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(<App />);
+```
+
+Los archivos de `probar/` montan tus componentes en un navegador simulado (**jsdom**) e imprimen lo que se ve. Así compruebas sin mirar a ojo. `tsx` los ejecuta con Node y `tsconfig.json` le dice cómo leer JSX.
+
+`m00/probar/entorno.js`
+
+```js
+import 'global-jsdom/register';          // crea window y document
+// Testing Library busca sus ajustes en self: debe ser el mismo objeto global
+Object.defineProperty(globalThis, 'self', { value: globalThis, configurable: true });
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+```
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1 && echo "dependencias instaladas"
+```
+
+```salida
+dependencias instaladas
 ```
 
 ## Aprende construyendo
 
-### Tema 1: Orientación: React y el modelo de componentes · Fundamentos · 1 h
+### Tema 1: Tu primer proyecto · Fundamentos · 30 min
 
-La idea central de React es la **interfaz como función de los datos**: describes cómo se ve tu UI para un estado dado, y cuando el estado cambia, React recalcula y actualiza solo lo que cambió en la pantalla. No manipulas el DOM a mano; declaras el resultado y React se encarga.
+#### Explicación
 
-La unidad es el **componente**: una función que recibe datos (props) y devuelve lo que se debe pintar, escrito en **JSX** (una sintaxis que mezcla marcado tipo HTML con JavaScript). Compones componentes pequeños dentro de otros para armar pantallas completas, igual que en Angular compones componentes, pero sin plantillas separadas ni decoradores.
+**React** es una librería de JavaScript para construir interfaces con **componentes**: funciones que devuelven lo que se debe pintar.
 
-A diferencia de Angular, que trae router, formularios e inyección de dependencias de fábrica, React es solo la capa de UI: el enrutado (React Router), el estado global (Redux Toolkit) y demás los eliges tú. Eso lo hace más ligero y flexible, a cambio de tomar más decisiones. La hoja de ruta: componentes y JSX (M1), estado y eventos (M2), listas (M3), efectos y datos (M4), estado global con Redux (M5), rutas y formularios (M6), y rendimiento, testing y proyecto (M7).
+**Vite** es la herramienta que sirve el proyecto mientras programas y lo empaqueta para publicarlo.
 
-## Qué sigue
+El camino es corto: `index.html` tiene un hueco `#root`, `main.jsx` monta React en él y `App.jsx` dice qué se ve.
 
-En el **Módulo 1** escribes tu primer componente con JSX y aprendes a pasarle datos con props.
+#### Ejemplos
+
+```animacion
+rx00-arranque
+```
+
+**Ejemplo 1 · La primera pantalla**
+
+`m00/src/App.jsx`
+
+```jsx
+export default function App() {
+  return <h1>Tienda Aurora</h1>;
+}
+```
+
+`m00/probar/inicio.jsx`
+
+```jsx
+import './entorno.js';
+import { render } from '@testing-library/react';
+import App from '../src/App.jsx';
+
+const { container } = render(<App />);
+console.log(container.innerHTML);
+```
+
+```bash
+npx tsx probar/inicio.jsx
+npm run -s build > /dev/null && echo "compila"
+```
+
+```salida
+<h1>Tienda Aurora</h1>
+compila
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `npm run dev`, abre la dirección que muestra (suele ser `http://localhost:5173`) y verás el título. Se detiene con `Ctrl+C`.
+2. **Rompe y comprueba · 2 min:** borra `</h1>` y vuelve a ejecutar la prueba. El error señala el archivo y la línea.
+
+**Si no ves eso:** comprueba que estás en la carpeta del capítulo y que `npm install` terminó.
+
+### Tema 2: La interfaz es una función de los datos · Fundamentos · 30 min
+
+#### Explicación
+
+En React no buscas un elemento para cambiarlo. Describes cómo se ve la pantalla **para unos datos**, y React hace los cambios en el DOM.
+
+Mismos datos, misma pantalla. Otros datos, otra pantalla.
+
+React cubre la interfaz. Las rutas, el estado compartido y la caché del servidor son librerías aparte que verás en este curso.
+
+#### Ejemplos
+
+```animacion
+rx00-datos
+```
+
+**Ejemplo 1 · Una vista, dos datos**
+
+`m00/src/Carrito.jsx`
+
+```jsx
+export function Carrito({ cantidad }) {
+  return <p>Carrito: {cantidad} productos</p>;
+}
+```
+
+`m00/probar/datos.jsx`
+
+```jsx
+import './entorno.js';
+import { render } from '@testing-library/react';
+import { Carrito } from '../src/Carrito.jsx';
+
+const { container, rerender } = render(<Carrito cantidad={0} />);
+console.log(container.innerHTML);
+rerender(<Carrito cantidad={3} />);
+console.log(container.innerHTML);
+```
+
+```bash
+npx tsx probar/datos.jsx
+```
+
+```salida
+<p>Carrito: 0 productos</p>
+<p>Carrito: 3 productos</p>
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo: hay dos líneas distintas y un solo componente.
+2. Explica quién cambió el DOM: React, al recibir datos nuevos.
+
+**Si no ves eso:** el nombre del componente va con mayúscula; `<carrito />` se trata como etiqueta HTML.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: re0-libreria
-pregunta: ¿Por qué se dice que React es una librería y no un framework completo como Angular?
+id: rx0-libreria
+pregunta: ¿Qué incluye React por sí mismo?
 opciones:
-- Porque es más lento
-- [x] Porque resuelve la UI; el router, el estado global y el fetch los eliges tú
-- Porque no usa componentes
-- Porque no tiene estado
-pista: Angular trae router y más de fábrica; React no.
-paso: Angular incluye router, formularios e inyección de serie.
-paso: React es solo la capa de UI; tú eliges las demás piezas.
+- Componentes para construir la interfaz *
+- Un enrutador completo
+- Una base de datos
+explicacion: Rutas y datos del servidor se añaden con otras librerías.
+paso: React es una librería de interfaz.
+paso: Lo demás se elige aparte.
 ```
 
 ```practica
-id: re0-vite
-pregunta: ¿Con qué herramienta se crea y sirve un proyecto React moderno en este curso?
-texto: Vite
-pista: Reemplazó a create-react-app.
-paso: Hace falta un servidor de desarrollo y empaquetador.
-paso: Vite crea el proyecto y lo sirve en localhost:5173.
+id: rx0-funcion
+pregunta: Si los datos cambian, ¿debes buscar el elemento del DOM y editarlo? Responde sí o no.
+texto: no
+paso: Describes la vista para los datos nuevos.
+paso: Respuesta: no, React actualiza el DOM.
 ```
+
+## Qué sigue
+
+En el [módulo 1](/curso/react/1) escribes JSX y pasas datos a tus componentes.
+
+**Para ir más allá:** [Aprende React](https://react.dev/learn) · [Guía de Vite](https://vite.dev/guide/)

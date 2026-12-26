@@ -1,114 +1,359 @@
 # Módulo 8: Datos del servidor con React Query
 
+**Objetivo:** pedir, guardar en caché y actualizar datos del servidor sin escribir efectos a mano.
+
 **Vienes de:** [Módulo 7: Context API y hooks propios](/curso/react/7).
 
 **Sigues con:** [Módulo 9: Rendimiento, testing y proyecto](/curso/react/9).
 
-En el módulo 4 trajiste datos con `useEffect` a mano: manejar carga, error, caché y recarga así se vuelve repetitivo y propenso a errores. **React Query** (TanStack Query) hace todo eso por ti: cachea, deduplica peticiones, revalida y expone estados limpios. Es la forma profesional de manejar datos del servidor en React.
+## Punto de partida
 
-**Necesitas:** el consumo de API con `useEffect` del [Módulo 4](/curso/react/4).
+```bash
+mkdir -p ~/labs/react/aurora/m08 && cd ~/labs/react/aurora/m08
+```
 
-**Al terminar podrás:**
-- Entender qué problemas resuelve React Query frente a useEffect.
-- Leer los estados de una consulta (cargando, error, datos).
-- Renderizar la lista con los datos ya cacheados.
+Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`m08/package.json`
+
+```json
+{
+  "name": "tienda-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@tanstack/react-query": "5.108.10"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "tsx": "4.23.16",
+    "jsdom": "31.3.0",
+    "global-jsdom": "31.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/user-event": "14.6.15"
+  }
+}
+```
+
+`m08/vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({ plugins: [react()] });
+```
+
+`m08/tsconfig.json`
+
+```json
+{
+  "compilerOptions": { "jsx": "react-jsx", "allowJs": true },
+  "include": ["src", "probar"]
+}
+```
+
+`m08/index.html`
+
+```html
+<!doctype html>
+<html lang="es">
+  <head><meta charset="UTF-8" /><title>Tienda Aurora</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+`m08/src/main.jsx`
+
+```jsx
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(<App />);
+```
+
+Los archivos de `probar/` montan tus componentes en un navegador simulado (**jsdom**) e imprimen lo que se ve. Así compruebas sin mirar a ojo. `tsx` los ejecuta con Node y `tsconfig.json` le dice cómo leer JSX.
+
+`m08/probar/entorno.js`
+
+```js
+import 'global-jsdom/register';          // crea window y document
+// Testing Library busca sus ajustes en self: debe ser el mismo objeto global
+Object.defineProperty(globalThis, 'self', { value: globalThis, configurable: true });
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+```
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1 && echo "dependencias instaladas"
+```
+
+```salida
+dependencias instaladas
+```
 
 ## Aprende construyendo
 
-### Tema 1: useQuery y sus estados · Experto · 45 min
+### Tema 1: useQuery y sus estados · Integración · 40 min
 
 #### Explicación
 
-`useQuery({ queryKey, queryFn })` recibe una **clave** (para cachear) y una **función** que trae los datos, y devuelve un objeto con `isLoading`, `isError` y `data`. React Query cachea por `queryKey`: si dos componentes piden lo mismo, hace **una** petición y comparte el resultado. Y revalida en segundo plano cuando conviene, sin que tú escribas esa lógica.
+Los datos del servidor no son tuyos: cambian sin avisar. **TanStack Query** los guarda en una caché y sabe cuándo volver a pedirlos.
+
+`useQuery` recibe una **clave** y una función que devuelve una promesa. Entrega `isPending`, `error` y `data`.
+
+Dos componentes con la misma clave comparten una sola petición.
+
+La función debe **lanzar** un error si la respuesta no es correcta; `fetch` no lo hace solo.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  Q["useQuery(['pedidos'], fetchPedidos)"] --> S{"estado"}
-  S -->|isLoading| L["spinner"]
-  S -->|isError| E["error"]
-  S -->|data| D["lista"]
+```animacion
+rx08-query
 ```
 
-```tsx
-const { isLoading, isError, data } = useQuery({
-  queryKey: ['pedidos'],
-  queryFn: () => fetch('/pedidos').then(r => r.json()),
-});
-if (isLoading) return <p>Cargando...</p>;
-if (isError)   return <p>Error</p>;
-return <ul>{data.map(p => <li key={p.id}>{p.cliente}</li>)}</ul>;
+**Ejemplo 1 · Lista y resumen**
+
+`m08/api.mjs`
+
+```js
+import { createServer } from 'node:http';
+
+const pedidos = [{ id: 1, cliente: 'Ana' }, { id: 2, cliente: 'Luis' }];
+let gets = 0;
+
+createServer((req, res) => {
+  const responder = (estado, cuerpo) => {
+    res.writeHead(estado, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*',
+                            'Access-Control-Allow-Headers': 'Content-Type' });
+    res.end(JSON.stringify(cuerpo));
+  };
+  if (req.method === 'OPTIONS') return responder(204);
+  if (req.url === '/contador') return responder(200, { gets });
+  if (req.method === 'GET') { gets++; return responder(200, pedidos); }
+  let texto = '';
+  req.on('data', d => (texto += d));
+  req.on('end', () => {
+    const { cliente } = JSON.parse(texto);
+    if (!cliente) return responder(400, { error: 'falta cliente' });
+    pedidos.push({ id: pedidos.length + 1, cliente });
+    responder(201, pedidos.at(-1));
+  });
+}).listen(4000);
+```
+
+`m08/src/datos.js`
+
+```js
+export const API = 'http://localhost:4000';
+
+export async function pedir(ruta, opciones) {
+  const r = await fetch(API + ruta, opciones);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+```
+
+`m08/src/Pedidos.jsx`
+
+```jsx
+import { useQuery } from '@tanstack/react-query';
+import { pedir } from './datos.js';
+
+const usePedidos = () => useQuery({ queryKey: ['pedidos'], queryFn: () => pedir('/pedidos') });
+
+export function Lista() {
+  const { data, error, isPending } = usePedidos();
+  if (isPending) return <p>Cargando…</p>;
+  if (error) return <p role="alert">{error.message}</p>;
+  return <ul>{data.map(p => <li key={p.id}>{p.cliente}</li>)}</ul>;
+}
+
+export function Resumen() {
+  const { data } = usePedidos();
+  return <p data-testid="resumen">{data ? `${data.length} pedidos` : ''}</p>;
+}
+```
+
+`m08/probar/consulta.jsx`
+
+```jsx
+import './entorno.js';
+import { render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Lista, Resumen } from '../src/Pedidos.jsx';
+import { pedir } from '../src/datos.js';
+
+const cliente = new QueryClient();
+const { container } = render(<QueryClientProvider client={cliente}><Lista /><Resumen /></QueryClientProvider>);
+console.log('antes:', container.querySelector('p').textContent);
+await screen.findByRole('list');
+console.log('lista:', screen.getAllByRole('listitem').map(li => li.textContent).join(', '),
+            '| resumen:', screen.getByTestId('resumen').textContent);
+console.log('peticiones GET:', (await pedir('/contador')).gets);
+process.exit(0);
+```
+
+```bash
+node api.mjs > /dev/null 2>&1 &
+API=$!
+sleep 1
+npx tsx probar/consulta.jsx
+kill $API
 ```
 
 ```salida
-estado inicial: isLoading: muestra spinner
-tras cargar:    data: [{"id":"P-1","cliente":"Ana"}]
-render:         <ul><li>Ana</li><li>Luis</li></ul>
+antes: Cargando…
+lista: Ana, Luis | resumen: 2 pedidos
+peticiones GET: 1
 ```
-
-![Captura real (tema 1): los estados de useQuery — «isLoading» muestra un spinner y «data» muestra la lista (Ana, Luis).](./figures/m08-tema1.png)
-
-React Query pasa de cargando a datos sin que escribas useState + useEffect ni las banderas a mano.
 
 #### Comprueba que funciona
 
-La consulta pasó de `isLoading` (spinner) a `data` (la lista) sin que escribieras el `useState` + `useEffect` + tres banderas a mano. React Query manejó la carga, el error y el resultado. Y como cachea por `['pedidos']`, si otra pantalla pide lo mismo no vuelve a golpear el servidor: reusa la caché.
+1. Ejecuta el ejemplo.
+2. **Rompe y comprueba · 2 min:** dale a `Resumen` otra clave, `['resumen']`. El contador de peticiones sube a 2.
 
-### Tema 2: Caché, revalidación y mutaciones · Experto · 40 min
+**Si no ves eso:** el `QueryClient` se crea fuera de los componentes, una sola vez.
+
+### Tema 2: Caché, revalidación y mutaciones · Experto · 50 min
 
 #### Explicación
 
-La caché de React Query marca los datos como "frescos" o "viejos" (*stale*). Cuando están viejos, los revalida en segundo plano (por ejemplo, al volver a la pestaña) y actualiza la UI sola. Para **cambiar** datos usas `useMutation`, y tras una mutación exitosa **invalidas** la query (`invalidateQueries`) para que se recargue con lo nuevo. Así la pantalla siempre refleja el servidor sin recargas manuales.
+`staleTime` es cuánto tiempo un dato se considera fresco. Por defecto es `0`: se revalida al montar o al volver a la ventana, mostrando mientras lo guardado.
+
+`useMutation` hace cambios (POST, PUT, DELETE). Al terminar bien, `invalidateQueries` marca la lista como vieja y React Query **la vuelve a pedir**.
+
+Si la mutación falla, la lista no se toca y `error` explica por qué.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  M["useMutation(crearPedido)"] --> OK["éxito"]
-  OK --> INV["invalidateQueries(['pedidos'])"]
-  INV --> RE["la lista se recarga sola"]
+```animacion
+rx08-mutacion
 ```
 
-```tsx
-const mut = useMutation({
-  mutationFn: (nuevo) => fetch('/pedidos', { method: 'POST', body: JSON.stringify(nuevo) }),
-  onSuccess: () => queryClient.invalidateQueries({ queryKey: ['pedidos'] }),
-});
+**Ejemplo 1 · Crear un pedido**
+
+`m08/src/Nuevo.jsx`
+
+```jsx
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { pedir } from './datos.js';
+
+export function Nuevo({ nombre }) {
+  const cliente = useQueryClient();
+  const crear = useMutation({
+    mutationFn: () => pedir('/pedidos', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cliente: nombre }),
+    }),
+    onSuccess: () => cliente.invalidateQueries({ queryKey: ['pedidos'] }),
+  });
+  return (
+    <>
+      <button disabled={crear.isPending} onClick={() => crear.mutate()}>Crear {nombre}</button>
+      {crear.error && <p role="alert">{crear.error.message}</p>}
+    </>
+  );
+}
+```
+
+`m08/src/App.jsx`
+
+```jsx
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Lista } from './Pedidos.jsx';
+import { Nuevo } from './Nuevo.jsx';
+
+const cliente = new QueryClient();
+
+export default function App() {
+  return (
+    <QueryClientProvider client={cliente}>
+      <Lista />
+      <Nuevo nombre="Eva" />
+    </QueryClientProvider>
+  );
+}
+```
+
+`m08/probar/mutacion.jsx`
+
+```jsx
+import './entorno.js';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Lista } from '../src/Pedidos.jsx';
+import { Nuevo } from '../src/Nuevo.jsx';
+
+const cliente = new QueryClient();
+render(<QueryClientProvider client={cliente}><Lista /><Nuevo nombre="Eva" /><Nuevo nombre="" /></QueryClientProvider>);
+const usuario = userEvent.setup();
+const nombres = () => screen.getAllByRole('listitem').map(li => li.textContent).join(', ');
+await screen.findByRole('list');
+console.log('al abrir:', nombres());
+await usuario.click(screen.getByRole('button', { name: 'Crear Eva' }));
+await waitFor(() => { if (!nombres().includes('Eva')) throw new Error('aún no'); });
+console.log('tras crear:', nombres());
+await usuario.click(screen.getByRole('button', { name: 'Crear' }));
+console.log('sin cliente:', (await screen.findByRole('alert')).textContent);
+process.exit(0);
+```
+
+```bash
+node api.mjs > /dev/null 2>&1 &
+API=$!
+sleep 1
+npx tsx probar/mutacion.jsx
+kill $API
+npm run -s build > /dev/null && echo "compila"
 ```
 
 ```salida
-crear pedido -> onSuccess invalida ['pedidos'] -> la lista se recarga con el nuevo pedido
+al abrir: Ana, Luis
+tras crear: Ana, Luis, Eva
+sin cliente: HTTP 400
+compila
 ```
 
 #### Comprueba que funciona
 
-Tras crear un pedido, `onSuccess` invalida la query `['pedidos']`: React Query la marca vieja y la recarga, así la lista muestra el nuevo pedido sin que recargues la página ni toques el estado a mano. Esa coordinación caché-servidor es justo lo que con `useEffect` tendrías que programar y mantener tú.
+1. Ejecuta el ejemplo. Para verlo en el navegador: `node api.mjs` en una terminal y `npm run dev` en otra.
+2. **Rompe y comprueba · 2 min:** borra `onSuccess`. El pedido se crea en el servidor, pero la lista no cambia y la prueba termina con error.
 
-## Qué sigue
-
-En el **Módulo 9** cierras el curso: optimización de re-renders, testing y el proyecto final que junta componentes, estado, efectos, Context, React Query, Redux y rutas.
+**Si no ves eso:** si el puerto 4000 quedó ocupado, cierra el `node api.mjs` anterior.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: re8-usequery
-pregunta: useQuery devuelve, además de data, dos banderas clave de estado. ¿Cuáles?
+id: rx8-invalidar
+pregunta: Tras crear un pedido, ¿cómo haces que la lista se vuelva a pedir?
 opciones:
-- isBig e isSmall
-- [x] isLoading e isError
-- isOpen e isClosed
-- isRed e isBlue
-pista: Carga y fallo.
-paso: La consulta puede estar cargando o haber fallado.
-paso: isLoading e isError cubren esos casos; data trae el resultado.
+- invalidateQueries con la clave de la lista *
+- Recargar la página
+- Cambiar staleTime a infinito
+explicacion: Marca la caché como vieja.
+paso: La mutación cambió el servidor.
+paso: Se invalida la consulta afectada.
 ```
 
 ```practica
-id: re8-invalidate
-pregunta: Tras crear un pedido con useMutation, ¿cómo logras que la lista se recargue con lo nuevo?
-texto: invalidateQueries
-pista: Marca la query como vieja para que se recargue.
-paso: La caché tiene la lista anterior.
-paso: invalidateQueries(['pedidos']) la invalida y React Query la recarga.
+id: rx8-clave
+pregunta: Dos componentes usan la misma queryKey a la vez. ¿Cuántas peticiones salen?
+texto: 1
+paso: La caché se comparte por clave.
+paso: Respuesta: 1.
 ```
+
+## Qué sigue
+
+En el [módulo 9](/curso/react/9) mides el rendimiento, escribes pruebas y armas la tienda completa.

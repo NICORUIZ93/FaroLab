@@ -1,144 +1,371 @@
-# Módulo 2: Estado con useState y eventos
+# Módulo 2: Estado y eventos
+
+**Objetivo:** que la pantalla **recuerde** cosas y cambie cuando el usuario actúa.
 
 **Vienes de:** [Módulo 1: Componentes y JSX](/curso/react/1).
 
 **Sigues con:** [Módulo 3: Listas, condicionales y keys](/curso/react/3).
 
-Las props vienen de fuera y no cambian. El **estado** son los datos que viven dentro del componente y **cambian** al interactuar: un contador, un campo de texto, un carrito. Cuando el estado cambia, React **repinta** el componente. Aquí lo manejas con el hook `useState` y respondes a eventos.
+## Punto de partida
 
-**Necesitas:** componentes del [Módulo 1](/curso/react/1).
+```bash
+mkdir -p ~/labs/react/aurora/m02 && cd ~/labs/react/aurora/m02
+```
 
-**Al terminar podrás:**
-- Guardar estado en un componente con `useState`.
-- Responder a eventos como `onClick`.
-- Actualizar el estado de forma inmutable.
+Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`m02/package.json`
+
+```json
+{
+  "name": "tienda-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "tsx": "4.23.16",
+    "jsdom": "31.3.0",
+    "global-jsdom": "31.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/user-event": "14.6.15"
+  }
+}
+```
+
+`m02/vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({ plugins: [react()] });
+```
+
+`m02/tsconfig.json`
+
+```json
+{
+  "compilerOptions": { "jsx": "react-jsx", "allowJs": true },
+  "include": ["src", "probar"]
+}
+```
+
+`m02/index.html`
+
+```html
+<!doctype html>
+<html lang="es">
+  <head><meta charset="UTF-8" /><title>Tienda Aurora</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+`m02/src/main.jsx`
+
+```jsx
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(<App />);
+```
+
+Los archivos de `probar/` montan tus componentes en un navegador simulado (**jsdom**) e imprimen lo que se ve. Así compruebas sin mirar a ojo. `tsx` los ejecuta con Node y `tsconfig.json` le dice cómo leer JSX.
+
+`m02/probar/entorno.js`
+
+```js
+import 'global-jsdom/register';          // crea window y document
+// Testing Library busca sus ajustes en self: debe ser el mismo objeto global
+Object.defineProperty(globalThis, 'self', { value: globalThis, configurable: true });
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+```
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1 && echo "dependencias instaladas"
+```
+
+```salida
+dependencias instaladas
+```
 
 ## Aprende construyendo
 
-### Tema 1: useState · Aplicación · 30 min
+### Tema 1: useState · Aplicación · 40 min
 
 #### Explicación
 
-`useState` es un **hook**: una función que da memoria al componente. `const [n, setN] = useState(3)` devuelve dos cosas: el valor actual (`n`) y una función para cambiarlo (`setN`). No reasignas `n` a mano (`n = 4` no repinta); llamas a `setN`, y React vuelve a ejecutar el componente con el nuevo valor y actualiza la pantalla.
+Una variable normal se pierde cada vez que React vuelve a ejecutar el componente, y cambiarla no repinta nada.
+
+`useState(inicial)` devuelve **el valor** y **una función para cambiarlo**. Al llamarla, React ejecuta de nuevo el componente con el valor nuevo.
+
+Cada render ve una **foto** fija del estado. Si el nuevo valor depende del anterior, pasa una función: `setN(n => n + 1)`.
+
+Los *hooks* (`use...`) se llaman arriba del componente, nunca dentro de un `if` o un bucle.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  U["useState(3)"] --> V["[n=3, setN]"]
-  V --> R["render: Clics: 3"]
+```animacion
+rx02-estado
 ```
+
+**Ejemplo 1 · Un contador y la foto del estado**
+
+`m02/src/Contador.jsx`
 
 ```jsx
 import { useState } from 'react';
-function Contador() {
-  const [n] = useState(3);
-  return <button>Clics: {n}</button>;
+
+export function Contador() {
+  const [n, setN] = useState(0);
+  const conFoto = () => { setN(n + 1); setN(n + 1); setN(n + 1); };          // las tres ven el mismo n
+  const conFuncion = () => { for (let i = 0; i < 3; i++) setN(v => v + 1); }; // cada una ve la anterior
+  return (
+    <>
+      <output>{n}</output>
+      <button onClick={() => setN(v => v + 1)}>Sumar</button>
+      <button onClick={conFoto}>+3 con foto</button>
+      <button onClick={conFuncion}>+3 con función</button>
+    </>
+  );
 }
 ```
 
-```salida
-<button>Clics: 3</button>
+`m02/probar/contador.jsx`
+
+```jsx
+import './entorno.js';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Contador } from '../src/Contador.jsx';
+
+render(<Contador />);
+const usuario = userEvent.setup();
+const valor = () => screen.getByRole('status').textContent;
+const pulsar = nombre => usuario.click(screen.getByRole('button', { name: nombre }));
+
+console.log('inicio:', valor());
+await pulsar('Sumar');
+console.log('tras 1 clic:', valor());
+await pulsar('+3 con foto');
+console.log('+3 con foto:', valor());
+await pulsar('+3 con función');
+console.log('+3 con función:', valor());
 ```
 
-![Captura real (tema 1): el botón del Contador renderizado mostrando «Clics: 3», el valor inicial del estado.](./figures/m02-tema1.png)
+```bash
+npx tsx probar/contador.jsx
+```
 
-El valor inicial del estado (3) ya aparece en pantalla en el primer render.
+```salida
+inicio: 0
+tras 1 clic: 1
++3 con foto: 2
++3 con función: 5
+```
 
 #### Comprueba que funciona
 
-El render inicial mostró `Clics: 3`, el valor con que inicializamos el estado. Ese `3` vive en el componente entre renders: si lo cambiamos con `setN`, React repinta mostrando el nuevo número. A diferencia de una variable normal, el estado **sobrevive** a los re-renders.
+1. Ejecuta el ejemplo: `+3 con foto` solo sumó uno.
+2. **Rompe y comprueba · 2 min:** cambia `useState(0)` por `let n = 0` y `setN` por `n++`. El número no se mueve.
 
-### Tema 2: Eventos · Aplicación · 30 min
+**Si no ves eso:** `<output>` tiene el rol `status`, por eso la prueba lo encuentra así.
+
+### Tema 2: Eventos · Aplicación · 35 min
 
 #### Explicación
 
-Respondes a interacciones con manejadores de evento en JSX: `onClick`, `onChange`, `onSubmit`. Les pasas una función (no la llamas): `onClick={() => setN(n + 1)}`. Al hacer clic, React ejecuta esa función, que actualiza el estado, lo que dispara un nuevo render con el valor actualizado.
+Los eventos se escriben en camelCase (`onClick`, `onChange`, `onSubmit`) y reciben **una función**, no el resultado de llamarla.
+
+`onClick={borrar}` la guarda para el clic. `onClick={borrar()}` la ejecuta **al pintar**.
+
+Un hijo avisa al padre llamando a una función que recibió como prop. Los datos bajan y los avisos suben.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  C["clic"] --> H["onClick: setN(n+1)"]
-  H --> S["estado 3 -> 4 -> 5"]
-  S --> R["repinta"]
+```animacion
+rx02-eventos
 ```
 
+**Ejemplo 1 · Un buscador que avisa**
+
+`m02/src/Buscador.jsx`
+
 ```jsx
-function Contador() {
-  const [n, setN] = useState(3);
-  return <button onClick={() => setN(n + 1)}>Clics: {n}</button>;
+import { useState } from 'react';
+
+function Caja({ alCambiar }) {
+  return <input aria-label="Buscar" onChange={e => alCambiar(e.target.value)} />;
 }
-// el usuario hace clic dos veces
+
+export function Buscador() {
+  const [texto, setTexto] = useState('');
+  const [envios, setEnvios] = useState(0);
+  function enviar(evento) {
+    evento.preventDefault();          // sin esto el navegador recarga la página
+    setEnvios(e => e + 1);
+  }
+  return (
+    <form onSubmit={enviar}>
+      <Caja alCambiar={setTexto} />
+      <p>buscando: {texto}</p>
+      <p>envíos: {envios}</p>
+    </form>
+  );
+}
+```
+
+`m02/probar/eventos.jsx`
+
+```jsx
+import './entorno.js';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Buscador } from '../src/Buscador.jsx';
+
+const { container } = render(<Buscador />);
+await userEvent.setup().type(screen.getByLabelText('Buscar'), 'tecla{Enter}');
+for (const p of container.querySelectorAll('p')) console.log(p.textContent);
+```
+
+```bash
+npx tsx probar/eventos.jsx
 ```
 
 ```salida
-M2 tras 2 clics: Clics: 5
+buscando: tecla
+envíos: 1
 ```
-
-![Captura real (tema 2): el mismo Contador al inicio («Clics: 3») y tras dos clics («Clics: 5»).](./figures/m02-tema2.png)
-
-Cada clic llama a setN y React repinta el botón con el nuevo número.
 
 #### Comprueba que funciona
 
-Partiendo de `3`, dos clics dejaron el contador en `5`: cada `setN(n + 1)` incrementó el estado y repintó el botón. No tocamos el DOM a mano ni leímos el texto del botón; solo cambiamos el estado y React actualizó la pantalla. Esa es la diferencia con manipular el DOM directamente.
+1. Ejecuta el ejemplo.
+2. Explica qué haría el navegador sin `preventDefault`: recargar y perder el estado.
 
-### Tema 3: Actualización inmutable · Aplicación · 30 min
+**Si no ves eso:** `{Enter}` dentro del texto simula la tecla.
+
+### Tema 3: Actualización inmutable · Integración · 40 min
 
 #### Explicación
 
-Con objetos y arreglos, **no** los mutas: creas uno nuevo. Para agregar a una lista no haces `lista.push(x)` y `setLista(lista)` (misma referencia, React no detecta el cambio), sino `setLista([...lista, x])` (arreglo nuevo). React compara referencias para decidir si repinta; por eso el estado se actualiza siempre creando valores nuevos, no modificando los existentes.
+React compara el estado nuevo con el viejo por **referencia**. Si modificas el mismo arreglo y lo vuelves a pasar, cree que nada cambió.
+
+Crea uno nuevo: `[...lista, nuevo]` para añadir, `filter` para quitar, `map` para cambiar un elemento, `{ ...objeto, campo }` para un objeto.
+
+No uses `push`, `splice` ni asignes propiedades sobre el estado.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  A["setLista([...lista, x])"] --> N["arreglo NUEVO"]
-  N --> R["React detecta el cambio y repinta"]
-  B["lista.push(x)"] --> M["misma referencia"]
-  M --> X["React NO repinta ✘"]
+```animacion
+rx02-inmutable
 ```
 
+**Ejemplo 1 · Carrito que muta frente a carrito que copia**
+
+`m02/src/Carrito.jsx`
+
 ```jsx
-const [items, setItems] = useState(['A']);
-// correcto: nuevo arreglo
-setItems([...items, 'B']);   // -> ['A', 'B']
+import { useState } from 'react';
+
+export function Carrito() {
+  const [items, setItems] = useState([]);
+  const mal = () => { items.push('Teclado'); setItems(items); };                 // mismo arreglo
+  const agregar = nombre => setItems(actual => [...actual, nombre]);             // arreglo nuevo
+  const quitar = nombre => setItems(actual => actual.filter(i => i !== nombre));
+  return (
+    <>
+      <p>{items.length} productos</p>
+      <ul>{items.map(i => <li key={i}>{i}</li>)}</ul>
+      <button onClick={mal}>Mal</button>
+      <button onClick={() => agregar('Mouse')}>Mouse</button>
+      <button onClick={() => quitar('Mouse')}>Quitar mouse</button>
+    </>
+  );
+}
+```
+
+`m02/src/App.jsx`
+
+```jsx
+import { Carrito } from './Carrito.jsx';
+
+export default function App() {
+  return <Carrito />;
+}
+```
+
+`m02/probar/carrito.jsx`
+
+```jsx
+import './entorno.js';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import App from '../src/App.jsx';
+
+const { container } = render(<App />);
+const usuario = userEvent.setup();
+const pulsar = nombre => usuario.click(screen.getByRole('button', { name: nombre }));
+const cuenta = () => container.querySelector('p').textContent;
+
+await pulsar('Mal');
+console.log('con push:', cuenta());
+await pulsar('Mouse');
+console.log('con copia:', cuenta());
+await pulsar('Quitar mouse');
+console.log('sin Mouse:', [...container.querySelectorAll('li')].map(li => li.textContent).join(', '));
+```
+
+```bash
+npx tsx probar/carrito.jsx
 ```
 
 ```salida
-antes: ['A']   después de setItems([...items,'B']): ['A','B'] (repinta)
-con items.push('B'): misma referencia -> no repinta
+con push: 0 productos
+con copia: 2 productos
+sin Mouse: Teclado
 ```
 
 #### Comprueba que funciona
 
-Crear un arreglo nuevo con el *spread* `[...items, 'B']` produjo `['A','B']` y React repintó; mutar con `push` habría dejado la misma referencia y la pantalla no se actualizaría. Esta regla de inmutabilidad es la base del estado en React y la misma que usarás con Redux en el Módulo 5.
+1. Ejecuta el ejemplo: tras «Mal» la pantalla dice 0, pero el arreglo ya tenía un elemento que aparece con la siguiente copia.
+2. Escribe `renombrar(viejo, nuevo)` con `map`.
 
-## Qué sigue
-
-En el **Módulo 3** renderizas **colecciones**: listas con `map`, mostrar u ocultar con condicionales, y por qué cada elemento necesita una `key`.
+**Si no ves eso:** ese «elemento fantasma» es justo el error que causa mutar el estado.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: re2-usestate
-pregunta: ¿Qué hook da memoria (estado) a un componente de función?
-texto: useState
-pista: Devuelve el valor y una función para cambiarlo.
-paso: Una variable normal no sobrevive al re-render.
-paso: useState guarda el estado y da el setter para actualizarlo.
+id: rx2-foto
+pregunta: n vale 0 y en un clic llamas tres veces a setN(n + 1). ¿Cuánto queda?
+texto: 1
+paso: Las tres llamadas leen la misma foto, 0.
+paso: Las tres piden 1.
 ```
 
 ```practica
-id: re2-setter
-pregunta: Para cambiar el estado y que React repinte, ¿qué NO debes hacer?
+id: rx2-inmutable
+pregunta: ¿Cómo añades un elemento a un arreglo en el estado?
 opciones:
-- Llamar al setter, como setN(n + 1)
-- [x] Reasignar la variable directamente (n = n + 1)
-- Usar el valor en el JSX
-- Inicializar con useState
-pista: Reasignar a mano no avisa a React.
-paso: n = n + 1 cambia la variable pero no repinta.
-paso: Hay que llamar al setter (setN) para que React reconstruya.
+- setItems([...items, x]) *
+- items.push(x)
+- items[items.length] = x
+explicacion: React necesita un arreglo nuevo.
+paso: Mutar conserva la referencia.
+paso: Copiar crea otra.
 ```
+
+## Qué sigue
+
+En el [módulo 3](/curso/react/3) pintas listas completas y entiendes las keys.

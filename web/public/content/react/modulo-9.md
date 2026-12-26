@@ -1,132 +1,520 @@
 # Módulo 9: Rendimiento, testing y proyecto
 
+**Objetivo:** medir antes de optimizar, probar lo que ve el usuario y juntar el curso en una tienda comprobada.
+
 **Vienes de:** [Módulo 8: Datos del servidor con React Query](/curso/react/8).
 
-Para cerrar: cómo evitar re-renders innecesarios (`memo`, `useMemo`, `useCallback`), cómo **probar** componentes, y un **proyecto final** que junta componentes, estado, efectos, Redux y rutas en una tienda completa.
+**Sigues con:** el final del curso. Este es su proyecto.
 
-**Necesitas:** todo lo de los módulos 1 a 6.
+## Punto de partida
 
-**Al terminar podrás:**
-- Evitar re-renders innecesarios con memoización.
-- Probar un componente con una aserción sobre su salida.
-- Armar la tienda completa en React.
+```bash
+mkdir -p ~/labs/react/aurora/m09 && cd ~/labs/react/aurora/m09
+```
+
+Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`m09/package.json`
+
+```json
+{
+  "name": "tienda-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@reduxjs/toolkit": "2.17.0",
+    "react-redux": "9.3.3",
+    "react-router": "8.5.5",
+    "@tanstack/react-query": "5.108.10"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "tsx": "4.23.16",
+    "jsdom": "31.3.0",
+    "global-jsdom": "31.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/user-event": "14.6.15",
+    "vitest": "5.1.2"
+  }
+}
+```
+
+`m09/vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({ plugins: [react()] });
+```
+
+`m09/tsconfig.json`
+
+```json
+{
+  "compilerOptions": { "jsx": "react-jsx", "allowJs": true },
+  "include": ["src", "probar"]
+}
+```
+
+`m09/index.html`
+
+```html
+<!doctype html>
+<html lang="es">
+  <head><meta charset="UTF-8" /><title>Tienda Aurora</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+`m09/src/main.jsx`
+
+```jsx
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(<App />);
+```
+
+Los archivos de `probar/` montan tus componentes en un navegador simulado (**jsdom**) e imprimen lo que se ve. Así compruebas sin mirar a ojo. `tsx` los ejecuta con Node y `tsconfig.json` le dice cómo leer JSX.
+
+`m09/probar/entorno.js`
+
+```js
+import 'global-jsdom/register';          // crea window y document
+// Testing Library busca sus ajustes en self: debe ser el mismo objeto global
+Object.defineProperty(globalThis, 'self', { value: globalThis, configurable: true });
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+```
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1 && echo "dependencias instaladas"
+```
+
+```salida
+dependencias instaladas
+```
 
 ## Aprende construyendo
 
-### Tema 1: Rendimiento y re-renders · Experto · 40 min
+### Tema 1: Rendimiento y re-renders · Experto · 45 min
 
 #### Explicación
 
-React repinta un componente cuando cambia su estado o sus props. A veces eso repinta hijos que no cambiaron. `React.memo` evita repintar un componente si sus props son iguales; `useMemo` memoiza un cálculo costoso; `useCallback` memoiza una función para no recrearla en cada render. No abuses: memoizar tiene su propio costo, así que solo lo haces donde midas un problema real.
+Cuando un componente cambia de estado, React vuelve a ejecutarlo **a él y a sus hijos**. Eso suele ser barato: no optimices sin medir (la pestaña *Profiler* de React DevTools).
+
+`memo` salta el render de un hijo si sus props son **las mismas**. Una función o un objeto creado en el render es nuevo cada vez y lo anula.
+
+`useCallback` conserva la función y `useMemo` el resultado de un cálculo caro.
+
+React Compiler puede hacer esto por ti en proyectos que lo activen.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  P["padre repinta"] --> H["hijo memo"]
-  H -->|props iguales| S["NO repinta ✔"]
-  H -->|props cambian| R["repinta"]
+```animacion
+rx09-memo
 ```
 
+**Ejemplo 1 · Contar renders**
+
+`m09/src/Renders.jsx`
+
 ```jsx
-const Tarjeta = React.memo(function Tarjeta({ p }) {
-  return <div>{p.nombre}</div>;
-});
-const total = useMemo(() => items.reduce((s, i) => s + i.precio, 0), [items]);
+import { memo, useCallback, useState } from 'react';
+
+export const cuenta = { n: 0 };
+function Fila() { cuenta.n++; return <li>fila</li>; }
+const FilaMemo = memo(Fila);
+
+export function Panel({ modo }) {
+  const [clics, setClics] = useState(0);
+  const estable = useCallback(() => {}, []);
+  return (
+    <>
+      <button onClick={() => setClics(c => c + 1)}>{clics}</button>
+      <ul>
+        {modo === 'sin memo' && <Fila alElegir={estable} />}
+        {modo === 'memo con función nueva' && <FilaMemo alElegir={() => {}} />}
+        {modo === 'memo + useCallback' && <FilaMemo alElegir={estable} />}
+      </ul>
+    </>
+  );
+}
+```
+
+`m09/probar/renders.jsx`
+
+```jsx
+import './entorno.js';
+import { render, screen, cleanup } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Panel, cuenta } from '../src/Renders.jsx';
+
+const usuario = userEvent.setup();
+for (const modo of ['sin memo', 'memo con función nueva', 'memo + useCallback']) {
+  cuenta.n = 0;
+  render(<Panel modo={modo} />);
+  for (let i = 0; i < 3; i++) await usuario.click(screen.getByRole('button'));
+  console.log(`${modo}: ${cuenta.n} renders`);
+  cleanup();
+}
+```
+
+```bash
+npx tsx probar/renders.jsx
 ```
 
 ```salida
-padre repinta, props de Tarjeta iguales -> Tarjeta NO se repinta (memo)
-items sin cambios -> total no se recalcula (useMemo)
+sin memo: 4 renders
+memo con función nueva: 4 renders
+memo + useCallback: 1 renders
 ```
 
 #### Comprueba que funciona
 
-Con `React.memo`, la tarjeta no se repintó cuando el padre lo hizo pero sus props no cambiaron; con `useMemo`, el total no se recalculó mientras `items` fue el mismo. La regla: primero mides (React DevTools Profiler), luego memoizas donde de verdad haya re-renders costosos, no por todas partes.
+1. Ejecuta el ejemplo: uno inicial más tres clics.
+2. Explica por qué la función nueva anula a `memo`.
 
-### Tema 2: Testing de componentes · Experto · 40 min
+**Si no ves eso:** este contador es para aprender; en una aplicación usa el Profiler.
+
+### Tema 2: Testing de componentes · Experto · 45 min
 
 #### Explicación
 
-Pruebas un componente **renderizándolo** y afirmando lo que produce, sin navegador real (con jsdom). Con React Testing Library renderizas y buscas por texto o rol como lo haría un usuario. Aquí lo mostramos en su forma más simple: renderizar a HTML y afirmar que contiene lo esperado. Una prueba así atrapa el día que alguien rompa el formato.
+**Vitest** ejecuta las pruebas y **Testing Library** maneja tus componentes como lo haría una persona: por rol, etiqueta y texto.
+
+No pruebes el estado interno ni nombres de funciones. Si refactorizas y la pantalla hace lo mismo, la prueba debe seguir pasando.
+
+Cada prueba es independiente: prepara, actúa y comprueba. Haz fallar una a propósito para saber que detecta errores.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  R["render(<Precio valor={30000}/>)"] --> H["HTML"]
-  H --> A{"¿contiene $30.000?"}
-  A -->|sí| OK["✔ pasa"]
+```animacion
+rx09-pruebas
 ```
 
+**Ejemplo 1 · Dos pruebas y una rotura**
+
+`m09/vitest.config.js`
+
+```js
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+
+// globals: true hace que Testing Library limpie la pantalla entre pruebas
+export default defineConfig({ plugins: [react()], test: { environment: 'jsdom', globals: true, include: ['pruebas/**/*.test.jsx'] } });
+```
+
+`m09/src/Contador.jsx`
+
 ```jsx
-test('Precio formatea el valor en pesos', () => {
-  const html = renderToStaticMarkup(<Precio valor={30000} />);
-  assert.match(html, /\$30\.000/);
+import { useState } from 'react';
+
+export function Contador() {
+  const [n, setN] = useState(0);
+  return (
+    <>
+      <output>{n}</output>
+      <button onClick={() => setN(n + 1)}>Sumar</button>
+    </>
+  );
+}
+```
+
+`m09/pruebas/contador.test.jsx`
+
+```jsx
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Contador } from '../src/Contador.jsx';
+
+test('empieza en cero', () => {
+  render(<Contador />);
+  expect(screen.getByRole('status').textContent).toBe('0');
+});
+
+test('suma uno por clic', async () => {
+  render(<Contador />);
+  await userEvent.setup().click(screen.getByRole('button', { name: 'Sumar' }));
+  expect(screen.getByRole('status').textContent).toBe('1');
 });
 ```
 
+```bash
+npx vitest run 2>&1 | grep -E 'Tests ' | sed 's/^ *//'
+sed -i.bak 's/setN(n + 1)/setN(n + 2)/' src/Contador.jsx
+npx vitest run 2>&1 | grep -E 'Tests |Expected|Received' | sed 's/^ *//'
+mv src/Contador.jsx.bak src/Contador.jsx
+```
+
 ```salida
-ok 1 - Precio formatea el valor en pesos
-# pass 1
-# fail 0
+Tests  2 passed (2)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Expected: "1"
+Received: "2"
+Tests  1 failed | 1 passed (2)
 ```
 
 #### Comprueba que funciona
 
-La prueba renderizó `<Precio valor={30000} />` y confirmó que el HTML contiene `$30.000` (formato de pesos colombianos). Pasó (`# pass 1`). Si alguien rompe el formateo, esta prueba falla y lo avisa, igual que las pruebas del backend: el valor del testing es atrapar las regresiones antes de producción.
+1. Ejecuta el bloque: primero pasan las dos, luego una falla y se restaura el archivo.
+2. Escribe una tercera prueba para tres clics seguidos.
 
-### Tema 3: Proyecto final · Experto · 40 min
+**Si no ves eso:** lanza `npx vitest run` sin filtros para leer el informe completo.
+
+### Tema 3: Proyecto final · Experto · 75 min
 
 #### Explicación
 
-Junta todo en una **tienda**: un catálogo de productos como **componentes** con props (M1); el detalle y el carrito con **estado** (M2); listas con **keys** (M3); los productos traídos del backend con **useEffect** (M4); el carrito como **estado global** en Redux (M5); y las pantallas conectadas con **React Router** y un formulario de checkout controlado (M6).
+La tienda junta el curso: catálogo pedido al servidor (React Query), carrito global (Redux), dos pantallas (Router) y pedido enviado con una mutación.
+
+Requisitos: se ve la carga y el error, el total se calcula, no se puede pedir un carrito vacío y el carrito se vacía solo si el servidor acepta.
+
+Las pruebas simulan `fetch`, así no necesitan servidor y pueden forzar un fallo.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  C["Componentes (M1)"] --> E["Estado (M2-3)"]
-  E --> F["Efectos/API (M4)"]
-  F --> R["Redux (M5)"]
-  R --> RT["Rutas (M6)"]
-  RT --> T["tienda completa"]
+```animacion
+rx09-proyecto
 ```
 
-Cada pieza ya la ejecutaste y verificaste: el componente con props produjo su HTML; el contador pasó de 3 a 5; la lista renderizó con keys y manejó el caso vacío; los pedidos del backend se pintaron; el carrito Redux sumó a 45 000 y volvió a 0; y la ruta `/productos/:id` resolvió `id: "42"`. El proyecto es ensamblar esas piezas en una app con su `package.json` y un `README` que explique la estructura.
+**Paso 1 · Datos y carrito**
+
+`m09/src/api.js`
+
+```js
+export async function pedir(ruta, opciones) {
+  const r = await fetch(ruta, opciones);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+```
+
+`m09/src/carrito.js`
+
+```js
+import { configureStore, createSlice } from '@reduxjs/toolkit';
+
+const carrito = createSlice({
+  name: 'carrito',
+  initialState: [],
+  reducers: {
+    agregado(estado, { payload }) {
+      const linea = estado.find(i => i.id === payload.id);
+      if (linea) linea.unidades += 1;
+      else estado.push({ ...payload, unidades: 1 });
+    },
+    vaciado: () => [],
+  },
+});
+export const { agregado, vaciado } = carrito.actions;
+export const crearStore = () => configureStore({ reducer: { carrito: carrito.reducer } });
+```
+
+**Paso 2 · Las dos pantallas**
+
+`m09/src/Tienda.jsx`
+
+```jsx
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, Route, Routes } from 'react-router';
+import { pedir } from './api.js';
+import { agregado, vaciado } from './carrito.js';
+
+function Catalogo() {
+  const dispatch = useDispatch();
+  const { data, error, isPending } = useQuery({ queryKey: ['productos'], queryFn: () => pedir('/productos.json') });
+  if (isPending) return <p>Cargando…</p>;
+  if (error) return <p role="alert">No se pudo cargar: {error.message}</p>;
+  return (
+    <ul>
+      {data.map(p => (
+        <li key={p.id}>{p.nombre} ${p.precio} <button onClick={() => dispatch(agregado(p))}>Agregar {p.nombre}</button></li>
+      ))}
+    </ul>
+  );
+}
+
+function Carrito() {
+  const items = useSelector(s => s.carrito);
+  const dispatch = useDispatch();
+  const total = items.reduce((t, i) => t + i.precio * i.unidades, 0);
+  const pedido = useMutation({
+    mutationFn: () => pedir('/pedidos', { method: 'POST', body: JSON.stringify(items) }),
+    onSuccess: () => dispatch(vaciado()),
+  });
+  return (
+    <>
+      <p data-testid="total">Total ${total}</p>
+      <button disabled={items.length === 0 || pedido.isPending} onClick={() => pedido.mutate()}>Confirmar pedido</button>
+      {pedido.isSuccess && <p role="status">Pedido recibido</p>}
+      {pedido.error && <p role="alert">No se envió: {pedido.error.message}</p>}
+    </>
+  );
+}
+
+export function Tienda() {
+  return (
+    <>
+      <nav><Link to="/">Catálogo</Link> <Link to="/carrito">Carrito</Link></nav>
+      <Routes>
+        <Route path="/" element={<Catalogo />} />
+        <Route path="/carrito" element={<Carrito />} />
+      </Routes>
+    </>
+  );
+}
+```
+
+`m09/src/App.jsx`
+
+```jsx
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Provider } from 'react-redux';
+import { BrowserRouter } from 'react-router';
+import { crearStore } from './carrito.js';
+import { Tienda } from './Tienda.jsx';
+
+const store = crearStore();
+const consultas = new QueryClient();
+
+export default function App() {
+  return (
+    <Provider store={store}>
+      <QueryClientProvider client={consultas}>
+        <BrowserRouter><Tienda /></BrowserRouter>
+      </QueryClientProvider>
+    </Provider>
+  );
+}
+```
+
+`public/productos.json` es el catálogo que sirve Vite. El envío a `/pedidos` necesita un backend: sin él, la pantalla muestra el error, que también es un requisito.
+
+`m09/public/productos.json`
+
+```json
+[{ "id": "p1", "nombre": "Teclado", "precio": 30 }, { "id": "p2", "nombre": "Mouse", "precio": 20 }]
+```
+
+**Paso 3 · Pruebas de aceptación**
+
+`m09/pruebas/tienda.test.jsx`
+
+```jsx
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Provider } from 'react-redux';
+import { MemoryRouter } from 'react-router';
+import { crearStore } from '../src/carrito.js';
+import { Tienda } from '../src/Tienda.jsx';
+
+const PRODUCTOS = [{ id: 'p1', nombre: 'Teclado', precio: 30 }, { id: 'p2', nombre: 'Mouse', precio: 20 }];
+
+function abrir(estadoPedido) {
+  globalThis.fetch = vi.fn(async ruta => ruta === '/pedidos'
+    ? new Response('{}', { status: estadoPedido })
+    : new Response(JSON.stringify(PRODUCTOS)));
+  render(
+    <Provider store={crearStore()}>
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <MemoryRouter><Tienda /></MemoryRouter>
+      </QueryClientProvider>
+    </Provider>);
+  return userEvent.setup();
+}
+const boton = nombre => screen.getByRole('button', { name: nombre });
+const ir = (usuario, nombre) => usuario.click(screen.getByRole('link', { name: nombre }));
+
+async function llenar(usuario) {
+  await usuario.click(await screen.findByRole('button', { name: 'Agregar Teclado' }));
+  await usuario.click(boton('Agregar Teclado'));
+  await usuario.click(boton('Agregar Mouse'));
+  await ir(usuario, 'Carrito');
+}
+
+test('compra: agrega, confirma y vacía el carrito', async () => {
+  const usuario = abrir(201);
+  await llenar(usuario);
+  expect(screen.getByTestId('total').textContent).toBe('Total $80');
+  await usuario.click(boton('Confirmar pedido'));
+  await screen.findByRole('status');
+  expect(screen.getByTestId('total').textContent).toBe('Total $0');
+});
+
+test('si el servidor falla, conserva el carrito', async () => {
+  const usuario = abrir(500);
+  await llenar(usuario);
+  await usuario.click(boton('Confirmar pedido'));
+  expect((await screen.findByRole('alert')).textContent).toBe('No se envió: HTTP 500');
+  expect(screen.getByTestId('total').textContent).toBe('Total $80');
+});
+
+test('no deja pedir un carrito vacío', async () => {
+  const usuario = abrir(201);
+  await ir(usuario, 'Carrito');
+  expect(boton('Confirmar pedido').disabled).toBe(true);
+});
+```
+
+```bash
+npx vitest run pruebas/tienda --reporter=verbose 2>&1 | grep -E '✓|✗|×|Tests ' | sed -E 's/ +[0-9]+ ?ms$//; s/^ *//'
+npm run -s build > /dev/null && echo "compila"
+```
+
+```salida
+✓ pruebas/tienda.test.jsx > compra: agrega, confirma y vacía el carrito
+✓ pruebas/tienda.test.jsx > si el servidor falla, conserva el carrito
+✓ pruebas/tienda.test.jsx > no deja pedir un carrito vacío
+Tests  3 passed (3)
+compila
+```
 
 #### Comprueba que funciona
 
-Tu tienda está completa cuando: los componentes renderizan lo esperado, el estado se actualiza de forma inmutable y repinta, el carrito global suma y vacía bien, las rutas resuelven sus parámetros y al menos un componente tiene su prueba en verde. Con eso dominas React de cero a experto: componentes, estado, efectos, estado global, rutas y testing.
+1. Ejecuta el bloque: tres pruebas en verde y la compilación.
+2. **Rompe y comprueba · 3 min:** mueve `dispatch(vaciado())` a `onSettled`. La prueba del servidor caído falla: el carrito se perdió.
+3. Entrega tu versión con una mejora y su prueba: quitar una unidad o recordar el carrito con `localStorage`.
 
-## Qué sigue
-
-Terminaste **React de cero a experto**. Combínalo con el backend de los cursos de Node o Spring y tendrás una app web completa, de la base de datos a la pantalla; o compáralo con lo que ya sabes de Angular para elegir con criterio en cada proyecto.
+**Si no ves eso:** ejecuta `npx vitest run` sin filtros para leer el detalle.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: re7-memo
-pregunta: React.memo en un componente evita que se repinte cuando...
-opciones:
-- Nunca lo evita
-- [x] Sus props no cambiaron, aunque el padre se haya repintado
-- Cambia su estado interno
-- Se monta por primera vez
-pista: Compara las props.
-paso: Por defecto un hijo se repinta si el padre lo hace.
-paso: Con memo, si sus props son iguales, no se repinta.
+id: rx9-memo
+pregunta: ¿Sirve memo si en cada render pasas una función nueva como prop? Responde sí o no.
+texto: no
+paso: La prop cambia de referencia.
+paso: Respuesta: no.
 ```
 
 ```practica
-id: re7-proyecto
-pregunta: En la tienda final, el carrito compartido por varias pantallas se maneja con...
+id: rx9-prueba
+pregunta: ¿Qué debe comprobar una prueba de componente?
 opciones:
-- useState en cada pantalla
-- [x] Estado global con Redux Toolkit
-- Variables globales
-- La URL
-pista: Estado compartido entre componentes lejanos.
-paso: useState local no se comparte entre pantallas.
-paso: El carrito global vive en el store de Redux.
+- Lo que el usuario ve y puede hacer *
+- El nombre de las variables internas
+- El número de líneas
+explicacion: Así sobrevive a los cambios internos.
+paso: El usuario no ve el estado interno.
+paso: Ve texto, roles y botones.
 ```
+
+## Qué sigue
+
+Terminaste React. Mantén las pruebas en verde mientras amplías la tienda, y vuelve a [el inicio del curso](/curso/react/0) cuando necesites repasar.
+
+**Para ir más allá:** [Aprende React](https://react.dev/learn) · [Vitest](https://vitest.dev/) · [Testing Library](https://testing-library.com/docs/react-testing-library/intro/)

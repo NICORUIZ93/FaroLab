@@ -1,17 +1,107 @@
 # Módulo 5: Estado global con Redux Toolkit
 
+**Objetivo:** compartir estado entre componentes lejanos con **un solo almacén** y cambios que se pueden probar.
+
 **Vienes de:** [Módulo 4: Efectos y datos de la API](/curso/react/4).
 
 **Sigues con:** [Módulo 6: Enrutamiento y formularios](/curso/react/6).
 
-`useState` sirve para el estado de **un** componente. Pero el carrito, el usuario logueado o el tema lo comparten **muchas** pantallas, y pasarlo por props de padre a hijo a nieto se vuelve insostenible. **Redux Toolkit** centraliza ese estado en un **store** único al que cualquier componente accede.
+## Punto de partida
 
-**Necesitas:** entender el estado inmutable del [Módulo 2](/curso/react/2).
+```bash
+mkdir -p ~/labs/react/aurora/m05 && cd ~/labs/react/aurora/m05
+```
 
-**Al terminar podrás:**
-- Crear un store con un slice.
-- Definir acciones y reducers.
-- Leer y despachar acciones desde cualquier componente.
+Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`m05/package.json`
+
+```json
+{
+  "name": "tienda-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@reduxjs/toolkit": "2.17.0",
+    "react-redux": "9.3.3"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "tsx": "4.23.16",
+    "jsdom": "31.3.0",
+    "global-jsdom": "31.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/user-event": "14.6.15"
+  }
+}
+```
+
+`m05/vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({ plugins: [react()] });
+```
+
+`m05/tsconfig.json`
+
+```json
+{
+  "compilerOptions": { "jsx": "react-jsx", "allowJs": true },
+  "include": ["src", "probar"]
+}
+```
+
+`m05/index.html`
+
+```html
+<!doctype html>
+<html lang="es">
+  <head><meta charset="UTF-8" /><title>Tienda Aurora</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+`m05/src/main.jsx`
+
+```jsx
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(<App />);
+```
+
+Los archivos de `probar/` montan tus componentes en un navegador simulado (**jsdom**) e imprimen lo que se ve. Así compruebas sin mirar a ojo. `tsx` los ejecuta con Node y `tsconfig.json` le dice cómo leer JSX.
+
+`m05/probar/entorno.js`
+
+```js
+import 'global-jsdom/register';          // crea window y document
+// Testing Library busca sus ajustes en self: debe ser el mismo objeto global
+Object.defineProperty(globalThis, 'self', { value: globalThis, configurable: true });
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+```
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1 && echo "dependencias instaladas"
+```
+
+```salida
+dependencias instaladas
+```
 
 ## Aprende construyendo
 
@@ -19,129 +109,229 @@
 
 #### Explicación
 
-El **store** guarda todo el estado global. Lo divides en **slices**, uno por dominio (carrito, usuario). Un slice declara su estado inicial y sus **reducers** (cómo cambia ante cada acción). Redux Toolkit usa Immer por dentro: dentro de un reducer **puedes** escribir `state.items.push(x)` y Immer lo convierte en una actualización inmutable, sin romper la regla del Módulo 2.
+Cuando muchas partes lejanas usan el mismo dato, pasarlo por props nivel a nivel cansa. **Redux** lo guarda en un **store** central.
+
+Un **slice** es un trozo del store: su nombre, su estado inicial y sus **reducers**, funciones que dicen cómo cambia.
+
+`configureStore` junta los slices. Lo que usa un solo componente sigue siendo `useState`.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  SL["createSlice(carrito)"] --> ST["configureStore"]
-  ST --> C["componentes leen y despachan"]
+```animacion
+rx05-store
 ```
 
+**Ejemplo 1 · El primer slice**
+
+`m05/src/carrito.js`
+
 ```js
+import { configureStore, createSlice } from '@reduxjs/toolkit';
+
 const carrito = createSlice({
   name: 'carrito',
-  initialState: { items: [], total: 0 },
+  initialState: { items: [] },
   reducers: {
-    agregar: (s, a) => { s.items.push(a.payload); s.total += a.payload.precio; },
-    vaciar:  (s) => { s.items = []; s.total = 0; },
+    agregado(estado, accion) {
+      const linea = estado.items.find(i => i.id === accion.payload.id);
+      if (linea) linea.unidades += 1;                            // parece mutar: ver tema 2
+      else estado.items.push({ ...accion.payload, unidades: 1 });
+    },
+    vaciado(estado) { estado.items = []; },
   },
 });
-const store = configureStore({ reducer: carrito.reducer });
+
+export const { agregado, vaciado } = carrito.actions;
+export const total = s => s.carrito.items.reduce((t, i) => t + i.precio * i.unidades, 0);   // selector
+export const crearStore = () => configureStore({ reducer: { carrito: carrito.reducer } });
 ```
 
-```salida
-store creado con estado inicial {"items":[],"total":0}
-```
-
-#### Comprueba que funciona
-
-El store arrancó con el carrito vacío. El slice define en un solo sitio la forma del estado y las maneras de cambiarlo; `configureStore` lo monta con buenas prácticas de fábrica (Redux DevTools, comprobaciones de inmutabilidad). Toda la app leerá y cambiará el carrito a través de él.
-
-### Tema 2: Acciones y reducers · Integración · 40 min
-
-#### Explicación
-
-No cambias el store a mano: **despachas** una acción (`store.dispatch(agregar(producto))`) y el reducer correspondiente produce el nuevo estado. Cada cambio es una acción con nombre, así que puedes rastrear la historia completa de lo que pasó (Redux DevTools muestra cada acción). Es la misma inmutabilidad del Módulo 2, pero centralizada y auditable.
-
-#### Ejemplos
-
-```mermaid
-flowchart LR
-  D["dispatch(agregar(Pro))"] --> R["reducer agregar"]
-  R --> S["nuevo estado: items + total"]
-  V["dispatch(vaciar())"] --> R2["reducer vaciar"]
-```
-
-```js
-store.dispatch(carrito.actions.agregar({ nombre: 'Pro', precio: 30000 }));
-store.dispatch(carrito.actions.agregar({ nombre: 'Soporte', precio: 15000 }));
-// ...luego
-store.dispatch(carrito.actions.vaciar());
-```
-
-```salida
-M5 tras agregar 2: {"items":[{"nombre":"Pro","precio":30000},{"nombre":"Soporte","precio":15000}],"total":45000}
-M5 tras vaciar:    {"items":[],"total":0}
-```
-
-#### Comprueba que funciona
-
-Tras despachar `agregar` dos veces, el total subió a `45000`; tras `vaciar`, volvió a `0` con la lista vacía. El estado solo cambió a través de acciones, nunca a mano: por eso cada cambio queda registrado y es reproducible, lo que hace el estado global predecible en una app grande.
-
-### Tema 3: Leer y despachar desde componentes · Integración · 40 min
-
-#### Explicación
-
-En los componentes usas dos hooks de `react-redux`: `useSelector` lee una parte del estado (`const total = useSelector(s => s.total)`) y repinta cuando esa parte cambia; `useDispatch` da la función para despachar acciones. Así un botón "Agregar" en una pantalla y el contador del carrito en otra comparten el mismo estado sin pasarse props.
-
-#### Ejemplos
-
-```mermaid
-flowchart LR
-  B["botón: dispatch(agregar)"] --> ST["store"]
-  ST --> H["header: useSelector(total)"]
-  H --> UI["ambos ven el mismo total"]
-```
+`m05/probar/store.jsx`
 
 ```jsx
-function Header() {
-  const total = useSelector(s => s.total);
-  return <span>Carrito: ${total}</span>;
-}
-function BotonAgregar({ p }) {
-  const dispatch = useDispatch();
-  return <button onClick={() => dispatch(agregar(p))}>Agregar</button>;
-}
+import { crearStore } from '../src/carrito.js';
+
+console.log('inicio:', JSON.stringify(crearStore().getState()));
+```
+
+```bash
+npx tsx probar/store.jsx
 ```
 
 ```salida
-tras agregar Pro (30000): el Header muestra "Carrito: $30000" sin props entre ambos
+inicio: {"carrito":{"items":[]}}
 ```
 
 #### Comprueba que funciona
 
-El botón de una pantalla y el header de otra comparten el total sin pasarse datos por props: `useSelector` repinta el header cuando el store cambia. Esa comunicación sin "prop drilling" es la razón de ser del estado global; para estado que no se comparte, sigues usando `useState`.
+1. Ejecuta el ejemplo.
+2. Di qué datos de tu aplicación son globales y cuáles de un solo componente.
 
-## Qué sigue
+**Si no ves eso:** la clave `carrito` del estado viene de `reducer: { carrito: ... }`.
 
-En el **Módulo 6** haces una app de **varias pantallas** con React Router (rutas y parámetros de URL) y manejas **formularios** controlados.
+### Tema 2: Acciones y reducers · Integración · 45 min
+
+#### Explicación
+
+No se cambia el store directamente: se **despacha una acción**, un objeto con `type` y `payload`. El reducer calcula el estado nuevo.
+
+El estado sigue siendo inmutable. Dentro de `createSlice` puedes **escribir como si mutaras** porque la librería Immer crea una copia. Fuera del reducer, no.
+
+Un **selector** lee o calcula desde el estado. El total no se guarda: se calcula.
+
+#### Ejemplos
+
+```animacion
+rx05-acciones
+```
+
+**Ejemplo 1 · Probar el reducer sin pantalla**
+
+`m05/probar/acciones.jsx`
+
+```jsx
+import { crearStore, agregado, vaciado, total } from '../src/carrito.js';
+
+const teclado = { id: 'p1', nombre: 'Teclado', precio: 30 };
+const store = crearStore();
+console.log(agregado(teclado).type);
+store.dispatch(agregado(teclado));
+const antes = store.getState();
+store.dispatch(agregado(teclado));
+console.log('unidades:', store.getState().carrito.items[0].unidades, '| total:', total(store.getState()));
+console.log('antes sigue con', antes.carrito.items[0].unidades, '| es otro objeto:', antes !== store.getState());
+try {
+  antes.carrito.items.push(teclado);
+} catch (e) {
+  console.log('mutar fuera:', e.constructor.name);
+}
+store.dispatch(vaciado());
+console.log('vaciado:', total(store.getState()));
+```
+
+```bash
+npx tsx probar/acciones.jsx
+```
+
+```salida
+carrito/agregado
+unidades: 2 | total: 60
+antes sigue con 1 | es otro objeto: true
+mutar fuera: TypeError
+vaciado: 0
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo: mutar fuera del reducer lanza `TypeError`, porque el estado está congelado.
+2. Añade una acción `quitado(id)` con `filter`.
+
+**Si no ves eso:** cada prueba usa `crearStore()` para empezar limpia.
+
+### Tema 3: Leer y despachar desde componentes · Integración · 45 min
+
+#### Explicación
+
+`<Provider store={store}>` pone el store al alcance de todo el árbol.
+
+`useSelector` lee y **vuelve a pintar** solo cuando lo leído cambia. `useDispatch` entrega la función para despachar.
+
+Dos componentes sin relación ven el mismo dato sin pasar props.
+
+#### Ejemplos
+
+```animacion
+rx05-componentes
+```
+
+**Ejemplo 1 · Botón y resumen separados**
+
+`m05/src/App.jsx`
+
+```jsx
+import { Provider, useDispatch, useSelector } from 'react-redux';
+import { agregado, vaciado, total, crearStore } from './carrito.js';
+
+const store = crearStore();
+
+function Producto() {
+  const dispatch = useDispatch();
+  return <button onClick={() => dispatch(agregado({ id: 'p1', nombre: 'Teclado', precio: 30 }))}>Agregar teclado</button>;
+}
+
+function Resumen() {
+  const valor = useSelector(total);
+  const dispatch = useDispatch();
+  return <><p>Total ${valor}</p><button onClick={() => dispatch(vaciado())}>Vaciar</button></>;
+}
+
+export default function App() {
+  return <Provider store={store}><Producto /><Resumen /></Provider>;
+}
+```
+
+`m05/probar/tienda.jsx`
+
+```jsx
+import './entorno.js';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import App from '../src/App.jsx';
+
+const { container } = render(<App />);
+const usuario = userEvent.setup();
+const resumen = () => container.querySelector('p').textContent;
+const boton = nombre => screen.getByRole('button', { name: nombre });
+
+console.log('antes:', resumen());
+await usuario.click(boton('Agregar teclado'));
+await usuario.click(boton('Agregar teclado'));
+console.log('tras 2 clics:', resumen());
+await usuario.click(boton('Vaciar'));
+console.log('tras vaciar:', resumen());
+```
+
+```bash
+npx tsx probar/tienda.jsx
+npm run -s build > /dev/null && echo "compila"
+```
+
+```salida
+antes: Total $0
+tras 2 clics: Total $60
+tras vaciar: Total $0
+compila
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo y después `npm run dev`.
+2. **Rompe y comprueba · 2 min:** quita el `Provider`. El error dice que falta el contexto de react-redux.
+
+**Si no ves eso:** el store se crea fuera de `App` para que no se reinicie en cada render.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: re5-store
-pregunta: ¿Cuándo conviene estado GLOBAL (Redux) en vez de useState local?
+id: rx5-mutar
+pregunta: ¿Dónde puedes escribir estado.items.push(x) con Redux Toolkit?
 opciones:
-- Siempre
-- [x] Cuando muchos componentes lejanos comparten el mismo estado (carrito, usuario)
-- Para el estado de un solo componente
-- Nunca
-pista: Global solo si de verdad se comparte.
-paso: useState sirve para el estado propio de un componente.
-paso: Redux evita pasar props por muchos niveles cuando el estado es compartido.
+- Solo dentro de un reducer de createSlice *
+- En cualquier componente
+- En un selector
+explicacion: Ahí Immer crea la copia.
+paso: Immer envuelve los reducers.
+paso: Fuera el estado está congelado.
 ```
 
 ```practica
-id: re5-nomutar
-pregunta: En un reducer de Redux Toolkit, el estado se cambia...
-opciones:
-- Reasignando variables globales
-- [x] Describiendo el cambio (Immer permite escribir como si mutaras, pero produce un estado nuevo)
-- Con document.getElementById
-- Sin reducers
-pista: Nunca se muta el estado anterior de verdad.
-paso: Redux exige inmutabilidad para detectar cambios.
-paso: Toolkit usa Immer: escribes "mutando" y genera un estado nuevo.
+id: rx5-total
+pregunta: ¿Conviene guardar en el store el total del carrito? Responde sí o no.
+texto: no
+paso: Se puede calcular con un selector.
+paso: Respuesta: no, se desincronizaría.
 ```
+
+## Qué sigue
+
+En el [módulo 6](/curso/react/6) la tienda tiene varias pantallas.

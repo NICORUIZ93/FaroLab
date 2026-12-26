@@ -6,15 +6,26 @@
    "id": "0",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 2,
    "topics": [
     {
-     "title": "Orientación: React y el modelo de componentes",
+     "title": "Tu primer proyecto",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 1,
-      "fragment": "tema-1-orientacion-react-y-el-modelo-de-componentes"
+      "fragment": "tema-1-tu-primer-proyecto"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La interfaz es una función de los datos",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 2,
+      "fragment": "tema-2-la-interfaz-es-una-funcion-de-los-datos"
      },
      "sources": [],
      "courseSources": []

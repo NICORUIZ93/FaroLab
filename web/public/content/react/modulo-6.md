@@ -1,139 +1,388 @@
 # Módulo 6: Enrutamiento y formularios
 
+**Objetivo:** varias pantallas con su dirección propia, y formularios que validan antes de enviar.
+
 **Vienes de:** [Módulo 5: Estado global con Redux Toolkit](/curso/react/5).
 
 **Sigues con:** [Módulo 7: Context API y hooks propios](/curso/react/7).
 
-Una app tiene **varias pantallas**: catálogo, detalle de producto, carrito. Como React no trae enrutador, usas **React Router** para mapear URLs a componentes y leer parámetros de la URL. Y para capturar datos del usuario, manejas **formularios controlados**.
+## Punto de partida
 
-**Necesitas:** componentes y estado de los módulos anteriores.
+```bash
+mkdir -p ~/labs/react/aurora/m06 && cd ~/labs/react/aurora/m06
+```
 
-**Al terminar podrás:**
-- Definir rutas con React Router.
-- Leer parámetros de la URL.
-- Manejar un formulario controlado.
+Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`m06/package.json`
+
+```json
+{
+  "name": "tienda-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.5"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "tsx": "4.23.16",
+    "jsdom": "31.3.0",
+    "global-jsdom": "31.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/user-event": "14.6.15"
+  }
+}
+```
+
+`m06/vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({ plugins: [react()] });
+```
+
+`m06/tsconfig.json`
+
+```json
+{
+  "compilerOptions": { "jsx": "react-jsx", "allowJs": true },
+  "include": ["src", "probar"]
+}
+```
+
+`m06/index.html`
+
+```html
+<!doctype html>
+<html lang="es">
+  <head><meta charset="UTF-8" /><title>Tienda Aurora</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+`m06/src/main.jsx`
+
+```jsx
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(<App />);
+```
+
+Los archivos de `probar/` montan tus componentes en un navegador simulado (**jsdom**) e imprimen lo que se ve. Así compruebas sin mirar a ojo. `tsx` los ejecuta con Node y `tsconfig.json` le dice cómo leer JSX.
+
+`m06/probar/entorno.js`
+
+```js
+import 'global-jsdom/register';          // crea window y document
+// Testing Library busca sus ajustes en self: debe ser el mismo objeto global
+Object.defineProperty(globalThis, 'self', { value: globalThis, configurable: true });
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+```
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1 && echo "dependencias instaladas"
+```
+
+```salida
+dependencias instaladas
+```
 
 ## Aprende construyendo
 
-### Tema 1: React Router · Integración · 30 min
+### Tema 1: React Router · Integración · 40 min
 
 #### Explicación
 
-React Router mapea cada URL a un componente. Envuelves la app en `<BrowserRouter>` y declaras las rutas con `<Routes>` y `<Route path="..." element={<Componente/>} />`. Para navegar sin recargar la página usas `<Link to="/carrito">`, que cambia la URL y pinta el componente de esa ruta. Es lo que convierte una sola página en una app de varias pantallas (una SPA).
+En una **SPA** la página no se recarga: el código cambia lo que se ve según la dirección.
+
+`BrowserRouter` observa la URL, `Routes` elige la `Route` que coincide y `Link` navega sin recargar. `path="*"` recoge lo desconocido.
+
+Al publicar, el servidor debe devolver `index.html` para cualquier ruta, o recargar `/productos` dará 404.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  U["URL /productos/42"] --> R["<Routes>"]
-  R --> C["<Route path='/productos/:id'>"]
-  C --> D["<Detalle/>"]
+```animacion
+rx06-rutas
 ```
+
+**Ejemplo 1 · Tres pantallas**
+
+`m06/src/Rutas.jsx`
 
 ```jsx
-<BrowserRouter>
-  <Routes>
-    <Route path="/" element={<Catalogo />} />
-    <Route path="/productos/:id" element={<Detalle />} />
-    <Route path="/carrito" element={<Carrito />} />
-  </Routes>
-</BrowserRouter>
+import { Routes, Route, Link } from 'react-router';
+
+const Inicio = () => <h1>Inicio</h1>;
+const Productos = () => <h1>Catálogo</h1>;
+
+export function Rutas() {
+  return (
+    <>
+      <nav><Link to="/">Inicio</Link> <Link to="/productos">Productos</Link></nav>
+      <Routes>
+        <Route path="/" element={<Inicio />} />
+        <Route path="/productos" element={<Productos />} />
+        <Route path="*" element={<h1>No existe</h1>} />
+      </Routes>
+    </>
+  );
+}
 ```
 
-```salida
-/ -> Catalogo    /productos/42 -> Detalle    /carrito -> Carrito
-```
+En las pruebas se usa `MemoryRouter`, que guarda la dirección en memoria.
 
-#### Comprueba que funciona
-
-Cada URL pinta su componente sin recargar la página: React Router intercepta la navegación y cambia solo lo que corresponde. El `:id` en `/productos/:id` es un **parámetro**: coincide con cualquier valor en esa posición, que leerás en el siguiente tema.
-
-### Tema 2: Parámetros de ruta · Integración · 30 min
-
-#### Explicación
-
-Una ruta como `/productos/:id` captura la parte variable de la URL. React Router la resuelve y te la da con el hook `useParams()`: en `/productos/42`, `useParams().id` es `'42'`. Con ese id, el componente de detalle pide ese producto al backend (con el `useEffect` del Módulo 4). Si la URL no coincide con ninguna ruta, no hay match.
-
-#### Ejemplos
-
-```mermaid
-flowchart LR
-  P["patrón /productos/:id"] --> M["matchPath contra /productos/42"]
-  M --> R["params: { id: '42' }"]
-```
-
-```js
-matchPath('/productos/:id', '/productos/42');  // -> { params: { id: '42' } }
-matchPath('/productos/:id', '/carrito');       // -> null (no coincide)
-```
-
-```salida
-M6 match /productos/:id con /productos/42 -> {"id":"42"}
-M6 match con /carrito -> null
-```
-
-#### Comprueba que funciona
-
-El patrón `/productos/:id` extrajo `id: "42"` de la URL `/productos/42`, y con `/carrito` devolvió `null` porque no coincide. En un componente usarías `useParams()` en vez de `matchPath`, pero la resolución es la misma: la URL lleva el dato (el id) que el componente necesita para cargar su contenido.
-
-### Tema 3: Formularios controlados · Integración · 30 min
-
-#### Explicación
-
-En un formulario **controlado**, el valor del input lo manda el estado de React, no el DOM: `value={texto}` lo fija y `onChange={e => setTexto(e.target.value)}` lo actualiza en cada tecla. Así el estado siempre refleja lo que ve el usuario, y puedes validar, deshabilitar el botón o transformar el texto en vivo. Es el patrón de formularios de React.
-
-#### Ejemplos
-
-```mermaid
-flowchart LR
-  I["input value={texto}"] --> C["onChange -> setTexto"]
-  C --> S["estado = lo que se ve"]
-  S --> I
-```
+`m06/probar/rutas.jsx`
 
 ```jsx
-const [email, setEmail] = useState('');
-<input value={email} onChange={e => setEmail(e.target.value)} />
-<button disabled={!email.includes('@')}>Enviar</button>
+import './entorno.js';
+import { render, screen, cleanup } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
+import { Rutas } from '../src/Rutas.jsx';
+
+const abrir = url => render(<MemoryRouter initialEntries={[url]}><Rutas /></MemoryRouter>);
+const titulo = () => screen.getByRole('heading').textContent;
+
+for (const url of ['/', '/productos', '/nada']) { abrir(url); console.log(url, '->', titulo()); cleanup(); }
+abrir('/');
+await userEvent.setup().click(screen.getByRole('link', { name: 'Productos' }));
+console.log('clic en Productos ->', titulo());
+```
+
+```bash
+npx tsx probar/rutas.jsx
 ```
 
 ```salida
-email "ana" -> botón deshabilitado; email "ana@x.com" -> botón habilitado
+/ -> Inicio
+/productos -> Catálogo
+/nada -> No existe
+clic en Productos -> Catálogo
 ```
-
-![Captura real (tema 3): el formulario controlado — con «ana» el botón Enviar sale deshabilitado; con «ana@x.com» sale habilitado.](./figures/m06-tema3.png)
-
-El botón se habilita solo cuando el email es válido: el estado controla tanto el input como el botón.
 
 #### Comprueba que funciona
 
-El input y el estado van siempre sincronizados: el botón se habilita solo cuando el email contiene `@`, porque la validación lee el estado en cada render. Controlar el formulario desde el estado es lo que te deja validar en vivo y reaccionar a lo que el usuario escribe, tecla a tecla.
+1. Ejecuta el ejemplo.
+2. Cambia `Link` por `<a href>` en el navegador: la página entera se recarga y se pierde el estado.
 
-## Qué sigue
+**Si no ves eso:** sin un router alrededor, `Link` lanza un error.
 
-En el **Módulo 7** cierras el curso: optimizas re-renders, pruebas un componente y armas la **tienda completa** juntando todo lo aprendido.
+### Tema 2: Parámetros de ruta · Integración · 35 min
+
+#### Explicación
+
+`/productos/:id` declara un hueco. `useParams` entrega su valor, **siempre como texto**.
+
+El usuario puede escribir cualquier cosa en la barra: si no hay nada con ese id, muestra un mensaje.
+
+`useSearchParams` lee lo que va tras `?`, útil para filtros que deben poder compartirse.
+
+#### Ejemplos
+
+```animacion
+rx06-params
+```
+
+**Ejemplo 1 · Detalle de un producto**
+
+`m06/src/Detalle.jsx`
+
+```jsx
+import { useParams } from 'react-router';
+
+const PRODUCTOS = { 42: 'Teclado', 43: 'Mouse' };
+
+export function Detalle() {
+  const { id } = useParams();
+  const nombre = PRODUCTOS[id];
+  if (!nombre) return <p>No existe el producto {id}</p>;
+  return <p>{nombre} ({typeof id})</p>;
+}
+```
+
+`m06/probar/detalle.jsx`
+
+```jsx
+import './entorno.js';
+import { render, cleanup } from '@testing-library/react';
+import { MemoryRouter, Routes, Route } from 'react-router';
+import { Detalle } from '../src/Detalle.jsx';
+
+for (const url of ['/productos/42', '/productos/99']) {
+  const { container } = render(
+    <MemoryRouter initialEntries={[url]}>
+      <Routes><Route path="/productos/:id" element={<Detalle />} /></Routes>
+    </MemoryRouter>);
+  console.log(url, '->', container.textContent);
+  cleanup();
+}
+```
+
+```bash
+npx tsx probar/detalle.jsx
+```
+
+```salida
+/productos/42 -> Teclado (string)
+/productos/99 -> No existe el producto 99
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo.
+2. Agrega el producto 44 y pruébalo.
+
+**Si no ves eso:** el nombre tras `:` debe ser igual al que sacas de `useParams`.
+
+### Tema 3: Formularios controlados · Experto · 45 min
+
+#### Explicación
+
+En un campo **controlado**, su `value` viene del estado y `onChange` lo actualiza. El estado manda.
+
+Los errores se **calculan** a partir de los valores; no se guardan aparte.
+
+Muéstralos tras el primer intento de envío y enlázalos con `aria-describedby` para lectores de pantalla.
+
+La validación del navegador se puede saltar: el **servidor** valida siempre.
+
+#### Ejemplos
+
+```animacion
+rx06-formulario
+```
+
+**Ejemplo 1 · Un pedido**
+
+`m06/src/Pedido.jsx`
+
+```jsx
+import { useState } from 'react';
+
+function validar({ nombre, unidades }) {
+  const errores = {};
+  if (!nombre.trim()) errores.nombre = 'Escribe tu nombre';
+  if (!(Number(unidades) >= 1)) errores.unidades = 'Mínimo 1 unidad';
+  return errores;
+}
+
+export function Pedido({ alEnviar }) {
+  const [valores, setValores] = useState({ nombre: '', unidades: '0' });
+  const [intentado, setIntentado] = useState(false);
+  const errores = validar(valores);
+  const campo = (nombre, etiqueta, tipo = 'text') => (
+    <label>
+      {etiqueta}
+      <input type={tipo} value={valores[nombre]} aria-describedby={`error-${nombre}`}
+             onChange={e => setValores(v => ({ ...v, [nombre]: e.target.value }))} />
+      <span id={`error-${nombre}`} className="error">{intentado && errores[nombre]}</span>
+    </label>
+  );
+  function enviar(e) {
+    e.preventDefault();
+    setIntentado(true);
+    if (Object.keys(errores).length === 0) alEnviar({ ...valores, unidades: Number(valores.unidades) });
+  }
+  return (
+    <form onSubmit={enviar} noValidate>
+      {campo('nombre', 'Nombre')}
+      {campo('unidades', 'Unidades', 'number')}
+      <button>Pedir</button>
+    </form>
+  );
+}
+```
+
+`m06/src/App.jsx`
+
+```jsx
+import { BrowserRouter } from 'react-router';
+import { Rutas } from './Rutas.jsx';
+import { Pedido } from './Pedido.jsx';
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Rutas />
+      <Pedido alEnviar={pedido => console.log(pedido)} />
+    </BrowserRouter>
+  );
+}
+```
+
+`m06/probar/formulario.jsx`
+
+```jsx
+import './entorno.js';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Pedido } from '../src/Pedido.jsx';
+
+const { container } = render(<Pedido alEnviar={p => console.log('enviado:', JSON.stringify(p))} />);
+const usuario = userEvent.setup();
+await usuario.click(screen.getByRole('button'));
+console.log('vacío:', [...container.querySelectorAll('.error')].map(e => e.textContent).join(' | '));
+await usuario.type(screen.getByRole('textbox'), 'Ana');
+await usuario.clear(screen.getByRole('spinbutton'));
+await usuario.type(screen.getByRole('spinbutton'), '3');
+await usuario.click(screen.getByRole('button'));
+```
+
+```bash
+npx tsx probar/formulario.jsx
+npm run -s build > /dev/null && echo "compila"
+```
+
+```salida
+vacío: Escribe tu nombre | Mínimo 1 unidad
+enviado: {"nombre":"Ana","unidades":3}
+compila
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo y luego `npm run dev`; el pedido sale en la consola del navegador.
+2. **Rompe y comprueba · 2 min:** quita el `onChange`. Ya no se puede escribir en el campo.
+
+**Si no ves eso:** un `input type="number"` entrega texto; por eso se usa `Number`.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: re6-router
-pregunta: ¿Qué librería añade rutas y navegación a una app React?
-texto: React Router
-texto: react-router
-pista: React no trae router de fábrica.
-paso: React es solo UI, sin enrutador propio.
-paso: React Router mapea URLs a componentes.
+id: rx6-param
+pregunta: ¿De qué tipo es el id que devuelve useParams?
+texto: string
+paso: Viene de la URL.
+paso: Todo en la URL es texto.
 ```
 
 ```practica
-id: re6-controlado
-pregunta: En un formulario controlado, el valor del input lo manda...
+id: rx6-controlado
+pregunta: ¿Qué es un campo controlado?
 opciones:
-- El DOM por su cuenta
-- [x] El estado de React (value + onChange)
-- El servidor
-- La URL
-pista: El estado es la fuente de verdad del campo.
-paso: value fija el valor desde el estado.
-paso: onChange actualiza el estado en cada tecla, manteniéndolos sincronizados.
+- Su valor viene del estado y onChange lo actualiza *
+- Uno que el navegador valida solo
+- Uno de solo lectura
+explicacion: El estado es la fuente del valor.
+paso: value sale del estado.
+paso: onChange guarda cada tecla.
 ```
+
+## Qué sigue
+
+En el [módulo 7](/curso/react/7) compartes valores sin Redux y reutilizas lógica.

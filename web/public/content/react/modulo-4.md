@@ -1,17 +1,105 @@
 # Módulo 4: Efectos y datos de la API
 
+**Objetivo:** sincronizar un componente con algo de fuera (título, temporizador, servidor) y manejar carga, error y respuestas tardías.
+
 **Vienes de:** [Módulo 3: Listas, condicionales y keys](/curso/react/3).
 
 **Sigues con:** [Módulo 5: Estado global con Redux Toolkit](/curso/react/5).
 
-Una app real muestra datos del **backend**. Traerlos es un **efecto secundario** (algo que pasa fuera del render), y para eso está el hook `useEffect`. Aquí cargas los pedidos de la API, guardas la respuesta en el estado y manejas los tres momentos: cargando, error y datos.
+## Punto de partida
 
-**Necesitas:** estado (Módulo 2) y un backend que sirva pedidos (los cursos de Node o Spring).
+```bash
+mkdir -p ~/labs/react/aurora/m04 && cd ~/labs/react/aurora/m04
+```
 
-**Al terminar podrás:**
-- Ejecutar efectos con `useEffect`.
-- Consumir una API con `fetch` y guardar la respuesta en estado.
-- Manejar los estados de carga y error.
+Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`m04/package.json`
+
+```json
+{
+  "name": "tienda-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "tsx": "4.23.16",
+    "jsdom": "31.3.0",
+    "global-jsdom": "31.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/user-event": "14.6.15"
+  }
+}
+```
+
+`m04/vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({ plugins: [react()] });
+```
+
+`m04/tsconfig.json`
+
+```json
+{
+  "compilerOptions": { "jsx": "react-jsx", "allowJs": true },
+  "include": ["src", "probar"]
+}
+```
+
+`m04/index.html`
+
+```html
+<!doctype html>
+<html lang="es">
+  <head><meta charset="UTF-8" /><title>Tienda Aurora</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+`m04/src/main.jsx`
+
+```jsx
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(<App />);
+```
+
+Los archivos de `probar/` montan tus componentes en un navegador simulado (**jsdom**) e imprimen lo que se ve. Así compruebas sin mirar a ojo. `tsx` los ejecuta con Node y `tsconfig.json` le dice cómo leer JSX.
+
+`m04/probar/entorno.js`
+
+```js
+import 'global-jsdom/register';          // crea window y document
+// Testing Library busca sus ajustes en self: debe ser el mismo objeto global
+Object.defineProperty(globalThis, 'self', { value: globalThis, configurable: true });
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+```
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1 && echo "dependencias instaladas"
+```
+
+```salida
+dependencias instaladas
+```
 
 ## Aprende construyendo
 
@@ -19,122 +107,269 @@ Una app real muestra datos del **backend**. Traerlos es un **efecto secundario**
 
 #### Explicación
 
-El cuerpo de un componente debe ser puro: solo calcular el JSX. Cualquier **efecto** —pedir datos, suscribirse, un temporizador— va dentro de `useEffect(fn, deps)`, que React ejecuta **después** del render. El arreglo de dependencias `deps` controla cuándo se repite: `[]` lo ejecuta una sola vez (al montar), `[id]` lo repite cuando `id` cambia. Sin ese control, un `fetch` en el cuerpo se dispararía en cada render, en bucle.
+Pintar debe ser **puro**: mismos datos, mismo resultado, sin tocar nada de fuera. Lo externo va en un **efecto**, que corre **después** de pintar.
+
+El arreglo de dependencias dice cuándo repetirlo: `[x]` cuando cambie `x`, `[]` solo al montar. Sin arreglo, tras cada render.
+
+La función que devuelve el efecto **limpia** antes de repetirlo y al desmontar: cancela temporizadores y suscripciones.
+
+En desarrollo, `StrictMode` monta dos veces para delatar limpiezas olvidadas. No todo necesita un efecto: lo calculable se calcula y lo que provoca un clic va en el evento.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  R["render"] --> E["useEffect(fn, [])"]
-  E --> F["fetch tras montar"]
-  F --> S["setState -> repinta con datos"]
+```animacion
+rx04-efecto
 ```
 
+**Ejemplo 1 · El orden de los efectos**
+
+`m04/src/Sala.jsx`
+
 ```jsx
-useEffect(() => {
-  fetch('/pedidos')
-    .then(r => r.json())
-    .then(setPedidos);
-}, []); // [] = una sola vez, al montar
+import { useEffect } from 'react';
+
+export function Sala({ sala }) {
+  console.log('pintando', sala);
+  useEffect(() => {
+    console.log('conectar', sala);
+    return () => console.log('desconectar', sala);
+  }, [sala]);
+  return <h2>{sala}</h2>;
+}
+```
+
+`m04/probar/efecto.jsx`
+
+```jsx
+import './entorno.js';
+import { render } from '@testing-library/react';
+import { Sala } from '../src/Sala.jsx';
+
+const { rerender, unmount } = render(<Sala sala="ventas" />);
+console.log('--- cambia la sala');
+rerender(<Sala sala="soporte" />);
+console.log('--- se quita');
+unmount();
+```
+
+```bash
+npx tsx probar/efecto.jsx
 ```
 
 ```salida
-efecto ejecutado 1 vez al montar (deps vacías) -> setPedidos con la respuesta
+pintando ventas
+conectar ventas
+--- cambia la sala
+pintando soporte
+desconectar ventas
+conectar soporte
+--- se quita
+desconectar soporte
 ```
 
 #### Comprueba que funciona
 
-El efecto corrió una sola vez tras el primer render, hizo el `fetch` y guardó la respuesta en el estado, lo que repintó el componente con los datos. Si hubieras puesto el `fetch` en el cuerpo del componente, se repetiría en cada render; `useEffect` con `[]` lo acota a una vez.
+1. Ejecuta el ejemplo y sigue el orden.
+2. **Rompe y comprueba · 2 min:** cambia `[sala]` por `[]`. Al cambiar de sala ya no se reconecta.
+
+**Si no ves eso:** «pintando» aparece también al cambiar; el efecto corre después.
 
 ### Tema 2: Consumir la API con fetch · Integración · 40 min
 
 #### Explicación
 
-Una vez que los datos llegan y están en el estado, los renderizas con el `map` del Módulo 3. El flujo completo: estado inicial vacío → `useEffect` hace el `fetch` → `setPedidos` guarda la respuesta → React repinta mostrando la lista. Es el mismo backend de pedidos de los cursos de Node y Spring, consumido desde el navegador.
+Un efecto no puede ser `async`, porque debe devolver la limpieza o nada. Se escribe la función dentro o se usa `.then`.
+
+`fetch` **no falla** con un 404 o 500: hay que mirar `respuesta.ok`.
+
+Si el `fetch` va en el cuerpo del componente, cada respuesta provoca un render, que vuelve a pedir: un bucle sin fin.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  API["GET /pedidos (backend)"] --> E["useEffect + fetch"]
-  E --> ST["estado: pedidos[]"]
-  ST --> L["map -> <li> por pedido"]
+```animacion
+rx04-fetch
 ```
 
+**Ejemplo 1 · Un servidor pequeño y una lista**
+
+`api.mjs` hace de backend. La cabecera `Access-Control-Allow-Origin` permite que el navegador lo llame desde otro puerto (**CORS**).
+
+`m04/api.mjs`
+
+```js
+import { createServer } from 'node:http';
+
+const DATOS = { '/pedidos': [{ id: 1, cliente: 'Ana', total: 90 }, { id: 2, cliente: 'Luis', total: 40 }] };
+
+createServer((req, res) => {
+  const cuerpo = DATOS[req.url];
+  const espera = req.url === '/lento' ? 300 : 20;       // para provocar respuestas fuera de orden
+  setTimeout(() => {
+    res.writeHead(req.url === '/roto' ? 500 : 200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+    res.end(JSON.stringify(cuerpo ?? [{ id: 9, cliente: req.url.slice(1), total: 0 }]));
+  }, espera);
+}).listen(4000);
+```
+
+`m04/src/Pedidos.jsx`
+
 ```jsx
-function Pedidos() {
-  const [pedidos, setPedidos] = useState([]);
-  useEffect(() => { fetch('/pedidos').then(r => r.json()).then(setPedidos); }, []);
-  return <ul>{pedidos.map(p => <li key={p.id}>{p.id} · {p.cliente}</li>)}</ul>;
+import { useEffect, useState } from 'react';
+
+export const API = 'http://localhost:4000';
+
+export function Pedidos() {
+  const [pedidos, setPedidos] = useState(null);
+  useEffect(() => {
+    fetch(`${API}/pedidos`).then(r => r.json()).then(setPedidos);
+  }, []);
+  if (!pedidos) return <p>Cargando…</p>;
+  return <ul>{pedidos.map(p => <li key={p.id}>{p.cliente} {p.total}</li>)}</ul>;
 }
 ```
 
+`m04/probar/pedidos.jsx`
+
+```jsx
+import './entorno.js';
+import { render, screen } from '@testing-library/react';
+import { Pedidos } from '../src/Pedidos.jsx';
+
+const { container } = render(<Pedidos />);
+console.log('antes:', container.textContent);
+await screen.findByRole('list');                    // espera a que aparezca
+console.log('después:', screen.getAllByRole('listitem').map(li => li.textContent).join(', '));
+process.exit(0);
+```
+
+```bash
+node api.mjs > /dev/null 2>&1 &
+API=$!
+sleep 1
+npx tsx probar/pedidos.jsx
+kill $API
+```
+
 ```salida
-M4 tras cargar: <ul><li>P-1 · Ana</li><li>P-2 · Luis</li></ul>
+antes: Cargando…
+después: Ana 90, Luis 40
 ```
 
 #### Comprueba que funciona
 
-Tras cargar, los pedidos del backend se renderizaron como una lista con su `key`. El componente empezó vacío y, cuando el efecto trajo los datos, React repintó con la lista real. Ese ciclo estado-vacío → efecto → datos → repinta es el patrón de datos de toda app React.
+1. Ejecuta el ejemplo.
+2. Para verlo en el navegador, deja `node api.mjs` en una terminal y `npm run dev` en otra, con `App` devolviendo `<Pedidos />`.
 
-### Tema 3: Estados de carga y error · Integración · 40 min
+**Si no ves eso:** si el puerto 4000 está ocupado, cambia el número en `api.mjs` y en `API`.
+
+### Tema 3: Estados de carga y error · Experto · 50 min
 
 #### Explicación
 
-Una petición puede tardar o fallar, así que una UI seria maneja **tres** estados: `cargando` (muestra un indicador), `error` (muestra un mensaje) y `datos` (muestra la lista). Guardas los tres en estado y eliges qué pintar con el renderizado condicional del Módulo 3. Nunca dejes la pantalla en blanco mientras llega la respuesta.
+Una pantalla real tiene tres estados: **cargando**, **error** y **datos**. Falta uno y el usuario ve una página en blanco.
+
+Las respuestas pueden llegar en otro orden. Si cambias de búsqueda y la anterior tarda más, **pisa** a la nueva.
+
+`AbortController` cancela la petición vieja en la limpieza del efecto. Así gana siempre la última.
+
+En proyectos reales una librería de datos (módulo 8) hace esto por ti.
 
 #### Ejemplos
 
-```mermaid
-flowchart TD
-  C{"estado"}
-  C -->|cargando| L["'Cargando...'"]
-  C -->|error| E["'Error al cargar'"]
-  C -->|datos| D["lista de pedidos"]
+```animacion
+rx04-carrera
 ```
 
+**Ejemplo 1 · Tres estados y sin carreras**
+
+`m04/src/Lista.jsx`
+
 ```jsx
-if (cargando) return <p>Cargando...</p>;
-if (error)    return <p>Error al cargar</p>;
-return <ul>{pedidos.map(p => <li key={p.id}>{p.cliente}</li>)}</ul>;
+import { useEffect, useState } from 'react';
+import { API } from './Pedidos.jsx';
+
+export function Lista({ ruta }) {
+  const [estado, setEstado] = useState({ cargando: true });
+  useEffect(() => {
+    const control = new AbortController();
+    setEstado({ cargando: true });
+    fetch(`${API}/${ruta}`, { signal: control.signal })
+      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then(datos => setEstado({ datos }))
+      .catch(e => { if (e.name !== 'AbortError') setEstado({ error: e.message }); });
+    return () => control.abort();                 // cancela la petición anterior
+  }, [ruta]);
+
+  if (estado.cargando) return <p>Cargando…</p>;
+  if (estado.error) return <p role="alert">Error: {estado.error}</p>;
+  return <p>{estado.datos[0].cliente}</p>;
+}
+```
+
+`m04/probar/estados.jsx`
+
+```jsx
+import './entorno.js';
+import { render, screen, cleanup } from '@testing-library/react';
+import { act } from 'react';
+import { Lista } from '../src/Lista.jsx';
+
+// el AbortController de Node, para que su fetch lo entienda
+globalThis.AbortController = (await import('node:util')).transferableAbortController().constructor;
+
+render(<Lista ruta="roto" />);
+console.log('roto:', (await screen.findByRole('alert')).textContent);
+cleanup();
+
+const { container, rerender } = render(<Lista ruta="lento" />);
+rerender(<Lista ruta="rapido" />);
+await act(() => new Promise(r => setTimeout(r, 600)));      // da tiempo a las dos
+console.log('tras cambiar de lento a rapido:', container.textContent);
+process.exit(0);
+```
+
+```bash
+node api.mjs > /dev/null 2>&1 &
+API=$!
+sleep 1
+npx tsx probar/estados.jsx
+kill $API
 ```
 
 ```salida
-cargando -> "Cargando..."   error -> "Error al cargar"   ok -> lista
+roto: Error: HTTP 500
+tras cambiar de lento a rapido: rapido
 ```
-
-![Captura real (tema 3): los tres estados de la UI renderizados — «Cargando...», «Error al cargar» y la lista de pedidos (Ana, Luis).](./figures/m04-tema3.png)
-
-Según el estado, el componente pinta el indicador, el error o la lista: nunca una pantalla en blanco.
 
 #### Comprueba que funciona
 
-Según el estado, el componente muestra el indicador, el mensaje de error o la lista: nunca una pantalla vacía ni un error silencioso. Manejar los tres casos es lo que separa un prototipo de una app que la gente puede usar cuando la red va lenta o falla.
+1. Ejecuta el ejemplo.
+2. **Rompe y comprueba · 2 min:** borra `return () => control.abort();`. La segunda línea termina en `lento`: la respuesta vieja ganó.
 
-## Qué sigue
-
-En el **Módulo 5** sacas el estado del componente: cuando muchas pantallas comparten datos (un carrito, el usuario), **Redux Toolkit** los centraliza en un store.
+**Si no ves eso:** la línea de `AbortController` en la prueba es por jsdom; en el navegador no hace falta.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: re4-useeffect
-pregunta: ¿Qué hook ejecuta efectos secundarios (como pedir datos) después del render?
-texto: useEffect
-pista: Recibe una función y un arreglo de dependencias.
-paso: El cuerpo del componente debe ser puro.
-paso: useEffect corre el efecto (fetch) tras el render.
+id: rx4-deps
+pregunta: ¿Cuándo corre un efecto con dependencias []?
+opciones:
+- Solo al montar el componente *
+- En cada render
+- Nunca
+explicacion: No hay ningún valor que pueda cambiar.
+paso: Se ejecuta tras el primer render.
+paso: No se repite por cambios.
 ```
 
 ```practica
-id: re4-deps
-pregunta: Un useEffect con arreglo de dependencias vacío [ ] se ejecuta...
-opciones:
-- En cada render
-- [x] Una sola vez, al montar el componente
-- Nunca
-- Solo al desmontar
-pista: Sin dependencias que cambien, no se repite.
-paso: El arreglo de dependencias controla cuándo se repite.
-paso: Vacío significa una vez, al montar.
+id: rx4-ok
+pregunta: ¿fetch lanza error por sí solo ante un 500? Responde sí o no.
+texto: no
+paso: Solo falla si no hay respuesta.
+paso: Respuesta: no, revisa respuesta.ok.
 ```
+
+## Qué sigue
+
+En el [módulo 5](/curso/react/5) varios componentes comparten el mismo estado.

@@ -1,17 +1,105 @@
 # Módulo 3: Listas, condicionales y keys
 
-**Vienes de:** [Módulo 2: Estado con useState y eventos](/curso/react/2).
+**Objetivo:** pintar colecciones, mostrar u ocultar partes y evitar el error clásico de las **keys**.
+
+**Vienes de:** [Módulo 2: Estado y eventos](/curso/react/2).
 
 **Sigues con:** [Módulo 4: Efectos y datos de la API](/curso/react/4).
 
-Casi toda UI muestra **listas** (productos, pedidos) y decide **qué mostrar** según los datos (un mensaje si está vacío, un spinner si carga). Aquí renderizas colecciones con `map`, usas renderizado condicional y entiendes por qué cada elemento necesita una `key`.
+## Punto de partida
 
-**Necesitas:** componentes y estado de los módulos anteriores.
+```bash
+mkdir -p ~/labs/react/aurora/m03 && cd ~/labs/react/aurora/m03
+```
 
-**Al terminar podrás:**
-- Mostrar u ocultar contenido con renderizado condicional.
-- Renderizar una lista con `map`.
-- Usar `key` estable en cada elemento.
+Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`m03/package.json`
+
+```json
+{
+  "name": "tienda-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "tsx": "4.23.16",
+    "jsdom": "31.3.0",
+    "global-jsdom": "31.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/user-event": "14.6.15"
+  }
+}
+```
+
+`m03/vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({ plugins: [react()] });
+```
+
+`m03/tsconfig.json`
+
+```json
+{
+  "compilerOptions": { "jsx": "react-jsx", "allowJs": true },
+  "include": ["src", "probar"]
+}
+```
+
+`m03/index.html`
+
+```html
+<!doctype html>
+<html lang="es">
+  <head><meta charset="UTF-8" /><title>Tienda Aurora</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+`m03/src/main.jsx`
+
+```jsx
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+
+createRoot(document.getElementById('root')).render(<App />);
+```
+
+Los archivos de `probar/` montan tus componentes en un navegador simulado (**jsdom**) e imprimen lo que se ve. Así compruebas sin mirar a ojo. `tsx` los ejecuta con Node y `tsconfig.json` le dice cómo leer JSX.
+
+`m03/probar/entorno.js`
+
+```js
+import 'global-jsdom/register';          // crea window y document
+// Testing Library busca sus ajustes en self: debe ser el mismo objeto global
+Object.defineProperty(globalThis, 'self', { value: globalThis, configurable: true });
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+```
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1 && echo "dependencias instaladas"
+```
+
+```salida
+dependencias instaladas
+```
 
 ## Aprende construyendo
 
@@ -19,127 +107,242 @@ Casi toda UI muestra **listas** (productos, pedidos) y decide **qué mostrar** s
 
 #### Explicación
 
-En JSX decides qué pintar con JavaScript normal: un `if` antes del `return`, el operador ternario `cond ? A : B` dentro del JSX, o `cond && <X/>` para pintar algo solo si se cumple la condición. Así muestras un mensaje de "vacío", un estado de carga o contenido distinto según los datos.
+Dentro de JSX no cabe un `if`, pero sí expresiones: `condición ? a : b` elige entre dos y `condición && a` muestra o nada.
+
+`false`, `null` y `undefined` no pintan. El número **`0` sí**: `{cantidad && <p/>}` deja un 0 suelto.
+
+Para casos largos, usa `if` con `return` antes del JSX.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  I["items.length === 0 ?"] -->|sí| V["<p>Sin productos</p>"]
-  I -->|no| L["<ul>...</ul>"]
+```animacion
+rx03-condicional
 ```
 
+**Ejemplo 1 · Dos formas de escribir lo mismo**
+
+`m03/src/Aviso.jsx`
+
 ```jsx
-function Lista({ items }) {
-  if (items.length === 0) return <p>Sin productos</p>;
-  return <ul>{/* ...lista... */}</ul>;
+export const Mal = ({ cantidad }) => <div>{cantidad && <b>hay productos</b>}</div>;
+export const Bien = ({ cantidad }) => <div>{cantidad > 0 && <b>hay productos</b>}</div>;
+
+export function Estado({ cantidad }) {
+  if (cantidad === 0) return <p>Carrito vacío</p>;
+  return <p>{cantidad === 1 ? '1 producto' : `${cantidad} productos`}</p>;
 }
 ```
 
-```salida
-<p>Sin productos</p>
+`m03/probar/condicional.jsx`
+
+```jsx
+import './entorno.js';
+import { render } from '@testing-library/react';
+import { Mal, Bien, Estado } from '../src/Aviso.jsx';
+
+const html = nodo => render(nodo).container.innerHTML;
+console.log('mal:', html(<Mal cantidad={0} />));
+console.log('bien:', html(<Bien cantidad={0} />));
+for (const n of [0, 1, 4]) console.log(n, '->', html(<Estado cantidad={n} />));
 ```
 
-![Captura real (tema 1): la Lista con items vacío muestra «Sin productos»; con datos muestra la lista.](./figures/m03-tema1.png)
+```bash
+npx tsx probar/condicional.jsx
+```
 
-El renderizado condicional elige qué pintar según los datos: nunca una pantalla ambigua.
+```salida
+mal: <div>0</div>
+bien: <div></div>
+0 -> <p>Carrito vacío</p>
+1 -> <p>1 producto</p>
+4 -> <p>4 productos</p>
+```
 
 #### Comprueba que funciona
 
-Con la lista vacía, el componente devolvió el mensaje `Sin productos` en vez de una lista vacía y confusa. Manejar el estado "vacío" (y luego el de carga y el de error, en el Módulo 4) es lo que distingue una UI pulida de una a medias.
+1. Ejecuta el ejemplo.
+2. Añade el caso de más de 10 productos con otro `if`.
 
-### Tema 2: Listas con map · Aplicación · 30 min
+**Si no ves eso:** cada llamada a `render` crea un contenedor nuevo.
+
+### Tema 2: Listas con map · Aplicación · 35 min
 
 #### Explicación
 
-Para pintar una colección, transformas el arreglo de datos en un arreglo de elementos JSX con `map`: cada dato se convierte en un `<li>`. React pinta ese arreglo de elementos en orden. Es el patrón universal para tablas, listas y galerías.
+Una lista se pinta convirtiendo datos en elementos con `map`. No se usa `for` dentro del JSX.
+
+Cada elemento necesita una prop **`key`**: un identificador **único entre hermanos** y **estable** en el tiempo, normalmente el `id` de la base de datos.
+
+Lo que se puede calcular a partir del estado, como un filtro o un total, **no** se guarda en otro estado: se calcula al pintar.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  D["[{id,nombre}, ...]"] --> M["items.map(i => <li>)"]
-  M --> U["<ul> con un li por dato"]
+```animacion
+rx03-lista
 ```
 
+**Ejemplo 1 · Catálogo con filtro**
+
+`m03/src/Catalogo.jsx`
+
 ```jsx
-function Lista({ items }) {
+const PRODUCTOS = [
+  { id: 'p1', nombre: 'Teclado', precio: 30 },
+  { id: 'p2', nombre: 'Mouse', precio: 30 },
+  { id: 'p3', nombre: 'Monitor', precio: 100 },
+];
+
+export function Catalogo({ filtro = '' }) {
+  const visibles = PRODUCTOS.filter(p => p.nombre.toLowerCase().includes(filtro));   // calculado, no es estado
+  if (visibles.length === 0) return <p>Sin resultados</p>;
   return (
-    <ul>
-      {items.map(i => <li key={i.id}>{i.nombre}</li>)}
-    </ul>
+    <>
+      <ul>{visibles.map(p => <li key={p.id}>{p.nombre}</li>)}</ul>
+      <p>total {visibles.reduce((s, p) => s + p.precio, 0)}</p>
+    </>
   );
 }
-// items = [{id:1,nombre:'A'}, {id:2,nombre:'B'}]
+```
+
+`m03/src/App.jsx`
+
+```jsx
+import { Catalogo } from './Catalogo.jsx';
+
+export default function App() {
+  return <Catalogo />;
+}
+```
+
+`m03/probar/lista.jsx`
+
+```jsx
+import './entorno.js';
+import { render } from '@testing-library/react';
+import { Catalogo } from '../src/Catalogo.jsx';
+
+for (const filtro of ['', 'mo', 'xyz']) {
+  const { container } = render(<Catalogo filtro={filtro} />);
+  const nombres = [...container.querySelectorAll('li')].map(li => li.textContent).join(', ');
+  const texto = container.querySelector('p').textContent;
+  console.log(`${filtro ? `filtro "${filtro}": ` : ''}${nombres ? `${nombres} | ` : ''}${texto}`);
+}
+```
+
+```bash
+npx tsx probar/lista.jsx
 ```
 
 ```salida
-<ul><li>A</li><li>B</li></ul>
+Teclado, Mouse, Monitor | total 160
+filtro "mo": Mouse, Monitor | total 130
+filtro "xyz": Sin resultados
 ```
-
-![Captura real (tema 2): la Lista renderizada — cada dato del arreglo se convirtió en un elemento de lista (A, B).](./figures/m03-tema2.png)
-
-map transformó los dos datos en dos <li>: la lista se deriva del arreglo.
 
 #### Comprueba que funciona
 
-Los dos datos se convirtieron en dos `<li>`. Cambiar los datos (agregar, quitar, reordenar) repinta la lista sola, porque React la deriva del arreglo. No construyes `<li>` a mano: describes la transformación de datos a elementos.
+1. Ejecuta el ejemplo y abre `npm run dev`.
+2. **Rompe y comprueba · 2 min:** quita `key={p.id}` y vuelve a probar: React avisa que cada hijo necesita una `key`.
 
-### Tema 3: La importancia de key · Aplicación · 30 min
+**Si no ves eso:** el aviso sale en la consola del navegador o en la terminal, no en la pantalla.
+
+### Tema 3: La importancia de key · Integración · 45 min
 
 #### Explicación
 
-Cada elemento de una lista necesita una prop `key` **única y estable** (el `id` del dato, no su posición). React la usa para saber qué elemento es cuál entre renders: así, al insertar o reordenar, mueve el elemento correcto en vez de repintar todo. Usar el **índice** como key causa bugs cuando la lista cambia de orden o se insertan elementos al principio.
+React usa la `key` para saber **qué fila es cuál** entre un render y el siguiente. Con ella decide qué conservar, mover o borrar.
+
+Si la key es el **índice**, al insertar al principio las posiciones se corren: React reutiliza la fila 0 para otro dato y lo que el usuario escribió queda en el producto equivocado.
+
+El índice solo sirve para listas que nunca se reordenan, insertan ni borran.
+
+Cambiar la key de un componente a propósito lo **reinicia** desde cero.
 
 #### Ejemplos
 
-```mermaid
-flowchart LR
-  K["key = i.id (estable)"] --> OK["React identifica cada li ✔"]
-  IDX["key = índice"] --> BUG["al reordenar, React se confunde ✘"]
+```animacion
+rx03-key
 ```
 
+**Ejemplo 1 · Insertar al principio**
+
+`m03/src/Notas.jsx`
+
 ```jsx
-// correcto: key estable por id
-{items.map(i => <li key={i.id}>{i.nombre}</li>)}
-// problemático: key por índice
-{items.map((i, idx) => <li key={idx}>{i.nombre}</li>)}
+import { useState } from 'react';
+
+export function Notas({ porIndice }) {
+  const [items, setItems] = useState([{ id: 'p1', nombre: 'Teclado' }]);
+  return (
+    <>
+      <button onClick={() => setItems(a => [{ id: 'p2', nombre: 'Mouse' }, ...a])}>Agregar arriba</button>
+      {items.map((p, i) => (
+        <label key={porIndice ? i : p.id}>
+          {p.nombre} <input aria-label={p.nombre} />
+        </label>
+      ))}
+    </>
+  );
+}
+```
+
+`m03/probar/keys.jsx`
+
+```jsx
+import './entorno.js';
+import { render, screen, cleanup } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Notas } from '../src/Notas.jsx';
+
+const usuario = userEvent.setup();
+for (const porIndice of [true, false]) {
+  render(<Notas porIndice={porIndice} />);
+  await usuario.type(screen.getByLabelText('Teclado'), 'frágil');
+  await usuario.click(screen.getByRole('button'));
+  const conNota = screen.getAllByRole('textbox').find(i => i.value);
+  console.log(`${porIndice ? 'con índice' : 'con id'}: ${conNota.parentElement.textContent.trim()} = "${conNota.value}"`);
+  cleanup();
+}
+```
+
+```bash
+npx tsx probar/keys.jsx
 ```
 
 ```salida
-con key={i.id}: al insertar al inicio, React mueve y conserva el resto
-con key={idx}:  al insertar al inicio, React repinta/confunde los elementos
+con índice: Mouse = "frágil"
+con id: Teclado = "frágil"
 ```
 
 #### Comprueba que funciona
 
-Con `key={i.id}` React mantiene la identidad de cada elemento aunque la lista cambie de orden; con el índice, insertar al inicio corre todas las keys y React puede mostrar datos en el sitio equivocado. La regla es simple: usa siempre un id estable del dato como key.
+1. Ejecuta el ejemplo: el mismo código, dos resultados.
+2. Explica por qué `Math.random()` como key es peor: cambia en cada render y React recrea todas las filas.
 
-## Qué sigue
-
-En el **Módulo 4** traes datos **reales** del backend: el hook `useEffect`, el patrón cargando/error/datos y cómo consumir la API que construiste en los cursos de backend.
+**Si no ves eso:** `aria-label` se actualiza, pero el texto escrito vive en el elemento que React conservó.
 
 ## Autoevaluación del capítulo
 
 ```practica
-id: re3-map
-pregunta: Para pintar una lista de datos como elementos, ¿qué método del arreglo usas en JSX?
-texto: map
-texto: map()
-pista: Transforma cada dato en un elemento JSX.
-paso: Se recorre el arreglo transformando cada dato.
-paso: items.map(i => <li>...</li>) produce un elemento por dato.
+id: rx3-cero
+pregunta: ¿Qué pinta {0 && <p>hola</p>}?
+texto: 0
+paso: && devuelve el primer valor falso.
+paso: React sí pinta los números.
 ```
 
 ```practica
-id: re3-key
-pregunta: Cada elemento de una lista necesita una prop key que sea...
+id: rx3-key
+pregunta: Una lista permite borrar filas. ¿Qué usas como key?
 opciones:
-- El índice del arreglo
-- [x] Un identificador único y estable del dato (como su id)
-- Siempre 0
-- Un color
-pista: El índice da problemas al reordenar o insertar.
-paso: React usa key para identificar cada elemento entre renders.
-paso: Debe ser estable (el id del dato), no el índice.
+- El id del dato *
+- El índice
+- Un número aleatorio
+explicacion: Debe identificar el dato, no la posición.
+paso: Borrar corre las posiciones.
+paso: El id no cambia.
 ```
+
+## Qué sigue
+
+En el [módulo 4](/curso/react/4) los datos llegan de un servidor.
