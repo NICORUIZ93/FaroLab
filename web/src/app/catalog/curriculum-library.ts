@@ -38,6 +38,7 @@ const STACK_NAMES: Record<string, string> = {
   observabilidad: 'Observabilidad',
   mensajeria: 'Mensajería',
   'spring-microservices': 'Microservicios Spring',
+  'pruebas-carga': 'Pruebas de carga',
   'node-microservices': 'Microservicios Node',
   cloud: 'Cloud',
   'control-1': 'Control 1',

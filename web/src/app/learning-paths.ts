@@ -29,7 +29,7 @@ export const ACADEMY_STAGES: AcademyStage[] = [
   {
     id: 'backend', number: '04', title: 'Backend Java',
     description: 'Linux, SQL, Java, Spring Boot y microservicios, empaquetados con Docker y Kubernetes y desplegados en una nube local con Floci.',
-    trackIds: ['linux', 'docker', 'sql', 'mongodb', 'java', 'spring-boot', 'clean-code', 'spring-microservices', 'kubernetes', 'cloud'],
+    trackIds: ['linux', 'docker', 'sql', 'mongodb', 'java', 'spring-boot', 'clean-code', 'spring-microservices', 'pruebas-carga', 'kubernetes', 'cloud'],
   },
   {
     id: 'apps', number: '05', title: 'Apps',
@@ -69,6 +69,7 @@ export const TRACK_PREREQUISITES: Record<string, string[]> = {
   'spring-boot': ['java', 'sql'],
   'clean-code': ['java', 'spring-boot'],
   'spring-microservices': ['spring-boot', 'docker'],
+  'pruebas-carga': ['docker'],
   docker: ['linux'],
   kubernetes: ['docker'],
   cloud: ['linux', 'docker'],

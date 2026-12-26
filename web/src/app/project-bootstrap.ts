@@ -225,6 +225,15 @@ const BOOTSTRAPS: Record<string, ProjectBootstrap> = {
     expected: 'Los microservicios Spring Boot compilan y sus pruebas unitarias e integración pasan.',
     recovery: ['Verifica JAVA_HOME y java -version >= 21.', 'Asegúrate de tener Docker encendido para Testcontainers.'],
   },
+  'pruebas-carga': {
+    workspace: '~/labs/carga',
+    prerequisites: ['Docker', 'Docker Compose', 'Una terminal'],
+    createCommands: ['mkdir -p ~/labs/carga/pruebas', 'cd ~/labs/carga', 'docker compose version'],
+    structure: ['Tienda.java', 'compose.yaml', 'pruebas/', 'pruebas/carga.js'],
+    runCommand: 'docker compose up -d --wait tienda && docker compose run --rm k6 run --quiet /pruebas/carga.js',
+    expected: 'k6 muestra el umbral en verde y los pedidos por segundo.',
+    recovery: ['Si dice connection refused, revisa docker compose logs tienda.', 'Si el puerto 8080 está ocupado, cierra el programa que lo usa.'],
+  },
   'farologistica-360': {
     workspace: 'projects/farologistica-360',
     prerequisites: ['Docker Compose', 'AWS CLI', 'OpenSSL', 'Java 25', 'Node.js 22+', 'Flutter 3.50+'],

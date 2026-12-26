@@ -20,6 +20,7 @@ import { SQL_MODULES } from './tracks/sql.track';
 import { CIBERSEGURIDAD_MODULES } from './tracks/ciberseguridad.track';
 import { DOCKER_MODULES } from './tracks/docker.track';
 import { KUBERNETES_MODULES } from './tracks/kubernetes.track';
+import { PRUEBAS_CARGA_MODULES } from './tracks/pruebas-carga.track';
 import { SPRING_MICROSERVICES_MODULES } from './tracks/spring-microservices.track';
 import { CLOUD_MODULES } from './tracks/cloud.track';
 import { ALGEBRA_LINEAL_MODULES } from './tracks/algebra-lineal.track';
@@ -56,6 +57,7 @@ export const TRACKS: Track[] = [
   // 04 · Arquitectura y Microservicios
   { id: 'clean-code', name: 'Clean Code y Arquitectura Hexagonal con Java y Spring', shortName: 'Clean Code', tagline: 'Código limpio, SOLID, pruebas y arquitectura hexagonal con Java 25 y Spring Boot 4.2.', color: '#6d28d9', icon: 'sparkles', modules: CLEAN_CODE_MODULES },
   { id: 'spring-microservices', name: 'Microservicios con Spring Boot — de cero a profesional', shortName: 'Microservicios Spring', tagline: 'De tu primer servicio Spring Boot a Outbox, Sagas, Gateway, Resilience4j y Kubernetes.', color: '#15803d', icon: 'boxes', modules: SPRING_MICROSERVICES_MODULES },
+  { id: 'pruebas-carga', name: 'Pruebas de carga y cuellos de botella', shortName: 'Pruebas de carga', tagline: 'Simula usuarios, encuentra dónde se atasca tu aplicación y demuestra el arreglo con números.', color: '#b45309', icon: 'activity', modules: PRUEBAS_CARGA_MODULES },
   { id: 'farologistica-360', name: 'FaroLogística 360: producto de última milla', shortName: 'FaroLogística 360', tagline: 'Curso independiente: del pedido al despacho, la entrega móvil y la evidencia procesada localmente con Floci.', color: '#e65b3d', icon: 'truck', modules: FAROLOGISTICA_360_MODULES },
   // 05 · Infraestructura y Cloud
   { id: 'docker', name: 'Docker y contenedores', shortName: 'Docker', tagline: 'Imágenes, BuildKit, redes, volúmenes, Compose y seguridad de contenedores.', color: '#0369a1', icon: 'container', modules: DOCKER_MODULES },

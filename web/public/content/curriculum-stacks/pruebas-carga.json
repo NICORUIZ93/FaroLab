@@ -1,0 +1,61 @@
+{
+ "schemaVersion": 1,
+ "stackId": "pruebas-carga",
+ "modules": [
+  {
+   "id": "0",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "La tienda que vamos a poner a prueba",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 1,
+      "fragment": "tema-1-la-tienda-que-vamos-a-poner-a-prueba"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Un solo usuario",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 2,
+      "fragment": "tema-2-un-solo-usuario"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cincuenta usuarios y el primer atasco",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 3,
+      "fragment": "tema-3-cincuenta-usuarios-y-el-primer-atasco"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Arreglarlo y demostrarlo",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 4,
+      "fragment": "tema-4-arreglarlo-y-demostrarlo"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
+  }
+ ],
+ "books": [],
+ "courses": [],
+ "booksRequiringOcr": []
+}

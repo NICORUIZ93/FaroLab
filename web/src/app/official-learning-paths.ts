@@ -17,6 +17,7 @@ export const OFFICIAL_LEARNING_PATHS: OfficialLearningPath[] = [
   { trackId: 'flutter', source: 'Aprende Flutter', sourceUrl: 'https://docs.flutter.dev/learn' },
   { trackId: 'clean-code', source: 'Spring Framework y Arquitectura Limpia', sourceUrl: 'https://docs.spring.io/spring-framework/reference/' },
   { trackId: 'spring-microservices', source: 'Spring Cloud', sourceUrl: 'https://spring.io/projects/spring-cloud' },
+  { trackId: 'pruebas-carga', source: 'Grafana k6', sourceUrl: 'https://grafana.com/docs/k6/latest/' },
   { trackId: 'farologistica-360', source: 'Spring Boot, Keycloak, Flutter y Floci', sourceUrl: 'https://docs.spring.io/spring-boot/index.html' },
   { trackId: 'docker', source: 'Documentación de Docker', sourceUrl: 'https://docs.docker.com/get-started/' },
   { trackId: 'kubernetes', source: 'Tutoriales de Kubernetes', sourceUrl: 'https://kubernetes.io/docs/tutorials/' },

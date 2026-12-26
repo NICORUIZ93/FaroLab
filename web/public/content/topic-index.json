@@ -6522,6 +6522,26 @@
       }
     ]
   },
+  "pruebas-carga": {
+    "0": [
+      {
+        "title": "La tienda que vamos a poner a prueba",
+        "fragment": "tema-1-la-tienda-que-vamos-a-poner-a-prueba"
+      },
+      {
+        "title": "Un solo usuario",
+        "fragment": "tema-2-un-solo-usuario"
+      },
+      {
+        "title": "Cincuenta usuarios y el primer atasco",
+        "fragment": "tema-3-cincuenta-usuarios-y-el-primer-atasco"
+      },
+      {
+        "title": "Arreglarlo y demostrarlo",
+        "fragment": "tema-4-arreglarlo-y-demostrarlo"
+      }
+    ]
+  },
   "react": {
     "0": [
       {

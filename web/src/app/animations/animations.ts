@@ -104,6 +104,7 @@ import { MS15_AUDITORIA_CIERRE, MS15_CAOS_CONTROLADO, MS15_ORQUESTACION } from '
 import { MS18_HUECO, MS18_PENDIENTE, MS18_AVISO, MS18_FALSO, MS18_CONCILIAR } from './codigo-vivo/microservicios-18';
 import { MS19_ROTO, MS19_TRADUCTOR, MS19_PUERTA, MS19_REGLA, MS19_PRUEBAS } from './codigo-vivo/microservicios-19';
 import { MS20_PRESENTE, MS20_HECHOS, MS20_GUARDAR, MS20_VISTA, MS20_CANDADO, MS20_REHACER } from './codigo-vivo/spring-microservices-20';
+import { PC00_TIENDA, PC00_UNO, PC00_ATASCO, PC00_ARREGLO } from './codigo-vivo/pruebas-carga-0';
 import { MS21_PUERTAS, MS21_UNA, MS21_RECORRIDO, MS21_CAOS, MS21_AUDITORIA } from './codigo-vivo/microservicios-21';
 import { ANM_TRANSICIONES, ANM_ENTER_LEAVE, ANM_KEYFRAMES } from './codigo-vivo/angular-anim';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
@@ -1022,6 +1023,10 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ms20-vista': { title: ANIMATION_TITLES['ms20-vista'], component: CodigoVivoComponent, inputs: { config: MS20_VISTA } },
   'ms20-candado': { title: ANIMATION_TITLES['ms20-candado'], component: CodigoVivoComponent, inputs: { config: MS20_CANDADO } },
   'ms20-rehacer': { title: ANIMATION_TITLES['ms20-rehacer'], component: CodigoVivoComponent, inputs: { config: MS20_REHACER } },
+  'pc00-tienda': { title: ANIMATION_TITLES['pc00-tienda'], component: CodigoVivoComponent, inputs: { config: PC00_TIENDA } },
+  'pc00-un-usuario': { title: ANIMATION_TITLES['pc00-un-usuario'], component: CodigoVivoComponent, inputs: { config: PC00_UNO } },
+  'pc00-atasco': { title: ANIMATION_TITLES['pc00-atasco'], component: CodigoVivoComponent, inputs: { config: PC00_ATASCO } },
+  'pc00-arreglo': { title: ANIMATION_TITLES['pc00-arreglo'], component: CodigoVivoComponent, inputs: { config: PC00_ARREGLO } },
   'ms21-puertas': { title: ANIMATION_TITLES['ms21-puertas'], component: CodigoVivoComponent, inputs: { config: MS21_PUERTAS } },
   'ms21-una': { title: ANIMATION_TITLES['ms21-una'], component: CodigoVivoComponent, inputs: { config: MS21_UNA } },
   'ms21-recorrido': { title: ANIMATION_TITLES['ms21-recorrido'], component: CodigoVivoComponent, inputs: { config: MS21_RECORRIDO } },
