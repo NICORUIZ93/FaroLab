@@ -3009,6 +3009,24 @@
         "title": "Certificados y firewall web, y cierre",
         "fragment": "tema-4-certificados-y-firewall-web-y-cierre"
       }
+    ],
+    "23": [
+      {
+        "title": "CloudTrail: quién hizo qué",
+        "fragment": "tema-1-cloudtrail-quien-hizo-que"
+      },
+      {
+        "title": "El rastro guardado: investigar semanas después",
+        "fragment": "tema-2-el-rastro-guardado-investigar-semanas-despues"
+      },
+      {
+        "title": "Verified Permissions: quién puede ver cada pedido",
+        "fragment": "tema-3-verified-permissions-quien-puede-ver-cada-pedido"
+      },
+      {
+        "title": "Config: revisar que todo cumpla, y cierre",
+        "fragment": "tema-4-config-revisar-que-todo-cumpla-y-cierre"
+      }
     ]
   },
   "control-1": {

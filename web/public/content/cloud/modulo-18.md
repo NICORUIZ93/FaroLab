@@ -47,9 +47,9 @@ Que un emulador «soporte» un servicio puede significar cosas muy distintas. Po
 
 | Marca | Qué comprobamos | Servicios |
 | --- | --- | --- |
-| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 39 |
+| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 41 |
 | **Motor real** | Arranca un contenedor con el programa de verdad | 9 |
-| **Actúa** | Hace su trabajo y vimos el efecto | 11 |
+| **Actúa** | Hace su trabajo y vimos el efecto | 9 |
 | **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 56 |
 | **Responde** | Contesta consultas; no creamos nada | 14 |
 | **Simulado** | Devuelve una respuesta fija o inventada | 6 |
@@ -448,7 +448,7 @@ En Floci, los de detección solo guardan que están encendidos: no generan halla
 | Account | Contactos y regiones de la cuenta | **Guarda** |
 | Resource Access Manager | Compartir recursos entre cuentas | **Guarda** |
 | IAM Access Analyzer | Encontrar recursos abiertos a extraños | **Guarda** |
-| Verified Permissions | Permisos dentro de tu propia aplicación | **Actúa** |
+| Verified Permissions | Permisos dentro de tu propia aplicación | [Módulo 23](/curso/cloud/23) |
 | ACM | Certificados HTTPS que se renuevan solos | [Módulo 22](/curso/cloud/22) |
 | WAF | Bloquear peticiones web maliciosas | **Guarda** |
 | GuardDuty | Detectar comportamientos sospechosos | **Guarda** |
@@ -524,8 +524,8 @@ Para IA de verdad en tu computador, el módulo 18 de Ciberseguridad usa un model
 | CloudWatch Logs | Registros de tus programas | [Módulo 9](/curso/cloud/9) |
 | CloudWatch | Métricas y alarmas | [Módulo 9](/curso/cloud/9) |
 | X-Ray | Seguir una petición por varios servicios | **Guarda** |
-| CloudTrail | Quién hizo qué en la cuenta | **Actúa** |
-| AWS Config | Historial y reglas de tus recursos | **Guarda** |
+| CloudTrail | Quién hizo qué en la cuenta | [Módulo 23](/curso/cloud/23) |
+| AWS Config | Historial y reglas de tus recursos | **Guarda** ([Módulo 23](/curso/cloud/23)) |
 | Prometheus administrado | Métricas de Kubernetes | **Guarda** |
 | CloudWatch RUM | Medir lo que vive el usuario en su navegador | **Guarda** |
 | CloudWatch OAM | Ver métricas de varias cuentas juntas | **Guarda** |

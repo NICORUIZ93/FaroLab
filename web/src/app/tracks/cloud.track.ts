@@ -210,4 +210,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Distribución con dos orígenes, rutas de aplicación y cabeceras de seguridad, y un aviso de vencimiento de certificados, en ~/labs/cloud/aurora/borde',
     ['aws']
   ),
+  m(23, 'Auditoría y permisos de tu aplicación', 'Auditoría', 'Experto', '2 h 30 min', '#0f6d8c',
+    'Averigua quién hizo qué con CloudTrail, investiga los archivos del rastro, decide quién ve cada pedido con Cedar y comprueba que tus recursos cumplan las reglas.',
+    ['CloudTrail: quién hizo qué', 'El rastro guardado en S3', 'Verified Permissions: reglas en Cedar', 'Config, comprobación propia y cierre'],
+    ['Encuentra quién borró un bucket', 'Autoriza por dueño y por grupo sin tocar el programa', 'Detiene una entrega si un bucket no guarda versiones'],
+    ['¿Qué pasa con la auditoría si varias personas comparten una clave?', '¿Por qué INSUFFICIENT_DATA no significa que todo cumple?'],
+    ['CloudTrail', 'Verified Permissions', 'Cedar', 'AWS Config', 'IAM'],
+    'Rastro de auditoría con un borrado atribuido a una persona, permisos por pedido en Cedar y una comprobación de cumplimiento, en ~/labs/cloud/aurora/auditoria',
+    ['aws']
+  ),
 ];

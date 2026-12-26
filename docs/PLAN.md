@@ -18,7 +18,7 @@ Revisado el 14 de diciembre de 2026. Documentación maestra de continuidad y arq
   - [x] M20 Entrega continua (2026-12-25): CodeBuild, CodeDeploy canario con validador y CodePipeline de 4 etapas, ejecutado completo desde cero. Los tres actúan de verdad en Floci 2.7.0.
   - [x] M21 Automatización (2026-12-26): Scheduler con cola de muertos, Pipes con filtro y SES con plantillas, ejecutado completo desde cero.
   - [x] M22 Borde (2026-12-26): CloudFront (orígenes, rutas, cabeceras), ACM y vigilancia de vencimiento, ejecutado desde cero. WAF y la caché solo se guardan en Floci y la lección lo dice.
-  - [ ] M23 Auditoría: CloudTrail, Config y Verified Permissions
+  - [x] M23 Auditoría (2026-12-26): CloudTrail (quién, archivos del rastro) y Verified Permissions con Cedar actúan; Config solo guarda la regla y la lección lo dice. Ejecutado desde cero.
   - [ ] M24 Más bases: Aurora, DocumentDB, Neptune, OpenSearch y Redshift
   - [ ] M25 AppSync, MSK y Amazon MQ
   - [ ] M26 IA: S3 Vectors y Bedrock (respuesta simulada)
