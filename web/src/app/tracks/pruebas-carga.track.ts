@@ -50,4 +50,11 @@ export const PRUEBAS_CARGA_MODULES: CourseModule[] = [
     [],
     ['Java 25', 'k6 2.4', 'Docker Compose'],
     'Dominar: diagnosticar atascos fuera de la base de datos.'),
+  m(7, 'Proyecto final: ¿aguanta 1.000 usuarios?', 'Proyecto final', 'Experto', '2 h 40 min', '#b45309',
+    'Una tienda con varios atascos: medir, corregir uno cada vez, comprobar la meta, buscar el límite y escribir el informe.',
+    ['La meta y la primera medida', 'Primer arreglo, la portada', 'Segundo arreglo, el índice', 'Tercer arreglo, la consulta en bucle', 'Cuarto arreglo, cobrar fuera', 'Hasta dónde aguanta y el informe'],
+    ['Repite los ejemplos en tu computador'],
+    [],
+    ['Java 25', 'PostgreSQL 18', 'k6 2.4', 'Docker Compose'],
+    'Dominar: llevar una aplicación a cumplir una meta de carga y demostrarlo.'),
 ];

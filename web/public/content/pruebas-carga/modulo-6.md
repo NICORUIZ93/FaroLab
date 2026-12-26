@@ -568,4 +568,4 @@ paso: Después de cambiar se mide otra vez.
 
 ## Qué sigue
 
-El último capítulo junta todo en un proyecto: comprobar si una tienda aguanta 1.000 usuarios, encontrar sus atascos y corregirlos.
+Continúa con [Módulo 7: Proyecto final](/curso/pruebas-carga/7): comprobar si una tienda aguanta 1.000 usuarios.

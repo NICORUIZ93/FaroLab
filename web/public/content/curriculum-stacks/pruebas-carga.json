@@ -442,6 +442,80 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "7",
+   "kind": "current",
+   "title": null,
+   "topicCount": 6,
+   "topics": [
+    {
+     "title": "La meta y la primera medida",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 1,
+      "fragment": "tema-1-la-meta-y-la-primera-medida"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Primer arreglo, la portada",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 2,
+      "fragment": "tema-2-primer-arreglo-la-portada"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Segundo arreglo, el índice",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 3,
+      "fragment": "tema-3-segundo-arreglo-el-indice"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Tercer arreglo, la consulta en bucle",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 4,
+      "fragment": "tema-4-tercer-arreglo-la-consulta-en-bucle"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cuarto arreglo, cobrar fuera · Máster · 30 min",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 5,
+      "fragment": "tema-5-cuarto-arreglo-cobrar-fuera-master-30-min"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Hasta dónde aguanta y el informe · Máster · 30 min",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 6,
+      "fragment": "tema-6-hasta-donde-aguanta-y-el-informe-master-30-min"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

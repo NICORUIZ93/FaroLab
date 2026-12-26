@@ -6676,6 +6676,32 @@
         "title": "Límite de espera y cortacircuitos · Máster · 35 min",
         "fragment": "tema-5-limite-de-espera-y-cortacircuitos-master-35-min"
       }
+    ],
+    "7": [
+      {
+        "title": "La meta y la primera medida",
+        "fragment": "tema-1-la-meta-y-la-primera-medida"
+      },
+      {
+        "title": "Primer arreglo, la portada",
+        "fragment": "tema-2-primer-arreglo-la-portada"
+      },
+      {
+        "title": "Segundo arreglo, el índice",
+        "fragment": "tema-3-segundo-arreglo-el-indice"
+      },
+      {
+        "title": "Tercer arreglo, la consulta en bucle",
+        "fragment": "tema-4-tercer-arreglo-la-consulta-en-bucle"
+      },
+      {
+        "title": "Cuarto arreglo, cobrar fuera · Máster · 30 min",
+        "fragment": "tema-5-cuarto-arreglo-cobrar-fuera-master-30-min"
+      },
+      {
+        "title": "Hasta dónde aguanta y el informe · Máster · 30 min",
+        "fragment": "tema-6-hasta-donde-aguanta-y-el-informe-master-30-min"
+      }
     ]
   },
   "react": {
