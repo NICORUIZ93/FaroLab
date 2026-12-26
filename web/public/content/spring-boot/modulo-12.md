@@ -730,6 +730,13 @@ public class FacturacionListener {
 }
 ```
 
+Reinicia y crea el pedido de Camilo Vera:
+
+```salida
+$ curl -s -u operador:operador123 -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Camilo Vera","direccion":"Calle 100 # 19-61","valor":27000}'
+{"id":57,"cliente":"Camilo Vera","direccion":"Calle 100 # 19-61","valor":27000,"estado":"CREADO","creadoEn":"2026-12-09T00:37:28","conductor":null}
+```
+
 ```salida
 $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 2026-12-09T00:37:28.307-05:00  INFO [sin-solicitud] 20228 --- [reparto-api] [        kafka-4] c.r.api.facturacion.FacturacionListener  : Facturación: factura creada para el pedido 57 de Camilo Vera
@@ -737,7 +744,7 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 **Ejemplo 2 · El mismo evento dos veces**
 
-Detén la aplicación (un grupo no se puede mover mientras está conectado) y devuelve `facturacion` al principio del tópico. Para que el comando funcione, Kafka debe estar encendido: `docker compose up -d kafka`.
+Detén la aplicación (un grupo no se puede mover mientras está conectado) y devuelve `facturacion` al principio del tópico. Al apagarse, la aplicación también detiene sus contenedores: vuelve a encenderlos con `docker compose up -d` y espera unos 10 segundos. Enciéndelos todos y no solo uno: si Spring encuentra algún contenedor del proyecto encendido, no arranca los que falten y `bootRun` falla.
 
 ```salida
 $ docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --group facturacion --reset-offsets --to-earliest --topic pedidos --execute
@@ -868,7 +875,7 @@ Los mismos eventos llegaron otra vez, y cada uno se reconoció como repetido. Ni
 
 #### Comprueba que funciona
 
-1. Detén la aplicación, enciende Kafka con `docker compose up -d kafka`, ejecuta el `--reset-offsets --to-earliest … --execute` y arranca. Debes ver: en la consulta de `psql`, el pedido que ya tenía factura con `count` igual a `2`.
+1. Detén la aplicación, enciende los contenedores con `docker compose up -d`, ejecuta el `--reset-offsets --to-earliest … --execute` y arranca. Debes ver: en la consulta de `psql`, el pedido que ya tenía factura con `count` igual a `2`.
 
 **Si no ves eso:** si el reset dice que el grupo está activo, `reparto-api` sigue encendida: detenla primero. Si Flyway falla al agregar `UNIQUE`, no se ejecutó el `DELETE` de la misma migración: revisa que estén en el mismo archivo.
 
