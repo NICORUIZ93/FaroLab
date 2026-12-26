@@ -47,11 +47,11 @@ Que un emulador «soporte» un servicio puede significar cosas muy distintas. Po
 
 | Marca | Qué comprobamos | Servicios |
 | --- | --- | --- |
-| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 49 |
+| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 50 |
 | **Motor real** | Arranca un contenedor con el programa de verdad | 3 |
 | **Actúa** | Hace su trabajo y vimos el efecto | 8 |
 | **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 55 |
-| **Responde** | Contesta consultas; no creamos nada | 14 |
+| **Responde** | Contesta consultas; no creamos nada | 13 |
 | **Simulado** | Devuelve una respuesta fija o inventada | 6 |
 | **Parcial** | Faltan operaciones que intentamos usar | 5 |
 
@@ -198,7 +198,7 @@ Elige según la **pregunta** que vas a hacer, no según la moda. Buscar por clav
 | S3 Tables | Tablas Iceberg administradas | **Guarda** |
 | S3 Vectors | Buscar por parecido, base de los asistentes con IA | [Módulo 26](/curso/cloud/26) |
 | EFS | Carpeta compartida entre varios servidores | **Guarda** |
-| AWS Backup | Copias de seguridad de varios servicios en un sitio | **Guarda** |
+| AWS Backup | Copias de seguridad de varios servicios en un sitio | **Guarda** ([Módulo 27](/curso/cloud/27)) |
 | Data Lifecycle Manager | Copias automáticas de discos | **Guarda** |
 | DataSync | Mover muchos archivos hacia o desde AWS | **Guarda** |
 | Transfer Family | Recibir archivos por SFTP y dejarlos en S3 | **Guarda** |
@@ -530,7 +530,7 @@ Para IA de verdad en tu computador, el módulo 18 de Ciberseguridad usa un model
 | CloudWatch RUM | Medir lo que vive el usuario en su navegador | **Guarda** |
 | CloudWatch OAM | Ver métricas de varias cuentas juntas | **Guarda** |
 | Observability Admin | Activar la telemetría en toda la organización | **Parcial**: las operaciones que probamos no existen todavía |
-| Budgets | Avisar antes de gastar de más | **Guarda** |
+| Budgets | Avisar antes de gastar de más | **Guarda** ([Módulo 27](/curso/cloud/27)) |
 | Cost Explorer | Ver en qué se gasta | **Simulado**: devuelve cifras de ejemplo |
 | Cost and Usage Report | El detalle completo de la factura | **Guarda** |
 | BCM Data Exports | Exportar ese detalle a S3 | **Responde** |
@@ -553,7 +553,7 @@ Para IA de verdad en tu computador, el módulo 18 de Ciberseguridad usa un model
 | Control Catalog | Lista de controles de seguridad | **Parcial**: solo la lista de controles |
 | Resource Explorer | Buscar un recurso en toda la cuenta | **Actúa** |
 | Resource Groups | Agrupar recursos por etiqueta | **Parcial**: no admite grupos por etiqueta |
-| Tagging | Consultar etiquetas de muchos recursos | **Responde** |
+| Tagging | Consultar etiquetas de muchos recursos | [Módulo 27](/curso/cloud/27) |
 
 #### Ejemplos
 

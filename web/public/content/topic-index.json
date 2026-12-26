@@ -3081,6 +3081,24 @@
         "title": "Antes de ponerlo en producción, y cierre",
         "fragment": "tema-4-antes-de-ponerlo-en-produccion-y-cierre"
       }
+    ],
+    "27": [
+      {
+        "title": "Etiquetas: cada recurso con dueño",
+        "fragment": "tema-1-etiquetas-cada-recurso-con-dueno"
+      },
+      {
+        "title": "Estimar antes de crear y poner un aviso",
+        "fragment": "tema-2-estimar-antes-de-crear-y-poner-un-aviso"
+      },
+      {
+        "title": "Recuperar lo borrado en DynamoDB",
+        "fragment": "tema-3-recuperar-lo-borrado-en-dynamodb"
+      },
+      {
+        "title": "Copias que nadie puede borrar, y cierre",
+        "fragment": "tema-4-copias-que-nadie-puede-borrar-y-cierre"
+      }
     ]
   },
   "control-1": {

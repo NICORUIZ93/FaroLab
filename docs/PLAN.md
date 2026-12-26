@@ -22,7 +22,7 @@ Revisado el 14 de diciembre de 2026. Documentación maestra de continuidad y arq
   - [x] M24 Más bases (2026-12-26): OpenSearch, DocumentDB, Neptune (Gremlin) y Redshift (COPY desde S3) con motores reales, ejecutado desde cero. Redshift corre sobre PostgreSQL y la lección lo dice. Aurora se ve en el M12.
   - [x] M25 (2026-12-26): AppSync (GraphQL sobre DynamoDB), MSK (Redpanda) y Amazon MQ (RabbitMQ) actúan de verdad en Floci 2.7.0, ejecutado desde cero.
   - [x] M26 (2026-12-26): asistente con S3 Vectors (búsqueda real, filtro por audiencia, prueba de recuperación) y Bedrock simulado, declarado en la lección. Ejecutado desde cero.
-  - [ ] M27 Costos y respaldo
+  - [x] M27 (2026-12-26): etiquetas, estimación con Pricing (precios de muestra), restauración PITR y por respaldo en DynamoDB y S3 Object Lock actúan; Budgets y AWS Backup solo se guardan. Ejecutado desde cero.
   - [ ] M28–M30 Azure, Google Cloud y Oracle Cloud con sus emuladores
   - [ ] Proyecto final del curso, siempre en el último módulo (el M16 es el proyecto integrador de la primera parte)
 - [x] **Balanceo de carga donde corresponde** (2026-12-24, todo ejecutado): Docker M15 T5, Kubernetes M3 T5, Cloud M14 T3–T4 y M15, SQL M14 T3, Spring Microservices M4 T7. Pendiente: Spring Boot M16, WebSocket con varias copias y broker externo.

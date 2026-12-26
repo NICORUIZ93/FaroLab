@@ -246,4 +246,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Asistente con búsqueda real y modelo simulado, con filtro por audiencia y una prueba de recuperación, en ~/labs/cloud/aurora/ia',
     ['aws']
   ),
+  m(27, 'Costos y respaldo: que ni la factura ni un borrado te sorprendan', 'Costos y respaldo', 'Experto', '2 h 25 min', '#0f6d8c',
+    'Encuentra recursos sin dueño, estima el mes antes de crear, recupera datos borrados de DynamoDB y protege copias que nadie puede eliminar.',
+    ['Etiquetas: cada recurso con dueño', 'Estimar y poner un aviso', 'Recuperar lo borrado en DynamoDB', 'Object Lock y cierre'],
+    ['Detecta la cola sin equipo', 'Calcula el costo mensual con la Pricing API', 'Recupera un pedido borrado'],
+    ['¿Por qué PITR se activa antes del incidente?', '¿Qué no hace un presupuesto?'],
+    ['Tagging', 'Budgets', 'DynamoDB PITR', 'S3 Object Lock'],
+    'Revisión de etiquetas, estimación, restauración ensayada y copia protegida, en ~/labs/cloud/aurora/costos',
+    ['aws']
+  ),
 ];
