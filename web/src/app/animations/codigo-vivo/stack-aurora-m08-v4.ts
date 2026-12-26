@@ -56,10 +56,16 @@ export const SAV08_K8S: LiveCodeConfig = {
       output: { cmd: 'kubectl apply -f k8s.yaml', lines: ['deployment.apps/pedidos created', 'service/pedidos created'] },
     },
     {
-      caption: 'El servidor guarda el estado deseado: a partir de aquí trabaja para cumplirlo.',
+      caption: 'Los tres pods quedan listos.',
       files: [f('k8s.yaml', 'readinessProbe:', '  httpGet: { path: /salud, port: 3000 }')],
       active: 'k8s.yaml',
-      output: { cmd: 'kubectl get deploy pedidos', lines: ['réplicas deseadas: 3'] },
+      output: { cmd: 'kubectl get deploy pedidos', lines: ['réplicas listas: 3'] },
+    },
+    {
+      caption: 'Al borrar un pod, Kubernetes crea otro.',
+      files: [f('k8s.yaml', 'replicas: 3')],
+      active: 'k8s.yaml',
+      output: { cmd: 'kubectl delete pod', lines: ['tras borrar uno, réplicas listas: 3', 'pods con nombre nuevo: 1'] },
     },
   ],
 };

@@ -261,9 +261,9 @@ import { SAV04_DOMINIOS, SAV04_REINTENTOS, SAV04_ACL } from './codigo-vivo/stack
 import { SAV05_EVENTOS, SAV05_KAFKA, SAV05_WEBSOCKET } from './codigo-vivo/stack-aurora-m05-v4';
 import { SAV06_IDEMPOTENCIA, SAV06_WEBHOOK, SAV06_CONCILIACION } from './codigo-vivo/stack-aurora-m06-v4';
 import { SAV07_UNITARIAS, SAV07_INTEGRACION, SAV07_REGRESION } from './codigo-vivo/stack-aurora-m07-v4';
-import { SAV08_DOCKER, SAV08_CONFIG, SAV08_K8S } from './codigo-vivo/stack-aurora-m08-v4';
 import { SAV09_LOGS, SAV09_METRICAS, SAV09_TRAZAS } from './codigo-vivo/stack-aurora-m09-v4';
 import { SAV10_COMPONENTES, SAV10_REDUX, SAV10_API } from './codigo-vivo/stack-aurora-m10-v4';
+import { SAV08_DOCKER, SAV08_CONFIG, SAV08_K8S } from './codigo-vivo/stack-aurora-m08-v4';
 import { SAV11_WIDGETS, SAV11_CAPAS, SAV11_OFFLINE } from './codigo-vivo/stack-aurora-m11-v4';
 import { KM19OP_CRD, KM19OP_OPERATOR, KM19OP_RBAC } from './codigo-vivo/kubernetes-m19-operators';
 import { FL00_COMPOSE, FL00_CREDENCIALES, FL00_DIAGNOSTICO, FL00_PRIMER_SERVICIO } from './codigo-vivo/cloud-m00';
@@ -1494,15 +1494,15 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sav11-widgets': { title: ANIMATION_TITLES['sav11-widgets'], component: CodigoVivoComponent, inputs: { config: SAV11_WIDGETS } },
   'sav11-capas': { title: ANIMATION_TITLES['sav11-capas'], component: CodigoVivoComponent, inputs: { config: SAV11_CAPAS } },
   'sav11-offline': { title: ANIMATION_TITLES['sav11-offline'], component: CodigoVivoComponent, inputs: { config: SAV11_OFFLINE } },
+  'sav08-docker': { title: ANIMATION_TITLES['sav08-docker'], component: CodigoVivoComponent, inputs: { config: SAV08_DOCKER } },
+  'sav08-config': { title: ANIMATION_TITLES['sav08-config'], component: CodigoVivoComponent, inputs: { config: SAV08_CONFIG } },
+  'sav08-k8s': { title: ANIMATION_TITLES['sav08-k8s'], component: CodigoVivoComponent, inputs: { config: SAV08_K8S } },
   'sav10-componentes': { title: ANIMATION_TITLES['sav10-componentes'], component: CodigoVivoComponent, inputs: { config: SAV10_COMPONENTES } },
   'sav10-redux': { title: ANIMATION_TITLES['sav10-redux'], component: CodigoVivoComponent, inputs: { config: SAV10_REDUX } },
   'sav10-api': { title: ANIMATION_TITLES['sav10-api'], component: CodigoVivoComponent, inputs: { config: SAV10_API } },
   'sav09-logs': { title: ANIMATION_TITLES['sav09-logs'], component: CodigoVivoComponent, inputs: { config: SAV09_LOGS } },
   'sav09-metricas': { title: ANIMATION_TITLES['sav09-metricas'], component: CodigoVivoComponent, inputs: { config: SAV09_METRICAS } },
   'sav09-trazas': { title: ANIMATION_TITLES['sav09-trazas'], component: CodigoVivoComponent, inputs: { config: SAV09_TRAZAS } },
-  'sav08-docker': { title: ANIMATION_TITLES['sav08-docker'], component: CodigoVivoComponent, inputs: { config: SAV08_DOCKER } },
-  'sav08-config': { title: ANIMATION_TITLES['sav08-config'], component: CodigoVivoComponent, inputs: { config: SAV08_CONFIG } },
-  'sav08-k8s': { title: ANIMATION_TITLES['sav08-k8s'], component: CodigoVivoComponent, inputs: { config: SAV08_K8S } },
   'sav07-unitarias': { title: ANIMATION_TITLES['sav07-unitarias'], component: CodigoVivoComponent, inputs: { config: SAV07_UNITARIAS } },
   'sav07-integracion': { title: ANIMATION_TITLES['sav07-integracion'], component: CodigoVivoComponent, inputs: { config: SAV07_INTEGRACION } },
   'sav07-regresion': { title: ANIMATION_TITLES['sav07-regresion'], component: CodigoVivoComponent, inputs: { config: SAV07_REGRESION } },

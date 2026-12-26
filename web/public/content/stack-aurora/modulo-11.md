@@ -327,7 +327,15 @@ class PantallaPedidos extends StatelessWidget {
             if (store.sinConexion) const Text('Sin conexión: datos guardados'),
             if (store.pedidos.isEmpty) const Text('No hay pedidos'),
             Expanded(
-              child: ListView(children: [for (final p in store.pedidos) TarjetaPedido(pedido: p)]),
+              child: ListView(children: [
+                for (final p in store.pedidos)
+                  TarjetaPedido(
+                    pedido: p,
+                    alPagar: () => ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Pedido ${p.id}: aquí va el cobro del Módulo 6')),
+                    ),
+                  ),
+              ]),
             ),
           ]);
         },
@@ -391,6 +399,10 @@ void main() {
     await tester.pump();
     expect(find.text('Pedido 1 · Ana'), findsOneWidget);
     expect(find.text('Sin conexión: datos guardados'), findsOneWidget);
+
+    await tester.tap(find.text('Pagar'));
+    await tester.pump();
+    expect(find.text('Pedido 1: aquí va el cobro del Módulo 6'), findsOneWidget);
   });
 }
 ```
@@ -415,7 +427,7 @@ flutter analyze --no-pub 2>&1 | grep -E 'No issues|error|warning|info •' | sed
 No issues found!
 ```
 
-Para verla en pantalla: arranca el servidor del [Módulo 10](/curso/stack-aurora/10) o cualquier API con `GET /pedidos`, y ejecuta `flutter run` con un emulador o teléfono conectado. En el emulador de Android usa `flutter run --dart-define=API=http://10.0.2.2:3000`. Este último paso **no** se ejecutó al escribir el curso (no había emulador); las pruebas y el análisis sí.
+Para verla en pantalla: arranca cualquier API que responda `GET /pedidos` en el puerto 3000 y ejecuta `flutter run` con un emulador o teléfono conectado. En el emulador de Android usa `flutter run --dart-define=API=http://10.0.2.2:3000`. Al escribir el curso la app se compiló y ejecutó como aplicación de escritorio Linux (con y sin servidor); **no** se probó en un teléfono ni emulador.
 
 #### Comprueba que funciona
 

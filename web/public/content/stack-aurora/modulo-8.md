@@ -9,7 +9,7 @@
 **Al terminar este módulo podrás:**
 - Construir y ejecutar una imagen de tu servicio.
 - Configurarlo por entorno sin reconstruirla.
-- Declarar un despliegue de tres réplicas y aplicarlo en un Kubernetes local.
+- Desplegar tres réplicas en un Kubernetes local y ver cómo se reponen.
 
 ## Punto de partida
 
@@ -142,7 +142,7 @@ node_modules
 docker build -q -t aurora-pedidos:1 . > /dev/null && echo "imagen creada"
 docker rm -f aurora-api > /dev/null 2>&1
 docker run -d --name aurora-api -p 3000:3000 aurora-pedidos:1 > /dev/null
-sleep 2
+sleep 3
 curl -s localhost:3000/salud; echo
 docker exec aurora-api whoami
 docker stop aurora-api > /dev/null
@@ -152,7 +152,7 @@ docker rm aurora-api > /dev/null
 
 ```salida
 imagen creada
-{"ok":true,"entorno":"desarrollo","instancia":"3bffb473e348"}
+{"ok":true,"entorno":"desarrollo","instancia":"df515adb9e34"}
 node
 listo en 3000 (desarrollo)
 SIGTERM recibido, cerrando
@@ -189,8 +189,8 @@ docker image ls aurora-pedidos --format "imágenes: {{.Repository}}:{{.Tag}}"
 ```
 
 ```salida
-{"ok":true,"entorno":"pruebas","instancia":"825eb46d4ce7"}
-{"ok":true,"entorno":"produccion","instancia":"8f6de260df36"}
+{"ok":true,"entorno":"pruebas","instancia":"ace2c45f1cd6"}
+{"ok":true,"entorno":"produccion","instancia":"332ce2cbd867"}
 imágenes: aurora-pedidos:1
 ```
 
@@ -264,27 +264,28 @@ docker save aurora-pedidos:1 | docker exec -i aurora-k3s ctr images import - > /
 clúster listo e imagen cargada
 ```
 
-Aplica el manifiesto. El servidor de Kubernetes lo valida y crea los dos objetos:
+Aplica el manifiesto, espera a que los pods estén listos y borra uno para ver la reposición:
 
 ```bash
 kc() { docker exec aurora-k3s kubectl "$@"; }
 docker exec -i aurora-k3s kubectl apply -f - < k8s.yaml
-kc get deploy pedidos -o jsonpath="réplicas deseadas: {.spec.replicas}{\"\\n\"}"
+kc rollout status deploy/pedidos --timeout=150s > /dev/null
+kc get deploy pedidos -o jsonpath="réplicas listas: {.status.readyReplicas}{\"\\n\"}"
+kc get pods -o name | sort > antes.txt
+kc delete $(head -1 antes.txt) > /dev/null
+sleep 3; kc rollout status deploy/pedidos --timeout=150s > /dev/null
+kc wait --for=condition=Ready pod -l app=pedidos --timeout=100s > /dev/null 2>&1
+kc get pods -o name | sort > despues.txt
+kc get deploy pedidos -o jsonpath="tras borrar uno, réplicas listas: {.status.readyReplicas}{\"\\n\"}"
+echo "pods con nombre nuevo: $(comm -13 antes.txt despues.txt | wc -l | tr -d ' ')"
 ```
 
 ```salida
 deployment.apps/pedidos created
 service/pedidos created
-réplicas deseadas: 3
-```
-
-Ahora espera a que los pods estén listos, borra uno y mira cómo aparece otro. Esta parte **no lleva salida copiada**: el equipo donde se escribió el curso no puede arrancar pods dentro de contenedores, así que la compruebas tú.
-
-```sh
-docker exec aurora-k3s kubectl rollout status deploy/pedidos
-docker exec aurora-k3s kubectl get pods
-docker exec aurora-k3s kubectl delete pod NOMBRE_DE_UN_POD
-docker exec aurora-k3s kubectl get pods
+réplicas listas: 3
+tras borrar uno, réplicas listas: 3
+pods con nombre nuevo: 1
 ```
 
 ```bash
@@ -305,7 +306,7 @@ tipos: sin errores
 
 #### Comprueba que funciona
 
-Tras borrar un pod, la lista vuelve a tener tres y uno de los nombres es nuevo. Si `rollout status` no termina, mira la causa con `kubectl describe pod`.
+Antes y después hay 3 réplicas, y un pod cambió de nombre. Si `rollout status` no termina, mira la causa con `kubectl describe pod`.
 
 ## Autoevaluación del capítulo
 
