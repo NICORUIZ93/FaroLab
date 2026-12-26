@@ -2973,6 +2973,24 @@
         "title": "CodePipeline: todo el camino, y cierre",
         "fragment": "tema-5-codepipeline-todo-el-camino-y-cierre"
       }
+    ],
+    "21": [
+      {
+        "title": "EventBridge Scheduler: hacer algo a una hora",
+        "fragment": "tema-1-eventbridge-scheduler-hacer-algo-a-una-hora"
+      },
+      {
+        "title": "Cuando el destino falla: reintentos y cola de muertos",
+        "fragment": "tema-2-cuando-el-destino-falla-reintentos-y-cola-de-muertos"
+      },
+      {
+        "title": "EventBridge Pipes: pasar solo lo que importa",
+        "fragment": "tema-3-eventbridge-pipes-pasar-solo-lo-que-importa"
+      },
+      {
+        "title": "SES: enviar correos, y cierre",
+        "fragment": "tema-4-ses-enviar-correos-y-cierre"
+      }
     ]
   },
   "control-1": {

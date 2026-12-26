@@ -192,4 +192,13 @@ export const CLOUD_MODULES: CourseModule[] = [
     'Pipeline de cuatro etapas que prueba, pide aprobación y despliega una función con canario, en ~/labs/cloud/aurora/entrega',
     ['aws']
   ),
+  m(21, 'Automatizar: Scheduler, Pipes y SES', 'Automatización', 'Experto', '2 h 20 min', '#0f6d8c',
+    'Haz que la tienda actúe sola: tareas a una hora, cola de muertos para lo que falla, tuberías que filtran pedidos y correos con plantillas.',
+    ['EventBridge Scheduler: hacer algo a una hora', 'Cuando el destino falla: reintentos y cola de muertos', 'EventBridge Pipes: pasar solo lo que importa', 'SES: enviar correos, y cierre'],
+    ['Programa una tarea única y otra repetida', 'Filtra los pedidos grandes sin escribir una función', 'Envía un correo automático con plantilla'],
+    ['¿Cómo te enteras de que una tarea programada no corrió?', '¿Qué le pasa a un mensaje que no cumple el filtro de un pipe?'],
+    ['EventBridge Scheduler', 'EventBridge Pipes', 'SES', 'SQS', 'Lambda'],
+    'Pedidos grandes filtrados y avisados por correo sin intervención, en ~/labs/cloud/aurora/auto',
+    ['aws']
+  ),
 ];

@@ -1093,6 +1093,58 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "21",
+   "kind": "current",
+   "title": null,
+   "topicCount": 4,
+   "topics": [
+    {
+     "title": "EventBridge Scheduler: hacer algo a una hora",
+     "status": "actual",
+     "current": {
+      "module": "21",
+      "order": 1,
+      "fragment": "tema-1-eventbridge-scheduler-hacer-algo-a-una-hora"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cuando el destino falla: reintentos y cola de muertos",
+     "status": "actual",
+     "current": {
+      "module": "21",
+      "order": 2,
+      "fragment": "tema-2-cuando-el-destino-falla-reintentos-y-cola-de-muertos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "EventBridge Pipes: pasar solo lo que importa",
+     "status": "actual",
+     "current": {
+      "module": "21",
+      "order": 3,
+      "fragment": "tema-3-eventbridge-pipes-pasar-solo-lo-que-importa"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "SES: enviar correos, y cierre",
+     "status": "actual",
+     "current": {
+      "module": "21",
+      "order": 4,
+      "fragment": "tema-4-ses-enviar-correos-y-cierre"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

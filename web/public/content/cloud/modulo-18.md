@@ -47,10 +47,10 @@ Que un emulador «soporte» un servicio puede significar cosas muy distintas. Po
 
 | Marca | Qué comprobamos | Servicios |
 | --- | --- | --- |
-| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 34 |
+| **Laboratorio** | Tiene un módulo del curso donde lo practicas | 37 |
 | **Motor real** | Arranca un contenedor con el programa de verdad | 9 |
-| **Actúa** | Hace su trabajo y vimos el efecto | 14 |
-| **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 58 |
+| **Actúa** | Hace su trabajo y vimos el efecto | 12 |
+| **Guarda** | Creamos un recurso y lo volvimos a leer; no probamos que actúe | 57 |
 | **Responde** | Contesta consultas; no creamos nada | 14 |
 | **Simulado** | Devuelve una respuesta fija o inventada | 6 |
 | **Parcial** | Faltan operaciones que intentamos usar | 5 |
@@ -272,15 +272,15 @@ Aquí están las piezas que unen sistemas. Una regla simple: **SQS** si hay una 
 | SNS | Avisar a muchos a la vez | [Módulo 4](/curso/cloud/4) |
 | EventBridge | Reglas que dirigen eventos | [Módulo 4](/curso/cloud/4) |
 | EventBridge (API nueva) | El mismo servicio con otra interfaz | **Responde**: Floci la lista; no la probamos por separado |
-| EventBridge Scheduler | Ejecutar algo a cierta hora | **Actúa** |
-| EventBridge Pipes | Unir un origen y un destino sin escribir una función | **Actúa** |
+| EventBridge Scheduler | Ejecutar algo a cierta hora | [Módulo 21](/curso/cloud/21) |
+| EventBridge Pipes | Unir un origen y un destino sin escribir una función | [Módulo 21](/curso/cloud/21) |
 | Kinesis Data Streams | Eventos en orden para varios lectores | [Módulo 17](/curso/cloud/17) |
 | Data Firehose | Llevar eventos a S3 por lotes | [Módulo 17](/curso/cloud/17) |
 | Managed Flink | Calcular sobre eventos en vivo | **Guarda** |
 | Kinesis Video Streams | Recibir video de cámaras | **Guarda** |
 | MSK | Kafka administrado | **Motor real** |
 | Amazon MQ | RabbitMQ o ActiveMQ administrados | **Motor real** |
-| SES | Enviar correos desde tu aplicación | **Guarda** |
+| SES | Enviar correos desde tu aplicación | [Módulo 21](/curso/cloud/21) |
 | IoT Core | Registrar y conectar dispositivos | **Guarda** |
 | IoT Data | El último estado conocido de un dispositivo | **Actúa** |
 | Amazon Connect | Centro de llamadas | **Guarda** |
