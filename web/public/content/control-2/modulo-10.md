@@ -29,6 +29,18 @@ flowchart LR
 
 ## Aprende construyendo
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+En el módulo 6 colocaste los polos midiendo todos los estados. Aquí los colocas con **una sola medición** y un controlador escrito como cociente de polinomios. No hace falta un observador aparte: queda escondido dentro del controlador. La herramienta es igualar coeficientes, lo mismo que en fracciones parciales.
+
+| Símbolo | Qué es |
+|---|---|
+| \(A(s), B(s)\) | Denominador y numerador de la **planta** (aquí no son matrices) |
+| \(A_c(s), B_c(s)\) | Denominador y numerador del **controlador** |
+| \(A_{\text{des}}(s)\) | Polinomio con los polos que quieres |
+| Grado | La potencia más alta de \(s\) |
+| Coprimos | Sin raíces en común |
+
 ### Tema 1: La ecuación diofántica · Experto · 45 min
 
 #### Marco teórico
@@ -69,6 +81,86 @@ La solución existe solo si el numerador \(B(s)\) y el denominador \(A(s)\) de l
 El modo inestable desaparece de \(Y/R\) pero sigue vivo en las transferencias internas (desde perturbaciones o ruido hacia \(U\)): el sistema es **internamente inestable** y diverge ante cualquier perturbación.
 
 </details>
+
+## Taller 10: Colocar tres polos con un controlador de primer orden
+
+> **Qué vas a resolver:** el motor de posición \(\frac{1}{s(s+2)}\) con polos en \(-2\pm 2j\) y \(-4\). Decides de qué grado debe ser el controlador, resuelves la diofántica y descubres por qué la respuesta se pasa más de lo esperado.
+
+### Paso 1. ¿De qué grado?
+
+La planta tiene grado \(n = 2\). Un controlador de grado \(n-1 = 1\) alcanza: \(C(s) = \frac{b_1s + b_0}{s + a_0}\). Tiene **tres** incógnitas, y el lazo cerrado tiene grado \(2+1 = 3\), o sea **tres** coeficientes libres. Las cuentas cuadran.
+
+### Paso 2. El polinomio deseado
+
+- \(-2\pm2j\): \((s+2)^2 + 2^2 = s^2+4s+8\).
+- Por \((s+4)\): \(s^3 + 4s^2 + 8s + 4s^2 + 16s + 32 = s^3 + 8s^2 + 24s + 32\).
+
+### Paso 3. Igualar coeficientes
+
+\[
+(s^2+2s)(s+a_0) + (b_1s+b_0) = s^3 + (a_0+2)s^2 + (2a_0+b_1)s + b_0
+\]
+
+| Potencia | Igualdad | Resultado |
+|---|---|---|
+| \(s^2\) | \(a_0 + 2 = 8\) | \(a_0 = 6\) |
+| \(s^1\) | \(2a_0 + b_1 = 24\) | \(b_1 = 12\) |
+| \(s^0\) | \(b_0 = 32\) | \(b_0 = 32\) |
+
+\(C(s) = \frac{12s+32}{s+6}\). Tiene el cero en \(-2{,}67\) y el polo en \(-6\): es un compensador de adelanto, el mismo de Control 1, pero aquí salió de una cuenta y no de tanteo.
+
+### Paso 4. El cero que nadie pidió
+
+La respuesta a la referencia es \(\frac{Y}{R} = \frac{B\,B_c}{A_{\text{des}}} = \frac{12s+32}{s^3+8s^2+24s+32}\). Los polos son los que pediste, pero apareció un cero en \(-2{,}67\). Un cero cercano aumenta el sobrepico. Se arregla pasando la referencia por un prefiltro \(F(s) = \frac{32}{12s+32}\), que lo cancela. Se puede cancelar sin peligro porque es un cero estable.
+
+### Paso 5. Compruébalo
+
+`taller10.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+# Incógnitas a0, b1, b0: una fila por cada potencia de s
+M = np.array([[1, 0, 0], [2, 1, 0], [0, 0, 1]], float)
+a0, b1, b0 = np.linalg.solve(M, [8 - 2, 24, 32])
+print(f"C(s) = ({b1:.0f}s + {b0:.0f}) / (s + {a0:.0f})")
+
+lazo = np.polyadd(np.polymul([1, 2, 0], [1, a0]), [b1, b0])
+print("lazo cerrado:", lazo, " polos:", np.round(np.roots(lazo), 3))
+
+t = np.linspace(0, 4, 800)
+for nombre, num in (("directo", [b1, b0]), ("con prefiltro", [b0])):
+    _, y = step(lti(num, lazo), T=t)
+    print(f"{nombre:>13}: valor final = {y[-1]:.3f}   sobrepico = {100 * (y.max() - 1):.1f} %")
+    plt.plot(t, y, label=nombre)
+plt.xlabel("tiempo (s)")
+plt.ylabel("posición")
+plt.legend()
+plt.savefig("m10-diofantica.png")
+```
+
+```bash
+python3 taller10.py
+```
+
+```salida
+C(s) = (12s + 32) / (s + 6)
+lazo cerrado: [ 1.  8. 24. 32.]  polos: [-4.+0.j -2.+2.j -2.-2.j]
+      directo: valor final = 1.000   sobrepico = 7.9 %
+con prefiltro: valor final = 0.999   sobrepico = 2.7 %
+```
+
+![Con los mismos polos, el cero del controlador produce más sobrepico; el prefiltro lo reduce](./figures/m10-diofantica.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(a_0 = 8\) | Olvidaste el 2 de la planta | El coeficiente de \(s^2\) es \(a_0 + 2\). |
+| \(b_1 = 24\) | No restaste \(2a_0\) | \(b_1 = 24 - 12 = 12\). |
+| Sobran ecuaciones | Controlador de grado 0 (solo una ganancia) | Con una ganancia no se colocan tres polos: sube a grado \(n-1\). |
 
 ### Ejercicios propuestos (con solución paso a paso)
 

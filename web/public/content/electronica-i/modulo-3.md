@@ -9,6 +9,17 @@
 - Deducir \(v_L = L\frac{di_L}{dt}\) desde la ley de Faraday y calcular la inductancia \(L = N^2\mu A/\ell\) de un solenoide.
 - Deducir la energía magnética \(w_L = \frac{1}{2}Li_L^2\) y justificar por qué la corriente es continua y el inductor es un corto en DC.
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Una bobina es como un volante pesado. Cuesta ponerlo a girar y, una vez girando, cuesta detenerlo. Si lo frenas de golpe, golpea. Con la corriente pasa igual: **no puede saltar**, y si la cortas de repente la bobina responde con una tensión enorme.
+
+| Símbolo | Qué es | Unidad |
+|---|---|---|
+| \(B\) | Campo magnético | T (tesla) |
+| \(\Phi\) | Flujo: cuánto campo atraviesa una espira | Wb |
+| \(L\) | Inductancia: cuánta tensión hace falta por cada A/s | H (henrio) |
+| \(w\) | Energía guardada: \(\frac12Li^2\) | J |
+
 ### Tema 1: Campo magnético de una corriente: ley de Biot-Savart · Aplicación · 30 min
 
 #### Problema de apertura
@@ -76,6 +87,73 @@ w_L(t) = \int_{-\infty}^t \left(L\frac{di_L}{d\tau}\right)i_L\,d\tau = L\int_0^{
 **Consecuencias que se leen directamente de \(v_L = L\,di_L/dt\):**
 1. **En DC estable:** \(i_L\) es constante \(\implies di_L/dt = 0 \implies v_L = 0\): el inductor se comporta como un **cortocircuito**.
 2. **Continuidad de la corriente:** un salto brusco en \(i_L\) haría \(di_L/dt \to \infty\), exigiendo un voltaje infinito; por eso \(\boxed{\,i_L(0^+) = i_L(0^-)\,}\).
+
+## Taller 3: Por qué un relé quema transistores
+
+> **Qué vas a resolver:** un relé de 12 V tiene 100 Ω y 0.3 H. Calculas la energía que guarda, el golpe que da al apagarlo y cómo un diodo de pocos centavos lo evita.
+
+### Paso 1. Encendido
+
+Con el relé estable: \(I = \frac{12}{100} = 0.12\) A. Guarda \(\frac12\cdot0.3\cdot0.0144 = 2.16\) mJ. Parece poco.
+
+### Paso 2. Apagado sin protección
+
+El transistor corta en 1 µs: \(v = L\frac{\Delta i}{\Delta t} = 0.3\cdot\frac{0.12}{10^{-6}} = 36\,000\) V en teoría. En la práctica el transistor se rompe mucho antes, a 40 o 60 V, y la energía sale por ahí.
+
+### Paso 3. Con diodo
+
+Un diodo en paralelo, al revés de la fuente, le da a la corriente un camino. La bobina empuja solo 0.7 V. La corriente se apaga con \(\tau = \frac LR = 3\) ms, y el transistor solo ve \(12+0.7 = 12.7\) V.
+
+El precio: el relé tarda más en soltar. Si importa la rapidez, se usa un Zener en serie con el diodo.
+
+### Paso 4. Compruébalo
+
+`taller3.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+L, R, Icorte, dt = 0.3, 100.0, 0.12, 1e-7
+suelta = 0.02                                        # el relé suelta por debajo de 20 mA
+for nombre, freno in (("diodo", 0.7), ("diodo + Zener de 24 V", 24.7)):
+    i, t, xs, ys = Icorte, 0.0, [], []
+    ts = None
+    while i > 0:
+        xs.append(t * 1000)
+        ys.append(i * 1000)
+        i -= (freno + R * i) / L * dt                # la corriente sigue circulando por el diodo
+        t += dt
+        if ts is None and i < suelta:
+            ts = t
+    print(f"{nombre:>22}: el transistor ve {12 + freno:.1f} V   el relé suelta en {ts * 1000:.2f} ms")
+    plt.plot(xs, ys, label=nombre)
+print(f"sin protección, cortando en 1 µs: {L * Icorte / 1e-6:.0f} V en teoría")
+plt.xlabel("tiempo (ms)")
+plt.ylabel("corriente (mA)")
+plt.legend()
+plt.savefig("m3-rele.png")
+```
+
+```bash
+python3 taller3.py
+```
+
+```salida
+                 diodo: el transistor ve 12.7 V   el relé suelta en 4.64 ms
+ diodo + Zener de 24 V: el transistor ve 36.7 V   el relé suelta en 0.95 ms
+sin protección, cortando en 1 µs: 36000 V en teoría
+```
+
+![Con solo el diodo la corriente se apaga lento; con el Zener se apaga mucho más rápido](./figures/m3-rele.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| El diodo se calienta apenas conectas | Lo pusiste al derecho | El cátodo (la raya) va al positivo: en marcha normal no conduce. |
+| 36 V | Olvidaste el 10⁻⁶ o los mH | Pasa todo a segundos y henrios. |
+| La corriente salta a 0 en tu dibujo | La bobina no lo permite | Cae como exponencial con \(\tau = L/R\). |
 
 ### Tema 4: Ejercicios propuestos · Aplicación · 60 min
 
@@ -172,7 +250,6 @@ Un conductor forma un arco de \(90^\circ\) (un cuarto de circunferencia) de radi
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Por la ley de Biot-Savart, cada arco circular de ángulo \(\theta\) (en radianes) y radio \(r\) contribuye proporcionalmente al centro de curvatura: \(B = \frac{\mu_0 i}{4\pi r}\theta\); para \(90^\circ\) (\(\theta = \pi/2\)) equivale a \(\frac{1}{4}\) de espira completa.
-- **Mapa de la pregunta — TE DAN:** Un conductor forma un arco de \(90^\circ\) (un cuarto de circunferencia) de radio \(r = 5\,\text{cm}\) con corriente \(i = 8\,\text{A}\). Halla \(B\) en el centro de curvatura.
 Una espira completa da \(\frac{\mu_0 i}{2r}\); un cuarto da la cuarta parte: \(B = \frac{\mu_0 i}{8r} = \frac{4\pi\times 10^{-7}(8)}{8(0.05)} = 8\pi\times 10^{-6} \approx \mathbf{25.13\,\mu\text{T}}\).
 - **Comprobación:** Verifica unidades SI (\((\text{T}\cdot\text{m/A})\cdot\text{A}/\text{m} = \text{T}\)) y que un cuarto de espira dé exactamente la cuarta parte de \(B_{\text{espira}} = \frac{\mu_0 i}{2r} \approx 100.5\,\mu\text{T}\).
 
@@ -188,7 +265,6 @@ Un relé de \(L = 0.5\,\text{H}\) conduce \(2\,\text{A}\) y se abre abruptamente
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** La ley constitutiva del inductor \(v_L = L\,di_L/dt\) indica que interrumpir una corriente en un tiempo \(\Delta t\) muy corto produce un pico de voltaje proporcional a \(\Delta i/\Delta t\) para oponerse al cambio de flujo (ley de Lenz).
-- **Mapa de la pregunta — TE DAN:** Un relé de \(L = 0.5\,\text{H}\) conduce \(2\,\text{A}\) y se abre abruptamente en \(0.1\,\text{ms}\). Estima el pico de voltaje inducido \(v_L\).
 \[\lvert v_L\rvert \approx L\frac{\Delta i}{\Delta t} = 0.5\frac{2}{0.1\times 10^{-3}} = \mathbf{10\,000\,\text{V}}\]
 (Por eso todo transistor que conmuta bobinas lleva un diodo flyback en paralelo.)
 - **Comprobación:** Verifica unidades (\(\text{H}\cdot\text{A/s} = \text{V}\)) y que la energía magnética inicial \(w_L = \frac{1}{2}(0.5)(2^2) = 1\,\text{J}\) debe disiparse en el arco o en un diodo flyback.

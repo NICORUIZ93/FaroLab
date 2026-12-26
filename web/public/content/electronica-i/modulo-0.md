@@ -6,63 +6,150 @@
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#mate)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
-Este curso se resuelve con **papel, lápiz y una calculadora científica**: aquí no se programa. La guía de arriba te servirá en los cursos que sí usan código.
+Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los talleres traen además un programa corto de **Python** para comprobar tu cuenta: es opcional. Para usarlo, instala una sola vez las librerías con `python3 -m pip install numpy scipy matplotlib sympy`.
 
 > **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
 > - **Qué NO cubre (Fuente Única de Verdad):** No cubre circuitos DC básicos (`circuitos-i`), diseño digital (`diseno-digital`) ni electrónica de potencia o analógica avanzada.
 
-**Objetivo:** Verificar los prerrequisitos de entrada antes de comenzar el Módulo 1.
+**Objetivo:** saber qué vas a construir en este curso y comprobar, con 10 preguntas, que tienes las bases para empezar.
 
-#### Problema de apertura
-¿Cuentas con el dominio algebraico, físico o matemático previo necesario para abordar **Orientación y Puerta de Entrada (Electrónica I)** sin atascarte en despejes o signos?
+**Sigues con:** [Módulo 1: Amplificador operacional ideal](/curso/electronica-i/1).
 
-#### Marco teórico y modelo mental
-El Módulo 0 sirve exclusivamente como orientación, mapa de ruta y puerta de entrada diagnóstica. El contenido técnico formal inicia en el Módulo 1.
+### Tema 1: De los circuitos a la electrónica · Fundamentos · 15 min
 
-### Tema 1: Puerta de entrada (Diagnóstico de 10 preguntas) · Básico · 30 min
+En Circuitos I todos los elementos eran **pasivos**: gastan o guardan energía, pero no agrandan una señal. La electrónica empieza cuando un componente controla la energía de otra fuente: un sensor entrega 10 mV y a la salida aparecen 5 V. Esa energía extra la pone la fuente de alimentación; el transistor solo abre y cierra la llave.
 
-#### Procedimiento y ejemplo resuelto paso a paso (Diagnóstico)
+| Módulos | Qué aprendes | Para qué sirve |
+|---|---|---|
+| 1 | Amplificador operacional | Sumar, restar y amplificar señales de sensores |
+| 2 a 5 | Capacitores, bobinas y transitorios | Entender tiempos: cuánto tarda en cargar o en oscilar |
+| 6 | Diodos | Convertir alterna en continua y proteger circuitos |
+| 7 a 9 | Transistores BJT y MOSFET | Amplificar y encender cargas desde un microcontrolador |
+| 10 | Filtros, integradores y controladores | Construir un PI de verdad, antes de Control 1 |
 
-1) Divisor de tensión; 2) Thévenin equivalente; 3) derivada de `e^{-t/τ}`; 4) `i = C dv/dt` si `v` es constante; 5) `v = L di/dt` si `i` es constante; 6) raíz de `s^2 + 3s + 2 = 0`; 7) caída típica de diodo de silicio; 8) región activa vs saturación; 9) tierra virtual en op-amp; 10) ganancia en dB de 10.
+**Qué necesitas:** lápiz y calculadora. Si tienes protoboard, mejor: casi todos los circuitos se arman con componentes comunes.
+
+### Tema 2: Prueba de entrada: 10 preguntas · Fundamentos · 40 min
+
+Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empieza el módulo 1. Si fallas alguna, el enlace te lleva justo al tema que te falta: repásalo y vuelve.
+
+#### Pregunta 1
+Una fuente de 10 V alimenta \(R_1 = 2\ \text{k}\Omega\) en serie con \(R_2 = 3\ \text{k}\Omega\). ¿Qué tensión hay en \(R_2\)?
 
 <details>
-<summary>Ver respuestas del diagnóstico inicial</summary>
+<summary>Ver respuesta</summary>
 
-1) `V·R2/(R1+R2)`, 2) `Vth` en serie con `Rth`, 3) `-(1/τ)e^{-t/τ}`, 4) `0 A`, 5) `0 V`, 6) `-1, -2`, 7) `0.7 V`, 8) amplificación lineal vs interruptor cerrado, 9) `v+ ≈ v-`, 10) `20 dB`.
+\(10\cdot\frac{3}{2+3} = 6\ \text{V}\).
+
+**Si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
-Identifica cuáles de las 10 preguntas fallaste o dudaste antes de abrir el desplegable.
+#### Pregunta 2
+Halla el equivalente de Thévenin visto desde \(R_2\) en ese circuito, si quitas \(R_2\).
 
 <details>
-<summary>Comprobar criterio de paso</summary>
+<summary>Ver respuesta</summary>
 
-Si acertaste al menos 8/10, avanza al Módulo 1; si no, repasa el prerrequisito indicado en el Contrato del curso.
+Sin \(R_2\) no circula corriente: \(V_{th} = 10\ \text{V}\). Con la fuente apagada solo queda \(R_1\): \(R_{th} = 2\ \text{k}\Omega\).
+
+**Si fallaste:** [Circuitos I, módulo 3](/curso/circuitos-i/3).
 
 </details>
 
-#### Detecta el error
-Un estudiante salta directamente a mallas o fasores sin dominar despejes 2×2 ni prefijos SI (m, µ, k, M) y pierde horas por errores de escala.
-
-### Ejercicios propuestos (con solución paso a paso)
-
-#### Ejercicio 1 (Nivel 1 · Base)
-Completa y registra tus respuestas del diagnóstico inicial en tu bitácora.
+#### Pregunta 3
+¿Cuánta corriente pasa por 470 Ω con 9,3 V?
 
 <details>
-<summary>Ver solución paso a paso</summary>
+<summary>Ver respuesta</summary>
 
-- **Regla aplicada y por qué (teoría):** El análisis de electrónica analógica parte de leyes de circuitos DC (divisor de tensión, Thévenin), cálculo básico (derivada exponencial, raíces de 2.º orden) y relaciones constitutivas elementales (\(i=C\,dv/dt\), \(v=L\,di/dt\), \(v_+ \approx v_-\), \(V_D \approx 0.7\,\text{V}\)).
-- **Paso 1 · Planteamiento y cálculo:** 1) `V·R2/(R1+R2)`, 2) `Vth` en serie con `Rth`, 3) `-(1/τ)e^{-t/τ}`, 4) `0 A`, 5) `0 V`, 6) `-1, -2`, 7) `0.7 V`, 8) amplificación lineal vs interruptor cerrado, 9) `v+ ≈ v-`, 10) `20 dB`.
-- **Comprobación:** Compara tus 10 respuestas con la clave anterior; si tienes menos de 8 aciertos, repasa el prerrequisito (`circuitos-i`, `fisica-em` o `calculo`) antes de avanzar.
+\(\frac{9{,}3}{470} = 19{,}8\ \text{mA}\).
+
+**Si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
 
 </details>
 
-### Verificación autónoma y rutas de retorno
-1. **Criterio 1:** ¿Aprobaste al menos 8/10 preguntas del diagnóstico? — Si fallas, vuelve al curso prerrequisito.
-2. **Criterio 2:** ¿Tienes claro qué cubre y qué NO cubre este curso? — Si fallas, relee el *Contrato del curso*.
-3. **Criterio 3:** ¿Tienes lista tu carpeta o cuaderno de laboratorio? — Si fallas, créala antes de pasar al Módulo 1.
+#### Pregunta 4
+¿Cuánto es 4,7 kΩ por 2 mA?
 
-#### Puente al siguiente módulo
-Con el diagnóstico superado, inicia el Módulo 1.
+<details>
+<summary>Ver respuesta</summary>
+
+\(4700\cdot 0{,}002 = 9{,}4\ \text{V}\). Atajo: kΩ por mA da V directamente.
+
+**Si fallaste:** [Matemáticas Base, módulo 1](/curso/matematicas-base/1).
+
+</details>
+
+#### Pregunta 5
+Un capacitor lleva mucho tiempo a 5 V fijos. ¿Cuánta corriente pasa por él?
+
+<details>
+<summary>Ver respuesta</summary>
+
+Cero: \(i = C\frac{dv}{dt}\) y la tensión no cambia. En continua es un circuito abierto.
+
+**Si fallaste:** [Circuitos I, módulo 4](/curso/circuitos-i/4).
+
+</details>
+
+#### Pregunta 6
+Una bobina lleva mucho tiempo con 2 A fijos. ¿Qué tensión tiene?
+
+<details>
+<summary>Ver respuesta</summary>
+
+Cero: \(v = L\frac{di}{dt}\). En continua se comporta como un cable.
+
+**Si fallaste:** [Circuitos I, módulo 4](/curso/circuitos-i/4).
+
+</details>
+
+#### Pregunta 7
+Deriva \(v(t) = 12e^{-t/0{,}5}\).
+
+<details>
+<summary>Ver respuesta</summary>
+
+\(-\frac{12}{0{,}5}e^{-t/0{,}5} = -24e^{-2t}\).
+
+**Si fallaste:** [Cálculo, módulo 1](/curso/calculo/1).
+
+</details>
+
+#### Pregunta 8
+Resuelve \(s^2+3s+2 = 0\).
+
+<details>
+<summary>Ver respuesta</summary>
+
+\((s+1)(s+2) = 0\): \(s = -1\) y \(s = -2\).
+
+**Si fallaste:** [Matemáticas Base, módulo 5](/curso/matematicas-base/5).
+
+</details>
+
+#### Pregunta 9
+Despeja \(V_o\) de \(\frac{V_i - 0}{R_1} = \frac{0 - V_o}{R_f}\).
+
+<details>
+<summary>Ver respuesta</summary>
+
+\(V_o = -\frac{R_f}{R_1}V_i\). Es la fórmula del primer circuito del módulo 1.
+
+**Si fallaste:** [Matemáticas Base, módulo 3](/curso/matematicas-base/3).
+
+</details>
+
+#### Pregunta 10
+¿Cuántos decibeles es una ganancia de tensión de 10?
+
+<details>
+<summary>Ver respuesta</summary>
+
+\(20\log_{10}10 = 20\ \text{dB}\).
+
+**Si fallaste:** [Matemáticas Base, módulo 6](/curso/matematicas-base/6).
+
+</details>
+

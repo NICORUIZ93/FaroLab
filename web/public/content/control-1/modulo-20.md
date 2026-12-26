@@ -34,7 +34,6 @@ Para \(L_1(s)=\dfrac{8}{s(s^2+6s+8)}\), halla \(\omega_{pc}\), el margen de gana
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Cálculo de frecuencias de cruce de fase (\(\angle L=-180^\circ\)) y ganancia (\(|L|=1\)) para obtener MG y MF.
-- **Mapa de la pregunta — TE DAN:** \(L_1(s)=\dfrac{8}{s(s^2+6s+8)}\).
 - **Mapa de la pregunta — TE PIDEN:** \(\omega_{pc}\), MG, \(\omega_{gc}\) y MF.
 Factorizando: \(L_1=\dfrac{8}{s(s+2)(s+4)}\).
 
@@ -82,7 +81,6 @@ Para \(L_2(s)=\dfrac{K(s+3)}{s(s-1)}\), evalúa \(Z=N+P\) para \(K=0.5\) y \(K=2
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Criterio de Nyquist \(Z=N+P\) para una planta con polo inestable en lazo abierto (\(P=1\)).
-- **Mapa de la pregunta — TE DAN:** \(L_2(s)=\dfrac{K(s+3)}{s(s-1)}\) para \(K=0.5\) y \(K=2\).
 - **Mapa de la pregunta — TE PIDEN:** Evaluar \(Z=N+P\) y la estabilidad en ambos casos.
 Polo inestable en \(s=+1\): \(P=1\). El lazo cerrado tiene
 
@@ -107,7 +105,6 @@ Para \(G_3(s)=\dfrac{1}{s(s+3)}\), diseña un adelanto con \(K_v\ge15\) y \(\tex
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Diseño en frecuencia de un compensador de adelanto para cumplir \(K_v\) (ganancia DC) y margen de fase MF.
-- **Mapa de la pregunta — TE DAN:** \(G_3(s)=\dfrac{1}{s(s+3)}\), con \(K_v\ge 15\) y \(\text{MF}\ge 50^\circ\).
 - **Mapa de la pregunta — TE PIDEN:** La ganancia \(K\) y el compensador de adelanto \(C(s)\).
 **Ganancia para \(K_v=15\):**
 
@@ -145,7 +142,6 @@ Para \(A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}\), \(C=\begin{bmatrix}c&1\end{bm
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Criterio de rango completo de la matriz de observabilidad \(\mathcal{O}=\begin{bmatrix}C\\CA\end{bmatrix}\) (\(\det\mathcal{O}\neq 0\)).
-- **Mapa de la pregunta — TE DAN:** \(A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}\), \(C=\begin{bmatrix}c&1\end{bmatrix}\).
 - **Mapa de la pregunta — TE PIDEN:** Los valores de \(c\) que hacen el sistema no observable.
 \[
 \begin{aligned}
@@ -168,7 +164,6 @@ Con \(A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}\), \(B=\begin{bmatrix}0\\1\end{bm
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Asignación de polos en espacio de estados para controlador (\(A-BK\)), observador (\(A-LC\)) y precompensación de referencia \(N=-1/[C(A-BK)^{-1}B]\).
-- **Mapa de la pregunta — TE DAN:** \(A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}\), \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=\begin{bmatrix}1&0\end{bmatrix}\), polos de controlador en \(-4\pm j4\) y de observador en \(-16,-16\).
 - **Mapa de la pregunta — TE PIDEN:** \(K\), \(L\) y la ganancia de prealimentación \(N\).
 **Controlador.** \((s+4)^2+16=s^2+8s+32\).
 
@@ -214,7 +209,6 @@ Para \(G=\dfrac{1}{s+1}\), diseña \(T_d=\dfrac{16}{s^2+4s+16}\) con uno y con d
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Diseño algebraico por asignación polinomial (ecuación diofántica \(AP+BQ=D\)) en arquitecturas de uno y dos grados de libertad.
-- **Mapa de la pregunta — TE DAN:** \(G=\dfrac{1}{s+1}\) y modelo deseado \(T_d=\dfrac{16}{s^2+4s+16}\).
 - **Mapa de la pregunta — TE PIDEN:** El diseño con uno y dos parámetros, comparando el numerador resultante.
 **Un parámetro.** Se resuelve \(AP+BQ=D\) con \(P=s\). Para \(A=s+1\), \(B=1\), \(D=s^2+4s+16\):
 

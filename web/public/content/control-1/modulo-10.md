@@ -25,6 +25,17 @@ flowchart LR
   S -. error .-> E["e(inf) = lim s->0 de s E(s)"]
 ```
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Dejaste que el sistema se calmara. ¿Llegó exactamente a donde querías o quedó un poco antes? Eso es el error en estado estacionario. La respuesta depende de una sola cosa: **cuántos integradores** hay en el lazo. Un integrador acumula el error y no descansa hasta borrarlo.
+
+| Símbolo | Qué es |
+|---|---|
+| Tipo | Número de integradores (\(s\) sueltas en el denominador) del lazo abierto |
+| Escalón | «Ve a 1 y quédate» |
+| Rampa | «Muévete a velocidad constante» |
+| \(K_p, K_v, K_a\) | Qué tan bien sigue un escalón, una rampa y una parábola |
+
 ### Tema 1: Fórmula general del error
 
 Con realimentación unitaria, el error es \(E(s)=R(s)-Y(s)\). Como \(Y=GE\),
@@ -167,7 +178,6 @@ Un lazo tiene \(G(s)=\dfrac{K}{s(s+2)(s+5)}\). Halla \(K\) para error \(2\%\) an
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Constante de error de velocidad \(K_v = \lim_{s\to 0} sG(s)\) combinada con el criterio de Routh-Hurwitz para verificar la validez del Teorema del Valor Final.
-- **Mapa de la pregunta — TE DAN:** Un lazo tiene \(G(s)=\dfrac{K}{s(s+2)(s+5)}\). Halla \(K\) para error \(2\%\) ante rampa y verifica que el lazo sea estable.
 - **Mapa de la pregunta — TE PIDEN:** El valor de \(K\) y el análisis de estabilidad en lazo cerrado.
 \[
 \begin{aligned}
@@ -193,6 +203,67 @@ Hay dos cambios de signo en la primera columna (\(7 \to -61.4 \to 500\)): dos po
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 7.
+
+## Taller 10: Perseguir un blanco que se mueve
+
+> **Qué vas a resolver:** una cámara debe seguir un objeto que avanza a 1 grado por segundo. Calculas el retraso con dos controladores distintos y ves por qué reducir el error puede arruinar la estabilidad.
+
+### Paso 1. Con control proporcional
+
+\(G(s) = \frac{K}{s(s+4)}\): tipo 1. \(K_v = \lim_{s\to0}sG = \frac K4\), así que \(e_{ss} = \frac4K\). Con \(K=20\), la cámara va 0.2 grados atrás para siempre.
+
+### Paso 2. ¿Y si subo \(K\)?
+
+Con \(K=200\) el error baja a 0.02, pero \(s^2+4s+200\) tiene \(\zeta = \frac{4}{2\sqrt{200}} = 0.14\): tiembla mucho.
+
+### Paso 3. Otro integrador
+
+Con \(C = \frac{s+1}{s}\) y \(K=20\): \(L = \frac{20(s+1)}{s^2(s+4)}\), tipo 2. El error de rampa es **cero**. ¿Es estable? El característico es \(s^3+4s^2+20s+20\), y Routh pide \(4\cdot20 > 20\): sí.
+
+### Paso 4. Compruébalo
+
+`taller10.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, lsim
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 8, 8001)
+def error(num, den):                       # E/R = 1/(1+L) = den/(den+num)
+    return lsim(lti(den, np.polyadd(den, num)), U=t, T=t)[1]
+
+for nombre, num, den in (("P con K = 20", [20], [1, 4, 0]),
+                         ("P con K = 200", [200], [1, 4, 0]),
+                         ("PI con K = 20", [20, 20], [1, 4, 0, 0])):
+    e = error(num, den)
+    print(f"{nombre:>14}: error a los 8 s = {e[-1]:.4f} grados   polos = {np.round(np.roots(np.polyadd(den, num)), 2)}")
+    plt.plot(t, e, label=nombre)
+plt.xlabel("tiempo (s)")
+plt.ylabel("cuánto va atrasada (grados)")
+plt.legend()
+plt.savefig("m10-rampa.png")
+```
+
+```bash
+python3 taller10.py
+```
+
+```salida
+  P con K = 20: error a los 8 s = 0.2000 grados   polos = [-2.+4.j -2.-4.j]
+ P con K = 200: error a los 8 s = 0.0200 grados   polos = [-2.+14.j -2.-14.j]
+ PI con K = 20: error a los 8 s = 0.0000 grados   polos = [-1.4+3.83j -1.4-3.83j -1.2+0.j  ]
+```
+
+![El proporcional se queda con un atraso fijo; subir la ganancia lo reduce pero oscila; el integrador lo elimina](./figures/m10-rampa.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(K_v = 20\) | Olvidaste dividir entre 4 | En \(s\to0\), \((s+4)\to4\): \(K_v = 5\). |
+| Error de rampa infinito | Contaste mal el tipo | Hay una \(s\) suelta: es tipo 1. |
+| \(e_{ss} = 0\) en un lazo inestable | Aplicaste la fórmula sin revisar los polos | Primero estabilidad, después error. |
 
 ## Autoevaluación interactiva
 

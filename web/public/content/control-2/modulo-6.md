@@ -28,6 +28,18 @@ flowchart LR
 
 ## Aprende construyendo
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Dos preguntas antes de diseñar nada. **¿Puedo moverlo?** Si la orden no llega a una parte del sistema, ningún control la arregla: eso es controlabilidad. **¿Puedo verlo?** Si lo que mides no delata lo que pasa por dentro, no puedes corregirlo: eso es observabilidad. Con las dos respuestas en «sí», eliges los polos que quieras.
+
+| Símbolo | Qué es |
+|---|---|
+| \(\mathcal{C}\) | Matriz de controlabilidad: columnas \(B, AB, \dots\) |
+| \(\mathcal{O}\) | Matriz de observabilidad: filas \(C, CA, \dots\) |
+| Rango | Cuántas columnas (o filas) aportan algo nuevo |
+| \(K = [k_1\ k_2]\) | Ganancias: cuánto pesa cada estado en la orden |
+| \(u = -K\mathbf{x}\) | La orden se calcula con todo el estado, no solo con la salida |
+
 ### Tema 1: Controlabilidad · Integración · 45 min
 
 #### Marco teórico
@@ -101,6 +113,80 @@ Si un sistema es **no** controlable, ¿qué modos no puedes mover con \(u=-K\mat
 Los autovalores asociados al subespacio **no controlable**: por el test PBH, si un autovector izquierdo \(\mathbf{v}^T\) cumple \(\mathbf{v}^T B = 0\), entonces \(\mathbf{v}^T(A-BK)=\lambda\mathbf{v}^T\) sin importar \(K\): ese polo no se mueve.
 
 </details>
+
+## Taller 6: Frenar el motor donde quieres, y lo que cuesta
+
+> **Qué vas a resolver:** el motor del módulo 4 arranca a 1 m de su sitio. Diseñas \(K\) para dos velocidades de regreso y comparas cuánta orden pide cada una. También ves un sistema que **no** se puede controlar.
+
+### Paso 1. ¿Se puede controlar?
+
+Con \(A = \begin{pmatrix}0&1\\0&-2\end{pmatrix}\) y \(B = \begin{pmatrix}0\\1\end{pmatrix}\), el Tema 1 dio \(\det\mathcal{C} = -1\). No es cero: sí.
+
+Para ver el caso contrario, cambia a \(A = \begin{pmatrix}-1&0\\0&-3\end{pmatrix}\) con el mismo \(B\). Ahora \(AB = \begin{pmatrix}0\\-3\end{pmatrix}\) y \(\mathcal{C} = \begin{pmatrix}0&0\\1&-3\end{pmatrix}\), con determinante 0. La primera fila es cero: la orden nunca toca a \(x_1\).
+
+### Paso 2. Diseño suave: polos en \(-3\) y \(-4\)
+
+Es el ejemplo del Tema 3: \(K = [12\ \ 5]\). Al arrancar, \(\mathbf{x} = (1, 0)\) y la orden vale \(u = -(12\cdot 1 + 5\cdot 0) = -12\).
+
+### Paso 3. Diseño rápido: polos en \(-15\) y \(-20\)
+
+- Deseado: \((s+15)(s+20) = s^2 + 35s + 300\).
+- El lazo cerrado es \(s^2 + (2+k_2)s + k_1\).
+- Igualas: \(k_1 = 300\) y \(k_2 = 35 - 2 = 33\).
+- Orden al arrancar: \(u = -300\). Es **25 veces** la anterior.
+
+### Paso 4. Compruébalo
+
+`taller6.py`
+
+```python
+import numpy as np
+from scipy.signal import place_poles
+from scipy.linalg import expm
+import matplotlib.pyplot as plt
+
+A = np.array([[0.0, 1.0], [0.0, -2.0]])
+B = np.array([[0.0], [1.0]])
+print("det C (motor)     =", round(np.linalg.det(np.hstack([B, A @ B])), 3))
+A2 = np.diag([-1.0, -3.0])
+print("det C (el que no) =", round(abs(np.linalg.det(np.hstack([B, A2 @ B]))), 3))
+
+t = np.linspace(0, 2.5, 400)
+for nombre, polos in (("suave", [-3, -4]), ("rápido", [-15, -20])):
+    K = place_poles(A, B, polos).gain_matrix
+    x = np.array([expm((A - B @ K) * s) @ [1.0, 0.0] for s in t])
+    u = -(x @ K.T).ravel()
+    fuera = np.where(abs(x[:, 0]) > 0.02)[0][-1]
+    print(f"{nombre}: K = {np.round(K[0], 2)}  llega (2 %) en {t[fuera + 1]:.2f} s  orden máxima = {abs(u).max():.0f}")
+    plt.plot(t, x[:, 0], label=f"{nombre}: polos {polos}")
+plt.xlabel("tiempo (s)")
+plt.ylabel("posición (m)")
+plt.legend()
+plt.savefig("m6-polos.png")
+```
+
+```bash
+python3 taller6.py
+```
+
+```salida
+det C (motor)     = -1.0
+det C (el que no) = 0.0
+suave: K = [12.  5.]  llega (2 %) en 1.72 s  orden máxima = 12
+rápido: K = [300.  33.]  llega (2 %) en 0.34 s  orden máxima = 300
+```
+
+![El diseño rápido llega antes, pero pide una orden 25 veces mayor](./figures/m6-polos.png)
+
+Los polos no son gratis. Si el motor acepta como máximo 24 V, el diseño rápido se queda saturado y no se comporta como en la gráfica. Primero mira cuánta orden tienes; después elige los polos.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(K = [12\ \ 7]\) | Olvidaste restar el 2 que la planta ya tiene | \(2 + k_2 = 7\), entonces \(k_2 = 5\). |
+| \(K = [-12\ \ {-5}]\) | Usaste \(A + BK\) | Con \(u = -K\mathbf{x}\) el lazo es \(A - BK\) y \(K\) sale positiva. |
+| `place_poles` protesta con polos iguales | Con una entrada no acepta polos repetidos | Sepáralos un poco: \(-5\) y \(-5{,}01\). |
 
 ### Ejercicios propuestos (con solución paso a paso)
 

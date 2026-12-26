@@ -14,6 +14,16 @@ Un sistema de primer orden \(G(s)=\frac{K}{\tau s+1}\) se caracteriza por su gan
 
 **Sigues con:** [Módulo 8: Sistemas de segundo orden](/curso/control-1/8).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Una taza de café que se enfría, un tanque que se llena, un capacitor que se carga: todos hacen la misma curva. Empieza rápido y se va calmando. Con **dos números** queda descrita: a dónde llega (\(K\)) y qué tan rápido (\(\tau\)). Si además tarda en reaccionar, hace falta un tercero: el retardo (\(T\)).
+
+| Símbolo | Cómo se lee en una gráfica |
+|---|---|
+| \(K\) | Cuánto subió la salida ÷ cuánto subió la entrada |
+| \(T\) | Tiempo muerto: desde que cambió la entrada hasta que se mueve la salida |
+| \(\tau\) | Desde que empieza a moverse hasta el 63.2 % de la subida |
+
 ### Tema 1: Forma estándar: \(K\) y \(\tau\)
 
 Todo primer orden se escribe
@@ -227,7 +237,6 @@ Un horno se modela como \(G(s)=\dfrac{2e^{-5s}}{10s+1}\). Se aplica un escalón 
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Criterio del \(95\%\) para un primer orden con retardo puro \(T\): \(t_{95\%}=T+3\tau\).
-- **Mapa de la pregunta — TE DAN:** Un horno se modela como \(G(s)=\dfrac{2e^{-5s}}{10s+1}\). Se aplica un escalón de \(50\,^\circ\text{C}\). ¿Cuándo llega al 95% del valor final?
 - **Mapa de la pregunta — TE PIDEN:** El instante de tiempo en que la salida alcanza el \(95\%\) del valor final.
 \[
 \begin{aligned}
@@ -242,6 +251,75 @@ A los \(35\,\text{s}\) del escalón, no a los \(30\): el retardo se suma.
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 4; Nise, *Sistemas de control moderno*, Cap. 4.
+
+## Taller 7: Sacar el modelo de datos reales
+
+> **Qué vas a resolver:** tienes las mediciones de un horno, con ruido, y ninguna ecuación. Sacas \(K\), \(\tau\) y \(T\) con regla y lápiz, y después dejas que un programa ajuste la curva.
+
+### Paso 1. Leer los datos
+
+La potencia pasó de 0 a 40 % en \(t=0\). El horno estaba a 25 °C y se estabilizó en 145 °C.
+
+- \(K = \frac{145-25}{40} = 3\) °C por cada 1 % de potencia. Se usa la **subida**, no la temperatura final.
+- Se empieza a mover a los 8 s: \(T = 8\) s.
+- El 63.2 % de la subida es \(0.632\cdot120 = 75.9\), o sea \(25+75.9 = 100.9\) °C. En la gráfica se cruza a los 38 s: \(\tau = 38-8 = 30\) s.
+
+\[
+G(s) = \frac{3e^{-8s}}{30s+1}
+\]
+
+### Paso 2. Usar el modelo
+
+¿Cuándo entra en el 5 % final? En \(T+3\tau = 8+90 = 98\) s.
+
+### Paso 3. Compruébalo con un ajuste automático
+
+`taller7.py`
+
+```python
+import numpy as np
+from scipy.optimize import curve_fit
+import matplotlib.pyplot as plt
+
+azar = np.random.default_rng(4)
+def modelo(t, K, tau, T):
+    return 25 + 40 * K * np.where(t < T, 0, 1 - np.exp(-(t - T) / tau))
+
+t = np.arange(0, 200, 2.0)
+datos = modelo(t, 3.0, 30.0, 8.0) + 1.5 * azar.standard_normal(len(t))      # el «horno», con ruido del sensor
+(K, tau, T), _ = curve_fit(modelo, t, datos, p0=[2, 20, 5])
+print(f"ajuste automático: K = {K:.2f}   tau = {tau:.1f} s   T = {T:.1f} s")
+final = datos[-20:].mean()
+cruce = t[np.argmax(datos > 25 + 0.632 * (final - 25))]
+print(f"a ojo: final = {final:.1f} °C, 63,2 % en t = {cruce:.0f} s")
+
+plt.plot(t, datos, ".", alpha=0.6, label="medido")
+plt.plot(t, modelo(t, K, tau, T), label="modelo")
+plt.axhline(100.9, color="gray", ls=":", label="63,2 % de la subida")
+plt.xlabel("tiempo (s)")
+plt.ylabel("temperatura (°C)")
+plt.legend()
+plt.savefig("m7-horno.png")
+```
+
+```bash
+python3 taller7.py
+```
+
+```salida
+ajuste automático: K = 3.00   tau = 30.1 s   T = 8.0 s
+a ojo: final = 144.5 °C, 63,2 % en t = 40 s
+```
+
+![Los puntos medidos y el modelo ajustado; la línea del 63.2 % se cruza a los 38 segundos](./figures/m7-horno.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(K = 3.6\) | Dividiste 145 entre 40 | Resta la temperatura inicial: 120 entre 40. |
+| \(\tau = 38\) s | Contaste desde \(t=0\) | Resta el retardo: \(38-8\). |
+| Buscas el 63.2 % en 91.6 °C | Calculaste \(0.632\cdot145\) | Es el 63.2 % de la **subida**, más los 25 iniciales. |
 
 ## Autoevaluación interactiva
 

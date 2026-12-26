@@ -197,7 +197,6 @@ Convierte \(y''' + 6y'' + 11y' + 6y = u\) a forma matricial \(3\times 3\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Convierte \(y''' + 6y'' + 11y' + 6y = u\) a forma matricial \(3\times 3\).
 - **Desarrollo paso a paso:** Con \(x_1=y, x_2=y', x_3=y''\):
 \[A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6 \end{pmatrix}, \qquad B = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}\]
 
@@ -210,7 +209,6 @@ Convierte \(y''' + 6y'' + 11y' + 6y = u\) a forma matricial \(3\times 3\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** ¿Para qué valores de \(a\) es estable el sistema \(\dot{\mathbf{x}} = \begin{pmatrix} -1 & 2 \\ 0 & a \end{pmatrix}\mathbf{x}\)?
 - **Desarrollo paso a paso:** Autovalores: \(-1\) y \(a\). Para que todas las exponenciales decrezcan a cero se requiere \(\mathbf{a < 0}\).
 
 </details>
@@ -242,7 +240,6 @@ Calcula \(\lim_{x \to 0} \dfrac{\operatorname{sen}(6x)}{\tan(2x)}\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula \(\lim_{x \to 0} \dfrac{\operatorname{sen}(6x)}{\tan(2x)}\).
 - **Desarrollo paso a paso:** \(\lim_{x\to 0}\frac{\operatorname{sen}(6x)}{6x}\cdot\frac{2x}{\operatorname{sen}(2x)}\cdot 3\cos(2x) = \mathbf{3}\).
 
 </details>
@@ -254,7 +251,6 @@ Calcula \(\lim_{x \to 0} \dfrac{e^{3x} - 1 - 3x}{x^2}\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula \(\lim_{x \to 0} \dfrac{e^{3x} - 1 - 3x}{x^2}\).
 - **Desarrollo paso a paso:** L'Hôpital dos veces: \(\lim_{x\to 0}\frac{3e^{3x}-3}{2x} = \lim_{x\to 0}\frac{9e^{3x}}{2} = \mathbf{\frac{9}{2}}\).
 
 </details>
@@ -266,7 +262,6 @@ Para \(P(R) = \dfrac{100 R}{(R + 4)^2}\), halla el valor de \(R\) que maximiza \
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Para \(P(R) = \dfrac{100 R}{(R + 4)^2}\), halla el valor de \(R\) que maximiza \(P\) y su valor máximo.
 - **Desarrollo paso a paso:** \(P'(R) = 0 \implies R = \mathbf{4\,\Omega}\), \(P_{\max} = \frac{400}{64} = \mathbf{6.25\,\text{W}}\).
 
 </details>
@@ -278,7 +273,6 @@ Linealiza \(f(x, u) = \operatorname{sen}(x) + u^2\) alrededor de \((0, 1)\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Linealiza \(f(x, u) = \operatorname{sen}(x) + u^2\) alrededor de \((0, 1)\).
 - **Desarrollo paso a paso:** \(f(0,1)=1,\; f_x(0,1)=\cos 0 = 1,\; f_u(0,1)=2(1)=2 \implies \mathbf{f(x, u) \approx 1 + x + 2(u - 1)}\).
 
 </details>
@@ -294,7 +288,6 @@ Calcula \(\int_0^\infty t e^{-4t}\,dt\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula \(\int_0^\infty t e^{-4t}\,dt\).
 - **Desarrollo paso a paso:** Por la fórmula deducida en el capítulo 5 (convergencia de Laplace) (con \(s = 4\)): \(\frac{1}{4^2} = \mathbf{\frac{1}{16}}\).
 
 </details>
@@ -306,7 +299,6 @@ Calcula \(\int \dfrac{4s + 10}{(s + 1)(s + 3)}\,ds\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula \(\int \dfrac{4s + 10}{(s + 1)(s + 3)}\,ds\).
 - **Desarrollo paso a paso:** Por cubrimiento: \(A = \frac{6}{2} = 3\), \(B = \frac{-2}{-2} = 1\). **Respuesta:** \(\mathbf{3\ln\lvert s+1\rvert + \ln\lvert s+3\rvert + C}\).
 
 </details>
@@ -318,7 +310,6 @@ Una onda de periodo \(T = 4\,\text{ms}\) vale \(12\,\text{V}\) durante \(1\,\tex
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Una onda de periodo \(T = 4\,\text{ms}\) vale \(12\,\text{V}\) durante \(1\,\text{ms}\) y \(0\,\text{V}\) el resto. Halla \(V_{\text{rms}}\).
 - **Desarrollo paso a paso:** \(V_{\text{rms}} = \sqrt{\frac{1}{4}\int_0^1 12^2\,dt} = \sqrt{\frac{144}{4}} = \mathbf{6\,\text{V}}\).
 
 </details>
@@ -330,7 +321,6 @@ Usa la serie de \(e^x\) para verificar los tres primeros términos de \(e^{-0.2}
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Usa la serie de \(e^x\) para verificar los tres primeros términos de \(e^{-0.2}\).
 - **Desarrollo paso a paso:** \(1 - 0.2 + \frac{0.04}{2} = \mathbf{0.82}\) (valor real \(0.8187\)).
 
 </details>
@@ -346,7 +336,6 @@ Resuelve \(y' + 2y = 6e^{-t}\) con \(y(0) = 0\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Resuelve \(y' + 2y = 6e^{-t}\) con \(y(0) = 0\).
 - **Desarrollo paso a paso:** \(\mu = e^{2t}\): \((e^{2t}y)' = 6e^t \implies e^{2t}y = 6e^t + C\). Con \(y(0)=0\), \(C=-6\): \(\mathbf{y(t) = 6(e^{-t} - e^{-2t})}\).
 
 </details>
@@ -358,7 +347,6 @@ Un circuito cumple \(0.2 v' + v = 15\) con \(v(0) = 5\). Halla \(v(t)\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Un circuito cumple \(0.2 v' + v = 15\) con \(v(0) = 5\). Halla \(v(t)\).
 - **Desarrollo paso a paso:** \(v(\infty)=15,\; \tau = 0.2 \implies \mathbf{v(t) = 15 - 10e^{-5t}}\).
 
 </details>
@@ -370,7 +358,6 @@ Resuelve \(y'' + 4y' + 13y = 26\) con \(y(0) = 0,\; y'(0) = 0\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Resuelve \(y'' + 4y' + 13y = 26\) con \(y(0) = 0,\; y'(0) = 0\).
 \(y_p = 2\); raíces \(-2 \pm j3\). \(y(t) = 2 + e^{-2t}(A\cos 3t + B\operatorname{sen} 3t)\).
 \(A = -2\); \(y'(0) = -2A + 3B = 0 \implies B = -4/3\).
 **Respuesta:** \(\mathbf{y(t) = 2 - e^{-2t}(2\cos 3t + \frac{4}{3}\operatorname{sen} 3t)}\).
@@ -384,7 +371,6 @@ Halla los autovalores del sistema asociado a \(\ddot{y} + 7\dot{y} + 10y = u\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Halla los autovalores del sistema asociado a \(\ddot{y} + 7\dot{y} + 10y = u\).
 - **Desarrollo paso a paso:** \(r^2 + 7r + 10 = (r+2)(r+5) = 0 \implies \mathbf{\lambda_1 = -2,\; \lambda_2 = -5}\).
 
 </details>
@@ -398,7 +384,6 @@ Calcula \(\lim_{x\to 0} \dfrac{1 - \cos x}{x\operatorname{sen} x}\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula \(\lim_{x\to 0} \dfrac{1 - \cos x}{x\operatorname{sen} x}\).
 Multiplicando por \(1+\cos x\): \(\lim_{x\to 0}\frac{\operatorname{sen}^2 x}{x\operatorname{sen} x(1+\cos x)} = \lim_{x\to 0}\frac{\operatorname{sen} x}{x}\cdot\frac{1}{1+\cos x} = \mathbf{\frac{1}{2}}\).
 
 </details>
@@ -410,7 +395,6 @@ Halla \(y'\) en \(x^2 + xy + y^2 = 7\) en \((1, 2)\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Halla \(y'\) en \(x^2 + xy + y^2 = 7\) en \((1, 2)\).
 - **Desarrollo paso a paso:** \(2x + y + xy' + 2yy' = 0 \implies 2 + 2 + y' + 4y' = 0 \implies \mathbf{y' = -\frac{4}{5}}\).
 
 </details>
@@ -422,7 +406,6 @@ Calcula el área encerrada entre \(y = 4 - x^2\) e \(y = x + 2\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula el área encerrada entre \(y = 4 - x^2\) e \(y = x + 2\).
 - **Desarrollo paso a paso:** Cortes: \(4-x^2 = x+2 \implies x^2+x-2=0 \implies x=-2, 1\). \(A = \int_{-2}^1 (2 - x - x^2)\,dx = \mathbf{\frac{9}{2}}\).
 
 </details>
@@ -434,7 +417,6 @@ Resuelve \(y'' + 6y' + 9y = 0\) con \(y(0) = 1,\; y'(0) = 2\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Resuelve \(y'' + 6y' + 9y = 0\) con \(y(0) = 1,\; y'(0) = 2\).
 - **Desarrollo paso a paso:** \((r+3)^2 = 0 \implies y(t) = (1 + C_2 t)e^{-3t}\). \(y'(0) = C_2 - 3 = 2 \implies C_2 = 5\). **Respuesta:** \(\mathbf{y(t) = (1 + 5t)e^{-3t}}\).
 
 </details>

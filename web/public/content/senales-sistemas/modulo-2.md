@@ -7,6 +7,17 @@
 **Al terminar podrás:**
 - Demostrar o refutar linealidad, invarianza temporal, causalidad y estabilidad BIBO de cualquier sistema.
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Un sistema es una caja: entra una señal y sale otra. Antes de aplicar cualquier fórmula del curso hay que hacerle cuatro preguntas a la caja. Las dos primeras (lineal e invariante) son el **permiso** para usar convolución y Laplace. Las otras dos (causal y estable) dicen si se puede construir y si no va a estallar.
+
+| Pregunta | En palabras |
+|---|---|
+| ¿Lineal? | El doble de entrada da el doble de salida, y dos entradas juntas dan la suma de las dos salidas |
+| ¿Invariante? | Se comporta igual hoy que mañana |
+| ¿Causal? | No necesita conocer el futuro |
+| ¿Estable (BIBO)? | Si la entrada no se pasa de cierto tamaño, la salida tampoco |
+
 ### Tema 1: Linealidad, invarianza temporal, causalidad y estabilidad BIBO · Básico · 45 min
 
 #### Problema de apertura
@@ -25,6 +36,81 @@ Un sistema \(T\{\cdot\}\) transforma una entrada \(x(t)\) en una salida \(y(t) =
 **Ejemplo.** Clasifica \(y(t)=2x(t)+1\):
 - **¿Lineal?** No: con \(x=0\) da \(y=1\neq 0\); el término \(+1\) rompe la homogeneidad.
 - En cambio \(y[n]=x[n]+x[n-1]\) **sí** es lineal e invariante en el tiempo, y es **BIBO estable**: si \(|x[n]|\le M\), entonces \(|y[n]|\le 2M\) (acotada).
+
+## Taller 2: Interrogar cuatro cajas
+
+> **Qué vas a resolver:** aplicar las cuatro preguntas a cuatro sistemas reales, primero con lápiz y después con un programa que busca contraejemplos.
+
+### Paso 1. La receta para linealidad
+
+Escribe la salida para \(a\,x_1 + b\,x_2\) y compárala con \(a\,y_1 + b\,y_2\). Con el amplificador que se satura no hace falta cuenta: si 1 V da 10 V y 2 V también da 10 V (porque llegó al límite), no es lineal.
+
+### Paso 2. La receta para invarianza
+
+Hay dos caminos y deben coincidir:
+
+1. Atrasar la entrada y pasarla por la caja.
+2. Pasar la entrada por la caja y atrasar la salida.
+
+Para el sistema \(y(t) = t\,x(t)\) (un volumen que sube con el tiempo), el camino 1 da \(t\,x(t-t_0)\) y el camino 2 da \((t-t_0)\,x(t-t_0)\). No coinciden: no es invariante.
+
+### Paso 3. Las cuatro cajas
+
+| Sistema | Lineal | Invariante | Causal | Estable |
+|---|---|---|---|---|
+| Promedio de 3 muestras: \(\frac{x[n]+x[n-1]+x[n-2]}{3}\) | sí | sí | sí | sí |
+| Volumen creciente: \(n\,x[n]\) | sí | no | sí | no |
+| Amplificador saturado: \(10x\) con tope ±10 | no | sí | sí | sí |
+| Acumulador: \(y[n] = y[n-1]+x[n]\) | sí | sí | sí | no |
+
+El acumulador no es estable: una entrada constante de 1, que no crece, produce 1, 2, 3, 4… sin fin.
+
+### Paso 4. Un programa que busca contraejemplos
+
+`taller2.py`
+
+```python
+import numpy as np
+
+n = np.arange(400)
+azar = np.random.default_rng(0)
+atrasar = lambda x, k: np.concatenate([np.zeros(k), x[:-k]])
+
+cajas = {
+    "promedio de 3": lambda x: (x + atrasar(x, 1) + atrasar(x, 2)) / 3,
+    "volumen creciente": lambda x: n * x,
+    "amplificador saturado": lambda x: np.clip(10 * x, -10, 10),
+    "acumulador": lambda x: np.cumsum(x),
+}
+a, b = 2.0, -3.0
+for nombre, f in cajas.items():
+    x1, x2 = azar.standard_normal(400), azar.standard_normal(400)
+    lineal = np.allclose(f(a * x1 + b * x2), a * f(x1) + b * f(x2))
+    invariante = np.allclose(f(atrasar(x1, 7)), atrasar(f(x1), 7))
+    crece = abs(f(np.ones(400))).max()
+    print(f"{nombre:>22}: lineal={lineal!s:5} invariante={invariante!s:5} salida máxima con entrada 1: {crece:.0f}")
+```
+
+```bash
+python3 taller2.py
+```
+
+```salida
+         promedio de 3: lineal=True  invariante=True  salida máxima con entrada 1: 1
+     volumen creciente: lineal=True  invariante=False salida máxima con entrada 1: 399
+ amplificador saturado: lineal=False invariante=True  salida máxima con entrada 1: 10
+            acumulador: lineal=True  invariante=True  salida máxima con entrada 1: 400
+```
+
+El programa solo puede **refutar**: un contraejemplo basta para decir «no». Para decir «sí» hace falta la demostración del Paso 1, porque ninguna cantidad de pruebas cubre todas las señales posibles.
+
+### Si algo falla
+
+| Concluiste | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(y = 2x + 3\) es lineal | Viste una recta y la llamaste lineal | Prueba con entrada 0: sale 3 y debería salir 0. |
+| El acumulador es estable | Probaste con una entrada que se apaga | Hay que probar con una que **no** se apague, como la constante. |
+| Todo sistema lineal es invariante | Mezclaste dos preguntas distintas | \(n\,x[n]\) es lineal y no es invariante. |
 
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
@@ -97,7 +183,6 @@ Analiza linealidad, invarianza, causalidad y estabilidad BIBO de \(y(t) = 3x(t -
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Analiza linealidad, invarianza, causalidad y estabilidad BIBO de \(y(t) = 3x(t - 2) + \int_0^\infty e^{-\tau} x(t - \tau)\,d\tau\).
 - **Regla aplicada y por qué:** Representación LTI por convolución con \(h(t) = 3\delta(t - 2) + e^{-t}u(t)\): un sistema LTI es causal si \(h(t)=0\) para \(t<0\) y BIBO estable si \(\int_{-\infty}^{\infty} |h(t)|\,dt < \infty\).
 - **Desarrollo paso a paso:** Es **lineal**, **invariante en el tiempo**, **causal** (solo usa \(t - 2 \le t\) y \(t - \tau \le t\) para \(\tau \ge 0\)) y **BIBO estable** (pues \(\int_{-\infty}^{\infty} |h(t)|\,dt = 3 + \int_0^\infty e^{-\tau}d\tau = 4 < \infty\)).
 - **Comprobación:** Al retrasar \(x(t)\) en \(t_0\), \(y(t)\) se retrasa exactamente en \(t_0\); además, si \(|x(t)| \le M\), \(|y(t)| \le 4M < \infty\).

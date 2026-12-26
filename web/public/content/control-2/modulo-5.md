@@ -27,6 +27,18 @@ flowchart LR
 
 ## Aprende construyendo
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Con una sola variable, \(\dot x = ax\) se resuelve con \(x(t) = e^{at}x(0)\): el número \(e^{at}\) dice cuánto queda del valor inicial al cabo de \(t\) segundos. Con varias variables pasa lo mismo, pero el «número» es una matriz que además las mezcla. Esa matriz es \(e^{At}\).
+
+| Símbolo | Qué es |
+|---|---|
+| \(\Phi(t) = e^{At}\) | Matriz que lleva el estado de hoy al estado dentro de \(t\) segundos |
+| \(\mathbf{x}(0)\) | Estado inicial |
+| \(I\) | Matriz identidad: deja todo igual |
+| \(\lambda\) | Autovalor de \(A\): el ritmo de cada modo |
+| \(\mathcal{L}^{-1}\) | Transformada inversa de Laplace: vuelve de \(s\) al tiempo |
+
 ### Tema 1: Qué es la matriz de transición · Integración · 40 min
 
 #### Marco teórico
@@ -97,6 +109,94 @@ Para el modelo discreto del módulo 4, la matriz de transición en un periodo es
 \]
 
 y el estado avanza muestra a muestra con \(\mathbf{x}[k+1] = \Phi\,\mathbf{x}[k] + B_d\,\mathbf{u}[k]\). Para \(A\) diagonal, \(\Phi = \operatorname{diag}(e^{\lambda_i T_s})\): cada autovalor continuo \(\lambda_i\) se mapea a \(e^{\lambda_i T_s}\), justo el mapeo \(z = e^{sT_s}\) del módulo 1, ahora para cada modo.
+
+## Taller 5: Una matriz de transición completa, sin saltar pasos
+
+> **Qué vas a resolver:** \(e^{At}\) para \(A = \begin{pmatrix}0 & 1\\ -6 & -5\end{pmatrix}\) (el sistema del módulo 4), con las cuatro casillas a mano. Luego la usas para predecir cómo vuelve a cero un sistema que arranca desplazado.
+
+### Paso 1. Invertir \(sI - A\)
+
+\[
+sI-A = \begin{pmatrix}s & -1\\ 6 & s+5\end{pmatrix}, \quad \det = s(s+5)+6 = s^2+5s+6 = (s+2)(s+3)
+\]
+
+\[
+(sI-A)^{-1} = \frac{1}{(s+2)(s+3)}\begin{pmatrix}s+5 & 1\\ -6 & s\end{pmatrix}
+\]
+
+### Paso 2. Separar cada casilla en fracciones
+
+Todas tienen la forma \(\frac{N(s)}{(s+2)(s+3)} = \frac{P}{s+2} + \frac{Q}{s+3}\), con \(P = \frac{N(-2)}{-2+3} = N(-2)\) y \(Q = \frac{N(-3)}{-3+2} = -N(-3)\):
+
+| Casilla | \(N(s)\) | \(P = N(-2)\) | \(Q = -N(-3)\) | En el tiempo |
+|---|---|---|---|---|
+| (1,1) | \(s+5\) | 3 | −2 | \(3e^{-2t} - 2e^{-3t}\) |
+| (1,2) | 1 | 1 | −1 | \(e^{-2t} - e^{-3t}\) |
+| (2,1) | −6 | −6 | 6 | \(-6e^{-2t} + 6e^{-3t}\) |
+| (2,2) | \(s\) | −2 | 3 | \(-2e^{-2t} + 3e^{-3t}\) |
+
+### Paso 3. Dos comprobaciones rápidas
+
+- **En \(t = 0\) debe dar la identidad.** (1,1): \(3-2 = 1\). (1,2): \(1-1 = 0\). (2,1): \(-6+6 = 0\). (2,2): \(-2+3 = 1\). Correcto.
+- **La segunda fila es la derivada de la primera.** La derivada de \(3e^{-2t}-2e^{-3t}\) es \(-6e^{-2t}+6e^{-3t}\): es la casilla (2,1). Tiene que ser así, porque \(x_2\) es la velocidad de \(x_1\).
+
+### Paso 4. Usarla
+
+El sistema arranca en \(\mathbf{x}(0) = (1, 0)\): desplazado y quieto. Multiplicar por ese vector toma la primera columna. En \(t = 0{,}5\):
+
+\[
+x_1(0{,}5) = 3e^{-1} - 2e^{-1{,}5} = 1{,}1036 - 0{,}4463 = 0{,}6574
+\]
+
+### Paso 5. Compruébalo
+
+`taller5.py`
+
+```python
+import numpy as np
+from scipy.linalg import expm
+import matplotlib.pyplot as plt
+
+A = np.array([[0.0, 1.0], [-6.0, -5.0]])
+
+def a_mano(t):
+    p, q = np.exp(-2 * t), np.exp(-3 * t)
+    return np.array([[3 * p - 2 * q, p - q], [-6 * p + 6 * q, -2 * p + 3 * q]])
+
+print("a mano en 0,5 s :", np.round(a_mano(0.5), 4).tolist())
+print("expm de SciPy   :", np.round(expm(A * 0.5), 4).tolist())
+print("Φ(0,2)·Φ(0,3) = Φ(0,5):", np.allclose(expm(A * 0.2) @ expm(A * 0.3), expm(A * 0.5)))
+
+t = np.linspace(0, 3, 200)
+x = np.array([a_mano(s) @ [1.0, 0.0] for s in t])
+plt.plot(t, x[:, 0], label="posición $x_1$")
+plt.plot(t, x[:, 1], label="velocidad $x_2$")
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m5-transicion.png")
+```
+
+```bash
+python3 taller5.py
+```
+
+```salida
+a mano en 0,5 s : [[0.6574, 0.1447], [-0.8685, -0.0664]]
+expm de SciPy   : [[0.6574, 0.1447], [-0.8685, -0.0664]]
+Φ(0,2)·Φ(0,3) = Φ(0,5): True
+```
+
+![La posición vuelve a cero sin oscilar; la velocidad es negativa mientras regresa](./figures/m5-transicion.png)
+
+La tercera línea de la salida es la propiedad que hace útil a \(\Phi\): avanzar 0,2 s y después 0,3 s es lo mismo que avanzar 0,5 s de una vez. Por eso un programa puede avanzar muestra a muestra sin perder exactitud.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\Phi(0)\) no es la identidad | Un signo en \(Q\) | \(Q\) se divide entre \(-3+2 = -1\): cambia de signo. |
+| (2,1) \(= 6e^{-2t} - 6e^{-3t}\) | No cambiaste el signo de los elementos fuera de la diagonal | El \(6\) de \(sI-A\) pasa a \(-6\) en la inversa. |
+| \(x_1(0{,}5) = 1\) | Aplicaste \(e^x\) a la casilla (1,1), que vale 0 | La exponencial de una matriz no va casilla por casilla. |
 
 ### Ejercicios propuestos (con solución paso a paso)
 

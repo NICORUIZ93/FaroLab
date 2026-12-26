@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 2026,
+  "currentTopics": 2029,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 2026,
+  "provisionalTopics": 2029,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -568,11 +568,11 @@
    "id": "circuitos-ii",
    "asset": "content/curriculum-stacks/circuitos-ii.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 17,
+   "currentTopicCount": 18,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 17,
+   "topicCount": 18,
    "moduleCount": 7,
    "bookCount": 0,
    "courseCount": 0,
@@ -582,7 +582,7 @@
      "id": "0",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 2
     },
     {
      "id": "1",
@@ -1106,11 +1106,11 @@
    "id": "control-2",
    "asset": "content/curriculum-stacks/control-2.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 30,
+   "currentTopicCount": 31,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 30,
+   "topicCount": 31,
    "moduleCount": 12,
    "bookCount": 0,
    "courseCount": 0,
@@ -1120,7 +1120,7 @@
      "id": "0",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 2
     },
     {
      "id": "1",
@@ -1418,11 +1418,11 @@
    "id": "electronica-i",
    "asset": "content/curriculum-stacks/electronica-i.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 30,
+   "currentTopicCount": 31,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 30,
+   "topicCount": 31,
    "moduleCount": 11,
    "bookCount": 0,
    "courseCount": 0,
@@ -1432,7 +1432,7 @@
      "id": "0",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 2
     },
     {
      "id": "1",

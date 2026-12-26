@@ -25,6 +25,16 @@ flowchart LR
   Y --> S
 ```
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+A veces ninguna ganancia sirve: el lugar de las raíces no pasa por donde quieres. Un compensador agrega un polo y un cero para **mover el lugar**. El de adelanto lo jala hacia la izquierda y hace el sistema más rápido. El de atraso casi no lo mueve, pero reduce el error final.
+
+| | Adelanto | Atraso |
+|---|---|---|
+| Cero y polo | El cero está más cerca del origen | El polo está más cerca del origen |
+| Mejora | Rapidez y amortiguamiento | Error final |
+| Precio | Más ruido y más esfuerzo | Una cola lenta |
+
 ### Tema 1: Compensador de adelanto
 
 Un adelanto tiene la forma
@@ -252,7 +262,6 @@ Un adelanto debe aportar \(30^\circ\) en \(\omega=10\,\text{rad/s}\). Elige \(z=
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Aporte de fase de un compensador de adelanto \(\phi(\omega)=\arctan(\omega/z)-\arctan(\omega/p)\) evaluado en \(\omega=10\,\text{rad/s}\).
-- **Mapa de la pregunta — TE DAN:** Un adelanto debe aportar \(30^\circ\) en \(\omega=10\,\text{rad/s}\). Elige \(z=10\) y calcula el polo \(p\).
 - **Mapa de la pregunta — TE PIDEN:** El valor del polo \(p\).
 \[
 \begin{aligned}
@@ -266,6 +275,78 @@ Un adelanto debe aportar \(30^\circ\) en \(\omega=10\,\text{rad/s}\). Elige \(z=
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 9.
+
+## Taller 15: Terminar el diseño del Tema 1
+
+> **Qué vas a resolver:** el Tema 1 diseñó \(C(s) = K_c\frac{s+3}{s+7.5}\) para \(\frac{1}{s(s+2)}\). Calculas \(K_c\), cierras el lazo y descubres si cumple lo que se pidió.
+
+### Paso 1. La ganancia
+
+\(K_c = \frac{1}{\lvert C_0G\rvert}\) en \(s_d = -3+5.196j\). Se necesitan cuatro distancias:
+
+| Distancia | Cuenta | Valor |
+|---|---|---|
+| \(\lvert s_d\rvert\) | \(\sqrt{9+27}\) | 6 |
+| \(\lvert s_d+2\rvert\) | \(\sqrt{1+27}\) | 5.292 |
+| \(\lvert s_d+3\rvert\) | \(\sqrt{0+27}\) | 5.196 |
+| \(\lvert s_d+7.5\rvert\) | \(\sqrt{20.25+27}\) | 6.874 |
+
+\[
+K_c = \frac{6\cdot5.292\cdot6.874}{5.196} = 42.0
+\]
+
+### Paso 2. ¿Y el tercer polo?
+
+El lazo cerrado es \(s(s+2)(s+7.5) + 42(s+3) = s^3+9.5s^2+57s+126\). La suma de los polos es −9.5. Los dos de diseño suman −6; el tercero queda en **−3.5**. Está cerca de los dominantes, pero casi encima del cero (−3), que lo tapa en gran parte.
+
+### Paso 3. Compruébalo
+
+`taller15.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+sd = -3 + 1j * np.sqrt(27)
+Kc = 1 / abs((sd + 3) / (sd + 7.5) / (sd * (sd + 2)))
+den = np.polyadd(np.polymul([1, 2, 0], [1, 7.5]), [Kc, 3 * Kc])
+print(f"Kc = {Kc:.1f}   polos = {np.round(np.roots(den), 2)}")
+
+t = np.linspace(0, 8, 8001)
+for nombre, num, d in (("sin compensar, K = 4", [4], [1, 2, 4]), ("con adelanto", [Kc, 3 * Kc], den), ("adelanto y prefiltro 3/(s+3)", [3 * Kc], den)):
+    _, y = step(lti(num, d), T=t)
+    ts = t[np.where(abs(y - 1) > 0.02)[0][-1] + 1] if abs(y[-1] - 1) < 0.02 else float("nan")
+    print(f"{nombre:>29}: sobrepico = {100 * (y.max() - 1):.0f} %   establecimiento = {ts:.2f} s")
+    plt.plot(t, y, label=nombre)
+plt.xlim(0, 5)
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m15-adelanto.png")
+```
+
+```bash
+python3 taller15.py
+```
+
+```salida
+Kc = 42.0   polos = [-3. +5.2j -3. -5.2j -3.5+0.j ]
+         sin compensar, K = 4: sobrepico = 16 %   establecimiento = 4.04 s
+                 con adelanto: sobrepico = 23 %   establecimiento = 1.35 s
+ adelanto y prefiltro 3/(s+3): sobrepico = 0 %   establecimiento = 0.86 s
+```
+
+![Con adelanto la respuesta es varias veces más rápida; el prefiltro reduce el sobrepico](./figures/m15-adelanto.png)
+
+Los polos quedaron donde se pidió, pero el sobrepico es mayor que el 16 % que corresponde a \(\zeta=0.5\): lo aumenta el cero del compensador. **Diseñar los polos no es diseñar la respuesta completa.** Siempre se simula al final.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(K_c = 0.024\) | No invertiste | \(K_c\) es 1 entre la magnitud. |
+| El polo salió en \(p = 1.5\) | Elegiste \(p<z\) | Eso es atraso: quita fase en vez de darla. |
+| \(\angle(s_d+2) = 79.1^\circ\) | La calculadora dio el ángulo del otro cuadrante | \(s_d+2 = -1+5.196j\) está arriba a la izquierda: \(180-79.1 = 100.9^\circ\). |
 
 ## Autoevaluación interactiva
 

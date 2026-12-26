@@ -6,15 +6,26 @@
    "id": "0",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 2,
    "topics": [
     {
-     "title": "Orientación y Puerta de Entrada (Control Digital y Moderno) · Fundamentos · 0,5 h",
+     "title": "De Control 1 a un programa que controla",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 1,
-      "fragment": "tema-1-orientacion-y-puerta-de-entrada-control-digital-y-moderno-fundamentos-0-5-h"
+      "fragment": "tema-1-de-control-1-a-un-programa-que-controla"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba de entrada: 10 preguntas",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 2,
+      "fragment": "tema-2-prueba-de-entrada-10-preguntas"
      },
      "sources": [],
      "courseSources": []

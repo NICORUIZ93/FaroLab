@@ -8,6 +8,18 @@
 - Deducir los coeficientes \(a_0, a_n, b_n\) de la Serie de Fourier mediante ortogonalidad.
 - Interpretar espectros discretos de amplitud y el fenómeno de Gibbs.
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Una nota de guitarra y la misma nota en un piano tienen la misma altura, pero suenan distinto. La diferencia son los **armónicos**: ondas más rápidas mezcladas en distinta proporción. Fourier descubrió que cualquier señal que se repite se puede armar sumando senos y cosenos, y dio la receta para saber cuánto poner de cada uno.
+
+| Símbolo | Qué es |
+|---|---|
+| \(T\) | Periodo: cada cuánto se repite |
+| \(\omega_0 = \frac{2\pi}{T}\) | Frecuencia fundamental |
+| \(n\) | Número de armónico: 1, 2, 3… veces la fundamental |
+| \(a_0\) | Promedio de la señal |
+| \(a_n, b_n\) | Cuánto hay de coseno y de seno en el armónico \(n\) |
+
 ### Tema 1: Ortogonalidad y deducción de los coeficientes de Fourier · Integración · 40 min
 
 **Fundamento teórico:** Las funciones armónicas \(e^{jk\omega_0 t}\) son **mutuamente ortogonales** sobre un periodo completo \(T_0\): el producto interno entre dos armónicos distintos vale exactamente cero. Gracias a esta ortogonalidad, al multiplicar \(x(t)\) por \(e^{-jn\omega_0 t}\) e integrar en un periodo desaparecen todos los términos salvo el \(n\)-ésimo coeficiente \(c_n\).
@@ -35,6 +47,93 @@ x(t) = a_0 + \sum_{n=1}^{\infty} \bigl(a_n\cos(n\omega_0 t) + b_n\operatorname{s
 - Por ser impar, solo hay senos; usando la ortogonalidad, \(b_n=\dfrac{2}{\pi}\int_0^\pi \sin(nt)\,dt=\dfrac{2(1-(-1)^n)}{\pi n}\).
 - Para \(n\) impar da \(b_n=\dfrac{4}{\pi n}\); para \(n\) par, \(0\).
 - Así \(x(t)=\dfrac{4}{\pi}\left(\sin t+\tfrac{1}{3}\sin 3t+\tfrac{1}{5}\sin 5t+\dots\right)\).
+
+## Taller 9: Armar una onda cuadrada y pasarla por un filtro
+
+> **Qué vas a resolver:** los coeficientes de una señal que vale 5 V medio periodo y 0 V el otro medio (la salida de un microcontrolador). Luego calculas cuánto rizado queda después de un filtro RC.
+
+### Paso 1. El promedio
+
+Está en 5 V la mitad del tiempo: \(a_0 = 2{,}5\) V.
+
+### Paso 2. Los senos
+
+Con \(T = 2\pi\) para que las cuentas sean cortas (\(\omega_0=1\)), la señal vale 5 entre 0 y \(\pi\):
+
+\[
+b_n = \frac{2}{2\pi}\int_0^\pi 5\operatorname{sen}(nt)\,dt = \frac5\pi\left[-\frac{\cos nt}{n}\right]_0^\pi = \frac{5}{n\pi}\,(1-\cos n\pi)
+\]
+
+\(\cos n\pi\) vale \(-1\) si \(n\) es impar y \(+1\) si es par. Entonces \(b_n = \frac{10}{n\pi}\) en los impares y 0 en los pares: \(b_1 = 3{,}183\), \(b_3 = 1{,}061\), \(b_5 = 0{,}637\).
+
+Los cosenos dan 0: si le quitas el promedio, la señal es impar.
+
+### Paso 3. El filtro atenúa cada armónico por separado
+
+Un PWM de 1 kHz pasa por un RC con corte en 10 Hz. A la frecuencia \(n\cdot1000\) Hz la ganancia es \(\frac{1}{\sqrt{1+(n\cdot1000/10)^2}} \approx \frac{1}{100n}\).
+
+- Continua: pasa completa, 2,5 V.
+- Primer armónico: \(3{,}183/100 = 0{,}032\) V.
+- Tercero: \(1{,}061/300 = 0{,}0035\) V, casi nada.
+
+Queda 2,5 V con un temblor de unas centésimas: así un pin que solo sabe dar 0 o 5 V fabrica una tensión intermedia.
+
+### Paso 4. Compruébalo
+
+`taller9.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 2, 4000, endpoint=False)          # dos periodos, en milisegundos
+cuadrada = np.where((t % 1) < 0.5, 5.0, 0.0)
+def suma(N, filtro=False):
+    y = np.full_like(t, 2.5)
+    for n in range(1, N + 1, 2):
+        g = 1 / (1 + 1j * n * 1000 / 10) if filtro else 1
+        y += 10 / (n * np.pi) * abs(g) * np.sin(2 * np.pi * n * t + np.angle(g))
+    return y
+
+un_periodo = t < 1
+for n in (1, 2, 3, 5):
+    b = 2 * np.mean(cuadrada[un_periodo] * np.sin(2 * np.pi * n * t[un_periodo]))
+    print(f"b{n} = {b:.3f}")
+f = suma(199, filtro=True)
+print(f"después del filtro: media = {f.mean():.3f} V, temblor de pico a pico = {f.max() - f.min():.4f} V")
+
+plt.plot(t, cuadrada, color="gray", lw=1, label="cuadrada")
+plt.plot(t, suma(1), label="1 armónico")
+plt.plot(t, suma(9), label="hasta el 9")
+plt.xlabel("tiempo (ms)")
+plt.ylabel("tensión (V)")
+plt.legend(loc="upper right")
+plt.savefig("m9-fourier.png")
+```
+
+```bash
+python3 taller9.py
+```
+
+```salida
+b1 = 3.183
+b2 = 0.000
+b3 = 1.061
+b5 = 0.637
+después del filtro: media = 2.500 V, temblor de pico a pico = 0.0784 V
+```
+
+![Con un armónico se ve una onda suave; con los impares hasta el 9 ya parece cuadrada](./figures/m9-fourier.png)
+
+Los picos junto a cada salto no desaparecen por más armónicos que sumes; solo se vuelven más angostos. Se llama efecto Gibbs.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(a_0 = 5\) | Dividiste entre \(T/2\) | El promedio de \(a_0\) usa \(\frac1T\), no \(\frac2T\). |
+| \(b_2 \ne 0\) | \(\cos 2\pi\) mal evaluado | \(\cos 2\pi = 1\), entonces \(1-1=0\). |
+| \(b_1 = 6{,}366\) | Integraste −5 en la otra mitad | Esta señal baja a 0, no a −5. |
 
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
@@ -87,7 +186,6 @@ La onda cuadrada anterior (\(\omega_0 = 100\,\text{rad/s}\)) entra a un filtro p
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué:** Superposición en sistemas LTI: en estado estacionario sinusoidal, cada armónico de frecuencia \(n\omega_0\) de la Serie de Fourier es escalado en amplitud por la magnitud de la respuesta en frecuencia \(|H(jn\omega_0)|\).
-- **Mapa de la pregunta — TE DAN:** La onda cuadrada anterior (\(\omega_0 = 100\,\text{rad/s}\)) entra a un filtro pasa-bajas RC con \(H(j\omega) = \frac{1}{1 + j\omega/100}\). Halla la amplitud de salida del primer armónico (\(n=1\)).
 - **Desarrollo paso a paso:** Entrada en \(n=1\): \(b_1 = 4/\pi \approx 1.273\). Ganancia en \(\omega_0 = 100\): \(\lvert H(j100)\rvert = 1/\sqrt{2}\). Salida: \(\mathbf{\frac{4}{\pi\sqrt{2}} \approx 0.900}\).
 - **Comprobación:** \(\omega_0 = 100\,\text{rad/s}\) coincide con la frecuencia de corte (\(-3\,\text{dB}\)) del filtro, donde la ganancia es exactamente \(1/\sqrt{2} \approx 0.7071\), por lo que \(1.273 \times 0.7071 \approx 0.900\).
 

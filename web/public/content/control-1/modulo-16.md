@@ -14,6 +14,18 @@ La respuesta en frecuencia evalúa \(G(s)\) sobre el eje imaginario \(s=j\omega\
 
 **Sigues con:** [Módulo 17: Criterio de Nyquist](/curso/control-1/17).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Mueve una cuerda larga despacio y la punta te sigue. Muévela muy rápido y la punta casi no se mueve, y además va atrasada. Un diagrama de Bode es la medida de eso: para cada rapidez, **cuánto** pasa (magnitud) y **cuánto se atrasa** (fase).
+
+| Símbolo | Qué es |
+|---|---|
+| dB | Forma de medir ganancias: +20 dB es ×10; −20 dB es ÷10; −6 dB, la mitad |
+| Década | Multiplicar la frecuencia por 10 |
+| \(\omega_{gc}\) | Frecuencia donde la ganancia es 1 (0 dB) |
+| MF | Margen de fase: cuánto atraso extra aguanta el lazo |
+| MG | Margen de ganancia: cuánto puedes subir la ganancia |
+
 ### Tema 1: Qué es la respuesta en frecuencia
 
 Si a un sistema LTI estable se le aplica \(u(t)=A\sin\omega t\), en régimen la salida es otra senoidal de la misma frecuencia:
@@ -191,7 +203,6 @@ Un lazo tiene MF \(=30^\circ\). Estima \(\zeta\) y el sobrepico.
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Relación aproximada \(\text{MF}\approx 100\zeta\) (en grados) para un sistema de segundo orden y fórmula de sobrepico \(M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}\).
-- **Mapa de la pregunta — TE DAN:** Un lazo tiene MF \(=30^\circ\). Estima \(\zeta\) y el sobrepico.
 - **Mapa de la pregunta — TE PIDEN:** El factor de amortiguamiento \(\zeta\) estimado y el sobrepico \(M_p\).
 \[
 \begin{aligned}
@@ -206,6 +217,89 @@ Es una estimación para segundo orden; con retardos o polos adicionales, el sobr
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 10.
+
+## Taller 16: Cuánto retardo aguanta tu lazo
+
+> **Qué vas a resolver:** los márgenes de \(L(s) = \frac{20}{s(s+2)(s+10)}\) a mano, y qué significan de verdad: cuánta ganancia y cuántos milisegundos de retardo lo tumban.
+
+### Paso 1. Dónde la fase llega a −180°
+
+\(-90 - \arctan\frac\omega2 - \arctan\frac{\omega}{10} = -180\). Los dos arcotangentes suman 90° cuando \(\frac\omega2\cdot\frac\omega{10} = 1\), o sea \(\omega_{pc} = \sqrt{20} = 4.47\) rad/s.
+
+### Paso 2. Margen de ganancia
+
+\[
+\lvert L\rvert = \frac{20}{4.47\sqrt{20+4}\sqrt{20+100}} = \frac{20}{4.47\cdot4.90\cdot10.95} = 0.0833
+\]
+
+\(\text{MG} = \frac{1}{0.0833} = 12\), o \(20\log12 = 21.6\) dB. Routh confirma: el límite de \(\frac{K}{s(s+2)(s+10)}\) es \(K=240\), y \(\frac{240}{20} = 12\).
+
+### Paso 3. Margen de fase
+
+Hay que hallar dónde \(\lvert L\rvert=1\) probando valores. En \(\omega = 0.9\): \(\frac{20}{0.9\cdot2.193\cdot10.04} = 1.009\). Casi 1. La fase ahí es \(-90-24.2-5.1 = -119.4^\circ\). MF ≈ **60.6°**.
+
+### Paso 4. En milisegundos
+
+Un retardo \(T\) quita \(\omega_{gc}T\) radianes. Aguanta hasta \(T = \frac{60.6\cdot\pi/180}{0.9} \approx 1.17\) s.
+
+### Paso 5. Compruébalo
+
+`taller16.py`
+
+```python
+import numpy as np
+from scipy.optimize import brentq
+import matplotlib.pyplot as plt
+
+L = lambda w: 20 / (1j * w * (1j * w + 2) * (1j * w + 10))
+fase = lambda w: -90 - np.degrees(np.arctan(w / 2) + np.arctan(w / 10))
+wgc = brentq(lambda w: abs(L(w)) - 1, 0.1, 5)
+wpc = brentq(lambda w: fase(w) + 180, 1, 20)
+MF = 180 + fase(wgc)
+Tmax = np.radians(MF) / wgc
+print(f"wgc = {wgc:.3f}  MF = {MF:.1f} grados   wpc = {wpc:.2f}  MG = {1 / abs(L(wpc)):.1f} ({-20 * np.log10(abs(L(wpc))):.1f} dB)")
+print(f"retardo máximo = {Tmax:.2f} s")
+
+dt = 0.002
+t = np.arange(0, 40, dt)
+for T in (0, 0.8, 1.3):                               # simular el lazo con retardo
+    n = int(T / dt)
+    x, ys = np.zeros(3), []
+    for k in range(len(t)):
+        ys.append(x[0])
+        u = 1 - (ys[k - n] if k >= n else 0)
+        x = x + dt * np.array([x[1], x[2], 20 * u - 20 * x[1] - 12 * x[2]])
+    print(f"retardo {T} s: amplitud al final = {np.ptp(ys[-4000:]):.2f}")
+    plt.plot(t, ys, label=f"retardo {T} s")
+plt.ylim(-1, 3)
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m16-retardo.png")
+```
+
+```bash
+python3 taller16.py
+```
+
+```salida
+wgc = 0.907  MF = 60.4 grados   wpc = 4.47  MG = 12.0 (21.6 dB)
+retardo máximo = 1.16 s
+retardo 0 s: amplitud al final = 0.00
+retardo 0.8 s: amplitud al final = 0.02
+retardo 1.3 s: amplitud al final = 7.28
+```
+
+![Con 0.8 segundos de retardo el lazo oscila pero se calma; con 1.3 la oscilación crece](./figures/m16-retardo.png)
+
+Sin haber simulado nada, el margen de fase ya decía que 1.3 s eran demasiados. Para eso sirve Bode: predice qué tan lejos estás del desastre.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| MG de 0.083 | Es la ganancia, no el margen | El margen es su inverso. |
+| MF de −119° | Diste la fase, no el margen | Suma 180°. |
+| \(\lvert L\rvert\) en \(\omega=0.9\) da 0.11 | Usaste \((\omega+2)\) en vez de \(\sqrt{\omega^2+4}\) | Es la magnitud de un complejo: raíz de la suma de cuadrados. |
 
 ## Autoevaluación interactiva
 

@@ -269,7 +269,6 @@ Calcula paso a paso \(I = \int e^{-2t}\operatorname{sen}(3t)\,dt\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula paso a paso \(I = \int e^{-2t}\operatorname{sen}(3t)\,dt\).
 Partes 1 (\(u=e^{-2t}, dv=\operatorname{sen} 3t\,dt\)): \(I = -\frac{1}{3}e^{-2t}\cos 3t - \frac{2}{3}\int e^{-2t}\cos 3t\,dt\).\nPartes 2: \(I = -\frac{1}{3}e^{-2t}\cos 3t - \frac{2}{3}\left[\frac{1}{3}e^{-2t}\operatorname{sen} 3t + \frac{2}{3}I\right]\).\nDespejando \((1 + 4/9)I = \frac{13}{9}I\): **Respuesta:** \(\mathbf{-\frac{e^{-2t}(2\operatorname{sen} 3t + 3\cos 3t)}{13} + C}\).
 
 </details>
@@ -281,7 +280,6 @@ Calcula \(\int x\sqrt{x + 1}\,dx\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula \(\int x\sqrt{x + 1}\,dx\).
 Sea \(u = x + 1 \implies x = u - 1, dx = du\):
 \[\int (u-1)u^{1/2}\,du = \int (u^{3/2} - u^{1/2})\,du = \mathbf{\frac{2}{5}(x+1)^{5/2} - \frac{2}{3}(x+1)^{3/2} + C}\]
 

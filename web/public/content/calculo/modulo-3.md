@@ -285,7 +285,6 @@ Halla \(f(x)\) sabiendo que \(f'(x) = \dfrac{4}{x} - 3e^x\) (\(x>0\)) y \(f(1) =
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Halla \(f(x)\) sabiendo que \(f'(x) = \dfrac{4}{x} - 3e^x\) (\(x>0\)) y \(f(1) = 2\).
 - **Desarrollo paso a paso:** \(f(x) = 4\ln x - 3e^x + C\). \(f(1) = 0 - 3e + C = 2 \implies C = 2 + 3e\). **Respuesta:** \(\mathbf{f(x) = 4\ln x - 3e^x + 2 + 3e}\).
 
 </details>
@@ -297,7 +296,6 @@ Un inductor de \(L = 0.25\,\text{H}\) con \(i_L(0) = 2\,\text{A}\) recibe \(v_L(
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Un inductor de \(L = 0.25\,\text{H}\) con \(i_L(0) = 2\,\text{A}\) recibe \(v_L(t) = 5\cos(10t)\,\text{V}\). Halla \(i_L(t) = \frac{1}{L}\int v_L\,dt\).
 - **Desarrollo paso a paso:** \[i_L(t) = 4\int 5\cos(10t)\,dt = 2\operatorname{sen}(10t) + C\]\nCon \(i_L(0) = 0 + C = 2\), resulta \(\mathbf{i_L(t) = 2 + 2\operatorname{sen}(10t)\,\text{A}}\).
 
 </details>
@@ -388,7 +386,6 @@ Calcula el valor RMS de una señal que vale \(10\,\text{V}\) durante \(0 \le t <
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula el valor RMS de una señal que vale \(10\,\text{V}\) durante \(0 \le t < 2\,\text{ms}\) y \(0\,\text{V}\) durante \(2 \le t < 8\,\text{ms}\) (periodo \(T = 8\,\text{ms}\)).
 - **Desarrollo paso a paso:** \[V_{\text{rms}} = \sqrt{\frac{1}{8}\int_0^2 10^2\,dt} = \sqrt{\frac{200}{8}} = \sqrt{25} = \mathbf{5\,\text{V}}\]
 
 </details>
@@ -401,7 +398,6 @@ Calcula el área total (no el valor neto) limitada por \(y = \operatorname{sen} 
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** El controlador modifica los polos y ceros de lazo abierto para cumplir especificaciones de estado transitorio (\(M_p, t_s\)) y error en estado estacionario (determinado por el tipo de sistema y la constante de error \(K_p, K_v, K_a\) vía Teorema del Valor Final).
-- **Mapa de la pregunta — TE DAN:** Calcula el área total (no el valor neto) limitada por \(y = \operatorname{sen} x\) y el eje \(x\) en \([0, 2\pi]\).
 Como en \([\pi, 2\pi]\) es negativa, \(A = \int_0^\pi \operatorname{sen} x\,dx + \left\lvert\int_\pi^{2\pi} \operatorname{sen} x\,dx\right\rvert = 2 + 2 = \mathbf{4}\).
 - **Comprobación:** Verifica que la ganancia o polos añadidos mantengan la estabilidad en lazo cerrado y reduzcan el error al valor pedido.
 

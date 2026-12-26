@@ -14,6 +14,16 @@ El controlador PID combina tres acciones sobre el error \(e(t)\): la acción pro
 
 **Sigues con:** [Módulo 15: Compensadores de adelanto y atraso](/curso/control-1/15).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Conduces y te sales un poco del carril. **P**: giras según cuánto te saliste. **I**: si hay viento y siempre quedas corrido, giras un poco más hasta compensarlo. **D**: si ya vienes regresando rápido, aflojas para no pasarte. Tres miradas al mismo error: ahora, acumulado y hacia dónde va.
+
+| Símbolo | Sube si… | Riesgo si te pasas |
+|---|---|---|
+| \(K_p\) | Responde lento | Oscila |
+| \(K_i\) | Queda un error fijo | Oscila lento y se pasa |
+| \(K_d\) | Rebota mucho | Amplifica el ruido |
+
 ### Tema 1: La idea: presente, pasado y tendencia
 
 El controlador PID combina tres miradas sobre el error \(e(t)=r(t)-y(t)\):
@@ -207,7 +217,6 @@ Diseña un PI para \(G(s)=\dfrac{1}{s+1}\) que elimine el error ante escalón y 
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Lazo cerrado con controlador PI \(C(s)=K_p(1+\frac{1}{T_i s})\) y comparación de la ecuación característica con la forma estándar de segundo orden.
-- **Mapa de la pregunta — TE DAN:** Diseña un PI para \(G(s)=\dfrac{1}{s+1}\) que elimine el error ante escalón y mantenga \(\zeta\ge0.7\). Usa \(T_i=0.5\,\text{s}\) y calcula el \(K_p\) máximo aproximado.
 - **Mapa de la pregunta — TE PIDEN:** El controlador PI y la condición sobre \(K_p\) para cumplir \(\zeta\ge 0.7\).
 \[
 \begin{aligned}
@@ -232,6 +241,83 @@ El discriminante es negativo (\((-1.92)^2-4=-0.3136<0\)): la desigualdad se cump
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 8; Nise, *Sistemas de control moderno*, Cap. 9.
+
+## Taller 14: Las tres acciones, una por una
+
+> **Qué vas a resolver:** el horno \(G(s) = \frac{1}{(s+1)(s+2)(s+3)}\). Agregas P, luego I, luego D, y comparas con Ziegler-Nichols.
+
+### Paso 1. La ganancia crítica
+
+\((s+1)(s+2)(s+3) = s^3+6s^2+11s+6\). Con ganancia \(K\), Routh pide \(6\cdot11 > 6+K\): el límite es \(K_u = 60\). La oscilación: \(6s^2+66 = 0\), \(\omega = \sqrt{11} = 3.317\), y \(T_u = \frac{2\pi}{3.317} = 1.894\) s.
+
+### Paso 2. La tabla de Ziegler-Nichols
+
+**PI** (sin derivada hay que ser más prudente): \(K_p = 0.45\cdot60 = 27\) y \(T_i = \frac{1.894}{1.2} = 1.578\), entonces \(K_i = 17.1\).
+
+**PID:**
+
+- \(K_p = 0.6\cdot60 = 36\)
+- \(T_i = \frac{1.894}{2} = 0.947\), entonces \(K_i = \frac{36}{0.947} = 38.0\)
+- \(T_d = \frac{1.894}{8} = 0.237\), entonces \(K_d = 36\cdot0.237 = 8.52\)
+
+### Paso 3. El error con solo P
+
+\(G(0) = \frac16\). Con \(K_p=36\): \(e = \frac{1}{1+36/6} = \frac17 = 14.3\ \%\).
+
+### Paso 4. Compruébalo
+
+`taller14.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+planta = [1, 6, 11, 6]
+t = np.linspace(0, 20, 5001)
+casos = {"P": (36, 0, 0), "PI": (27, 17.1, 0), "PID (Ziegler-Nichols)": (36, 38, 8.52), "PID más suave": (18, 12, 8)}
+for nombre, (P, I, D) in casos.items():
+    num = [D, P, I] if I else [D, P]
+    den = np.polymul(planta, [1, 0]) if I else planta
+    cerrado = lti(np.trim_zeros(num, "f"), np.polyadd(den, num))
+    _, y = step(cerrado, T=t)
+    fin = P / 6 / (1 + P / 6) if not I else 1.0          # valor en reposo
+    if max(cerrado.poles.real) < 0:
+        fuera = np.where(abs(y - fin) > 0.02 * fin)[0][-1]
+        print(f"{nombre:>22}: sobrepico = {100 * (y.max() / fin - 1):3.0f} %   error final = {100 * (1 - fin):4.1f} %   se calma en {t[min(fuera + 1, 5000)]:.1f} s")
+    else:
+        print(f"{nombre:>22}: INESTABLE")
+    plt.plot(t, y, label=nombre)
+plt.xlim(0, 10)
+plt.ylim(0, 2)
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m14-pid.png")
+```
+
+```bash
+python3 taller14.py
+```
+
+```salida
+                     P: sobrepico =  63 %   error final = 14.3 %   se calma en 12.8 s
+                    PI: sobrepico =  63 %   error final =  0.0 %   se calma en 17.7 s
+ PID (Ziegler-Nichols): sobrepico =  44 %   error final =  0.0 %   se calma en 5.0 s
+         PID más suave: sobrepico =   2 %   error final =  0.0 %   se calma en 1.2 s
+```
+
+![Solo P deja error; agregar I lo elimina pero oscila más; D calma la oscilación](./figures/m14-pid.png)
+
+Ziegler-Nichols te deja cerca, no en la meta: se pasa bastante. El «más suave» salió de bajar \(K_p\) a la mitad y \(K_i\) a un tercio, que es lo que hace un técnico después de aplicar la tabla.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(K_u = 66\) | Olvidaste el 6 de la planta | \(66 > 6+K\), entonces \(K < 60\). |
+| \(K_i = 34\) | Multiplicaste por \(T_i\) | \(K_i = K_p/T_i\); la que multiplica es \(K_d = K_pT_d\). |
+| Un PI con \(K_p=36\) y \(K_i=38\) es inestable | Usaste los valores del PID sin la D | La D es la que permite tanta ganancia. Para PI, usa su propia fila de la tabla. |
+| Sin error con solo P | Leíste el lazo como tipo 1 | La planta no tiene integrador: queda \(\frac{1}{1+K_p/6}\). |
 
 ## Autoevaluación interactiva
 

@@ -1958,8 +1958,12 @@
   "circuitos-ii": {
     "0": [
       {
-        "title": "Puerta de entrada (Diagnóstico de 10 preguntas)",
-        "fragment": "tema-1-puerta-de-entrada-diagnostico-de-10-preguntas"
+        "title": "De la corriente continua a la alterna",
+        "fragment": "tema-1-de-la-corriente-continua-a-la-alterna"
+      },
+      {
+        "title": "Prueba de entrada: 10 preguntas",
+        "fragment": "tema-2-prueba-de-entrada-10-preguntas"
       }
     ],
     "1": [
@@ -3488,8 +3492,12 @@
   "control-2": {
     "0": [
       {
-        "title": "Orientación y Puerta de Entrada (Control Digital y Moderno) · Fundamentos · 0,5 h",
-        "fragment": "tema-1-orientacion-y-puerta-de-entrada-control-digital-y-moderno-fundamentos-0-5-h"
+        "title": "De Control 1 a un programa que controla",
+        "fragment": "tema-1-de-control-1-a-un-programa-que-controla"
+      },
+      {
+        "title": "Prueba de entrada: 10 preguntas",
+        "fragment": "tema-2-prueba-de-entrada-10-preguntas"
       }
     ],
     "1": [
@@ -4226,8 +4234,12 @@
   "electronica-i": {
     "0": [
       {
-        "title": "Puerta de entrada (Diagnóstico de 10 preguntas)",
-        "fragment": "tema-1-puerta-de-entrada-diagnostico-de-10-preguntas"
+        "title": "De los circuitos a la electrónica",
+        "fragment": "tema-1-de-los-circuitos-a-la-electronica"
+      },
+      {
+        "title": "Prueba de entrada: 10 preguntas",
+        "fragment": "tema-2-prueba-de-entrada-10-preguntas"
       }
     ],
     "1": [

@@ -9,6 +9,17 @@
 - Resolver polarizaciones fija, por emisor, por divisor de voltaje, realimentación de colector y par Darlington/Sziklai.
 - Resolver paso a paso los 4 problemas de parciales de BJT.
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Un BJT es una llave de agua que se gira con un hilito de agua: una corriente pequeña en la base controla una grande en el colector. Puede trabajar a medio abrir (para amplificar) o abierta del todo (para encender cosas). Casi todos los errores vienen de no saber en cuál de los dos casos estás.
+
+| Símbolo | Qué es |
+|---|---|
+| \(\beta\) | Cuántas veces mayor es la corriente de colector |
+| \(V_{BE}\) | Peaje para abrir: 0.7 V |
+| \(V_{CE}\) | Lo que queda en el transistor; si llega a 0.2 V está abierto del todo |
+| Punto Q | Dónde queda en reposo |
+
 ### Tema 1: Cómo funciona el BJT, recta de carga y punto Q · Integración · 35 min
 
 #### Problema de apertura
@@ -85,6 +96,76 @@ I_{C2} &= 25\,200(4.447\,\mu\text{A}) = \mathbf{112.1\,\text{mA}}
 \]
 
 (Coincide exactamente con la **Opción B: \(112.1\,\text{mA}\)**.)
+
+## Taller 7: Por qué no se diseña con β
+
+> **Qué vas a resolver:** dos formas de polarizar el mismo transistor. La primera funciona en el papel y falla en la mesa; la segunda aguanta que cambies el transistor.
+
+### Paso 1. Polarización simple
+
+\(V_{CC}=12\) V, \(R_B=470\) kΩ, \(R_C=2.2\) kΩ, \(\beta=100\): \(I_B = \frac{11.3}{470\,\text{k}} = 24\ \mu\text{A}\); \(I_C = 2.4\) mA; \(V_{CE} = 12-5.3 = 6.7\) V. Perfecto, en el centro.
+
+Ahora cambia el transistor por otro del mismo modelo con \(\beta=250\): \(I_C = 6\) mA pediría una caída de 13.2 V. Imposible: queda **saturado**.
+
+### Paso 2. Con divisor y resistencia de emisor
+
+\(R_1=47\) kΩ, \(R_2=10\) kΩ, \(R_C=2.2\) kΩ, \(R_E=680\ \Omega\).
+
+- \(V_{th} = 12\cdot\frac{10}{57} = 2.105\) V; \(R_{th} = 8.25\) kΩ
+- \(I_B = \frac{2.105-0.7}{8.25+101\cdot0.68} = \frac{1.405}{76.93\,\text{k}} = 18.3\ \mu\text{A}\)
+- \(I_C = 1.83\) mA; \(V_{CE} = 12-1.83\cdot2.2-1.845\cdot0.68 = 6.73\) V
+
+Con \(\beta=250\): \(I_C = 1.96\) mA. Cambió 7 %, no 150 %. Si \(I_C\) quiere subir, sube la tensión del emisor, y eso cierra un poco la base: es realimentación negativa.
+
+### Paso 3. Compruébalo
+
+`taller7.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+Vcc, RC = 12, 2200
+def punto(Vb, Rb, RE, beta):
+    Ib = (Vb - 0.7) / (Rb + (beta + 1) * RE)
+    Ic = beta * Ib
+    Vce = Vcc - Ic * RC - (Ic + Ib) * RE
+    if Vce < 0.2:                                    # saturado: β ya no manda
+        Ic, Vce = (Vcc - 0.2) / (RC + RE), 0.2
+    return Ic * 1000, Vce
+
+b = np.arange(50, 301, 10)
+for nombre, datos in (("simple", (12, 470e3, 0)), ("con divisor y RE", (12 * 10 / 57, 47e3 * 10e3 / 57e3, 680))):
+    for beta in (100, 250):
+        Ic, Vce = punto(*datos, beta)
+        print(f"{nombre:>16}, β = {beta}: Ic = {Ic:.2f} mA   Vce = {Vce:.2f} V", "(saturado)" if Vce <= 0.2 else "")
+    plt.plot(b, [punto(*datos, x)[1] for x in b], label=nombre)
+plt.xlabel("β del transistor")
+plt.ylabel("Vce (V)")
+plt.legend()
+plt.savefig("m7-beta.png")
+```
+
+```bash
+python3 taller7.py
+```
+
+```salida
+          simple, β = 100: Ic = 2.40 mA   Vce = 6.71 V 
+          simple, β = 250: Ic = 5.36 mA   Vce = 0.20 V (saturado)
+con divisor y RE, β = 100: Ic = 1.83 mA   Vce = 6.73 V 
+con divisor y RE, β = 250: Ic = 1.96 mA   Vce = 6.34 V
+```
+
+![La polarización simple cambia por completo con β; la del divisor casi no se mueve](./figures/m7-beta.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(V_{CE} = -1.2\) V | Usaste \(\beta I_B\) en saturación | No puede ser negativa: fija 0.2 V y recalcula \(I_C\). |
+| \(I_B = 158\ \mu\text{A}\) en el segundo | Olvidaste el \((\beta+1)\) | \(R_E\) se ve desde la base multiplicada por \(\beta+1\). |
+| \(V_B = 2.1\) V medidos no coinciden | El divisor es muy débil | \(R_{th}\) debe ser bastante menor que \((\beta+1)R_E\). |
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
@@ -190,7 +271,6 @@ En polarización por emisor sin \(R_E\) (polarización fija con \(V_{CC}=16\,\te
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** En un BJT en región activa, la unión base-emisor está en directa (\(V_{BE} \approx 0.7\,\text{V}\)) y la corriente de colector es controlada por la base: \(I_C = \beta I_B\), con \(I_E = I_C + I_B\). Si al resolver resulta \(V_{CE} < V_{CE,\text{sat}} \approx 0.2\,\text{V}\), el transistor entra en saturación.
-- **Mapa de la pregunta — TE DAN:** En polarización por emisor sin \(R_E\) (polarización fija con \(V_{CC}=16\,\text{V}, \beta=100\)), diseña \(R_C\) y \(R_B\) para obtener \(I_{CQ} = 4\,\text{mA}\) y \(V_{CEQ} = 8\,\text{V}\).
 \(R_C = \frac{16 - 8}{4\,\text{mA}} = \mathbf{2\,\text{k}\Omega}\). \(I_B = 4\,\text{mA}/100 = 40\,\mu\text{A} \implies R_B = \frac{15.3}{40\,\mu\text{A}} = \mathbf{382.5\,\text{k}\Omega}\).
 - **Comprobación:** Comprueba que \(I_B > 0\) y que \(V_{CE} > 0.2\,\text{V}\) (activa) o \(I_C < \beta I_B\) (saturación).
 
@@ -206,7 +286,6 @@ Dos NPN idénticos en Darlington (\(\beta_1 = \beta_2 = 100\), \(V_{BE,\text{tot
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** En un BJT en región activa, la unión base-emisor está en directa (\(V_{BE} \approx 0.7\,\text{V}\)) y la corriente de colector es controlada por la base: \(I_C = \beta I_B\), con \(I_E = I_C + I_B\). Si al resolver resulta \(V_{CE} < V_{CE,\text{sat}} \approx 0.2\,\text{V}\), el transistor entra en saturación.
-- **Mapa de la pregunta — TE DAN:** Dos NPN idénticos en Darlington (\(\beta_1 = \beta_2 = 100\), \(V_{BE,\text{tot}} = 1.4\,\text{V}\)) con \(V_{CC} = 12\,\text{V}, R_B = 1\,\text{M}\Omega, R_C = 100\,\Omega\). Halla \(I_C\).
 \(I_{B1} = \frac{12 - 1.4}{1\,\text{M}\Omega} = 10.6\,\mu\text{A}\). Pero \(\beta_{\text{tot}} I_{B1} = 10^4(10.6\,\mu\text{A}) = 106\,\text{mA}\), mientras \(I_{C,\text{sat}} = 12/100 = 120\,\text{mA}\). Está activo cerca de saturación: \(I_C \approx \mathbf{106\,\text{mA}}\).
 - **Comprobación:** Comprueba que \(I_B > 0\) y que \(V_{CE} > 0.2\,\text{V}\) (activa) o \(I_C < \beta I_B\) (saturación).
 

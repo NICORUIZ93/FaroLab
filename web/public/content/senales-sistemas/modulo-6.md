@@ -8,6 +8,17 @@
 - Demostrar las propiedades de desplazamiento en \(s\), desplazamiento en \(t\) y **transformada de la derivada** (incluyendo condiciones iniciales).
 - Aplicar los teoremas del valor inicial y valor final.
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Con la tabla del módulo 5 transformas señales sueltas. Las **propiedades** te dicen qué pasa cuando esas señales se atrasan, se frenan o se derivan, sin volver a integrar. La más importante es la de la derivada: es la que convierte una ecuación diferencial en una ecuación de colegio.
+
+| En el tiempo | En \(s\) | En palabras |
+|---|---|---|
+| \(e^{-at}f(t)\) | \(F(s+a)\) | Frenar la señal corre los polos a la izquierda |
+| \(f(t-T)\) | \(e^{-sT}F(s)\) | Atrasar multiplica por \(e^{-sT}\) |
+| \(f'(t)\) | \(sF(s) - f(0^-)\) | Derivar es multiplicar por \(s\) y descontar el inicio |
+| \(\int f\) | \(F(s)/s\) | Integrar es dividir entre \(s\) |
+
 ### Tema 1: Propiedades demostradas (derivada, integral, desplazamiento y valor final) · Aplicación · 45 min
 
 #### Problema de apertura
@@ -36,6 +47,79 @@ Aplicándolo dos veces: \(\boxed{\,\mathcal{L}\{f''(t)\} = s^2 F(s) - s f(0^-) -
 **Ejemplo.** Usa la propiedad de la derivada \(\mathcal{L}\{f'\}=sF(s)-f(0)\) y el teorema del valor final \(\lim_{t\to\infty}f(t)=\lim_{s\to 0}sF(s)\):
 - Para \(F(s)=\dfrac{1}{s(s+2)}\): \(sF(s)=\dfrac{1}{s+2}\), y en \(s\to 0\) da \(\tfrac{1}{2}\).
 - Así \(f(\infty)=\tfrac{1}{2}\) sin invertir la transformada (coincide con \(f(t)=\tfrac12(1-e^{-2t})\)).
+
+## Taller 6: Una ecuación diferencial resuelta con álgebra
+
+> **Qué vas a resolver:** \(\ddot y + 5\dot y + 6y = 12\) con \(y(0)=1\) y \(\dot y(0)=2\). La transformas, hallas el valor final sin resolverla y ves cuándo ese atajo miente.
+
+### Paso 1. Transformar término por término
+
+| Término | Transformada |
+|---|---|
+| \(\ddot y\) | \(s^2Y - s\cdot1 - 2\) |
+| \(5\dot y\) | \(5(sY - 1) = 5sY - 5\) |
+| \(6y\) | \(6Y\) |
+| \(12\) | \(\frac{12}{s}\) |
+
+### Paso 2. Agrupar y despejar
+
+Junta lo que tiene \(Y\) y pasa lo demás al otro lado con el signo cambiado:
+
+\[
+(s^2+5s+6)Y = \frac{12}{s} + s + 2 + 5 = \frac{12}{s} + s + 7
+\]
+
+Con denominador común \(s\): \(Y = \frac{s^2+7s+12}{s(s+2)(s+3)}\). El numerador también se factoriza: \((s+3)(s+4)\). Se cancela \((s+3)\) y queda
+
+\[
+Y = \frac{s+4}{s(s+2)}
+\]
+
+### Paso 3. Valor inicial y final sin resolver
+
+- Final: \(\lim_{s\to0}sY = \frac{0+4}{0+2} = 2\). Tiene sentido: en reposo, \(6y = 12\).
+- Inicial: \(\lim_{s\to\infty}sY = \lim\frac{s+4}{s+2} = 1\). Es la condición inicial que te dieron.
+
+### Paso 4. Cuándo el atajo miente
+
+Para \(F(s) = \frac{1}{s-1}\), la fórmula da \(\lim_{s\to0}\frac{s}{s-1} = 0\). Pero \(f(t) = e^{t}\), que crece sin límite. El teorema solo vale si los polos de \(sF(s)\) están a la izquierda. **Primero se miran los polos y después se usa el atajo.**
+
+### Paso 5. Compruébalo
+
+`taller6.py`
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+import sympy as sp
+
+s, t = sp.symbols("s t", positive=True)
+Y = (12 / s + s + 7) / (s**2 + 5 * s + 6)
+print("Y simplificada:", sp.factor(sp.simplify(Y)))
+y = sp.inverse_laplace_transform(sp.simplify(Y), s, t)
+print("y(t) =", sp.simplify(y))
+
+num = solve_ivp(lambda q, v: [v[1], 12 - 5 * v[1] - 6 * v[0]], (0, 6), [1, 2], t_eval=[0, 0.5, 6], rtol=1e-9).y[0]
+print("simulada:", np.round(num, 4), "  fórmula:", [round(float(y.subs(t, q)), 4) for q in (1e-9, 0.5, 6)])
+```
+
+```bash
+python3 taller6.py
+```
+
+```salida
+Y simplificada: (s + 4)/(s*(s + 2))
+y(t) = 2 - exp(-2*t)
+simulada: [1.     1.6321 2.    ]   fórmula: [1.0, 1.6321, 2.0]
+```
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\frac{12}{s} + s + 2\) a la derecha | Olvidaste el \(y(0)\) de \(5\dot y\) | Cada derivada trae su condición inicial: falta \(+5\). |
+| Valor final 12 | No dividiste entre 6 | En reposo \(6y = 12\), entonces \(y = 2\). |
+| Valor final finito para algo que crece | Usaste el teorema con un polo a la derecha | Revisa los polos antes. |
 
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
@@ -104,7 +188,6 @@ Transforma la EDO \(y'' + 5y' + 6y = 12u(t)\) con \(y(0^-) = 1, y'(0^-) = 2\) al
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Transforma la EDO \(y'' + 5y' + 6y = 12u(t)\) con \(y(0^-) = 1, y'(0^-) = 2\) al dominio \(s\) y despeja \(Y(s)\).
 - **Desarrollo paso a paso:** \([s^2 Y - s - 2] + 5[sY - 1] + 6Y = \frac{12}{s} \implies (s^2+5s+6)Y(s) = s + 7 + \frac{12}{s} \implies \mathbf{Y(s) = \frac{s^2 + 7s + 12}{s(s+2)(s+3)}}\).
 
 </details>

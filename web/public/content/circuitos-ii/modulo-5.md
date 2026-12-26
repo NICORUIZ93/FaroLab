@@ -9,6 +9,17 @@
 - Deducir la frecuencia de resonancia \(\omega_0 = 1/\sqrt{LC}\), el factor de calidad \(Q\) y el ancho de banda \(B\).
 - Clasificar filtros pasivos pasa-bajas, pasa-altas, pasa-banda y rechaza-banda.
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Cuando sintonizas una emisora, tu radio recibe todas a la vez y elige una. Lo hace un circuito que deja pasar bien **una** frecuencia y frena las demás. Este módulo explica cómo se escoge esa frecuencia y qué tan estrecha es la selección.
+
+| Símbolo | Qué es |
+|---|---|
+| \(\omega_c\) | Frecuencia de corte: donde queda el 70.7 % (−3 dB) |
+| \(\omega_0\) | Resonancia: bobina y capacitor se cancelan |
+| \(Q\) | Qué tan selectivo es; más alto, más estrecho |
+| \(B\) | Ancho de banda: rango que deja pasar |
+
 ### Tema 1: Función de transferencia H(jω) y diagramas de Bode · Integración · 35 min
 
 #### Problema de apertura
@@ -34,6 +45,82 @@ En un RLC serie, la reactancia total \(X(\omega) = \omega L - \frac{1}{\omega C}
 \[
 \boxed{\,Q = \frac{\omega_0 L}{R} = \frac{1}{\omega_0 R C}, \qquad B = \frac{R}{L} = \frac{\omega_0}{Q}\,}
 \]
+
+## Taller 5: Sintonizar una emisora
+
+> **Qué vas a resolver:** un RLC serie para captar 1000 kHz sin que se meta la emisora vecina de 1050 kHz. Bobina de 200 µH.
+
+### Paso 1. El capacitor
+
+\(\omega_0 = 2\pi\cdot10^6 = 6.283\cdot10^6\) rad/s.
+
+\[
+C = \frac{1}{\omega_0^2L} = \frac{1}{(6.283\cdot10^6)^2\cdot200\cdot10^{-6}} = 126.7\ \text{pF}
+\]
+
+### Paso 2. La resistencia
+
+Cada emisora ocupa 10 kHz: \(B = 2\pi\cdot10^4\) rad/s. \(R = BL = 12.57\ \Omega\). Y \(Q = \frac{1000}{10} = 100\).
+
+### Paso 3. ¿Cuánto queda de la vecina?
+
+En 1050 kHz: \(X = \omega L-\frac{1}{\omega C} = 1319.5-1196.8 = 122.7\ \Omega\).
+
+\[
+\lvert H\rvert = \frac{R}{\sqrt{R^2+X^2}} = \frac{12.57}{123.3} = 0.102
+\]
+
+Queda el 10 % de la tensión, y solo el 1 % de la potencia.
+
+### Paso 4. Compruébalo
+
+`taller5.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+f0, B, L = 1e6, 10e3, 200e-6
+C = 1 / ((2 * np.pi * f0) ** 2 * L)
+R = 2 * np.pi * B * L
+print(f"C = {C * 1e12:.1f} pF   R = {R:.2f} ohmios   Q = {f0 / B:.0f}")
+
+f = np.linspace(900e3, 1100e3, 20_001)
+def H(f, R):
+    w = 2 * np.pi * f
+    return R / abs(R + 1j * (w * L - 1 / (w * C)))
+pasa = f[H(f, R) >= 1 / np.sqrt(2)]
+print(f"ancho de banda medido = {(pasa[-1] - pasa[0]) / 1000:.1f} kHz   vecina de 1050 kHz: queda {100 * H(1.05e6, R):.0f} %")
+print(f"tensión en el capacitor con 1 mV de antena: {abs(1 / (2 * np.pi * f0 * C)) / R:.0f} mV")
+for r, n in ((R, "Q = 100"), (10 * R, "Q = 10")):
+    plt.plot(f / 1000, H(f, r), label=n)
+plt.axvline(1050, color="gray", ls=":", label="emisora vecina")
+plt.xlabel("frecuencia (kHz)")
+plt.legend()
+plt.savefig("m5-radio.png")
+```
+
+```bash
+python3 taller5.py
+```
+
+```salida
+C = 126.7 pF   R = 12.57 ohmios   Q = 100
+ancho de banda medido = 10.0 kHz   vecina de 1050 kHz: queda 10 %
+tensión en el capacitor con 1 mV de antena: 100 mV
+```
+
+![Con Q alto la curva es una aguja y la vecina casi desaparece; con Q bajo entran las dos](./figures/m5-radio.png)
+
+La última línea de la salida sorprende: 1 mV de antena produce 100 mV en el capacitor. En resonancia, bobina y capacitor se pasan la energía uno al otro y acumulan \(Q\) veces la entrada. En un circuito de potencia eso mismo puede destruir componentes.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(C = 5\) nF | Usaste \(f\) en vez de \(\omega\) | Falta el \(2\pi\), que además va al cuadrado. |
+| \(R = 2\ \Omega\) | \(B\) en hertz | Para \(R=BL\), \(B\) va en rad/s: por \(2\pi\). |
+| Mayor \(R\) da más selectividad | Confundiste serie con paralelo | En **serie**, menos resistencia es más \(Q\). |
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
@@ -137,7 +224,6 @@ Plantea \(H(j\omega) = \mathbf{V}_o / \mathbf{V}_i\) para un inductor \(L\) en s
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Plantea \(H(j\omega) = \mathbf{V}_o / \mathbf{V}_i\) para un inductor \(L\) en serie con una resistencia \(R\) (salida en \(R\)) y halla su \(\omega_c\).
 - **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
 - **Desarrollo paso a paso:** \(H(j\omega) = \frac{R}{R + j\omega L} = \frac{1}{1 + j\omega(L/R)} \implies \mathbf{\omega_c = \frac{R}{L}}\).
 - **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).
@@ -153,7 +239,6 @@ En el RLC serie del ejercicio 4 (\(Q = 40\)) alimentado con \(10\,\text{V}\) a \
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** En el RLC serie del ejercicio 4 (\(Q = 40\)) alimentado con \(10\,\text{V}\) a \(\omega = \omega_0\), halla el voltaje sobre el capacitor \(\lvert\mathbf{V}_C\rvert\).
 - **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
 - **Desarrollo paso a paso:** En resonancia el voltaje en \(C\) y en \(L\) se amplifica \(Q\) veces: \(\lvert\mathbf{V}_C\rvert = Q V_s = 40(10) = \mathbf{400\,\text{V}}\).
 - **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).

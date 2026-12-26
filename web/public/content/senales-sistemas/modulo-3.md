@@ -8,6 +8,17 @@
 - Deducir la integral de convolución \(y(t) = \int_{-\infty}^\infty x(\tau)h(t-\tau)\,d\tau\) desde la linealidad e invarianza.
 - Calcular convoluciones gráficas paso a paso y determinar estabilidad BIBO desde \(h(t)\).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Da una palmada en una iglesia vacía: lo que escuchas durante dos segundos es la **respuesta al impulso** del edificio. Con esa sola grabación puedes calcular cómo sonaría cualquier canción ahí dentro. La operación que lo hace se llama convolución: cada instante de la canción deja su propio eco, y se suman todos.
+
+| Símbolo | Qué es |
+|---|---|
+| \(h(t)\) | Respuesta al impulso: el eco de una palmada |
+| \(*\) | Convolución (no es una multiplicación) |
+| \(\tau\) | Variable de recorrido: el instante en que entró cada pedacito |
+| \(h(t-\tau)\) | El eco de lo que entró en \(\tau\), escuchado en \(t\) |
+
 ### Tema 1: De dónde sale la integral de convolución · Aplicación · 35 min
 
 #### Problema de apertura
@@ -52,6 +63,82 @@ Calcula \(y(t) = x(t) * h(t)\) donde \(x(t) = u(t) - u(t-2)\) (pulso rectangular
   - \(1 \le t \le 2\): \(h(t-\tau)\) cae completo dentro de \([0,2]\), área constante \(= 1\).
   - \(2 < t \le 3\): traslape en \([t-1, 2]\), área \(= 3 - t\).
 - **Paso 3 — Resultado y chequeo BIBO:** Forma un trapecio continuo de altura \(1\) y soporte \([0,3]\). Como \(\int_{-\infty}^\infty |h(t)|\,dt = 1 < \infty\), el sistema es **BIBO estable**.
+
+## Taller 3: Sumar ecos, primero con números y después con integrales
+
+> **Qué vas a resolver:** una convolución de 3 por 3 números con una tabla, y luego un pulso de 1 segundo entrando a un filtro \(h(t) = e^{-t}u(t)\).
+
+### Paso 1. Con números: la tabla de ecos
+
+\(x = \{2, 1, 3\}\) entra a \(h = \{1, 0{,}5, 0{,}25\}\). Cada muestra deja su eco atrasado y escalado:
+
+| | \(n=0\) | \(n=1\) | \(n=2\) | \(n=3\) | \(n=4\) |
+|---|---|---|---|---|---|
+| Eco del 2 | 2 | 1 | 0,5 | | |
+| Eco del 1 | | 1 | 0,5 | 0,25 | |
+| Eco del 3 | | | 3 | 1,5 | 0,75 |
+| **Suma** | **2** | **2** | **4** | **1,75** | **0,75** |
+
+Comprobación rápida: la suma de la salida es \((2+1+3)(1+0{,}5+0{,}25) = 6\cdot1{,}75 = 10{,}5\), y \(2+2+4+1{,}75+0{,}75 = 10{,}5\).
+
+### Paso 2. Con integrales: los límites
+
+El pulso vive en \(0\le\tau\le1\). El eco \(h(t-\tau)\) solo existe si \(t-\tau \ge 0\), o sea \(\tau\le t\). Se integra donde se cumplen las dos cosas:
+
+- **Mientras el pulso está encendido** (\(0\le t\le1\)), de 0 a \(t\): \(\int_0^t e^{-(t-\tau)}d\tau = e^{-t}(e^{t}-1) = 1-e^{-t}\).
+- **Después de apagarse** (\(t>1\)), de 0 a 1: \(\int_0^1 e^{-(t-\tau)}d\tau = e^{-t}(e-1)\).
+
+En \(t=1\) las dos fórmulas deben coincidir: \(1-e^{-1} = 0{,}632\) y \(e^{-1}(e-1) = 0{,}632\). Coinciden. Si no, hay un límite mal puesto.
+
+### Paso 3. Compruébalo
+
+`taller3.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+print("tabla:", np.convolve([2, 1, 3], [1, 0.5, 0.25]).tolist())
+
+dt = 0.001
+t = np.arange(0, 5, dt)
+x = np.where(t < 1, 1.0, 0.0)
+h = np.exp(-t)
+y = np.convolve(x, h)[: len(t)] * dt                    # la suma de ecos, muy fina
+exacta = np.where(t < 1, 1 - np.exp(-t), (np.e - 1) * np.exp(-t))
+for s in (0.5, 1.0, 2.0):
+    k = int(s / dt)
+    print(f"t = {s}:  sumando ecos = {y[k]:.3f}   fórmula = {exacta[k]:.3f}")
+
+plt.plot(t, x, alpha=0.5, label="entrada: pulso")
+plt.plot(t, y, label="salida")
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m3-convolucion.png")
+```
+
+```bash
+python3 taller3.py
+```
+
+```salida
+tabla: [2.0, 2.0, 4.0, 1.75, 0.75]
+t = 0.5:  sumando ecos = 0.394   fórmula = 0.393
+t = 1.0:  sumando ecos = 0.632   fórmula = 0.632
+t = 2.0:  sumando ecos = 0.232   fórmula = 0.233
+```
+
+![La salida sube mientras dura el pulso y decae cuando se apaga](./figures/m3-convolucion.png)
+
+Es la curva de carga y descarga de un capacitor. No es coincidencia: un circuito RC con \(\tau = 1\ \text{s}\) tiene exactamente esa \(h(t)\).
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\{2, 0{,}5, 0{,}75\}\) | Multiplicaste casilla por casilla | Cada muestra deja un eco completo, atrasado: usa la tabla. |
+| \(1-e^{-t}\) también para \(t>1\) | No cambiaste el límite al apagarse el pulso | Después de 1 s el pulso ya no aporta: el límite se queda en 1. |
+| La salida es 1000 veces mayor en el programa | Falta multiplicar por `dt` | La suma aproxima una integral: cada término lleva su ancho. |
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
@@ -118,7 +205,6 @@ Calcula \(y[n] = x[n] * h[n]\) para \(x[n] = \{1, 2, 1\}\) y \(h[n] = \{1, -1\}\
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula \(y[n] = x[n] * h[n]\) para \(x[n] = \{1, 2, 1\}\) y \(h[n] = \{1, -1\}\) (empezando en \(n=0\)).
 - **Regla aplicada y por qué:** Suma de convolución discreta \(y[n] = \sum_{k=-\infty}^{\infty} x[k]\,h[n - k]\) para secuencias causales (\(k \ge 0\), \(n - k \ge 0\)).
 - **Desarrollo paso a paso:** \(y[0]=1\), \(y[1]=2-1=1\), \(y[2]=1-2=-1\), \(y[3]=-1 \implies \mathbf{y[n] = \{1, 1, -1, -1\}}\).
 - **Comprobación:** La longitud de la salida es \(N_x + N_h - 1 = 3 + 2 - 1 = 4\) muestras, y la suma de valores \(\sum y[n] = (\sum x[n])(\sum h[n]) = 4 \cdot 0 = 0 = 1 + 1 - 1 - 1\).

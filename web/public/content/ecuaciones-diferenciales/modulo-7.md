@@ -160,6 +160,64 @@ paso: Como \(k^2 = 9\), entonces \(k = 3\) y \(\mathcal{L}^{-1}\{s/(s^2+9)\} = \
 
 \(\mathcal{L}^{-1}\left\{\dfrac{2}{s^2+4}\right\} = \sin 2t\) (tabla con \(k=2\)). \(\mathcal{L}^{-1}\left\{\dfrac{1}{s^2}\right\} = t\).
 
+## Taller 7: Transformar una señal que se enciende y se apaga
+
+> **Qué vas a resolver:** la transformada de un calentador que se enciende en \(t=1\) y se apaga en \(t=3\), por la definición y por la tabla.
+
+### Paso 1. Escribirla
+
+Vale 2 entre 1 y 3, y 0 afuera. Con escalones: \(f(t) = 2u(t-1)-2u(t-3)\).
+
+### Paso 2. Por la definición
+
+Solo hay área entre 1 y 3:
+
+\[
+F(s) = \int_1^3 2e^{-st}dt = 2\left[\frac{e^{-st}}{-s}\right]_1^3 = \frac{2}{s}\left(e^{-s}-e^{-3s}\right)
+\]
+
+### Paso 3. Por la tabla
+
+\(\mathcal{L}\{u(t)\} = \frac1s\), y atrasar \(T\) multiplica por \(e^{-sT}\): \(\frac{2e^{-s}}{s}-\frac{2e^{-3s}}{s}\). Lo mismo.
+
+### Paso 4. Una comprobación de sentido
+
+Cuando \(s\to0\), el peso \(e^{-st}\) vale 1 y la transformada es el área: \(2\cdot2 = 4\). Con la fórmula: \(e^{-s}\approx1-s\) y \(e^{-3s}\approx1-3s\), así que \(\frac2s(2s) = 4\). Coincide.
+
+### Paso 5. Compruébalo
+
+`taller7.py`
+
+```python
+import numpy as np
+from scipy.integrate import quad
+
+f = lambda t: 2.0 if 1 <= t <= 3 else 0.0
+for s in (0.001, 0.5, 1, 2):
+    area = quad(lambda t: f(t) * np.exp(-s * t), 0, 5, points=[1, 3])[0]
+    formula = 2 / s * (np.exp(-s) - np.exp(-3 * s))
+    print(f"s = {s}: integral = {area:.5f}   fórmula = {formula:.5f}")
+```
+
+```bash
+python3 taller7.py
+```
+
+```salida
+s = 0.001: integral = 3.99201   fórmula = 3.99201
+s = 0.5: integral = 1.53360   fórmula = 1.53360
+s = 1: integral = 0.63618   fórmula = 0.63618
+s = 2: integral = 0.13286   fórmula = 0.13286
+```
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\frac2s(e^{-3s}-e^{-s})\) | Perdiste el signo del \(-s\) | Es negativo, y una señal positiva no puede dar área negativa. |
+| \(\frac{4}{s}\) | Sumaste los escalones | El segundo **apaga**: va restando. |
+| \(\frac{2}{s-1}\) | Confundiste atrasar con frenar | Atrasar multiplica por \(e^{-sT}\); frenar corre la \(s\). |
+
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), secciones 7.1 y 7.2: transformar funciones desde la definición y con la tabla, y aplicar la transformada de derivadas. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).

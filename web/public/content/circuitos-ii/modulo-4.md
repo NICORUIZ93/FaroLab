@@ -9,6 +9,17 @@
 - Analizar sistemas trifásicos balanceados reduciéndolos a un circuito equivalente monofásico por fase.
 - Calcular potencia activa, reactiva y aparente trifásica total.
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Una bicicleta con un solo pedal avanza a tirones. Con dos es más suave, y con tres separados por igual, el empuje sería constante. Eso es la trifásica: tres ondas corridas un tercio de vuelta. Entregan potencia **constante**, sin tirones, y con menos cobre.
+
+| Símbolo | Qué es |
+|---|---|
+| \(V_f\) | Tensión de fase: de una línea al neutro |
+| \(V_L\) | Tensión de línea: entre dos líneas; \(V_L = \sqrt3\,V_f\) en estrella |
+| Y | Estrella: las tres cargas comparten un punto |
+| Δ | Triángulo: cada carga va entre dos líneas |
+
 ### Tema 1: Conexión estrella (Y) y deducción de √3∠30° · Integración · 35 min
 
 #### Problema de apertura
@@ -85,6 +96,78 @@ tolerancia: 2%
 pista: \(P_{3\phi}=\sqrt3\,V_L I_L\cos\theta\).
 solucion: \(P_{3\phi}=\sqrt3\cdot 208\cdot 10\cdot 0.8=2882\ \text{W}\).
 ```
+
+## Taller 4: El mismo motor en estrella y en triángulo
+
+> **Qué vas a resolver:** tres impedancias de \(6+j8\ \Omega\) en una red de 208 V de línea, primero en Y y después en Δ. Es el arranque «estrella-triángulo» que usan los motores industriales.
+
+### Paso 1. En estrella
+
+- Cada una recibe \(\frac{208}{\sqrt3} = 120.1\) V.
+- \(\lvert Z\rvert = 10\ \Omega\): \(I = 12.0\) A, que es también la corriente de línea.
+- \(P = 3I^2R = 3\cdot12.01^2\cdot6 = 2596\) W.
+
+### Paso 2. En triángulo
+
+- Cada una recibe los 208 V completos: \(I_f = 20.8\) A.
+- Por la línea pasa \(\sqrt3\cdot20.8 = 36.0\) A.
+- \(P = 3\cdot20.8^2\cdot6 = 7788\) W.
+
+### Paso 3. Qué significa
+
+En triángulo la línea lleva **3 veces** más corriente y la potencia es 3 veces mayor. Por eso un motor grande arranca en estrella (pide un tercio) y pasa a triángulo cuando ya gira.
+
+### Paso 4. Compruébalo
+
+`taller4.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+VL, Z = 208, 6 + 8j
+a = np.exp(-2j * np.pi / 3)
+Van = np.array([1, a, a**2]) * VL / np.sqrt(3)
+Iy = Van / Z
+print(f"estrella : corriente de línea = {abs(Iy[0]):.1f} A   P = {sum(Van * np.conj(Iy)).real:.0f} W   neutro = {abs(sum(Iy)):.1f} A")
+
+Vab = Van - np.roll(Van, -1)                          # tensión entre dos líneas
+Id = Vab / Z
+Il = Id - np.roll(Id, 1)
+print(f"triángulo: corriente de línea = {abs(Il[0]):.1f} A   P = {sum(Vab * np.conj(Id)).real:.0f} W   razón = {abs(Il[0]) / abs(Iy[0]):.2f}")
+
+t = np.linspace(0, 2 / 60, 1000)
+onda = lambda F: np.sqrt(2) * np.real(F[:, None] * np.exp(1j * 377 * t))
+p = onda(Van) * onda(Iy)
+print(f"potencia total en el tiempo: entre {p.sum(0).min():.0f} y {p.sum(0).max():.0f} W")
+for k, n in enumerate("ABC"):
+    plt.plot(t * 1000, p[k], lw=1, label=f"fase {n}")
+plt.plot(t * 1000, p.sum(0), "k", label="total")
+plt.xlabel("tiempo (ms)")
+plt.ylabel("potencia (W)")
+plt.legend(loc="center right")
+plt.savefig("m4-trifasica.png")
+```
+
+```bash
+python3 taller4.py
+```
+
+```salida
+estrella : corriente de línea = 12.0 A   P = 2596 W   neutro = 0.0 A
+triángulo: corriente de línea = 36.0 A   P = 7788 W   razón = 3.00
+potencia total en el tiempo: entre 2596 y 2596 W
+```
+
+![Cada fase entrega a tirones, pero la suma es una línea recta](./figures/m4-trifasica.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(P_Y = 7788\) W | Aplicaste 208 V a cada carga en estrella | En Y cada una recibe \(V_L/\sqrt3\). |
+| Corriente de línea 20.8 A en Δ | Diste la de fase | En Δ la de línea es \(\sqrt3\) veces mayor. |
+| \(P = 1499\) W en estrella | Multiplicaste por \(\sqrt3\) la potencia de una fase | Son **3** cargas: \(3P_f\). El \(\sqrt3\) va con \(V_LI_L\). |
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
@@ -187,7 +270,6 @@ Un motor trifásico a \(440\,\text{V}\) entrega \(15\,\text{kW}\) mecánicos con
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Un motor trifásico a \(440\,\text{V}\) entrega \(15\,\text{kW}\) mecánicos con eficiencia \(\eta = 90\%\) y \(\text{fp} = 0.8\). Halla la corriente de línea \(I_L\).
 - **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
 - **Desarrollo paso a paso:** \(P_{\text{elec}} = 15\,\text{kW} / 0.9 = 16.667\,\text{kW}\). \(I_L = \frac{16\,667}{\sqrt{3}(440)(0.8)} \approx \mathbf{27.34\,\text{A}}\).
 - **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).
@@ -203,7 +285,6 @@ Para el motor anterior (\(P = 16.67\,\text{kW}, \text{fp}=0.8\)), ¿qué potenci
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Para el motor anterior (\(P = 16.67\,\text{kW}, \text{fp}=0.8\)), ¿qué potencia reactiva capacitiva total \(Q_{C,3\phi}\) lo lleva a \(\text{fp} = 0.95\)?
 - **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
 - **Desarrollo paso a paso:** \(Q_C = 16.67(\tan 36.87^\circ - \tan 18.19^\circ) = 16.67(0.75 - 0.3287) \approx \mathbf{7.02\,\text{kvar}}\).
 - **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).

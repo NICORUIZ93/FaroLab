@@ -16,6 +16,17 @@ Cuando queda un factor cuadrático irreducible \(s^2 + bs + c\) en el denominado
    - \(M\dfrac{s + \alpha}{(s + \alpha)^2 + \omega_d^2} \longleftrightarrow M e^{-\alpha t}\cos(\omega_d t)\,u(t)\)
    - \(\dfrac{N - M\alpha}{\omega_d}\cdot\dfrac{\omega_d}{(s + \alpha)^2 + \omega_d^2} \longleftrightarrow \dfrac{N - M\alpha}{\omega_d} e^{-\alpha t}\operatorname{sen}(\omega_d t)\,u(t)\)
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Ya sabes ir al mundo de \(s\). Ahora falta **volver**. La tabla solo tiene piezas sencillas, así que el trabajo es desarmar una fracción grande en piezas de la tabla. Mira los polos y sabrás la forma de la respuesta antes de hacer una sola cuenta.
+
+| Si el polo es… | La respuesta tiene… |
+|---|---|
+| Real, \(s=-a\) | \(e^{-at}\) |
+| Real y repetido | \(e^{-at}\) y también \(t\,e^{-at}\) |
+| Complejo, \(s = -\alpha\pm j\omega_d\) | \(e^{-\alpha t}\) por seno y coseno: oscila y se apaga |
+| Cero, \(s=0\) | Una constante |
+
 ### Tema 1: Fracciones parciales para Laplace inversa · Aplicación · 45 min
 
 **Fundamento teórico:** Al invertir \(X(s)\) mediante fracciones parciales en Señales y Sistemas, un mismo término algebraico \(\frac{A}{s-p}\) puede corresponder a una exponencial derecha causal \(Ae^{pt}u(t)\) o a una izquierda anticausal \(-Ae^{pt}u(-t)\). La **Región de Convergencia (ROC)** es quien decide el signo y el soporte temporal: derecha del polo indica causalidad; incluir el eje \(j\omega\) indica estabilidad.
@@ -35,6 +46,90 @@ Para volver de \(F(s)\) al tiempo \(f(t) = \mathcal{L}^{-1}\{F(s)\}\), descompon
 **Ejemplo.** Invierte \(F(s)=\dfrac{1}{s(s+2)}\):
 - Fracciones parciales: \(\dfrac{1}{s(s+2)}=\dfrac{A}{s}+\dfrac{B}{s+2}\) con \(A=\tfrac12\), \(B=-\tfrac12\).
 - \(f(t)=\mathcal{L}^{-1}\!\left\{\tfrac{1/2}{s}-\tfrac{1/2}{s+2}\right\}=\mathbf{\tfrac{1}{2}\,(1-e^{-2t})\,u(t)}\).
+
+## Taller 7: Los dos casos que más se fallan
+
+> **Qué vas a resolver:** una inversa con polo repetido y otra con polos complejos, sin saltar pasos, y comprobarlas con la computadora.
+
+### Paso 1. Polo repetido
+
+\[
+F(s) = \frac{s+5}{s\,(s+2)^2} = \frac{A}{s} + \frac{B}{s+2} + \frac{C}{(s+2)^2}
+\]
+
+- \(A\): tapa \(s\), evalúa en 0: \(\frac{5}{4} = 1{,}25\).
+- \(C\): tapa \((s+2)^2\), evalúa en −2: \(\frac{3}{-2} = -1{,}5\).
+- \(B\) no sale tapando. Truco: multiplica todo por \(s\) y haz \(s\to\infty\). A la izquierda queda 0; a la derecha, \(A + B\). Entonces \(B = -1{,}25\).
+
+\[
+f(t) = 1{,}25 - 1{,}25e^{-2t} - 1{,}5\,t\,e^{-2t}
+\]
+
+Comprueba en \(t=0\): \(1{,}25-1{,}25-0 = 0\). Debe ser 0, porque el denominador tiene dos grados más que el numerador.
+
+### Paso 2. Polos complejos
+
+\[
+G(s) = \frac{2s+10}{s^2+4s+13}
+\]
+
+1. **Completa el cuadrado:** \(s^2+4s+13 = (s+2)^2 + 9\). Entonces \(\alpha=2\) y \(\omega_d=3\).
+2. **Escribe el numerador con \((s+2)\):** \(2s+10 = 2(s+2) + 6\).
+3. **Separa:** \(\frac{2(s+2)}{(s+2)^2+9} + \frac{6}{(s+2)^2+9}\).
+4. **El seno necesita un 3 arriba:** \(\frac{6}{\cdot} = 2\cdot\frac{3}{\cdot}\).
+
+\[
+g(t) = e^{-2t}\,(2\cos 3t + 2\operatorname{sen}3t)
+\]
+
+### Paso 3. Compruébalo
+
+`taller7.py`
+
+```python
+import numpy as np
+from scipy.signal import residue, lti, impulse
+import matplotlib.pyplot as plt
+
+r, p, _ = residue([1, 5], np.polymul([1, 0], [1, 4, 4]))
+for ri, pi in zip(r.real, p.real):
+    print(f"polo {pi:+.0f}: coeficiente {ri:+.2f}")
+
+t = np.linspace(0, 3, 300)
+_, g = impulse(lti([2, 10], [1, 4, 13]), T=t)
+a_mano = np.exp(-2 * t) * (2 * np.cos(3 * t) + 2 * np.sin(3 * t))
+print("mayor diferencia en g(t):", f"{abs(g - a_mano).max():.1e}")
+
+plt.plot(t, a_mano, label="$g(t)$")
+plt.plot(t, np.sqrt(8) * np.exp(-2 * t), "--", label="envolvente $e^{-2t}$")
+plt.plot(t, -np.sqrt(8) * np.exp(-2 * t), "--", color="#ea580c")
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m7-inversa.png")
+```
+
+```bash
+python3 taller7.py
+```
+
+```salida
+polo +0: coeficiente +1.25
+polo -2: coeficiente -1.25
+polo -2: coeficiente -1.50
+mayor diferencia en g(t): 1.8e-15
+```
+
+![La respuesta oscila dentro de una envolvente que se apaga](./figures/m7-inversa.png)
+
+`residue` da los coeficientes en orden: para el polo repetido, primero \(B\) y luego \(C\). La parte real del polo (−2) es la envolvente; la imaginaria (3) es la velocidad de la oscilación.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(B = 0\) u omitido | Pusiste solo \(\frac{C}{(s+2)^2}\) | Un polo doble necesita los dos términos. |
+| \(6\operatorname{sen}3t\) | No ajustaste el numerador del seno | La tabla pide \(\omega_d\) arriba: \(6 = 2\cdot3\). |
+| \(10\) en lugar de \(6\) | No restaste al armar \(2(s+2)\) | \(2s+10 = 2(s+2)+6\), porque \(2\cdot2 = 4\). |
 
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
@@ -103,7 +198,6 @@ Halla \(\mathcal{L}^{-1}\!\left\{\dfrac{10}{s(s^2 + 2s + 5)}\right\}\).
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué:** Descomposición en fracciones parciales (polo real en el origen y factor cuadrático irreducible completando el cuadrado \((s+1)^2 + 2^2\)) y linealidad de \(\mathcal{L}^{-1}\).
-- **Mapa de la pregunta — TE DAN:** Halla \(\mathcal{L}^{-1}\!\left\{\dfrac{10}{s(s^2 + 2s + 5)}\right\}\).
 - **Desarrollo paso a paso:** \(\frac{10}{s(s^2+2s+5)} = \frac{A}{s} + \frac{Bs + C}{(s+1)^2 + 2^2}\). \(A = 2\). Igualando: \(2(s^2+2s+5) + s(Bs+C) = 10 \implies B=-2, C=-4\).
 Luego \(\frac{2}{s} - \frac{2(s+1) + 2}{(s+1)^2+2^2} \implies \mathbf{\bigl[2 - e^{-t}(2\cos 2t + \operatorname{sen} 2t)\bigr]u(t)}\).
 - **Comprobación:** Por el teorema del valor inicial, \(f(0^+) = \lim_{s\to\infty} sF(s) = 0\), y en la solución \(2 - 1(2 + 0) = 0\); además \(\lim_{t\to\infty} f(t) = 2 = \lim_{s\to 0} sF(s)\).

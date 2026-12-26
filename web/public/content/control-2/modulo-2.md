@@ -26,6 +26,18 @@ flowchart TD
 
 ## Aprende construyendo
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+En un sistema continuo, estable quiere decir «los polos están a la izquierda». En uno digital la regla cambia de forma: los polos deben quedar **dentro de un círculo de radio 1**. La razón es sencilla: cada muestra multiplica a la anterior por el polo. Si multiplicas muchas veces por 0,9, el resultado se apaga; si multiplicas por 1,1, crece sin parar.
+
+| Símbolo | Qué es |
+|---|---|
+| \(p\) | Un polo discreto: el número por el que se multiplica en cada muestra |
+| \(\lvert z\rvert\) | Distancia de \(z\) al origen; para \(z = a+jb\) es \(\sqrt{a^2+b^2}\) |
+| \(P(z)\) | Polinomio característico: el denominador del lazo cerrado |
+| \(a_2, a_1, a_0\) | Coeficientes de \(z^2\), de \(z\) y el término suelto |
+| \(P(1),\ P(-1)\) | El polinomio evaluado en \(z=1\) y en \(z=-1\) |
+
 ### Tema 1: Qué dice la posición de un polo discreto · Aplicación · 40 min
 
 #### Marco teórico
@@ -85,6 +97,110 @@ paso: **Conclusión.** Falla la primera condición: **inestable**, sin necesidad
 #### Práctica guiada
 
 Antes de calcular raíces, evalúa siempre \(P(1)\) y \(P(-1)\): si cualquiera sale \(\le 0\), ya sabes que no es estable.
+
+## Taller 2: ¿Cuánta ganancia aguanta un lazo digital?
+
+> **Qué vas a resolver:** el motor del Taller 1 con un control proporcional. En papel continuo aguanta cualquier ganancia. Vas a demostrar que el lazo digital tiene un límite y a calcularlo. Después repites con el motor de posición, que es de segundo orden, usando Jury.
+
+### Paso 1. El lazo continuo nunca se desestabiliza
+
+Planta \(\frac{1}{s+2}\) con ganancia \(K\): el lazo cerrado tiene \(s + 2 + K = 0\), o sea \(s = -(2+K)\). Con \(K\) positiva siempre es negativo: estable con cualquier ganancia.
+
+### Paso 2. El mismo lazo, digital
+
+La planta es \(G(z) = \frac{0{,}0906}{z - 0{,}8187}\). El lazo cerrado cumple \(1 + K\,G(z) = 0\):
+
+\[
+z - 0{,}8187 + 0{,}0906K = 0 \;\Rightarrow\; z = 0{,}8187 - 0{,}0906K
+\]
+
+El polo **se mueve hacia la izquierda** al subir \(K\). Es estable mientras \(-1 < z < 1\). El borde que se alcanza es \(z=-1\):
+
+\[
+0{,}8187 - 0{,}0906K = -1 \;\Rightarrow\; K_{\max} = \frac{1{,}8187}{0{,}0906} = 20{,}07
+\]
+
+### Paso 3. El motor de posición, con Jury
+
+La posición es la integral de la velocidad: \(G_p(s) = \frac{1}{s(s+2)}\). Con el procedimiento del Taller 1 y \(T_s = 0{,}1\) sale:
+
+\[
+G(z) = \frac{ 0{,}00468\,z + 0{,}00438 }{z^2 - 1{,}8187\,z + 0{,}8187 }
+\]
+
+El polinomio del lazo cerrado es denominador + \(K\cdot\)numerador:
+
+\[
+P(z) = z^2 + (0{,}00468K - 1{,}8187)\,z + (0{,}00438K + 0{,}8187)
+\]
+
+Aplica las tres condiciones de Jury:
+
+- \(P(1) > 0\): \((0{,}00468 + 0{,}00438)K > 0\). Se cumple con cualquier \(K\) positiva.
+- \(P(-1) > 0\): \(3{,}6375 - 0{,}00030K > 0\), o sea \(K < 12048\).
+- \(\lvert a_0\rvert < 1\): \(0{,}00438K + 0{,}8187 < 1\), o sea \(K < 41{,}4\).
+
+Manda la más exigente: \(K < 41{,}4\).
+
+### Paso 4. Compruébalo
+
+`taller2.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+a = np.exp(-0.2)
+b = 0.5 * (1 - a)
+Kmax = (1 + a) / b
+print(f"velocidad: K máxima = {Kmax:.2f}")
+
+for K in (2, 20, 21):
+    y = [0.0]
+    for k in range(30):
+        y.append(a * y[-1] + b * K * (1 - y[-1]))    # u = K · (referencia - y)
+    plt.plot(np.arange(31) * 0.1, y, "o-", ms=3, label=f"K = {K}, polo z = {a - b * K:.2f}")
+    print(f"K = {K:2d}   polo = {a - b * K:+.3f}   última muestra = {y[-1]:.2f}")
+
+# Posición: 1/(s(s+2)) con retenedor
+Ts = 0.1
+b1 = (2 * Ts - 1 + a) / 4
+b0 = (1 - a - 2 * Ts * a) / 4
+for K in (20, 40, 50):
+    r = np.roots([1, b1 * K - (1 + a), b0 * K + a])
+    print(f"posición, K = {K}: |z| = {abs(r[0]):.4f}  ->", "estable" if max(abs(r)) < 1 else "INESTABLE")
+plt.ylim(-1, 3)
+plt.xlabel("tiempo (s)")
+plt.ylabel("velocidad")
+plt.legend()
+plt.savefig("m2-ganancia.png")
+```
+
+```bash
+python3 taller2.py
+```
+
+```salida
+velocidad: K máxima = 20.07
+K =  2   polo = +0.637   última muestra = 0.50
+K = 20   polo = -0.994   última muestra = 0.15
+K = 21   polo = -1.085   última muestra = -9.52
+posición, K = 20: |z| = 0.9520  -> estable
+posición, K = 40: |z| = 0.9970  -> estable
+posición, K = 50: |z| = 1.0187  -> INESTABLE
+```
+
+![Con K=2 sube suave, con K=20 oscila y con K=21 la oscilación crece](./figures/m2-ganancia.png)
+
+La oscilación cambia de signo en **cada** muestra: es la firma de un polo real negativo. Si ves ese zigzag en un sistema tuyo, sospecha de la ganancia o de un muestreo lento.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(K_{\max} = 2{,}00\) | Igualaste el polo a \(+1\) y cambiaste el signo | El polo baja al subir \(K\): el borde es \(z=-1\). |
+| «Estable con cualquier \(K\)» | Usaste la regla \(\operatorname{Re} < 0\) en el plano \(z\) | En \(z\) se mira la distancia al origen, no el signo. |
+| Límite \(K < 12048\) en posición | Te quedaste con la segunda condición | Hay que cumplir las tres: vale la más pequeña. |
 
 ### Ejercicios propuestos (con solución paso a paso)
 

@@ -14,6 +14,17 @@ Modelar redes eléctricas en el dominio \(s\) permite reemplazar derivadas e int
 
 **Sigues con:** [Módulo 5: Modelado de sistemas físicos](/curso/control-1/5).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Un controlador no tiene que ser un computador. Con un amplificador operacional, dos resistencias y un capacitor construyes un PI que cabe en la mano. La regla es una sola: la ganancia es la impedancia de **arriba** entre la de **entrada**, con signo menos.
+
+| Símbolo | Qué es |
+|---|---|
+| \(Z\) | Impedancia: la «resistencia» de cualquier elemento, escrita en \(s\) |
+| \(Z_1\) | Lo que va entre la señal y el pin (−) |
+| \(Z_2\) | Lo que va entre el pin (−) y la salida |
+| Tierra virtual | El pin (−) queda a 0 V aunque no esté conectado a tierra |
+
 ### Tema 1: Impedancias de resistencia, bobina y condensador en \(s\)
 
 Las leyes en el tiempo son
@@ -233,7 +244,6 @@ Dos etapas inversoras en cascada: \(A_1=-10\) y \(A_2=-5\). ¿Cuál es la gananc
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Conexión en cascada de dos etapas con impedancia de salida despreciable (op-amp ideal): la ganancia total es el producto \(A_{tot}=A_1 A_2\).
-- **Mapa de la pregunta — TE DAN:** Dos etapas inversoras en cascada: \(A_1=-10\) y \(A_2=-5\). ¿Cuál es la ganancia total y el signo? ¿Por qué no se cancela la tierra virtual?
 - **Mapa de la pregunta — TE PIDEN:** La ganancia total, el signo y la explicación física de las tierras virtuales.
 \[
 \begin{aligned}
@@ -247,6 +257,78 @@ Cada etapa tiene su propia tierra virtual en su nodo de entrada. La segunda etap
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Coughlin & Driscoll, *Amplificadores operacionales*, caps. 1–3.
+
+## Taller 4: Un PI con piezas de cajón
+
+> **Qué vas a resolver:** construir \(K_p = 2.2\) y \(K_i = 10\) con valores comerciales, calcular cuánto te desvías y ver qué pasa cuando la salida llega al límite de la fuente.
+
+### Paso 1. Las piezas exactas
+
+\(K_p = \frac{R_2}{R_1}\) y \(K_i = \frac{1}{R_1C}\). Fija \(R_1 = 10\) kΩ:
+
+- \(R_2 = 2.2\cdot10 = 22\) kΩ. Existe en el comercio.
+- \(C = \frac{1}{10^4\cdot10} = 10^{-5} = 10\ \mu\text{F}\). También existe.
+
+### Paso 2. La respuesta a un error constante de 0.5 V
+
+- Parte proporcional: aparece de una vez, \(-2.2\cdot0.5 = -1.1\) V.
+- Parte integral: \(-10\cdot0.5\,t = -5t\) V. Crece 5 V por segundo.
+
+Salida: \(v_o = -1.1 - 5t\). Con fuente de ±12 V la salida se detiene cerca de −12 V. Llega en \(t = \frac{12-1.1}{5} = 2.18\) s. Eso es el *windup* en un circuito real: el capacitor se sigue cargando contra un límite.
+
+### Paso 3. Qué cambia con las tolerancias
+
+Un capacitor electrolítico puede variar ±20 %. \(K_i\) se mueve entre \(\frac{10}{1.2} = 8.3\) y \(\frac{10}{0.8} = 12.5\).
+
+### Paso 4. Compruébalo
+
+`taller4.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+R1, R2, C, dt = 10e3, 22e3, 10e-6, 1e-4
+t = np.arange(0, 3, dt)
+e = 0.5
+vc, salida = 0.0, []
+for _ in t:
+    i = e / R1                          # la corriente de entrada pasa completa por R2 y C
+    salida.append(max(-12.0, -(i * R2 + vc)))
+    vc += dt * i / C
+salida = np.array(salida)
+print(f"Kp = {R2 / R1:.2f}   Ki = {1 / (R1 * C):.2f}")
+print(f"salida en 0 s = {salida[0]:.2f} V, en 1 s = {salida[int(1 / dt)]:.2f} V")
+print(f"llega al límite en {t[np.argmax(salida <= -12)]:.2f} s")
+for factor in (0.8, 1.2):
+    print(f"con C al {factor * 100:.0f} %: Ki = {1 / (R1 * C * factor):.1f}")
+plt.plot(t, salida)
+plt.xlabel("tiempo (s)")
+plt.ylabel("salida (V)")
+plt.savefig("m4-pi.png")
+```
+
+```bash
+python3 taller4.py
+```
+
+```salida
+Kp = 2.20   Ki = 10.00
+salida en 0 s = -1.10 V, en 1 s = -6.10 V
+llega al límite en 2.18 s
+con C al 80 %: Ki = 12.5
+con C al 120 %: Ki = 8.3
+```
+
+![La salida salta a −1.1 V, baja en línea recta y se detiene en −12 V](./figures/m4-pi.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(K_i = 4.5\) | Usaste \(R_2\) en vez de \(R_1\) | \(K_i = \frac{1}{R_1C}\): la corriente la fija \(R_1\). |
+| La salida sale positiva | Esperabas un PI sin inversión | Agrega una etapa inversora de ganancia −1. |
+| En la protoboard la salida se va a −12 V sin entrada | Un voltaje pequeño del propio op-amp se integra | Pon una resistencia grande (1 MΩ) en paralelo con \(R_2 + C\). |
 
 ## Autoevaluación interactiva
 

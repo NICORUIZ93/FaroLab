@@ -23,6 +23,16 @@ flowchart LR
   JAC --> LIN["Modelo lineal: dx' = A dx + B du"]
 ```
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Si miras una carretera curva desde muy cerca, el pedazo que ves es casi recto. Linealizar es eso: cambiar la curva por la recta que la toca en el punto donde trabajas. Es exacto en ese punto, bueno cerca y malo lejos. Lo importante es saber **hasta dónde** es «cerca».
+
+| Símbolo | Qué es |
+|---|---|
+| \(x_0, u_0\) | Punto de operación: donde el sistema está quieto |
+| \(\Delta x = x - x_0\) | Cuánto te alejaste de ese punto |
+| \(\left.\frac{\partial f}{\partial x}\right\rvert_0\) | Pendiente de la curva en ese punto, moviendo solo \(x\) |
+
 ### Tema 1: La recta tangente como modelo
 
 Para una función de una variable, la aproximación de Taylor de primer orden alrededor de \(x_0\) es
@@ -214,7 +224,6 @@ Un sistema tiene \(\dot x=-x^3+u\). Linealiza alrededor de \(x_0=1\), \(u_0=1\).
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Linealización mediante derivadas parciales respecto al estado \(x\) y a la entrada \(u\) evaluadas en el equilibrio \((x_0,u_0)=(1,1)\).
-- **Mapa de la pregunta — TE DAN:** Un sistema tiene \(\dot x=-x^3+u\). Linealiza alrededor de \(x_0=1\), \(u_0=1\). ¿Es estable el modelo lineal?
 - **Mapa de la pregunta — TE PIDEN:** El modelo lineal incremental y el análisis de estabilidad local.
 \[
 \begin{aligned}
@@ -231,6 +240,75 @@ Polo en \(s=-3\): estable. Alrededor de \(x_0=1\) el sistema vuelve al equilibri
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 2.
+
+## Taller 6: ¿Hasta dónde sirve la recta?
+
+> **Qué vas a resolver:** linealizar el péndulo en 0° y en 45°, y medir el error para ángulos cada vez mayores.
+
+### Paso 1. En 0°
+
+\(\operatorname{sen}\theta\approx\theta\) (en radianes). Con \(L=1\) m: \(\ddot\theta = -9.81\,\theta\). Frecuencia \(\sqrt{9.81} = 3.13\) rad/s, periodo \(\frac{2\pi}{3.13} = 2.006\) s.
+
+### Paso 2. En 45°, sostenido por un motor
+
+La derivada de \(\operatorname{sen}\theta\) es \(\cos\theta\), y \(\cos45^\circ = 0.707\). Entonces \(\Delta\ddot\theta = -9.81\cdot0.707\,\Delta\theta = -6.94\,\Delta\theta\). La frecuencia baja a 2.63 rad/s. **El mismo péndulo tiene otro modelo en otro punto.** Por eso un controlador ajustado en un punto puede funcionar mal en otro.
+
+### Paso 3. Compruébalo
+
+`taller6.py`
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+
+g = 9.81
+def periodo(grados):
+    cruza = lambda t, x: x[0]
+    cruza.terminal, cruza.direction = True, -1
+    s = solve_ivp(lambda t, x: [x[1], -g * np.sin(x[0])], (0, 10), [np.radians(grados), 0], events=cruza, rtol=1e-10, atol=1e-12)
+    return 4 * s.t[-1]                      # del extremo al centro es un cuarto de vuelta
+
+recta = 2 * np.pi / np.sqrt(g)
+print(f"periodo con la recta: {recta:.3f} s, sin importar el ángulo")
+for grados in (5, 20, 45, 90, 150):
+    T = periodo(grados)
+    print(f"{grados:3d} grados: periodo real = {T:.3f} s   error de la recta = {100 * (1 - recta / T):.1f} %")
+
+a = np.radians(np.linspace(0, 180, 200))
+plt.plot(np.degrees(a), np.sin(a), label="sen θ (real)")
+plt.plot(np.degrees(a), a, "--", label="θ (recta en 0°)")
+plt.plot(np.degrees(a), np.sin(np.pi / 4) + np.cos(np.pi / 4) * (a - np.pi / 4), "--", label="recta en 45°")
+plt.ylim(0, 2)
+plt.xlabel("ángulo (grados)")
+plt.legend()
+plt.savefig("m6-recta.png")
+```
+
+```bash
+python3 taller6.py
+```
+
+```salida
+periodo con la recta: 2.006 s, sin importar el ángulo
+  5 grados: periodo real = 2.007 s   error de la recta = 0.0 %
+ 20 grados: periodo real = 2.021 s   error de la recta = 0.8 %
+ 45 grados: periodo real = 2.086 s   error de la recta = 3.8 %
+ 90 grados: periodo real = 2.368 s   error de la recta = 15.3 %
+150 grados: periodo real = 3.535 s   error de la recta = 43.3 %
+```
+
+![Cada recta toca la curva en un punto distinto y se separa al alejarse](./figures/m6-recta.png)
+
+Hasta unos 20° el error es menor del 1 %. A 90° ya supera el 15 %. Ese «hasta dónde» no lo dice la linealización: hay que comprobarlo contra el modelo completo.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\operatorname{sen}\theta\approx\theta\) falla ya en 5° | Trabajaste en grados | La aproximación es en radianes: 5° = 0.087 rad. |
+| Término constante suelto en el modelo | No restaste el punto de operación | En equilibrio, lo que entra cancela lo que sale: usa \(\Delta\). |
+| El modelo no responde bien en otro punto | Usaste la pendiente de otro lugar | Vuelve a linealizar donde trabajas. |
 
 ## Autoevaluación interactiva
 

@@ -23,6 +23,17 @@ flowchart LR
   CEROS["Ceros de lazo abierto"] --> KINF
 ```
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Imagina que giras despacio la perilla de ganancia y vas marcando en el mapa dónde quedan los polos. El rastro que dejan es el lugar de las raíces. Con él ves de una mirada qué ganancias sirven, cuáles hacen oscilar y desde cuál se cae el sistema.
+
+| Símbolo | Qué es |
+|---|---|
+| \(G_0\) | El lazo sin la ganancia |
+| × y ○ | Polos y ceros de \(G_0\): donde empieza y termina cada rama |
+| Asíntota | Recta hacia la que se va una rama que no tiene cero adonde llegar |
+| Quiebre | Donde dos ramas se encuentran y salen del eje real |
+
 ### Tema 1: Las dos condiciones
 
 El lazo cerrado con \(G(s)=KG_0(s)\) y realimentación unitaria tiene polinomio característico
@@ -162,7 +173,6 @@ Dibuja el lugar de \(G_0=\dfrac{s+2}{s(s+1)}\) e indica si el sistema puede ser 
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Reglas del lugar geométrico de las raíces (eje real, puntos de ruptura/reingreso con \(dK/ds=0\)) y verificación de estabilidad mediante Routh.
-- **Mapa de la pregunta — TE DAN:** Dibuja el lugar de \(G_0=\dfrac{s+2}{s(s+1)}\) e indica si el sistema puede ser inestable para algún \(K>0\).
 - **Mapa de la pregunta — TE PIDEN:** El trazado del lugar de las raíces y el análisis de estabilidad para \(K>0\).
 Polos en \(0\) y \(-1\), cero en \(-2\). El eje real pertenece al lugar entre \(0\) y \(-1\), y a la izquierda de \(-2\) (allí hay tres elementos a la derecha: dos polos y un cero). Entre \(-1\) y \(-2\) no hay lugar, porque a la derecha quedan dos elementos (par).
 
@@ -183,6 +193,82 @@ Verificación por Routh: el polinomio característico es \(s^2+(1+K)s+2K\). Para
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 6; Nise, *Sistemas de control moderno*, Cap. 8.
+
+## Taller 13: Elegir la ganancia sobre el dibujo
+
+> **Qué vas a resolver:** dibujar el lugar de \(G_0 = \frac{1}{s(s+4)(s+6)}\), y encontrar la ganancia que da \(\zeta=0.5\).
+
+### Paso 1. Las reglas, en orden
+
+- Tres polos (0, −4, −6), ningún cero: 3 ramas, todas al infinito.
+- Eje real: entre 0 y −4, y a la izquierda de −6.
+- Asíntotas: 60°, 180° y 300°, desde \(\frac{0-4-6}{3} = -3.33\).
+- Quiebre: \(K = -(s^3+10s^2+24s)\). Derivada: \(3s^2+20s+24 = 0\), con raíces \(-1.57\) y \(-5.10\). Solo la primera está en el lugar. Ahí \(K = 16.9\).
+- Cruce del eje: Routh con \(s^3+10s^2+24s+K\) da \(K = 240\), y \(\omega = \sqrt{24} = 4.90\).
+
+### Paso 2. La ganancia para \(\zeta=0.5\)
+
+Un polo con \(\zeta=0.5\) tiene la forma \(s = -a\pm j\sqrt3\,a\). Entonces el polinomio es \((s+c)(s^2+2as+4a^2)\). Desarrolla y compara:
+
+| Potencia | Igualdad |
+|---|---|
+| \(s^2\) | \(c+2a = 10\) |
+| \(s^1\) | \(2ac+4a^2 = 24\) |
+| \(s^0\) | \(4a^2c = K\) |
+
+Con \(c = 10-2a\) en la segunda: \(20a-4a^2+4a^2 = 24\), así que \(a = 1.2\). Entonces \(c = 7.6\) y \(K = 4\cdot1.44\cdot7.6 = 43.8\).
+
+### Paso 3. Compruébalo
+
+`taller13.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+D = np.array([1, 10, 24, 0])
+polos = lambda K: np.roots(D + [0, 0, 0, K])
+Ks = np.concatenate([np.linspace(0, 20, 400), np.linspace(20, 600, 1500)])
+puntos = np.concatenate([polos(K) for K in Ks])
+plt.plot(puntos.real, puntos.imag, ".", ms=2, label="lugar de las raíces")
+plt.plot([0, -4, -6], [0, 0, 0], "kx", ms=9, mew=2, label="polos con K = 0")
+
+for K in (16.9, 43.8, 240):
+    r = polos(K)
+    dom = r[r.real.argmax()]
+    print(f"K = {K}: polos = {np.round(r, 2)}   zeta del dominante = {abs(-dom.real / abs(dom)):.2f}")
+r = polos(43.8)
+plt.plot(r.real, r.imag, "s", color="#ea580c", label="K = 43,8")
+plt.axvline(0, color="k", lw=1)
+plt.xlim(-12, 4)
+plt.ylim(-8, 8)
+plt.xlabel("parte real")
+plt.ylabel("parte imaginaria")
+plt.legend(loc="upper left")
+plt.savefig("m13-lugar.png")
+```
+
+```bash
+python3 taller13.py
+```
+
+```salida
+K = 16.9: polos = [-6.86 -1.58 -1.56]   zeta del dominante = 1.00
+K = 43.8: polos = [-7.6+0.j   -1.2+2.08j -1.2-2.08j]   zeta del dominante = 0.50
+K = 240: polos = [-10.+0.j    0.+4.9j   0.-4.9j]   zeta del dominante = 0.00
+```
+
+![Dos ramas salen del eje real en −1.57 y cruzan a la derecha; la tercera se va a la izquierda](./figures/m13-lugar.png)
+
+El tercer polo queda en −7.6, más de 6 veces más lejos que los dominantes (−1.2): puedes usar las fórmulas de segundo orden para estimar el sobrepico.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| Quiebre en −5.10 | No revisaste si está en el lugar | A su derecha hay 2 polos (par): no pertenece. |
+| Centro de asíntotas en +3.33 | Usaste los números del factor y no las posiciones | \(s+4\) tiene el polo en **−4**. |
+| \(K\) negativa en el quiebre | Olvidaste el signo menos | \(K = -D(s)\). |
 
 ## Autoevaluación interactiva
 

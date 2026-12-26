@@ -174,6 +174,78 @@ paso: **Interpretar.** Cuando \(t\) crece, \(e^{-2t}\to 0\) y la corriente tiend
 
 Para el mismo circuito con \(i(0) = 10\,\text{A}\): la solución general es \(i = 6 + C e^{-2t}\); con la condición, \(10 = 6 + C \Rightarrow C = 4\), así \(i(t) = 6 + 4e^{-2t}\). Nota que también tiende a \(6\,\text{A}\).
 
+## Taller 3: ¿Cuánta sal queda en el tanque?
+
+> **Qué vas a resolver:** un problema de mezclas donde el tanque **se va llenando**. La fórmula de memoria no sirve; el factor integrante sí.
+
+### Paso 1. Escribir la ecuación
+
+Un tanque tiene 100 L con 5 kg de sal. Entran 6 L/min con 0,1 kg/L y salen 4 L/min bien mezclados.
+
+- Volumen en el minuto \(t\): \(V = 100 + 2t\), porque cada minuto quedan 2 L más.
+- Sal que entra: \(6\cdot0{,}1 = 0{,}6\) kg/min.
+- Sal que sale: 4 L/min por la concentración \(\frac{m}{100+2t}\).
+
+\[
+m' + \frac{4}{100+2t}\,m = 0{,}6
+\]
+
+### Paso 2. El factor integrante
+
+\(P = \frac{4}{100+2t} = \frac{2}{50+t}\). Entonces \(\int P\,dt = 2\ln(50+t)\) y \(\mu = e^{2\ln(50+t)} = (50+t)^2\).
+
+### Paso 3. Integrar
+
+\[
+\left[(50+t)^2m\right]' = 0{,}6(50+t)^2 \;\Rightarrow\; (50+t)^2m = 0{,}2(50+t)^3 + C
+\]
+
+Divide entre \((50+t)^2\): \(m = 0{,}2(50+t) + \frac{C}{(50+t)^2}\).
+
+### Paso 4. La condición inicial
+
+En \(t=0\): \(5 = 10 + \frac{C}{2500}\), así que \(C = -12\,500\).
+
+\[
+m(t) = 0{,}2(50+t) - \frac{12\,500}{(50+t)^2}
+\]
+
+A los 50 minutos: \(20 - \frac{12\,500}{10\,000} = 18{,}75\) kg en 200 L, o sea 0,094 kg/L. Se acerca a los 0,1 que entran, como debe ser.
+
+### Paso 5. Compruébalo
+
+`taller3.py`
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+
+t = np.array([0, 10, 50, 200])
+num = solve_ivp(lambda t, m: 0.6 - 4 * m / (100 + 2 * t), (0, 200), [5], t_eval=t, rtol=1e-10).y[0]
+formula = 0.2 * (50 + t) - 12500 / (50 + t) ** 2
+print("simulado:", np.round(num, 3))
+print("fórmula :", np.round(formula, 3))
+print("concentración:", np.round(formula / (100 + 2 * t), 4), "kg/L")
+```
+
+```bash
+python3 taller3.py
+```
+
+```salida
+simulado: [ 5.     8.528 18.75  49.8  ]
+fórmula : [ 5.     8.528 18.75  49.8  ]
+concentración: [0.05   0.0711 0.0938 0.0996] kg/L
+```
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\mu = 2(50+t)\) | \(e^{2\ln u}\) mal simplificado | \(2\ln u = \ln u^2\), así que \(\mu = u^2\). |
+| \(m = 0{,}2(50+t) + C\) | No dividiste \(C\) entre \(\mu\) | Al despejar, **todo** el lado derecho se divide. |
+| \(m\to15\) | Dejaste el volumen fijo en 100 L | Entran 6 y salen 4: el volumen crece. |
+
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), sección 2.3, ejercicios de los primeros bloques (resolver la ecuación lineal y los problemas con valor inicial). Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).

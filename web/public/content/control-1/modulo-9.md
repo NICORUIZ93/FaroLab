@@ -14,6 +14,16 @@ Un sistema de orden superior puede aproximarse por un segundo orden dominante cu
 
 **Sigues con:** [Módulo 10: Error en estado estacionario](/curso/control-1/10).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+En una fila de personas que caminan juntas, el grupo avanza a la velocidad del más lento. En un sistema con varios polos pasa igual: el que está más cerca del eje imaginario tarda más en apagarse y **manda**. Los demás se pueden ignorar si son bastante más rápidos.
+
+| Símbolo | Qué es |
+|---|---|
+| \(\operatorname{Re}(s)\) | Parte real del polo: qué tan rápido se apaga |
+| Polo dominante | El de parte real más pequeña (en tamaño) |
+| Cero | No agrega un modo nuevo, pero cambia cuánto pesa cada uno |
+
 ### Tema 1: Polos dominantes
 
 En la descomposición en fracciones parciales, cada polo aporta un término \(A_i e^{s_i t}\). El que decae más lento domina la respuesta.
@@ -152,7 +162,6 @@ Un sistema tiene \(G(s)=\dfrac{10(s+5)}{(s+1)(s+10)}\). Identifica polos, ceros 
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Identificación de polos y ceros, criterio de polo dominante y análisis del residuo cuando existe un cero cercano.
-- **Mapa de la pregunta — TE DAN:** Un sistema tiene \(G(s)=\dfrac{10(s+5)}{(s+1)(s+10)}\). Identifica polos, ceros y decide si el polo de \(-10\) es dominante.
 - **Mapa de la pregunta — TE PIDEN:** Los polos, ceros y el análisis de dominancia.
 Polos en \(-1\) y \(-10\); cero en \(-5\). El polo dominante es \(-1\). El polo de \(-10\) está 10 veces más a la izquierda: es no dominante para la dinámica lenta, pero el cero de \(-5\) está entre ambos y sí modifica la respuesta. La aproximación por primer orden con el polo \(-1\) es válida solo en régimen muy lento.
 - **Comprobación:** En fracciones parciales para escalón unitario, \(Y(s)=\frac{10(s+5)}{s(s+1)(s+10)} = \frac{5}{s} - \frac{40/9}{s+1} - \frac{5/9}{s+10}\): el residuo de \(-10\) es \(8\) veces menor y decae \(10\) veces más rápido. \(\checkmark\)
@@ -160,6 +169,73 @@ Polos en \(-1\) y \(-10\); cero en \(-5\). El polo dominante es \(-1\). El polo 
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 4.
+
+## Taller 9: ¿Cuándo se puede borrar un polo?
+
+> **Qué vas a resolver:** un segundo orden con polos en \(-1\pm2j\) recibe un tercer polo que alejas poco a poco. Mides el error de ignorarlo y ves qué hace un cero en el mismo sitio.
+
+### Paso 1. Borrar bien
+
+\(G(s) = \frac{5p}{(s+p)(s^2+2s+5)}\). Para borrar \((s+p)\), se reemplaza por su valor en \(s=0\), que es \(p\). Queda \(\frac{5}{s^2+2s+5}\), con la misma ganancia: 1. Si solo tachas el factor, la respuesta sale multiplicada por \(p\).
+
+### Paso 2. Lo que debe dar
+
+Para \(s^2+2s+5\): \(\omega_n = 2.236\), \(\zeta = 0.447\) y \(M_p = e^{-\pi\cdot0.447/0.894} = 20.8\ \%\).
+
+### Paso 3. Compruébalo
+
+`taller9.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 7, 3000)
+base = [1, 2, 5]
+_, y0 = step(lti([5], base), T=t)
+print(f"solo los dominantes: sobrepico = {100 * (y0.max() - 1):.1f} %")
+for p in (1, 2, 5, 10):
+    _, y = step(lti([5 * p], np.polymul([1, p], base)), T=t)
+    print(f"polo extra en -{p:<2d}: sobrepico = {max(0, 100 * (y.max() - 1)):4.1f} %   error por ignorarlo = {100 * abs(y - y0).max():.0f} %")
+    if p in (1, 5):
+        plt.plot(t, y, label=f"polo extra en −{p}")
+for c in (1, 5):
+    _, y = step(lti([5 / c, 5], base), T=t)
+    print(f"cero en -{c}: sobrepico = {100 * (y.max() - 1):.1f} %")
+    if c == 1:
+        plt.plot(t, y, label="cero en −1")
+plt.plot(t, y0, "k--", label="solo los dominantes")
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m9-polos.png")
+```
+
+```bash
+python3 taller9.py
+```
+
+```salida
+solo los dominantes: sobrepico = 20.8 %
+polo extra en -1 : sobrepico =  0.0 %   error por ignorarlo = 66 %
+polo extra en -2 : sobrepico =  9.3 %   error por ignorarlo = 46 %
+polo extra en -5 : sobrepico = 18.4 %   error por ignorarlo = 23 %
+polo extra en -10: sobrepico = 20.2 %   error por ignorarlo = 13 %
+cero en -1: sobrepico = 91.2 %
+cero en -5: sobrepico = 23.4 %
+```
+
+![Un polo cercano frena la respuesta; un cero en el mismo lugar la dispara](./figures/m9-polos.png)
+
+Mira las columnas de la salida. A 5 veces de distancia, el sobrepico casi no cambia, pero durante la subida la diferencia todavía llega al 23 %. La regla sirve para un primer diseño, no para el informe final. El cero hace lo contrario que el polo: acelera y aumenta el sobrepico.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| El modelo reducido llega a 0.2 | Tachaste el polo sin conservar la ganancia | Reemplaza \((s+p)\) por \(p\). |
+| Llamaste dominante al polo de −10 | Miraste el más grande | Domina el más **cercano** al eje imaginario. |
+| Un cero en +1 «mejora» la respuesta | Es de fase no mínima | La salida arranca al revés: compruébalo cambiando el signo en el programa. |
 
 ## Autoevaluación interactiva
 

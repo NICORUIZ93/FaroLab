@@ -23,6 +23,17 @@ flowchart LR
   EDO --> G["Funcion de transferencia G(s)"]
 ```
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Modelar es escribir en una ecuación lo que cada parte del sistema empuja, frena o guarda. No hace falta saber control todavía: solo física. Haz siempre tres preguntas: **¿qué entra?, ¿qué se pierde?, ¿qué se acumula?** Lo que entra menos lo que se pierde es lo que se acumula.
+
+| Sistema | Entra | Se pierde | Se acumula en |
+|---|---|---|---|
+| Carro | Fuerza | Fricción \(b\dot x\) | Velocidad (masa) |
+| Tanque | Caudal | Lo que sale por abajo | Nivel (área) |
+| Horno | Calor | Lo que escapa por las paredes | Temperatura (masa térmica) |
+| Motor | Tensión | Resistencia y fricción | Giro (inercia) |
+
 ### Tema 1: Mecánico de traslación
 
 Para una masa \(m\) sobre un resorte \(k\) y un amortiguador \(b\), la segunda ley de Newton da
@@ -248,7 +259,6 @@ Un motor DC tiene \(R=2\,\Omega\), \(L=0\), \(J=0.02\), \(b=0.02\), \(K_t=K_b=0.
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Modelo de motor DC con inductancia despreciable (\(L\approx 0\)): \(\frac{\Omega}{V}=\frac{K_t}{R(Js+b)+K_t K_b}\), que se reduce a un sistema de primer orden.
-- **Mapa de la pregunta — TE DAN:** Un motor DC tiene \(R=2\,\Omega\), \(L=0\), \(J=0.02\), \(b=0.02\), \(K_t=K_b=0.5\). Halla \(\Omega/V\), \(\tau\) y la ganancia de continua.
 - **Mapa de la pregunta — TE PIDEN:** La función de transferencia, la constante de tiempo \(\tau\) y \(G(0)\).
 \[
 \begin{aligned}
@@ -262,6 +272,67 @@ G(0) &= \frac{12.5}{7.25} = 1.724\,\text{rad/s por V}
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 2.
+
+## Taller 5: ¿Se puede ignorar la bobina del motor?
+
+> **Qué vas a resolver:** el motor del Tema 3, primero completo y después sin inductancia. Mides cuánto se equivoca el modelo sencillo y cuándo está permitido usarlo.
+
+### Paso 1. El modelo completo
+
+Con \(R=1\), \(L=0.01\), \(J=0.01\), \(b=0.1\) y \(K_t=K_b=0.1\), el Tema 3 dio \(\frac{\Omega}{V} = \frac{1000}{s^2+110s+1100}\). Sus polos son \(\frac{-110\pm\sqrt{12100-4400}}{2}\): \(-11.1\) y \(-98.9\).
+
+### Paso 2. El modelo sencillo
+
+Con \(L=0\): \(\frac{K_t}{R(Js+b)+K_tK_b} = \frac{0.1}{0.01s+0.11} = \frac{10}{s+11}\). Un solo polo, en −11.
+
+### Paso 3. ¿Cuándo vale?
+
+El polo eléctrico (−98.9) es casi 9 veces más rápido que el mecánico (−11.1). La corriente se acomoda antes de que el eje alcance a moverse. Si \(L\) fuera diez veces mayor, los polos se acercarían y el atajo dejaría de servir.
+
+### Paso 4. Compruébalo
+
+`taller5.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+R, J, b, K = 1.0, 0.01, 0.1, 0.1
+t = np.linspace(0, 0.8, 801)
+_, simple = step(lti([K], [R * J, R * b + K * K]), T=t)
+for L in (0.01, 0.1):
+    G = lti([K], np.polymul([L, R], [J, b]) + [0, 0, K * K])
+    _, w = step(G, T=t)
+    print(f"L = {L}: polos {np.round(G.poles, 1)}   valor final {w[-1]:.3f}   error máximo del modelo simple {100 * abs(w - simple).max() / w[-1]:.0f} %")
+    plt.plot(t, w, label=f"completo, L = {L}")
+plt.plot(t, simple, "k--", label="sin bobina")
+plt.xlabel("tiempo (s)")
+plt.ylabel("velocidad (rad/s)")
+plt.legend()
+plt.savefig("m5-motor.png")
+```
+
+```bash
+python3 taller5.py
+```
+
+```salida
+L = 0.01: polos [-98.9 -11.1]   valor final 0.909   error máximo del modelo simple 8 %
+L = 0.1: polos [-10.+3.2j -10.-3.2j]   valor final 0.909   error máximo del modelo simple 38 %
+```
+
+![Con bobina pequeña los dos modelos casi coinciden; con una diez veces mayor el motor oscila y el modelo sencillo falla](./figures/m5-motor.png)
+
+Con la bobina grande los polos son complejos: el motor **se pasa** y regresa. El modelo sencillo no puede mostrar eso, porque con un solo polo nunca hay oscilación.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| Ganancia 1.0 en vez de 0.909 | Olvidaste \(K_tK_b\) | El motor genera su propia tensión al girar: \(\frac{0.1}{0.1+0.01}\). |
+| Polo positivo | Sumaste la fuerza contraelectromotriz | Se opone: \(V = RI + L\dot I + K_b\omega\). |
+| Unidades que no cuadran | \(J\) en g·cm² o velocidad en rpm | Pasa todo a kg·m² y rad/s antes de empezar. |
 
 ## Autoevaluación interactiva
 

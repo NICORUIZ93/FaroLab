@@ -435,7 +435,6 @@ Calcula \(\lim_{x \to \infty} \dfrac{4x - 1}{\sqrt{9x^2 + 5}}\)
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula \(\lim_{x \to \infty} \dfrac{4x - 1}{\sqrt{9x^2 + 5}}\)
 - **Desarrollo paso a paso:** Para \(x > 0\), \(\sqrt{x^2} = x\). Dividiendo entre \(x\): \(\lim_{x\to\infty} \frac{4 - 1/x}{\sqrt{9 + 5/x^2}} = \mathbf{\frac{4}{3}}\).
 
 </details>
@@ -447,7 +446,6 @@ Calcula \(\lim_{s \to 1} \dfrac{s^3 - 1}{s^2 - 1}\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula \(\lim_{s \to 1} \dfrac{s^3 - 1}{s^2 - 1}\).
 - **Desarrollo paso a paso:** Usando \(s^3 - 1 = (s-1)(s^2+s+1)\):
 \[\lim_{s \to 1} \frac{(s-1)(s^2+s+1)}{(s-1)(s+1)} = \frac{1+1+1}{1+1} = \mathbf{\frac{3}{2}}\]
 
@@ -540,7 +538,6 @@ Calcula \(\lim_{x \to \pi/2} \dfrac{\cos x}{x - \pi/2}\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula \(\lim_{x \to \pi/2} \dfrac{\cos x}{x - \pi/2}\).
 - **Desarrollo paso a paso:** Hacemos \(u = x - \pi/2 \to 0\), luego \(\cos(u + \pi/2) = -\operatorname{sen} u\):
 \[\lim_{u \to 0} \frac{-\operatorname{sen} u}{u} = \mathbf{-1}\]
 
@@ -553,7 +550,6 @@ Halla \(a\) y \(b\) para que \(f(x) = \begin{cases} 2 & x \le -1 \\ ax + b & -1 
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Halla \(a\) y \(b\) para que \(f(x) = \begin{cases} 2 & x \le -1 \\ ax + b & -1 < x < 3 \\ -2 & x \ge 3 \end{cases}\) sea continua en todo \(\mathbb{R}\).
 - **Desarrollo paso a paso:** En \(x=-1\): \(-a + b = 2\). En \(x=3\): \(3a + b = -2\). Restando: \(4a = -4 \implies \mathbf{a = -1}\), y \(\mathbf{b = 1}\).
 
 </details>

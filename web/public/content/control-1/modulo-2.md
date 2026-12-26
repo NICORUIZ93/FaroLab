@@ -14,6 +14,19 @@ Un sistema de control en lazo cerrado mide la salida real, la compara con la ref
 
 **Sigues con:** [Módulo 3: Reducción de diagramas de bloques y regla de Mason](/curso/control-1/3).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Regular la ducha es un lazo cerrado: sientes la temperatura, la comparas con la que quieres y giras la llave. Si cierras los ojos y giras siempre lo mismo, es lazo abierto. La diferencia se nota cuando alguien abre otra llave en la casa: solo el que siente puede corregir.
+
+| Símbolo | Qué es en la ducha |
+|---|---|
+| \(r\) | La temperatura que quieres |
+| \(e = r - y\) | Cuánto falta |
+| \(C\) | Tu decisión de cuánto girar |
+| \(G\) | La tubería y el calentador |
+| \(H\) | Tu piel, que mide |
+| \(d\) | El que abrió la otra llave |
+
 ### Tema 1: Lazo abierto y lazo cerrado
 
 **Lazo abierto.** El controlador actúa sin medir la salida. Un temporizador que riega 5 minutos siempre riega igual en verano y en invierno: no corrige.
@@ -182,7 +195,6 @@ Un lazo tiene \(G=\frac{K}{s(s+2)}\), \(H=1\). Halla \(K\) para que \(\zeta=0.5\
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Reducción de lazo cerrado unitario \(T(s)=\frac{G}{1+G}\) y comparación del denominador con la forma estándar de segundo orden \(s^2+2\zeta\omega_n s+\omega_n^2\).
-- **Mapa de la pregunta — TE DAN:** Un lazo tiene \(G=\frac{K}{s(s+2)}\), \(H=1\). Halla \(K\) para que \(\zeta=0.5\) y explica qué pasa si \(K\) crece demasiado.
 - **Mapa de la pregunta — TE PIDEN:** El valor de \(K\) y el análisis de comportamiento cuando \(K\to\infty\).
 \[
 \begin{aligned}
@@ -198,6 +210,74 @@ Con \(K=4\), polos en \(-1\pm j1.732\). Al crecer \(K\), \(\zeta=1/\sqrt K\) baj
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 2; Nise, *Sistemas de control moderno*, Cap. 2.
+
+## Taller 2: Abierto contra cerrado cuando algo cambia
+
+> **Qué vas a resolver:** un horno \(G = \frac{2}{10s+1}\) debe llegar a 100. Lo controlas en lazo abierto y en lazo cerrado, y luego abres la puerta.
+
+### Paso 1. Lazo abierto
+
+La ganancia es 2: para llegar a 100 envías siempre \(u = 50\). Funciona perfecto mientras nada cambie.
+
+### Paso 2. Lazo cerrado con \(C = 20\)
+
+\[
+T = \frac{CG}{1+CG} = \frac{\frac{40}{10s+1}}{1+\frac{40}{10s+1}} = \frac{40}{10s+41}
+\]
+
+- En reposo: \(\frac{40}{41}\cdot100 = 97.56\). Queda un error de 2.44.
+- Constante de tiempo: \(\frac{10}{41} = 0.24\). Era 10: el lazo es 41 veces más rápido.
+
+### Paso 3. Se abre la puerta
+
+La puerta resta 10 a la entrada del horno. En lazo abierto baja \(2\cdot10 = 20\) grados. En lazo cerrado, \(\frac{Y}{D} = \frac{G}{1+CG}\), que en reposo vale \(\frac{2}{41}\): baja \(0.49\) grados.
+
+### Paso 4. Compruébalo
+
+`taller2.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+dt = 0.001
+t = np.arange(0, 80, dt)
+for nombre in ("abierto", "cerrado"):
+    y, ys = 0.0, []
+    for s in t:
+        d = -10 if s > 50 else 0                       # la puerta se abre a los 50 s
+        u = 50 if nombre == "abierto" else 20 * (100 - y)
+        y += dt * (2 * (u + d) - y) / 10
+        ys.append(y)
+    ys = np.array(ys)
+    print(f"{nombre}: antes de la puerta = {ys[int(49 / dt)]:.2f}   después = {ys[-1]:.2f}")
+    plt.plot(t, ys, label="lazo " + nombre)
+plt.xlabel("tiempo (s)")
+plt.ylabel("temperatura")
+plt.legend(loc="lower right")
+plt.savefig("m2-puerta.png")
+```
+
+```bash
+python3 taller2.py
+```
+
+```salida
+abierto: antes de la puerta = 99.26   después = 80.96
+cerrado: antes de la puerta = 97.56   después = 97.07
+```
+
+![Al abrir la puerta el lazo abierto pierde casi 20 grados y el cerrado casi no se mueve](./figures/m2-puerta.png)
+
+El lazo cerrado pagó un precio: al arrancar pidió \(20\cdot100 = 2000\) de entrada. Un horno real no puede darlos; se queda en su máximo y sube más despacio que en la gráfica.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(T(0) = 40\) | Olvidaste el \(1+CG\) | En reposo: \(\frac{40}{41}\), casi 1. |
+| La puerta baja 19.5 en lazo cerrado | Multiplicaste por \(T\) | La perturbación entra después de \(C\): usa \(\frac{G}{1+CG}\). |
+| \(T = \frac{40}{10s-39}\) | Signo menos en el denominador | La realimentación resta: denominador \(1+CG\). |
 
 ## Autoevaluación interactiva
 

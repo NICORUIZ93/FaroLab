@@ -9,6 +9,16 @@
 - Deducir la respuesta completa \(x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}\).
 - Resolver problemas reales de parciales con interruptores en \(t = 0\).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Un balde que se llena por una manguera delgada: al principio sube rápido y cerca del borde sube lento. Eso hace un capacitor cargándose por una resistencia. Tres números lo cuentan todo: **dónde empieza, dónde termina y qué tan lenta es la manguera** (\(\tau\)).
+
+| Símbolo | Cómo se halla |
+|---|---|
+| \(x(0^+)\) | Igual que justo antes: ni \(v_C\) ni \(i_L\) saltan |
+| \(x(\infty)\) | Capacitor abierto, bobina como cable |
+| \(\tau\) | \(R_{th}C\) o \(L/R_{th}\), con el circuito **después** del cambio |
+
 ### Tema 1: Respuesta natural y de escalón deducidas (RC y RL) · Aplicación · 40 min
 
 #### Problema de apertura
@@ -80,6 +90,93 @@ v_o(t) = (45\times 10^{-3})\frac{di_L}{dt} = (45\times 10^{-3})(-10\times 10^{-3
 \]
 
 **Comprobación en \(t = 0^+\):** en \(t = 0^+\), \(L_{\text{eq}}\) soporta \(V_o^{\text{tot}}(0^+) = (i_L(\infty) - i_L(0^+))R_{\text{th}} = (10\,\text{mA})(1.2\,\text{k}\Omega) = 12\,\text{V}\); por divisor inductivo sobre \(45\,\text{mH}\) de \(60\,\text{mH}\): \(v_o(0^+) = \frac{45}{60}(12\,\text{V}) = \mathbf{9\,\text{V}}\).
+
+## Taller 4: Un botón que no rebota
+
+> **Qué vas a resolver:** al presionar un botón, el contacto rebota unos 5 ms y el microcontrolador cuenta varias pulsaciones. Un RC lo arregla. Eliges los valores y compruebas.
+
+### Paso 1. El circuito
+
+10 kΩ van de 5 V a la entrada; el botón conecta la entrada a tierra a través de 1 kΩ; y \(C\) va de la entrada a tierra.
+
+- **Suelto:** se carga hacia 5 V con \(\tau_1 = 10\,\text{k}\cdot C\).
+- **Presionado:** va hacia \(5\cdot\frac{1}{11} = 0.45\) V con \(R_{th} = 10\parallel1 = 0.909\) kΩ.
+
+### Paso 2. Elegir \(C\)
+
+Mientras rebota (5 ms), la tensión no debe subir de 1.5 V, que es donde la entrada empieza a dudar. El peor caso es todo ese tiempo suelto, desde 0.45 V:
+
+\[
+5-4.55e^{-5/\tau_1} = 1.5 \;\Rightarrow\; e^{-5/\tau_1} = 0.770 \;\Rightarrow\; \tau_1 = \frac{5}{0.262} = 19\ \text{ms}
+\]
+
+\(C = \frac{19\,\text{ms}}{10\,\text{k}\Omega} = 1.9\ \mu\text{F}\). Se usa 2.2 µF.
+
+### Paso 3. ¿Se siente lento?
+
+Al soltar, llega a 3.5 V cuando \(5-4.55e^{-t/22} = 3.5\): \(t = 22\ln\frac{4.55}{1.5} = 24\) ms. Una persona no lo nota.
+
+### Paso 4. Compruébalo
+
+`taller4.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+azar = np.random.default_rng(5)
+dt = 1e-5
+t = np.arange(0, 0.12, dt)
+cerrado = (t >= 0.01) & (t < 0.06)
+for inicio in (0.01, 0.06):                          # rebotes al presionar y al soltar
+    k = (t >= inicio) & (t < inicio + 0.005)
+    cerrado[k] = np.repeat(azar.random(20) > 0.5, int(np.ceil(k.sum() / 20)))[: k.sum()]
+
+def cuenta(v):                                       # entrada con dos umbrales: 1,5 y 3,5 V
+    estado, n = 1, 0
+    for x in v:
+        if estado and x < 1.5:
+            estado, n = 0, n + 1
+        elif not estado and x > 3.5:
+            estado = 1
+    return n
+
+for C in (1e-9, 2.2e-6):
+    v, vs = 5.0, []
+    for c in cerrado:
+        i = (5 - v) / 10e3 - (v / 1e3 if c else 0)
+        v += i / C * dt if C > 1e-8 else 0
+        if C <= 1e-8:
+            v = 5 / 11 if c else 5.0                 # sin capacitor cambia de inmediato
+        vs.append(v)
+    print(f"{'sin capacitor' if C < 1e-8 else 'con 2,2 µF'}: el programa cuenta {cuenta(vs)} pulsaciones")
+    plt.plot(t * 1000, vs, lw=1.3, label="sin capacitor" if C < 1e-8 else "con 2,2 µF")
+plt.axhline(1.5, color="gray", ls=":")
+plt.axhline(3.5, color="gray", ls=":")
+plt.xlabel("tiempo (ms)")
+plt.ylabel("tensión (V)")
+plt.legend(loc="lower right")
+plt.savefig("m4-boton.png")
+```
+
+```bash
+python3 taller4.py
+```
+
+```salida
+sin capacitor: el programa cuenta 12 pulsaciones
+con 2,2 µF: el programa cuenta 1 pulsaciones
+```
+
+![Sin capacitor hay varios saltos; con capacitor la tensión baja y sube una sola vez](./figures/m4-boton.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(v(\infty) = 0\) con el botón presionado | Olvidaste el divisor con 10 kΩ | Queda en 0.45 V. |
+| \(\tau = 11\,\text{k}\cdot C\) presionado | Sumaste las resistencias | Vistas desde el capacitor están en **paralelo**. |
+| Fórmula con \(5e^{-t/\tau}\) | Supusiste que empieza en 0 | Empieza en 0.45: el salto es \(5-0.45\). |
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
@@ -178,7 +275,6 @@ Un capacitor tiene \(v_C(0^-) = 10\,\text{V}\). En \(t = 0\) se conecta a \(V_{\
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Un capacitor tiene \(v_C(0^-) = 10\,\text{V}\). En \(t = 0\) se conecta a \(V_{\text{th}} = 2\,\text{V}\) mediante \(R_{\text{th}} = 4\,\text{k}\Omega\) (\(C = 25\,\mu\text{F}\)). 
 \(\tau = 4\,\text{k}(25\,\mu\text{F}) = 0.1\,\text{s}\). \(v_C(t) = 2 + (10 - 2)e^{-10t} = \mathbf{2 + 8e^{-10t}\,\text{V}}\). Para \(v_C = 4\): \(8e^{-10t} = 2 \implies e^{-10t} = 0.25 \implies t = \frac{\ln 4}{10} \approx \mathbf{0.1386\,\text{s}}\).
 
 </details>

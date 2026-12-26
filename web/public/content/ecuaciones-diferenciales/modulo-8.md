@@ -138,6 +138,78 @@ paso: El factor \((s+2)=0\) da \(s=-2\); con el otro polo \(s=-1\), ambos son ne
 
 Si la respuesta al impulso de un sistema es \(\mathcal{L}^{-1}\{H(s)\}\), para \(H(s)=\dfrac{1}{(s+1)(s+2)}\) las fracciones parciales dan \(\dfrac{1}{s+1}-\dfrac{1}{s+2}\), y antitransformando, \(h(t)=e^{-t}-e^{-2t}\): una combinación de decaimientos fijada por los polos \(-1\) y \(-2\).
 
+## Taller 8: Un horno que se apaga a mitad de camino
+
+> **Qué vas a resolver:** \(y'+0{,}5y = f(t)\), \(y(0)=0\), donde \(f\) vale 10 durante 4 minutos y después 0. Con los métodos anteriores tendrías que resolver dos problemas y pegarlos; con Laplace es uno.
+
+### Paso 1. Transformar
+
+\(f(t) = 10-10u(t-4)\), entonces \(F = \frac{10}{s}(1-e^{-4s})\).
+
+\[
+(s+0{,}5)Y = \frac{10}{s}(1-e^{-4s}) \;\Rightarrow\; Y = \frac{10}{s(s+0{,}5)}(1-e^{-4s})
+\]
+
+### Paso 2. Fracciones parciales
+
+\(\frac{10}{s(s+0{,}5)} = \frac{20}{s}-\frac{20}{s+0{,}5}\), que en el tiempo es \(g(t) = 20(1-e^{-0{,}5t})\).
+
+### Paso 3. Interpretar \(e^{-4s}\)
+
+Es «lo mismo, 4 minutos después, y restando»:
+
+\[
+y(t) = g(t) - g(t-4)\,u(t-4)
+\]
+
+- **Hasta 4 min:** \(20(1-e^{-0{,}5t})\). En \(t=4\) vale \(20(1-e^{-2}) = 17{,}29\).
+- **Después:** los 20 se cancelan y queda \(17{,}29\,e^{-0{,}5(t-4)}\): se enfría.
+
+### Paso 4. Compruébalo
+
+`taller8.py`
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+
+g = lambda t: np.where(t > 0, 20 * (1 - np.exp(-0.5 * t)), 0)
+t = np.linspace(0, 14, 1401)
+y = g(t) - g(t - 4)
+num = solve_ivp(lambda s, v: (10 if s < 4 else 0) - 0.5 * v, (0, 14), [0], t_eval=t, max_step=0.01).y[0]
+print(f"mayor diferencia con la simulación: {abs(y - num).max():.1e}")
+for m in (4, 6, 14):
+    print(f"minuto {m:2d}: y = {y[m * 100]:.2f}")
+plt.plot(t, y)
+plt.axvline(4, color="gray", ls=":", label="se apaga")
+plt.xlabel("tiempo (min)")
+plt.ylabel("temperatura")
+plt.legend()
+plt.savefig("m8-horno.png")
+```
+
+```bash
+python3 taller8.py
+```
+
+```salida
+mayor diferencia con la simulación: 4.5e-03
+minuto  4: y = 17.29
+minuto  6: y = 6.36
+minuto 14: y = 0.12
+```
+
+![Sube mientras está encendido y decae desde el minuto 4](./figures/m8-horno.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\frac{10}{s+0{,}5}\) sola | Olvidaste el \(\frac1s\) de la entrada constante | Una entrada que dura es \(\frac{10}{s}\). |
+| Un salto en \(t=4\) | Escribiste \(g(t)\,u(t-4)\) | El atraso va también **dentro**: \(g(t-4)\). |
+| Coeficientes 10 y −10 | Tapaste mal | En \(s=0\): \(\frac{10}{0{,}5} = 20\). |
+
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), secciones 7.2 y 7.3: resolver problemas de valor inicial de primer y segundo orden con Laplace, y descomponer en fracciones parciales. Para la función de transferencia, el puente natural es Ogata, *Ingeniería de control moderna*, capítulo 2. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).

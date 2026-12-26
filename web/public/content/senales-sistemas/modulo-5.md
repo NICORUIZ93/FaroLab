@@ -8,6 +8,17 @@
 - Definir la transformada unilateral de Laplace \(\mathcal{L}\{f(t)\}\) y su región de convergencia (ROC).
 - **Deducir desde la integral** todos los pares básicos: \(\delta(t)\), \(u(t)\), \(e^{-at}\), \(t\), \(\operatorname{sen}(\omega t)\) y \(\cos(\omega t)\).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Multiplicar números grandes es difícil; sumar es fácil. Por eso se inventaron los logaritmos: cambias el problema a un mundo donde la operación difícil se vuelve sencilla, resuelves y regresas. Laplace hace lo mismo con las derivadas: en el mundo de \(s\), derivar es **multiplicar por \(s\)**.
+
+| Símbolo | Qué es |
+|---|---|
+| \(F(s)\) | La misma señal, escrita en el mundo de \(s\) |
+| \(s = \sigma + j\omega\) | \(\sigma\): qué tan rápido crece o decae. \(\omega\): qué tan rápido oscila |
+| \(e^{-st}\) | El «peso» que se le pone a cada instante antes de sumar |
+| ROC | Valores de \(s\) para los que la suma no se va al infinito |
+
 ### Tema 1: Definición F(s) = ∫₀^∞ f(t)e^{-st} dt y pares deducidos · Aplicación · 45 min
 
 #### Problema de apertura
@@ -41,6 +52,76 @@ Usando las integrales impropias que demostramos en [Cálculo, capítulo 5](/curs
 - \(F(s)=\int_0^\infty e^{-at}e^{-st}\,dt = \int_0^\infty e^{-(s+a)t}\,dt = \left[\dfrac{-e^{-(s+a)t}}{s+a}\right]_0^\infty\).
 - Para \(\operatorname{Re}(s)>-a\): \(F(s)=\mathbf{\dfrac{1}{s+a}}\).
 - Igual se obtiene \(\mathcal{L}\{t\}=1/s^2\) y \(\mathcal{L}\{\cos\omega t\}=s/(s^2+\omega^2)\).
+
+## Taller 5: Transformar desde cero y armar señales compuestas
+
+> **Qué vas a resolver:** la transformada de \(e^{-3t}u(t)\) desde la definición, sin saltos. Luego la de una señal compuesta con la tabla, y la compruebas integrando con la computadora.
+
+### Paso 1. Desde la definición
+
+\[
+F(s) = \int_0^\infty e^{-3t}\,e^{-st}\,dt = \int_0^\infty e^{-(s+3)t}\,dt
+\]
+
+Se sumaron los exponentes. La integral de \(e^{-at}\) es \(-\frac1a e^{-at}\), con \(a = s+3\):
+
+\[
+F(s) = \left[-\frac{e^{-(s+3)t}}{s+3}\right]_0^\infty = 0 - \left(-\frac{1}{s+3}\right) = \frac{1}{s+3}
+\]
+
+El límite de arriba da 0 solo si \(s+3 > 0\). Esa condición, \(s > -3\), es la ROC. No es un adorno: con \(s = -4\) la suma sería infinita.
+
+### Paso 2. Una señal compuesta, con la tabla
+
+\(x(t) = 5 - 2e^{-3t} + 4\cos(2t)\). La transformada de una suma es la suma de las transformadas:
+
+| Término | Transformada |
+|---|---|
+| \(5\) | \(\frac5s\) |
+| \(-2e^{-3t}\) | \(\frac{-2}{s+3}\) |
+| \(4\cos(2t)\) | \(\frac{4s}{s^2+4}\) |
+
+En \(s = 2\): \(\frac52 - \frac25 + \frac88 = 2{,}5 - 0{,}4 + 1 = 3{,}1\).
+
+### Paso 3. Compruébalo integrando
+
+`taller5.py`
+
+```python
+import numpy as np
+from scipy.integrate import quad
+import sympy as sp
+
+x = lambda t: 5 - 2 * np.exp(-3 * t) + 4 * np.cos(2 * t)
+for s in (1.0, 2.0, 5.0):
+    area = quad(lambda t: x(t) * np.exp(-s * t), 0, 60, limit=500)[0]
+    tabla = 5 / s - 2 / (s + 3) + 4 * s / (s**2 + 4)
+    print(f"s = {s}: integral = {area:.4f}   tabla = {tabla:.4f}")
+
+t, S = sp.symbols("t s", positive=True)
+print("SymPy:", sp.laplace_transform(5 - 2 * sp.exp(-3 * t) + 4 * sp.cos(2 * t), t, S)[0])
+```
+
+```bash
+python3 taller5.py
+```
+
+```salida
+s = 1.0: integral = 5.3000   tabla = 5.3000
+s = 2.0: integral = 3.1000   tabla = 3.1000
+s = 5.0: integral = 1.4397   tabla = 1.4397
+SymPy: 4*s/(s**2 + 4) - 2/(s + 3) + 5/s
+```
+
+Fíjate en lo que es \(F(s)\): para cada valor de \(s\) hay **un número**, el área de la señal con ese peso. No tiene nada de misterioso.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\frac{1}{s-3}\) | Cambiaste el signo | \(e^{-3t}\) decae: el polo está en \(-3\) y el denominador es \(s+3\). |
+| \(\frac{8}{s^2+4}\) para \(4\cos 2t\) | Usaste la del seno | Coseno lleva \(s\) arriba; seno lleva \(\omega\). |
+| \(5\) se quedó como 5 | Una constante no es un impulso | El 5 dura para siempre: \(\frac5s\). |
 
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
@@ -107,7 +188,6 @@ Deduce \(\mathcal{L}\{\operatorname{senh}(at)\}\) usando \(\operatorname{senh}(a
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Deduce \(\mathcal{L}\{\operatorname{senh}(at)\}\) usando \(\operatorname{senh}(at) = \frac{e^{at} - e^{-at}}{2}\).
 - **Desarrollo paso a paso:** \[\frac{1}{2}\left(\frac{1}{s - a} - \frac{1}{s + a}\right) = \mathbf{\frac{a}{s^2 - a^2}} \quad (\operatorname{Re}(s) > \lvert a\rvert)\]
 
 </details>

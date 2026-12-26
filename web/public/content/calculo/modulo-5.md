@@ -317,7 +317,6 @@ Usa la fórmula cíclica del capítulo 4 para calcular \(\int_0^\infty e^{-st}\c
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Usa la fórmula cíclica del capítulo 4 para calcular \(\int_0^\infty e^{-st}\cos(\omega t)\,dt\) (\(s > 0\)).
 \[\lim_{b\to\infty}\left[\frac{e^{-st}(-s\cos\omega t + \omega\operatorname{sen}\omega t)}{s^2 + \omega^2}\right]_0^b = 0 - \left(\frac{-s}{s^2 + \omega^2}\right) = \mathbf{\frac{s}{s^2 + \omega^2}}\]
 
 </details>
@@ -408,7 +407,6 @@ Expande \(e^{-Ts}\) hasta orden 2 y compárala con la fracción \(\frac{1 - Ts/2
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Expande \(e^{-Ts}\) hasta orden 2 y compárala con la fracción \(\frac{1 - Ts/2}{1 + Ts/2}\) hasta orden 2.
 \(e^{-Ts} = 1 - Ts + \frac{1}{2}T^2 s^2 - \dots\). Por otro lado, \(\frac{1 - Ts/2}{1 + Ts/2} = (1 - \frac{Ts}{2})(1 - \frac{Ts}{2} + \frac{T^2s^2}{4} - \dots) = 1 - Ts + \frac{1}{2}T^2s^2 - \dots\): ¡coinciden hasta segundo orden!
 
 </details>

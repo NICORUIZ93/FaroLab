@@ -14,6 +14,17 @@ El diseño en frecuencia ajusta la curva de Bode de \(L(j\omega)\) para lograr s
 
 **Sigues con:** [Módulo 19: Anexo de evaluación — Parciales resueltos](/curso/control-1/19).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Bode te dijo cuánto margen tienes. Este módulo es para cuando no alcanza. El adelanto **regala fase** justo donde la necesitas; el atraso **sube la ganancia** solo a baja frecuencia, donde vive el error final. En un diseño real casi siempre hacen falta los dos.
+
+| Símbolo | Qué es |
+|---|---|
+| \(\alpha\) | Separación entre polo y cero del adelanto: a mayor \(\alpha\), más fase |
+| \(\phi_{\max}\) | Fase máxima que entrega |
+| \(\omega_m\) | Frecuencia donde la entrega |
+| \(M_s\) | Qué tan cerca pasa el lazo del punto −1; por debajo de 2 es sano |
+
 ### Tema 1: Adelanto por margen de fase
 
 Forma del adelanto:
@@ -186,7 +197,6 @@ Un adelanto tiene \(\alpha=9\). Calcula la fase máxima que aporta y la frecuenc
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Fórmulas de fase máxima \(\sin\phi_{\max}=\frac{\alpha-1}{\alpha+1}\) y frecuencia central \(\omega_m = \frac{1}{T\sqrt{\alpha}}\) para el compensador de adelanto \(\frac{1+\alpha Ts}{1+Ts}\).
-- **Mapa de la pregunta — TE DAN:** Un adelanto tiene \(\alpha=9\). Calcula la fase máxima que aporta y la frecuencia donde ocurre si \(T=0.05\,\text{s}\).
 \[
 \begin{aligned}
 \sin\phi_{\max} &= \frac{9-1}{9+1}=0.8 \implies \phi_{\max}=53.13^\circ \\
@@ -205,7 +215,6 @@ Un adelanto tiene \(\alpha=9\). Calcula la fase máxima que aporta y la frecuenc
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Aporte de fase del compensador de atraso en la frecuencia de cruce de ganancia \(\omega_{gc}\).
-- **Mapa de la pregunta — TE DAN:** ¿Por qué no conviene poner el polo del atraso justo en el cruce?
 - **Mapa de la pregunta — TE PIDEN:** La justificación en términos de fase y margen de fase.
 Porque el polo aporta \(-45^\circ\) exactamente en su frecuencia y más retraso por encima. En el cruce, esa fase negativa reduce el margen de fase y puede desestabilizar. Por eso el polo y el cero se colocan una década o más por debajo del cruce.
 - **Comprobación:** Si \(z=\omega_{gc}/10\) y \(p<\omega_{gc}/10\), en \(\omega_{gc}\) la fase neta del atraso es \(\arctan(10)-\arctan(10\beta) \approx 84.3^\circ - 90^\circ \approx -5.7^\circ\), pérdida mínima frente a \(-45^\circ\). \(\checkmark\)
@@ -213,6 +222,76 @@ Porque el polo aporta \(-45^\circ\) exactamente en su frecuencia y más retraso 
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 9.
+
+## Taller 18: De frágil a robusto
+
+> **Qué vas a resolver:** \(G(s) = \frac{1}{s(s+1)}\) debe cumplir \(K_v = 10\) y MF ≥ 45°. Diseñas un adelanto, verificas, y mides cuánto ganaste en robustez.
+
+### Paso 1. Primero la ganancia
+
+\(K_v = K\), así que \(K=10\). Es el lazo del Tema 1: \(\omega_{gc} = 3.08\) y MF de solo 18°.
+
+### Paso 2. El adelanto
+
+Para llegar a 45° faltan 27°. Se piden 10° más, porque al mover el cruce la planta pierde fase: 37°.
+
+\[
+\alpha = \frac{1+\operatorname{sen}37^\circ}{1-\operatorname{sen}37^\circ} = 4.02, \qquad \omega_m = 4.43, \qquad T = \frac{1}{4.43\sqrt{4.02}} = 0.1126
+\]
+
+El cero queda en \(\frac{1}{\alpha T} = 2.21\) y el polo en \(\frac1T = 8.88\).
+
+### Paso 3. Compruébalo
+
+`taller18.py`
+
+```python
+import numpy as np
+from scipy.optimize import brentq
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+a = (1 + np.sin(np.radians(37))) / (1 - np.sin(np.radians(37)))
+wm = brentq(lambda w: 10 / (w * np.hypot(w, 1)) - 1 / np.sqrt(a), 1, 20)
+T = 1 / (wm * np.sqrt(a))
+print(f"alfa = {a:.2f}   wm = {wm:.2f}   T = {T:.4f}")
+
+w = np.logspace(-1, 2, 200_000)
+t = np.linspace(0, 6, 3001)
+for nombre, num, den in (("sin compensar", [10], [1, 1, 0]), ("con adelanto", [10 * a * T, 10], np.polymul([1, 1, 0], [T, 1]))):
+    L = np.polyval(num, 1j * w) / np.polyval(den, 1j * w)
+    k = np.argmax(abs(L) < 1)
+    MF = 180 + np.degrees(np.unwrap(np.angle(L))[k])
+    MF = MF - 360 if MF > 180 else MF
+    _, y = step(lti(num, np.polyadd(den, num)), T=t)
+    print(f"{nombre:>13}: wgc = {w[k]:.2f}   MF = {MF:.1f} grados   Ms = {(1 / abs(1 + L)).max():.2f}   sobrepico = {100 * (y.max() - 1):.0f} %")
+    plt.plot(t, y, label=nombre)
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m18-robusto.png")
+```
+
+```bash
+python3 taller18.py
+```
+
+```salida
+alfa = 4.02   wm = 4.42   T = 0.1127
+sin compensar: wgc = 3.08   MF = 18.0 grados   Ms = 3.35   sobrepico = 60 %
+ con adelanto: wgc = 4.42   MF = 49.7 grados   Ms = 1.42   sobrepico = 22 %
+```
+
+![Con la misma ganancia en reposo, el adelanto quita casi toda la oscilación](./figures/m18-robusto.png)
+
+La ganancia a baja frecuencia no cambió, así que \(K_v\) sigue en 10. Lo que cambió es la distancia al desastre: \(M_s\) bajó de más de 3 a menos de 2.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| MF final de 41° | Pediste solo los 27° que faltaban | El cruce se corre a la derecha y la planta pierde fase: pide 5–12° más. |
+| \(K_v\) cambió | Escribiste \(C = \frac{s+z}{s+p}\) sin compensar su ganancia | Usa \(\frac{1+\alpha Ts}{1+Ts}\), que vale 1 en reposo. |
+| \(\alpha\) mayor que 15 | Pediste más de 60° con un solo adelanto | Usa dos en serie o baja la exigencia. |
 
 ## Autoevaluación interactiva
 

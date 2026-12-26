@@ -11,6 +11,18 @@
 - Distinguir señales continuas, discretas, periódicas, pares e impares.
 - Calcular energía \(E\) y potencia media \(P\) de señales continuas y discretas.
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Una señal es algo que cambia y que quieres medir: la voz en un micrófono, la temperatura de un horno, los latidos del corazón. Este módulo responde a una pregunta básica: **¿qué tan grande es una señal?** No sirve mirar solo el pico: un golpe seco puede ser alto y durar nada.
+
+| Símbolo | Qué es |
+|---|---|
+| \(x(t)\) | Valor de la señal en el instante \(t\); el tiempo corre sin saltos |
+| \(x[n]\) | Valor de la muestra número \(n\); los corchetes avisan que solo hay enteros |
+| \(u(t)\) | Escalón: vale 0 antes de \(t=0\) y 1 después. «Enciende» lo que multiplica |
+| \(\int\) | Suma continua: el área bajo la curva |
+| \(\lvert x\rvert^2\) | Tamaño al cuadrado; en 1 Ω, es la potencia en vatios |
+
 ### Tema 1: Qué es una señal: continua, discreta, analógica y digital · Básico · 25 min
 
 **Fundamento teórico:** Una **señal** es una función que transporta información física sobre un fenómeno (voltaje, presión sonora, posición). Si la variable independiente \(t\) pertenece a un continuo real hablamos de tiempo continuo \(x(t)\); si solo se define en instantes enteros \(n\), de tiempo discreto \(x[n]\). Por su parte, *analógico vs digital* se refiere a si la **amplitud** es continua o cuantizada en niveles finitos.
@@ -66,6 +78,69 @@ Tomando una resistencia unitaria \(R = 1\,\Omega\), la potencia instantánea es 
 - **Energía:** \(E=\int_0^\infty (e^{-2t})^2\,dt = \int_0^\infty e^{-4t}\,dt = \tfrac{1}{4}\) (finita).
 - Como \(0 < E < \infty\), es una **señal de energía** y su potencia media es \(0\).
 - En cambio, \(\cos(\omega t)\) tiene energía infinita pero potencia \(P=\tfrac{A^2}{2}\): es **señal de potencia**.
+
+## Taller 0: ¿Golpe o zumbido? Mide el tamaño de dos señales
+
+> **Qué vas a resolver:** un golpe que se apaga, \(x(t) = 4e^{-2t}u(t)\), y un zumbido que no termina, \(w(t) = 3\cos(2\pi\cdot 60t)\). Decides cuál se mide con energía y cuál con potencia.
+
+### Paso 1. El golpe
+
+La energía es el área de \(x^2\). Primero eleva al cuadrado: \((4e^{-2t})^2 = 16e^{-4t}\) (el 4 se eleva y el exponente se duplica). Después integra desde 0, porque antes no hay señal:
+
+\[
+E = \int_0^\infty 16e^{-4t}\,dt = 16\left[\frac{e^{-4t}}{-4}\right]_0^\infty = 16\left(0 - \frac{1}{-4}\right) = 4\ \text{J}
+\]
+
+Da un número finito: es una **señal de energía**. Si repartes 4 J en un tiempo infinito, la potencia media es 0.
+
+### Paso 2. El zumbido
+
+Aquí el área nunca deja de crecer: energía infinita. Se usa el promedio por segundo. Con \(\cos^2\alpha = \frac{1+\cos 2\alpha}{2}\):
+
+\[
+P = \text{promedio de } 9\cos^2(\cdot) = 9\cdot\frac12 + \underbrace{\text{promedio de }\tfrac92\cos(2\,\cdot)}_{0} = 4{,}5\ \text{W}
+\]
+
+La segunda parte es una onda que pasa el mismo tiempo arriba que abajo, y por eso promedia cero.
+
+### Paso 3. Compruébalo sumando rectángulos
+
+`taller0.py`
+
+```python
+import numpy as np
+
+dt = 1e-5
+t = np.arange(0, 10, dt)
+golpe = 4 * np.exp(-2 * t)
+zumbido = 3 * np.cos(2 * np.pi * 60 * t)
+
+for hasta in (0.5, 1, 5, 10):
+    m = t < hasta
+    eg, ez = np.sum(golpe[m] ** 2) * dt, np.sum(zumbido[m] ** 2) * dt
+    print(f"hasta {hasta:4} s:  golpe E = {eg:.3f} J  P = {eg / hasta:.3f} W   |   zumbido E = {ez:6.2f} J  P = {ez / hasta:.3f} W")
+```
+
+```bash
+python3 taller0.py
+```
+
+```salida
+hasta  0.5 s:  golpe E = 3.459 J  P = 6.917 W   |   zumbido E =   2.25 J  P = 4.500 W
+hasta    1 s:  golpe E = 3.927 J  P = 3.927 W   |   zumbido E =   4.50 J  P = 4.500 W
+hasta    5 s:  golpe E = 4.000 J  P = 0.800 W   |   zumbido E =  22.50 J  P = 4.500 W
+hasta   10 s:  golpe E = 4.000 J  P = 0.400 W   |   zumbido E =  45.00 J  P = 4.500 W
+```
+
+Lee las columnas hacia abajo. La energía del golpe se detiene en 4 y su potencia se va a 0. La energía del zumbido sigue subiendo, pero su potencia se queda en 4,5. Esa es la diferencia entre los dos tipos.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(E = 8\) | Integraste \(16e^{-2t}\) | Al elevar al cuadrado el exponente se duplica: \(e^{-4t}\). |
+| \(E = 1\) | Olvidaste elevar el 4 | \(4^2 = 16\), y \(16/4 = 4\). |
+| \(P = 9\) | Usaste el pico al cuadrado | Falta el \(\frac12\) del promedio de \(\cos^2\). |
 
 ### Tema 4: Ejercicios propuestos · Aplicación · 60 min
 
@@ -138,7 +213,6 @@ Calcula la energía de \(x[n] = (0.5)^n u[n]\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula la energía de \(x[n] = (0.5)^n u[n]\).
 - **Regla aplicada y por qué:** Energía de señal discreta: \(E = \sum_{n=-\infty}^{\infty} |x[n]|^2\), evaluada con la serie geométrica \(\sum_{n=0}^{\infty} r^n = \frac{1}{1-r}\) para \(|r| < 1\).
 - **Desarrollo paso a paso:** Serie geométrica ([Cálculo, capítulo 5](/curso/calculo/5)): \(E = \sum_{n=0}^\infty (0.25)^n = \frac{1}{1 - 0.25} = \mathbf{\frac{4}{3}}\).
 - **Comprobación:** El primer término es \(x[0]^2 = 1\) y la razón \(r = 0.25 < 1\), por lo que \(E > 1\) y converge a \(4/3 \approx 1.333\).
@@ -162,7 +236,7 @@ Un compañero calculó la energía de \(u(t)\) integrando solo de \(0\) a \(1\).
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#mate)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
-Este curso se resuelve con **papel, lápiz y una calculadora científica**: aquí no se programa. La guía de arriba te servirá en los cursos que sí usan código.
+Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los talleres traen además un programa corto de **Python** para comprobar tu cuenta: es opcional. Para usarlo, instala una sola vez las librerías con `python3 -m pip install numpy scipy matplotlib sympy`.
 
 ## Resumen de fórmulas
 \(E = \int_{-\infty}^\infty \lvert x(t)\rvert^2\,dt\), \(P = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2}\lvert x(t)\rvert^2\,dt\).

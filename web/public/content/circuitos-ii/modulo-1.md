@@ -8,6 +8,18 @@
 - Justificar por qué la representación fasorial \(v(t) = \operatorname{Re}\{\mathbf{V} e^{j\omega t}\}\) convierte derivadas en multiplicaciones por \(j\omega\).
 - Deducir las impedancias complejas \(Z_R = R\), \(Z_L = j\omega L\) y \(Z_C = \frac{1}{j\omega C} = -j\frac{1}{\omega C}\).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+La tensión de tu casa sube y baja 60 veces por segundo. Dibujar y sumar esas ondas es lento. Pero si todas tienen la misma frecuencia, de cada una solo importan **dos datos**: qué tan alta es y cuánto va adelantada. Un número complejo guarda justo dos datos: por eso sirve.
+
+| Símbolo | Qué es |
+|---|---|
+| \(V_m\) | Altura máxima de la onda (pico) |
+| \(\omega = 2\pi f\) | Velocidad de giro, en rad/s |
+| \(\phi\) | Adelanto; positivo es que llega antes |
+| \(\mathbf{V} = V_m\angle\phi\) | Fasor: la onda sin el tiempo |
+| \(Z\) | Impedancia: cuánto se opone un elemento, y cuánto atrasa |
+
 ### Tema 1: Por qué funcionan los fasores: Euler y Re{V e^(jωt)} · Integración · 30 min
 
 #### Problema de apertura
@@ -37,6 +49,88 @@ Aplicando la regla \(\frac{d}{dt} \leftrightarrow j\omega\) a las leyes de cada 
 ![Circuito RLC en dominio fasorial y diagrama de impedancia](/content/figures/circuitos/c14-fasor-rlc.svg)
 
 ![Diagrama de impedancia Z = R + jX](/content/figures/circuitos/c14-diagrama-z.svg)
+
+## Taller 1: Sumar dos ondas sin dibujarlas
+
+> **Qué vas a resolver:** la suma \(v = 30\cos(377t) + 40\cos(377t-90^\circ)\), y la corriente que produce en una bobina de 50 mH con 10 Ω en serie.
+
+### Paso 1. Pasar a fasores y sumar
+
+- \(30\angle0^\circ = 30\)
+- \(40\angle{-90^\circ} = -40j\)
+
+Suma: \(30-40j\). Magnitud \(\sqrt{900+1600} = 50\); ángulo \(\arctan\frac{-40}{30} = -53.13^\circ\).
+
+\[
+v(t) = 50\cos(377t-53.13^\circ)\ \text{V}
+\]
+
+Fíjate: 30 más 40 no dan 70, porque los picos no ocurren al mismo tiempo.
+
+### Paso 2. La impedancia
+
+\(Z = 10+j\,377\cdot0.05 = 10+18.85j = 21.34\angle62.05^\circ\ \Omega\).
+
+### Paso 3. La corriente
+
+Se dividen magnitudes y se restan ángulos:
+
+\[
+\mathbf{I} = \frac{50\angle{-53.13^\circ}}{21.34\angle62.05^\circ} = 2.343\angle{-115.18^\circ}\ \text{A}
+\]
+
+La corriente va 62° atrás de la tensión: la bobina la frena.
+
+### Paso 4. Compruébalo contra la ecuación diferencial
+
+`taller1.py`
+
+```python
+import cmath, math
+import numpy as np
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+
+w, R, L = 377, 10, 0.05
+V = 30 + 40 * cmath.exp(-1j * math.pi / 2)
+I = V / (R + 1j * w * L)
+polar = lambda z: f"{abs(z):.3f} con ángulo {math.degrees(cmath.phase(z)):.2f} grados"
+print("V =", polar(V))
+print("I =", polar(I))
+
+v = lambda t: 30 * np.cos(w * t) + 40 * np.cos(w * t - np.pi / 2)
+t = np.linspace(0.1, 0.1 + 2 / 60, 1000)                 # ya pasó el arranque
+i = solve_ivp(lambda s, y: (v(s) - R * y) / L, (0, t[-1]), [0], t_eval=t, rtol=1e-9, atol=1e-11).y[0]
+print("pico de corriente resolviendo la ecuación diferencial:", round(i.max(), 3))
+ms = (t - 0.1) * 1000
+plt.plot(ms, v(t), label="tensión (V)")
+plt.plot(ms, 10 * i, label="corriente × 10 (A)")
+plt.xlabel("tiempo (ms)")
+plt.legend(loc="upper right")
+plt.savefig("m1-fasores.png")
+```
+
+```bash
+python3 taller1.py
+```
+
+```salida
+V = 50.000 con ángulo -53.13 grados
+I = 2.343 con ángulo -115.18 grados
+pico de corriente resolviendo la ecuación diferencial: 2.343
+```
+
+![La corriente tiene la misma forma que la tensión pero llega después](./figures/m1-fasores.png)
+
+La ecuación diferencial da el mismo pico que el fasor. La diferencia es que el fasor lo dio en tres líneas.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| 70 V | Sumaste las alturas | Las ondas no llegan juntas: suma complejos. |
+| \(Z = 28.85\) | Sumaste 10 y 18.85 como números reales | Son perpendiculares: \(\sqrt{10^2+18.85^2}\). |
+| Ángulo de I: +8.9° | Sumaste los ángulos al dividir | Al dividir se **restan**. |
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
@@ -142,7 +236,6 @@ Calcula la admitancia \(Y = 1/Z\) de \(Z = 6 + j8\,\Omega\) y exprésala como co
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Calcula la admitancia \(Y = 1/Z\) de \(Z = 6 + j8\,\Omega\) y exprésala como conductancia + susceptancia \(G + jB\).
 - **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
 - **Desarrollo paso a paso:** \[Y = \frac{1}{6 + j8} = \frac{6 - j8}{100} = \mathbf{0.06 - j0.08\,\text{S}}\]
 - **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).
@@ -159,7 +252,6 @@ Una fuente \(i_s(t) = 5\cos(200t + 15^\circ)\,\text{A}\) entra a un paralelo de 
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** En régimen sinusoidal permanente, combinamos las impedancias en paralelo \(Z_{\text{eq}} = (R \parallel Z_L)\) y aplicamos la Ley de Ohm fasorial \(\mathbf{V} = \mathbf{I}_s Z_{\text{eq}}\) para regresar finalmente al dominio del tiempo.
-- **Mapa de la pregunta — TE DAN:** Una fuente \(i_s(t) = 5\cos(200t + 15^\circ)\,\text{A}\) entra a un paralelo de \(R = 10\,\Omega\) y \(Z_L = j10\,\Omega\). Halla \(v(t)\).
 - **Desarrollo paso a paso:** \(Z_{\text{eq}} = \frac{10(j10)}{10 + j10} = 5 + j5 = 7.071\angle 45^\circ\,\Omega\).
 \(\mathbf{V} = (5\angle 15^\circ)(7.071\angle 45^\circ) = 35.36\angle 60^\circ\,\text{V}\). Luego \(v(t) = \mathbf{35.36\cos(200t + 60^\circ)\,\text{V}}\).
 - **Comprobación:** Verifica que el voltaje adelante a la corriente en \(+45^\circ\) (red RL) y que las unidades sean consistentes (\(\Omega\), A, V).

@@ -123,6 +123,72 @@ paso: **Solución general.** \(y = C_1 e^{x} + C_2 e^{2x} - x e^{x}\). ✓
 
 Antes de proponer \(y_p\), mira siempre \(y_h\): si el tipo de \(f(x)\) ya está entre las soluciones homogéneas, multiplica por \(x\) antes de sustituir.
 
+## Taller 6: Resonancia, cuando la propuesta falla
+
+> **Qué vas a resolver:** \(y''+9y = 6\cos3t\) desde el reposo. La propuesta normal no funciona; aprendes a detectarlo **antes** y a ver qué significa.
+
+### Paso 1. La homogénea
+
+\(r^2+9=0\), \(r=\pm3j\): \(y_h = C_1\cos3t+C_2\operatorname{sen}3t\).
+
+### Paso 2. Detectar el choque
+
+La fuerza es \(\cos3t\), y \(\cos3t\) **ya está** en \(y_h\). Si propones \(A\cos3t+B\operatorname{sen}3t\), el lado izquierdo da 0 y nunca 6. Se multiplica por \(t\): \(y_p = t(A\cos3t+B\operatorname{sen}3t)\).
+
+### Paso 3. Sustituir
+
+Al derivar dos veces, los términos con \(t\) se cancelan con \(9y_p\) y queda
+
+\[
+-6A\operatorname{sen}3t+6B\cos3t = 6\cos3t \;\Rightarrow\; A=0,\; B=1
+\]
+
+Desde el reposo, \(C_1=C_2=0\): \(y = t\operatorname{sen}3t\). La amplitud **crece** con el tiempo.
+
+### Paso 4. Si la frecuencia es apenas otra
+
+Con \(6\cos2t\) no hay choque: \(y_p = A\cos2t\), \(-4A+9A = 6\), \(A = 1{,}2\). La oscilación no crece.
+
+### Paso 5. Compruébalo
+
+`taller6.py`
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 15, 3000)
+for w, y in ((3, t * np.sin(3 * t)), (2, 1.2 * (np.cos(2 * t) - np.cos(3 * t)))):
+    num = solve_ivp(lambda s, v: [v[1], 6 * np.cos(w * s) - 9 * v[0]], (0, 15), [0, 0], t_eval=t, rtol=1e-10, atol=1e-10).y[0]
+    print(f"fuerza a {w} rad/s: diferencia = {abs(num - y).max():.0e}   amplitud máxima = {abs(y).max():.1f}")
+    plt.plot(t, y, label=f"empujón a {w} rad/s")
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m6-resonancia.png")
+```
+
+```bash
+python3 taller6.py
+```
+
+```salida
+fuerza a 3 rad/s: diferencia = 4e-09   amplitud máxima = 14.1
+fuerza a 2 rad/s: diferencia = 2e-09   amplitud máxima = 2.4
+```
+
+![Empujar a la frecuencia propia hace crecer la oscilación sin límite](./figures/m6-resonancia.png)
+
+La fuerza tiene el mismo tamaño en los dos casos. Lo único distinto es el ritmo. Es lo que haces al empujar un columpio justo cuando regresa.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(0 = 6\cos3t\) | Propusiste algo que ya está en \(y_h\) | Multiplica la propuesta por \(t\). |
+| Solo propusiste \(At\cos3t\) | Falta el seno | Con seno o coseno siempre van los dos. |
+| \(C_1 = 0\) antes de sumar \(y_p\) | Aplicaste las condiciones a \(y_h\) sola | Primero suma \(y_h+y_p\); después, las condiciones. |
+
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), sección 4.4, con términos \(f(x)\) de tipo polinomio, exponencial y trigonométrico, incluyendo casos de traslape. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).

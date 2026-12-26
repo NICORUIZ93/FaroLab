@@ -13,6 +13,17 @@
 #### Marco teórico y modelo mental
 Para amplificar una señal alterna débil (\(v_{be} \ll V_T \approx 25.8\,\text{mV}\)) sin resolver ecuaciones exponenciales, **linealizamos** el BJT alrededor de su punto de operación DC (\(Q\)): en AC las fuentes DC constantes se apagan (\(+V_{CC}\) va a tierra), los capacitores de acoplamiento/desacoplo actúan como cortocircuitos y el BJT se reemplaza por su **modelo híbrido-\(\pi\)** (\(r_\pi\) en la entrada y fuente dependiente \(g_m v_{be}\) en el colector).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+El transistor ya está a medio abrir (módulo 7). Ahora le agregas una señal **diminuta** encima, como mover apenas la llave con el dedo. En ese movimiento pequeño la curva parece recta, y el transistor se reemplaza por una resistencia y una fuente controlada. Todo lo de continua se apaga: solo miras el cambio.
+
+| Símbolo | Qué es |
+|---|---|
+| \(v_{be}, i_c\) | Minúsculas: solo la parte que cambia |
+| \(g_m\) | Cuánta corriente de colector sale por cada voltio de señal |
+| \(r_\pi\) | Resistencia que ve la señal en la base |
+| \(V_T\) | 25.8 mV a temperatura ambiente |
+
 ### Tema 1: Modelo de pequeña señal r_π y g_m deducidos · Integración · 35 min
 
 #### Problema de apertura
@@ -27,6 +38,78 @@ g_m = \left.\frac{\partial i_C}{\partial v_{BE}}\right|_Q = \frac{I_{CQ}}{V_T} \
 En emisor común (con \(R_E\) puenteada por un capacitor en AC), el voltaje de salida es \(v_o = -g_m v_{be}(R_C \parallel R_L)\), luego la ganancia de voltaje vale \(\boxed{\,A_v = -g_m (R_C \parallel R_L)\,}\).
 
 ![Amplificador BJT en pequeña señal](/content/figures/circuitos/c20-bjt-divisor.svg)
+
+## Taller 8: El amplificador del módulo 7, con señal
+
+> **Qué vas a resolver:** el circuito con divisor (\(I_C=1.83\) mA, \(R_C=2.2\) kΩ, \(R_E=680\ \Omega\)) amplifica un micrófono. Hallas la ganancia con y sin capacitor de emisor, y descubres cuál distorsiona.
+
+### Paso 1. Los parámetros
+
+\(g_m = \frac{1.83\,\text{mA}}{25.8\,\text{mV}} = 70.9\) mS. \(r_\pi = \frac{100}{0.0709} = 1.41\) kΩ.
+
+### Paso 2. Con el emisor a tierra para la señal
+
+\(A_v = -g_mR_C = -0.0709\cdot2200 = -156\). El signo menos dice que la salida sale invertida.
+
+### Paso 3. Sin el capacitor de emisor
+
+\(A_v \approx -\frac{R_C}{R_E+1/g_m} = -\frac{2200}{680+14.1} = -3.17\). Casi 50 veces menos.
+
+### Paso 4. ¿Entonces siempre con capacitor?
+
+No tan rápido. La recta solo vale si la señal es mucho menor que 25.8 mV. Con 10 mV en la base ya se nota la curva. Con \(R_E\) sin puentear, casi toda la señal cae en \(R_E\) y el transistor apenas ve un pedacito.
+
+### Paso 5. Compruébalo con la curva real
+
+`taller8.py`
+
+```python
+import numpy as np
+from scipy.optimize import brentq
+import matplotlib.pyplot as plt
+
+VT, Ic0, RC, RE = 0.0258, 1.83e-3, 2200, 680
+t = np.linspace(0, 1, 512, endpoint=False)
+
+def corriente(vs, re):                               # curva exponencial completa
+    return brentq(lambda i: i - Ic0 * np.exp((vs - (i - Ic0) * re) / VT), 1e-9, 0.02)
+
+for nombre, re, amplitud in (("emisor a tierra", 0, 0.001), ("emisor a tierra", 0, 0.010), ("con RE", RE, 0.010), ("con RE", RE, 0.5)):
+    ic = np.array([corriente(amplitud * np.sin(2 * np.pi * x), re) for x in t])
+    v = -(ic - Ic0) * RC
+    F = 2 * np.abs(np.fft.rfft(v)) / len(t)
+    print(f"{nombre:>15}, señal de {amplitud * 1000:3.0f} mV: ganancia = {F[1] / amplitud:6.2f}   distorsión = {100 * np.sqrt(sum(F[2:20] ** 2)) / F[1]:.1f} %")
+    if amplitud == 0.010 and re == 0:
+        plt.plot(t, v, label="salida real, 10 mV")
+        plt.plot(t, -F[1] * np.sin(2 * np.pi * t), "--", label="senoide perfecta")
+plt.xlabel("un ciclo")
+plt.ylabel("salida (V)")
+plt.legend()
+plt.savefig("m8-distorsion.png")
+```
+
+```bash
+python3 taller8.py
+```
+
+```salida
+emisor a tierra, señal de   1 mV: ganancia = 156.08   distorsión = 1.0 %
+emisor a tierra, señal de  10 mV: ganancia = 159.00   distorsión = 9.6 %
+         con RE, señal de  10 mV: ganancia =   3.17   distorsión = 0.0 %
+         con RE, señal de 500 mV: ganancia =   3.17   distorsión = 0.2 %
+```
+
+![Con 10 milivoltios la salida ya no es una senoide: un lado baja más de lo que el otro sube](./figures/m8-distorsion.png)
+
+Ganancia y calidad se cambian una por otra. Con \(R_E\) tienes poca ganancia, casi sin distorsión, y no depende de la temperatura.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(g_m = 0.0709\) tomado como 70.9 S | Confundiste mS con S | 70.9 mS = 0.0709 A/V. |
+| \(A_v\) positiva | Perdiste la inversión | Más corriente de colector baja \(V_C\). |
+| La medida da la mitad | Conectaste una carga | La ganancia usa \(R_C\parallel R_L\). |
 
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 

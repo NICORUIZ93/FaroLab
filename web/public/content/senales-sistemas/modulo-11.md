@@ -8,6 +8,17 @@
 - Aplicar el Teorema de muestreo de Nyquist-Shannon (\(f_s > 2 f_{\max}\)) para evitar aliasing.
 - Calcular la Transformada Z de secuencias discretas y evaluar la estabilidad en el círculo unitario \(\lvert z\rvert < 1\) (vía \(z = e^{sT}\)).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+En una película, las ruedas de un carro a veces parecen girar al revés. La cámara toma 24 fotos por segundo y la rueda se mueve demasiado rápido para esas fotos: es **aliasing**. A un microcontrolador le pasa lo mismo con un sensor. Este módulo dice cuántas fotos hacen falta y cómo se trabaja con una señal que ya es una lista de números.
+
+| Símbolo | Qué es |
+|---|---|
+| \(f_s\) | Muestras por segundo |
+| \(T = 1/f_s\) | Tiempo entre muestras |
+| \(f_s/2\) | Frecuencia de Nyquist: la más alta que se puede distinguir |
+| \(X(z)\) | La lista de muestras escrita como polinomio en \(z^{-1}\) |
+
 ### Tema 1: Nyquist-Shannon, Transformada Z y plano s → plano z · Integración · 40 min
 
 #### Problema de apertura
@@ -30,6 +41,96 @@ Como \(z = e^{(\sigma + j\omega)T} = e^{\sigma T} e^{j\omega T}\), el semiplano 
 **Ejemplo.** Una señal con componente máxima de \(50\) Hz debe muestrearse a \(f_s>2(50)=100\) Hz (Nyquist). Y un polo continuo se mapea al plano \(z\) con \(z=e^{sT_s}\):
 - Con \(s=-2\) y \(T_s=0{,}1\): \(z=e^{-0{,}2}\approx 0{,}8187\) (dentro del círculo → estable).
 - El semiplano izquierdo estable del plano \(s\) se mapea al interior del círculo unitario del plano \(z\).
+
+## Taller 11: Un filtro digital hecho a mano
+
+> **Qué vas a resolver:** predecir a qué frecuencia falsa aparece una vibración mal muestreada, y diseñar el filtro \(y[n] = 0{,}8\,y[n-1] + 0{,}2\,x[n]\) sabiendo exactamente qué hace.
+
+### Paso 1. La frecuencia falsa
+
+Una vibración de 6 kHz se mide a 8 kHz. Nyquist es 4 kHz, y 6 se pasa. La frecuencia aparente es la distancia al múltiplo de \(f_s\) más cercano: \(\lvert 6-8\rvert = 2\) kHz.
+
+### Paso 2. Qué hace el filtro
+
+Con \(z^{-1}\) como «muestra anterior»: \(Y = 0{,}8z^{-1}Y + 0{,}2X\). Despeja:
+
+\[
+H(z) = \frac{Y}{X} = \frac{0{,}2}{1-0{,}8z^{-1}} = \frac{0{,}2z}{z-0{,}8}
+\]
+
+- **Señal constante** (\(z = 1\)): \(\frac{0{,}2}{1-0{,}8} = 1\). La deja igual.
+- **Lo más rápido posible** (\(z=-1\), una muestra arriba y otra abajo): \(\frac{0{,}2}{1+0{,}8} = 0{,}111\). La reduce a la novena parte.
+
+Deja pasar lo lento y frena lo rápido: es un pasa-bajas. El polo está en 0,8, dentro del círculo de radio 1, así que es estable.
+
+### Paso 3. Tres muestras a mano
+
+Entra un escalón: 1, 1, 1… y parte de 0.
+
+- \(y[0] = 0{,}8\cdot0 + 0{,}2 = 0{,}2\)
+- \(y[1] = 0{,}8\cdot0{,}2 + 0{,}2 = 0{,}36\)
+- \(y[2] = 0{,}8\cdot0{,}36 + 0{,}2 = 0{,}488\)
+
+La fórmula cerrada es \(1 - 0{,}8^{\,n+1}\): con \(n=2\) da \(1-0{,}512 = 0{,}488\).
+
+### Paso 4. Compruébalo
+
+`taller11.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+fs = 8000
+n = np.arange(8000)
+x = np.sin(2 * np.pi * 6000 * n / fs)
+espectro = abs(np.fft.rfft(x))
+print("6000 Hz medidos a 8000 muestras/s parecen", espectro.argmax(), "Hz")
+
+def filtrar(x):
+    y, anterior = [], 0.0
+    for valor in x:
+        anterior = 0.8 * anterior + 0.2 * valor
+        y.append(anterior)
+    return np.array(y)
+
+print("escalón :", np.round(filtrar(np.ones(3)), 3))
+rapida = filtrar(np.array([1, -1] * 50))
+print("alternada: amplitud final =", round(abs(rapida[-1]), 3))
+
+azar = np.random.default_rng(2)
+m = np.arange(120)
+limpia = np.where(m > 30, 1.0, 0.0)
+ruidosa = limpia + 0.25 * azar.standard_normal(120)
+plt.plot(m, ruidosa, ".", alpha=0.6, label="medida")
+plt.plot(m, filtrar(ruidosa), label="filtrada")
+plt.plot(m, limpia, "k--", lw=1, label="real")
+plt.xlabel("muestra")
+plt.legend()
+plt.savefig("m11-filtro.png")
+```
+
+```bash
+python3 taller11.py
+```
+
+```salida
+6000 Hz medidos a 8000 muestras/s parecen 2000 Hz
+escalón : [0.2   0.36  0.488]
+alternada: amplitud final = 0.111
+```
+
+![El filtro limpia el ruido, a cambio de llegar un poco tarde al escalón](./figures/m11-filtro.png)
+
+Mira el precio: la curva filtrada llega tarde al salto. Un número más cercano a 1 que 0,8 limpia más y se atrasa más. No hay filtro gratis.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| Frecuencia falsa de 14 kHz | Sumaste en vez de restar | Es la distancia al múltiplo más cercano: \(8-6\). |
+| Ganancia en continua 0,2 | Evaluaste \(z=0\) | La señal constante es \(z=1\). |
+| Polo en 1,25 | Dividiste 1 entre 0,8 | \(z - 0{,}8 = 0\) da \(z = 0{,}8\). |
 
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
@@ -87,7 +188,6 @@ Un polo continuo está en \(s = -2\) y se muestrea cada \(T = 0.1\,\text{s}\). �
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Un polo continuo está en \(s = -2\) y se muestrea cada \(T = 0.1\,\text{s}\). ¿Dónde cae el polo discreto \(z = e^{sT}\)?
 - **Desarrollo paso a paso:** \(z = e^{-2(0.1)} = e^{-0.2} \approx \mathbf{0.8187}\) (dentro del círculo unitario).
 
 </details>

@@ -14,6 +14,18 @@ Cuando un diagrama tiene múltiples lazos acoplados, el álgebra de bloques (mov
 
 **Sigues con:** [Módulo 4: Circuitos y amplificadores operacionales](/curso/control-1/4).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Un diagrama con varios lazos se puede simplificar moviendo bloques, pero es fácil perder un signo. Mason es una fórmula que lo resuelve de una vez: solo hay que hacer una **lista completa** de caminos y lazos. El error casi nunca está en la fórmula, sino en que faltó un lazo en la lista.
+
+| Símbolo | Qué es |
+|---|---|
+| \(P_k\) | Producto de los bloques de un camino directo de entrada a salida |
+| \(L_i\) | Producto de los bloques de un lazo, **con su signo** |
+| No se tocan | Dos lazos que no comparten ningún nodo |
+| \(\Delta\) | 1 − (suma de lazos) + (productos de parejas que no se tocan) − … |
+| \(\Delta_k\) | Lo mismo, pero solo con los lazos que no tocan el camino \(k\) |
+
 ### Tema 1: Reglas para mover bloques
 
 Mover un bloque cambia el dibujo, no la relación entre señales. Las dos reglas que más se usan:
@@ -162,7 +174,6 @@ Un diagrama tiene \(P_1=G_1G_2G_3\), \(L_1=-G_2H_1\), \(L_2=-G_3H_2\), y \(L_1,L
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Fórmula de ganancia de Mason \(T = \frac{\sum P_k \Delta_k}{\Delta}\) para lazos no tocantes.
-- **Mapa de la pregunta — TE DAN:** Un diagrama tiene \(P_1=G_1G_2G_3\), \(L_1=-G_2H_1\), \(L_2=-G_3H_2\), y \(L_1,L_2\) no se tocan. Escribe \(T(s)\) y explica por qué aparece \(L_1L_2\).
 - **Mapa de la pregunta — TE PIDEN:** La función de transferencia \(T(s)\) y la justificación del término \(L_1L_2\).
 \[
 \begin{aligned}
@@ -177,6 +188,77 @@ T &= \frac{G_1G_2G_3}{\Delta}
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 5.
+
+## Taller 3: Un diagrama con dos lazos que no se tocan
+
+> **Qué vas a resolver:** dos etapas en serie, cada una con su propio lazo interno. Aplicas Mason, lo repites reduciendo bloques y dejas que la computadora resuelva las ecuaciones para confirmar.
+
+### Paso 1. El sistema
+
+- Etapa 1: \(a = G_1(r - H_1a)\), con \(G_1 = \frac{2}{s+1}\) y \(H_1 = 1\).
+- Etapa 2: \(y = G_2(a - H_2y)\), con \(G_2 = \frac{3}{s}\) y \(H_2 = 2\).
+
+### Paso 2. Las listas
+
+- Caminos: uno, \(P_1 = G_1G_2\).
+- Lazos: \(L_1 = -G_1H_1\) y \(L_2 = -G_2H_2\).
+- ¿Se tocan? El primero pasa solo por \(a\); el segundo, solo por \(y\). **No** se tocan: hay que sumar su producto.
+
+### Paso 3. Mason
+
+\[
+\Delta = 1 + G_1H_1 + G_2H_2 + G_1H_1G_2H_2 = (1+G_1H_1)(1+G_2H_2)
+\]
+
+Los dos lazos tocan el camino, así que \(\Delta_1 = 1\). Con los números:
+
+\[
+1+G_1H_1 = \frac{s+3}{s+1}, \qquad 1+G_2H_2 = \frac{s+6}{s}, \qquad
+T = \frac{\frac{6}{s(s+1)}}{\frac{(s+3)(s+6)}{s(s+1)}} = \frac{6}{(s+3)(s+6)}
+\]
+
+### Paso 4. Por reducción debe dar igual
+
+Cada etapa por separado: \(\frac{G_1}{1+G_1H_1} = \frac{2}{s+3}\) y \(\frac{G_2}{1+G_2H_2} = \frac{3}{s+6}\). El producto es \(\frac{6}{(s+3)(s+6)}\). Igual.
+
+### Paso 5. Compruébalo
+
+`taller3.py`
+
+```python
+import sympy as sp
+
+s, r, a, y = sp.symbols("s r a y")
+G1, H1, G2, H2 = 2 / (s + 1), 1, 3 / s, 2
+
+sol = sp.solve([a - G1 * (r - H1 * a), y - G2 * (a - H2 * y)], [a, y])
+print("resolviendo las ecuaciones:", sp.factor(sol[y] / r))
+
+completo = 1 + G1 * H1 + G2 * H2 + G1 * H1 * G2 * H2
+sin_pareja = 1 + G1 * H1 + G2 * H2
+print("Mason completo            :", sp.factor(sp.simplify(G1 * G2 / completo)))
+print("Mason sin la pareja (mal) :", sp.factor(sp.simplify(G1 * G2 / sin_pareja)))
+```
+
+```bash
+python3 taller3.py
+```
+
+```salida
+resolviendo las ecuaciones: 6/((s + 3)*(s + 6))
+Mason completo            : 6/((s + 3)*(s + 6))
+Mason sin la pareja (mal) : 6/(s**2 + 9*s + 6)
+```
+
+Este método sirve con cualquier diagrama: escribe una ecuación por cada punto de suma y deja que `solve` despeje. Úsalo para revisar tus ejercicios.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\frac{6}{s^2+9s+6}\) | Olvidaste el producto de los lazos que no se tocan | Suma \(L_1L_2\) a \(\Delta\). |
+| Denominador con signos menos | Pusiste los lazos positivos | \(L\) lleva el signo del sumador: \(-GH\), y \(\Delta = 1 - L\). |
+| Numerador con \(H_1\) | Un camino directo no pasa por la realimentación | \(P_1\) solo lleva bloques hacia adelante. |
 
 ## Autoevaluación interactiva
 

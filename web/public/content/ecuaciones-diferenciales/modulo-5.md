@@ -153,6 +153,82 @@ paso: **Comprobar.** \(y(0) = 3 - 2 = 1\) ✓ y \(y'(0) = 6 - 6 = 0\) ✓.
 
 Con \(y = C_1 \cos 2x + C_2 \sin 2x\) (de \(y''+4y=0\)) y las condiciones \(y(0)=0\), \(y'(0)=2\): de \(y(0)=0\) sale \(C_1=0\); como \(y'=-2C_1\sin 2x + 2C_2\cos 2x\), \(y'(0)=2C_2=2\Rightarrow C_2=1\). Solución: \(y = \sin 2x\).
 
+## Taller 5: El amortiguador de una moto
+
+> **Qué vas a resolver:** una masa de 100 kg sobre un resorte de 10 000 N/m. Pruebas tres amortiguadores y ves los tres casos del capítulo en la misma gráfica.
+
+### Paso 1. La ecuación
+
+\(100y''+by'+10\,000y = 0\), dividida entre 100: \(y''+\frac{b}{100}y'+100y = 0\). Se suelta a 5 cm, quieta: \(y(0)=5\), \(y'(0)=0\).
+
+### Paso 2. El caso límite
+
+Raíz doble cuando \(\left(\frac{b}{100}\right)^2 = 4\cdot100\), es decir \(\frac{b}{100} = 20\): \(b = 2000\).
+
+### Paso 3. Los tres casos resueltos
+
+**\(b = 2000\) (crítico).** \(r = -10\) doble: \(y = (C_1+C_2t)e^{-10t}\). De \(y(0)=5\): \(C_1=5\). De \(y'(0) = C_2-10C_1 = 0\): \(C_2=50\).
+
+\[
+y = (5+50t)\,e^{-10t}
+\]
+
+**\(b = 400\) (poco freno).** \(r^2+4r+100=0\): \(r = -2\pm9{,}798j\). Con \(y(0)=5\): \(A=5\). De \(y'(0) = -2A+9{,}798B = 0\): \(B = 1{,}021\).
+
+\[
+y = e^{-2t}(5\cos9{,}798t + 1{,}021\operatorname{sen}9{,}798t)
+\]
+
+**\(b = 5000\) (mucho freno).** \(r^2+50r+100=0\): \(r = -2{,}087\) y \(-47{,}91\). Con \(C_1+C_2=5\) y \(2{,}087C_1+47{,}91C_2=0\): \(C_1 = 5{,}228\) y \(C_2 = -0{,}228\).
+
+### Paso 4. Compruébalo
+
+`taller5.py`
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 2, 2001)
+formulas = {
+    400: np.exp(-2 * t) * (5 * np.cos(np.sqrt(96) * t) + 10 / np.sqrt(96) * np.sin(np.sqrt(96) * t)),
+    2000: (5 + 50 * t) * np.exp(-10 * t),
+    5000: 5.2277 * np.exp(-2.0871 * t) - 0.2277 * np.exp(-47.9129 * t),
+}
+for b, y in formulas.items():
+    num = solve_ivp(lambda s, v: [v[1], -b / 100 * v[1] - 100 * v[0]], (0, 2), [5, 0], t_eval=t, rtol=1e-9, atol=1e-11).y[0]
+    calma = t[np.where(abs(y) > 0.25)[0][-1]]
+    print(f"b = {b}: diferencia con la simulación = {abs(num - y).max():.0e} cm   queda bajo 0,25 cm desde {calma:.2f} s")
+    plt.plot(t, y, label=f"b = {b}")
+plt.xlabel("tiempo (s)")
+plt.ylabel("altura (cm)")
+plt.legend()
+plt.savefig("m5-moto.png")
+```
+
+```bash
+python3 taller5.py
+```
+
+```salida
+b = 400: diferencia con la simulación = 2e-09 cm   queda bajo 0,25 cm desde 1.37 s
+b = 2000: diferencia con la simulación = 3e-10 cm   queda bajo 0,25 cm desde 0.47 s
+b = 5000: diferencia con la simulación = 1e-05 cm   queda bajo 0,25 cm desde 1.46 s
+```
+
+![Con poco freno rebota, con mucho freno tarda en volver y con el crítico vuelve antes sin rebotar](./figures/m5-moto.png)
+
+Más freno no es mejor: con 5000 la moto **tarda más** en volver que con 2000.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(C_2 = 0\) en el caso doble | Tomaste \(y'(0) = C_2\) | Es \(y'(0) = C_2 - 10C_1\), por la regla del producto. |
+| \(r = -2\pm96j\) | Olvidaste la raíz | \(\sqrt{100-4} = 9{,}798\). |
+| \(b = 200\) como crítico | No volviste a multiplicar por la masa | \(\frac{b}{100} = 20\), entonces \(b = 2000\). |
+
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), sección 4.3, resolviendo ecuaciones homogéneas en los tres casos y los problemas con valores iniciales. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).

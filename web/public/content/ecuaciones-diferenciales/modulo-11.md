@@ -129,6 +129,89 @@ paso: Redondeado a 4 decimales es \(1{,}1052\), que coincide con RK4.
 
 Para el mismo problema y el mismo paso, Euler da \(1{,}1\), Euler mejorado \(1{,}105\) y RK4 \(1{,}105171\): cada método añade precisión a costa de más cálculo por paso. RK4 acierta seis decimales donde Euler acierta uno.
 
+## Taller 11: Tres métodos, el mismo problema
+
+> **Qué vas a resolver:** \(y' = -2y+t\), \(y(0)=1\), un paso a mano con cada método, y una medición de cuánto mejora cada uno al achicar el paso.
+
+### Paso 1. La solución exacta, para comparar
+
+Por factor integrante: \(y = \frac t2-\frac14+\frac54e^{-2t}\). En \(t=0{,}2\): \(0{,}1-0{,}25+0{,}83790 = 0{,}68790\).
+
+### Paso 2. Un paso con \(h=0{,}2\)
+
+**Euler.** \(k_1 = -2(1)+0 = -2\). \(y = 1+0{,}2(-2) = 0{,}6\).
+
+**Euler mejorado.** \(k_2 = -2(0{,}6)+0{,}2 = -1\). Promedio: \(-1{,}5\). \(y = 1-0{,}3 = 0{,}7\).
+
+**RK4.**
+
+- \(k_1 = -2\)
+- \(k_2\) a medio paso: \(y = 1-0{,}2 = 0{,}8\); \(-1{,}6+0{,}1 = -1{,}5\)
+- \(k_3\) otra vez a medio paso: \(y = 1-0{,}15 = 0{,}85\); \(-1{,}7+0{,}1 = -1{,}6\)
+- \(k_4\) al final: \(y = 1-0{,}32 = 0{,}68\); \(-1{,}36+0{,}2 = -1{,}16\)
+- \(y = 1+\frac{0{,}2}{6}(-2-3-3{,}2-1{,}16) = 1-0{,}312 = 0{,}688\)
+
+### Paso 3. Compruébalo
+
+`taller11.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda t, y: -2 * y + t
+exacta = lambda t: t / 2 - 0.25 + 1.25 * np.exp(-2 * t)
+
+def euler(t, y, h):
+    return y + h * f(t, y)
+def mejorado(t, y, h):
+    k1 = f(t, y)
+    return y + h / 2 * (k1 + f(t + h, y + h * k1))
+def rk4(t, y, h):
+    k1 = f(t, y)
+    k2 = f(t + h / 2, y + h / 2 * k1)
+    k3 = f(t + h / 2, y + h / 2 * k2)
+    k4 = f(t + h, y + h * k3)
+    return y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+
+pasos = [0.2, 0.1, 0.05, 0.025]
+for nombre, metodo in (("Euler", euler), ("mejorado", mejorado), ("RK4", rk4)):
+    errores = []
+    for h in pasos:
+        y = 1.0
+        for k in range(round(2 / h)):
+            y = metodo(k * h, y, h)
+        errores.append(abs(y - exacta(2)))
+    print(f"{nombre:>8}: un paso = {metodo(0, 1.0, 0.2):.5f}   error en t=2: " + "  ".join(f"{e:.1e}" for e in errores) + f"   al partir h: ÷{errores[2] / errores[3]:.0f}")
+    plt.loglog(pasos, errores, "o-", label=nombre)
+plt.xlabel("tamaño del paso h")
+plt.ylabel("error")
+plt.legend()
+plt.savefig("m11-errores.png")
+```
+
+```bash
+python3 taller11.py
+```
+
+```salida
+   Euler: un paso = 0.60000   error en t=2: 1.5e-02  8.5e-03  4.4e-03  2.3e-03   al partir h: ÷2
+mejorado: un paso = 0.70000   error en t=2: 3.5e-03  7.2e-04  1.7e-04  4.0e-05   al partir h: ÷4
+     RK4: un paso = 0.68800   error en t=2: 2.7e-05  1.4e-06  8.3e-08  5.0e-09   al partir h: ÷17
+```
+
+![Al achicar el paso, el error de RK4 baja mucho más rápido que el de Euler](./figures/m11-errores.png)
+
+La última columna es la clave. Al partir \(h\) por la mitad, el error de Euler se divide entre 2, el del mejorado entre 4 y el de RK4 entre cerca de 16. Por eso RK4 gana aunque cada paso cueste cuatro cuentas.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(k_2 = -1{,}5\) en Euler mejorado | Usaste medio paso | \(k_2\) se evalúa al **final** del paso, con \(y=0{,}6\). |
+| RK4 da 0,69 | Sumaste sin los pesos 1-2-2-1 | Divide entre 6 después de aplicar los pesos. |
+| Los valores oscilan y crecen | \(h\) demasiado grande | Aquí Euler se vuelve inestable con \(h>1\): achica el paso. |
+
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), capítulo 9: avanzar varios pasos con Euler, Euler mejorado y RK4, y comparar con la solución exacta para medir el error. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).

@@ -134,6 +134,74 @@ paso: Ese es el desarrollo de \(\cos x\).
 
 La solución de \(y'=2xy\) con \(y(0)=1\) es \(e^{x^2}\): su serie \(1+x^2+\tfrac{x^4}{2}+\dots\) tiene solo potencias pares, como corresponde a una función par.
 
+## Taller 10: Una ecuación sin fórmula, resuelta con una serie
+
+> **Qué vas a resolver:** la ecuación de Airy, \(y''= x\,y\), que aparece en óptica y en mecánica cuántica. Ninguna combinación de senos y exponenciales la resuelve; una serie sí.
+
+### Paso 1. Proponer y derivar
+
+\(y = \sum a_nx^n\), entonces \(y'' = \sum_{n\ge2}n(n-1)a_nx^{n-2}\) y \(x\,y = \sum a_nx^{n+1}\).
+
+### Paso 2. Igualar la misma potencia
+
+El coeficiente de \(x^k\) a la izquierda es \((k+2)(k+1)a_{k+2}\). A la derecha es \(a_{k-1}\).
+
+- Con \(k=0\) no hay nada a la derecha: \(2a_2=0\), así que \(a_2=0\).
+- Con \(k\ge1\): \(a_{k+2} = \frac{a_{k-1}}{(k+2)(k+1)}\). La regla **salta de tres en tres**.
+
+### Paso 3. Los primeros términos
+
+Con \(y(0)=1\), \(y'(0)=0\): \(a_0=1\), \(a_1=0\).
+
+- \(a_3 = \frac{1}{3\cdot2} = \frac16\)
+- \(a_6 = \frac{a_3}{6\cdot5} = \frac1{180}\)
+- \(a_9 = \frac{a_6}{9\cdot8} = \frac1{12\,960}\)
+
+\[
+y \approx 1+\frac{x^3}{6}+\frac{x^6}{180}+\frac{x^9}{12\,960}
+\]
+
+En \(x=1\): \(1+0{,}16667+0{,}00556+0{,}00008 = 1{,}17230\).
+
+### Paso 4. Compruébalo
+
+`taller10.py`
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+
+def serie(x, terminos):
+    a = {0: 1.0}
+    for n in range(3, 3 * terminos, 3):
+        a[n] = a[n - 3] / (n * (n - 1))
+    return sum(c * x**n for n, c in a.items())
+
+for x in (1.0, 2.0, 4.0):
+    real = solve_ivp(lambda s, v: [v[1], s * v[0]], (0, x), [1, 0], rtol=1e-11, atol=1e-12).y[0, -1]
+    print(f"x = {x}: real = {real:.5f}   " + "   ".join(f"{m} términos: {serie(x, m):.5f}" for m in (2, 4, 10)))
+```
+
+```bash
+python3 taller10.py
+```
+
+```salida
+x = 1.0: real = 1.17230   2 términos: 1.16667   4 términos: 1.17230   10 términos: 1.17230
+x = 2.0: real = 2.73088   2 términos: 2.33333   4 términos: 2.72840   10 términos: 2.73088
+x = 4.0: real = 68.17782   2 términos: 11.66667   4 términos: 54.64938   10 términos: 68.17775
+```
+
+Cerca de 0 bastan pocos términos. Al alejarte hacen falta más: con \(x=4\), cuatro términos se quedan muy cortos y diez aciertan.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(a_2 = \frac12\) | Pusiste el \(a_0\) a la derecha de \(x^0\) | \(x\,y\) empieza en \(x^1\): no hay término constante. |
+| Regla que salta de dos en dos | No subiste el exponente al multiplicar por \(x\) | \(x\cdot x^n = x^{n+1}\). |
+| Los valores se disparan lejos de 0 | Cortaste la serie muy pronto | Agrega términos hasta que el último no cambie el resultado. |
+
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), capítulo 6: proponer series, hallar la relación de recurrencia y reconocer la función resultante, en puntos ordinarios. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).

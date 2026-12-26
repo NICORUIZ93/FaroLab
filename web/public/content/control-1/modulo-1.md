@@ -23,6 +23,19 @@ flowchart LR
   TF --> PZ["Polos y ceros"]
 ```
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Una función de transferencia es una **receta**: dice cómo convierte un sistema lo que entra en lo que sale. No depende de qué le metas ni de cómo estaba antes, igual que la receta de un pan no cambia según quién lo compre.
+
+| Símbolo | Qué es |
+|---|---|
+| \(u, U(s)\) | Entrada, en el tiempo y en \(s\) |
+| \(y, Y(s)\) | Salida |
+| \(G(s) = Y/U\) | La receta del sistema |
+| Polo | Valor de \(s\) que hace cero el denominador; decide la forma de la respuesta |
+| Cero | Valor de \(s\) que hace cero el numerador |
+| \(G(0)\) | Ganancia en reposo: a cuánto llega por cada unidad de entrada |
+
 ### Tema 1: Qué es la función de transferencia
 
 **De la ecuación diferencial a \(G(s)\).** Un sistema lineal e invariante en el tiempo (LTI) se describe por una ecuación diferencial con coeficientes constantes:
@@ -175,7 +188,6 @@ Un sistema tiene \(G(s)=\frac{10}{s^2+3s+2}\). Halla la respuesta al escalón un
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Respuesta al escalón unitario \(Y(s)=G(s)\frac{1}{s}\), expansión en fracciones parciales mediante el método de residuos (Heaviside) y Teorema del Valor Final.
-- **Mapa de la pregunta — TE DAN:** Un sistema tiene \(G(s)=\frac{10}{s^2+3s+2}\). Halla la respuesta al escalón unitario y su valor final.
 - **Mapa de la pregunta — TE PIDEN:** La respuesta temporal \(y(t)\) y \(y(\infty)\).
 \[
 \begin{aligned}
@@ -192,6 +204,78 @@ y(\infty) &= 5 \quad (\text{coincide con }G(0)=10/2=5)
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 2; Nise, *Sistemas de control moderno*, Cap. 2.
+
+## Taller 1: Leer una respuesta antes de calcularla
+
+> **Qué vas a resolver:** para \(\ddot y + 6\dot y + 8y = 16u\) predices con solo mirar los polos cómo será la respuesta al escalón; después la calculas y la compruebas.
+
+### Paso 1. La receta
+
+Cada derivada es un \(s\): \((s^2+6s+8)Y = 16U\), así que \(G(s) = \frac{16}{(s+2)(s+4)}\).
+
+### Paso 2. Predecir sin resolver
+
+- Polos −2 y −4: reales y negativos. **Sube sin oscilar** y se estabiliza.
+- \(G(0) = \frac{16}{8} = 2\). Con escalón 1, **llega a 2**.
+- El polo más lento es −2: se estabiliza en unos \(\frac42 = 2\) segundos.
+
+### Paso 3. Calcular
+
+\(Y = \frac{16}{s(s+2)(s+4)} = \frac{A}{s}+\frac{B}{s+2}+\frac{C}{s+4}\). Tapando cada factor:
+
+- \(A = \frac{16}{(2)(4)} = 2\)
+- \(B = \frac{16}{(-2)(2)} = -4\)
+- \(C = \frac{16}{(-4)(-2)} = 2\)
+
+\(y(t) = 2 - 4e^{-2t} + 2e^{-4t}\). En \(t=0\): \(2-4+2 = 0\). Al final: 2. Coincide con la predicción.
+
+### Paso 4. Compruébalo
+
+`taller1.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+G = lti([16], [1, 6, 8])
+t = np.linspace(0, 4, 401)
+_, y = step(G, T=t)
+a_mano = 2 - 4 * np.exp(-2 * t) + 2 * np.exp(-4 * t)
+print("polos:", G.poles.real, "  valor final:", round(y[-1], 3))
+print("mayor diferencia con la cuenta a mano:", f"{abs(y - a_mano).max():.0e}")
+fuera = np.where(abs(y - 2) > 0.04)[0][-1]
+print(f"se queda dentro del 2 % desde t = {t[fuera + 1]:.2f} s")
+
+plt.plot(t, y, label="respuesta")
+plt.plot(t, 2 - 4 * np.exp(-2 * t), "--", label="solo el polo lento")
+plt.ylim(-1, 2.4)
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m1-respuesta.png")
+```
+
+```bash
+python3 taller1.py
+```
+
+```salida
+polos: [-4. -2.]   valor final: 1.999
+mayor diferencia con la cuenta a mano: 2e-15
+se queda dentro del 2 % desde t = 2.31 s
+```
+
+![La respuesta real y la que solo usa el polo lento se juntan después de un segundo](./figures/m1-respuesta.png)
+
+La línea punteada usa solo el polo de −2. Pasado un segundo es casi la respuesta completa: el polo rápido ya no cuenta. Volverás a esa idea en el módulo 9.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| Valor final 16 | Leíste el numerador | Evalúa en \(s=0\): \(16/8 = 2\). |
+| \(e^{+2t}\) | Polo en +2 | \(s+2=0\) da \(s=-2\). |
+| \(B = 4\) | Signo de \(-2\) perdido al tapar | Se sustituye \(s=-2\) en **todos** los factores que quedan. |
 
 ## Autoevaluación interactiva
 

@@ -117,6 +117,88 @@ paso: **Comparar.** \(1 \ne 2\): **no es exacta**. (Sí es separable: \(\dfrac{d
 
 Antes de intentar reconstruir \(F\), siempre aplica primero la prueba \(M_y = N_x\). Si falla, no pierdas tiempo integrando: revisa si la ecuación es separable o lineal.
 
+## Taller 4: Arreglar una ecuación que no es exacta
+
+> **Qué vas a resolver:** \((3xy + y^2)\,dx + (x^2+xy)\,dy = 0\) con \(y(1) = 1\). No pasa la prueba, pero multiplicándola por algo sí. Después compruebas que la solución vive sobre una curva de nivel.
+
+### Paso 1. La prueba
+
+\(M_y = 3x+2y\) y \(N_x = 2x+y\). No son iguales.
+
+### Paso 2. Buscar el multiplicador
+
+Si \(\frac{M_y-N_x}{N}\) depende solo de \(x\), el factor es \(\mu = e^{\int(\cdot)dx}\):
+
+\[
+\frac{(3x+2y)-(2x+y)}{x^2+xy} = \frac{x+y}{x(x+y)} = \frac1x \;\Rightarrow\; \mu = e^{\ln x} = x
+\]
+
+### Paso 3. Ahora sí es exacta
+
+Multiplicada por \(x\): \(M = 3x^2y+xy^2\) y \(N = x^3+x^2y\). Prueba: \(M_y = 3x^2+2xy\) y \(N_x = 3x^2+2xy\). Iguales.
+
+### Paso 4. La función potencial
+
+- Integra \(M\) en \(x\): \(F = x^3y + \frac{x^2y^2}{2} + g(y)\).
+- Deriva en \(y\): \(F_y = x^3+x^2y+g'(y)\). Debe ser \(N\), entonces \(g' = 0\).
+- Con \(y(1)=1\): \(C = 1+\frac12 = \frac32\).
+
+\[
+x^3y + \tfrac12x^2y^2 = \tfrac32
+\]
+
+### Paso 5. Compruébalo
+
+`taller4.py`
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+
+F = lambda x, y: x**3 * y + x**2 * y**2 / 2
+dy = lambda x, y: -(3 * x * y + y**2) / (x**2 + x * y)
+x = np.linspace(1, 3, 5)
+y = solve_ivp(dy, (1, 3), [1.0], t_eval=x, rtol=1e-10).y[0]
+for a, b in zip(x, y):
+    print(f"x = {a:.1f}   y = {b:.4f}   F(x, y) = {F(a, b):.6f}")
+
+X, Y = np.meshgrid(np.linspace(0.6, 3, 300), np.linspace(0, 2, 300))
+niveles = plt.contour(X, Y, F(X, Y), levels=[0.5, 1.5, 4, 8, 14], colors="#94a3b8", linewidths=1)
+plt.clabel(niveles)
+fina = np.linspace(1, 3, 200)
+sol = solve_ivp(dy, (1, 3), [1.0], t_eval=fina, rtol=1e-10).y[0]
+plt.plot(fina, sol, lw=3, label="solución con y(1) = 1")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.legend()
+plt.savefig("m4-niveles.png")
+```
+
+```bash
+python3 taller4.py
+```
+
+```salida
+x = 1.0   y = 1.0000   F(x, y) = 1.500000
+x = 1.5   y = 0.3930   F(x, y) = 1.499999
+x = 2.0   y = 0.1794   F(x, y) = 1.499998
+x = 2.5   y = 0.0942   F(x, y) = 1.500000
+x = 3.0   y = 0.0551   F(x, y) = 1.500000
+```
+
+![La solución recorre la curva de nivel de valor 1,5](./figures/m4-niveles.png)
+
+\(F\) no cambia a lo largo de la solución. Es como caminar por una montaña sin subir ni bajar: la solución **es** una curva de nivel.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| El cociente tiene \(y\) | Prueba el otro camino | \(\frac{N_x-M_y}{M}\), si depende solo de \(y\), da \(\mu(y)\). |
+| \(g(y)\) depende de \(x\) | La ecuación no era exacta | Repite la prueba después de multiplicar. |
+| \(C = 2\) | Olvidaste el \(\frac12\) | \(F(1,1) = 1+\frac12\). |
+
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), sección 2.4, los ejercicios de verificación de exactitud y de solución por función potencial. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).

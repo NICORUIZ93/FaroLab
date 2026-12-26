@@ -23,6 +23,17 @@ flowchart LR
   ZONA["Zona de diseno: zeta y wn objetivo"] --> LHP
 ```
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+El plano \(s\) es un mapa. Cada punto es un comportamiento: más a la izquierda, más rápido se calma; más arriba, más rápido oscila. Diseñar es escoger una **zona** del mapa donde el comportamiento sea aceptable, y después llevar los polos hasta allí.
+
+| En el mapa | Significa |
+|---|---|
+| Distancia al eje vertical, \(\lvert\sigma\rvert\) | Rapidez para calmarse |
+| Altura, \(\omega_d\) | Rapidez de la oscilación |
+| Distancia al centro, \(\omega_n\) | Rapidez general |
+| Ángulo con el eje real, \(\theta\) | Cuánto rebota: \(\cos\theta=\zeta\) |
+
 ### Tema 1: Geometría de un polo en el plano s
 
 **La ecuación de segundo orden.** Un sistema subamortiguado tiene la forma estándar:
@@ -216,7 +227,6 @@ Un sistema tiene \(G(s)=\frac{K}{s(s+2)}\). Para \(K=8\), halla los polos, clasi
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Ecuación característica \(1+G(s)=0\) en lazo cerrado unitario, cálculo de polos y parámetros \(\omega_n, \zeta, M_p, t_s\).
-- **Mapa de la pregunta — TE DAN:** Un sistema tiene \(G(s)=\frac{K}{s(s+2)}\). Para \(K=8\), halla los polos, clasifica la estabilidad y calcula \(M_p\) y \(t_s\).
 - **Mapa de la pregunta — TE PIDEN:** Los polos en lazo cerrado, la clasificación de estabilidad, \(M_p\) y \(t_s\).
 \[
 \begin{aligned}
@@ -233,6 +243,75 @@ Polos con parte real \(-1<0\): estable, pero con sobrepico alto (30.5%).
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 4.
+
+## Taller 12: Dibujar la zona permitida y buscar dentro
+
+> **Qué vas a resolver:** un ascensor debe pasarse menos del 5 %, calmarse en menos de 2 s y no moverse con brusquedad (\(\omega_n\le6\)). Dibujas la zona y revisas tres candidatos.
+
+### Paso 1. Traducir
+
+- \(M_p\le5\ \%\): \(\zeta = \frac{2.996}{\sqrt{9.870+8.974}} = 0.690\). Ángulo máximo: \(\arccos0.690 = 46.4^\circ\).
+- \(t_s\le2\): \(\lvert\sigma\rvert\ge\frac42 = 2\).
+- \(\omega_n\le6\): dentro de un círculo de radio 6.
+
+### Paso 2. Revisar candidatos
+
+| Polos | \(\lvert\sigma\rvert\) | \(\omega_n\) | \(\zeta\) | ¿Sirve? |
+|---|---|---|---|---|
+| \(-3\pm2j\) | 3 | 3.61 | 0.832 | Sí |
+| \(-3\pm4j\) | 3 | 5 | 0.6 | No: rebota de más |
+| \(-1.5\pm j\) | 1.5 | 1.80 | 0.832 | No: lento |
+
+### Paso 3. Compruébalo
+
+`taller12.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+z = 2.996 / np.hypot(np.pi, 2.996)
+fig, (mapa, resp) = plt.subplots(1, 2, figsize=(9, 3.8))
+x, y = np.meshgrid(np.linspace(-7, 0.5, 400), np.linspace(-6, 6, 400))
+wn = np.hypot(x, y)
+mapa.contourf(x, y, (x <= -2) & (wn <= 6) & (-x >= z * wn), levels=[0.5, 1.5], colors=["#bbf7d0"])
+
+t = np.linspace(0, 4, 4001)
+for s, w in ((-3, 2), (-3, 4), (-1.5, 1)):
+    n = np.hypot(s, w)
+    sal = step(lti([n**2], [1, -2 * s, n**2]), T=t)[1]
+    ts = t[np.where(abs(sal - 1) > 0.02)[0][-1] + 1]
+    Mp = 100 * (sal.max() - 1)
+    print(f"{s} ± {w}j: sobrepico = {Mp:.1f} %   establecimiento = {ts:.2f} s  ->", "sirve" if Mp <= 5 and ts <= 2 and n <= 6 else "no sirve")
+    p, = mapa.plot([s, s], [w, -w], "x", ms=9, mew=3)
+    resp.plot(t, sal, color=p.get_color(), label=f"{s} ± {w}j")
+mapa.axvline(0, color="k", lw=1)
+mapa.set_title("zona permitida (verde)")
+resp.set_xlabel("tiempo (s)")
+resp.legend()
+plt.savefig("m12-zona.png")
+```
+
+```bash
+python3 taller12.py
+```
+
+```salida
+-3 ± 2j: sobrepico = 0.9 %   establecimiento = 1.12 s  -> sirve
+-3 ± 4j: sobrepico = 9.5 %   establecimiento = 1.19 s  -> no sirve
+-1.5 ± 1j: sobrepico = 0.9 %   establecimiento = 2.23 s  -> no sirve
+```
+
+![A la izquierda, la zona verde y los tres pares de polos; a la derecha, sus respuestas](./figures/m12-zona.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\sigma\le-8\) | Multiplicaste 4 por 2 | \(\lvert\sigma\rvert = \frac{4}{t_s} = \frac42\). |
+| Zona a la derecha del círculo | Tomaste \(\omega_n\ge6\) | «No más de 6» es **dentro** del círculo. |
+| Ángulo de 43.6° | Usaste arcoseno | \(\cos\theta=\zeta\): es arcocoseno. |
 
 ## Autoevaluación interactiva
 

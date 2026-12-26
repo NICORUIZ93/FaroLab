@@ -9,6 +9,17 @@
 - Justificar por qué el voltaje de un capacitor es continuo y por qué en DC estable es un circuito abierto.
 - Combinar capacitores en serie y en paralelo.
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Un capacitor es como un balde para carga eléctrica. La tensión es el nivel del agua. Para que el nivel suba, tiene que entrar agua, y no puede subir de golpe. De ahí salen las dos reglas que más se usan: **si el nivel no cambia, no pasa corriente**, y **la tensión no salta**.
+
+| Símbolo | Qué es | Unidad |
+|---|---|---|
+| \(q\) | Carga guardada | C (coulomb) |
+| \(C\) | Cuánta carga cabe por cada voltio | F (faradio) |
+| \(\frac{dv}{dt}\) | Qué tan rápido cambia la tensión | V/s |
+| \(w\) | Energía guardada: \(\frac12Cv^2\) | J |
+
 ### Tema 1: De dónde sale C = εA/d e i = C dv/dt · Aplicación · 35 min
 
 #### Problema de apertura
@@ -47,6 +58,75 @@ w_C(t) &= \int_{-\infty}^t v(\tau)\,C\frac{dv(\tau)}{d\tau}\,d\tau = C \int_0^{v
 
 - **En paralelo** comparten voltaje \(v\): \(i = \sum C_k \frac{dv}{dt} \implies \boxed{\,C_{\text{eq}} = C_1 + C_2 + \dots\,}\) (suman, al revés que resistencias).
 - **En serie** comparten corriente \(i\): \(v = \sum \frac{1}{C_k}\int i\,dt \implies \boxed{\,\frac{1}{C_{\text{eq}}} = \frac{1}{C_1} + \frac{1}{C_2} + \dots\,}\).
+
+## Taller 2: Que no se reinicie cuando parpadea la luz
+
+> **Qué vas a resolver:** una placa consume 80 mA a 5 V y se reinicia si baja de 4.5 V. ¿Qué capacitor la mantiene viva durante un corte de 20 ms?
+
+### Paso 1. La cuenta
+
+La corriente es constante, así que la tensión baja en línea recta: \(I = C\frac{\Delta V}{\Delta t}\).
+
+\[
+C = \frac{I\,\Delta t}{\Delta V} = \frac{0.08\cdot0.02}{0.5} = 3.2\ \text{mF} = 3200\ \mu\text{F}
+\]
+
+Se usa 4700 µF. La caída queda en \(\frac{0.08\cdot0.02}{0.0047} = 0.34\) V.
+
+### Paso 2. La energía
+
+Guarda \(\frac12\cdot0.0047\cdot25 = 58.8\) mJ, pero solo puede usar la parte entre 5 y 4.5 V: \(\frac12\cdot0.0047(25-20.25) = 11.2\) mJ. El 81 % se queda adentro. Por eso los equipos buenos ponen el capacitor **antes** del regulador, donde puede bajar mucho más.
+
+### Paso 3. El lado malo
+
+Al conectar, el balde está vacío y el capacitor parece un corto. Con 0.5 Ω de cables: \(\frac{5}{0.5} = 10\) A por un instante.
+
+### Paso 4. Compruébalo
+
+`taller2.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+I, dt = 0.08, 1e-5
+t = np.arange(0, 0.06, dt)
+for C in (1000e-6, 4700e-6):
+    v, vs = 5.0, []
+    for s in t:
+        if 0.01 <= s < 0.03:
+            v -= I / C * dt                        # corte: el capacitor alimenta la placa
+        else:
+            v += min((5 - v) / 0.5, 2.0) / C * dt  # vuelve la fuente (máximo 2 A)
+        v = max(v, 0)
+        vs.append(v)
+    print(f"{C * 1e6:.0f} µF: baja hasta {min(vs):.2f} V ->", "sigue viva" if min(vs) > 4.5 else "se reinicia")
+    plt.plot(t * 1000, vs, label=f"{C * 1e6:.0f} µF")
+plt.axhline(4.5, color="gray", ls=":", label="límite de reinicio")
+plt.xlabel("tiempo (ms)")
+plt.ylabel("tensión (V)")
+plt.legend()
+plt.savefig("m2-corte.png")
+```
+
+```bash
+python3 taller2.py
+```
+
+```salida
+1000 µF: baja hasta 3.40 V -> se reinicia
+4700 µF: baja hasta 4.66 V -> sigue viva
+```
+
+![Con 1000 µF la tensión cae por debajo del límite; con 4700 µF se queda por encima](./figures/m2-corte.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| 320 µF | Usaste \(\Delta V = 5\) | Solo puede bajar 0.5 V antes de reiniciarse. |
+| Corriente con tensión fija | Usaste \(i=\frac{v}{C}\) | \(i=C\frac{dv}{dt}\): importa el cambio, no el valor. |
+| La placa se reinicia igual | Un electrolítico de 16 V viejo pierde capacidad | Mídelo, y elige uno con margen del doble. |
 
 ### Tema 4: Ejercicios propuestos · Aplicación · 60 min
 
@@ -141,7 +221,6 @@ Dos capacitores descargados \(C_1 = 3\,\mu\text{F}\) y \(C_2 = 6\,\mu\text{F}\) 
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** En capacitores en serie inicialmente descargados circula la misma corriente \(i(t)\), por lo que acumulan la misma carga \(q = C_{\text{eq}} V\) y el voltaje se reparte inversamente a la capacitancia (\(V_k = q/C_k\)).
-- **Mapa de la pregunta — TE DAN:** Dos capacitores descargados \(C_1 = 3\,\mu\text{F}\) y \(C_2 = 6\,\mu\text{F}\) en serie se conectan a \(18\,\text{V}\). Halla el voltaje final en cada uno.
 En serie comparten la misma carga \(q = C_{\text{eq}} V = (2\,\mu\text{F})(18\,\text{V}) = 36\,\mu\text{C}\). Luego \(V_1 = 36/3 = \mathbf{12\,\text{V}}\) y \(V_2 = 36/6 = \mathbf{6\,\text{V}}\).
 - **Comprobación:** Verifica LKV (\(V_1 + V_2 = 12 + 6 = 18\,\text{V}\)) y que el capacitor más pequeño soporte la mayor fracción del voltaje.
 
@@ -156,7 +235,6 @@ Si \(v_C(t) = 10\operatorname{sen}(100t)\,\text{V}\) en \(C = 50\,\mu\text{F}\),
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Si \(v_C(t) = 10\operatorname{sen}(100t)\,\text{V}\) en \(C = 50\,\mu\text{F}\), halla \(i_C(t)\) y \(p_C(t)\).
 \(i_C(t) = C v_C'(t) = 50\times 10^{-6} \cdot 1000\cos(100t) = \mathbf{50\cos(100t)\,\text{mA}}\).
 \(p_C(t) = 0.5\operatorname{sen}(100t)\cos(100t) = \mathbf{0.25\operatorname{sen}(200t)\,\text{W}}\) (potencia media cero).
 

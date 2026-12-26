@@ -24,6 +24,17 @@ flowchart TD
   Q -->|Si| INE["Inestable: n cambios = n polos en RHP"]
 ```
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Para saber si un sistema es estable basta saber si algún polo está a la derecha. Con grado 2 usas la fórmula cuadrática. Con grado 4 o con una ganancia desconocida, no hay fórmula cómoda. Routh es una tabla de sumas y productos que responde **cuántos** polos hay a la derecha, sin decir dónde están.
+
+| Símbolo | Qué es |
+|---|---|
+| \(a_n,\dots,a_0\) | Coeficientes del denominador del lazo cerrado |
+| Primera columna | La única que se mira al final |
+| Cambio de signo | Cada uno es un polo inestable |
+| \(\varepsilon\) | Un número positivo diminuto, para cuando sale un cero |
+
 ### Tema 1: Estabilidad BIBO y polos
 
 Un sistema es **BIBO estable** si toda entrada acotada produce una salida acotada. Para un sistema LTI con función de transferencia propia, eso equivale a que todos los polos estén en el semiplano izquierdo:
@@ -209,7 +220,6 @@ Un lazo tiene \(G(s)=\dfrac{K(s+1)}{s(s+2)(s+3)}\). Halla el rango de \(K\) para
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Ecuación característica en lazo cerrado \(1+G(s)=0\) y criterio de Routh-Hurwitz sobre el polinomio resultante.
-- **Mapa de la pregunta — TE DAN:** Un lazo tiene \(G(s)=\dfrac{K(s+1)}{s(s+2)(s+3)}\). Halla el rango de \(K\) para estabilidad.
 - **Mapa de la pregunta — TE PIDEN:** El rango de \(K\) que mantiene todas las raíces en el semiplano izquierdo.
 \[
 \begin{aligned}
@@ -242,7 +252,6 @@ Condiciones: \(K>0\) y \(30+4K>0\). El segundo se cumple para todo \(K>0\). Rang
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Criterio de Routh-Hurwitz para un polinomio de cuarto grado: el número de cambios de signo en la primera columna es igual al número de raíces en el semiplano derecho.
-- **Mapa de la pregunta — TE DAN:** ¿Puede ser estable \(s^4+2s^3+3s^2+4s+5\)? Usa Routh.
 - **Mapa de la pregunta — TE PIDEN:** Determinar si es estable y cuántas raíces hay en el semiplano derecho.
 \[
 \begin{aligned}
@@ -260,6 +269,85 @@ La primera columna cambia de signo dos veces (\(1,2,1,-6,5\)): dos raíces en el
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 6.
+
+## Taller 11: Hasta dónde puedes girar la perilla
+
+> **Qué vas a resolver:** el rango de ganancia de \(G(s) = \frac{K}{s(s+2)(s+5)}\), a qué frecuencia oscila en el límite y qué tan cerca conviene trabajar.
+
+### Paso 1. El polinomio
+
+\(s(s+2)(s+5) + K = s^3+7s^2+10s+K\).
+
+### Paso 2. La tabla
+
+| Fila | | | De dónde sale |
+|---|---|---|---|
+| \(s^3\) | 1 | 10 | Coeficientes |
+| \(s^2\) | 7 | \(K\) | Coeficientes |
+| \(s^1\) | \(\frac{70-K}{7}\) | 0 | \(\frac{7\cdot10-1\cdot K}{7}\) |
+| \(s^0\) | \(K\) | | Se baja |
+
+Todo positivo si \(0 < K < 70\).
+
+### Paso 3. En el límite
+
+Con \(K=70\) la fila \(s^1\) es cero. La fila de arriba da \(7s^2+70 = 0\), o sea \(s = \pm j\sqrt{10}\): oscila a 3.16 rad/s, una vuelta cada 1.99 s.
+
+### Paso 4. Un programa que hace la tabla
+
+`taller11.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+def routh(coef):
+    n = len(coef)
+    T = np.zeros((n, (n + 1) // 2))
+    T[0, : len(coef[0::2])], T[1, : len(coef[1::2])] = coef[0::2], coef[1::2]
+    for i in range(2, n):
+        if T[i - 1, 0] == 0:
+            T[i - 1, 0] = 1e-9                     # el truco del épsilon
+        for j in range(T.shape[1] - 1):
+            T[i, j] = (T[i - 1, 0] * T[i - 2, j + 1] - T[i - 2, 0] * T[i - 1, j + 1]) / T[i - 1, 0]
+    return T[:, 0]
+
+t = np.linspace(0, 12, 3000)
+for K in (15, 60, 80):
+    P = [1, 7, 10, K]
+    col = routh(P)
+    cambios = int(np.sum(np.diff(np.sign(col)) != 0))
+    derecha = int(np.sum(np.roots(P).real > 0))
+    print(f"K = {K}: primera columna = {np.round(col, 2)}   cambios = {cambios}   polos a la derecha = {derecha}")
+    plt.plot(t, step(lti([K], P), T=t)[1], label=f"K = {K}")
+plt.ylim(-2, 4)
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m11-ganancia.png")
+```
+
+```bash
+python3 taller11.py
+```
+
+```salida
+K = 15: primera columna = [ 1.    7.    7.86 15.  ]   cambios = 0   polos a la derecha = 0
+K = 60: primera columna = [ 1.    7.    1.43 60.  ]   cambios = 0   polos a la derecha = 0
+K = 80: primera columna = [ 1.    7.   -1.43 80.  ]   cambios = 2   polos a la derecha = 2
+```
+
+![Con 15 llega tranquilo, con 60 oscila mucho y con 80 la oscilación crece](./figures/m11-ganancia.png)
+
+Con \(K=60\) Routh dice «estable», y es verdad, pero tarda muchísimo en calmarse. Routh no mide calidad, solo si cae o no cae. Para la calidad hacen falta los módulos 12 y 16.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(K < 10\) | Restaste sin multiplicar por 7 | El producto cruzado es \(7\cdot10 - 1\cdot K\). |
+| Estable con \(K = -5\) | Miraste solo la fila \(s^1\) | La última fila pide \(K>0\). |
+| Un polo inestable de más | Contaste signos negativos | Se cuentan **cambios** de signo: + − + son dos. |
 
 ## Autoevaluación interactiva
 

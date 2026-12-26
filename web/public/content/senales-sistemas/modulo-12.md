@@ -7,6 +7,16 @@
 - **Deducir la fórmula de realimentación negativa** \(\frac{Y(s)}{R(s)} = \frac{G(s)}{1 + G(s)H(s)}\).
 - Entrar directamente a [Control 1 (Ogata), módulo 0](/curso/control-1/0) con agilidad total.
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Un carro con su suspensión, un motor y un circuito RLC parecen no tener nada en común. Escritos en \(s\) son **la misma ecuación con otros nombres**. Por eso Control 1 puede hablar de «la planta» sin decir qué es. Este módulo te enseña a pasar de un objeto físico a \(G(s)\), y a cerrar un lazo.
+
+| Mecánico | Eléctrico (RLC serie) | Qué hacen |
+|---|---|---|
+| Masa \(m\) | Bobina \(L\) | Se resisten a cambiar de velocidad (o de corriente) |
+| Fricción \(b\) | Resistencia \(R\) | Gastan energía |
+| Resorte \(k\) | \(1/C\) | Guardan energía y la devuelven |
+
 ### Tema 1: Sistemas mecánicos, motor DC y lazo cerrado deducido · Experto · 45 min
 
 #### Problema de apertura
@@ -46,7 +56,6 @@ Un sistema tiene \(m = 2\,\text{kg}, b = 6\,\text{N}\cdot\text{s/m}, k = 8\,\tex
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Un sistema tiene \(m = 2\,\text{kg}, b = 6\,\text{N}\cdot\text{s/m}, k = 8\,\text{N/m}\). Halla \(X(s)/F(s)\) y sus polos.
 - **Desarrollo paso a paso:** \(G(s) = \frac{1}{2s^2 + 6s + 8} = \frac{0.5}{s^2 + 3s + 4}\). Polos en \(s = \mathbf{-1.5 \pm j1.323}\).
 
 </details>
@@ -60,7 +69,6 @@ En el lazo cerrado de la figura, \(G(s) = \dfrac{10}{s(s+2)}\) y \(H(s) = 1\) (r
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** En el lazo cerrado de la figura, \(G(s) = \dfrac{10}{s(s+2)}\) y \(H(s) = 1\) (realimentación unitaria). Halla \(T(s) = Y(s)/R(s)\).
 - **Desarrollo paso a paso:** \[T(s) = \frac{\frac{10}{s(s+2)}}{1 + \frac{10}{s(s+2)}} = \mathbf{\frac{10}{s^2 + 2s + 10}}\]
 
 </details>
@@ -75,7 +83,6 @@ Un motor DC tiene \(V_a = I_a R_a + K_e\omega\) y par \(\tau = K_t I_a = J\dot{\
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué:** Acoplamiento electromecánico de un motor DC (fuerza contraelectromotriz \(K_e \omega\) y par \(K_t I_a\)) y Transformada de Laplace con condiciones iniciales nulas (\(\dot{\omega} \leftrightarrow s\Omega(s)\)).
-- **Mapa de la pregunta — TE DAN:** Un motor DC tiene \(V_a = I_a R_a + K_e\omega\) y par \(\tau = K_t I_a = J\dot{\omega} + b\omega\) (con \(L_a \approx 0\)). Despeja \(\Omega(s)/V_a(s)\).
 - **Desarrollo paso a paso:** Sustituyendo \(I_a = (V_a - K_e\omega)/R_a\): \((Js + b + \frac{K_t K_e}{R_a})\Omega(s) = \frac{K_t}{R_a}V_a(s) \implies \mathbf{\frac{\Omega(s)}{V_a(s)} = \frac{K_t}{R_a(Js + b) + K_t K_e}}\).
 - **Comprobación:** En régimen permanente (\(s = 0\)), si no hay fricción (\(b = 0\)), \(\frac{\omega}{V_a} = \frac{1}{K_e}\) (velocidad en vacío donde \(K_e \omega = V_a\)); además el polo \(s = -\frac{R_a b + K_t K_e}{R_a J} < 0\) garantiza estabilidad.
 
@@ -90,7 +97,6 @@ En la analogía fuerza-voltaje entre sistema mecánico y circuito RLC serie, ¿a
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** En la analogía fuerza-voltaje entre sistema mecánico y circuito RLC serie, ¿a qué elemento eléctrico equivalen la masa \(m\), la fricción \(b\) y el resorte \(k\)?
 - **Desarrollo paso a paso:** \(m \leftrightarrow L\) (inductor), \(b \leftrightarrow R\) (resistor), \(k \leftrightarrow 1/C\) (inverso de capacitancia).
 
 </details>
@@ -107,6 +113,81 @@ Predice el efecto sobre la salida si la ganancia del lazo abierto \(GH \gg 1\).
 
 #### Detecta el error
 Un compañero usó \(\frac{G}{1 - GH}\) para un sumador con realimentación negativa. Corrige el signo del denominador.
+
+## Taller 12: Del amortiguador al lazo cerrado
+
+> **Qué vas a resolver:** modelas una masa de 2 kg con resorte y fricción, encuentras el circuito que se comporta igual, y cierras el lazo para que llegue a donde quieres. Es el puente completo a Control 1.
+
+### Paso 1. Las fuerzas
+
+Sobre la masa actúan tu fuerza \(f\), el freno \(-b\dot x\) y el resorte \(-kx\). Newton: \(2\ddot x = f - 6\dot x - 8x\). En \(s\), con todo en reposo:
+
+\[
+G(s) = \frac{X}{F} = \frac{1}{2s^2+6s+8} = \frac{0{,}5}{s^2+3s+4}
+\]
+
+Comparando con \(s^2+2\zeta\omega_n s+\omega_n^2\): \(\omega_n = \sqrt4 = 2\) rad/s y \(\zeta = \frac{3}{2\cdot2} = 0{,}75\).
+
+### Paso 2. Su gemelo eléctrico
+
+Un RLC serie con \(L=2\), \(R=6\) y \(\frac1C=8\) (\(C = 0{,}125\) F) cumple \(2\ddot q+6\dot q+8q = v\). Es la misma ecuación con la carga \(q\) en el lugar de la posición.
+
+### Paso 3. Cerrar el lazo
+
+Mides la posición y empujas en proporción al error: \(f = K(r-x)\). La fórmula \(\frac{G}{1+GH}\) da:
+
+\[
+\frac{X}{R} = \frac{K\cdot0{,}5}{s^2+3s+4+0{,}5K}
+\]
+
+En reposo (\(s=0\)) llega a \(\frac{0{,}5K}{4+0{,}5K}\). Con \(K=8\) llega a 0,5: la mitad de lo pedido. Con \(K=72\), a 0,9. Nunca a 1, porque sin error no habría fuerza que sostenga el resorte. En Control 1 lo arreglas con un integrador.
+
+### Paso 4. Compruébalo
+
+`taller12.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 5, 1000)
+_, x = step(lti([1], [2, 6, 8]), T=t)
+_, q = step(lti([1 / 2], [1, 6 / 2, 1 / (2 * 0.125)]), T=t)
+print("masa y circuito dan lo mismo:", np.allclose(x, q))
+
+for K in (8, 72):
+    _, y = step(lti([0.5 * K], [1, 3, 4 + 0.5 * K]), T=t)
+    print(f"K = {K:2d}: llega a {y[-1]:.3f} (a mano {0.5 * K / (4 + 0.5 * K):.3f}), sobrepico {100 * (y.max() / y[-1] - 1):.0f} %")
+    plt.plot(t, y, label=f"K = {K}")
+plt.axhline(1, color="gray", ls=":", label="lo que pediste")
+plt.xlabel("tiempo (s)")
+plt.ylabel("posición")
+plt.legend()
+plt.savefig("m12-lazo.png")
+```
+
+```bash
+python3 taller12.py
+```
+
+```salida
+masa y circuito dan lo mismo: True
+K =  8: llega a 0.500 (a mano 0.500), sobrepico 14 %
+K = 72: llega a 0.900 (a mano 0.900), sobrepico 46 %
+```
+
+![Con más ganancia se acerca a la referencia pero oscila más](./figures/m12-lazo.png)
+
+Ahí está el dilema de todo Control 1 en una gráfica: subir la ganancia reduce el error y aumenta la oscilación.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\omega_n = \sqrt8\) | No dividiste entre la masa | El coeficiente de \(s^2\) debe ser 1: divide todo entre 2. |
+| Denominador \(4 - 0{,}5K\) | Usaste \(1-GH\) | Realimentación negativa: \(1+GH\). |
+| Llega a 8 con \(K=8\) | Confundiste la ganancia con el valor final | Evalúa el lazo cerrado en \(s=0\). |
 
 ## Resumen de fórmulas
 Ya tienes toda la base matemática, física, de circuitos y de transformadas. Continúa ahora con el curso principal: [Control 1 (Ogata), módulo 0: Cómo estudiar Control 1](/curso/control-1/0).

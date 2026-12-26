@@ -14,6 +14,18 @@ En un sistema de segundo orden en forma estándar \(G(s)=\frac{K\omega_n^2}{s^2+
 
 **Sigues con:** [Módulo 9: Polos dominantes, polos adicionales y ceros](/curso/control-1/9).
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Empuja un columpio y suéltalo: va, vuelve y se detiene poco a poco. Una puerta con cierre hidráulico, en cambio, llega sin rebotar. Los dos son sistemas de segundo orden. Lo que los distingue es **un número**, \(\zeta\): cuánto freno tienen.
+
+| Símbolo | Qué es | Cómo se nota |
+|---|---|---|
+| \(\omega_n\) | Frecuencia natural | Qué tan rápido hace todo |
+| \(\zeta\) | Amortiguamiento | Cuánto rebota (0: para siempre; 1: nada) |
+| \(\omega_d\) | Frecuencia a la que de verdad oscila | Un poco menor que \(\omega_n\) |
+| \(M_p\) | Sobrepico | Cuánto se pasa, en % |
+| \(t_p, t_s\) | Tiempo del pico y de establecimiento | Cuándo se pasa y cuándo se calma |
+
 ### Tema 1: Forma estándar: \(K\), \(\omega_n\) y \(\zeta\)
 
 Un segundo orden se normaliza así:
@@ -223,7 +235,6 @@ Para \(G(s)=\dfrac{K}{s(s+2)}\) en lazo cerrado unitario, halla \(K\) para \(\ze
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Lazo cerrado unitario \(T(s)=\frac{G(s)}{1+G(s)}\), identificación de \(\omega_n\) y \(\zeta\), y cálculo de \(M_p\), \(t_p\) y \(t_s\).
-- **Mapa de la pregunta — TE DAN:** Para \(G(s)=\dfrac{K}{s(s+2)}\) en lazo cerrado unitario, halla \(K\) para \(\zeta=0.5\) y calcula \(M_p\), \(t_p\) y \(t_s\).
 - **Mapa de la pregunta — TE PIDEN:** El valor de \(K\) y los índices temporales \(M_p\), \(t_p\) y \(t_s\).
 \[
 \begin{aligned}
@@ -238,6 +249,78 @@ M_p &= 16.3\%, \qquad t_p=\frac{\pi}{1.732}=1.814\,\text{s}, \qquad t_s=\frac{4}
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 4.
+
+## Taller 8: De la gráfica a la función, y de vuelta
+
+> **Qué vas a resolver:** una mesa posicionadora se pasa 25 % y su pico ocurre a los 0.4 s. Con esos dos datos encuentras \(G(s)\), predices \(t_s\) y compruebas.
+
+### Paso 1. Del sobrepico al amortiguamiento
+
+\(\ln 0.25 = -1.386\).
+
+\[
+\zeta = \frac{1.386}{\sqrt{\pi^2+1.386^2}} = \frac{1.386}{\sqrt{9.870+1.922}} = \frac{1.386}{3.434} = 0.404
+\]
+
+### Paso 2. Del tiempo de pico a la frecuencia
+
+\(\omega_d = \frac{\pi}{t_p} = \frac{3.1416}{0.4} = 7.854\) rad/s. Y \(\omega_n = \frac{\omega_d}{\sqrt{1-\zeta^2}} = \frac{7.854}{0.915} = 8.586\) rad/s.
+
+### Paso 3. Armar y predecir
+
+\[
+G(s) = \frac{73.7}{s^2+6.93s+73.7}
+\]
+
+\(t_s \approx \frac{4}{\zeta\omega_n} = \frac{4}{3.466} = 1.15\) s.
+
+### Paso 4. Compruébalo
+
+`taller8.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+Mp, tp = 0.25, 0.4
+z = -np.log(Mp) / np.hypot(np.pi, np.log(Mp))
+wn = np.pi / tp / np.sqrt(1 - z**2)
+print(f"zeta = {z:.3f}   wn = {wn:.3f}   G = {wn**2:.1f} / (s² + {2 * z * wn:.2f}s + {wn**2:.1f})")
+
+t = np.linspace(0, 2, 4001)
+_, y = step(lti([wn**2], [1, 2 * z * wn, wn**2]), T=t)
+fuera = np.where(abs(y - 1) > 0.02)[0][-1]
+print(f"medido: sobrepico = {100 * (y.max() - 1):.1f} %   pico en {t[y.argmax()]:.3f} s   establecimiento = {t[fuera + 1]:.2f} s (fórmula: {4 / (z * wn):.2f})")
+
+plt.plot(t, y)
+plt.plot(tp, 1 + Mp, "o", color="#ea580c", label="pico: 25 % a los 0,4 s")
+plt.axhspan(0.98, 1.02, alpha=0.2, color="#059669", label="banda del 2 %")
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m8-mesa.png")
+```
+
+```bash
+python3 taller8.py
+```
+
+```salida
+zeta = 0.404   wn = 8.585   G = 73.7 / (s² + 6.93s + 73.7)
+medido: sobrepico = 25.0 %   pico en 0.400 s   establecimiento = 0.98 s (fórmula: 1.15)
+```
+
+![La respuesta se pasa 25 %, rebota y entra en la banda del 2 por ciento](./figures/m8-mesa.png)
+
+El pico sale exacto. El establecimiento, no: \(t_s=\frac{4}{\zeta\omega_n}\) es una estimación. Mide cuándo la **envolvente** entra en la banda, y la curva puede entrar un poco antes.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\zeta\) con \(M_p = 25\) | Usaste el porcentaje | \(M_p\) va como fracción: 0.25. |
+| \(\omega_n = 7.85\) | Confundiste \(\omega_d\) con \(\omega_n\) | Falta dividir entre \(\sqrt{1-\zeta^2}\). |
+| \(\zeta\) negativo | Olvidaste el valor absoluto del logaritmo | \(\ln0.25\) es negativo: se usa \(\lvert\ln M_p\rvert\). |
 
 ## Autoevaluación interactiva
 

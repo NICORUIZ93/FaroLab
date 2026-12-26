@@ -139,6 +139,85 @@ paso: Con parte real negativa las trayectorias decaen al origen: es un nodo esta
 
 Para \(A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) los autovalores son \(\pm j\) (imaginarios puros): el equilibrio es un centro y las trayectorias son órbitas cerradas, como un oscilador sin pérdidas.
 
+## Taller 9: Dos tanques conectados
+
+> **Qué vas a resolver:** un sistema de dos tanques, desde el dibujo hasta la solución con números, y su plano de fase.
+
+### Paso 1. Plantear
+
+Dos tanques de 100 L intercambian agua: 5 L/min van del primero al segundo y 5 L/min regresan. Con \(x_1, x_2\) kilos de sal, cada litro lleva \(\frac{x}{100}\):
+
+\[
+x_1' = -0{,}05x_1+0{,}05x_2, \qquad x_2' = 0{,}05x_1-0{,}05x_2
+\]
+
+### Paso 2. Autovalores
+
+\(\det(A-\lambda I) = (-0{,}05-\lambda)^2-0{,}0025 = \lambda^2+0{,}1\lambda = 0\): \(\lambda = 0\) y \(\lambda = -0{,}1\).
+
+### Paso 3. Autovectores
+
+- \(\lambda=0\): \(-0{,}05a+0{,}05b=0\), o sea \(a=b\): \((1,1)\). Los dos tanques **iguales**: es el equilibrio.
+- \(\lambda=-0{,}1\): \(0{,}05a+0{,}05b=0\), o sea \(b=-a\): \((1,-1)\). Es la **diferencia** entre los tanques, que se apaga.
+
+### Paso 4. Los datos iniciales
+
+Empieza con 8 kg en el primero y 2 en el segundo: \(c_1(1,1)+c_2(1,-1) = (8,2)\). Sumando y restando: \(c_1=5\), \(c_2=3\).
+
+\[
+x_1 = 5+3e^{-0{,}1t}, \qquad x_2 = 5-3e^{-0{,}1t}
+\]
+
+La suma es siempre 10: la sal no se pierde, solo se reparte.
+
+### Paso 5. Compruébalo
+
+`taller9.py`
+
+```python
+import numpy as np
+from scipy.linalg import expm
+import matplotlib.pyplot as plt
+
+A = np.array([[-0.05, 0.05], [0.05, -0.05]])
+lam, V = np.linalg.eig(A)
+print("autovalores:", np.round(lam.real, 3) + 0.0)
+for t in (0, 10, 40):
+    x = expm(A * t) @ [8, 2]
+    print(f"t = {t:2d}: computadora = {np.round(x, 3)}   a mano = [{5 + 3 * np.exp(-0.1 * t):.3f} {5 - 3 * np.exp(-0.1 * t):.3f}]")
+
+for inicio in ((8, 2), (1, 9), (9, 5), (2, 1)):
+    camino = np.array([expm(A * t) @ inicio for t in np.linspace(0, 60, 100)])
+    plt.plot(camino[:, 0], camino[:, 1])
+    plt.plot(*inicio, "ko", ms=4)
+plt.plot([0, 9], [0, 9], "k--", lw=1, label="equilibrios: tanques iguales")
+plt.xlabel("sal en el tanque 1 (kg)")
+plt.ylabel("sal en el tanque 2 (kg)")
+plt.legend()
+plt.savefig("m9-tanques.png")
+```
+
+```bash
+python3 taller9.py
+```
+
+```salida
+autovalores: [ 0.  -0.1]
+t =  0: computadora = [8. 2.]   a mano = [8.000 2.000]
+t = 10: computadora = [6.104 3.896]   a mano = [6.104 3.896]
+t = 40: computadora = [5.055 4.945]   a mano = [5.055 4.945]
+```
+
+![Desde cualquier inicio se llega en línea recta a la diagonal donde los tanques son iguales](./figures/m9-tanques.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| Todo decae a cero | Olvidaste el agua que regresa | Es un circuito cerrado: revisa que cada columna de \(A\) sume 0. |
+| \(\lambda = +0{,}1\) | Error de signo | Una mezcla no puede crecer sola. |
+| \(c_1 = 8, c_2 = 2\) | Usaste los datos como constantes | Primero escríbelos como combinación de los autovectores. |
+
 ## Problemas de tu libro
 
 Practica con Zill (9.ª ed.), capítulo 8: escribir sistemas en forma matricial y resolverlos con autovalores y autovectores, incluyendo casos de autovalores complejos. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).

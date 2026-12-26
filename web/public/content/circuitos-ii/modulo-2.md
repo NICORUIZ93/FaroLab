@@ -8,6 +8,17 @@
 - Aplicar nodos, mallas, Thévenin y op-amps directamente sobre impedancias complejas \(Z(j\omega)\).
 - Usar superposición correctamente cuando hay fuentes a distintas frecuencias.
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Todo lo que aprendiste en Circuitos I sigue valiendo. Nodos, mallas, divisores y Thévenin no cambian; solo que ahora cada «resistencia» es un número complejo. La dificultad es de aritmética, no de ideas. Por eso conviene ir paso a paso y comprobar.
+
+| Símbolo | Qué es |
+|---|---|
+| \(j\omega L\) | Impedancia de la bobina: crece con la frecuencia |
+| \(-\frac{j}{\omega C}\) | Impedancia del capacitor: baja con la frecuencia |
+| \(Y = \frac1Z\) | Admitancia: qué tan fácil pasa la corriente. En paralelo se suman |
+| \(\parallel\) | En paralelo |
+
 ### Tema 1: Nodos, mallas y Thévenin con fasores · Integración · 35 min
 
 #### Problema de apertura
@@ -62,6 +73,76 @@ tolerancia: 2%
 pista: Dos ramas: \(Z_{eq}=\dfrac{Z_1 Z_2}{Z_1+Z_2}=\dfrac{10\cdot(-j10)}{10-j10}\).
 solucion: \(Z_{eq}=5-j5\ \Omega\Rightarrow|Z_{eq}|=\sqrt{50}=7.07\ \Omega\).
 ```
+
+## Taller 2: Un circuito de dos nodos, con comprobación
+
+> **Qué vas a resolver:** una fuente \(20\angle0^\circ\) V alimenta 4 Ω hasta el nodo 1; de ahí a tierra hay \(j4\) Ω; al nodo 2 va \(-j2\) Ω; y del nodo 2 a tierra, 2 Ω. Hallas las dos tensiones.
+
+### Paso 1. Una ecuación por nodo
+
+Corrientes que salen, igual a cero:
+
+\[
+\frac{V_1-20}{4}+\frac{V_1}{j4}+\frac{V_1-V_2}{-j2} = 0, \qquad \frac{V_2-V_1}{-j2}+\frac{V_2}{2} = 0
+\]
+
+### Paso 2. Quitar denominadores
+
+Recuerda \(\frac1j=-j\). La primera por 4: \(V_1-20-jV_1+2j(V_1-V_2) = 0\), o sea \((1+j)V_1-2jV_2 = 20\).
+
+La segunda por 2: \(j(V_2-V_1)+V_2 = 0\), o sea \((1+j)V_2 = jV_1\), y \(V_1 = \frac{1+j}{j}V_2 = (1-j)V_2\).
+
+### Paso 3. Sustituir
+
+\((1+j)(1-j)V_2-2jV_2 = 20\). Como \((1+j)(1-j)=2\):
+
+\[
+V_2 = \frac{20}{2-2j} = \frac{20(2+2j)}{8} = 5+5j = 7.07\angle45^\circ\ \text{V}
+\]
+
+\(V_1 = (1-j)(5+5j) = 10\angle0^\circ\) V.
+
+### Paso 4. Comprobar con corrientes
+
+Entran por 4 Ω: \(\frac{20-10}{4} = 2.5\) A. Se van por la bobina \(\frac{10}{j4} = -2.5j\) y por el capacitor \(\frac{10-(5+5j)}{-j2} = 2.5+2.5j\). Suman 2.5. Cuadra.
+
+### Paso 5. Compruébalo
+
+`taller2.py`
+
+```python
+import numpy as np
+
+# Matriz de admitancias: diagonal = suma de lo que toca el nodo; fuera = lo que los une, con signo menos
+Y = np.array([[1 / 4 + 1 / 4j + 1 / -2j, -1 / -2j], [-1 / -2j, 1 / -2j + 1 / 2]])
+V1, V2 = np.linalg.solve(Y, [20 / 4, 0])
+for nombre, v in (("V1", V1), ("V2", V2)):
+    print(f"{nombre} = {v:.3f}  ->  {abs(v):.3f} con ángulo {np.degrees(np.angle(v)):.2f} grados")
+
+entregada = (20 * np.conj((20 - V1) / 4)).real / 2
+gastada = abs((20 - V1) / 4) ** 2 * 4 / 2 + abs(V2) ** 2 / 2 / 2
+print(f"potencia entregada = {entregada:.2f} W   gastada en las dos resistencias = {gastada:.2f} W")
+```
+
+```bash
+python3 taller2.py
+```
+
+```salida
+V1 = 10.000+0.000j  ->  10.000 con ángulo 0.00 grados
+V2 = 5.000+5.000j  ->  7.071 con ángulo 45.00 grados
+potencia entregada = 25.00 W   gastada en las dos resistencias = 25.00 W
+```
+
+El balance de potencia es la mejor revisión en cualquier circuito: lo que entrega la fuente debe ser igual a lo que gastan las resistencias. Bobinas y capacitores no gastan.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\frac{1}{-j2} = -0.5j\) | Signo al invertir \(j\) | \(\frac{1}{-j2} = \frac{j}{2} = +0.5j\). |
+| \(V_2 = 5-5j\) | No conjugaste al dividir | Multiplica arriba y abajo por \(2+2j\). |
+| La potencia no cuadra | Algún nodo tiene un término de menos | Cuenta los elementos que tocan cada nodo: ese es el número de términos. |
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
@@ -168,7 +249,6 @@ Un circuito tiene nodo \(\mathbf{V}_o\) con \(5\,\Omega\) y \(-j5\,\Omega\) a ti
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Un circuito tiene nodo \(\mathbf{V}_o\) con \(5\,\Omega\) y \(-j5\,\Omega\) a tierra, alimentado por \(10\angle 0^\circ\,\text{V}\) vía \(5\,\Omega\) y una fuente de corriente dependiente \(0.1\mathbf{V}_o\) entrando al nodo. Halla \(\mathbf{V}_o\).
 LKC: \(\frac{10 - \mathbf{V}_o}{5} + 0.1\mathbf{V}_o = \frac{\mathbf{V}_o}{5} + \frac{\mathbf{V}_o}{-j5} \implies 2 = \mathbf{V}_o(0.4 - 0.1 + j0.2) = \mathbf{V}_o(0.3 + j0.2) \implies \mathbf{V}_o = \frac{2}{0.3+j0.2} = \mathbf{5.547\angle -33.69^\circ\,\text{V}}\).
 
 </details>
@@ -182,7 +262,6 @@ Un puente de Wheatstone AC tiene en sus 4 brazos \(Z_1 = 10\,\Omega\), \(Z_2 = 2
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Mapa de la pregunta — TE DAN:** Un puente de Wheatstone AC tiene en sus 4 brazos \(Z_1 = 10\,\Omega\), \(Z_2 = 20\,\Omega\), \(Z_3 = 5 - j5\,\Omega\). ¿Qué \(Z_4\) anula la corriente central (\(Z_1 Z_4 = Z_2 Z_3\))?
 - **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
 - **Desarrollo paso a paso:** \[Z_4 = \frac{Z_2 Z_3}{Z_1} = \frac{20(5 - j5)}{10} = \mathbf{10 - j10\,\Omega}\]
 - **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).

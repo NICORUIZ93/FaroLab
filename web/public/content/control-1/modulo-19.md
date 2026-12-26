@@ -28,7 +28,6 @@ Estos dos parciales integran el recorrido completo de Control 1: identificación
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Estructura funcional de un lazo de control realimentado.
-- **Mapa de la pregunta — TE DAN:** Un tanque se llena por una válvula motorizada, un sensor de presión mide el nivel y un controlador digital compara con la consigna de \(1.5\,\text{m}\).
 - **Mapa de la pregunta — TE PIDEN:** Describir los elementos del lazo y explicar por qué es de lazo cerrado.
 - **Referencia \(r\):** nivel deseado, \(1.5\,\text{m}\).
 - **Sensor \(H\):** transductor de presión que entrega una señal proporcional al nivel.
@@ -53,7 +52,6 @@ Es lazo cerrado porque la salida medida \(y\) se resta de la referencia y el res
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Con realimentación negativa, el Op-Amp ideal cumple dos reglas físicas: no entra corriente por sus entradas (\(i_+ = i_- = 0\)) y las iguala en tensión (\(v_+ = v_-\), cortocircuito virtual). En Op-Amp reales se añaden límites de rieles (\(\pm V_{CC}\)), ancho de banda (\(f_c = \text{GBWP}/|A_v|\)) y Slew Rate.
-- **Mapa de la pregunta — TE DAN:** **Enunciado.** Op-amp inversor con \(R_1=10\,\text{k}\Omega\) de entrada, \(R_2=100\,\text{k}\Omega\) y \(C=1\,\mu\text{F}\) en paralelo con \(R_2\) en la realimentación. Halla \(G(s)\), la ganancia de continua, el polo y el tipo de acción.
 \[
 \begin{aligned}
 Z_1 &= R_1 = 10\,\text{k}\Omega \\
@@ -81,7 +79,6 @@ Verificación en continua: el condensador se abre, \(Z_2=R_2=100\,\text{k}\Omega
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Respuesta al escalón de un sistema de primer orden con retardo \(y(t)=AK(1-e^{-(t-T)/\tau})\) para \(t\ge T\).
-- **Mapa de la pregunta — TE DAN:** Un horno con \(G(s)=\dfrac{2e^{-5s}}{10s+1}\) y un escalón de \(50\,^\circ\text{C}\).
 - **Mapa de la pregunta — TE PIDEN:** El valor final, el tiempo al \(95\%\) y la temperatura en \(t=20\,\text{s}\).
 \[
 \begin{aligned}
@@ -106,7 +103,6 @@ El retardo se suma al tiempo de subida; no se multiplica por \(\tau\).
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Efecto de las acciones P, I y D sobre el error estacionario (Teorema del Valor Final), la fase y el ruido de medición.
-- **Mapa de la pregunta — TE DAN:** \(G(s)=\dfrac{2}{s+1}\) con control P de ganancia \(K_p=4\).
 - **Mapa de la pregunta — TE PIDEN:** El error ante escalón y el efecto cuantitativo/cualitativo de añadir I y D.
 \[
 \begin{aligned}
@@ -135,7 +131,6 @@ Queda un \(11.1\%\) del escalón sin corregir.
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Lazo cerrado unitario \(T(s)=\frac{G}{1+G}\), forma estándar de segundo orden y regla de puntos de ruptura \(dK/ds=0\) del LGR.
-- **Mapa de la pregunta — TE DAN:** \(G(s)=\dfrac{K}{s(s+2)}\) con realimentación unitaria.
 - **Mapa de la pregunta — TE PIDEN:** \(K\) para \(\zeta=0.5\), los polos resultantes y el punto de quiebre del lugar.
 \[
 \begin{aligned}
@@ -161,7 +156,6 @@ Quiebre: \(K=-s(s+2)=-s^2-2s\), \(dK/ds=-2s-2=0 \implies s=-1\), \(K=1\). Las ra
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Definición de frecuencia de cruce de ganancia \(|L(j\omega_{gc})|=1\), margen de fase \(\text{MF}=180^\circ+\angle L(j\omega_{gc})\) y margen de ganancia \(\text{MG}=-20\log_{10}|L(j\omega_{pc})|\).
-- **Mapa de la pregunta — TE DAN:** \(L(s)=\dfrac{10}{s(0.1s+1)}\).
 - **Mapa de la pregunta — TE PIDEN:** \(\omega_{gc}\), el margen de fase y el margen de ganancia.
 \[
 \begin{aligned}
@@ -185,7 +179,6 @@ La fase tiende a \(-180^\circ\) pero no lo alcanza en frecuencia finita: \(\text
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Sintonía de Ziegler-Nichols por ganancia crítica (\(K_u, T_u\)): \(K_p=0.6K_u\), \(T_i=T_u/2\), \(T_d=T_u/8\).
-- **Mapa de la pregunta — TE DAN:** \(K_u=8\) y \(T_u=2\,\text{s}\).
 - **Mapa de la pregunta — TE PIDEN:** Los parámetros PID en forma estándar y paralela.
 \[
 \begin{aligned}
@@ -208,7 +201,6 @@ Forma paralela: \(C(s)=4.8+\dfrac{4.8}{s}+1.2s\). Es una sintonía agresiva: ver
 <summary>Ver solución paso a paso</summary>
 
 - **Regla aplicada y por qué (teoría):** Conversión de espacio de estados a función de transferencia mediante \(G(s)=C(sI-A)^{-1}B+D\).
-- **Mapa de la pregunta — TE DAN:** \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\), \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=\begin{bmatrix}1&0\end{bmatrix}\), \(D=0\).
 - **Mapa de la pregunta — TE PIDEN:** \(G(s)\), sus polos y la ganancia de continua.
 \[
 \begin{aligned}

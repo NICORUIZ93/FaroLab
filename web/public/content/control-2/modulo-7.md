@@ -29,6 +29,17 @@ flowchart LR
 
 ## Aprende construyendo
 
+### Antes de empezar: el problema en palabras y los símbolos
+
+Para controlar necesitas la posición y la velocidad, pero solo compraste un sensor de posición. El **observador** es un programa que simula el motor en paralelo y se corrige con lo que el sensor dice. Es como seguir a alguien por un túnel: calculas dónde debe ir y te corriges cada vez que lo ves por una ventana.
+
+| Símbolo | Qué es |
+|---|---|
+| \(\hat{\mathbf{x}}\) | Estado **estimado** (el sombrero significa «calculado, no medido») |
+| \(y - C\hat{\mathbf{x}}\) | Innovación: lo que midió el sensor menos lo que se esperaba |
+| \(L\) | Cuánto se corrige la estimación por cada unidad de innovación |
+| \(\mathbf{e}\) | Error de estimación: \(\mathbf{x} - \hat{\mathbf{x}}\) |
+
 ### Tema 1: El observador de Luenberger · Integración · 45 min
 
 #### Marco teórico
@@ -91,6 +102,95 @@ Esto es el **principio de separación**: se diseñan \(K\) y \(L\) **por separad
 **No.** En sistemas lineales, el error \(\dot{\mathbf{e}} = (A-LC)\mathbf{e}\) no depende de \(K\) ni de \(u\), y los polos totales son la unión de \(\operatorname{eig}(A-BK)\) y \(\operatorname{eig}(A-LC)\): controlador y observador se diseñan por separado.
 
 </details>
+
+## Taller 7: Adivinar la velocidad con un sensor de posición
+
+> **Qué vas a resolver:** de dónde sale \(\dot{\mathbf{e}} = (A-LC)\mathbf{e}\), y qué pasa al elegir un observador lento, uno medio y uno muy rápido cuando el sensor tiene ruido.
+
+### Paso 1. Por qué el error se apaga solo
+
+Resta las dos ecuaciones, la del motor real y la del observador:
+
+\[
+\dot{\mathbf{x}} - \dot{\hat{\mathbf{x}}} = (A\mathbf{x} + Bu) - (A\hat{\mathbf{x}} + Bu + L(C\mathbf{x} - C\hat{\mathbf{x}}))
+\]
+
+\(Bu\) se cancela: la orden se conoce y va en las dos. Lo que queda es \(A(\mathbf{x}-\hat{\mathbf{x}}) - LC(\mathbf{x}-\hat{\mathbf{x}}) = (A-LC)\mathbf{e}\). El error no depende de lo que hagas con el motor; solo de \(L\).
+
+### Paso 2. Tres diseños
+
+Del Tema 2: \(l_1 = \text{suma} - 2\) y \(l_2 = \text{producto} - 2l_1\), donde suma y producto son los del polinomio deseado.
+
+| Polos | Suma | Producto | \(l_1\) | \(l_2\) |
+|---|---|---|---|---|
+| −3 y −4 | 7 | 12 | 5 | 2 |
+| −10 y −12 | 22 | 120 | 20 | 80 |
+| −60 y −80 | 140 | 4800 | 138 | 4524 |
+
+### Paso 3. Compruébalo con un sensor ruidoso
+
+`taller7.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+A = np.array([[0.0, 1.0], [0.0, -2.0]])
+B = np.array([0.0, 1.0])
+dt, N = 0.001, 4000
+t = np.arange(N) * dt
+azar = np.random.default_rng(1)
+ruido = 0.005 * azar.standard_normal(N)          # 5 mm de ruido en el sensor
+fig, (izq, der) = plt.subplots(1, 2, figsize=(9, 3.6))
+
+for nombre, L in (("lento", [5, 2]), ("medio", [20, 80]), ("muy rápido", [138, 4524])):
+    L = np.array(L, float)
+    x, xe = np.array([1.0, 0.5]), np.zeros(2)    # el observador empieza sin saber nada
+    real, est = [], []
+    for k in range(N):
+        u = np.sin(2 * t[k])
+        y = x[0] + ruido[k]
+        real.append(x)
+        est.append(xe)
+        xe = xe + dt * (A @ xe + B * u + L * (y - xe[0]))
+        x = x + dt * (A @ x + B * u)
+    real, est = np.array(real), np.array(est)
+    error = abs(est - real)
+    lista = t[np.where(error[:, 0] > 0.02)[0][-1] + 1]
+    print(f"{nombre:>10}: posición a menos de 2 cm en {lista:.2f} s   ruido en la velocidad = {error[2500:, 1].std():.4f} m/s")
+    izq.plot(t[:2000], est[:2000, 0], label=nombre)
+    der.plot(t[2500:], est[2500:, 1], lw=1)
+izq.plot(t[:2000], real[:2000, 0], "k--", label="real")
+der.plot(t[2500:], real[2500:, 1], "k--")
+izq.set_title("posición al arrancar")
+der.set_title("velocidad, ya enganchado")
+izq.set_xlabel("tiempo (s)")
+der.set_xlabel("tiempo (s)")
+izq.legend()
+plt.savefig("m7-observador.png")
+```
+
+```bash
+python3 taller7.py
+```
+
+```salida
+     lento: posición a menos de 2 cm en 0.77 s   ruido en la velocidad = 0.0001 m/s
+     medio: posición a menos de 2 cm en 0.45 s   ruido en la velocidad = 0.0012 m/s
+muy rápido: posición a menos de 2 cm en 0.08 s   ruido en la velocidad = 0.0279 m/s
+```
+
+![Al arrancar, el observador lento tarda en alcanzar la posición real; ya enganchado, el muy rápido copia el ruido en la velocidad](./figures/m7-observador.png)
+
+El lento es el último en alcanzar la posición real. El muy rápido la alcanza casi enseguida, pero amplifica el ruido: para estimar velocidad está, en el fondo, derivando la medición. El medio es el compromiso, y de ahí sale la regla de 2 a 5 veces más rápido que el control.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(l_2 = 120\) | Olvidaste el \(2l_1\) del determinante | \(\det = s^2 + (l_1+2)s + (2l_1+l_2)\): \(l_2 = 120 - 40 = 80\). |
+| La estimación se va al infinito | Sumaste \(L(C\hat{\mathbf{x}} - y)\) | La innovación es medición **menos** estimación. |
+| Funciona en papel y vibra en el equipo | Observador demasiado rápido para el ruido | Acerca sus polos a 2–5 veces los del control. |
 
 ### Ejercicios propuestos (con solución paso a paso)
 

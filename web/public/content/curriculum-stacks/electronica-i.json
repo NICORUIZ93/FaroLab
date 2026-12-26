@@ -6,15 +6,26 @@
    "id": "0",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 2,
    "topics": [
     {
-     "title": "Puerta de entrada (Diagnóstico de 10 preguntas)",
+     "title": "De los circuitos a la electrónica",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 1,
-      "fragment": "tema-1-puerta-de-entrada-diagnostico-de-10-preguntas"
+      "fragment": "tema-1-de-los-circuitos-a-la-electronica"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Prueba de entrada: 10 preguntas",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 2,
+      "fragment": "tema-2-prueba-de-entrada-10-preguntas"
      },
      "sources": [],
      "courseSources": []
