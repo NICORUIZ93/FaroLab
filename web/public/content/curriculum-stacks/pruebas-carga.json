@@ -379,6 +379,69 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "6",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "El procesador al máximo",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 1,
+      "fragment": "tema-1-el-procesador-al-maximo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Encontrar el código culpable",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 2,
+      "fragment": "tema-2-encontrar-el-codigo-culpable"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La memoria que no se libera",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 3,
+      "fragment": "tema-3-la-memoria-que-no-se-libera"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Un servicio externo lento",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-un-servicio-externo-lento"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Límite de espera y cortacircuitos · Máster · 35 min",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 5,
+      "fragment": "tema-5-limite-de-espera-y-cortacircuitos-master-35-min"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],

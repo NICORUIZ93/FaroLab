@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 1958,
+  "currentTopics": 1963,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 1958,
+  "provisionalTopics": 1963,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -2428,12 +2428,12 @@
    "id": "pruebas-carga",
    "asset": "content/curriculum-stacks/pruebas-carga.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 30,
+   "currentTopicCount": 35,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 30,
-   "moduleCount": 6,
+   "topicCount": 35,
+   "moduleCount": 7,
    "bookCount": 0,
    "courseCount": 0,
    "booksRequiringOcr": 0,
@@ -2473,6 +2473,12 @@
      "kind": "current",
      "title": null,
      "topicCount": 6
+    },
+    {
+     "id": "6",
+     "kind": "current",
+     "title": null,
+     "topicCount": 5
     }
    ]
   },

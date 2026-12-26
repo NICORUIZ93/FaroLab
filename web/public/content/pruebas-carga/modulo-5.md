@@ -565,4 +565,4 @@ paso: Se resuelve trayendo todo con una consulta.
 
 ## Qué sigue
 
-El siguiente capítulo busca atascos fuera de la base: memoria, procesador y servicios externos que se vuelven lentos.
+Continúa con [Módulo 6: Atascos en procesador, memoria y servicios externos](/curso/pruebas-carga/6).

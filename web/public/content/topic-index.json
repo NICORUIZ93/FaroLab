@@ -6654,6 +6654,28 @@
         "title": "Filas bloqueadas · Máster · 30 min",
         "fragment": "tema-6-filas-bloqueadas-master-30-min"
       }
+    ],
+    "6": [
+      {
+        "title": "El procesador al máximo",
+        "fragment": "tema-1-el-procesador-al-maximo"
+      },
+      {
+        "title": "Encontrar el código culpable",
+        "fragment": "tema-2-encontrar-el-codigo-culpable"
+      },
+      {
+        "title": "La memoria que no se libera",
+        "fragment": "tema-3-la-memoria-que-no-se-libera"
+      },
+      {
+        "title": "Un servicio externo lento",
+        "fragment": "tema-4-un-servicio-externo-lento"
+      },
+      {
+        "title": "Límite de espera y cortacircuitos · Máster · 35 min",
+        "fragment": "tema-5-limite-de-espera-y-cortacircuitos-master-35-min"
+      }
     ]
   },
   "react": {

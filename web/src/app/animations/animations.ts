@@ -110,6 +110,7 @@ import { PC02_HUMO, PC02_CARGA, PC02_ESTRES, PC02_PICO, PC02_RESISTENCIA } from 
 import { PC03_TOKEN, PC03_CORRELACION, PC03_MEZCLA, PC03_SIN_CHECK, PC03_CACHE } from './codigo-vivo/pruebas-carga-3';
 import { PC04_PLAN, PC04_RESUMEN, PC04_AFIRMACION, PC04_CORRELACION, PC04_RITMO } from './codigo-vivo/pruebas-carga-4';
 import { PC05_MEDIR, PC05_CULPABLE, PC05_INDICE, PC05_BUCLE, PC05_POOL, PC05_BLOQUEO } from './codigo-vivo/pruebas-carga-5';
+import { PC06_CPU, PC06_PERFIL, PC06_MEMORIA, PC06_EXTERNO, PC06_CORTE } from './codigo-vivo/pruebas-carga-6';
 import { MS21_PUERTAS, MS21_UNA, MS21_RECORRIDO, MS21_CAOS, MS21_AUDITORIA } from './codigo-vivo/microservicios-21';
 import { ANM_TRANSICIONES, ANM_ENTER_LEAVE, ANM_KEYFRAMES } from './codigo-vivo/angular-anim';
 import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULAR, FL04_FLUTTER_OFFLINE, FL05_FLOCI_OUTBOX, FL06_PRUEBAS_CI, FL07_COMPOSE_RUNBOOK } from './codigo-vivo/farologistica';
@@ -1058,6 +1059,11 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'pc05-bucle': { title: ANIMATION_TITLES['pc05-bucle'], component: CodigoVivoComponent, inputs: { config: PC05_BUCLE } },
   'pc05-pool': { title: ANIMATION_TITLES['pc05-pool'], component: CodigoVivoComponent, inputs: { config: PC05_POOL } },
   'pc05-bloqueo': { title: ANIMATION_TITLES['pc05-bloqueo'], component: CodigoVivoComponent, inputs: { config: PC05_BLOQUEO } },
+  'pc06-cpu': { title: ANIMATION_TITLES['pc06-cpu'], component: CodigoVivoComponent, inputs: { config: PC06_CPU } },
+  'pc06-perfil': { title: ANIMATION_TITLES['pc06-perfil'], component: CodigoVivoComponent, inputs: { config: PC06_PERFIL } },
+  'pc06-memoria': { title: ANIMATION_TITLES['pc06-memoria'], component: CodigoVivoComponent, inputs: { config: PC06_MEMORIA } },
+  'pc06-externo': { title: ANIMATION_TITLES['pc06-externo'], component: CodigoVivoComponent, inputs: { config: PC06_EXTERNO } },
+  'pc06-corte': { title: ANIMATION_TITLES['pc06-corte'], component: CodigoVivoComponent, inputs: { config: PC06_CORTE } },
   'ms21-puertas': { title: ANIMATION_TITLES['ms21-puertas'], component: CodigoVivoComponent, inputs: { config: MS21_PUERTAS } },
   'ms21-una': { title: ANIMATION_TITLES['ms21-una'], component: CodigoVivoComponent, inputs: { config: MS21_UNA } },
   'ms21-recorrido': { title: ANIMATION_TITLES['ms21-recorrido'], component: CodigoVivoComponent, inputs: { config: MS21_RECORRIDO } },

@@ -43,4 +43,11 @@ export const PRUEBAS_CARGA_MODULES: CourseModule[] = [
     [],
     ['PostgreSQL 18', 'k6 2.4', 'Docker Compose'],
     'Dominar: encontrar y corregir atascos de base de datos.'),
+  m(6, 'Atascos en procesador, memoria y servicios externos', 'Recursos', 'Integración', '2 h 25 min', '#b45309',
+    'Procesador al límite, perfilador de Java, fugas de memoria, servicios externos lentos, límite de espera y cortacircuitos.',
+    ['El procesador al máximo', 'Encontrar el código culpable', 'La memoria que no se libera', 'Un servicio externo lento', 'Límite de espera y cortacircuitos'],
+    ['Repite los ejemplos en tu computador'],
+    [],
+    ['Java 25', 'k6 2.4', 'Docker Compose'],
+    'Dominar: diagnosticar atascos fuera de la base de datos.'),
 ];
