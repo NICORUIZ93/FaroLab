@@ -29,4 +29,11 @@ export const PRUEBAS_CARGA_MODULES: CourseModule[] = [
     [],
     ['k6 2.4', 'Docker Compose'],
     'Dominar: simular usuarios de forma realista.'),
+  m(4, 'JMeter', 'JMeter', 'Integración', '2 h 15 min', '#b45309',
+    'Planes de prueba sin ventana, informe web, afirmaciones, extracción de token, datos desde CSV y control del ritmo.',
+    ['El primer plan de JMeter', 'Leer el informe', 'Comprobar y no fiarse del final', 'Encadenar pasos con token y datos', 'Controlar el ritmo'],
+    ['Repite los ejemplos en tu computador'],
+    [],
+    ['JMeter 5.6', 'Docker Compose'],
+    'Dominar: probar con JMeter sin engañarse.'),
 ];

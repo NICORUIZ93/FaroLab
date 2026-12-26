@@ -386,4 +386,4 @@ paso: Con productos variados el tiempo puede ser muy distinto.
 
 ## Qué sigue
 
-El siguiente capítulo del curso repite estas ideas con JMeter, la herramienta más usada en muchas empresas.
+Continúa con [Módulo 4: JMeter](/curso/pruebas-carga/4), que repite estas ideas con otra herramienta muy usada.

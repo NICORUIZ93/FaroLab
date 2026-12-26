@@ -1,0 +1,500 @@
+# Módulo 4: JMeter
+
+**Objetivo:** ejecutar pruebas de carga con JMeter, leer su informe, comprobar respuestas, encadenar pasos y evitar las trampas que hacen parecer correcta una prueba que falló.
+
+**Para practicar:** la carpeta `~/labs/carga` de los capítulos anteriores, con `Tienda.java` (incluidas las rutas `/login` y `/pedidos` del capítulo 3) y `compose.yaml`. Todos los comandos se ejecutan desde ahí.
+
+**Vienes de:** [Módulo 3: Escenarios parecidos a usuarios reales](/curso/pruebas-carga/3).
+
+## Aprende construyendo
+
+### Tema 1: El primer plan de JMeter · Intermedio · 30 min
+
+#### Explicación
+
+**Apache JMeter** hace lo mismo que k6: finge ser muchos usuarios y mide cuánto tarda el servidor. Lleva muchos años en uso y es probable que lo encuentres en el trabajo.
+
+La prueba no se escribe en JavaScript. Es un **plan de pruebas**: un archivo `.jmx` escrito en XML, que se puede armar con una ventana o a mano.
+
+El plan es un árbol. Arriba está el plan, dentro un **grupo de hilos** (cada hilo es un usuario) y dentro las peticiones. Cada elemento va seguido de un `hashTree` con sus hijos, aunque esté vacío.
+
+`${__P(usuarios,1)}` significa: usa el valor que te pasen con `-Jusuarios=…` y, si no pasan nada, usa 1. Así un mismo archivo sirve para muchas pruebas.
+
+#### Ejemplos
+
+```animacion
+pc04-plan
+```
+
+**Ejemplo 1 · JMeter dentro de Docker**
+
+No tienes que instalar Java ni JMeter. Crea las carpetas:
+
+```bash
+cd ~/labs/carga
+mkdir -p jmeter pruebas resultados
+```
+
+Guarda esto como `jmeter/Dockerfile`. Descarga JMeter de la web oficial de Apache y la línea `--checksum` comprueba que el archivo sea exactamente el esperado:
+
+```dockerfile
+# syntax=docker/dockerfile:1.7
+FROM eclipse-temurin:25-jdk
+ADD --checksum=sha256:f68efc17fe060f698c48a6abe2599a933927486bda2924dbe14c74895318ddde \
+    https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz /tmp/jmeter.tgz
+RUN tar xzf /tmp/jmeter.tgz -C /opt && rm /tmp/jmeter.tgz
+ENTRYPOINT ["/opt/apache-jmeter-5.6.3/bin/jmeter"]
+```
+
+Añade este servicio **al final** de `compose.yaml`, con dos espacios delante de `jmeter:` para que quede dentro de `services`:
+
+```yaml
+  jmeter:
+    build: ./jmeter
+    profiles: [carga]
+    volumes: ['./pruebas:/pruebas:ro', './resultados:/resultados']
+    depends_on:
+      tienda: { condition: service_healthy }
+```
+
+**Ejemplo 2 · El plan**
+
+Guarda esto como `pruebas/basico.jmx`. Pide una página durante 10 segundos y revisa que la respuesta contenga un texto. El nombre `Asserion.test_strings` está mal escrito en el propio JMeter: cópialo así.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Basico"/>
+    <hashTree>
+      <!-- Grupo de hilos: cada hilo es un usuario -->
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Usuarios">
+        <stringProp name="ThreadGroup.num_threads">${__P(usuarios,1)}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.duration">10</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController">
+          <intProp name="LoopController.loops">-1</intProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="pagina">
+          <stringProp name="HTTPSampler.domain">tienda</stringProp>
+          <stringProp name="HTTPSampler.port">8080</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <stringProp name="HTTPSampler.path">/${__P(ruta,productos)}</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="contiene lo esperado">
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="1">${__P(espera,caja)}</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+            <intProp name="Assertion.test_type">16</intProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
+```
+
+**Ejemplo 3 · Ejecutarlo**
+
+```bash
+docker compose build jmeter
+docker compose up -d --wait tienda
+docker compose run --rm jmeter -n -f -t /pruebas/basico.jmx -l /resultados/basico.jtl
+```
+
+```salida
+summary =  16661 in 00:00:10 = 1659.1/s Avg:     0 Min:     0 Max:    90 Err:     0 (0.00%)
+```
+
+| Parte | Qué hace |
+|---|---|
+| `-n` | Sin ventana. Las pruebas de carga se ejecutan siempre así |
+| `-t` | El plan que se va a ejecutar |
+| `-l` | El archivo donde se guarda cada petición |
+| `-f` | Borra los resultados anteriores antes de empezar |
+
+Un solo usuario hizo más de 16.000 peticiones porque no espera entre una y otra. En el capítulo 2 viste que una persona real hace pausas.
+
+#### Comprueba que funciona
+
+La última línea empieza por `summary =` y termina en `Err: 0 (0.00%)`. Tus cantidades serán distintas, porque dependen de tu computador.
+
+**Si no ves eso:** `guiclass attribute is not found` indica que a algún elemento le falta ese atributo. Un `Err` del 100 % suele ser que la tienda no tiene la ruta o que el texto esperado no aparece.
+
+### Tema 2: Leer el informe · Intermedio · 20 min
+
+#### Explicación
+
+El archivo `.jtl` es una tabla de texto: una línea por petición, con la hora, cuánto tardó (`elapsed`), el código de respuesta y si salió bien (`success`).
+
+Con `-e -o carpeta`, JMeter convierte esa tabla en un **informe web** con gráficas. La carpeta debe estar vacía; `-f` la limpia.
+
+Las ideas del capítulo 2 no cambian. El **p95** se llama aquí `pct2ResTime` o *95th pct*, y las peticiones por segundo se llaman `throughput`.
+
+#### Ejemplos
+
+```animacion
+pc04-resumen
+```
+
+**Ejemplo 1 · 50 usuarios contra el reporte**
+
+Con `-J` cambias los valores del plan sin editarlo:
+
+```bash
+docker compose run --rm jmeter -n -f -t /pruebas/basico.jmx -l /resultados/r50.jtl -Jusuarios=50 -Jruta=reporte -Jespera=total -e -o /resultados/informe
+grep -A16 '"Total"' resultados/informe/statistics.json
+```
+
+```salida
+summary =    442 in 00:00:11 =   38.9/s Avg:  1150 Min:   129 Max:  1311 Err:     0 (0.00%)
+    "sampleCount" : 442,
+    "errorPct" : 0.0,
+    "medianResTime" : 1212.0,
+    "pct2ResTime" : 1308.0,
+    "throughput" : 39.453717754172985,
+```
+
+Son los mismos números que dio k6 en el capítulo 1: cerca de 40 por segundo y un p95 de 1,3 segundos. La herramienta cambia; el atasco de la tienda es el mismo.
+
+Abre `resultados/informe/index.html` con tu navegador para ver las gráficas.
+
+#### Comprueba que funciona
+
+Existe el archivo `resultados/informe/index.html` y el p95 es parecido a 1.300 milisegundos.
+
+**Si no ves eso:** `Cannot write to '/resultados/informe' as folder is not empty` significa que quitaste `-f`. En Linux los archivos de `resultados` quedan a nombre de `root`: para borrarlos usa `sudo`.
+
+### Tema 3: Comprobar y no fiarse del final · Avanzado · 25 min
+
+#### Explicación
+
+La **afirmación** (*assertion*) es la comprobación de JMeter: igual que `check` en k6. Si la respuesta no contiene lo esperado, la petición cuenta como error.
+
+Hay una trampa importante. JMeter termina **sin avisar de fallo** aunque todas las peticiones hayan salido mal: su código de salida es 0.
+
+Un sistema automático que solo mire ese código dará por buena una prueba totalmente rota. Hay que contar los errores en el archivo de resultados.
+
+#### Ejemplos
+
+```animacion
+pc04-afirmacion
+```
+
+**Ejemplo 1 · Pedir un texto que no existe**
+
+```bash
+docker compose run --rm jmeter -n -f -t /pruebas/basico.jmx -l /resultados/mal.jtl -Jespera=zapato
+echo "codigo de salida: $?"
+awk -F, 'NR>1 && $8=="false"{e++} END{print e+0, "errores"}' resultados/mal.jtl
+```
+
+```salida
+summary =  31248 in 00:00:10 = 3111.4/s Avg:     0 Min:     0 Max:    31 Err: 31248 (100.00%)
+codigo de salida: 0
+31248 errores
+```
+
+`$8` es la octava columna de la tabla, `success`. El comando `awk` cuenta las líneas donde vale `false`.
+
+**Ejemplo 2 · Hacer que el fallo se note**
+
+```bash
+errores=$(awk -F, 'NR>1 && $8=="false"{e++} END{print e+0}' resultados/mal.jtl)
+if [ "$errores" -eq 0 ]; then echo "APROBADA"; else echo "RECHAZADA: $errores errores"; fi
+```
+
+```salida
+RECHAZADA: 31248 errores
+```
+
+#### Comprueba que funciona
+
+El código de salida es 0 y, aun así, tu comando responde `RECHAZADA`.
+
+**Si no ves eso:** revisa que `-l` apunte a `mal.jtl` y que hayas escrito `-Jespera=zapato` sin espacios alrededor del signo igual.
+
+### Tema 4: Encadenar pasos con token y datos · Avanzado · 35 min
+
+#### Explicación
+
+Es el recorrido del capítulo 3 con las piezas de JMeter. **CSV Data Set** reparte un usuario distinto a cada hilo desde un archivo.
+
+El **extractor JSON** lee un dato de la respuesta y lo guarda en una variable. `$.token` significa: el campo `token` del objeto recibido.
+
+El **gestor de cabeceras** (*Header Manager*) añade `Authorization` a la petición donde está colgado.
+
+Al extractor se le da un valor por defecto, `NO_ENCONTRADO`. Si el paso anterior falla, verás ese texto en la dirección y sabrás dónde se rompió la cadena.
+
+#### Ejemplos
+
+```animacion
+pc04-correlacion
+```
+
+**Ejemplo 1 · Los usuarios y el plan**
+
+```bash
+printf 'ana\nbeto\ncaro\ndani\n' > pruebas/usuarios.csv
+```
+
+Guarda esto como `pruebas/compra.jmx`. Tiene tres peticiones: entrar, crear el pedido y verlo.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Compra"/>
+    <hashTree>
+      <!-- Grupo de hilos: cada hilo es un usuario -->
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Usuarios">
+        <stringProp name="ThreadGroup.num_threads">${__P(usuarios,1)}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.duration">10</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController">
+          <intProp name="LoopController.loops">-1</intProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="usuarios">
+          <stringProp name="filename">/pruebas/usuarios.csv</stringProp>
+          <stringProp name="variableNames">usuario</stringProp>
+          <boolProp name="recycle">true</boolProp>
+          <stringProp name="shareMode">shareMode.all</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="1 entrar">
+          <stringProp name="HTTPSampler.domain">tienda</stringProp>
+          <stringProp name="HTTPSampler.port">8080</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <stringProp name="HTTPSampler.path">/login</stringProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <stringProp name="Argument.value">{&quot;usuario&quot;:&quot;${usuario}&quot;}</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="guarda token">
+            <stringProp name="JSONPostProcessor.referenceNames">token</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.token</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NO_ENCONTRADO</stringProp>
+          </JSONPostProcessor>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="2 crear pedido">
+          <stringProp name="HTTPSampler.domain">tienda</stringProp>
+          <stringProp name="HTTPSampler.port">8080</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <stringProp name="HTTPSampler.path">/pedidos</stringProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <stringProp name="Argument.value">{}</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="cabecera con el token">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Authorization</stringProp>
+              <stringProp name="Header.value">Bearer ${token}</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="guarda id">
+            <stringProp name="JSONPostProcessor.referenceNames">id</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.id</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NO_ENCONTRADO</stringProp>
+          </JSONPostProcessor>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="3 ver pedido">
+          <stringProp name="HTTPSampler.domain">tienda</stringProp>
+          <stringProp name="HTTPSampler.port">8080</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <stringProp name="HTTPSampler.path">/pedidos/${id}</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="cabecera con el token">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Authorization</stringProp>
+              <stringProp name="Header.value">Bearer ${token}</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="contiene lo esperado">
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="1">CREADO</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+            <intProp name="Assertion.test_type">16</intProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
+```
+
+```bash
+docker compose run --rm jmeter -n -f -t /pruebas/compra.jmx -l /resultados/compra.jtl -Jusuarios=4
+awk -F, 'NR>1{t[$3]++; if($8=="false") e[$3]++} END{for(k in t) print k": "t[k]" peticiones, "e[k]+0" errores"}' resultados/compra.jtl | sort
+```
+
+```salida
+summary =  29622 in 00:00:10 = 2941.3/s Avg:     1 Min:     0 Max:    30 Err:     0 (0.00%)
+1 entrar: 9875 peticiones, 0 errores
+2 crear pedido: 9874 peticiones, 0 errores
+3 ver pedido: 9873 peticiones, 0 errores
+```
+
+Este plan inicia sesión en cada vuelta, para que la cadena sea fácil de leer. Para medir compras sin medir el inicio de sesión, pon la petición de entrar dentro de un **Once Only Controller**.
+
+**Ejemplo 2 · Ver cómo se rompe la cadena**
+
+Este comando hace una copia del plan con la ruta del inicio de sesión mal escrita:
+
+```bash
+sed 's#/login<#/noexiste<#' pruebas/compra.jmx > pruebas/roto.jmx
+docker compose run --rm jmeter -n -f -t /pruebas/roto.jmx -l /resultados/roto.jtl
+sed -n 2,4p resultados/roto.jtl | cut -d, -f3,4,14
+```
+
+```salida
+1 entrar,404,http://tienda:8080/noexiste
+2 crear pedido,401,http://tienda:8080/pedidos
+3 ver pedido,401,http://tienda:8080/pedidos/NO_ENCONTRADO
+```
+
+El primer error es la causa; los otros dos son consecuencia. Empieza siempre por el primero.
+
+#### Comprueba que funciona
+
+El plan bueno da `0 errores` en los tres pasos y el roto muestra `404`, `401` y `401`.
+
+**Si no ves eso:** un `401` en el plan bueno indica que falta `/login` o que el token no se guardó. Revisa que la tienda tenga las rutas del capítulo 3 y reiníciala con `docker compose restart tienda`.
+
+### Tema 5: Controlar el ritmo · Máster · 25 min
+
+#### Explicación
+
+Sin pausas, cada hilo envía tan rápido como le responden. Para probar una meta concreta, como 30 peticiones por segundo, se usa el **Constant Throughput Timer**, que frena los hilos.
+
+Ese temporizador se configura en peticiones **por minuto**: 1800 por minuto son 30 por segundo.
+
+Tiene un límite que conviene conocer. Solo puede **frenar**: si el servidor no da abasto, los hilos están ocupados esperando y el ritmo pedido no se alcanza. Es la prueba cerrada del capítulo 3.
+
+#### Ejemplos
+
+```animacion
+pc04-ritmo
+```
+
+**Ejemplo 1 · Añadir el temporizador**
+
+Copia el plan y abre `pruebas/ritmo.jmx`:
+
+```bash
+cp pruebas/basico.jmx pruebas/ritmo.jmx
+```
+
+Pega este bloque justo **antes** de la línea que empieza por `<HTTPSamplerProxy`:
+
+```xml
+        <ConstantThroughputTimer guiclass="TestBeanGUI" testclass="ConstantThroughputTimer" testname="ritmo">
+          <intProp name="calcMode">2</intProp>
+          <stringProp name="throughput">${__P(porminuto,600)}</stringProp>
+        </ConstantThroughputTimer>
+        <hashTree/>
+```
+
+`calcMode` 2 reparte el ritmo entre todos los hilos, no uno por hilo.
+
+**Ejemplo 2 · Pedir un ritmo posible y uno imposible**
+
+```bash
+docker compose run --rm jmeter -n -f -t /pruebas/ritmo.jmx -l /resultados/ritmo.jtl -Jusuarios=50 -Jruta=reporte -Jespera=total -Jporminuto=1800
+docker compose run --rm jmeter -n -f -t /pruebas/ritmo.jmx -l /resultados/ritmo.jtl -Jusuarios=50 -Jruta=reporte -Jespera=total -Jporminuto=3000
+```
+
+```salida
+summary =    331 in 00:00:10 =   31.9/s Avg:   279 Min:   101 Max:   781 Err:     0 (0.00%)
+summary =    438 in 00:00:11 =   38.6/s Avg:  1107 Min:   126 Max:  1306 Err:     0 (0.00%)
+```
+
+La primera cumplió: cerca de 30 por segundo. La segunda pidió 50 y se quedó en 39, porque la tienda solo atiende unas 40. Mira siempre el ritmo **logrado**, no el pedido.
+
+**Ejemplo 3 · La ventana de JMeter**
+
+En muchos equipos arman los planes con la ventana gráfica de JMeter, que se instala en el computador y necesita Java. Sirve para crear y revisar; la carga se lanza con `-n`, porque dibujar la ventana consume recursos y altera las medidas.
+
+#### Comprueba que funciona
+
+La primera línea queda cerca de 30 por segundo y la segunda no pasa de 40.
+
+**Si no ves eso:** si las dos dan el mismo ritmo, el temporizador no quedó antes de la petición o le falta su `<hashTree/>`.
+
+---
+
+## Autoevaluación del capítulo
+
+```practica
+id: pc04-salida
+pregunta: Tu automatización ejecuta JMeter y el comando termina con código 0. ¿Qué sabes?
+opciones:
+- Que no hubo ningún error
+- [x] Que JMeter se ejecutó; los errores hay que contarlos en los resultados
+- Que el p95 cumplió la meta
+- Que la tienda está apagada
+pista: El código habla de la herramienta, no de las respuestas.
+paso: JMeter termina con 0 aunque las peticiones fallen.
+paso: Se revisa la columna success del archivo jtl.
+```
+
+```practica
+id: pc04-cadena
+pregunta: En una prueba encadenada ves 404 en el primer paso y 401 en los siguientes. ¿Por dónde empiezas?
+opciones:
+- Por el último paso
+- Subiendo el número de usuarios
+- [x] Por el primer paso, porque los demás dependen de él
+- Quitando las comprobaciones
+pista: El token sale del primer paso.
+paso: Sin respuesta válida no hay token.
+paso: Los 401 son consecuencia del primer error.
+```
+
+```practica
+id: pc04-ritmo
+pregunta: Pides 50 peticiones por segundo y el informe muestra 39. ¿Qué significa?
+opciones:
+- [x] Que el sistema no alcanzó a atender el ritmo pedido
+- Que el informe redondea
+- Que sobran servidores
+- Que la meta se cumplió
+pista: El temporizador solo frena.
+paso: Si los hilos esperan respuesta, no pueden enviar más.
+paso: El ritmo logrado es la capacidad real de esa prueba.
+```
+
+## Qué sigue
+
+El siguiente capítulo busca los atascos en la base de datos, la causa más común de lentitud.

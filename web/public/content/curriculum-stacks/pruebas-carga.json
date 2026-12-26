@@ -242,6 +242,69 @@
      "courseSources": []
     }
    ]
+  },
+  {
+   "id": "4",
+   "kind": "current",
+   "title": null,
+   "topicCount": 5,
+   "topics": [
+    {
+     "title": "El primer plan de JMeter",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 1,
+      "fragment": "tema-1-el-primer-plan-de-jmeter"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Leer el informe",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 2,
+      "fragment": "tema-2-leer-el-informe"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Comprobar y no fiarse del final",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 3,
+      "fragment": "tema-3-comprobar-y-no-fiarse-del-final"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Encadenar pasos con token y datos",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 4,
+      "fragment": "tema-4-encadenar-pasos-con-token-y-datos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Controlar el ritmo · Máster · 25 min",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 5,
+      "fragment": "tema-5-controlar-el-ritmo-master-25-min"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   }
  ],
  "books": [],
