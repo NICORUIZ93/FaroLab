@@ -659,7 +659,7 @@ sb15-batch-mapping
 
 **Ejemplo 1 · Contar las consultas con @SchemaMapping**
 
-Con el controlador del tema 5 (que todavía usa `@SchemaMapping`), lista los pedidos con su conductor:
+Con el controlador del tema 5 (que todavía usa `@SchemaMapping`), reinicia la aplicación para volver a los 3 pedidos iniciales (los que creaste vivían en memoria) y lístalos con su conductor:
 
 ```salida
 $ curl -s localhost:8080/graphql -H 'Content-Type: application/json' -d '{"query": "{ pedidos { cliente conductor { nombre } } }"}'
