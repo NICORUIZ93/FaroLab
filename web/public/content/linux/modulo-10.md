@@ -1,271 +1,234 @@
 # Módulo 10: Automatización periódica: cron, systemd timers y respaldos sin solapamientos
 
+**Objetivo:** programar tareas que no se solapan y conservar los respaldos justos.
+
 **Vienes de:** [Módulo 9: systemd, servicios en producción y logs centralizados con journalctl](/curso/linux/9).
 
 **Sigues con:** [Módulo 11: Hardening de servidores Linux: firewall (ufw/nftables), fail2ban y auditoría](/curso/linux/11).
 
-## Aprende construyendo
+## Punto de partida
 
-### Tema 1: Sintaxis cron y los 3 errores clásicos que hacen fallar tus cron jobs · Intermedio · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- leer los 5 campos: `min (0-59) hora (0-23) día_mes (1-31) mes (1-12) día_sem (0-6)`: Ejemplo: `0 3 * * 0` = domingos a las 03:00
-- definir `path` explícito o rutas absolutas dentro del script: Evita `command not found` en cron
-- evitar superposición si la tarea anterior tarda demasiado usando `flock -n`: Impide que dos backups corran a la vez y saturen el disco
-
-**Problema real:** Un script funciona perfecto cuando lo pruebas a mano, pero en `crontab` falla silenciosamente cada madrugada.
-
-**Modelo mental:** Reglas de oro en `cron`: usa **rutas absolutas**, guarda salida y errores en log (`>> /var/log/backup.log 2>&1`) y evita ejecuciones superpuestas con `flock`.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Cron["30 2 * * * (02:30 diario)"] --> Flock["flock -n (evita solaparse)"] --> Job["backup.sh >> log 2>&1"]
-```
-
-1. **Leer los 5 campos: `min (0-59) hora (0-23) día_mes (1-31) mes (1-12) día_sem (0-6)`:** Ejemplo: `0 3 * * 0` = domingos a las 03:00.
-2. **Definir `PATH` explícito o rutas absolutas dentro del script:** Evita `command not found` en cron.
-3. **Evitar superposición si la tarea anterior tarda demasiado usando `flock -n`:** Impide que dos backups corran a la vez y saturen el disco.
-
-#### Conceptos clave
-- **`crontab -e`:** Abre de forma segura la tabla de tareas programadas del usuario actual.
-- **`flock -n`:** Adquiere un bloqueo no bloqueante sobre un archivo lock para impedir ejecuciones concurrentes de un mismo cron.
-
-#### Míralo en vivo
-
-```animacion
-lx10-cron
-```
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `docs/cron-ejemplos.txt`:
-
-```text
-# minuto hora dia_mes mes dia_sem comando
-# Todos los dias a las 02:30 con proteccion flock:
-30 2 * * * /usr/bin/flock -n /tmp/aurora-backup.lock /srv/aurora/scripts/backup.sh >> /var/log/aurora-backup.log 2>&1
-```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
+Trabaja en una terminal de Linux (en macOS o Windows, el Ubuntu del [módulo 0](/curso/linux/0)). Este punto de partida recrea los archivos del proyecto; puedes repetirlo cuando quieras.
 
 ```bash
-test -f docs/cron-ejemplos.txt && echo "Cron seguro documentado"
+mkdir -p ~/labs/linux/aurora-sys && cd ~/labs/linux/aurora-sys
 ```
 
-Este patrón con `flock -n` + rutas absolutas + `2>&1` elimina las 3 causas principales de fallos en cron.
+`aurora-sys/lab.sh`
 
-**Salida esperada:**
-```text
-Cron seguro documentado
+```bash
+#!/usr/bin/env bash
+mkdir -p datos logs scripts docs backups
+printf '%s\n' 'id,nombre,categoria,precio,stock' '1,Teclado,Tecnologia,90,12' '2,Mouse,Tecnologia,40,30' '3,Silla,Oficina,150,5' '4,Lampara,Oficina,35,0' '5,Cafetera,Hogar,60,8' > datos/productos.csv
+printf '%s\n' '2026-01-10 08:00:01 INFO servidor iniciado' '2026-01-10 08:05:12 WARN disco al 81%' '2026-01-10 08:07:40 ERROR pago rechazado pedido=1001' '2026-01-10 08:09:03 INFO pedido=1002 creado' '2026-01-10 08:12:55 ERROR sin stock producto=4' > logs/aurora.log
+echo "lista"
 ```
 
-> **Trampa común:** Programar una tarea cada minuto (`* * * * *`) que a veces tarda 3 minutos sin `flock`: a la hora hay 40 copias corriendo a la vez tumbando el servidor.
-
-**Si algo falla:**
-- **Nota en cron:** El carácter `%` es especial en crontabs (se interpreta como salto de línea); escápalo como `\%` o pon la lógica dentro de un archivo `.sh`.
-
-#### Ejercicio verificable 1
-¿Para qué se antepone `/usr/bin/flock -n /tmp/tarea.lock` a un comando dentro de `crontab`?
-
-**Respuesta esperada:** Para impedir que una nueva ejecución comience si la ejecución anterior todavía no ha terminado
-
-</details>
-
-### Tema 2: systemd timers: la alternativa moderna y observable a cron · Avanzado · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- declarar `oncalendar=*-*-* 02:30:00` y `persistent=true`: Si el servidor estaba apagado, lo ejecuta apenas encienda
-- añadir `randomizeddelaysec=10m` cuando 50 servidores hacen backup a la misma hora: Evita saturar tu almacenamiento central al mismo segundo
-- listar próximas ejecuciones con `systemctl list-timers --all`: Visibilidad total sin cálculos mentales
-
-**Problema real:** Un servidor estuvo apagado a las 02:30 y `cron` se saltó el backup semanal entero sin avisar.
-
-**Modelo mental:** Un timer son dos archivos parejos: `aurora-backup.service` (`Type=oneshot`, qué hacer) + `aurora-backup.timer` (cuándo hacerlo).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  T["aurora-backup.timer (OnCalendar=02:30 + Persistent=true)"] --> S["aurora-backup.service (Type=oneshot)"] --> J["Logs en journalctl"]
+```bash
+bash lab.sh
 ```
 
-1. **Declarar `OnCalendar=*-*-* 02:30:00` y `Persistent=true`:** Si el servidor estaba apagado, lo ejecuta apenas encienda.
-2. **Añadir `RandomizedDelaySec=10m` cuando 50 servidores hacen backup a la misma hora:** Evita saturar tu almacenamiento central al mismo segundo.
-3. **Listar próximas ejecuciones con `systemctl list-timers --all`:** Visibilidad total sin cálculos mentales.
+```salida
+lista
+```
 
-#### Conceptos clave
-- **`systemd timer`:** Unidad de calendario de systemd que dispara un servicio `oneshot` con trazabilidad completa en `journalctl`.
-- **`RandomizedDelaySec`:** Retraso aleatorio (jitter) que evita tormentas sincronizadas de tareas en múltiples servidores.
+## Aprende construyendo
 
-#### Míralo en vivo
+### Tema 1: Sintaxis cron y los 3 errores clásicos que hacen fallar tus cron jobs · Integración · 40 min
+
+#### Explicación
+
+**cron** ejecuta órdenes a horas fijas. Cinco campos: minuto, hora, día del mes, mes y día de la semana. `30 2 * * *` es «todos los días a las 02:30».
+
+Los errores típicos: cron usa `/bin/sh` y **no carga tu perfil** (usa rutas completas), no empieza en tu carpeta (usa `cd`) y la salida se pierde si no la rediriges.
+
+`flock -n` impide que una ejecución se monte sobre otra.
+
+#### Ejemplos
 
 ```animacion
-lx10-timer
+lxv10-cron
 ```
 
-</details>
+Este ejemplo programa una tarea cada minuto, espera a que corra y la elimina.
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+`aurora-sys/scripts/20b_cron.sh`
 
-#### Implementación paso a paso
+```bash
+systemctl start cron
+echo '* * * * * cd /tmp && env > cron-env.txt' | crontab -
+crontab -l
+sleep 62
+grep -E '^(PATH|SHELL|HOME)=' /tmp/cron-env.txt | sort
+crontab -r
+flock -n /tmp/tarea.lock sleep 2 &
+sleep 0.5
+flock -n /tmp/tarea.lock echo "entró" || echo "ocupado: no se solapa"
+wait
+```
 
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `systemd/aurora-backup.timer`:
+```bash
+bash scripts/20b_cron.sh
+```
 
-```ini
-[Unit]
-Description=Backup diario de Tienda Aurora
+```salida
+* * * * * cd /tmp && env > cron-env.txt
+HOME=/root
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+SHELL=/bin/sh
+ocupado: no se solapa
+```
 
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo (tarda algo más de un minuto).
+2. Compara esas variables con las de tu terminal (`env`).
+
+**Si no ves eso:** si el servicio `cron` no está activo, nada se ejecuta.
+
+### Tema 2: systemd timers: la alternativa moderna y observable a cron · Experto · 40 min
+
+#### Explicación
+
+Un **timer** son dos unidades: un `.service` que hace el trabajo y un `.timer` que dice cuándo.
+
+`OnCalendar=*-*-* 02:30:00` es la hora. `Persistent=true` ejecuta lo perdido si el equipo estaba apagado.
+
+La ventaja: la salida queda en el journal y `systemctl list-timers` muestra la próxima ejecución.
+
+#### Ejemplos
+
+```animacion
+lxv10-timer
+```
+
+`aurora-sys/scripts/20c_timer.sh`
+
+```bash
+cat > scripts/21_backup_fechado.sh <<'FIN'
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+destino="backups/aurora-$(date +%Y%m%d-%H%M%S).tar.gz"
+tar -czf "$destino" datos logs
+tar -tzf "$destino" > /dev/null                       # verificar ANTES de borrar
+ls -1t backups/aurora-*.tar.gz | tail -n +8 | xargs -r rm   # conservar 7
+echo "backup: $destino"
+FIN
+chmod +x scripts/21_backup_fechado.sh
+cat > /etc/systemd/system/aurora-backup.service <<FIN
+[Service]
+Type=oneshot
+ExecStart=$PWD/scripts/21_backup_fechado.sh
+FIN
+cat > /etc/systemd/system/aurora-backup.timer <<'FIN'
 [Timer]
 OnCalendar=*-*-* 02:30:00
-RandomizedDelaySec=5m
 Persistent=true
 
 [Install]
 WantedBy=timers.target
+FIN
+systemctl daemon-reload
+systemctl enable --now -q aurora-backup.timer
+systemd-analyze calendar '*-*-* 02:30:00' | grep 'Normalized'
+systemctl is-active aurora-backup.timer
+systemctl start aurora-backup.service
+journalctl -u aurora-backup -o cat | grep '^backup:'
+systemctl disable --now -q aurora-backup.timer
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
 
 ```bash
-test -f systemd/aurora-backup.timer && echo "Systemd timer listo"
+bash scripts/20c_timer.sh
 ```
 
-Un archivo de 10 líneas te da calendario legible, jitter automático, recuperación tras apagón y trazabilidad en `journalctl`.
-
-**Salida esperada:**
-```text
-Systemd timer listo
+```salida
+Normalized form: *-*-* 02:30:00
+active
+backup: backups/aurora-20261226-093534.tar.gz
 ```
 
-> **Trampa común:** Olvidar habilitar el `.timer` (`systemctl enable --now aurora-backup.timer`) y habilitar por error el `.service` directamente.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Validar expresión `OnCalendar` en Linux:** `systemd-analyze calendar "*-*-* 02:30:00"` te muestra las próximas fechas exactas.
+1. Ejecuta el ejemplo.
+2. Activa de nuevo el timer y míralo con `systemctl list-timers`.
 
-#### Ejercicio verificable 2
-¿Qué hace `Persistent=true` en un `systemd timer` si el servidor estuvo apagado a la hora programada?
+**Si no ves eso:** el timer activa la unidad que tiene su mismo nombre.
 
-**Respuesta esperada:** Ejecuta automáticamente la tarea pendiente tan pronto como el servidor vuelva a encenderse
+### Tema 3: Rotación de backups (retención 7 días) con script verificable · Integración · 40 min
 
-</details>
+#### Explicación
 
-### Tema 3: Rotación de backups (retención 7 días) con script verificable · Intermedio · 40 min
+Sin rotación, los respaldos llenan el disco. La **retención** decide cuántos conservar.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+El orden importa: **crear, verificar y solo entonces borrar**. Con `set -e`, si el backup falla no se borra nada.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- nombrar archivos con fecha iso (`aurora-2026-03-01.tar.gz`): Se ordenan cronológicamente solos
-- rotar archivos viejos con `find backups -name "aurora-*.tar.gz" -mtime +7 -delete`: Limpieza automática predecible
-- probar la creación fechada en `aurora-sys`: Verificación real sin destruir datos
+El script del tema anterior conserva los 7 más nuevos. Pruébalo con archivos de mentira.
 
-**Problema real:** Los backups diarios acumulan 365 archivos hasta dejar sin espacio el servidor.
-
-**Modelo mental:** Una política simple «conserva los últimos 7 respaldos diarios» mantiene el uso de disco constante para siempre.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Bkp["Crear backup con fecha"] --> Check["Verificar SHA-256"] --> Prune["Conservar últimos 7 (borrar antiguos)"]
-```
-
-1. **Nombrar archivos con fecha ISO (`aurora-2026-03-01.tar.gz`):** Se ordenan cronológicamente solos.
-2. **Rotar archivos viejos con `find backups -name "aurora-*.tar.gz" -mtime +7 -delete`:** Limpieza automática predecible.
-3. **Probar la creación fechada en `aurora-sys`:** Verificación real sin destruir datos.
-
-#### Conceptos clave
-- **Política de retención:** Regla que define cuántos respaldos diarios, semanales o mensuales se conservan antes de purgar antiguos.
-- **Regla 3-2-1 de backups:** 3 copias de tus datos, en 2 medios distintos y al menos 1 copia fuera del sitio/región principal.
-
-#### Míralo en vivo
+#### Ejemplos
 
 ```animacion
-lx10-retencion
+lxv10-retencion
 ```
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `scripts/21_backup_fechado.sh`:
+`aurora-sys/scripts/21b_retencion.sh`
 
 ```bash
+cat > scripts/21_backup_fechado.sh <<'FIN'
 #!/usr/bin/env bash
 set -euo pipefail
-mkdir -p backups
-fecha=$(date +%Y%m%d-%H%M%S)
-destino="backups/aurora-$fecha.tar.gz"
+cd "$(dirname "$0")/.."
+destino="backups/aurora-$(date +%Y%m%d-%H%M%S).tar.gz"
 tar -czf "$destino" datos logs
-ls -1 "$destino"
+tar -tzf "$destino" > /dev/null                       # verificar ANTES de borrar
+ls -1t backups/aurora-*.tar.gz | tail -n +8 | xargs -r rm   # conservar 7
+echo "backup: $destino"
+FIN
+chmod +x scripts/21_backup_fechado.sh
+rm -f backups/aurora-*
+for d in 01 02 03 04 05 06 07 08 09; do touch -d "2026-01-$d" backups/aurora-202601$d.tar.gz; done
+echo "antes: $(ls backups/aurora-*.tar.gz | wc -l)"
+scripts/21_backup_fechado.sh | sed 's/[0-9]\{8\}-[0-9]\{6\}/FECHA/'
+echo "quedan: $(ls backups/aurora-*.tar.gz | wc -l)"
+ls backups/aurora-202601*.tar.gz | head -n 1
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
 
 ```bash
-bash scripts/21_backup_fechado.sh
+bash scripts/21b_retencion.sh
 ```
 
-Generaste un respaldo fechado reproducible dentro de `backups/` listo para ser disparado por `systemd timer`.
-
-**Salida esperada:**
-```text
-backups/aurora-2026....tar.gz
+```salida
+antes: 9
+backup: backups/aurora-FECHA.tar.gz
+quedan: 7
+backups/aurora-20260104.tar.gz
 ```
 
-**Trampa común:** Borrar respaldos viejos ANTES de verificar que el respaldo nuevo de hoy se creó correctamente y no está vacío.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Orden correcto:** 1) Crear nuevo backup -> 2) Verificar checksum/tamaño -> 3) Recién ahí purgar los mayores a N días.
+1. Ejecuta el ejemplo: hay 9, se crea uno y se borran los 3 más viejos.
+2. **Rompe y comprueba · 2 min:** renombra `datos` un momento. El backup falla y no se borra ningún archivo.
 
-#### Ejercicio verificable 3
-En un script de backup con retención, ¿por qué debes verificar el backup nuevo ANTES de borrar los backups antiguos?
+**Si no ves eso:** devuelve el nombre a la carpeta `datos`.
 
-**Respuesta esperada:** Para evitar quedarte sin ningún respaldo válido si el backup de hoy falló o quedó vacío
-
-</details>
-
-#### Detecta el error
-Un servicio falla al arrancar y en lugar de revisar `journalctl -u servicio` o `systemctl status`, se reinicia la máquina a ciegas.
-
-## Autoevaluación interactiva
+## Autoevaluación del capítulo
 
 ```practica
-id: lxm10-cron
-pregunta: ¿Cuántos campos de tiempo tiene una línea cron clásica (antes del comando)?
-respuesta: 5
-pista: minuto hora díaMes mes díaSemana.
-solucion: Son 5: `m h dom mon dow comando`.
+id: lx10-flock
+pregunta: ¿Qué orden impide que dos ejecuciones de cron se solapen?
+texto: flock
+paso: Usa un archivo como candado.
+paso: Respuesta: flock.
 ```
 
 ```practica
-id: lxm10-why
-pregunta: Un timer de systemd frente a cron aporta…
-opciones:
-- [x] dependencias, logs integrados y reintentos
-- menos seguridad
-- que no deja registro
-- que no se puede programar
-pista: Integrado con systemd.
-solucion: Los timers se integran con units, journald y dependencias.
+id: lx10-persist
+pregunta: ¿Qué opción del timer ejecuta una tarea perdida por estar apagado?
+texto: Persistent=true
+paso: Va en la sección Timer.
+paso: Respuesta: Persistent=true.
 ```
+
+## Qué sigue
+
+En el [módulo 11](/curso/linux/11) endureces el servidor.

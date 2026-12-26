@@ -1,276 +1,209 @@
 # Módulo 11: Hardening de servidores Linux: firewall (ufw/nftables), fail2ban y auditoría
 
+**Objetivo:** cerrar lo que sobra, auditar permisos y diagnosticar fallos a fondo.
+
 **Vienes de:** [Módulo 10: Automatización periódica: cron, systemd timers y respaldos sin solapamientos](/curso/linux/10).
 
 **Sigues con:** [Módulo 12: Control de acceso obligatorio: SELinux y AppArmor](/curso/linux/12).
 
-## Aprende construyendo
+## Punto de partida
 
-### Tema 1: Firewall en Linux (ufw y nftables): política «denegar todo por defecto» · Avanzado · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- permitir ssh antes de activar ufw (`sudo ufw allow openssh && sudo ufw enable`): Si activas el firewall sin permitir SSH primero, te quedas fuera del servidor
-- abrir solo `80/tcp` y `443/tcp` para tráfico web: Todo puerto interno (`3000`, `5432`, `6379`) queda bloqueado desde fuera
-- recordar que docker manipula `iptables` directo al publicar `-p 5432:5432`: Por eso siempre enlaza a `127.0.0.1:5432:5432` o usa redes internas
-
-**Problema real:** Alguien arranca Redis (`6379`) o PostgreSQL (`5432`) en un VPS sin firewall y en 15 minutos bots automatizados lo comprometen.
-
-**Modelo mental:** Un firewall con política `default deny incoming` es una puerta cerrada con llave donde solo abres 2 o 3 ventanillas autorizadas.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Net["Internet"] --> FW["UFW / nftables (default deny incoming)"]
-  FW -->|"Permitir solo 22, 80, 443"| Srv["Servidor seguro"]
-```
-
-1. **Permitir SSH ANTES de activar UFW (`sudo ufw allow OpenSSH && sudo ufw enable`):** Si activas el firewall sin permitir SSH primero, te quedas fuera del servidor.
-2. **Abrir solo `80/tcp` y `443/tcp` para tráfico web:** Todo puerto interno (`3000`, `5432`, `6379`) queda bloqueado desde fuera.
-3. **Recordar que Docker manipula `iptables` directo al publicar `-p 5432:5432`:** Por eso siempre enlaza a `127.0.0.1:5432:5432` o usa redes internas.
-
-#### Conceptos clave
-- **UFW / nftables:** Herramientas de firewall del kernel Linux (`nftables` es el motor moderno; `ufw` su interfaz sencilla en Ubuntu/Debian).
-- **Default Deny:** Postura de seguridad donde todo tráfico entrante no permitido explícitamente queda bloqueado.
-
-#### Míralo en vivo
-
-```animacion
-lx11-firewall
-```
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `docs/hardening-firewall.md`:
-
-```markdown
-# Endurecimiento base de firewall (UFW)
-1. `sudo ufw default deny incoming`
-2. `sudo ufw default allow outgoing`
-3. `sudo ufw allow OpenSSH` (¡SIEMPRE ANTES DE ENABLE!)
-4. `sudo ufw allow 80/tcp && sudo ufw allow 443/tcp`
-5. `sudo ufw enable && sudo ufw status verbose`
-```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
+Trabaja en una terminal de Linux (en macOS o Windows, el Ubuntu del [módulo 0](/curso/linux/0)). Este punto de partida recrea los archivos del proyecto; puedes repetirlo cuando quieras.
 
 ```bash
-test -f docs/hardening-firewall.md && echo "Guia firewall lista"
+mkdir -p ~/labs/linux/aurora-sys && cd ~/labs/linux/aurora-sys
 ```
 
-Cinco comandos que elevan drásticamente la seguridad de cualquier servidor Linux nuevo.
-
-**Salida esperada:**
-```text
-Guia firewall lista
-```
-
-> **Trampa común:** Ejecutar `sudo ufw enable` antes de `sudo ufw allow OpenSSH`: te desconectas de tu propio servidor en la nube.
-
-**Si algo falla:**
-- **En AWS/GCP/Azure:** Combina Security Groups / Cloud Firewall en la nube con UFW local como doble capa.
-
-#### Ejercicio verificable 1
-Al configurar `ufw` por SSH en un servidor remoto, ¿qué regla debes agregar obligatoriamente ANTES de ejecutar `sudo ufw enable`?
-
-**Respuesta esperada:** sudo ufw allow OpenSSH (o el puerto SSH configurado) para no bloquearte el acceso al servidor
-
-</details>
-
-### Tema 2: Auditoría de seguridad local: permisos débiles, servicios sobrantes y logs · Avanzado · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- detectar archivos sensibles con permisos demasiado abiertos: Comprueba `datos/secreto.env` en `aurora-sys`
-- desactivar servicios innecesarios (`systemctl list-unit-files --state=enabled`): Todo daemon que no usas es superficie de ataque gratuita
-- revisar accesos fallidos en `/var/log/auth.log` o `journalctl -u ssh`: Visibilidad ante escaneos
-
-**Problema real:** Un archivo `.env` queda con permiso `644` (legible por cualquier usuario del sistema) durante meses sin que nadie lo note.
-
-**Modelo mental:** Un pequeño script de auditoría revisa automáticamente que ningún archivo `*.env` tenga permisos para grupo u otros (`go=`).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Aud["Auditoría periódica"] --> P1["Permisos de *.env (solo 600)"]
-  Aud --> P2["Puertos mínimos + parches"]
-```
-
-1. **Detectar archivos sensibles con permisos demasiado abiertos:** Comprueba `datos/secreto.env` en `aurora-sys`.
-2. **Desactivar servicios innecesarios (`systemctl list-unit-files --state=enabled`):** Todo daemon que no usas es superficie de ataque gratuita.
-3. **Revisar accesos fallidos en `/var/log/auth.log` o `journalctl -u ssh`:** Visibilidad ante escaneos.
-
-#### Conceptos clave
-- **Superficie de ataque:** Suma de todos los puertos, servicios, usuarios y archivos expuestos que un atacante podría explotar.
-- **`Lynis`:** Herramienta open-source de auditoría de seguridad que evalúa configuraciones de hardening en Linux.
-
-#### Míralo en vivo
-
-```animacion
-lx11-auditoria
-```
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `scripts/22_auditoria_permisos.sh`:
+`aurora-sys/lab.sh`
 
 ```bash
 #!/usr/bin/env bash
-set -euo pipefail
-malos=$(find datos -name "*.env" -perm /077 2>/dev/null || true)
-if [[ -n "$malos" ]]; then
-  echo "ALERTA permisos inseguros en: $malos" >&2
-  exit 1
-fi
-echo "Permisos de secretos auditados: OK (sin acceso a grupo/otros)"
+mkdir -p datos logs scripts docs backups
+printf '%s\n' 'id,nombre,categoria,precio,stock' '1,Teclado,Tecnologia,90,12' '2,Mouse,Tecnologia,40,30' '3,Silla,Oficina,150,5' '4,Lampara,Oficina,35,0' '5,Cafetera,Hogar,60,8' > datos/productos.csv
+printf '%s\n' '2026-01-10 08:00:01 INFO servidor iniciado' '2026-01-10 08:05:12 WARN disco al 81%' '2026-01-10 08:07:40 ERROR pago rechazado pedido=1001' '2026-01-10 08:09:03 INFO pedido=1002 creado' '2026-01-10 08:12:55 ERROR sin stock producto=4' > logs/aurora.log
+echo "lista"
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
 
 ```bash
-bash scripts/22_auditoria_permisos.sh
+bash lab.sh
 ```
 
-El script confirma que `datos/secreto.env` conserva permisos estrictos (`600`) sin fuga hacia grupo u otros.
-
-**Salida esperada:**
-```text
-Permisos de secretos auditados: OK (sin acceso a grupo/otros)
+```salida
+lista
 ```
 
-> **Trampa común:** Dejar cuentas de prueba o llaves SSH de ex-empleados en `~/.ssh/authorized_keys`.
+## Aprende construyendo
 
-**Si algo falla:**
-- **Nota de compatibilidad:** En macOS BSD `find`, `-perm +077` o `stat -f %Lp` realiza la misma comprobación.
+### Tema 1: Firewall en Linux (ufw y nftables): política «denegar todo por defecto» · Experto · 40 min
 
-#### Ejercicio verificable 2
-¿Por qué debes deshabilitar servicios del sistema que no utilizas en un servidor Linux de producción?
+#### Explicación
 
-**Respuesta esperada:** Para reducir la superficie de ataque y liberar memoria y puertos innecesarios
+Un **firewall** decide qué conexiones entran. La política segura es negar todo lo entrante y abrir solo lo necesario.
 
-</details>
+`ufw` es la forma sencilla de configurar el filtro del kernel (nftables).
 
-### Tema 3: Diagnóstico profundo de fallos: strace, dmesg y logs del kernel · Avanzado · 40 min
+**Antes** de activarlo en un servidor remoto, permite SSH. Si no, te quedas fuera.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- usar `strace -e trace=openat` para detectar archivos faltantes o permisos: Ahorra horas de adivinanzas
-- revisar `dmesg -t | grep -i -e "oom|killed|error"` tras caídas misteriosas: Confirma si el kernel intervino
-- nunca dejar `strace` pegado a un proceso de producción de alto tráfico: Añade sobrecarga; úsalo brevemente o en staging
-
-**Problema real:** Un binario responde solo «Error de configuración» y nadie sabe qué ruta exacta intentó abrir.
-
-**Modelo mental:** `strace -e trace=openat ./programa` muestra cada archivo que el programa intenta abrir y el código exacto del kernel (`ENOENT`, `EACCES`); y `dmesg -T` muestra si el kernel mató un proceso por OOM (`Out of memory`).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Bin["Binario falla sin mensaje"] -->|"strace -e openat"| Path["Muestra ruta exacta ENOENT / EACCES"]
-  Kernel["dmesg -T"] --> OOM["Detecta OOM killer o fallos de disco"]
-```
-
-1. **Usar `strace -e trace=openat` para detectar archivos faltantes o permisos:** Ahorra horas de adivinanzas.
-2. **Revisar `dmesg -T | grep -i -E "oom|killed|error"` tras caídas misteriosas:** Confirma si el kernel intervino.
-3. **Nunca dejar `strace` pegado a un proceso de producción de alto tráfico:** Añade sobrecarga; úsalo brevemente o en staging.
-
-#### Conceptos clave
-- **`strace`:** Herramienta de diagnóstico de Linux que intercepta y muestra las llamadas al sistema (*syscalls*) de un proceso.
-- **`dmesg`:** Muestra el búfer de mensajes del kernel (hardware, discos, red y OOM killer).
-
-#### Míralo en vivo
+#### Ejemplos
 
 ```animacion
-lx11-diagnostico
+lxv11-firewall
 ```
 
-</details>
+Hazlo en una máquina de práctica y como administrador.
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `docs/diagnostico-kernel.md`:
-
-```markdown
-# Herramientas de diagnóstico profundo en Linux
-- Qué archivos intenta abrir un proceso: `strace -f -e trace=openat,connect <comando>`
-- Detectar OOM killer del kernel: `sudo dmesg -T | grep -i -E "out of memory|killed process"`
-- Archivos abiertos por un PID: `lsof -p <PID>`
-```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
+`aurora-sys/scripts/21c_firewall.sh`
 
 ```bash
-test -f docs/diagnostico-kernel.md && echo "Guia diagnostico kernel lista"
+DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ufw >/dev/null 2>&1
+ufw default deny incoming >/dev/null
+ufw allow 22/tcp >/dev/null
+ufw allow 443/tcp >/dev/null
+ufw --force enable
+ufw status verbose | grep -E 'Status|Default|ALLOW'
+ufw --force disable
 ```
 
-Estas 3 herramientas son el recurso definitivo cuando los logs normales de aplicación no bastan.
-
-**Salida esperada:**
-```text
-Guia diagnostico kernel lista
+```bash
+bash scripts/21c_firewall.sh
 ```
 
-**Trampa común:** Asumir un bug de tu código cuando el verdadero culpable fue el OOM killer del kernel (visible en `dmesg`).
+```salida
+Firewall is active and enabled on system startup
+Status: active
+Default: deny (incoming), allow (outgoing), deny (routed)
+22/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+Firewall stopped and disabled on system startup
+```
 
-**Si algo falla:**
-- **Alternativa moderna en kernels nuevos:** Herramientas basadas en **eBPF** (`bpftrace`) permiten observar syscalls en producción con sobrecarga mínima.
+#### Comprueba que funciona
 
-#### Ejercicio verificable 3
-En Linux, ¿qué comando te permite ver si el kernel mató un proceso por falta de memoria (*OOM killer*)?
+1. Ejecuta el ejemplo.
+2. Añade `ufw allow from 10.0.0.0/8 to any port 5432` y mira el estado.
 
-**Respuesta esperada:** dmesg (por ejemplo dmesg -T | grep -i oom)
+**Si no ves eso:** un contenedor sin privilegios no puede cambiar el firewall.
 
-</details>
+### Tema 2: Auditoría de seguridad local: permisos débiles, servicios sobrantes y logs · Experto · 40 min
 
-#### Detecta el error
-Un script Bash usa `rm -rf $DIR/*` cuando `$DIR` quedó vacío, intentando borrar `/*`. ¿Por qué `"${DIR:?}"` y `set -euo pipefail` protegen contra eso?
+#### Explicación
 
-## Autoevaluación interactiva
+Auditar es responder: ¿qué secretos puede leer cualquiera?, ¿qué escucha en la red?, ¿quién puede ser administrador?
+
+`find -perm /077` encuentra archivos accesibles a grupo u otros. `ss -ltn` lista lo expuesto. En `/etc/passwd`, solo root debe tener UID 0.
+
+Un guion de auditoría termina con código distinto de cero si encuentra algo.
+
+#### Ejemplos
+
+```animacion
+lxv11-auditoria
+```
+
+`aurora-sys/scripts/22_auditoria_permisos.sh`
+
+```bash
+set -euo pipefail
+malos=$(find datos -name "*.env" -perm /077)
+if [[ -n "$malos" ]]; then
+  echo "ALERTA permisos inseguros: $malos" >&2
+  exit 1
+fi
+awk -F: '$3 == 0 {print "UID 0: " $1}' /etc/passwd
+echo "auditoría OK"
+```
+
+```bash
+bash scripts/22_auditoria_permisos.sh || true
+```
+
+```salida
+UID 0: root
+auditoría OK
+```
+
+Crea un secreto mal protegido, audita, corrige y vuelve a auditar:
+
+```bash
+echo TOKEN=1 > datos/secreto.env; chmod 644 datos/secreto.env
+bash scripts/22_auditoria_permisos.sh; echo "código $?"
+chmod 600 datos/secreto.env
+bash scripts/22_auditoria_permisos.sh; echo "código $?"
+```
+
+```salida
+ALERTA permisos inseguros: datos/secreto.env
+código 1
+UID 0: root
+auditoría OK
+código 0
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo: primero código 1, después 0.
+2. Añade al guion una revisión de puertos en `0.0.0.0` con `ss`.
+
+**Si no ves eso:** sin `secreto.env` la auditoría pasa desde el principio.
+
+### Tema 3: Diagnóstico profundo de fallos: strace, dmesg y logs del kernel · Experto · 40 min
+
+#### Explicación
+
+`strace` muestra las **llamadas al sistema** de un programa: qué archivos intenta abrir y qué error recibe.
+
+`ENOENT` significa que no existe y `EACCES`, que no hay permiso.
+
+`dmesg` y `journalctl -k` muestran los mensajes del kernel; ahí queda cuando el **OOM killer** mata un proceso por falta de memoria.
+
+#### Ejemplos
+
+```animacion
+lxv11-strace
+```
+
+`aurora-sys/scripts/22b_strace.sh`
+
+```bash
+printf 'cat /etc/aurora.conf 2>/dev/null || echo "error al iniciar"\n' > app.sh
+bash app.sh
+strace -f -e trace=openat bash app.sh 2>&1 | grep -o 'openat(.*aurora.*' 
+```
+
+```bash
+bash scripts/22b_strace.sh
+```
+
+```salida
+error al iniciar
+openat(AT_FDCWD, "/etc/aurora.conf", O_RDONLY) = -1 ENOENT (No such file or directory)
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo: el mensaje genérico esconde el archivo que falta; `strace` lo nombra.
+2. En tu servidor busca muertes por memoria con `journalctl -k | grep -i 'out of memory'`.
+
+**Si no ves eso:** instala `strace`; en contenedores puede necesitar permisos extra.
+
+## Autoevaluación del capítulo
 
 ```practica
-id: lxm11-ufw
-pregunta: `ufw` y `nftables` sirven para…
-opciones:
-- [x] configurar el firewall (reglas de red)
-- editar texto
-- gestionar usuarios
-- comprimir archivos
-pista: Muro de fuego.
-solucion: Controlan qué tráfico de red se permite o bloquea.
+id: lx11-ssh
+pregunta: Antes de activar ufw en un servidor remoto, ¿qué puerto hay que permitir? Responde con el número.
+texto: 22
+paso: Es el de SSH.
+paso: Respuesta: 22.
 ```
 
 ```practica
-id: lxm11-f2b
-pregunta: `fail2ban` protege contra…
-opciones:
-- [x] ataques de fuerza bruta bloqueando IPs tras intentos fallidos
-- virus de correo
-- discos llenos
-- puertos cerrados
-pista: Banea a los insistentes.
-solucion: Lee logs y bloquea IPs con demasiados intentos fallidos.
+id: lx11-enoent
+pregunta: ¿Qué error de strace indica que un archivo no existe?
+texto: ENOENT
+paso: EACCES es falta de permiso.
+paso: Respuesta: ENOENT.
 ```
+
+## Qué sigue
+
+En el [módulo 12](/curso/linux/12) añades control de acceso obligatorio.

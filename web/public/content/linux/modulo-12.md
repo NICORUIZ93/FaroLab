@@ -1,139 +1,194 @@
 # Módulo 12: Control de acceso obligatorio: SELinux y AppArmor
 
+**Objetivo:** entender el control de acceso obligatorio y diagnosticar un acceso denegado.
+
 **Vienes de:** [Módulo 11: Hardening de servidores Linux: firewall (ufw/nftables), fail2ban y auditoría](/curso/linux/11).
 
 **Sigues con:** [Módulo 13: Proyecto final master Linux: suite operativa completa de administración de servidor](/curso/linux/13).
 
-Los permisos `rwx` del módulo 3 son **control de acceso discrecional** (DAC): el dueño de un archivo decide quién entra. El **control de acceso obligatorio** (MAC) va más allá: el sistema impone una política que ni siquiera `root` puede saltarse por descuido. Las dos implementaciones son **SELinux** (Red Hat/Fedora) y **AppArmor** (Ubuntu/Debian/SUSE).
+## Punto de partida
 
-> **Nota:** este módulo se practica en un servidor con SELinux o AppArmor activos. En un contenedor sin ellos, los comandos `getenforce`/`aa-status` no existen; las salidas mostradas son de un host configurado y sirven de referencia.
+Trabaja en una terminal de Linux (en macOS o Windows, el Ubuntu del [módulo 0](/curso/linux/0)). Este punto de partida recrea los archivos del proyecto; puedes repetirlo cuando quieras.
 
-**Si usas Mac:** al pegar comandos, la Terminal no ignora lo que va después de `#` y lo trata como parte del comando. Antes de empezar, ejecuta `setopt interactivecomments` en cada ventana que abras; así los comentarios no se ejecutan.
+```bash
+mkdir -p ~/labs/linux/aurora-sys && cd ~/labs/linux/aurora-sys
+```
+
+`aurora-sys/lab.sh`
+
+```bash
+#!/usr/bin/env bash
+mkdir -p datos logs scripts docs backups
+printf '%s\n' 'id,nombre,categoria,precio,stock' '1,Teclado,Tecnologia,90,12' '2,Mouse,Tecnologia,40,30' '3,Silla,Oficina,150,5' '4,Lampara,Oficina,35,0' '5,Cafetera,Hogar,60,8' > datos/productos.csv
+printf '%s\n' '2026-01-10 08:00:01 INFO servidor iniciado' '2026-01-10 08:05:12 WARN disco al 81%' '2026-01-10 08:07:40 ERROR pago rechazado pedido=1001' '2026-01-10 08:09:03 INFO pedido=1002 creado' '2026-01-10 08:12:55 ERROR sin stock producto=4' > logs/aurora.log
+echo "lista"
+```
+
+```bash
+bash lab.sh
+```
+
+```salida
+lista
+```
 
 ## Aprende construyendo
 
-### Tema 1: SELinux: contextos, modos y por qué root no basta · Avanzado · 40 min
+### Tema 1: SELinux: contextos de seguridad, getenforce/sestatus y modos · Experto · 30 min
 
-#### Objetivos
-Al terminar sabrás:
-- leer el modo actual de SELinux con `getenforce` y `sestatus`.
-- ver el **contexto de seguridad** de un archivo o proceso con `ls -Z` y `ps -Z`.
-- entender la diferencia entre los modos `enforcing`, `permissive` y `disabled`.
+#### Explicación
 
-#### Cómo funciona
+Los permisos `rwx` los decide el dueño. El **control obligatorio** (MAC) añade una política que ni `root` se salta sin cambiarla.
 
-```mermaid
-flowchart LR
-  P["Proceso (contexto httpd_t)"] --> Q{"¿la política permite httpd_t -> este archivo?"}
-  Q -->|sí| OK["acceso concedido"]
-  Q -->|no| X["denegado + registrado en audit.log"]
+**SELinux** (Fedora, RHEL) pone una **etiqueta** a cada proceso y archivo, y solo permite las combinaciones de la política.
+
+Modos: `enforcing` bloquea, `permissive` solo registra y `disabled` está apagado. Se consultan con `getenforce` y `sestatus`; las etiquetas, con `ls -Z` y `ps -Z`.
+
+**Aviso:** las órdenes de SELinux de este capítulo no se ejecutaron al preparar el curso, porque requieren una máquina con SELinux. Por eso no verás salidas.
+
+#### Ejemplos
+
+```animacion
+lxv12-capas
 ```
 
-SELinux etiqueta cada proceso y cada archivo con un **contexto** (por ejemplo `httpd_t` para el servidor web, `httpd_sys_content_t` para su contenido). La política define qué contexto puede tocar a cuál. Aunque un proceso corra como root, si su contexto no tiene permiso sobre un archivo, SELinux lo **niega**. Hay tres modos: `enforcing` (aplica y bloquea), `permissive` (solo registra, no bloquea, útil para depurar) y `disabled`.
-
-#### Conceptos clave
-- **DAC vs MAC:** DAC son los permisos del dueño (`rwx`); MAC es una política global que el sistema impone por encima.
-- **Contexto de seguridad:** la etiqueta `usuario:rol:tipo:nivel` que SELinux asigna a procesos y archivos; el **tipo** es lo que más se usa.
-
-#### Implementación paso a paso
+`aurora-sys/scripts/22c_mac.sh`
 
 ```bash
-# modo actual y estado
-getenforce
-sestatus | grep -i "mode"
-# contexto de un archivo y de un proceso
-ls -Z /var/www/html/index.html
-ps -eZ | grep httpd | head -1
-# cambiar a permissive en caliente para depurar (sin reiniciar)
-sudo setenforce 0 && getenforce
+mount -t securityfs none /sys/kernel/security 2>/dev/null || true
+tr ',' '\n' < /sys/kernel/security/lsm; echo
+command -v getenforce || echo "getenforce no está: este sistema no usa SELinux"
 ```
-
-```text
-Enforcing
-Current mode:                   enforcing
-unconfined_u:object_r:httpd_sys_content_t:s0 /var/www/html/index.html
-system_u:system_r:httpd_t:s0     1234 ?  00:00:00 httpd
-Permissive
-```
-
-#### Ejercicio verificable 1
-En un host con SELinux, ejecuta `getenforce`. Debes ver `Enforcing` (o `Permissive`). Luego `ls -Z` sobre un archivo de `/var/www/html` y confirma que su tipo es `httpd_sys_content_t`. Si una web da 403 pese a permisos `rwx` correctos, ejecuta `sudo ausearch -m avc -ts recent` y verás la negación de SELinux: la causa es el contexto, no los permisos.
-
-### Tema 2: AppArmor: perfiles por ruta · Avanzado · 35 min
-
-#### Objetivos
-Al terminar sabrás:
-- ver el estado de AppArmor y sus perfiles con `aa-status`.
-- entender un perfil basado en **rutas** (a diferencia de los tipos de SELinux).
-- poner un perfil en modo `complain` (registra) o `enforce` (bloquea).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  A["Perfil de /usr/sbin/nginx"] --> R["lista de rutas permitidas y su modo (r, w, k...)"]
-  R --> D{"nginx toca una ruta fuera del perfil"}
-  D -->|enforce| X["denegado"]
-  D -->|complain| L["permitido pero registrado"]
-```
-
-AppArmor confina un programa con un **perfil**: una lista de rutas que puede leer/escribir y con qué permisos. A diferencia de SELinux (que etiqueta por tipo), AppArmor razona por **ruta de archivo**, lo que lo hace más fácil de leer y escribir. Cada perfil está en `enforce` (bloquea lo no permitido) o `complain` (solo registra, para afinarlo sin romper el servicio).
-
-#### Conceptos clave
-- **Perfil (profile):** archivo en `/etc/apparmor.d/` que lista las rutas y permisos de un programa.
-- **enforce vs complain:** aplicar y bloquear, o solo registrar para depurar antes de activar.
-
-#### Implementación paso a paso
 
 ```bash
-# estado y perfiles cargados
-sudo aa-status | head -4
-# poner un perfil en modo complain (registra, no bloquea) para afinarlo
-sudo aa-complain /usr/sbin/nginx
-# y luego aplicarlo
-sudo aa-enforce /usr/sbin/nginx
-# ver denegaciones recientes
-sudo journalctl -k | grep -i apparmor | tail -2
+bash scripts/22c_mac.sh
 ```
 
-```text
-apparmor module is loaded.
-30 profiles are loaded.
-28 profiles are in enforce mode.
-2 profiles are in complain mode.
-Setting /usr/sbin/nginx to complain mode.
-Setting /usr/sbin/nginx to enforce mode.
+```salida
+lockdown
+capability
+landlock
+bpf
+getenforce no está: este sistema no usa SELinux
 ```
 
-#### Ejercicio verificable 2
-En un host con AppArmor (Ubuntu), ejecuta `sudo aa-status`. Debes ver cuántos perfiles están en `enforce` y cuántos en `complain`. Pon un perfil en `complain`, usa el servicio, revisa `journalctl -k | grep apparmor` para ver qué rutas pediría bloquear, ajusta el perfil y pásalo a `enforce`. Ese ciclo complain→ajuste→enforce es cómo se endurece un servicio sin romperlo.
+En una máquina Fedora o Rocky con SELinux ejecuta: `getenforce`, `sestatus`, `ls -Z /var/www/html` y `ps -eZ | grep httpd`.
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo y busca `apparmor` o `selinux` en la lista.
+2. En una máquina virtual con Fedora, anota el modo que da `getenforce`.
+
+**Si no ves eso:** la lista depende del kernel de tu máquina.
+
+### Tema 2: AppArmor: perfiles por ruta y ciclo complain -> enforce · Experto · 30 min
+
+#### Explicación
+
+**AppArmor** (Ubuntu, Debian, SUSE) limita cada programa con un **perfil** que nombra las rutas que puede usar.
+
+En modo `complain` registra lo que habría bloqueado: así se afina el perfil. En `enforce` bloquea.
+
+SELinux etiqueta los objetos; AppArmor describe rutas, y suele ser más fácil de leer.
+
+**Aviso:** no se ejecutaron al preparar el curso; necesitan una máquina Ubuntu con AppArmor activo.
+
+#### Ejemplos
+
+```animacion
+lxv12-perfil
+```
+
+`aurora-sys/scripts/22d_apparmor.sh`
+
+```bash
+command -v aa-status || echo "aa-status no está: instala apparmor y apparmor-utils en una máquina virtual"
+```
+
+```bash
+bash scripts/22d_apparmor.sh
+```
+
+```salida
+aa-status no está: instala apparmor y apparmor-utils en una máquina virtual
+```
+
+En una máquina virtual Ubuntu: `sudo apt install apparmor-utils`, `sudo aa-status`, `sudo aa-complain /usr/sbin/nginx`, prueba la aplicación, revisa `sudo journalctl -k | grep -i apparmor` y aplica `sudo aa-enforce /usr/sbin/nginx`.
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo.
+2. En la máquina virtual, confirma con `aa-status` cuántos perfiles están en `enforce`.
+
+**Si no ves eso:** dentro de un contenedor AppArmor lo controla el equipo anfitrión.
+
+### Tema 3: Diagnosticar un 403 causado por contexto SELinux, no por permisos · Experto · 30 min
+
+#### Explicación
+
+Síntoma: el servidor web responde **403** y los permisos `rwx` son correctos.
+
+Orden de diagnóstico: 1) permisos de toda la ruta con `namei -l`; 2) modo con `getenforce`; 3) etiqueta con `ls -Z`; 4) denegaciones con `ausearch -m avc -ts recent`.
+
+El arreglo es **etiquetar bien** (`semanage fcontext` y `restorecon`), no desactivar SELinux. `permissive` sirve solo para confirmar la causa.
+
+#### Ejemplos
+
+```animacion
+lxv12-403
+```
+
+`aurora-sys/scripts/22e_ruta.sh`
+
+```bash
+mkdir -p /srv/web && echo hola > /srv/web/index.html
+chmod 700 /srv/web
+id web >/dev/null 2>&1 || useradd -r web
+namei -l /srv/web/index.html
+runuser -u web -- cat /srv/web/index.html
+chmod 755 /srv/web
+runuser -u web -- cat /srv/web/index.html
+```
+
+```bash
+bash scripts/22e_ruta.sh
+```
+
+```salida
+f: /srv/web/index.html
+drwxr-xr-x root root /
+drwxr-xr-x root root srv
+drwx------ root root web
+-rw-r--r-- root root index.html
+cat: /srv/web/index.html: Permission denied
+hola
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo: aquí la causa sí son los permisos de una carpeta.
+2. Si tras esto sigue el 403 en un sistema con SELinux, sigue con los pasos 2 a 4.
+
+**Si no ves eso:** `namei` viene en el paquete `util-linux`.
+
+## Autoevaluación del capítulo
+
+```practica
+id: lx12-permissive
+pregunta: ¿Qué modo de SELinux registra sin bloquear?
+texto: permissive
+paso: Sirve para confirmar la causa.
+paso: Respuesta: permissive.
+```
+
+```practica
+id: lx12-enforce
+pregunta: ¿Qué modo de AppArmor bloquea de verdad?
+texto: enforce
+paso: complain solo registra.
+paso: Respuesta: enforce.
+```
 
 ## Qué sigue
 
-En el **Módulo 13** cierras el curso: la suite operativa completa que junta logs, inventario, backup verificado y chequeo de salud, ahora sobre un servidor endurecido con firewall, auditoría y control de acceso obligatorio.
-
-## Autoevaluación interactiva
-
-```practica
-id: lxm12-mac
-pregunta: SELinux y AppArmor implementan…
-opciones:
-- [x] control de acceso obligatorio (MAC)
-- un antivirus
-- un firewall de red
-- un gestor de paquetes
-pista: MAC, más allá de rwx.
-solucion: Imponen políticas que ni root puede saltarse fácilmente, por encima de los permisos normales.
-```
-
-```practica
-id: lxm12-min
-pregunta: El principio de mínimo privilegio dice…
-opciones:
-- [x] dar solo los permisos estrictamente necesarios
-- dar todo a todos
-- usar siempre root
-- desactivar permisos
-pista: Lo mínimo para funcionar.
-solucion: Cada proceso/usuario recibe solo lo justo que necesita.
-```
+En el [módulo 13](/curso/linux/13) juntas todo en un proyecto.

@@ -6419,12 +6419,16 @@
     ],
     "12": [
       {
-        "title": "SELinux: contextos, modos y por qué root no basta",
-        "fragment": "tema-1-selinux-contextos-modos-y-por-que-root-no-basta"
+        "title": "SELinux: contextos de seguridad, getenforce/sestatus y modos",
+        "fragment": "tema-1-selinux-contextos-de-seguridad-getenforce-sestatus-y-modos"
       },
       {
-        "title": "AppArmor: perfiles por ruta",
-        "fragment": "tema-2-apparmor-perfiles-por-ruta"
+        "title": "AppArmor: perfiles por ruta y ciclo complain -> enforce",
+        "fragment": "tema-2-apparmor-perfiles-por-ruta-y-ciclo-complain-enforce"
+      },
+      {
+        "title": "Diagnosticar un 403 causado por contexto SELinux, no por permisos",
+        "fragment": "tema-3-diagnosticar-un-403-causado-por-contexto-selinux-no-por-permisos"
       }
     ],
     "13": [

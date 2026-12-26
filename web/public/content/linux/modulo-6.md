@@ -1,266 +1,192 @@
 # Módulo 6: Redes desde la terminal: puertos, DNS, HTTP con curl y diagnóstico
 
+**Objetivo:** saber qué escucha, qué responde y cómo se resuelve un nombre.
+
 **Vienes de:** [Módulo 5: Gestión de paquetes, discos, montaje y archivos comprimidos (tar)](/curso/linux/5).
 
 **Sigues con:** [Módulo 7: SSH profesional: llaves Ed25519, ~/.ssh/config, SCP/rsync y túneles seguros](/curso/linux/7).
 
-## Aprende construyendo
+## Punto de partida
 
-### Tema 1: Puertos en escucha (ss / lsof) e interfaces de red (ip addr) · Intermedio · 40 min
+Trabaja en una terminal de Linux (en macOS o Windows, el Ubuntu del [módulo 0](/curso/linux/0)). Este punto de partida recrea los archivos del proyecto; puedes repetirlo cuando quieras.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- distinguir escuchar en `127.0.0.1:8080` (solo local) vs `0.0.0.0:8080` (toda la red): Causa #1 de fallos de acceso remoto
-- usar `ip -br addr` e `ip route` en servidores linux modernos: Reemplazan al antiguo `ifconfig`
-- comprobar puertos locales de tu máquina de forma portable: Verificación directa sin privilegios
-
-**Problema real:** Un desarrollador reinicia su computadora entera solo para liberar el puerto `8080`.
-
-**Modelo mental:** `ss -tulpn` en Linux (o `lsof -iTCP -sTCP:LISTEN -nP` en macOS/Linux) te muestra el mapa exacto: proceso, PID, IP (`127.0.0.1` vs `0.0.0.0`) y puerto.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Q["¿Quién usa el puerto 8080?"] --> SS["ss -tulpn / lsof -i :8080"] --> Fix["PID exacto + interfaz"]
+```bash
+mkdir -p ~/labs/linux/aurora-sys && cd ~/labs/linux/aurora-sys
 ```
 
-1. **Distinguir escuchar en `127.0.0.1:8080` (solo local) vs `0.0.0.0:8080` (toda la red):** Causa #1 de fallos de acceso remoto.
-2. **Usar `ip -br addr` e `ip route` en servidores Linux modernos:** Reemplazan al antiguo `ifconfig`.
-3. **Comprobar puertos locales de tu máquina de forma portable:** Verificación directa sin privilegios.
-
-#### Conceptos clave
-- **`ss -tulpn`:** Muestra sockets TCP/UDP en escucha (`l`), sin resolver DNS (`n`) y con el proceso propietario (`p`).
-- **`127.0.0.1` vs `0.0.0.0`:** `127.0.0.1` acepta solo conexiones desde la misma máquina; `0.0.0.0` escucha en todas las tarjetas de red.
-
-#### Míralo en vivo
-
-```animacion
-lx06-puertos
-```
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `scripts/14_puertos_red.sh`:
+`aurora-sys/lab.sh`
 
 ```bash
 #!/usr/bin/env bash
-set -euo pipefail
-if command -v ss >/dev/null 2>&1; then
-  ss -tuln | head -n 6
-else
-  lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | head -n 6 || echo "Sin puertos TCP locales expuestos"
-fi
+mkdir -p datos logs scripts docs backups
+printf '%s\n' 'id,nombre,categoria,precio,stock' '1,Teclado,Tecnologia,90,12' '2,Mouse,Tecnologia,40,30' '3,Silla,Oficina,150,5' '4,Lampara,Oficina,35,0' '5,Cafetera,Hogar,60,8' > datos/productos.csv
+printf '%s\n' '2026-01-10 08:00:01 INFO servidor iniciado' '2026-01-10 08:05:12 WARN disco al 81%' '2026-01-10 08:07:40 ERROR pago rechazado pedido=1001' '2026-01-10 08:09:03 INFO pedido=1002 creado' '2026-01-10 08:12:55 ERROR sin stock producto=4' > logs/aurora.log
+echo "lista"
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
+```bash
+bash lab.sh
+```
+
+```salida
+lista
+```
+
+## Aprende construyendo
+
+### Tema 1: Puertos en escucha (ss / lsof) e interfaces de red (ip addr) · Aplicación · 40 min
+
+#### Explicación
+
+Una dirección **IP** identifica la máquina y un **puerto**, el programa. `ip addr` muestra las interfaces y `ss -ltnp` qué programas **escuchan**.
+
+`127.0.0.1` solo acepta conexiones de la propia máquina. `0.0.0.0` acepta desde cualquier interfaz.
+
+Una base de datos casi nunca debe escuchar en `0.0.0.0`.
+
+#### Ejemplos
+
+```animacion
+lxv06-puertos
+```
+
+`aurora-sys/scripts/14_puertos_red.sh`
+
+```bash
+python3 -m http.server 8080 --bind 127.0.0.1 --directory datos > logs/web.log 2>&1 & WEB=$!; sleep 1
+ip -brief addr show lo | awk '{print $1, $3}'
+ss -ltnH sport = :8080 | awk '{print $1, $4}'
+kill $WEB; sleep 0.5
+ss -ltnH sport = :8080 | wc -l
+```
 
 ```bash
 bash scripts/14_puertos_red.sh
 ```
 
-Script portable que inspecciona sockets activos tanto en servidores Linux (`ss`) como en macOS (`lsof`).
-
-**Salida esperada:**
-```text
-Lista de puertos en escucha (o aviso si no hay ninguno)
+```salida
+lo 127.0.0.1/8
+LISTEN 127.0.0.1:8080
+0
 ```
 
-> **Trampa común:** Confundir un fallo de firewall con un servicio apagado: primero comprueba localmente si el puerto escucha con `ss -tulpn` y `curl http://127.0.0.1:<puerto>`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Sin permisos para ver el nombre del proceso en `ss -p`:** Ejecuta `sudo ss -tulpn`.
+1. Ejecuta el ejemplo: al matar el programa, el puerto queda libre.
+2. **Rompe y comprueba · 2 min:** arranca dos veces el servidor en 8080. El segundo dice `Address already in use`.
 
-#### Ejercicio verificable 1
-¿Qué significa que un servidor web aparezca escuchando en `127.0.0.1:8080` en lugar de `0.0.0.0:8080`?
+**Si no ves eso:** usa otro puerto si el 8080 ya está ocupado.
 
-**Respuesta esperada:** Que solo acepta conexiones desde la propia máquina local y rechazará peticiones provenientes de otros equipos o contenedores
+### Tema 2: Depurar APIs, cabeceras, TLS y tiempos de respuesta con curl · Aplicación · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Depurar APIs, cabeceras, TLS y tiempos de respuesta con curl · Intermedio · 45 min
+`curl URL` hace una petición HTTP. `-i` muestra cabeceras, `-v` todo el diálogo, `-s` calla el progreso y `-f` hace que un error HTTP dé código de salida distinto de cero.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+`-w` imprime datos de la respuesta: código, tiempo total. `-o` guarda el cuerpo.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- usar siempre `-sfs` en scripts automatizados (`--silent --fail --show-error`): Sin `-f`, `curl` devuelve código de éxito `0` aunque la API responda `500 Internal Server Error`
-- enviar json con `-x post -h "content-type: application/json" -d '{"sku":"caf-001"}': Prueba cualquier API REST desde terminal
-- usar `--max-time 5` para evitar scripts colgados: Timeout explícito siempre
+`200` es correcto, `404` no existe y `500` falló el servidor.
 
-**Problema real:** Un equipo depende de herramientas gráficas pesadas y no sabe probar un endpoint desde un servidor por SSH.
-
-**Modelo mental:** `curl -sS -i` muestra cabeceras y código HTTP; `-f` falla con código distinto de 0 en errores `4xx/5xx` (vital en scripts CI); y `-w` imprime tiempos exactos de DNS, TLS y respuesta.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Curl["curl -sf -w '%{http_code} %{time_total}s'"] --> API["Endpoint HTTP"] --> Out["200 0.045s"]
-```
-
-1. **Usar siempre `-sfS` en scripts automatizados (`--silent --fail --show-error`):** Sin `-f`, `curl` devuelve código de éxito `0` aunque la API responda `500 Internal Server Error`.
-2. **Enviar JSON con `-X POST -H "Content-Type: application/json" -d '{"sku":"CAF-001"}':** Prueba cualquier API REST desde terminal.
-3. **Usar `--max-time 5` para evitar scripts colgados:** Timeout explícito siempre.
-
-#### Conceptos clave
-- **`curl -f` (`--fail`):** Hace que `curl` termine con código de error distinto de 0 cuando recibe respuestas HTTP `4xx` o `5xx`.
-- **`-w` (`--write-out`):** Imprime métricas precisas como `http_code`, `time_namelookup` y `time_total`.
-
-#### Míralo en vivo
+#### Ejemplos
 
 ```animacion
-lx06-curl
+lxv06-curl
 ```
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `docs/chuleta-curl.md`:
-
-```markdown
-# Comandos esenciales de curl
-- Ver cabeceras y status: `curl -i http://localhost:8080/health`
-- POST JSON seguro en script: `curl -sfS --max-time 5 -H "Content-Type: application/json" -d '{"sku":"CAF-001"}' http://localhost:8080/api/pedidos`
-- Medir tiempos: `curl -so /dev/null -w "code=%{http_code} dns=%{time_namelookup}s total=%{time_total}s
-" https://example.com`
-```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
+`aurora-sys/scripts/14b_curl.sh`
 
 ```bash
-test -f docs/chuleta-curl.md && echo "Chuleta curl lista"
+python3 -m http.server 8080 --bind 127.0.0.1 --directory datos > logs/web.log 2>&1 & WEB=$!; sleep 1
+curl -sI http://127.0.0.1:8080/productos.csv | grep -iE '^(HTTP|content-type)'
+curl -s -o /dev/null -w 'productos.csv %{http_code}\n' http://127.0.0.1:8080/productos.csv
+curl -s -o /dev/null -w 'nada %{http_code}\n' http://127.0.0.1:8080/nada
+curl -sf http://127.0.0.1:8080/nada; echo "salida de curl -f: $?"
+kill $WEB
 ```
 
-Estas 3 recetas de `curl` resuelven el 90 % de diagnósticos HTTP en servidores y pipelines.
-
-**Salida esperada:**
-```text
-Chuleta curl lista
+```bash
+bash scripts/14b_curl.sh
 ```
 
-> **Trampa común:** Usar `curl -k` (`--insecure`) en scripts de producción para silenciar errores de certificado TLS en vez de arreglar el certificado.
-
-**Si algo falla:**
-- **Ver qué ocurre durante la negociación TLS:** Añade `-v` (`curl -vI https://...`) para ver fecha de expiración del certificado y cabeceras.
-
-#### Ejercicio verificable 2
-¿Por qué es imprescindible añadir la bandera `-f` (`--fail`) cuando usas `curl` dentro de un script de CI o healthcheck?
-
-**Respuesta esperada:** Porque sin -f curl devuelve código de salida 0 (éxito) aunque el servidor responda 404 o 500
-
-</details>
-
-### Tema 3: Resolución DNS (dig, /etc/hosts) y diagnóstico de rutas · Intermedio · 35 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- consultar registros con `dig +short` o `nslookup`: Separa fallos de DNS de fallos del servidor web
-- consultar un servidor dns específico (`dig @1.1.1.1 dominio`): Compara tu DNS local contra Cloudflare/Google
-- conocer `/etc/hosts` para pruebas locales: Permite apuntar `aurora.local` a `127.0.0.1`
-
-**Problema real:** Un cambio de DNS tarda en propagarse y el equipo piensa que el servidor nuevo está caído.
-
-**Modelo mental:** Linux consulta primero `/etc/hosts` y luego el servidor DNS configurado en `/etc/resolv.conf`. `dig +short dominio` pregunta directo al DNS y te muestra la IP real y su TTL.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  App["App busca api.aurora.com"] --> Hosts["1. /etc/hosts"] --> DNS["2. /etc/resolv.conf (dig)"]
+```salida
+HTTP/1.0 200 OK
+Content-type: text/csv
+productos.csv 200
+nada 404
+salida de curl -f: 22
 ```
 
-1. **Consultar registros con `dig +short` o `nslookup`:** Separa fallos de DNS de fallos del servidor web.
-2. **Consultar un servidor DNS específico (`dig @1.1.1.1 dominio`):** Compara tu DNS local contra Cloudflare/Google.
-3. **Conocer `/etc/hosts` para pruebas locales:** Permite apuntar `aurora.local` a `127.0.0.1`.
+#### Comprueba que funciona
 
-#### Conceptos clave
-- **TTL (Time To Live):** Segundos durante los cuales un registro DNS puede mantenerse en caché antes de volver a consultarse.
-- **`dig`:** Herramienta profesional para consultar registros DNS (`A`, `AAAA`, `CNAME`, `MX`, `TXT`).
+1. Ejecuta el ejemplo: con `-f` el 404 produce el código 22.
+2. Mide el tiempo con `-w '%{time_total}\n'`.
 
-#### Míralo en vivo
+**Si no ves eso:** con HTTPS, un certificado inválido da error; no lo ocultes con `-k` en producción.
+
+### Tema 3: Resolución DNS (dig, /etc/hosts) y diagnóstico de rutas · Aplicación · 35 min
+
+#### Explicación
+
+**DNS** traduce nombres a direcciones IP. Antes de preguntar fuera, Linux suele mirar `/etc/hosts`.
+
+`getent hosts nombre` resuelve como lo haría un programa. `dig nombre` pregunta directamente a un servidor DNS e ignora `/etc/hosts`.
+
+Diagnostica en orden: ¿resuelve?, ¿responde la IP?, ¿escucha el puerto?, ¿contesta la aplicación?
+
+#### Ejemplos
 
 ```animacion
-lx06-dns
+lxv06-dns
 ```
 
-</details>
+Editar `/etc/hosts` requiere administrador; el ejemplo lo deja como estaba.
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `scripts/15_dns_local.sh`:
+`aurora-sys/scripts/15_dns_local.sh`
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-grep -E "localhost|127\.0\.0\.1" /etc/hosts | head -n 3
+cp /etc/hosts /tmp/hosts.bak
+getent hosts tienda.test || echo "no resuelve"
+echo "127.0.0.1 tienda.test" >> /etc/hosts
+getent hosts tienda.test
+cat /tmp/hosts.bak > /etc/hosts
+getent hosts tienda.test || echo "no resuelve"
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
 
 ```bash
 bash scripts/15_dns_local.sh
 ```
 
-Ves directamente cómo `/etc/hosts` mapea `localhost` a `127.0.0.1` antes de consultar ningún servidor DNS externo.
-
-**Salida esperada:**
-```text
-127.0.0.1 localhost
+```salida
+no resuelve
+127.0.0.1       tienda.test
+no resuelve
 ```
 
-**Trampa común:** Olvidar bajar el TTL de un registro DNS a 60 segundos un día ANTES de una migración de servidor.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Nota:** Si modificas `/etc/hosts` para pruebas locales, recuérdalo quitar después para no confundirte meses más tarde.
+1. Ejecuta el ejemplo.
+2. Con internet, compara `getent hosts example.com` y `dig +short example.com`.
 
-#### Ejercicio verificable 3
-¿Qué archivo local consulta Linux habitualmente antes de preguntar a un servidor DNS externo?
+**Si no ves eso:** `.test` está reservado para pruebas, así que nunca existe en internet.
 
-**Respuesta esperada:** /etc/hosts
-
-</details>
-
-#### Detecta el error
-Un script ejecuta `chmod 777 config.env` para 'que funcione rápido', exponiendo secretos de lectura/escritura a cualquier usuario del sistema.
-
-## Autoevaluación interactiva
+## Autoevaluación del capítulo
 
 ```practica
-id: lxm6-curl
-pregunta: ¿Qué herramienta hace peticiones HTTP desde la terminal?
-texto: curl
-pista: Empieza por c.
-solucion: `curl https://...` descarga o consulta por HTTP.
+id: lx06-local
+pregunta: ¿Qué dirección solo acepta conexiones de la propia máquina?
+texto: 127.0.0.1
+paso: Es la interfaz lo.
+paso: Respuesta: 127.0.0.1.
 ```
 
 ```practica
-id: lxm6-port
-pregunta: Un «puerto» en redes identifica…
-opciones:
-- [x] un servicio concreto dentro de una máquina
-- la marca del cable
-- el disco duro
-- el usuario
-pista: IP = casa, puerto = puerta.
-solucion: El puerto (p. ej. 80, 443) distingue servicios en la misma IP.
+id: lx06-f
+pregunta: ¿Qué opción de curl hace que un 404 falle?
+texto: -f
+paso: Viene de *fail*.
+paso: Respuesta: -f.
 ```
+
+## Qué sigue
+
+En el [módulo 7](/curso/linux/7) te conectas a otros equipos con SSH.

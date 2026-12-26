@@ -1,268 +1,197 @@
 # Módulo 5: Gestión de paquetes, discos, montaje y archivos comprimidos (tar)
 
+**Objetivo:** respaldar con verificación, instalar software y montar un disco.
+
 **Vienes de:** [Módulo 4: Procesos, señales, memoria y monitoreo en tiempo real](/curso/linux/4).
 
 **Sigues con:** [Módulo 6: Redes desde la terminal: puertos, DNS, HTTP con curl y diagnóstico](/curso/linux/6).
 
-## Aprende construyendo
+## Punto de partida
 
-### Tema 1: Empaquetar y verificar respaldos con tar y huellas SHA-256 · Intermedio · 40 min
+Trabaja en una terminal de Linux (en macOS o Windows, el Ubuntu del [módulo 0](/curso/linux/0)). Este punto de partida recrea los archivos del proyecto; puedes repetirlo cuando quieras.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- comprimir `datos/` y `logs/` en `backups/aurora.tar.gz`: Conservando estructura limpia
-- generar y verificar el checksum sha-256: Integridad verificable en cualquier máquina
-- recordar las banderas de `tar`: `-c` crear, `-x` extraer, `-t` listar, `-z` gzip, `-f` archivo: Fáciles de recordar
-
-**Problema real:** Un backup se descarga incompleto y nadie se da cuenta hasta el día en que falla la restauración.
-
-**Modelo mental:** Un hash **SHA-256** es el sello de cera digital: si cambia un solo bit del archivo `.tar.gz`, la verificación de checksum falla al instante.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Dir["datos/ + logs/"] -->|"tar -czf"| Arc["backup.tar.gz"] -->|"shasum -a 256"| Sum["backup.tar.gz.sha256"]
+```bash
+mkdir -p ~/labs/linux/aurora-sys && cd ~/labs/linux/aurora-sys
 ```
 
-1. **Comprimir `datos/` y `logs/` en `backups/aurora.tar.gz`:** Conservando estructura limpia.
-2. **Generar y verificar el checksum SHA-256:** Integridad verificable en cualquier máquina.
-3. **Recordar las banderas de `tar`: `-c` crear, `-x` extraer, `-t` listar, `-z` gzip, `-f` archivo:** Fáciles de recordar.
-
-#### Conceptos clave
-- **`tar`:** Utilidad estándar de archivado en Unix/Linux que agrupa directorios conservando permisos y enlaces.
-- **Checksum SHA-256:** Huella criptográfica única usada para verificar que un archivo descargado o respaldado está íntegro.
-
-#### Míralo en vivo
-
-```animacion
-lx05-tar
-```
-
-#### Míralo en vivo
-
-```animacion
-lx05-restore
-```
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `scripts/13_backup_checksum.sh`:
+`aurora-sys/lab.sh`
 
 ```bash
 #!/usr/bin/env bash
-set -euo pipefail
-mkdir -p backups
-tar -czf backups/aurora.tar.gz datos logs
-if command -v sha256sum >/dev/null 2>&1; then
-  sha256sum backups/aurora.tar.gz > backups/aurora.tar.gz.sha256
-  sha256sum -c backups/aurora.tar.gz.sha256
-else
-  shasum -a 256 backups/aurora.tar.gz > backups/aurora.tar.gz.sha256
-  shasum -a 256 -c backups/aurora.tar.gz.sha256
-fi
+mkdir -p datos logs scripts docs backups
+printf '%s\n' 'id,nombre,categoria,precio,stock' '1,Teclado,Tecnologia,90,12' '2,Mouse,Tecnologia,40,30' '3,Silla,Oficina,150,5' '4,Lampara,Oficina,35,0' '5,Cafetera,Hogar,60,8' > datos/productos.csv
+printf '%s\n' '2026-01-10 08:00:01 INFO servidor iniciado' '2026-01-10 08:05:12 WARN disco al 81%' '2026-01-10 08:07:40 ERROR pago rechazado pedido=1001' '2026-01-10 08:09:03 INFO pedido=1002 creado' '2026-01-10 08:12:55 ERROR sin stock producto=4' > logs/aurora.log
+echo "lista"
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
+```bash
+bash lab.sh
+```
+
+```salida
+lista
+```
+
+## Aprende construyendo
+
+### Tema 1: Empaquetar y verificar respaldos con tar y huellas SHA-256 · Aplicación · 40 min
+
+#### Explicación
+
+`tar` junta muchos archivos en uno y `-z` lo comprime. `c` crea, `t` lista, `x` extrae y `f` indica el archivo.
+
+Una **huella SHA-256** cambia si cambia un solo byte. Guárdala y comprueba con `sha256sum -c`.
+
+Un respaldo solo cuenta si lo has restaurado y comparado.
+
+#### Ejemplos
+
+```animacion
+lxv05-tar
+```
+
+`aurora-sys/scripts/13_backup_checksum.sh`
+
+```bash
+mkdir -p backups
+tar -czf backups/aurora.tar.gz datos logs
+tar -tzf backups/aurora.tar.gz | sort
+(cd backups && sha256sum aurora.tar.gz > aurora.tar.gz.sha256 && sha256sum -c aurora.tar.gz.sha256)
+rm -rf /tmp/prueba && mkdir /tmp/prueba
+tar -xzf backups/aurora.tar.gz -C /tmp/prueba
+diff -r datos /tmp/prueba/datos && echo "restauración idéntica"
+```
 
 ```bash
 bash scripts/13_backup_checksum.sh
 ```
 
-Script 100 % portable (funciona tanto en Linux con `sha256sum` como en macOS con `shasum -a 256`) y confirma `: OK`.
-
-**Salida esperada:**
-```text
-backups/aurora.tar.gz: OK
+```salida
+datos/
+datos/productos.csv
+logs/
+logs/aurora.log
+aurora.tar.gz: OK
+restauración idéntica
 ```
 
-> **Trampa común:** Extraer un `.tar.gz` desconocido sin inspeccionarlo primero con `tar -tzf archivo.tar.gz`: podría descomprimir cientos de archivos sueltos en tu carpeta actual (tarbomb).
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Extraer en una carpeta específica:** `tar -xzf backups/aurora.tar.gz -C /tmp/prueba`.
+1. Ejecuta el ejemplo.
+2. **Rompe y comprueba · 2 min:** añade un byte con `echo x >> backups/aurora.tar.gz` y repite `sha256sum -c`. Debe decir `FAILED`.
 
-#### Ejercicio verificable 1
-¿Qué bandera de `tar` te permite listar el contenido de un `.tar.gz` sin extraer ningún archivo todavía?
+**Si no ves eso:** ejecuta `sha256sum -c` desde la carpeta `backups`.
 
-**Respuesta esperada:** -t (tar -tzf archivo.tar.gz)
+### Tema 2: Gestión de paquetes en Linux (apt, dnf) y actualizaciones seguras · Aplicación · 40 min
 
-</details>
+#### Explicación
 
-### Tema 2: Gestión de paquetes en Linux (apt, dnf) y actualizaciones seguras · Intermedio · 40 min
+Un **gestor de paquetes** instala software firmado desde repositorios. Debian y Ubuntu usan `apt`; Fedora y Red Hat, `dnf`.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+`apt-get update` actualiza la lista, `apt-get upgrade` aplica novedades e `install` añade programas. Con `-s` **simula** sin cambiar nada: úsalo antes en un servidor.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entender `apt update` (actualiza el catálogo) vs `apt upgrade` (actualiza paquetes instalados): Son dos pasos distintos
-- usar `--no-install-recommends` en contenedores y servidores mínimos: Reduce tamaño y superficie de ataque
-- activar actualizaciones automáticas solo de seguridad (`unattended-upgrades`): Mantiene tus servidores protegidos
+`dpkg -S` dice qué paquete trajo un archivo.
 
-**Problema real:** Un servidor nunca recibe parches de seguridad en 2 años y queda expuesto a vulnerabilidades públicas.
+#### Ejemplos
 
-**Modelo mental:** Un gestor de paquetes es una tienda oficial con verificación criptográfica de firmas GPG y resolución automática de dependencias.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Upd["apt update (índice)"] --> Inst["apt install --no-install-recommends pkg"] --> Sec["unattended-upgrades (parches seguridad)"]
+```animacion
+lxv05-apt
 ```
 
-1. **Entender `apt update` (actualiza el catálogo) vs `apt upgrade` (actualiza paquetes instalados):** Son dos pasos distintos.
-2. **Usar `--no-install-recommends` en contenedores y servidores mínimos:** Reduce tamaño y superficie de ataque.
-3. **Activar actualizaciones automáticas solo de seguridad (`unattended-upgrades`):** Mantiene tus servidores protegidos.
+Ejecuta como administrador. Para este ejemplo quitamos `tree` y lo volvemos a simular.
 
-#### Conceptos clave
-- **`apt` / `dnf`:** Gestores oficiales de paquetes en distribuciones basadas en Debian/Ubuntu (`apt`) y Red Hat (`dnf`).
-- **Repositorio firmado:** Fuente de paquetes verificada criptográficamente con claves GPG.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `docs/gestion-paquetes.md`:
-
-```markdown
-# Comandos esenciales de paquetes Linux
-- Debian/Ubuntu: `sudo apt update && sudo apt install -y --no-install-recommends curl jq`
-- RHEL/Rocky/Fedora: `sudo dnf install -y curl jq`
-- Auditoría: `apt list --upgradable`
-```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
+`aurora-sys/scripts/13b_paquetes.sh`
 
 ```bash
-test -f docs/gestion-paquetes.md && echo "Guia paquetes lista"
+apt-get remove -y -qq tree > /dev/null
+apt-get install -s tree | grep ^Inst | cut -d' ' -f1,2
+command -v tree || echo "tree sigue sin instalar"
+dpkg -S /usr/bin/curl
 ```
-
-Dominar `apt` y `dnf` te permite administrar el 99 % de servidores Linux en la nube.
-
-**Salida esperada:**
-```text
-Guia paquetes lista
-```
-
-> **Trampa común:** Ejecutar `curl https://sitio-desconocido.com/install.sh | sudo bash` sin descargar y leer el script primero.
-
-**Si algo falla:**
-- **Limpiar caché tras instalar en Docker:** `rm -rf /var/lib/apt/lists/*` en el mismo `RUN`.
-
-#### Ejercicio verificable 2
-En Debian/Ubuntu, ¿qué diferencia existe entre `apt update` y `apt upgrade`?
-
-**Respuesta esperada:** apt update descarga la lista actualizada de versiones disponibles y apt upgrade instala efectivamente las actualizaciones de los paquetes
-
-</details>
-
-### Tema 3: Discos, particiones, montaje y /etc/fstab sin bloquear el arranque · Avanzado · 40 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- inspeccionar dispositivos de bloque con `lsblk -f`: Muestra discos, particiones, formato y `UUID`
-- usar `uuid=...` y opción `nofail` en `/etc/fstab`: Si el disco auxiliar falla, el servidor sigue arrancando igual
-- validar siempre con `sudo mount -a` tras editar `/etc/fstab`: Atrapa errores antes del próximo reinicio
-
-**Problema real:** Un administrador escribe `/dev/sdb` en `/etc/fstab` con un error tipográfico y al reiniciar el servidor no arranca.
-
-**Modelo mental:** Montar siempre por **`UUID`** (identificador único del disco, visible con `lsblk -f` / `blkid`), añadir `nofail` en discos secundarios y probar SIEMPRE con `sudo mount -a` antes de reiniciar.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Disk["Disco /dev/nvme1n1"] -->|"mkfs.ext4"| UUID["UUID=... en /etc/fstab (nofail)"] -->|"sudo mount -a"| Mnt["/mnt/datos listo"]
-```
-
-1. **Inspeccionar dispositivos de bloque con `lsblk -f`:** Muestra discos, particiones, formato y `UUID`.
-2. **Usar `UUID=...` y opción `nofail` en `/etc/fstab`:** Si el disco auxiliar falla, el servidor sigue arrancando igual.
-3. **Validar siempre con `sudo mount -a` tras editar `/etc/fstab`:** Atrapa errores antes del próximo reinicio.
-
-#### Conceptos clave
-- **`/etc/fstab`:** Tabla de configuración de sistemas de archivos que Linux monta automáticamente al arrancar.
-- **`UUID` de partición:** Identificador único persistente que no cambia aunque el kernel renumere `/dev/sda` o `/dev/sdb`.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `docs/discos-fstab.md`:
-
-```markdown
-# Montaje seguro de disco secundario en Linux
-1. Identificar UUID: `lsblk -f`
-2. Añadir a `/etc/fstab`: `UUID=<uuid> /mnt/datos ext4 defaults,noatime,nofail 0 2`
-3. Probar ANTES de reiniciar: `sudo mount -a && df -h /mnt/datos`
-```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
 
 ```bash
-test -f docs/discos-fstab.md && echo "Guia discos lista"
+bash scripts/13b_paquetes.sh
 ```
 
-La opción `noatime` además ahorra escrituras innecesarias de fecha de lectura en discos de bases de datos.
-
-**Salida esperada:**
-```text
-Guia discos lista
+```salida
+Inst tree
+tree sigue sin instalar
+curl: /usr/bin/curl
 ```
 
-**Trampa común:** Reiniciar un servidor tras editar `/etc/fstab` sin ejecutar `sudo mount -a` primero.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Nota:** `xfs` y `ext4` son los dos sistemas de archivos estándar de producción en Linux.
+1. Ejecuta el ejemplo y después instala de verdad con `apt-get install -y tree`.
+2. Mira la versión disponible con `apt-cache policy tree`.
 
-#### Ejercicio verificable 3
-¿Por qué debes usar `UUID=...` y la opción `nofail` en `/etc/fstab` al montar un disco de datos secundario?
+**Si no ves eso:** ejecuta antes `apt-get update`.
 
-**Respuesta esperada:** Porque el UUID no cambia si el orden de discos varía y nofail evita que el servidor falle al arrancar si ese disco no está disponible
+### Tema 3: Discos, particiones, montaje y /etc/fstab sin bloquear el arranque · Aplicación · 40 min
 
-</details>
+#### Explicación
 
-#### Detecta el error
-Un script Bash usa `rm -rf $DIR/*` cuando `$DIR` quedó vacío, intentando borrar `/*`. ¿Por qué `"${DIR:?}"` y `set -euo pipefail` protegen contra eso?
+Un disco se **formatea** con un sistema de archivos y se **monta** en una carpeta. `lsblk` lista discos, `findmnt` los montajes.
 
-## Autoevaluación interactiva
+`/etc/fstab` los monta al arrancar. Usa `UUID=` (el nombre `/dev/sdb` puede cambiar) y `nofail` para que un disco ausente no detenga el arranque.
+
+Practica con un **disco de mentira** dentro de un archivo: `mkfs` borra lo que formatea.
+
+#### Ejemplos
+
+```animacion
+lxv05-disco
+```
+
+Necesita administrador y una máquina (o contenedor con `--privileged`) que permita montar.
+
+`aurora-sys/scripts/13c_disco.sh`
+
+```bash
+truncate -s 64M disco.img
+mkfs.ext4 -q -F disco.img
+mkdir -p /mnt/datos && mount -o loop disco.img /mnt/datos
+findmnt -no TARGET,FSTYPE /mnt/datos
+UUID=$(blkid -s UUID -o value disco.img)
+echo "UUID=$UUID /mnt/datos ext4 defaults,nofail 0 2" > docs/fstab.ejemplo
+cut -d' ' -f2- docs/fstab.ejemplo
+umount /mnt/datos && rm disco.img && echo "desmontado"
+```
+
+```bash
+bash scripts/13c_disco.sh
+```
+
+```salida
+/mnt/datos ext4
+/mnt/datos ext4 defaults,nofail 0 2
+desmontado
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo y abre `docs/fstab.ejemplo`.
+2. En un servidor real, valida `/etc/fstab` con `findmnt --verify` antes de reiniciar.
+
+**Si no ves eso:** `mount: permission denied` indica que no eres administrador o que el contenedor no lo permite.
+
+## Autoevaluación del capítulo
 
 ```practica
-id: lxm5-tar
-pregunta: `tar -czf copia.tar.gz carpeta/` hace…
-opciones:
-- [x] crear un archivo comprimido con gzip
-- descomprimir
-- listar permisos
-- montar un disco
-pista: c=create, z=gzip, f=file.
-solucion: Empaqueta y comprime la carpeta en un .tar.gz.
+id: lx05-t
+pregunta: ¿Qué letra de tar lista el contenido sin extraer?
+texto: t
+paso: Viene de *table of contents*.
+paso: Respuesta: t.
 ```
 
 ```practica
-id: lxm5-pkg
-pregunta: En Debian/Ubuntu, el gestor de paquetes es…
-opciones:
-- [x] apt
-- yum
-- brew
-- pip
-pista: Debian family.
-solucion: `apt install` instala paquetes en Debian/Ubuntu.
+id: lx05-nofail
+pregunta: ¿Qué opción de fstab evita que un disco ausente detenga el arranque?
+texto: nofail
+paso: Se añade a las opciones de montaje.
+paso: Respuesta: nofail.
 ```
+
+## Qué sigue
+
+En el [módulo 6](/curso/linux/6) diagnosticas la red.

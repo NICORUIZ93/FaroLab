@@ -1,260 +1,255 @@
 # Módulo 13: Proyecto final master Linux: suite operativa completa de administración de servidor
 
+**Objetivo:** integrar todo en una herramienta de operación que otra persona pueda usar.
+
 **Vienes de:** [Módulo 12: Control de acceso obligatorio: SELinux y AppArmor](/curso/linux/12).
 
-## Aprende construyendo
+## Punto de partida
 
-### Tema 1: Construir el tablero operativo maestro scripts/23_ops_master.sh · Avanzado · 60 min
+Trabaja en una terminal de Linux (en macOS o Windows, el Ubuntu del [módulo 0](/curso/linux/0)). Este punto de partida recrea los archivos del proyecto; puedes repetirlo cuando quieras.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- reutilizar los scripts reales creados en módulos anteriores: Cero duplicación y cero archivos fantasma
-- generar un resumen claro listo para cron o `systemd timer`: Salida estructurada y fácil de leer
-- ejecutar y comprobar código de salida `0`: Verificación end-to-end real
-
-**Problema real:** Tener 15 comandos sueltos en notas personales hace que las comprobaciones diarias no se ejecuten de forma consistente.
-
-**Modelo mental:** Tu script maestro ejecuta las 4 puertas operativas en cadena y devuelve `0` únicamente si todo el sistema está sano.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  M["23_ops_master.sh"] --> A["1. Reporte inventario (awk)"] --> B["2. Errores en logs (grep)"] --> C["3. Backup + SHA-256"] --> D["4. Auditoría permisos"]
+```bash
+mkdir -p ~/labs/linux/aurora-sys && cd ~/labs/linux/aurora-sys
 ```
 
-1. **Reutilizar los scripts reales creados en módulos anteriores:** Cero duplicación y cero archivos fantasma.
-2. **Generar un resumen claro listo para cron o `systemd timer`:** Salida estructurada y fácil de leer.
-3. **Ejecutar y comprobar código de salida `0`:** Verificación end-to-end real.
-
-#### Conceptos clave
-- **Orquestación operativa:** Script maestro que encadena validaciones, reportes y respaldos fallando rápido si alguna etapa se rompe.
-- **Idempotencia operativa:** Propiedad de un script que puede ejecutarse repetidamente sin corromper datos ni duplicar efectos.
-
-#### Míralo en vivo
-
-```animacion
-lx12-opsmaster
-```
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `scripts/23_ops_master.sh`:
+`aurora-sys/lab.sh`
 
 ```bash
 #!/usr/bin/env bash
-set -euo pipefail
-echo "=== AUDITORIA OPERATIVA TIENDA AURORA SYS ==="
-bash scripts/07_awk_inventario.sh
-echo "Errores en logs: $(grep -c "ERROR" logs/aurora.log || true)"
-bash scripts/13_backup_checksum.sh
-bash scripts/22_auditoria_permisos.sh
-echo "=== ESTADO FINAL: TODO EN VERDE ==="
+mkdir -p datos logs scripts docs backups
+printf '%s\n' 'id,nombre,categoria,precio,stock' '1,Teclado,Tecnologia,90,12' '2,Mouse,Tecnologia,40,30' '3,Silla,Oficina,150,5' '4,Lampara,Oficina,35,0' '5,Cafetera,Hogar,60,8' > datos/productos.csv
+printf '%s\n' '2026-01-10 08:00:01 INFO servidor iniciado' '2026-01-10 08:05:12 WARN disco al 81%' '2026-01-10 08:07:40 ERROR pago rechazado pedido=1001' '2026-01-10 08:09:03 INFO pedido=1002 creado' '2026-01-10 08:12:55 ERROR sin stock producto=4' > logs/aurora.log
+echo "lista"
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
+```bash
+bash lab.sh
+```
+
+```salida
+lista
+```
+
+## Aprende construyendo
+
+### Tema 1: Construir el tablero operativo maestro scripts/23_ops_master.sh · Experto · 60 min
+
+#### Explicación
+
+El proyecto reúne inventario, errores del log, respaldo verificado y auditoría en **un solo comando**.
+
+La regla: si un paso crítico falla, el guion **se detiene** y sale con código distinto de cero. Nada de «todo en verde» falso.
+
+`grep -c` devuelve 1 cuando cuenta cero: ahí sí va `|| true`. En el respaldo y la auditoría, no.
+
+**Entrega:** los guiones, su salida y un README.
+
+#### Ejemplos
+
+```animacion
+lxv13-master
+```
+
+Primero recrea las tres piezas de módulos anteriores:
+
+```bash
+cat > scripts/07_awk_inventario.sh <<'FIN'
+awk -F, 'NR > 1 { u += $5; v += $4*$5 } END { print "Unidades: " u " | Valor: $" v }' datos/productos.csv
+FIN
+cat > scripts/13_backup_checksum.sh <<'FIN'
+set -euo pipefail
+tar -czf backups/aurora.tar.gz datos logs
+(cd backups && sha256sum aurora.tar.gz > aurora.tar.gz.sha256 && sha256sum -c aurora.tar.gz.sha256)
+FIN
+cat > scripts/22_auditoria_permisos.sh <<'FIN'
+set -euo pipefail
+malos=$(find datos -name "*.env" -perm /077)
+[[ -z "$malos" ]] || { echo "ALERTA permisos inseguros: $malos" >&2; exit 1; }
+echo "auditoría OK"
+FIN
+ls scripts
+```
+
+```salida
+07_awk_inventario.sh
+13_backup_checksum.sh
+22_auditoria_permisos.sh
+```
+
+`aurora-sys/scripts/23_ops_master.sh`
+
+```bash
+set -euo pipefail
+echo "== inventario";  bash scripts/07_awk_inventario.sh
+echo "== errores en logs: $(grep -c ERROR logs/aurora.log || true)"
+echo "== respaldo";    bash scripts/13_backup_checksum.sh
+echo "== auditoría";   bash scripts/22_auditoria_permisos.sh
+echo "ESTADO FINAL: OK"
+```
 
 ```bash
 bash scripts/23_ops_master.sh
 ```
 
-Cada línea invoca herramientas reales que construiste paso a paso en tu carpeta viva `~/labs/linux/aurora-sys`.
-
-**Salida esperada:**
-```text
-=== AUDITORIA OPERATIVA TIENDA AURORA SYS ===
-Unidades: 85 | Valor total: $2522.70
-Errores en logs: 2
-backups/aurora.tar.gz: OK
-Permisos de secretos auditados: OK
-=== ESTADO FINAL: TODO EN VERDE ===
+```salida
+== inventario
+Unidades: 55 | Valor: $3510
+== errores en logs: 2
+== respaldo
+aurora.tar.gz: OK
+== auditoría
+auditoría OK
+ESTADO FINAL: OK
 ```
 
-> **Trampa común:** Tragarse errores con `|| true` en pasos críticos como el backup o la auditoría de permisos.
-
-**Si algo falla:**
-- **Si falla un paso:** Gracias a `set -euo pipefail`, el script se detiene inmediatamente y devuelve código distinto de `0` para que tu alerta te avise.
-
-#### Ejercicio verificable 1
-¿Por qué `scripts/23_ops_master.sh` usa `|| true` al contar errores con `grep -c`, pero NO lo usa en el paso del backup ni en la auditoría de permisos?
-
-**Respuesta esperada:** Porque 0 errores en logs es un resultado válido (donde grep devuelve 1), mientras que un fallo en backup o permisos sí debe abortar y alertar
-
-</details>
-
-### Tema 2: Documentación operativa (Runbook) y verificación de portafolio · Avanzado · 45 min
-
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
-
-#### Objetivos
-Al terminar este tema sabrás:
-- documentar la arquitectura de carpetas (`datos/`, `logs/`, `scripts/`, `systemd/`, `backups/`, `docs/`): Mapa inmediato del proyecto
-- incluir el comando de verificación única (`bash scripts/23_ops_master.sh`): Reproducible al instante
-- revisar el árbol completo con `find . -maxdepth 2 | sort`: Confirmas que todo está ordenado y limpio
-
-**Problema real:** Solo una persona sabe cómo operar el servidor y el equipo se paraliza cuando no está disponible.
-
-**Modelo mental:** El `README.md` de `aurora-sys` documenta la estructura de carpetas, los servicios `systemd`, el firewall y el comando único de auditoría.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Sys["~/labs/linux/aurora-sys"] --> Doc["README.md (Runbook completo)"]
-```
-
-1. **Documentar la arquitectura de carpetas (`datos/`, `logs/`, `scripts/`, `systemd/`, `backups/`, `docs/`):** Mapa inmediato del proyecto.
-2. **Incluir el comando de verificación única (`bash scripts/23_ops_master.sh`):** Reproducible al instante.
-3. **Revisar el árbol completo con `find . -maxdepth 2 | sort`:** Confirmas que todo está ordenado y limpio.
-
-#### Conceptos clave
-- **Runbook:** Manual operativo corto y ejecutable para tareas rutinarias y respuesta a incidentes.
-- **Mantenibilidad operativa:** Capacidad de cualquier miembro del equipo para diagnosticar y operar un servidor sin conocimiento tribal oculto.
-
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `README.md`:
-
-```markdown
-# Tienda Aurora Sys — Linux de Cero a Master
-- **Auditoría completa:** `bash scripts/23_ops_master.sh`
-- **Servicios y automatización:** `systemd/aurora-api.service` y `systemd/aurora-backup.timer`
-- **Guías de operación y hardening:** carpeta `docs/`
-```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
+**Comprueba que falla cuando debe:**
 
 ```bash
-test -f README.md && bash scripts/23_ops_master.sh
+echo TOKEN=1 > datos/secreto.env; chmod 644 datos/secreto.env
+bash scripts/23_ops_master.sh; echo "código $?"
+rm datos/secreto.env
+bash scripts/13_backup_checksum.sh
 ```
 
-Cierras el curso con un proyecto operativo real, probado y 100 % reproducible.
-
-**Salida esperada:**
-```text
-=== ESTADO FINAL: TODO EN VERDE ===
+```salida
+== inventario
+Unidades: 55 | Valor: $3510
+== errores en logs: 2
+== respaldo
+aurora.tar.gz: OK
+== auditoría
+ALERTA permisos inseguros: datos/secreto.env
+código 1
+aurora.tar.gz: OK
 ```
 
-> **Trampa común:** Dejar secretos reales (`datos/secreto.env`) si subes este proyecto a un repositorio público: exclúyelo siempre en `.gitignore`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Siguientes cursos recomendados:** [Docker](/curso/docker/0), [Kubernetes](/curso/kubernetes/0) y Seguridad.
+1. Ejecuta el ejemplo: la primera vez termina en `OK` y la segunda se corta en la auditoría.
+2. Añade un paso de puertos con `ss -ltn`.
 
-#### Ejercicio verificable 2
-¿Qué elementos clave debe incluir un Runbook operativo profesional de Linux?
+**Si no ves eso:** ejecuta los guiones desde la raíz del proyecto.
 
-**Respuesta esperada:** Estructura del sistema, comandos de diagnóstico rápido, verificación de backups, recuperación de servicios y pasos ante incidentes comunes
+### Tema 2: Documentación operativa (Runbook) y verificación de portafolio · Experto · 45 min
 
-</details>
+#### Explicación
 
-### Tema 3: Simulacro final de incidente: diagnóstico en 60 segundos · Avanzado · 45 min
+Un **runbook** dice qué hacer cuando algo falla, para que otra persona pueda actuar sin preguntarte.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Incluye: qué hace el servicio, cómo arrancarlo, cómo saber si está bien, cómo restaurar y a quién avisar.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- aplicar el orden de triaje sin reiniciar a ciegas: Conservas evidencia para arreglar la causa raíz
-- ejecutar un resumen rápido de estado de `aurora-sys`: Verificación final limpia
-- celebrar el salto real de principiante absoluto a administrador linux completo: Listo para producción
+La prueba: alguien sigue el README desde cero y obtiene lo mismo. No incluyas claves ni datos personales.
 
-**Problema real:** Ante un incidente, el nerviosismo lleva a reiniciar el servidor a ciegas destruyendo la evidencia del problema.
-
-**Modelo mental:** Antes de reiniciar, recolecta en 30 segundos: estado del servicio (`systemctl status`), últimos errores (`journalctl -n 50`), disco/RAM (`df -h`, `free -h`) y puertos (`ss -tulpn`).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  A["1. Logs (grep / journalctl)"] --> B["2. Recursos (df -h / free -h)"] --> C["3. Red (ss / curl)"] --> D["4. Mitigar + Postmortem"]
-```
-
-1. **Aplicar el orden de triaje sin reiniciar a ciegas:** Conservas evidencia para arreglar la causa raíz.
-2. **Ejecutar un resumen rápido de estado de `aurora-sys`:** Verificación final limpia.
-3. **Celebrar el salto real de principiante absoluto a administrador Linux completo:** Listo para producción.
-
-#### Conceptos clave
-- **Triaje (Triage):** Evaluación rápida y ordenada de síntomas para aislar la causa de un incidente y priorizar la mitigación.
-- **Causa raíz:** Origen subyacente real de un fallo que debe corregirse para evitar que vuelva a ocurrir.
-
-#### Míralo en vivo
+#### Ejemplos
 
 ```animacion
-lx12-triaje
+lxv13-runbook
 ```
 
-</details>
+`aurora-sys/README.md`
 
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
+```markdown
+# Tienda Aurora: operación
 
-#### Implementación paso a paso
+## Estado
+Ejecuta `bash scripts/23_ops_master.sh`. Debe terminar en `ESTADO FINAL: OK`.
 
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `scripts/24_triaje_rapido.sh`:
+## Restaurar
+`mkdir -p /tmp/restaurado && tar -xzf backups/aurora.tar.gz -C /tmp/restaurado`
+
+## Si falla la auditoría
+Aplica `chmod 600` al archivo que indica la alerta.
+```
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-echo "1) Ultimos errores:" && grep "ERROR" logs/aurora.log | tail -n 2
-echo "2) Disco disponible:" && df -h . | tail -n 1
-echo "3) Carga del sistema:" && uptime
+for s in $(grep -oE 'scripts/[a-z0-9_]+\.sh' README.md); do [ -f "$s" ] && echo "existe: $s" || echo "FALTA: $s"; done
+mkdir -p /tmp/restaurado && tar -xzf backups/aurora.tar.gz -C /tmp/restaurado && diff -r datos /tmp/restaurado/datos && echo "restauración idéntica"
 ```
 
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
+```salida
+existe: scripts/23_ops_master.sh
+restauración idéntica
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ejemplo.
+2. Pide a otra persona que siga tu README y anota dónde se atasca.
+
+**Si no ves eso:** este tema usa lo creado en el tema 1.
+
+### Tema 3: Simulacro final de incidente: diagnóstico en 60 segundos · Experto · 45 min
+
+#### Explicación
+
+Ante una alarma, primero **mira** y después actúa. Reiniciar a ciegas borra pistas.
+
+Orden: errores recientes, disco, carga, memoria y puertos.
+
+Anota hora, síntoma, causa y arreglo. Esa nota es el inicio del informe posterior.
+
+#### Ejemplos
+
+```animacion
+lxv13-triaje
+```
+
+`aurora-sys/scripts/24_triaje_rapido.sh`
+
+```bash
+set -euo pipefail
+echo "1) Últimos errores:"; grep ERROR logs/aurora.log | tail -n 2
+echo "2) Disco:";   df -h . | tail -n 1
+echo "3) Carga:";   uptime
+echo "4) Memoria:"; free -h | awk 'NR==2 {print "disponible " $7}'
+echo "5) Puertos:"; ss -ltnH | awk '{print $4}' | head -n 5
+```
 
 ```bash
 bash scripts/24_triaje_rapido.sh
 ```
 
-En menos de 1 segundo obtienes los 3 datos críticos de cualquier incidente en un servidor Linux.
-
-**Salida esperada:**
-```text
-1) Ultimos errores + 2) Disco disponible + 3) Carga del sistema
+```salida
+1) Últimos errores:
+2026-01-10 08:07:40 ERROR pago rechazado pedido=1001
+2026-01-10 08:12:55 ERROR sin stock producto=4
+2) Disco:
+overlay         252G   62G   11G  86% /
+3) Carga:
+ 09:36:17 up  6:41,  0 user,  load average: 0.09, 0.20, 0.48
+4) Memoria:
+disponible 7.2Gi
+5) Puertos:
+127.0.0.53%lo:53
+0.0.0.0:22
+127.0.0.54:53
 ```
 
-**Trampa común:** Reiniciar el servidor de inmediato ante un fallo sin mirar ni guardar antes los logs y métricas: el problema volverá a pasar sin que sepas por qué.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Nota:** Si el incidente impacta usuarios gravemente, captura un volcado rápido de logs (5 segundos) y luego mitiga/reinicia para restaurar servicio cuanto antes.
+1. Ejecuta el ejemplo y cronometra cuánto tardas en leerlo.
+2. **Rompe y comprueba · 2 min:** vacía `logs/aurora.log`. `grep` no encuentra nada y `set -e` corta el guion: decide si quieres `|| true`.
 
-#### Ejercicio verificable 3
-¿Por qué no conviene reiniciar un servidor a ciegas antes de capturar logs y revisar disco/RAM/kernel (`dmesg`)?
+**Si no ves eso:** repite `bash lab.sh` para restaurar el log.
 
-**Respuesta esperada:** Porque al reiniciar se pierde evidencia en memoria y procesos activos necesaria para descubrir y corregir la causa raíz
-
-</details>
-
-#### Detecta el error
-Un script ejecuta `chmod 777 config.env` para 'que funcione rápido', exponiendo secretos de lectura/escritura a cualquier usuario del sistema.
-
-## Práctica rápida
-
-Comprueba lo esencial de este capítulo:
+## Autoevaluación del capítulo
 
 ```practica
-id: linux13-top
-pregunta: ¿Qué comando muestra los procesos y el uso de CPU/RAM en tiempo real?
-opciones:
-- ls
-- [x] top
-- cat
-- grep
-pista: Se actualiza solo hasta que pulsas q.
-paso: ls lista archivos y cat muestra contenido.
-paso: top (o htop) muestra procesos y recursos en vivo.
+id: lx13-true
+pregunta: ¿Qué orden de este proyecto necesita || true al contar cero coincidencias?
+texto: grep -c
+paso: Devuelve 1 si no hay coincidencias.
+paso: Respuesta: grep -c.
 ```
+
+```practica
+id: lx13-mirar
+pregunta: Ante una alarma, ¿qué se hace antes de reiniciar: mirar o actuar?
+texto: mirar
+paso: Reiniciar borra pistas.
+paso: Respuesta: mirar.
+```
+
+## Qué sigue
+
+Has terminado Linux. Sigue practicando con un servidor propio y repite el simulacro cada cierto tiempo.

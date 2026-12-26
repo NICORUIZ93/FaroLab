@@ -164,19 +164,6 @@ import { FL21_BIOMETRIA_GATE, FL21_OAUTH_PKCE, FL21_REFRESH_MUTEX, FL21_SECURE_S
 import { FL22_APP_UNIVERSAL_LINKS, FL22_DEEPLINK_ROUTER, FL22_FCM_CICLO, FL22_LOCAL_CHANNELS } from './codigo-vivo/flutter-22';
 import { FL23_CICD_FASTLANE, FL23_FLAVORS_ENTORNOS, FL23_GET_IT_REGISTRO, FL23_INJECTABLE_RESET } from './codigo-vivo/flutter-23';
 import { DK00_HELLO_WORLD, DK00_IMAGEN_CONTENEDOR, DK00_INTERACTIVO, DK00_SERVIDOR } from './codigo-vivo/docker-m00';
-import { LX00_UBICACION, LX00_ARCHIVOS, LX00_LEER } from './codigo-vivo/linux-m00';
-import { LX01_REDIRECCIONES, LX01_PIPES, LX01_FIND } from './codigo-vivo/linux-m01';
-import { LX02_GREP, LX02_SED, LX02_AWK } from './codigo-vivo/linux-m02';
-import { LX03_PERMISOS, LX03_IDENTIDAD, LX03_SYMLINK } from './codigo-vivo/linux-m03';
-import { LX04_PROCESOS, LX04_RECURSOS } from './codigo-vivo/linux-m04';
-import { LX05_TAR, LX05_RESTORE } from './codigo-vivo/linux-m05';
-import { LX06_PUERTOS, LX06_CURL, LX06_DNS } from './codigo-vivo/linux-m06';
-import { LX07_SSHCONFIG, LX07_RSYNC, LX07_TUNEL } from './codigo-vivo/linux-m07';
-import { LX08_ESTRICTO, LX08_TRAP, LX08_SALIDA } from './codigo-vivo/linux-m08';
-import { LX09_SERVICE, LX09_JOURNAL } from './codigo-vivo/linux-m09';
-import { LX10_CRON, LX10_TIMER, LX10_RETENCION } from './codigo-vivo/linux-m10';
-import { LX11_FIREWALL, LX11_AUDITORIA, LX11_DIAGNOSTICO } from './codigo-vivo/linux-m11';
-import { LX12_OPSMASTER, LX12_TRIAJE } from './codigo-vivo/linux-m12';
 import { DK01_CP_DIFF, DK01_ESTADOS, DK01_MIRAR_ADENTRO, DK01_REINICIO } from './codigo-vivo/docker-m01';
 import { DK02_API_AURORA, DK02_ENV_ARG, DK02_PID1, DK02_PRIMERA_IMAGEN } from './codigo-vivo/docker-m02';
 import { DK03_CACHE, DK03_CAPAS, DK03_DOCKERIGNORE, DK03_MULTISTAGE } from './codigo-vivo/docker-m03';
@@ -253,6 +240,20 @@ import { SQLX13_ESTRELLA } from './codigo-vivo/sql-m13-v4';
 import { SQLX15_TABLERO, SQLX15_RFM, SQLX15_AUDITORIA } from './codigo-vivo/sql-m15-v4';
 import { SQLX10_VISTA, SQLX10_TRIGGER, SQLX10_PROC } from './codigo-vivo/sql-m10-v4';
 import { SQLX07_OVER, SQLX07_RANK, SQLX07_LAG } from './codigo-vivo/sql-m07-v4';
+import { LXV00_UBICACION, LXV00_ARCHIVOS, LXV00_LEER } from './codigo-vivo/linux-m00-v4';
+import { LXV02_GREP, LXV02_SED, LXV02_AWK } from './codigo-vivo/linux-m02-v4';
+import { LXV03_CHMOD, LXV03_USUARIO, LXV03_ENLACE } from './codigo-vivo/linux-m03-v4';
+import { LXV04_SENALES, LXV04_RECURSOS, LXV04_TMUX } from './codigo-vivo/linux-m04-v4';
+import { LXV05_TAR, LXV05_APT, LXV05_DISCO } from './codigo-vivo/linux-m05-v4';
+import { LXV06_PUERTOS, LXV06_CURL, LXV06_DNS } from './codigo-vivo/linux-m06-v4';
+import { LXV07_CONFIG, LXV07_RSYNC, LXV07_TUNEL } from './codigo-vivo/linux-m07-v4';
+import { LXV08_ESTRICTO, LXV08_TRAP, LXV08_JQ } from './codigo-vivo/linux-m08-v4';
+import { LXV09_SERVICIO, LXV09_JOURNAL, LXV09_LIMITES } from './codigo-vivo/linux-m09-v4';
+import { LXV11_FIREWALL, LXV11_AUDITORIA, LXV11_STRACE } from './codigo-vivo/linux-m11-v4';
+import { LXV10_CRON, LXV10_TIMER, LXV10_RETENCION } from './codigo-vivo/linux-m10-v4';
+import { LXV12_CAPAS, LXV12_PERFIL, LXV12_403 } from './codigo-vivo/linux-m12-v4';
+import { LXV13_MASTER, LXV13_RUNBOOK, LXV13_TRIAJE } from './codigo-vivo/linux-m13-v4';
+import { LXV01_CANALES, LXV01_PIPE, LXV01_FIND } from './codigo-vivo/linux-m01-v4';
 import { KM19OP_CRD, KM19OP_OPERATOR, KM19OP_RBAC } from './codigo-vivo/kubernetes-m19-operators';
 import { FL00_COMPOSE, FL00_CREDENCIALES, FL00_DIAGNOSTICO, FL00_PRIMER_SERVICIO } from './codigo-vivo/cloud-m00';
 import { FL01_COMPARTIR, FL01_OBJETOS, FL01_PREFIJOS, FL01_VERSIONADO } from './codigo-vivo/cloud-m01';
@@ -336,41 +337,6 @@ import { SB30_INDICE, SB30_JMETER, SB30_K6, SB30_LLEGADA, SB30_PERCENTIL, SB30_P
  */
 export const ANIMATIONS: Record<string, { title: string; component: Type<unknown>; inputs?: Record<string, unknown> }> = {
   'carga-capacitor': { title: ANIMATION_TITLES['carga-capacitor'], component: RcAnimationComponent },
-  'lx00-ubicacion': { title: ANIMATION_TITLES['lx00-ubicacion'], component: CodigoVivoComponent, inputs: { config: LX00_UBICACION } },
-  'lx00-archivos': { title: ANIMATION_TITLES['lx00-archivos'], component: CodigoVivoComponent, inputs: { config: LX00_ARCHIVOS } },
-  'lx00-leer': { title: ANIMATION_TITLES['lx00-leer'], component: CodigoVivoComponent, inputs: { config: LX00_LEER } },
-  'lx01-redirecciones': { title: ANIMATION_TITLES['lx01-redirecciones'], component: CodigoVivoComponent, inputs: { config: LX01_REDIRECCIONES } },
-  'lx01-pipes': { title: ANIMATION_TITLES['lx01-pipes'], component: CodigoVivoComponent, inputs: { config: LX01_PIPES } },
-  'lx01-find': { title: ANIMATION_TITLES['lx01-find'], component: CodigoVivoComponent, inputs: { config: LX01_FIND } },
-  'lx02-grep': { title: ANIMATION_TITLES['lx02-grep'], component: CodigoVivoComponent, inputs: { config: LX02_GREP } },
-  'lx02-sed': { title: ANIMATION_TITLES['lx02-sed'], component: CodigoVivoComponent, inputs: { config: LX02_SED } },
-  'lx02-awk': { title: ANIMATION_TITLES['lx02-awk'], component: CodigoVivoComponent, inputs: { config: LX02_AWK } },
-  'lx03-permisos': { title: ANIMATION_TITLES['lx03-permisos'], component: CodigoVivoComponent, inputs: { config: LX03_PERMISOS } },
-  'lx03-identidad': { title: ANIMATION_TITLES['lx03-identidad'], component: CodigoVivoComponent, inputs: { config: LX03_IDENTIDAD } },
-  'lx03-symlink': { title: ANIMATION_TITLES['lx03-symlink'], component: CodigoVivoComponent, inputs: { config: LX03_SYMLINK } },
-  'lx04-procesos': { title: ANIMATION_TITLES['lx04-procesos'], component: CodigoVivoComponent, inputs: { config: LX04_PROCESOS } },
-  'lx04-recursos': { title: ANIMATION_TITLES['lx04-recursos'], component: CodigoVivoComponent, inputs: { config: LX04_RECURSOS } },
-  'lx05-tar': { title: ANIMATION_TITLES['lx05-tar'], component: CodigoVivoComponent, inputs: { config: LX05_TAR } },
-  'lx05-restore': { title: ANIMATION_TITLES['lx05-restore'], component: CodigoVivoComponent, inputs: { config: LX05_RESTORE } },
-  'lx06-puertos': { title: ANIMATION_TITLES['lx06-puertos'], component: CodigoVivoComponent, inputs: { config: LX06_PUERTOS } },
-  'lx06-curl': { title: ANIMATION_TITLES['lx06-curl'], component: CodigoVivoComponent, inputs: { config: LX06_CURL } },
-  'lx06-dns': { title: ANIMATION_TITLES['lx06-dns'], component: CodigoVivoComponent, inputs: { config: LX06_DNS } },
-  'lx07-sshconfig': { title: ANIMATION_TITLES['lx07-sshconfig'], component: CodigoVivoComponent, inputs: { config: LX07_SSHCONFIG } },
-  'lx07-rsync': { title: ANIMATION_TITLES['lx07-rsync'], component: CodigoVivoComponent, inputs: { config: LX07_RSYNC } },
-  'lx07-tunel': { title: ANIMATION_TITLES['lx07-tunel'], component: CodigoVivoComponent, inputs: { config: LX07_TUNEL } },
-  'lx08-estricto': { title: ANIMATION_TITLES['lx08-estricto'], component: CodigoVivoComponent, inputs: { config: LX08_ESTRICTO } },
-  'lx08-trap': { title: ANIMATION_TITLES['lx08-trap'], component: CodigoVivoComponent, inputs: { config: LX08_TRAP } },
-  'lx08-salida': { title: ANIMATION_TITLES['lx08-salida'], component: CodigoVivoComponent, inputs: { config: LX08_SALIDA } },
-  'lx09-service': { title: ANIMATION_TITLES['lx09-service'], component: CodigoVivoComponent, inputs: { config: LX09_SERVICE } },
-  'lx09-journal': { title: ANIMATION_TITLES['lx09-journal'], component: CodigoVivoComponent, inputs: { config: LX09_JOURNAL } },
-  'lx10-cron': { title: ANIMATION_TITLES['lx10-cron'], component: CodigoVivoComponent, inputs: { config: LX10_CRON } },
-  'lx10-timer': { title: ANIMATION_TITLES['lx10-timer'], component: CodigoVivoComponent, inputs: { config: LX10_TIMER } },
-  'lx10-retencion': { title: ANIMATION_TITLES['lx10-retencion'], component: CodigoVivoComponent, inputs: { config: LX10_RETENCION } },
-  'lx11-firewall': { title: ANIMATION_TITLES['lx11-firewall'], component: CodigoVivoComponent, inputs: { config: LX11_FIREWALL } },
-  'lx11-auditoria': { title: ANIMATION_TITLES['lx11-auditoria'], component: CodigoVivoComponent, inputs: { config: LX11_AUDITORIA } },
-  'lx11-diagnostico': { title: ANIMATION_TITLES['lx11-diagnostico'], component: CodigoVivoComponent, inputs: { config: LX11_DIAGNOSTICO } },
-  'lx12-opsmaster': { title: ANIMATION_TITLES['lx12-opsmaster'], component: CodigoVivoComponent, inputs: { config: LX12_OPSMASTER } },
-  'lx12-triaje': { title: ANIMATION_TITLES['lx12-triaje'], component: CodigoVivoComponent, inputs: { config: LX12_TRIAJE } },
   'ciber0-entorno': { title: ANIMATION_TITLES['ciber0-entorno'], component: CodigoVivoComponent, inputs: { config: CIBER0_ENTORNO } },
   'ciber0-bytes': { title: ANIMATION_TITLES['ciber0-bytes'], component: CodigoVivoComponent, inputs: { config: CIBER0_BYTES } },
   'ciber1-tcp': { title: ANIMATION_TITLES['ciber1-tcp'], component: CodigoVivoComponent, inputs: { config: CIBER1_TCP } },
@@ -1514,6 +1480,48 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'km19-crd': { title: ANIMATION_TITLES['km19-crd'], component: CodigoVivoComponent, inputs: { config: KM19OP_CRD } },
   'km19-operator': { title: ANIMATION_TITLES['km19-operator'], component: CodigoVivoComponent, inputs: { config: KM19OP_OPERATOR } },
   'km19-rbac': { title: ANIMATION_TITLES['km19-rbac'], component: CodigoVivoComponent, inputs: { config: KM19OP_RBAC } },
+  'lxv01-canales': { title: ANIMATION_TITLES['lxv01-canales'], component: CodigoVivoComponent, inputs: { config: LXV01_CANALES } },
+  'lxv01-pipe': { title: ANIMATION_TITLES['lxv01-pipe'], component: CodigoVivoComponent, inputs: { config: LXV01_PIPE } },
+  'lxv01-find': { title: ANIMATION_TITLES['lxv01-find'], component: CodigoVivoComponent, inputs: { config: LXV01_FIND } },
+  'lxv13-master': { title: ANIMATION_TITLES['lxv13-master'], component: CodigoVivoComponent, inputs: { config: LXV13_MASTER } },
+  'lxv13-runbook': { title: ANIMATION_TITLES['lxv13-runbook'], component: CodigoVivoComponent, inputs: { config: LXV13_RUNBOOK } },
+  'lxv13-triaje': { title: ANIMATION_TITLES['lxv13-triaje'], component: CodigoVivoComponent, inputs: { config: LXV13_TRIAJE } },
+  'lxv12-capas': { title: ANIMATION_TITLES['lxv12-capas'], component: CodigoVivoComponent, inputs: { config: LXV12_CAPAS } },
+  'lxv12-perfil': { title: ANIMATION_TITLES['lxv12-perfil'], component: CodigoVivoComponent, inputs: { config: LXV12_PERFIL } },
+  'lxv12-403': { title: ANIMATION_TITLES['lxv12-403'], component: CodigoVivoComponent, inputs: { config: LXV12_403 } },
+  'lxv10-cron': { title: ANIMATION_TITLES['lxv10-cron'], component: CodigoVivoComponent, inputs: { config: LXV10_CRON } },
+  'lxv10-timer': { title: ANIMATION_TITLES['lxv10-timer'], component: CodigoVivoComponent, inputs: { config: LXV10_TIMER } },
+  'lxv10-retencion': { title: ANIMATION_TITLES['lxv10-retencion'], component: CodigoVivoComponent, inputs: { config: LXV10_RETENCION } },
+  'lxv11-firewall': { title: ANIMATION_TITLES['lxv11-firewall'], component: CodigoVivoComponent, inputs: { config: LXV11_FIREWALL } },
+  'lxv11-auditoria': { title: ANIMATION_TITLES['lxv11-auditoria'], component: CodigoVivoComponent, inputs: { config: LXV11_AUDITORIA } },
+  'lxv11-strace': { title: ANIMATION_TITLES['lxv11-strace'], component: CodigoVivoComponent, inputs: { config: LXV11_STRACE } },
+  'lxv09-servicio': { title: ANIMATION_TITLES['lxv09-servicio'], component: CodigoVivoComponent, inputs: { config: LXV09_SERVICIO } },
+  'lxv09-journal': { title: ANIMATION_TITLES['lxv09-journal'], component: CodigoVivoComponent, inputs: { config: LXV09_JOURNAL } },
+  'lxv09-limites': { title: ANIMATION_TITLES['lxv09-limites'], component: CodigoVivoComponent, inputs: { config: LXV09_LIMITES } },
+  'lxv08-estricto': { title: ANIMATION_TITLES['lxv08-estricto'], component: CodigoVivoComponent, inputs: { config: LXV08_ESTRICTO } },
+  'lxv08-trap': { title: ANIMATION_TITLES['lxv08-trap'], component: CodigoVivoComponent, inputs: { config: LXV08_TRAP } },
+  'lxv08-jq': { title: ANIMATION_TITLES['lxv08-jq'], component: CodigoVivoComponent, inputs: { config: LXV08_JQ } },
+  'lxv07-config': { title: ANIMATION_TITLES['lxv07-config'], component: CodigoVivoComponent, inputs: { config: LXV07_CONFIG } },
+  'lxv07-rsync': { title: ANIMATION_TITLES['lxv07-rsync'], component: CodigoVivoComponent, inputs: { config: LXV07_RSYNC } },
+  'lxv07-tunel': { title: ANIMATION_TITLES['lxv07-tunel'], component: CodigoVivoComponent, inputs: { config: LXV07_TUNEL } },
+  'lxv06-puertos': { title: ANIMATION_TITLES['lxv06-puertos'], component: CodigoVivoComponent, inputs: { config: LXV06_PUERTOS } },
+  'lxv06-curl': { title: ANIMATION_TITLES['lxv06-curl'], component: CodigoVivoComponent, inputs: { config: LXV06_CURL } },
+  'lxv06-dns': { title: ANIMATION_TITLES['lxv06-dns'], component: CodigoVivoComponent, inputs: { config: LXV06_DNS } },
+  'lxv05-tar': { title: ANIMATION_TITLES['lxv05-tar'], component: CodigoVivoComponent, inputs: { config: LXV05_TAR } },
+  'lxv05-apt': { title: ANIMATION_TITLES['lxv05-apt'], component: CodigoVivoComponent, inputs: { config: LXV05_APT } },
+  'lxv05-disco': { title: ANIMATION_TITLES['lxv05-disco'], component: CodigoVivoComponent, inputs: { config: LXV05_DISCO } },
+  'lxv04-senales': { title: ANIMATION_TITLES['lxv04-senales'], component: CodigoVivoComponent, inputs: { config: LXV04_SENALES } },
+  'lxv04-recursos': { title: ANIMATION_TITLES['lxv04-recursos'], component: CodigoVivoComponent, inputs: { config: LXV04_RECURSOS } },
+  'lxv04-tmux': { title: ANIMATION_TITLES['lxv04-tmux'], component: CodigoVivoComponent, inputs: { config: LXV04_TMUX } },
+  'lxv03-chmod': { title: ANIMATION_TITLES['lxv03-chmod'], component: CodigoVivoComponent, inputs: { config: LXV03_CHMOD } },
+  'lxv03-usuario': { title: ANIMATION_TITLES['lxv03-usuario'], component: CodigoVivoComponent, inputs: { config: LXV03_USUARIO } },
+  'lxv03-enlace': { title: ANIMATION_TITLES['lxv03-enlace'], component: CodigoVivoComponent, inputs: { config: LXV03_ENLACE } },
+  'lxv02-grep': { title: ANIMATION_TITLES['lxv02-grep'], component: CodigoVivoComponent, inputs: { config: LXV02_GREP } },
+  'lxv02-sed': { title: ANIMATION_TITLES['lxv02-sed'], component: CodigoVivoComponent, inputs: { config: LXV02_SED } },
+  'lxv02-awk': { title: ANIMATION_TITLES['lxv02-awk'], component: CodigoVivoComponent, inputs: { config: LXV02_AWK } },
+  'lxv00-ubicacion': { title: ANIMATION_TITLES['lxv00-ubicacion'], component: CodigoVivoComponent, inputs: { config: LXV00_UBICACION } },
+  'lxv00-archivos': { title: ANIMATION_TITLES['lxv00-archivos'], component: CodigoVivoComponent, inputs: { config: LXV00_ARCHIVOS } },
+  'lxv00-leer': { title: ANIMATION_TITLES['lxv00-leer'], component: CodigoVivoComponent, inputs: { config: LXV00_LEER } },
   'sqlx07-over': { title: ANIMATION_TITLES['sqlx07-over'], component: CodigoVivoComponent, inputs: { config: SQLX07_OVER } },
   'sqlx07-rank': { title: ANIMATION_TITLES['sqlx07-rank'], component: CodigoVivoComponent, inputs: { config: SQLX07_RANK } },
   'sqlx07-lag': { title: ANIMATION_TITLES['sqlx07-lag'], component: CodigoVivoComponent, inputs: { config: SQLX07_LAG } },

@@ -1,287 +1,209 @@
 # Módulo 8: Scripting Bash profesional: variables, funciones, bucles y modo estricto
 
+**Objetivo:** escribir guiones que fallan de forma clara y limpian lo que crean.
+
 **Vienes de:** [Módulo 7: SSH profesional: llaves Ed25519, ~/.ssh/config, SCP/rsync y túneles seguros](/curso/linux/7).
 
 **Sigues con:** [Módulo 9: systemd, servicios en producción y logs centralizados con journalctl](/curso/linux/9).
 
+## Punto de partida
+
+Trabaja en una terminal de Linux (en macOS o Windows, el Ubuntu del [módulo 0](/curso/linux/0)). Este punto de partida recrea los archivos del proyecto; puedes repetirlo cuando quieras.
+
+```bash
+mkdir -p ~/labs/linux/aurora-sys && cd ~/labs/linux/aurora-sys
+```
+
+`aurora-sys/lab.sh`
+
+```bash
+#!/usr/bin/env bash
+mkdir -p datos logs scripts docs backups
+printf '%s\n' 'id,nombre,categoria,precio,stock' '1,Teclado,Tecnologia,90,12' '2,Mouse,Tecnologia,40,30' '3,Silla,Oficina,150,5' '4,Lampara,Oficina,35,0' '5,Cafetera,Hogar,60,8' > datos/productos.csv
+printf '%s\n' '2026-01-10 08:00:01 INFO servidor iniciado' '2026-01-10 08:05:12 WARN disco al 81%' '2026-01-10 08:07:40 ERROR pago rechazado pedido=1001' '2026-01-10 08:09:03 INFO pedido=1002 creado' '2026-01-10 08:12:55 ERROR sin stock producto=4' > logs/aurora.log
+echo "lista"
+```
+
+```bash
+bash lab.sh
+```
+
+```salida
+lista
+```
+
 ## Aprende construyendo
 
-### Tema 1: Modo estricto (set -euo pipefail) y entrecomillado seguro "$var" · Intermedio · 45 min
+### Tema 1: Modo estricto (set -euo pipefail) y entrecomillado seguro "$var" · Integración · 45 min
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+#### Explicación
 
-#### Objetivos
-Al terminar este tema sabrás:
-- entrecomillar siempre expansiones (`"$archivo"`, `"$@"`): Evita roturas con espacios o asteriscos (*word splitting*)
-- validar sintaxis antes de correr con `bash -n script.sh`: Atrapa `fi`/`done` faltantes sin ejecutar nada
-- usar `shellcheck` en ci y tu editor: El mejor linter existente para Bash
+Por defecto Bash **sigue** después de un error. `set -e` detiene el guion al fallar una orden, `-u` al usar una variable no definida y `-o pipefail` hace que un pipe falle si falla cualquiera de sus partes.
 
-**Problema real:** Un comando `cd /ruta/inexistente` falla silenciosamente y la siguiente línea `rm -rf *` borra tu carpeta actual.
+Sin comillas, `$var` se parte en palabras y expande comodines. Escribe siempre `"$var"`.
 
-**Modelo mental:** Encabezar todo script con `#!/usr/bin/env bash` y `set -euo pipefail` activa 3 frenos de emergencia: `-e` detiene ante cualquier error, `-u` detiene ante variables no definidas y `-o pipefail` detecta fallos dentro de tuberías `|`.
+`bash -n` revisa la sintaxis sin ejecutar.
 
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Head["set -euo pipefail"] --> E["-e: para al 1er error"]
-  Head --> U["-u: prohíbe $VAR indefinida"]
-  Head --> P["pipefail: detecta fallos en |"]
-```
-
-1. **Entrecomillar SIEMPRE expansiones (`"$archivo"`, `"$@"`):** Evita roturas con espacios o asteriscos (*word splitting*).
-2. **Validar sintaxis antes de correr con `bash -n script.sh`:** Atrapa `fi`/`done` faltantes sin ejecutar nada.
-3. **Usar `shellcheck` en CI y tu editor:** El mejor linter existente para Bash.
-
-#### Conceptos clave
-- **`set -euo pipefail`:** Modo estricto no oficial de Bash que falla rápido ante errores, variables vacías y tuberías rotas.
-- **Word splitting:** División indeseada de una variable sin comillas cuando contiene espacios en blanco.
-
-#### Míralo en vivo
+#### Ejemplos
 
 ```animacion
-lx08-estricto
+lxv08-estricto
 ```
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `scripts/17_reporte_aurora.sh`:
+`aurora-sys/scripts/17_reporte_aurora.sh`
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-archivo="${1:-datos/productos.csv}"
-if [[ ! -f "$archivo" ]]; then
-  echo "Error: no existe $archivo" >&2
-  exit 1
-fi
-total=$(( $(wc -l < "$archivo") - 1 ))
-echo "Archivo validado: $archivo ($total productos)"
+false | true; echo "sin pipefail: $?"
+set -o pipefail
+false | true; echo "con pipefail: $?"
+archivo="ventas enero.csv"; touch "$archivo"
+ls $archivo 2>&1
+ls "$archivo"
+set -u
+echo "$no_definida"
+echo "esto no se imprime"
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
 
 ```bash
-bash -n scripts/17_reporte_aurora.sh && bash scripts/17_reporte_aurora.sh
+bash scripts/17_reporte_aurora.sh
 ```
 
-Nota `${1:-datos/productos.csv}` (valor por defecto seguro compatible con `set -u`) y `>&2` para enviar errores al canal `stderr`.
-
-**Salida esperada:**
-```text
-Archivo validado: datos/productos.csv (4 productos)
+```salida
+sin pipefail: 0
+con pipefail: 1
+ls: cannot access 'ventas': No such file or directory
+ls: cannot access 'enero.csv': No such file or directory
+ventas enero.csv
+scripts/17_reporte_aurora.sh: line 8: no_definida: unbound variable
 ```
 
-> **Trampa común:** Escribir `[ $var = "ok" ]` sin comillas: si `$var` está vacía da error de sintaxis; usa siempre `[[ "$var" == "ok" ]]`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Diferencia entre `[ ]` y `[[ ]]`:** En Bash prefiere siempre `[[ ... ]]`: es más seguro con espacios, soporta `&&`/`||` y regex `=~`.
+1. Ejecuta el ejemplo: el guion se corta en la variable no definida.
+2. Pon `set -euo pipefail` en la primera línea y observa dónde se detiene ahora.
 
-#### Ejercicio verificable 1
-¿Qué hace cada una de las 3 banderas de `set -euo pipefail` en un script Bash?
+**Si no ves eso:** revisa la sintaxis con `bash -n archivo.sh`.
 
-**Respuesta esperada:** -e detiene el script ante el primer error, -u falla si usas una variable no definida y pipefail propaga fallos dentro de tuberías con |
+### Tema 2: Bucles seguros, funciones reutilizables y limpieza automática con trap · Integración · 45 min
 
-</details>
+#### Explicación
 
-### Tema 2: Bucles seguros, funciones reutilizables y limpieza automática con trap · Intermedio · 45 min
+Una **función** agrupa órdenes; sus argumentos son `$1`, `$2`. Declara `local` para no pisar variables.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+Para recorrer líneas usa `while IFS= read -r linea`, no `for` sobre `cat`.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- encapsular lógica en funciones con variables `local`: Evita contaminar variables globales
-- crear temporales seguros con `mktemp` + `trap ... exit`: Cero archivos temporales olvidados
-- iterar líneas de archivo con `while ifs= read -r linea`: Conserva espacios y barras invertidas intactos
+`trap 'orden' EXIT` se ejecuta al salir, bien o mal: ideal para borrar temporales.
 
-**Problema real:** Un bucle `for f in $(ls *.csv)` explota en cuanto aparece un archivo llamado `ventas marzo.csv`.
-
-**Modelo mental:** Usa `mktemp` para temporales + `trap 'rm -rf "$tmp"' EXIT` para limpieza garantizada, y recorre archivos con `for f in datos/*.csv; do ... done` (nunca parseando `ls`).
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  Tmp["tmp=$(mktemp)"] --> Trap["trap 'rm -f $tmp' EXIT"] --> Work["Trabajo seguro"] --> Clean["Limpieza garantizada"]
-```
-
-1. **Encapsular lógica en funciones con variables `local`:** Evita contaminar variables globales.
-2. **Crear temporales seguros con `mktemp` + `trap ... EXIT`:** Cero archivos temporales olvidados.
-3. **Iterar líneas de archivo con `while IFS= read -r linea`:** Conserva espacios y barras invertidas intactos.
-
-#### Conceptos clave
-- **`trap "..." EXIT`:** Registra un comando de limpieza que Bash ejecuta automáticamente al salir del script por éxito, error o señal.
-- **`local`:** Restringe el alcance de una variable al interior de una función Bash.
-
-#### Míralo en vivo
+#### Ejemplos
 
 ```animacion
-lx08-trap
+lxv08-trap
 ```
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `scripts/18_funciones_trap.sh`:
+`aurora-sys/scripts/18_funciones_trap.sh`
 
 ```bash
-#!/usr/bin/env bash
 set -euo pipefail
 tmp=$(mktemp)
-trap 'rm -f "$tmp"' EXIT
+trap 'rm -f "$tmp"; echo "temporal borrado"' EXIT
 
-contar_errores() {
-  local archivo="$1"
-  grep -c "ERROR" "$archivo" || true
+agotados() {
+  local archivo=$1
+  while IFS=, read -r id nombre categoria precio stock; do
+    [[ $stock == 0 ]] && echo "agotado: $nombre"
+  done < <(tail -n +2 "$archivo")
+  return 0
 }
 
-n=$(contar_errores "logs/aurora.log")
-echo "errores=$n" > "$tmp"
+agotados datos/productos.csv > "$tmp"
 cat "$tmp"
+cat no-existe.txt
+echo "no llega aquí"
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
 
 ```bash
 bash scripts/18_funciones_trap.sh
 ```
 
-El archivo temporal en `/tmp` se crea seguro con `mktemp` y desaparece solo al terminar el script gracias a `trap`.
-
-**Salida esperada:**
-```text
-errores=2
+```salida
+agotado: Lampara
+cat: no-existe.txt: No such file or directory
+temporal borrado
 ```
 
-> **Trampa común:** Con `set -e`, `grep -c "ERROR"` devuelve código `1` cuando hay `0` coincidencias y aborta el script si olvidas añadir `|| true`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Depurar un script línea por línea:** Ejecútalo con `bash -x scripts/18_funciones_trap.sh` para ver cada comando expandido.
+1. Ejecuta el ejemplo: falla a propósito y aun así limpia.
+2. **Rompe y comprueba · 2 min:** borra `return 0` y deja el último producto con stock: la función termina en 1 y `set -e` aborta.
 
-#### Ejercicio verificable 2
-¿Por qué `grep` dentro de un script con `set -e` puede detener el script inesperadamente cuando no encuentra coincidencias?
+**Si no ves eso:** comillas simples en `trap` para expandir al salir.
 
-**Respuesta esperada:** Porque grep devuelve código de salida 1 al encontrar cero coincidencias y set -e interpreta cualquier código distinto de 0 como error
+### Tema 3: Procesar JSON real en terminal con jq y códigos de salida claros · Integración · 45 min
 
-</details>
+#### Explicación
 
-### Tema 3: Procesar JSON real en terminal con jq y códigos de salida claros · Intermedio · 45 min
+**jq** lee y filtra JSON sin trucos de texto. `.pedidos[]` recorre una lista, `select()` filtra y `-r` imprime sin comillas.
 
-<details open>
-<summary><strong>Capa 1 — Lectura</strong></summary>
+El **código de salida** comunica el resultado: `0` correcto, otro número, el tipo de fallo. `jq -e` falla si el resultado es vacío o falso.
 
-#### Objetivos
-Al terminar este tema sabrás:
-- devolver siempre códigos de salida explícitos (`exit 0` / `exit 1`): Vital para CI, `systemd` y `cron`
-- escribir mensajes de error hacia `stderr` (`>&2`): No contamina `stdout` cuando otro comando lee tu salida por pipe
-- conocer filtros básicos de `jq` (`.campo`, `.items[] | .sku`, `-r` sin comillas): Herramienta diaria de todo ingeniero DevOps
+Los errores van a stderr: `>&2`.
 
-**Problema real:** Un cambio de orden en las claves de un JSON rompe un script hecho con `grep` y `cut`.
-
-**Modelo mental:** Convenciones de salida: devolver `0` significa éxito y `1..255` significa fallo; y combinar `curl -sf` con `jq -r ".estado"` extrae datos de cualquier API en una línea limpia.
-
-#### Cómo funciona
-
-```mermaid
-flowchart LR
-  JSON["JSON estructurado"] -->|"jq / awk"| Val["Valor exacto listo para Bash"]
-```
-
-1. **Devolver siempre códigos de salida explícitos (`exit 0` / `exit 1`):** Vital para CI, `systemd` y `cron`.
-2. **Escribir mensajes de error hacia `stderr` (`>&2`):** No contamina `stdout` cuando otro comando lee tu salida por pipe.
-3. **Conocer filtros básicos de `jq` (`.campo`, `.items[] | .sku`, `-r` sin comillas):** Herramienta diaria de todo ingeniero DevOps.
-
-#### Conceptos clave
-- **Código de salida (`$?`):** Entero `0` (éxito) o distinto de `0` (error) que devuelve cada proceso al terminar.
-- **`jq`:** Procesador de línea de comandos para filtrar, transformar y generar JSON de forma segura.
-
-#### Míralo en vivo
+#### Ejemplos
 
 ```animacion
-lx08-salida
+lxv08-jq
 ```
 
-</details>
-
-<details>
-<summary><strong>Capa 2 — Construcción</strong></summary>
-
-#### Implementación paso a paso
-
-Asegúrate de estar dentro de `~/labs/linux/aurora-sys` y crea o actualiza `scripts/19_codigos_salida.sh`:
+`aurora-sys/scripts/19_codigos_salida.sh`
 
 ```bash
-#!/usr/bin/env bash
 set -euo pipefail
-verificar_archivo() {
-  [[ -s "$1" ]] || { echo "Archivo vacio o faltante: $1" >&2; return 1; }
-}
-verificar_archivo "datos/productos.csv"
-echo "Verificacion terminada con codigo 0"
+echo '[{"id":1,"estado":"PAGADO","total":200},{"id":2,"estado":"ANULADO","total":90},{"id":3,"estado":"PAGADO","total":50}]' > datos/pedidos.json
+jq -r '.[] | select(.estado == "PAGADO") | "pedido \(.id): \(.total)"' datos/pedidos.json
+echo "total pagado: $(jq '[.[] | select(.estado=="PAGADO") | .total] | add' datos/pedidos.json)"
+if ! jq -e 'any(.estado == "DEVUELTO")' datos/pedidos.json >/dev/null; then
+  echo "sin devoluciones" >&2
+  exit 3
+fi
 ```
-
-Ejecuta en tu terminal dentro de `~/labs/linux/aurora-sys`:
 
 ```bash
-bash scripts/19_codigos_salida.sh
+bash scripts/19_codigos_salida.sh; echo "código: $?"
 ```
 
-`[[ -s "$1" ]]` verifica en una sola prueba que el archivo existe Y tiene tamaño mayor a 0 bytes.
-
-**Salida esperada:**
-```text
-Verificacion terminada con codigo 0
+```salida
+pedido 1: 200
+pedido 3: 50
+total pagado: 250
+sin devoluciones
+código: 3
 ```
 
-**Trampa común:** Imprimir mensajes de log en `stdout` dentro de una función cuyo resultado se captura con `valor=$(mi_funcion)`.
+#### Comprueba que funciona
 
-**Si algo falla:**
-- **Truco:** En funciones que devuelven texto por `stdout`, envía todos los logs de diagnóstico a `>&2`.
+1. Ejecuta el ejemplo y lee el código final.
+2. Añade un pedido `DEVUELTO` y el código pasa a 0.
 
-#### Ejercicio verificable 3
-En Bash, ¿qué verifica la condición `[[ -s "$archivo" ]]` frente a `[[ -f "$archivo" ]]`?
+**Si no ves eso:** instala `jq` con el comando del módulo 0.
 
-**Respuesta esperada:** -s verifica que el archivo existe y además no está vacío (tamaño mayor a cero bytes)
-
-</details>
-
-#### Detecta el error
-Un script Bash usa `rm -rf $DIR/*` cuando `$DIR` quedó vacío, intentando borrar `/*`. ¿Por qué `"${DIR:?}"` y `set -euo pipefail` protegen contra eso?
-
-## Autoevaluación interactiva
+## Autoevaluación del capítulo
 
 ```practica
-id: lxm8-strict
-pregunta: El «modo estricto» de un script Bash robusto es…
-opciones:
-- [x] set -euo pipefail
-- set +x
-- shopt -u
-- umask 777
-pista: Falla temprano y claro.
-solucion: `set -euo pipefail` corta ante errores, variables sin definir y fallos en pipes.
+id: lx08-u
+pregunta: ¿Qué opción de set detiene el guion al usar una variable no definida?
+texto: -u
+paso: Viene de *unset*.
+paso: Respuesta: -u.
 ```
 
 ```practica
-id: lxm8-var
-pregunta: En Bash, para usar el valor de una variable `x` escribes…
-opciones:
-- [x] $x
-- x
-- &x
-- *x
-pista: Prefijo dólar.
-solucion: `$x` (o `${x}`) expande su valor.
+id: lx08-exit
+pregunta: ¿Qué condición de trap se ejecuta siempre al salir?
+texto: EXIT
+paso: Vale tanto para éxito como para error.
+paso: Respuesta: EXIT.
 ```
+
+## Qué sigue
+
+En el [módulo 9](/curso/linux/9) conviertes un programa en un servicio.
