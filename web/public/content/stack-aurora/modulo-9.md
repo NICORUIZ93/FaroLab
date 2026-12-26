@@ -1,17 +1,85 @@
 # Módulo 9: Observabilidad
 
-**Vienes de:** [Módulo 8: Contenedores y despliegue en la nube](/curso/stack-aurora/8).
-
 **Sigues con:** [Módulo 10: Frontend con React](/curso/stack-aurora/10).
 
-Tus servicios ya corren en la nube. Cuando algo va mal a las 3 de la mañana, ¿cómo sabes **qué** servicio falló y **por qué**? La **observabilidad** es poder responder eso desde fuera, con tres señales: **logs** (qué pasó), **métricas** (cuánto y qué tan rápido) y **trazas** (el recorrido de una petición por varios servicios). Aquí las produces las tres, de verdad.
+En producción no puedes pausar el programa para mirar. **Observabilidad** es poder responder "¿qué pasó?" con lo que el sistema va dejando: **logs** (hechos), **métricas** (números) y **trazas** (el recorrido de una petición).
 
-**Necesitas:** cualquiera de los servicios anteriores. Usamos `pino` para logs y `prom-client` para métricas.
+**Necesitas:** el [Módulo 4](/curso/stack-aurora/4).
 
-**Al terminar podrás:**
-- Emitir logs estructurados en JSON, listos para buscar y filtrar.
-- Exponer métricas que un sistema como Prometheus puede recoger.
-- Correlacionar el recorrido de una petición con un identificador único.
+**Al terminar este módulo podrás:**
+- Escribir logs que una máquina pueda filtrar, sin filtrar claves.
+- Exponer métricas en el formato de Prometheus.
+- Seguir una petición a través de dos servicios.
+
+## Punto de partida
+
+```bash
+mkdir -p ~/labs/stack-aurora/aurora/m09 && cd ~/labs/stack-aurora/aurora/m09
+```
+
+Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
+
+`aurora/package.json`
+
+```json
+{
+  "name": "aurora-m09",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "5.3.0",
+    "pino": "10.4.0",
+    "prom-client": "15.1.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tsx": "4.23.16",
+    "@types/node": "22.20.5",
+    "@types/express": "5.0.6"
+  }
+}
+```
+
+`aurora/tsconfig.json`
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src"
+  ]
+}
+```
+
+Instala y comprueba las versiones:
+
+```bash
+npm install --no-fund --no-audit > /dev/null 2>&1
+node -v | cut -d. -f1
+npm ls --depth=0 2>/dev/null | grep -oE "[@a-z./-]+@[0-9.]+$"
+```
+
+```salida
+v22
+@types/express@5.0.6
+@types/node@22.20.5
+express@5.3.0
+pino@10.4.0
+prom-client@15.1.3
+tsx@4.23.16
+typescript@5.9.3
+```
 
 ## Aprende construyendo
 
@@ -19,107 +87,219 @@ Tus servicios ya corren en la nube. Cuando algo va mal a las 3 de la mañana, ¿
 
 #### Explicación
 
-Un `console.log("pedido creado")` sirve en tu máquina, pero en producción, con millones de líneas, no puedes buscar ni filtrar texto suelto. Un **log estructurado** es un objeto JSON con campos (`servicio`, `pedido`, `nivel`): la plataforma lo indexa y puedes buscar "todos los errores del servicio de pagos del último día". Con `pino` logueas objetos y eliges el nivel (`info`, `error`), que viaja como número (`30` info, `50` error) para filtrar rápido.
+Un `console.log` es texto libre: difícil de buscar entre millones de líneas. Un **log estructurado** es un objeto JSON por línea, con campos que se filtran.
+
+El **nivel** indica gravedad (`debug`, `info`, `warn`, `error`). El nivel configurado oculta lo que esté por debajo.
+
+Los logs se guardan y se copian mucho: nunca escribas claves ni tokens. `redact` los tapa aunque alguien los pase por error.
 
 #### Ejemplos
 
-Dos eventos, uno normal y uno de error, como JSON:
-
-```mermaid
-flowchart LR
-  A["log.info(objeto)"] --> J["línea JSON con campos"]
-  J --> P["plataforma: busca y filtra por campo"]
+```animacion
+sav09-logs
 ```
 
+`aurora/src/log.ts`
+
 ```ts
-const log = pino({ base: { servicio: 'aurora-pedidos' } });
-log.info({ pedido: 'P-001', monto: 45000 }, 'pedido creado');
-log.error({ pedido: 'P-002', err: 'pago rechazado' }, 'fallo al cobrar');
+import pino from 'pino';
+
+export const log = pino({
+  level: process.env.LOG_LEVEL ?? 'info',
+  base: { servicio: 'pedidos' }, // campos que acompañan a cada línea
+  timestamp: false,              // solo para que tu salida sea igual a la de aquí
+  redact: ['usuario.clave', '*.token'],
+});
+```
+
+`aurora/src/demo.ts`
+
+```ts
+import { log } from './log.ts';
+
+log.debug('detalle que solo interesa al depurar');
+log.info({ pedidoId: 7, total: 45000 }, 'pedido creado');
+log.warn({ pedidoId: 8, intento: 3 }, 'pasarela lenta');
+log.error({ usuario: { id: 'u1', clave: 'hunter2' } }, 'login fallido');
+```
+
+```bash
+npx tsx src/demo.ts
 ```
 
 ```salida
-{"level":30,"servicio":"aurora-pedidos","pedido":"P-001","monto":45000,"msg":"pedido creado"}
-{"level":50,"servicio":"aurora-pedidos","pedido":"P-002","err":"pago rechazado","msg":"fallo al cobrar"}
+{"level":30,"servicio":"pedidos","pedidoId":7,"total":45000,"msg":"pedido creado"}
+{"level":40,"servicio":"pedidos","pedidoId":8,"intento":3,"msg":"pasarela lenta"}
+{"level":50,"servicio":"pedidos","usuario":{"id":"u1","clave":"[Redacted]"},"msg":"login fallido"}
+```
+
+Cambia el nivel sin tocar el código y cuenta las líneas:
+
+```bash
+LOG_LEVEL=debug npx tsx src/demo.ts | wc -l
+LOG_LEVEL=error npx tsx src/demo.ts | wc -l
+```
+
+```salida
+4
+1
 ```
 
 #### Comprueba que funciona
 
-Cada evento salió como un objeto con campos nombrados y su nivel (`30` normal, `50` error). Sobre eso, la plataforma de logs filtra "dame todos los `level:50` del `servicio:aurora-pedidos`" al instante, algo imposible con texto plano.
+Los niveles se ven como números: 30 es `info`, 40 `warn`, 50 `error`. Con `debug` salen 4 líneas y con `error`, 1.
 
 ### Tema 2: Métricas · Experto · 45 min
 
 #### Explicación
 
-Los logs cuentan eventos individuales; las **métricas** cuentan agregados: cuántos pedidos por minuto, cuántos aprobados vs rechazados, cuánto tardan. Tu servicio expone un endpoint `/metrics` en un formato que **Prometheus** recoge cada cierto tiempo y guarda como series en el tiempo, para graficar y alertar. Con `prom-client`, un **contador** con etiquetas (`estado`) te da justo esos números.
+Una **métrica** es un número que se mide en el tiempo. Un **contador** solo sube (peticiones); un **histograma** reparte duraciones en rangos (cuántas tardaron menos de 0,1 s).
+
+**Prometheus** visita cada cierto tiempo la ruta `/metrics` y guarda lo que lee. Sobre eso se dibujan gráficas y se ponen alarmas.
+
+No uses como etiqueta valores sin límite (ids, correos): cada valor crea una serie nueva.
 
 #### Ejemplos
 
-Contamos pedidos por estado y leemos la salida que recoge Prometheus:
-
-```mermaid
-flowchart LR
-  S["Servicio incrementa contador"] --> M["/metrics"]
-  M -->|cada 15s| PR["Prometheus guarda la serie"]
-  PR --> G["gráficas y alertas"]
+```animacion
+sav09-metricas
 ```
 
+`aurora/src/metricas.ts`
+
 ```ts
-const pedidos = new client.Counter({ name: 'pedidos_total', help: 'pedidos procesados', labelNames: ['estado'] });
-pedidos.inc({ estado: 'aprobado' });
-pedidos.inc({ estado: 'aprobado' });
-pedidos.inc({ estado: 'rechazado' });
+import express from 'express';
+import { Counter, Histogram, Registry } from 'prom-client';
+
+const registro = new Registry();
+const peticiones = new Counter({ name: 'http_peticiones_total', help: 'Peticiones atendidas', labelNames: ['ruta', 'codigo'], registers: [registro] });
+const duracion = new Histogram({ name: 'http_duracion_segundos', help: 'Duración', buckets: [0.1, 0.5, 1], registers: [registro] });
+
+const app = express();
+app.use((req, res, next) => {
+  const fin = duracion.startTimer();
+  res.on('finish', () => {
+    // La plantilla de la ruta, no la URL: si no, habría una serie por cada id.
+    peticiones.inc({ ruta: req.route?.path ?? 'desconocida', codigo: res.statusCode });
+    fin();
+  });
+  next();
+});
+app.get('/pedidos/:id', async (req, res) => {
+  if (req.params.id === '3') await new Promise((r) => setTimeout(r, 300));
+  res.status(req.params.id === '9' ? 404 : 200).json({ id: req.params.id });
+});
+app.get('/metrics', async (_req, res) => {
+  res.type(registro.contentType).send(await registro.metrics());
+});
+app.listen(3000);
+```
+
+```bash
+node --import tsx src/metricas.ts > servidor.log 2>&1 &
+SERVIDOR=$!
+sleep 2
+for id in 1 2 3 9; do curl -s localhost:3000/pedidos/$id > /dev/null; done
+curl -s localhost:3000/metrics | grep -E '^http_(peticiones_total|duracion_segundos_(bucket|count))'
+kill $SERVIDOR; wait $SERVIDOR 2>/dev/null
 ```
 
 ```salida
-pedidos_total{estado="aprobado"} 2
-pedidos_total{estado="rechazado"} 1
+http_peticiones_total{ruta="/pedidos/:id",codigo="200"} 3
+http_peticiones_total{ruta="/pedidos/:id",codigo="404"} 1
+http_duracion_segundos_bucket{le="0.1"} 3
+http_duracion_segundos_bucket{le="0.5"} 4
+http_duracion_segundos_bucket{le="1"} 4
+http_duracion_segundos_bucket{le="+Inf"} 4
+http_duracion_segundos_count 4
 ```
 
 #### Comprueba que funciona
 
-El endpoint reporta `2` aprobados y `1` rechazado con el formato exacto que Prometheus entiende. Con eso puedes graficar la tasa de rechazo y disparar una alerta si sube de cierto umbral, sin leer un solo log.
+Cuatro peticiones: tres en `200` y una en `404`. El rango `le="0.1"` cuenta 3 y el de `0.5` cuenta 4: la que falta tardó entre ambos (la del id 3).
 
 ### Tema 3: Trazas correlacionadas · Experto · 40 min
 
 #### Explicación
 
-Una petición atraviesa varios servicios (gateway → pedidos → pagos). Si cada uno loguea por su lado, no puedes seguir **una** petición entre todos. La solución es un **identificador de correlación** (request-id): se genera al entrar, viaja en cada llamada y se incluye en cada log. Así filtras por ese id y ves el recorrido completo. Es la idea base de las trazas distribuidas (OpenTelemetry formaliza esto con *spans* y lo manda a herramientas como Jaeger o Dynatrace).
+Una compra toca varios servicios, y sus logs se mezclan con los de miles de compras más. Un **identificador de petición** (`x-request-id`) las separa.
+
+El primer servicio lo crea, cada uno lo anota en sus logs y lo **reenvía** al siguiente. `AsyncLocalStorage` lo guarda durante la petición sin pasarlo de función en función.
+
+**OpenTelemetry** estandariza esto y además mide cuánto tardó cada tramo.
 
 #### Ejemplos
 
-El mismo `reqId` aparece en los logs de los tres servicios:
-
-```mermaid
-flowchart LR
-  R["reqId=005848d0"] --> G["gateway"]
-  G --> P["pedidos"]
-  P --> PA["pagos"]
-  G -.mismo reqId.-> L["logs"]
-  P -.mismo reqId.-> L
-  PA -.mismo reqId.-> L
+```animacion
+sav09-trazas
 ```
 
+`aurora/src/traza.ts`
+
 ```ts
-const reqId = randomUUID().slice(0, 8);
-const log = base.child({ reqId });   // todo log de esta petición lleva el reqId
-log.info({ servicio: 'gateway' }, 'recibe POST /pedidos');
-log.info({ servicio: 'pedidos' }, 'crea pedido P-001');
-log.info({ servicio: 'pagos' }, 'cobra 45000');
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { randomUUID } from 'node:crypto';
+import express from 'express';
+
+const contexto = new AsyncLocalStorage<string>();
+const anotar = (servicio: string, msg: string) =>
+  console.log(JSON.stringify({ servicio, req: contexto.getStore(), msg }));
+
+function crear(servicio: string) {
+  const app = express();
+  app.use((req, res, next) => {
+    const id = req.header('x-request-id') ?? randomUUID();
+    res.setHeader('x-request-id', id);
+    contexto.run(id, next); // todo lo que venga después "ve" este id
+  });
+  return app;
+}
+
+const pagos = crear('pagos');
+pagos.get('/cobrar', (_req, res) => { anotar('pagos', 'cobro aprobado'); res.json({ ok: true }); });
+
+const pedidos = crear('pedidos');
+pedidos.get('/comprar', async (_req, res) => {
+  anotar('pedidos', 'pedido recibido');
+  // Se reenvía el mismo id al siguiente servicio.
+  await fetch('http://localhost:3002/cobrar', { headers: { 'x-request-id': contexto.getStore()! } });
+  anotar('pedidos', 'pedido confirmado');
+  res.json({ ok: true });
+});
+
+pagos.listen(3002);
+pedidos.listen(3000);
+```
+
+```bash
+node --import tsx src/traza.ts > servidor.log 2>&1 &
+SERVIDOR=$!
+sleep 2
+curl -s -H 'x-request-id: compra-001' localhost:3000/comprar > /dev/null
+curl -s localhost:3000/comprar > /dev/null
+grep compra-001 servidor.log
+echo "líneas en total: $(wc -l < servidor.log | tr -d ' ')"
+kill $SERVIDOR; wait $SERVIDOR 2>/dev/null
 ```
 
 ```salida
-{"level":30,"reqId":"005848d0","servicio":"gateway","msg":"recibe POST /pedidos"}
-{"level":30,"reqId":"005848d0","servicio":"pedidos","msg":"crea pedido P-001"}
-{"level":30,"reqId":"005848d0","servicio":"pagos","msg":"cobra 45000"}
+{"servicio":"pedidos","req":"compra-001","msg":"pedido recibido"}
+{"servicio":"pagos","req":"compra-001","msg":"cobro aprobado"}
+{"servicio":"pedidos","req":"compra-001","msg":"pedido confirmado"}
+líneas en total: 6
+```
+
+```bash
+npx tsc --noEmit && echo "tipos: sin errores"
+```
+
+```salida
+tipos: sin errores
 ```
 
 #### Comprueba que funciona
 
-Los tres logs comparten `reqId: "005848d0"`. Filtrando por ese id reconstruyes el viaje completo de la petición: entró por el gateway, creó el pedido y cobró, todo en orden. Cuando un cobro falla, ese id te lleva directo a qué servicio y en qué paso se rompió.
-
-## Qué sigue
-
-En el **Módulo 10** pasas al **frontend**: construyes la interfaz web con React que consume estos servicios, con su estado y sus llamadas a la API.
+Con `compra-001` salen 3 líneas de 6: las otras 3 son de la segunda compra, que recibió un id al azar.
 
 ## Autoevaluación del capítulo
 
@@ -148,3 +328,7 @@ pista: Un id de correlación compartido.
 paso: Cada servicio loguea por su lado.
 paso: El request-id común une los logs de esa misma petición.
 ```
+
+## Qué sigue
+
+En el [Módulo 10](/curso/stack-aurora/10) construyes la cara visible: la interfaz web con React.

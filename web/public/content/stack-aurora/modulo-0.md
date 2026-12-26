@@ -9,7 +9,7 @@ Este curso es transversal: reúne un **stack de producción moderno** —un back
 **Al terminar este módulo podrás:**
 - Ubicar cada capa del stack (backend, pagos, front y móvil) en un mapa de arquitectura.
 - Entender por qué el sistema se divide en microservicios por dominio.
-- Seguir la hoja de ruta de los 10 módulos que vienen.
+- Seguir la hoja de ruta de los módulos que vienen.
 
 ## Instala el entorno desde cero
 
@@ -19,7 +19,7 @@ Todo el backend corre sobre **Node.js 22 LTS**. Instálalo según tu sistema:
 - **macOS:** con Homebrew, `brew install node@22` y luego `brew link node@22`. Sin Homebrew, usa el instalador `.pkg` de nodejs.org. Verifica con `node -v`.
 - **Linux (Ubuntu/Debian):** usa NodeSource — `curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -` y después `sudo apt-get install -y nodejs`. Verifica con `node -v`.
 
-En los tres sistemas, añade TypeScript y el ejecutor de desarrollo con `npm i -g typescript tsx`. Para contenedores necesitarás Docker (ver el [curso de Docker](/curso/docker/0)).
+No instales nada más de forma global: cada capítulo trae su `package.json` con TypeScript y sus librerías. Desde el módulo 2 necesitarás Docker ([curso de Docker](/curso/docker/0)) y en el 11, Flutter ([curso de Flutter](/curso/flutter/0)).
 
 ## Aprende construyendo
 
@@ -39,7 +39,6 @@ flowchart TD
     PE["Pedidos"]
     PAY["Pagos"]
     INT["Integraciones (ACL)"]
-    SY["Sincronización"]
   end
   DB[("MongoDB")]
   K[["Kafka"]]
@@ -58,7 +57,6 @@ flowchart TD
   PAY -. eventos .-> K
   PAY --> INT
   INT --> EXT
-  SY --> K
 ```
 
 Explora cada capa del stack (haz clic en una capa para ver qué hace):
@@ -98,19 +96,19 @@ Explora cada capa del stack (haz clic en una capa para ver qué hace):
 
 **Por qué microservicios por dominio y no un monolito:** cada equipo despliega su servicio sin frenar a los demás, un fallo en pagos no tumba los pedidos, y cada dominio escala según su carga. El precio es mayor complejidad operativa (red, observabilidad, consistencia eventual), que es justo lo que aprenderás a manejar.
 
-**Hoja de ruta de los 10 módulos:**
+**Hoja de ruta:**
 
-1. **Backend con Node.js + TypeScript** — Express, validación de contratos, manejo centralizado de errores, archivos e imágenes.
-2. **Persistencia NoSQL (MongoDB)** — modelado de documentos, agregaciones, soft-delete y conexión productiva con TLS.
-3. **Seguridad e identidad** — JWT y refresh tokens, RBAC, OAuth2/OIDC con Keycloak, Helmet y gestión de secretos.
-4. **Microservicios y sistemas distribuidos** — diseño por dominio, librerías compartidas (npm privado), patrón Proxy/ACL y resiliencia.
-5. **Eventos y tiempo real** — Kafka (productores y consumidores) y WebSockets.
-6. **Pasarelas de pago** — la pasarela ficticia AuroraPay: idempotencia, conciliación, webhooks y el patrón Anti-Corruption Layer.
-7. **Testing y calidad** — Jest, Supertest, MongoMemoryServer, cobertura y análisis estático.
-8. **Contenedores, AWS y Kubernetes** — Docker multi-arch, EKS (IRSA, HPA, Ingress) y CI/CD.
-9. **Observabilidad** — logging estructurado con pino, trazas con OpenTelemetry y APM.
-10. **Frontend React + TypeScript** — Vite, React Router, Redux Toolkit, Formik + Yup y UI empresarial.
-11. **Móvil Flutter empresarial** — Clean Architecture, MobX, consumo HTTP con Dio/Retrofit y arquitectura offline-first con ObjectBox.
+1. **Backend con Node.js + TypeScript**: Express, validación de datos y errores centralizados.
+2. **MongoDB**: esquemas con Mongoose, agregaciones, índices y borrado lógico.
+3. **Seguridad**: tokens JWT, roles, Helmet y secretos.
+4. **Microservicios**: dos servicios por HTTP, reintentos y capa anticorrupción.
+5. **Eventos y tiempo real**: eventos, Kafka y WebSockets.
+6. **Pagos**: idempotencia, webhooks firmados y conciliación.
+7. **Pruebas**: unitarias, de integración y cobertura.
+8. **Contenedores**: Docker, configuración por entorno y Kubernetes.
+9. **Observabilidad**: logs, métricas y trazas por petición.
+10. **React**: componentes, Redux Toolkit y consumo de la API.
+11. **Flutter**: widgets, capas, estado y uso sin conexión.
 
 Cada módulo trae su explicación desde cero, ejemplos con código real y su comprobación, igual que el resto de FaroLab.
 

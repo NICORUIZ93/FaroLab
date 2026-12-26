@@ -316,12 +316,14 @@ Un pago traducido y dos errores. Si mañana el proveedor cambia `amt` por `amoun
 
 ```practica
 id: sa4-acl
-pregunta: La capa anticorrupción (ACL) traduce el modelo externo de la pasarela. Si viene amt=7800000 en centavos, el monto interno es...
-respuesta: 78000
-tolerancia: 0
-pista: Centavos a pesos: dividir por 100.
-paso: El proveedor manda el monto en centavos.
-paso: El ACL divide por 100: 7800000 / 100 = 78000.
+pregunta: El proveedor envía st 'REV', un estado que tu traductor no conoce. ¿Qué debe hacer la capa anticorrupción?
+opciones:
+- Tratarlo como aprobado
+- [x] Rechazarlo con un error claro, sin adivinar qué significa
+- Ignorarlo y seguir como si nada
+pista: Con dinero no se supone.
+paso: La capa anticorrupción solo deja pasar lo que entiende.
+paso: Un estado desconocido produce un error que alguien revisa.
 ```
 
 ```practica

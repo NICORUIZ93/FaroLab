@@ -1,15 +1,36 @@
-# Módulo 11: App móvil con Flutter
+# Módulo 11: Móvil con Flutter
 
-**Vienes de:** [Módulo 10: Frontend con React](/curso/stack-aurora/10).
+**Sigues con:** [Módulo 0: repasa el mapa del stack](/curso/stack-aurora/0).
 
-Última pieza del stack: la app **móvil**. Con **Flutter** escribes una sola base de código en Dart y publicas para Android e iOS. Las ideas son las mismas que viste en React —UI, estado, consumo de API— con tres acentos propios de una app seria: la UI como **árbol de widgets**, una **arquitectura limpia** por capas, y **estado reactivo** con persistencia local para que la app funcione aun sin red.
+La última cara de Aurora es la aplicación del teléfono. **Flutter** dibuja la interfaz con código **Dart** y la misma base sirve para Android y iOS.
 
-**Necesitas:** el servicio de pedidos del [Módulo 4](/curso/stack-aurora/4) como backend. Flutter necesita su propio SDK (Dart), que no ejecutamos en este entorno; mostramos el código y la estructura, que es lo que llevas a tu máquina con Flutter instalado.
+Aquí verificas todo con **pruebas de widgets**, que corren en la terminal sin emulador. Para aprender Flutter a fondo, sigue el [curso de Flutter](/curso/flutter/0).
 
-**Al terminar podrás:**
-- Entender la UI de Flutter como un árbol de widgets.
-- Organizar la app en capas (presentación, dominio, datos).
-- Manejar estado reactivo con persistencia local para uso sin conexión.
+**Necesitas:** el SDK de Flutter instalado (`flutter doctor`; la instalación está en el [curso de Flutter](/curso/flutter/0)) y el [Módulo 10](/curso/stack-aurora/10).
+
+**Al terminar este módulo podrás:**
+- Construir y probar un widget.
+- Separar pantalla, reglas y datos.
+- Actualizar la pantalla al cambiar el estado y funcionar sin conexión.
+
+## Punto de partida
+
+Crea un proyecto vacío. El capítulo se escribió con Flutter 3.50.4; en esa versión los widgets Material vienen en el paquete `material_ui`, que la plantilla ya incluye.
+
+```bash
+mkdir -p ~/labs/stack-aurora/aurora/m11 && cd ~/labs/stack-aurora/aurora/m11
+```
+
+```bash
+flutter create -e aurora_movil > /dev/null && cd aurora_movil && rm -rf test/*
+grep -E "^  (flutter|material_ui|flutter_test):" pubspec.yaml
+```
+
+```salida
+  flutter:
+  material_ui: ^1.1.0
+  flutter_test:
+```
 
 ## Aprende construyendo
 
@@ -17,115 +38,388 @@
 
 #### Explicación
 
-En Flutter **todo es un widget**: un texto, un botón, el espaciado, la pantalla entera. Construyes la interfaz **componiendo** widgets dentro de otros, formando un árbol. Un widget recibe datos y describe cómo se ve; cuando los datos cambian, Flutter repinta solo lo necesario. Una `TarjetaPedido` en Dart se parece mucho al componente de React del módulo anterior:
+En Flutter todo lo visible es un **widget**: un objeto que describe un trozo de pantalla. Se combinan unos dentro de otros formando un árbol.
+
+Un `StatelessWidget` depende solo de lo que recibe. Cambian los datos, se vuelve a construir.
+
+Una **prueba de widget** lo dibuja en memoria, busca textos y simula toques: compruebas la pantalla sin un teléfono.
+
+#### Ejemplos
+
+```animacion
+sav11-widgets
+```
+
+Todos los archivos van dentro de `aurora_movil`.
+
+`aurora_movil/lib/dominio/pedido.dart`
 
 ```dart
+class Pedido {
+  const Pedido({required this.id, required this.cliente, required this.total, this.pagado = false});
+  final int id;
+  final String cliente;
+  final int total;
+  final bool pagado;
+
+  factory Pedido.desdeJson(Map<String, dynamic> j) => Pedido(
+        id: j['id'] as int,
+        cliente: j['cliente'] as String,
+        total: j['total'] as int,
+        pagado: j['estado'] == 'pagado',
+      );
+}
+
+/// El contrato: la pantalla sabe QUÉ puede pedir, no de dónde sale.
+abstract interface class RepositorioPedidos {
+  Future<List<Pedido>> listar();
+}
+```
+
+`aurora_movil/lib/pantalla/tarjeta_pedido.dart`
+
+```dart
+import 'package:material_ui/material_ui.dart';
+import '../dominio/pedido.dart';
+
 class TarjetaPedido extends StatelessWidget {
+  const TarjetaPedido({super.key, required this.pedido, this.alPagar});
   final Pedido pedido;
-  const TarjetaPedido(this.pedido, {super.key});
+  final VoidCallback? alPagar;
 
   @override
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        title: Text(pedido.id),
-        subtitle: Text('Cliente: ${pedido.cliente} — \$${pedido.total}'),
+        title: Text('Pedido ${pedido.id} · ${pedido.cliente}'),
+        subtitle: Text('\$${pedido.total}'),
+        trailing: pedido.pagado
+            ? const Text('Pagado')
+            : FilledButton(onPressed: alPagar, child: const Text('Pagar')),
       ),
     );
   }
 }
 ```
 
-#### Ejemplos
+`aurora_movil/test/tarjeta_test.dart`
 
-El árbol de widgets para una tarjeta de pedido:
+```dart
+import 'package:aurora_movil/dominio/pedido.dart';
+import 'package:aurora_movil/pantalla/tarjeta_pedido.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
-```mermaid
-flowchart TD
-  C["Card"] --> L["ListTile"]
-  L --> T["Text (id)"]
-  L --> S["Text (cliente y total)"]
+void main() {
+  testWidgets('un pedido nuevo se puede pagar', (tester) async {
+    var toques = 0;
+    await tester.pumpWidget(MaterialApp(
+      home: TarjetaPedido(
+        pedido: const Pedido(id: 1, cliente: 'Ana', total: 45000),
+        alPagar: () => toques++,
+      ),
+    ));
+
+    expect(find.text('Pedido 1 · Ana'), findsOneWidget);
+    await tester.tap(find.text('Pagar'));
+    expect(toques, 1);
+  });
+
+  testWidgets('un pedido pagado no tiene botón', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: TarjetaPedido(pedido: Pedido(id: 2, cliente: 'Luis', total: 30000, pagado: true)),
+    ));
+
+    expect(find.text('Pagado'), findsOneWidget);
+    expect(find.byType(FilledButton), findsNothing);
+  });
+}
 ```
 
-Flutter recorre ese árbol y lo dibuja píxel a píxel con su propio motor, idéntico en Android y iOS. Cuando `pedido` cambia, solo los `Text` afectados se repintan, no toda la pantalla. Igual que las props de React, los datos entran por el constructor del widget (`TarjetaPedido(pedido)`) y determinan lo que se ve.
+```bash
+flutter test --no-pub test/tarjeta_test.dart 2>&1 | grep -E '^[0-9]{2}:' | sed -E 's/^[0-9:]+ //' | awk '!v[$0]++'
+```
+
+```salida
++0: loading ~/labs/stack-aurora/aurora/m11/aurora_movil/test/tarjeta_test.dart
++0: un pedido nuevo se puede pagar
++1: un pedido pagado no tiene botón
++2: All tests passed!
+```
 
 #### Comprueba que funciona
 
-En un dispositivo, esa `Card` aparece con el id del pedido como título y el cliente y total como subtítulo, con el aspecto nativo de Material Design. Cambiar el `Pedido` que recibe cambia lo que muestra, sin tocar la estructura del árbol: la misma reutilización que buscaste en React.
+Termina en `All tests passed!`. Cambia `'Pagar'` por `'Cobrar'` en el widget y repite: la primera prueba fallará.
 
 ### Tema 2: Arquitectura limpia · Experto · 45 min
 
 #### Explicación
 
-Una app que crece se vuelve inmanejable si la pantalla habla directo con la red. La **arquitectura limpia** separa en capas con una regla de oro: las dependencias apuntan **hacia adentro**. La capa de **presentación** (widgets) usa la de **dominio** (casos de uso y entidades, sin saber de red ni de UI), y la de **datos** (repositorios que llaman a la API del Módulo 4) implementa lo que el dominio define. Así cambias la fuente de datos o la pantalla sin tocar la lógica de negocio.
+Se separa en capas. **Dominio**: qué es un pedido y qué se puede pedir. **Datos**: de dónde sale (HTTP). **Pantalla**: cómo se ve.
 
-```dart
-// dominio: no sabe de Flutter ni de HTTP
-abstract class RepositorioPedidos {
-  Future<List<Pedido>> obtenerPedidos();
-}
-class VerPedidos {               // caso de uso
-  final RepositorioPedidos repo;
-  VerPedidos(this.repo);
-  Future<List<Pedido>> call() => repo.obtenerPedidos();
-}
-```
+Las dependencias apuntan hacia el dominio, que no conoce ni Flutter ni HTTP. La pantalla usa el contrato `RepositorioPedidos`, así puedes cambiar la fuente o usar una falsa al probar.
+
+El JSON se convierte en objetos en un solo lugar.
 
 #### Ejemplos
 
-Las capas y el sentido de sus dependencias:
-
-```mermaid
-flowchart LR
-  P["Presentación (widgets)"] --> D["Dominio (casos de uso)"]
-  DA["Datos (API Módulo 4)"] --> D
+```animacion
+sav11-capas
 ```
 
-El dominio queda en el centro y no depende de nadie: ni de Flutter ni de cómo llegan los datos. La presentación llama al caso de uso `VerPedidos`, y la capa de datos implementa `RepositorioPedidos` llamando al backend. El día que cambies de REST a otra fuente, solo tocas la capa de datos; la UI y el dominio ni se enteran.
+`aurora_movil/lib/datos/repositorio_api.dart`
+
+```dart
+import 'dart:convert';
+import 'dart:io';
+import '../dominio/pedido.dart';
+
+class RepositorioApi implements RepositorioPedidos {
+  RepositorioApi(this.url);
+  final Uri url;
+
+  /// El texto tal cual lo envía el servidor (también sirve para guardarlo).
+  Future<String> descargar() async {
+    final cliente = HttpClient()..connectionTimeout = const Duration(seconds: 3);
+    try {
+      final respuesta = await (await cliente.getUrl(url)).close();
+      if (respuesta.statusCode != 200) throw HttpException('respondió ${respuesta.statusCode}');
+      return await respuesta.transform(utf8.decoder).join();
+    } finally {
+      cliente.close();
+    }
+  }
+
+  static List<Pedido> leer(String texto) =>
+      [for (final j in jsonDecode(texto) as List) Pedido.desdeJson(j as Map<String, dynamic>)];
+
+  @override
+  Future<List<Pedido>> listar() async => leer(await descargar());
+}
+```
+
+La prueba levanta un servidor HTTP propio, así no depende de ningún otro:
+
+`aurora_movil/test/api_test.dart`
+
+```dart
+import 'dart:io';
+import 'package:aurora_movil/datos/repositorio_api.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  late HttpServer servidor;
+
+  setUp(() async {
+    servidor = await HttpServer.bind('localhost', 0); // 0 = un puerto libre
+    servidor.listen((peticion) {
+      if (peticion.uri.path == '/pedidos') {
+        peticion.response.write('[{"id":1,"cliente":"Ana","total":45000,"estado":"pagado"}]');
+      } else {
+        peticion.response.statusCode = 404;
+      }
+      peticion.response.close();
+    });
+  });
+  tearDown(() => servidor.close(force: true));
+
+  Uri ruta(String p) => Uri.parse('http://localhost:${servidor.port}$p');
+
+  test('convierte el JSON en pedidos', () async {
+    final pedidos = await RepositorioApi(ruta('/pedidos')).listar();
+    expect(pedidos.single.cliente, 'Ana');
+    expect(pedidos.single.pagado, isTrue);
+  });
+
+  test('un 404 es un error, no una lista', () {
+    expect(RepositorioApi(ruta('/nada')).listar(), throwsA(isA<HttpException>()));
+  });
+}
+```
+
+```bash
+flutter test --no-pub test/api_test.dart 2>&1 | grep -E '^[0-9]{2}:' | sed -E 's/^[0-9:]+ //' | awk '!v[$0]++'
+```
+
+```salida
++0: loading ~/labs/stack-aurora/aurora/m11/aurora_movil/test/api_test.dart
++0: convierte el JSON en pedidos
++1: un 404 es un error, no una lista
++2: All tests passed!
+```
 
 #### Comprueba que funciona
 
-Como el dominio no depende de la red, puedes probarlo con un repositorio falso (como hiciste en el Módulo 7) sin levantar el backend. Y como la presentación solo conoce el caso de uso, la pantalla no cambia aunque cambie la API: esa independencia es justo lo que hace mantenible una app grande.
+Dos pruebas pasan. `dominio/pedido.dart` no tiene ningún `import`: esa es la señal de que no depende de nadie.
 
 ### Tema 3: Estado reactivo y uso sin conexión · Experto · 40 min
 
 #### Explicación
 
-El estado en Flutter puede ser **reactivo**: un *store* (con MobX, por ejemplo) marca ciertos datos como observables, y los widgets que los usan se repintan solos cuando cambian. Para que la app sirva sin red, guardas los datos en una base **local** en el dispositivo (ObjectBox): al abrir, muestras lo guardado al instante y, si hay conexión, actualizas desde el backend. Es el mismo patrón de estado de React, llevado al móvil y con memoria local.
+El **estado** son los datos que cambian mientras usas la app. Un `ChangeNotifier` los guarda y avisa con `notifyListeners`; `ListenableBuilder` vuelve a dibujar solo esa parte.
+
+En el móvil la red se pierde a menudo. Tras cada descarga buena se guarda una copia; si la siguiente falla, se muestra esa copia **avisando** que puede estar vieja.
+
+Solo se capturan errores de red y archivo: un fallo de programación debe verse.
+
+#### Ejemplos
+
+```animacion
+sav11-offline
+```
+
+`aurora_movil/lib/estado/pedidos_store.dart`
 
 ```dart
-class StorePedidos = _StorePedidos with _$StorePedidos;
-abstract class _StorePedidos with Store {
-  @observable ObservableList<Pedido> pedidos = ObservableList();
-  @action
+import 'dart:io';
+import 'package:material_ui/material_ui.dart';
+import '../datos/repositorio_api.dart';
+import '../dominio/pedido.dart';
+
+class PedidosStore extends ChangeNotifier {
+  PedidosStore({required this.descargar, required this.cache});
+  final Future<String> Function() descargar;
+  final File cache;
+
+  List<Pedido> pedidos = [];
+  bool cargando = false;
+  bool sinConexion = false;
+
   Future<void> cargar() async {
-    pedidos = ObservableList.of(await verPedidos());  // caso de uso del Tema 2
+    cargando = true;
+    notifyListeners();
+    try {
+      final texto = await descargar();
+      pedidos = RepositorioApi.leer(texto);
+      cache.writeAsStringSync(texto); // última copia buena
+      sinConexion = false;
+    } on IOException {
+      sinConexion = true;
+      if (cache.existsSync()) pedidos = RepositorioApi.leer(cache.readAsStringSync());
+    } finally {
+      cargando = false;
+      notifyListeners(); // la pantalla se vuelve a dibujar
+    }
   }
 }
 ```
 
-#### Ejemplos
+`aurora_movil/lib/pantalla/pantalla_pedidos.dart`
 
-Lo local se muestra primero; la red actualiza después:
+```dart
+import 'package:material_ui/material_ui.dart';
+import '../estado/pedidos_store.dart';
+import 'tarjeta_pedido.dart';
 
-```mermaid
-flowchart LR
-  A["Abrir app"] --> L["Lee base local (ObjectBox)"]
-  L --> UI["Muestra al instante"]
-  A --> R{"¿hay red?"}
-  R -->|sí| API["Trae del backend y guarda"]
-  API --> UI
+class PantallaPedidos extends StatelessWidget {
+  const PantallaPedidos({super.key, required this.store});
+  final PedidosStore store;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Pedidos')),
+      body: ListenableBuilder(
+        listenable: store,
+        builder: (context, _) {
+          if (store.cargando) return const Center(child: CircularProgressIndicator());
+          return Column(children: [
+            if (store.sinConexion) const Text('Sin conexión: datos guardados'),
+            if (store.pedidos.isEmpty) const Text('No hay pedidos'),
+            Expanded(
+              child: ListView(children: [for (final p in store.pedidos) TarjetaPedido(pedido: p)]),
+            ),
+          ]);
+        },
+      ),
+      floatingActionButton: FloatingActionButton(onPressed: store.cargar, child: const Icon(Icons.refresh)),
+    );
+  }
+}
 ```
 
-El store expone `pedidos` como observable; cualquier widget que los lea se repinta cuando `cargar()` los actualiza, sin que tú llames a "repintar" a mano. Y como primero lee la base local, la app abre con contenido aun en el metro sin señal: la red, cuando vuelve, solo refresca.
+`aurora_movil/lib/main.dart`
+
+```dart
+import 'dart:io';
+import 'package:material_ui/material_ui.dart';
+import 'datos/repositorio_api.dart';
+import 'estado/pedidos_store.dart';
+import 'pantalla/pantalla_pedidos.dart';
+
+void main() {
+  // En el emulador de Android, tu computador es 10.0.2.2, no localhost.
+  const base = String.fromEnvironment('API', defaultValue: 'http://localhost:3000');
+  final api = RepositorioApi(Uri.parse('$base/pedidos'));
+  // Carpeta temporal para aprender; una app publicada usa el paquete path_provider.
+  final cache = File('${Directory.systemTemp.path}/pedidos.json');
+  final store = PedidosStore(descargar: api.descargar, cache: cache)..cargar();
+  runApp(MaterialApp(home: PantallaPedidos(store: store)));
+}
+```
+
+`aurora_movil/test/offline_test.dart`
+
+```dart
+import 'dart:io';
+import 'package:aurora_movil/estado/pedidos_store.dart';
+import 'package:aurora_movil/pantalla/pantalla_pedidos.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  const json = '[{"id":1,"cliente":"Ana","total":45000,"estado":"nuevo"}]';
+
+  testWidgets('sin red muestra la última copia y lo avisa', (tester) async {
+    final carpeta = Directory.systemTemp.createTempSync();
+    addTearDown(() => carpeta.deleteSync(recursive: true));
+    var hayRed = true;
+    final store = PedidosStore(
+      cache: File('${carpeta.path}/pedidos.json'),
+      descargar: () async => hayRed ? json : throw const SocketException('sin red'),
+    );
+    await tester.pumpWidget(MaterialApp(home: PantallaPedidos(store: store)));
+    expect(find.text('No hay pedidos'), findsOneWidget);
+
+    await store.cargar();
+    await tester.pump();
+    expect(find.text('Pedido 1 · Ana'), findsOneWidget);
+    expect(find.text('Sin conexión: datos guardados'), findsNothing);
+
+    hayRed = false;
+    await store.cargar();
+    await tester.pump();
+    expect(find.text('Pedido 1 · Ana'), findsOneWidget);
+    expect(find.text('Sin conexión: datos guardados'), findsOneWidget);
+  });
+}
+```
+
+```bash
+flutter test --no-pub test/offline_test.dart 2>&1 | grep -E '^[0-9]{2}:' | sed -E 's/^[0-9:]+ //' | awk '!v[$0]++'
+```
+
+```salida
++0: loading ~/labs/stack-aurora/aurora/m11/aurora_movil/test/offline_test.dart
++0: sin red muestra la última copia y lo avisa
++1: All tests passed!
+```
+
+Revisa todo el proyecto con el analizador:
+
+```bash
+flutter analyze --no-pub 2>&1 | grep -E 'No issues|error|warning|info •' | sed -E 's/ \(ran in .*\)//'
+```
+
+```salida
+No issues found!
+```
+
+Para verla en pantalla: arranca el servidor del [Módulo 10](/curso/stack-aurora/10) o cualquier API con `GET /pedidos`, y ejecuta `flutter run` con un emulador o teléfono conectado. En el emulador de Android usa `flutter run --dart-define=API=http://10.0.2.2:3000`. Este último paso **no** se ejecutó al escribir el curso (no había emulador); las pruebas y el análisis sí.
 
 #### Comprueba que funciona
 
-Con datos en ObjectBox, la app arranca mostrando los últimos pedidos sin esperar a la red; al recuperar conexión, el `@action cargar()` actualiza el observable y los widgets se repintan solos. Ese es el cierre del stack: el mismo pedido nace en el backend (Módulo 1), se cobra (Módulo 6), se observa (Módulo 9) y se ve en la web (Módulo 10) y en el móvil, aquí.
-
-## Qué sigue
-
-Terminaste **Stack Aurora** de principio a fin: del primer endpoint al móvil, pasando por datos, seguridad, microservicios, eventos, pagos, pruebas, despliegue y observabilidad. El siguiente paso es tuyo: toma el proyecto final del curso y arma tu propio sistema juntando estas piezas.
+La prueba pasa y el analizador no reporta problemas. La app usa `dart:io`, así que no funciona compilada para la web.
 
 ## Autoevaluación del capítulo
 
@@ -146,3 +440,7 @@ pista: Lee lo local primero, sincroniza después.
 paso: Depender de la red deja la app inútil sin cobertura.
 paso: Offline-first muestra lo guardado en local y sincroniza al reconectar.
 ```
+
+## Qué sigue
+
+Terminaste el recorrido. Vuelve al [Módulo 0](/curso/stack-aurora/0) y explica cada caja del mapa con lo que construiste.

@@ -296,24 +296,26 @@ Con el error, salida `1` y una prueba en rojo. Reparado, vuelve a verde. En la t
 
 ```practica
 id: sa7-unit
-pregunta: Una prueba que ejercita una función pura y aislada (como el ACL) es una prueba...
-texto: unitaria
-pista: La pieza más pequeña, sin red ni BD.
-paso: Las de integración prueban varias piezas con HTTP.
-paso: La unitaria prueba una función aislada.
+pregunta: Una prueba que ejercita una función pura y aislada (como el cálculo del total) es una prueba...
+opciones:
+- [x] Unitaria
+- De integración
+- De carga
+pista: Una sola pieza, sin red.
+paso: Se llama a la función directamente y se afirma el resultado.
+paso: Eso es una prueba unitaria.
 ```
 
 ```practica
 id: sa7-regresion
-pregunta: Cuando alguien rompe el ACL (olvida dividir por 100) y la prueba espera 78000 pero recibe 7800000, la prueba...
+pregunta: Alguien borra el descuento del cálculo. La prueba espera 85000 pero recibe 100000. ¿Qué pasa?
 opciones:
-- Pasa igual
+- La prueba pasa porque el programa no se cayó
 - [x] Falla y señala la regresión antes de llegar a producción
-- Se ignora
-- Borra el código
-pista: Ese es el valor del testing.
-paso: La prueba compara el resultado con el esperado.
-paso: Al no coincidir, falla y atrapa la regresión.
+- La prueba se corrige sola
+pista: Compara lo esperado con lo recibido.
+paso: assert.equal compara 100000 con 85000 y no coinciden.
+paso: El proceso termina con código distinto de 0 y el CI detiene el despliegue.
 ```
 
 ## Qué sigue
