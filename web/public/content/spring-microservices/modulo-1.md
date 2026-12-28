@@ -1232,6 +1232,8 @@ El nombre de Carlos Ruiz existe, pero solo en la base de su dueño, `conductores
 
 2. Vuelve al `PedidoService` del tema 5, reinicia y repite el `curl`. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
 
+**Rompe y comprueba · 2 min:** intenta consultar la tabla `conductores` desde la base de datos de `pedidos-service` antes del ajuste. Verás `ERROR: relation "conductores" does not exist`, confirmando el aislamiento de datos por servicio.
+
 **Si no ves eso:** si en el ejemplo 1 el `PUT` funciona, no reiniciaste el servicio después de guardar. Si en el paso 2 sigue el 500, quedó el `JdbcClient` en el archivo o no reiniciaste el servicio.
 
 

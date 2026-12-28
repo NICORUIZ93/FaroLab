@@ -898,6 +898,8 @@ La lista sale vacía porque `down` descartó la base anterior. Antes de consulta
 1. Provoca el error y espera un minuto. Debes ver: `conductores-service   Exited (1)`.
 2. Devuelve la dependencia y repite el `up`. Debes ver: `postgres-conductores-1 Healthy` antes de `conductores-service-1 Started`.
 
+**Rompe y comprueba · 2 min:** quita la dependencia de base de datos de `conductores-service` en `compose.yaml` y levanta la pila. Verás `conductores-service Exited (1)` tras esperar; restáurala para recuperar el arranque ordenado.
+
 **Si no ves eso:** si el servicio no se cae, no hiciste `docker compose down` y la base seguía encendida. Si sigue en `Exited` tras el arreglo, revisa el sangrado de `condition:`.
 
 ## Autoevaluación del capítulo

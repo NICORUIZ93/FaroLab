@@ -858,6 +858,8 @@ INSERT 0 1
 2. El 99 aparece en `revisar` y no se modifica.
 3. Para terminar: `docker compose down -v`.
 
+**Rompe y comprueba · 2 min:** altera el estado simulado de un pedido en `pasarela.py` sin cambiar `PagosService` y corre la conciliación. El caso discrepante aparecerá en `revisar` sin modificarse a ciegas; luego restáuralo.
+
 **Si no ves eso:** la pasarela de práctica olvida sus cargos al reiniciarse; si la reiniciaste, todos tus aprobados saldrán en `revisar`.
 
 ---

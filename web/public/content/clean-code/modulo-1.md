@@ -709,6 +709,8 @@ Compila y sale lo que el programa hacía antes de renombrar.
 2. Pon el cursor sobre la `d` original, presiona F2 en VS Code (Shift+F6 en IntelliJ IDEA), escribe `diasDesdeDespacho` y presiona Enter. Debes ver: que la palabra cambia en los tres lugares a la vez.
 3. Guarda y ejecuta otra vez. Debes ver: `Retrasado 2 días`, sin ningún error.
 
+**Rompe y comprueba · 2 min:** renombra una variable al declararla en `Reparto.java` dejando una referencia vieja sin actualizar y ejecuta `java Reparto.java`. Verás `cannot find symbol` señalando la línea exacta que quedó desfasada; restáurala.
+
 **Si no ves eso:** si F2 no hace nada en VS Code, falta la extensión de Java → instala «Extension Pack for Java» (tema 5 del módulo 0). Si el error persiste, el archivo no quedó guardado después de renombrar → guarda con Ctrl+S y vuelve a ejecutar.
 
 ## Autoevaluación del capítulo

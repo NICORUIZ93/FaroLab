@@ -592,6 +592,8 @@ Si mañana Reparto decide que una ciudad con pedidos sin entregar no se puede de
 
 1. Guarda `Ciudad.java`, `CiudadRepository.java` y `CiudadController.java` en `adapters/src/main/java/co/reparto/pedidos/ciudades/`, arranca con `./gradlew :adapters:bootRun` y crea Bogotá y Medellín con los dos `curl` del ejemplo. Debes ver: `{"activa":true,"id":1,"nombre":"Bogotá"}` y `{"activa":true,"id":2,"nombre":"Medellín"}`.
 
+**Rompe y comprueba · 2 min:** cambia el puerto o apaga `mensajes.py` antes de probar el flujo completo de `reparto` con `./gradlew :adapters:bootRun` y `curl`. Verás cómo el borde HTTP responde de forma controlada ante la caída de un adaptador; restáuralo.
+
 **Si no ves eso:** si el `POST /ciudades` responde `404`, no reiniciaste `bootRun` después de guardar los archivos, o quedaron fuera del paquete `co.reparto.pedidos`. Si los ids no empiezan en 1, ya habías creado ciudades antes en esa misma ejecución: reinicia la aplicación y repite.
 
 ## Autoevaluación del capítulo

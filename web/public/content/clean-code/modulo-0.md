@@ -533,6 +533,8 @@ Reparto listo para despachar
 2. Ahora ejecuta `java Hola.java`, con la extensión. Debes ver: `Reparto listo para despachar`.
 3. Ejecuta `javac Hola.java` (no imprime nada) y después `java Hola`, sin extensión. Debes ver: `Reparto listo para despachar`, porque `javac` ya creó `Hola.class`.
 
+**Rompe y comprueba · 2 min:** renombra la clase dentro de `Hola.java` sin cambiar el nombre del archivo y compila con `javac Hola.java`. El compilador rechazará el archivo porque una clase pública debe coincidir con su nombre; luego restáuralo.
+
 **Si no ves eso:** si en el paso 1 el programa funciona en vez de fallar, ya había un `Hola.class` de antes en la carpeta → bórralo y repite. Si `javac` dice que no lo reconoce, instalaste solo el JRE y no el JDK → instala el JDK 25 del tema 5.
 
 

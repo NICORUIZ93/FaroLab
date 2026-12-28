@@ -866,6 +866,8 @@ El error está en `PedidoService`, la clase de las reglas, aunque el cambio fue 
 
 1. Borra la clase `PedidoRepositoryEnMemoria` completa y ejecuta. Debes ver: `error: cannot find symbol`, `symbol:   class PedidoRepositoryEnMemoria` y `location: class PedidoService`. Se rompió la clase de las reglas.
 
+**Rompe y comprueba · 2 min:** cambia el nombre de `PedidoRepositoryEnMemoria` en `Reparto.java` sin tocar la referencia donde se instancia y ejecuta. Aparecerá `cannot find symbol` delatando el acoplamiento directo; luego restáuralo.
+
 **Si no ves eso:** si en el paso 1 compila sin error, borraste otra clase o quedó una copia de `PedidoRepositoryEnMemoria` más abajo → búscala con Ctrl+F. Si en el ejemplo 1 sale `constructor PedidoService in class PedidoService cannot be applied`, en `main` falta pasarle el repositorio al crear el servicio.
 
 

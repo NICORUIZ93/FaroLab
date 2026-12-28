@@ -1820,6 +1820,8 @@ Solo cuatro peticiones, cada una más espaciada. A la cuarta falla el circuito s
 2. Aplica el arreglo, reinicia `pedidos-service`, repite el `POST /caos` y el `for`. Debes ver: diez veces `503` y, en `conductores-service`, la última línea `Petición 4: GET /conductores/1 -> 503 (caos)`.
 3. Ejecuta `curl -s -X POST 'localhost:8082/caos?modo=normal'`, espera 10 segundos y asigna. Debes ver: `{"modo":"normal","valor":0}` y después `"estado":"ASIGNADO"` con `HTTP 200`.
 
+**Rompe y comprueba · 2 min:** activa fallos en `POST localhost:8082/caos?modo=falla&valor=0` y lanza diez asignaciones seguidas. Observarás cómo se dispara el breaker evitando seguir golpeando un servicio caído; luego desactiva el caos.
+
 **Si no ves eso:** si el contador no empieza en 1, no repetiste el `POST /caos` (cada cambio de modo lo reinicia). Si con el arreglo llegan más de cuatro peticiones, `retry-exceptions` quedó vacío y se está reintentando también `CallNotPermittedException`. Si el paso 3 da 503, el circuito sigue abierto: espera los 10 segundos completos.
 
 

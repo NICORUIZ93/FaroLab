@@ -612,6 +612,8 @@ docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap
 2. Con el que se detiene, `pedidos-dlt-dlt` no crece y el mensaje se procesa tras el arreglo.
 3. **Si no ves eso:** mira con `--describe` la columna `CURRENT-OFFSET`: indica hasta dónde dio por leído el reproceso.
 
+**Rompe y comprueba · 2 min:** usa el manejador de errores por defecto con un mensaje inválido y revisa los tópicos. Aparecerá `pedidos-dlt-dlt` acumulando fallos en bucle; vuelve al manejador que se detiene.
+
 **Para ir más allá:** [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html), el nombre que da Martin Fowler a Expand & Contract.
 
 ## Autoevaluación del capítulo

@@ -776,6 +776,8 @@ Con `"pesoKg"`, el mismo pedido responde `201`. El record `CrearPedidoRequest` e
 1. Con el código del tema 5, envía el pedido con `"peso":2` en vez de `"pesoKg":2`. Debes ver: `HTTP/1.1 400` y, en la terminal de `bootRun`, `JSON parse error: Cannot map `null` into type `int``.
 2. Envía el mismo pedido con `"pesoKg":2`. Debes ver: `HTTP/1.1 201` y `{"id":"<un id>","tarifa":9000}`. El nombre del campo es el contrato.
 
+**Rompe y comprueba · 2 min:** envía `"peso":2` en lugar de `"pesoKg":2` al endpoint de `PedidoController` con `curl`. La API responderá `400 Bad Request` rechazando el contrato inválido; repite con `"pesoKg":2` para verlo aprobar.
+
 **Si no ves eso:** si en el paso 1 responde `201`, escribiste `pesoKg` sin querer → el ejemplo usa `peso` a propósito. Si no encuentras el mensaje de Jackson, búscalo en la terminal donde corre `bootRun`, no en la del `curl`: aparece en una línea `WARN`.
 
 

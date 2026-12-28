@@ -1182,6 +1182,8 @@ INSERT 0 11
 
 Primero `[]` y, dos segundos después, el mismo resumen de antes.
 
+**Rompe y comprueba · 2 min:** vacía temporalmente la proyección de lectura y vuelve a consultar la historia del pedido. Gracias al registro de hechos en `V5__historia.sql`, la vista se reconstruye con el mismo resumen; deja correr el replay.
+
 **Si no ves eso:** si no vuelve, revisa los registros con `docker compose logs pedidos-service`.
 
 ---

@@ -1035,6 +1035,8 @@ Cada pedido aparece cobrado dos veces en tu tabla. En la pasarela no: reconoció
 
 1. Ejecuta las dos sesiones. Debes ver: `count` igual a 2.
 
+**Rompe y comprueba · 2 min:** lanza dos cobros simultáneos sin la restricción de idempotencia y cuenta las filas en la tabla de pagos. Verás `count` igual a 2 (cobro duplicado); restaura la protección para garantizar 1 solo registro.
+
 **Si no ves eso:** si da 1, la sesión B empezó después de que A confirmara: lánzala antes.
 
 **Para ir más allá:** el patrón [Idempotent Receiver](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html).

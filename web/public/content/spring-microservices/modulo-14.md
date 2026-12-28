@@ -455,6 +455,8 @@ $ ls -1 docs/adr
 
 1. Ejecuta `ls -1 docs/adr`. Debes ver: los cuatro archivos.
 
+**Rompe y comprueba · 2 min:** omite temporalmente un ADR al revisar `ls -1 docs/adr` o prueba `git checkout` con una referencia inválida. Confirmarás la importancia de mantener los cuatro ADR versionados junto al código.
+
 **Si no ves eso:** si `checkout` dice `pathspec did not match`, olvidaste el `^` o usaste otro código.
 
 **Para ir más allá:** el artículo que propuso los [ADR](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) y el sitio del [modelo C4](https://c4model.com/).

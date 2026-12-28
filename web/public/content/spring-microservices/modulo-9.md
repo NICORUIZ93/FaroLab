@@ -613,6 +613,8 @@ Vuelve a registrar el conector con el `curl` del tema 5.
 
 1. Tras borrar el conector, consulta `pg_replication_slots`. Debes ver: `active = f`, y después de eliminar el slot, ninguna fila.
 
+**Rompe y comprueba · 2 min:** detén el conector de Debezium y consulta `pg_replication_slots`. Comprobarás que el slot pasa a `active = f` y retiene WAL hasta eliminarlo o reconectar el conector.
+
 **Si no ves eso:** si sigue `active = t`, Connect aún no lo soltó: espera unos segundos o reinicia `connect`. No borres un slot activo.
 
 **Para ir más allá:** la documentación del [Outbox Event Router de Debezium](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html) y de [slots de replicación en PostgreSQL](https://www.postgresql.org/docs/current/warm-standby.html).

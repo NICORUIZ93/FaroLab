@@ -523,6 +523,8 @@ Pediste un 10 % y el servicio nuevo recibió todo.
 1. Al devolver el nombre `lectura` y repetir con `--force-recreate`, vuelve a ser cerca del 10 %.
 2. Para terminar: `$DC down -v`.
 
+**Rompe y comprueba · 2 min:** cambia el destino `lectura` en `fachada.yml`, recrea la fachada con `--force-recreate` y ejecuta `contar.sh`. Verás desplazarse el porcentaje de tráfico hacia el otro backend; vuelve a dejar `lectura`.
+
 **Si no ves eso:** recuerda `--force-recreate`: cambiar el archivo montado no reinicia el contenedor.
 
 ---

@@ -844,6 +844,8 @@ BUILD SUCCESSFUL in 16s
 1. Ejecuta las pruebas. Debes ver: seis líneas `PASSED`.
 2. Pide `/movil/pedidos/1` y ejecuta `trazas.py`. Debes ver: spans de `pedidos-service` y `conductores-service` bajo el `gateway`.
 
+**Rompe y comprueba · 2 min:** apaga `conductores-service`, solicita `/movil/pedidos/1` y revisa `trazas.py`. Verás el span roto en el punto exacto de la llamada saliente; vuelve a encenderlo para ver la traza completa.
+
 **Si no ves eso:** si la prueba de métricas sigue en rojo, la etiqueta `cliente` no se guardó. Si la traza de `/movil` sigue sola, el `gateway` no se reinició.
 
 **Para ir más allá:** la documentación de [observabilidad de Spring Boot](https://docs.spring.io/spring-boot/reference/actuator/observability.html) y de [alertas por SLO del libro de SRE](https://sre.google/workbook/alerting-on-slos/).

@@ -796,6 +796,8 @@ $ java -jar gateway/build/libs/gateway-0.0.1-SNAPSHOT.jar
 2. Ejecuta `curl -s localhost:8081/pedidos/1`. Debes ver: el pedido 1 completo: el servicio está bien.
 3. Vuelve a `Path=/api/pedidos/**`, empaqueta, reinicia y repite el paso 1. Debes ver: el pedido 1 y, en el log del gateway, `GET /pedidos/1 -> 200 en … ms`.
 
+**Rompe y comprueba · 2 min:** quita `/**` del predicado `Path` de pedidos en `gateway/src/main/resources/application.yml` y pide `/api/pedidos/1`. El gateway devolverá `404 Not Found`; restaura `/**` y comprueba.
+
 **Si no ves eso:** si después del arreglo sigue el 404, arrancaste el `.jar` viejo: corre `./gradlew :gateway:bootJar` antes de `java -jar`. Si el 404 trae `detail`, la ruta sí coincidió y el que no encuentra el pedido es `pedidos-service`.
 
 

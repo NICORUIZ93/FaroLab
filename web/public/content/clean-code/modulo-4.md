@@ -827,6 +827,8 @@ La línea «Tarifa» ya no sale. Para encontrar `catch` vacíos en tu proyecto, 
 
 1. En tu editor busca `catch (` en toda la carpeta (Ctrl+Shift+F). Debes ver: la lista de todos los `catch` del proyecto, para revisar que ninguno quede vacío.
 
+**Rompe y comprueba · 2 min:** deja un `catch` vacío en `Reparto.java` y provoca el error de entrada. El fallo desaparecerá en silencio devolviendo un resultado engañoso; restaura el manejo explícito de la excepción.
+
 **Si no ves eso:** si en el ejemplo 2 todavía sale `Tarifa: 5000`, quedó un `return 0;` dentro del `catch` → reemplázalo por el `throw new IllegalArgumentException(...)` del ejemplo. Si no aparece `Caused by`, al lanzar no pasaste `e` como segundo argumento.
 
 

@@ -972,6 +972,8 @@ Testcontainers encontró Docker, arrancó Ryuk (el contenedor que limpia al fina
 1. Ejecuta `docker info`. Debes ver: que responde con la información del servidor de Docker, sin error de conexión.
 2. Ejecuta el mismo comando con `-i` al final. Debes ver: `Found Docker environment`, `Creating container for image: postgres:17-alpine` y `Container is started (JDBC URL: jdbc:postgresql://localhost:...`.
 
+**Rompe y comprueba · 2 min:** rompe una expectativa en `DineroTest.java` o `PedidoTest.java` y ejecuta `./gradlew test`. El reporte señalará exactamente qué invariante de dominio dejó de cumplirse; restaura la prueba.
+
 **Si no ves eso:** si la prueba falla con un error de que no encuentra un entorno de Docker válido, Docker está apagado → abre Docker Desktop, espera a que diga que está corriendo y repite. Si la primera ejecución se demora varios minutos, está descargando la imagen `postgres:17-alpine`: espera a que termine.
 
 ## Autoevaluación del capítulo

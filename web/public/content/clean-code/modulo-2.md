@@ -832,6 +832,8 @@ Ahora sale 7600, lo esperado.
 1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `Tarifa con descuento: 8600`. Esperabas 7600: el método restó sobre una copia.
 2. Cambia por el ejemplo 2, donde el método devuelve el valor y `main` lo guarda, y ejecuta. Debes ver: `Tarifa con descuento: 7600`.
 
+**Rompe y comprueba · 2 min:** haz que el método en `Reparto.java` vuelva a modificar una copia local sin devolver el nuevo valor y ejecuta. El descuento volverá a mostrar `8600` en lugar de `7600`; restaura la versión corregida.
+
 **Si no ves eso:** si en el paso 2 sigue saliendo `8600`, el `main` llama al método pero no guarda lo que devuelve → asigna el resultado a `tarifaConDescuento` e imprime esa variable. Si dice `missing return statement`, al método le falta la línea `return`.
 
 

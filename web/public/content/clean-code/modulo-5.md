@@ -1113,6 +1113,8 @@ Misma salida, con dos clases en vez de cuatro. Un recargo nuevo es una constante
 
 1. Cambia por el ejemplo 2, con el record `Recargo` y la lista de recargos, y ejecuta. Debes ver: los mismos tres números, `12600`, `14600` y `18600`, ahora con dos clases en vez de cuatro.
 
+**Rompe y comprueba · 2 min:** quita un recargo de la lista de `Recargo` en `Reparto.java` y vuelve a ejecutar. Verás cambiar únicamente el total afectado sin tener que tocar la lógica de cálculo; restaura la lista original.
+
 **Si no ves eso:** si sale `cannot find symbol: class List`, falta `import java.util.List;` arriba del archivo. Si la tercera línea sale `8600`, la tarifa no suma la lista de recargos → copia el método `tarifa()` del record `Envio` completo.
 
 ## Autoevaluación del capítulo

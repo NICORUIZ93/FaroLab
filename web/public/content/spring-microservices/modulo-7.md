@@ -927,6 +927,8 @@ Con el error del ejemplo 1 puesto, `elDuenioSaleDelTokenNoDeUnaCabecera` falla: 
 1. Ejecuta las pruebas. Debes ver: cuatro líneas `PASSED` y `BUILD SUCCESSFUL`.
 2. Pon otra vez el `listar` con `X-User-Id` y repite. Debes ver: `FAILED` en `elDuenioSaleDelTokenNoDeUnaCabecera`. Después deja el código correcto.
 
+**Rompe y comprueba · 2 min:** llama a un endpoint protegido quitando el token JWT (o usando `X-User-Id` sin autenticar) y corre las pruebas. El acceso debe rechazarse; restaura el token válido para volver a verde.
+
 **Si no ves eso:** si las pruebas no compilan, falta el `testImplementation` del resource server. Si el paso 2 pasa en verde, no guardaste el controlador.
 
 **Para ir más allá:** la documentación de [Spring Security Resource Server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html) y de [SSL Bundles](https://docs.spring.io/spring-boot/reference/features/ssl.html).

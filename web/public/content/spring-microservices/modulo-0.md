@@ -1072,6 +1072,8 @@ Los dos servicios quedan arriba, cada uno en su puerto.
 2. Vuelve a `port: 8082`, guarda y arranca otra vez. Debes ver: `Tomcat started on port 8082 (http) with context path '/'`.
 3. Ejecuta `curl -s localhost:8082/actuator/health`. Debes ver: `"status":"UP"`.
 
+**Rompe y comprueba · 2 min:** pon `port: 8081` en `conductores-service` mientras `pedidos-service` ya usa ese puerto y arráncalo. Verás `Port 8081 was already in use`; devuelve `8082` para que ambos convivan.
+
 **Si no ves eso:** si el error sigue con el puerto 8082, otra cosa ya lo usa (por ejemplo, una copia vieja del servicio en otra terminal): ciérrala con Ctrl+C. Si el error no aparece en el paso 1, `pedidos-service` no estaba corriendo.
 
 

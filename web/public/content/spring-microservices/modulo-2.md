@@ -821,6 +821,8 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1
 2. Agrega el segundo `@ExceptionHandler`, reinicia `pedidos-service` y repite con `-i`. Debes ver: `HTTP/1.1 503` y `"title":"Servicio no disponible"`.
 3. Arranca `conductores-service` y repite. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
 
+**Rompe y comprueba · 2 min:** apaga `conductores-service` y llama `PUT localhost:8081/pedidos/1/conductor/1`. Sin el manejo del error aparece `500` por fallo de red; vuelve a encenderlo y comprueba la respuesta normal.
+
 **Si no ves eso:** si en el paso 1 la asignación funciona, `conductores-service` sigue corriendo en alguna terminal. Si en el paso 3 sigue el 503, espera a que conductores muestre `Started ConductoresServiceApplication` y revisa que arrancó en el puerto 8082.
 
 

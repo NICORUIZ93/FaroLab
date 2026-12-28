@@ -1076,6 +1076,8 @@ Un solo cargo y el mismo recibo. Aquí reintentas tú; en producción lo hace un
 
 1. Con la pasarela lenta, confirma un pedido. Debes ver: `202` y `PENDIENTE_PAGO`; al reintentar, `200` y `ASIGNADO`.
 
+**Rompe y comprueba · 2 min:** pon lenta `pasarela.py` y confirma un pedido. Debe responder `202` en estado `PENDIENTE_PAGO` en lugar de quedarse colgado o duplicar la reserva; al reintentar pasa a `200` y `ASIGNADO`.
+
 **Si no ves eso:** si responde `200` a la primera, la pasarela no está lenta: revisa `DEMORA` y `LENTAS`.
 
 **Para ir más allá:** el [patrón Saga en microservices.io](https://microservices.io/patterns/data/saga.html).

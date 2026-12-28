@@ -975,6 +975,8 @@ BUILD SUCCESSFUL in 3m 12s
 
 Con Docker encendido pero sin ningún contenedor tuyo, las 27 pruebas pasan.
 
+**Rompe y comprueba · 2 min:** cambia el nombre de un campo en la respuesta JSON que procesa `Traductor.java` y ejecuta `TraductorTest`. El adaptador anticorrupción debe lanzar `FormatoDePasarelaException` en lugar de contaminar el dominio.
+
 **Si no ves eso:** un `Could not find a valid Docker environment` significa que Docker no está encendido.
 
 ---

@@ -1443,6 +1443,8 @@ La prueba corre y pasa. Si alguna vez `./gradlew test` falla sin mostrar ninguna
 2. Vuelve a poner esa línea, quita `useJUnitPlatform()` de `test { }` y ejecuta. Debes ver: `the test task did not discover any tests to execute`.
 3. Deja `build.gradle` completo, como en el tema 1, y ejecuta. Debes ver: `CalculadoraDeTarifaTest > envioNormalDe3KilosCuesta8600() PASSED` y `BUILD SUCCESSFUL`.
 
+**Rompe y comprueba · 2 min:** quita temporalmente `testRuntimeOnly 'org.junit.platform:junit-platform-launcher'` en `build.gradle` y corre `./gradlew test`. Fallará al cargar el motor de JUnit 5; restáurala para ver las pruebas en verde.
+
 **Si no ves eso:** si en el paso 1 o 2 la prueba pasa igual, Gradle usó un resultado guardado → ejecuta `./gradlew test --rerun-tasks`. Si en el paso 3 sigue el error, la línea del launcher quedó fuera del bloque `dependencies { }` o `useJUnitPlatform()` quedó fuera de `test { }`.
 
 

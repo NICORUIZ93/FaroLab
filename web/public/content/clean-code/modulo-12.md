@@ -639,6 +639,8 @@ Un solo módulo de Gradle, con los paquetes `domain`, `application`, `adapter` y
 1. En `PedidoConfig.java`, borra el método `pedidoRepository()` y su `import`, como en el ejemplo 1, y ejecuta `./gradlew bootRun`. Debes ver: `APPLICATION FAILED TO START` y `Parameter 0 of method pedidoService in co.reparto.pedidos.config.PedidoConfig required a bean of type 'co.reparto.pedidos.application.port.out.PedidoRepository' that could not be found.`
 2. Devuelve `PedidoConfig.java` a la versión del tema 4, con sus tres `@Bean`, y ejecuta `./gradlew test`. Debes ver: `RepartoApplicationTests > laAplicacionArranca() PASSED` y `BUILD SUCCESSFUL`.
 
+**Rompe y comprueba · 2 min:** elimina el `@Bean` de `pedidoRepository()` en `PedidoConfig.java` y ejecuta `./gradlew bootRun`. Spring detendrá el arranque avisando que falta el bean requerido por el caso de uso; restáuralo.
+
 **Si no ves eso:** si en el ejemplo 1 el error habla de `Notificador` en vez de `PedidoRepository`, borraste el otro `@Bean` → el ejemplo borra `pedidoRepository()`. Si en el paso 1 sigue `APPLICATION FAILED TO START`, al método que devolviste le falta la anotación `@Bean`.
 
 

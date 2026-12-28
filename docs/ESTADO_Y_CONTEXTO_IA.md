@@ -89,7 +89,7 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | **`flutter`** | 25 / 25 | 99 | 7 (6 PNG únicos) | **100 %** | Nivelado al 100 %: `M0–M24` incluyendo bloque corporativo BLoC/Cubit, PKCE/Biometría, Push/Deep Links, Flavors/`GetIt`/Fastlane y Proyecto final; probado además en emulador Android y simulador iPhone 17 |
 | **`java`** | 17 / 17 | 85 | 0 | 88 % | `M0–M16` en v4 verificados en OpenJDK 25 + Gradle + JUnit 5 + Mockito + JDBC/H2 + JPA + HTTP en vivo + SLF4J/Logback |
 | **`spring-boot`** | 32 / 32 | 209 | 2 | 76 % | `M0–M31` en v4 (incluye WebSockets M16, SSE, gRPC, SOAP, Ollama, bloque corporativo, PostGIS y despliegue final M31). Pendiente: balanceo de carga WebSocket con varias copias y broker externo (M16) |
-| **`spring-microservices`** | 22 / 22 | 134 | 0 | 74 % | `M0–M21` en v4 incluyendo resiliencia, Zero-Trust mTLS/OAuth2, observabilidad, Outbox/Sagas, ArchUnit y pruebas de caos; falta ampliar `Rompe y comprueba` (actualmente 3) |
+| **`spring-microservices`** | 22 / 22 | 134 | 0 | 74 % | `M0–M21` en v4 incluyendo resiliencia, Zero-Trust mTLS/OAuth2, observabilidad, Outbox/Sagas, ArchUnit, pruebas de caos y *Rompe y comprueba* en los 22 módulos |
 
 > **Nota honesta sobre Java / Spring Boot / Spring Microservices:** aunque la estructura v4, animaciones, pruebas en caliente y comentarios están avanzados, **`java` y `spring-microservices` tienen `0` capturas reales en `figures/`** (y `spring-boot` solo `2`).
 
@@ -98,7 +98,7 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | Curso | Módulos v4 | Animaciones | Capturas | Comentados | Rompe | Estado / qué falta |
 |---|---:|---:|---:|---:|---:|---|
 | **`angular`** | 36 / 36 | 276 | 43 | 86 % | 119 | M0–M35 verificados con Angular 22+, Cypress, Playwright, Storybook, ESLint y OpenAPI; faltan comentarios en bloques cortos restantes |
-| **`clean-code`** | 19 / 19 | 129 | 0 | **99 %** | 0 | Falta añadir capturas reales (`figures/`) y retos *Rompe y comprueba* |
+| **`clean-code`** | 19 / 19 | 129 | 0 | **99 %** | 19 | *Rompe y comprueba* cubierto (19/19); falta añadir capturas reales (`figures/`) |
 | **`docker`** | 20 / 20 | 81 | 80 | 89 % | 82 | Completo de cero a máster con salidas ejecutadas en Docker Engine 29+ |
 | **`kubernetes`** | 21 / 21 | 84 | 80 | 81 % | 83 | Completo de cero a máster en k3s (Helm, cert-manager, Argo CD, operador con CRD en M19) |
 | **`cloud`** | 32 / 32 | 130 | 59 | 54 % | 102 | M0–M31 en v4 con Floci (AWS, Azure, GCP y OCI); pendiente subir comentarios de intención |
@@ -107,8 +107,8 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | **`linux`** | 14 / 14 | 42 | 0 | — | 13 | Reescrito completo en v4 con salidas ejecutadas; faltan capturas reales |
 | **`react`** | 10 / 10 | 27 | 0 | 36 % | 13 | Reescrito con proyecto real en Vite y salidas ejecutadas; faltan capturas reales actualizadas (se retiraron 11 PNG antiguos huérfanos) y comentarios |
 | **`mongodb`** | 11 / 11 | 32 | 1 | 38 % | 12 | Reescrito con laboratorios ejecutados (replica set, sharding y proyecto); faltan capturas y comentarios |
-| **`pruebas-carga`** | 8 / 8 | 41 | 0 | 66 % | 0 | Verificado con k6, Newman y JMeter; faltan capturas reales y *Rompe y comprueba* |
-| **`stack-aurora`** | 11 / 12 | 33 | 0 | 60 % | 0 | M1–M11 en v4 ejecutables (M0 es orientación); faltan capturas reales y *Rompe y comprueba* |
+| **`pruebas-carga`** | 8 / 8 | 41 | 0 | 66 % | 8 | Verificado con k6, Newman y JMeter; *Rompe y comprueba* cubierto (8/8); faltan capturas reales |
+| **`stack-aurora`** | 11 / 12 | 33 | 0 | 60 % | 11 | M1–M11 en v4 ejecutables y con *Rompe y comprueba* (M0 es orientación); faltan capturas reales |
 
 ### Grupo C — Pendientes puntuales y cursos de matemáticas/ingeniería
 
@@ -128,8 +128,8 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | **P0 (Hecho)** | Mantener **CI en verde (`web` E2E + `farologistica-*`)** y **CD Orange Pi / CloudFront** funcionando | Sin CI verde no hay garantía real de publicación en la Orange Pi ni protección contra regresiones |
 | **P1 (Hecho)** | **Migrar `sql/modulo-14.md` a formato v4** | Completado el 2026-12-27 (SQL 16/16 en v4 con 3 animaciones `sqlx14-*`) |
 | **P1.5** | **Agregar capturas reales (`figures/*.png`) en los 9 cursos con 0 imágenes** (`java`, `spring-microservices`, `clean-code`, `ios`, `linux`, `sql`, `stack-aurora`, `react`, `pruebas-carga`) y ampliar `mongodb` (1) y `spring-boot` (2) | Cerrar la Regla 1 de `ESTANDAR.md` en todo el catálogo de software |
-| **P2** | **Agregar *Rompe y comprueba* y subir comentarios de intención** (`clean-code`, `pruebas-carga`, `stack-aurora`, `spring-microservices` para Regla 5; `ios`, `sql`, `react`, `mongodb`, `cloud`, `ciberseguridad` para Regla 9) | Homogeneizar el aprendizaje consciente y las pruebas de error en los cursos reescritos |
-| **P2.5** | **Spring Boot M16 (WebSockets con varias copias y broker externo)** y **refactor de `lesson-viewer.ts`** (2.324 líneas) | Cerrar el pendiente técnico anotado en `PLAN.md` y reducir la deuda de mantenimiento del lector Angular |
+| **P2** | **Subir comentarios de intención (Regla 9)** (`ios`, `sql`, `react`, `mongodb`, `cloud`, `ciberseguridad`) | *Rompe y comprueba* (Regla 5) ya quedó cubierto en `clean-code`, `pruebas-carga`, `stack-aurora` (M1–M11) y `spring-microservices` el 2026-12-27 |
+| **P2.5** | **Spring Boot M16 (WebSockets con varias copias y broker externo)** | `lesson-viewer.ts` ya fue partido en 4 módulos (`2.337 → 1.440` líneas) con tests el 2026-12-27 |
 | **P3** | **Revisión humana de matemáticas/ingeniería y activar Google Drive (`google-client-id`)** | Dependen de validación docente y credenciales OAuth del propietario (`docs/CUENTAS.md`) |
 
 ---

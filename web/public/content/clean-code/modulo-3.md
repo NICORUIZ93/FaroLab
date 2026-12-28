@@ -710,6 +710,8 @@ El formateador no le agrega llaves al `if` de una línea: esa decisión es tuya.
 
 2. Abre `Tarifas.java` (o ejecuta `cat src/main/java/co/reparto/Tarifas.java`) y luego `./gradlew spotlessCheck` otra vez. Debes ver: el método con sangría de 4 espacios, `long tarifa = 5000 + kilos * 1200;` en su propia línea, y `BUILD SUCCESSFUL`.
 
+**Rompe y comprueba · 2 min:** rompe la indentación de `src/main/java/co/reparto/Tarifas.java` y ejecuta `./gradlew spotlessCheck`. El build fallará marcando las líneas desalineadas; corre `./gradlew spotlessApply` para comprobar la corrección automática.
+
 **Si no ves eso:** si la terminal dice que no existe `./gradlew`, al proyecto le falta el wrapper de Gradle → créalo como explica el capítulo 6. Si `spotlessCheck` pasa en el ejemplo 1, el archivo no quedó en la ruta `src/main/java/co/reparto/` → muévelo ahí, con esa misma ruta.
 
 

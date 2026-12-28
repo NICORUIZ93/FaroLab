@@ -985,6 +985,8 @@ Así queda el proyecto del capítulo: el dominio, un puerto de entrada con su se
 2. Vuelve a poner `PedidoRepository repositorio = new PedidoRepositoryEnMemoria();` con su `import` y ejecuta. Debes ver: `Pedido <un id>, tarifa $9.000`, `¿Quedó guardado? true` y la línea `Rechazado:`.
 3. Ejecuta `./gradlew test`. Debes ver: las dos pruebas en `PASSED` y `BUILD SUCCESSFUL`.
 
+**Rompe y comprueba · 2 min:** pasa `null` como `PedidoRepository` en `RepartoConsola.java` y ejecuta `./gradlew -q run`. El caso de uso fallará con `NullPointerException` al intentar guardar; vuelve a inyectar el repositorio real.
+
 **Si no ves eso:** si en el paso 1 el compilador se queja del `import` que sobra, no es un error: el aviso desaparece al volver a usar la clase. Si en el paso 2 sale `cannot find symbol: class PedidoRepositoryEnMemoria`, falta el `import co.reparto.pedidos.adapter.out.persistence.PedidoRepositoryEnMemoria;`.
 
 
