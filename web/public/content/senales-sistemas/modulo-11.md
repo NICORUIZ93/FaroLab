@@ -42,6 +42,97 @@ Como \(z = e^{(\sigma + j\omega)T} = e^{\sigma T} e^{j\omega T}\), el semiplano 
 - Con \(s=-2\) y \(T_s=0{,}1\): \(z=e^{-0{,}2}\approx 0{,}8187\) (dentro del círculo → estable).
 - El semiplano izquierdo estable del plano \(s\) se mapea al interior del círculo unitario del plano \(z\).
 
+### Tema 2: Ecuaciones en diferencias · Intermedio · 40 min
+
+**Para qué sirve:** es como se programa un sistema digital: la salida actual a partir de entradas y salidas anteriores.
+
+**Ejemplo resuelto.** \(y[n] = 0{,}5\,y[n-1] + x[n]\), en reposo, con un escalón.
+
+| n | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| y | 1 | 1,5 | 1,75 | 1,875 |
+
+El valor final sale de \(y = 0{,}5y + 1\): vale 2.
+
+**Con la transformada Z.** Un retraso es multiplicar por \(z^{-1}\):
+
+\[
+H(z) = \frac{1}{1 - 0{,}5z^{-1}}
+\]
+
+El polo está en \(z = 0{,}5\). Como \(|z| < 1\), es estable.
+
+> **Error común:** olvidar las condiciones iniciales y obtener otra respuesta.
+
+**Comprueba.** ¿Es estable \(y[n] = 1{,}2\,y[n-1] + x[n]\)?
+
+<details>
+<summary>Ver solución</summary>
+
+No. El polo 1,2 está fuera del círculo unitario y la salida crece sin límite.
+
+</details>
+
+### Tema 3: Filtros digitales FIR e IIR · Avanzado · 45 min
+
+**Para qué sirve:** limpiar la lectura de un sensor con unas pocas líneas de código.
+
+| Tipo | Usa | Estabilidad | Costo |
+|---|---|---|---|
+| FIR | solo entradas | siempre estable | más coeficientes |
+| IIR | entradas y salidas anteriores | hay que comprobarla | muy barato |
+
+**FIR, media móvil de 3 muestras:** \(y[n] = (x[n] + x[n-1] + x[n-2])/3\).
+
+**IIR de primer orden:** \(y[n] = a\,y[n-1] + (1-a)\,x[n]\).
+
+**Ejemplo resuelto.** Entrada \(3, 3, 9, 3, 3\) con media móvil, desde la tercera muestra: \(5, 5, 5\). El pico de 9 se reparte en tres muestras.
+
+**Fase.** Un FIR con coeficientes simétricos retrasa todas las frecuencias igual y no deforma la señal.
+
+> **Error común:** acercar \(a\) a 1 para filtrar más sin ver que la respuesta se vuelve muy lenta.
+
+**Comprueba.** Con \(a = 0{,}9\), salida en 0 y entrada 10, ¿cuánto vale la primera salida?
+
+<details>
+<summary>Ver solución</summary>
+
+\(0{,}9\cdot 0 + 0{,}1\cdot 10 = 1\).
+
+</details>
+
+### Tema 4: La DFT y la FFT · Experto · 45 min
+
+**Para qué sirve:** ver qué frecuencias hay en una señal medida.
+
+**DFT** de \(N\) muestras:
+
+\[
+X[k] = \sum_{n=0}^{N-1} x[n]\,e^{-j2\pi kn/N}
+\]
+
+El índice \(k\) corresponde a \(k f_s/N\) Hz.
+
+**Ejemplo resuelto.** \(x = \{1, 0, -1, 0\}\) es un coseno de un cuarto de \(f_s\).
+
+1. \(X[0] = 1 + 0 - 1 + 0 = 0\): no tiene componente continua.
+2. \(X[1] = 1 + 0 + (-1)(-1) + 0 = 2\).
+3. \(X[2] = 1 + (-1) = 0\).
+4. \(X[3] = 2\), el espejo de \(X[1]\).
+
+**FFT.** Es el mismo resultado calculado dividiendo el problema a la mitad una y otra vez: pasa de unas \(N^2\) operaciones a \(N\log_2 N\). Para \(N = 1024\), de 1 048 576 a 10 240.
+
+> **Error común:** mirar frecuencias por encima de \(f_s/2\) como si fueran nuevas.
+
+**Comprueba.** Con \(f_s = 8\) kHz y \(N = 1024\), ¿cada cuántos Hz hay un punto?
+
+<details>
+<summary>Ver solución</summary>
+
+\(8000/1024 = 7{,}8125\) Hz.
+
+</details>
+
 ## Taller 11: Un filtro digital hecho a mano
 
 > **Qué vas a resolver:** predecir a qué frecuencia falsa aparece una vibración mal muestreada, y diseñar el filtro \(y[n] = 0{,}8\,y[n-1] + 0{,}2\,x[n]\) sabiendo exactamente qué hace.
@@ -132,7 +223,7 @@ Mira el precio: la curva filtrada llega tarde al salto. Un número más cercano 
 | Ganancia en continua 0,2 | Evaluaste \(z=0\) | La señal constante es \(z=1\). |
 | Polo en 1,25 | Dividiste 1 entre 0,8 | \(z - 0{,}8 = 0\) da \(z = 0{,}8\). |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 5: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
 

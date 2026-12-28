@@ -334,7 +334,7 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 4,
    "topics": [
     {
      "title": "El costo cuadrático y la ecuación de Riccati",
@@ -354,6 +354,28 @@
       "module": "8",
       "order": 2,
       "fragment": "tema-2-robustez-del-lqr"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Sistemas no lineales y estabilidad de Lyapunov",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 3,
+      "fragment": "tema-3-sistemas-no-lineales-y-estabilidad-de-lyapunov"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Control predictivo (MPC)",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 4,
+      "fragment": "tema-4-control-predictivo-mpc"
      },
      "sources": [],
      "courseSources": []
@@ -394,7 +416,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
      "title": "La ecuación diofántica",
@@ -414,6 +436,17 @@
       "module": "10",
       "order": 2,
       "fragment": "tema-2-coprimalidad-y-estabilidad-interna"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Control difuso",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 3,
+      "fragment": "tema-3-control-difuso"
      },
      "sources": [],
      "courseSources": []

@@ -42,6 +42,101 @@ Si \(x(t)\) es causal y estable, evaluando su Transformada de Laplace \(X(s)\) s
 - \(X(\omega)=\int_{-1/2}^{1/2} e^{-j\omega t}\,dt=\dfrac{e^{j\omega/2}-e^{-j\omega/2}}{j\omega}=\dfrac{2\sin(\omega/2)}{\omega}\).
 - Es \(\operatorname{sinc}(\omega/2)\). La relación con Laplace: \(X(\omega)=X(s)\big|_{s=j\omega}\), evaluar en el eje imaginario.
 
+### Tema 2: Filtros analógicos y el filtro Butterworth · Avanzado · 45 min
+
+**Para qué sirve:** dejar pasar unas frecuencias y rechazar otras.
+
+**Tipos.** Pasa-bajas, pasa-altas, pasa-banda y rechaza-banda. El filtro **ideal** corta en seco, pero es imposible: su respuesta al impulso empezaría antes del impulso.
+
+**Butterworth pasa-bajas de orden \(n\):**
+
+\[
+|H(j\omega)| = \frac{1}{\sqrt{1 + (\omega/\omega_c)^{2n}}}
+\]
+
+Es lo más plano posible en la banda de paso y cae \(20n\) dB por década.
+
+**Ejemplo resuelto.** \(\omega = 10\,\omega_c\).
+
+1. \(n = 1\): \(-20{,}04\) dB.
+2. \(n = 2\): \(-40\) dB.
+3. \(n = 4\): \(-80\) dB.
+
+En \(\omega_c\) todos están en \(-3\) dB.
+
+**Otros.** Chebyshev cae más rápido a cambio de rizado; Bessel cuida la forma de los pulsos.
+
+> **Error común:** creer que subir el orden mueve la frecuencia de corte. Solo cambia la pendiente.
+
+**Comprueba.** ¿Qué orden necesitas para al menos 60 dB a \(10\,\omega_c\)?
+
+<details>
+<summary>Ver solución</summary>
+
+\(n = 3\).
+
+</details>
+
+### Tema 3: Modulación de amplitud · Intermedio · 35 min
+
+**Para qué sirve:** subir un mensaje a una frecuencia alta para transmitirlo por radio y compartir el aire entre muchos.
+
+**La propiedad.** Multiplicar por un coseno desplaza el espectro:
+
+\[
+x(t)\cos\omega_c t \;\leftrightarrow\; \tfrac12 X(\omega - \omega_c) + \tfrac12 X(\omega + \omega_c)
+\]
+
+**Ejemplo resuelto.** Un tono de 1 kHz multiplicado por una portadora de 100 kHz produce dos componentes: 99 kHz y 101 kHz, porque
+
+\[
+\cos a\cos b = \tfrac12\cos(a-b) + \tfrac12\cos(a+b)
+\]
+
+**Demodulación.** Se multiplica otra vez por la portadora y un pasa-bajas recupera el mensaje.
+
+> **Error común:** olvidar que la banda ocupada es el doble de la del mensaje.
+
+**Comprueba.** Con audio de hasta 5 kHz, ¿cuánto ocupa la señal de AM?
+
+<details>
+<summary>Ver solución</summary>
+
+10 kHz.
+
+</details>
+
+### Tema 4: Ventanas: mirar solo un trozo de la señal · Avanzado · 35 min
+
+**Para qué sirve:** un computador solo guarda un tramo de la señal. Cortarlo de golpe deforma el espectro.
+
+**Fuga espectral.** Cortar equivale a multiplicar por un rectángulo, y eso reparte la energía de una frecuencia en sus vecinas.
+
+**Ventana de Hann**, para \(n = 0 \ldots N-1\):
+
+\[
+w[n] = 0{,}5 - 0{,}5\cos\frac{2\pi n}{N-1}
+\]
+
+| Ventana | Pico principal | Lóbulos laterales |
+|---|---|---|
+| Rectangular | angosto | altos (−13 dB) |
+| Hann | más ancho | bajos (−31 dB) |
+| Hamming | más ancho | primero muy bajo (−41 dB) |
+
+**Ejemplo resuelto.** Con \(N = 5\), la ventana de Hann es \(0;\ 0{,}5;\ 1;\ 0{,}5;\ 0\).
+
+> **Error común:** usar ventana rectangular para buscar una señal débil junto a una fuerte.
+
+**Comprueba.** ¿Por qué la ventana llega a cero en los extremos?
+
+<details>
+<summary>Ver solución</summary>
+
+Para que no haya saltos bruscos al principio ni al final del tramo.
+
+</details>
+
 ## Taller 10: Por qué lo corto en el tiempo es ancho en frecuencia
 
 > **Qué vas a resolver:** el espectro de un pulso de altura 1 y ancho \(a\), y una regla que limita a todas las comunicaciones: a pulsos más cortos, más ancho de banda.
@@ -115,7 +210,7 @@ Por eso una conexión rápida necesita más ancho de banda: mandar más datos po
 | Queda una \(j\) en el resultado | No la cancelaste | \(\frac{2j\operatorname{sen}}{j\omega}\): la \(j\) se va. |
 | Primer cero en \(\frac{\pi}{a}\) | Igualaste \(\omega a = \pi\) | El argumento es \(\omega a/2\): el cero está en \(\frac{2\pi}{a}\). |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 5: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
 

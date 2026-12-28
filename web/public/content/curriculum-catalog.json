@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 2074,
+  "currentTopics": 2086,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 2074,
+  "provisionalTopics": 2086,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -1106,11 +1106,11 @@
    "id": "control-2",
    "asset": "content/curriculum-stacks/control-2.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 31,
+   "currentTopicCount": 34,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 31,
+   "topicCount": 34,
    "moduleCount": 12,
    "bookCount": 0,
    "courseCount": 0,
@@ -1168,7 +1168,7 @@
      "id": "8",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 4
     },
     {
      "id": "9",
@@ -1180,7 +1180,7 @@
      "id": "10",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 3
     },
     {
      "id": "11",
@@ -1500,11 +1500,11 @@
    "id": "electronica-potencia",
    "asset": "content/curriculum-stacks/electronica-potencia.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 27,
+   "currentTopicCount": 30,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 27,
+   "topicCount": 30,
    "moduleCount": 10,
    "bookCount": 0,
    "courseCount": 0,
@@ -1532,7 +1532,7 @@
      "id": "3",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 4
     },
     {
      "id": "4",
@@ -1544,7 +1544,7 @@
      "id": "5",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 4
     },
     {
      "id": "6",
@@ -1556,7 +1556,7 @@
      "id": "7",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 4
     },
     {
      "id": "8",
@@ -2640,11 +2640,11 @@
    "id": "senales-sistemas",
    "asset": "content/curriculum-stacks/senales-sistemas.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 30,
+   "currentTopicCount": 36,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 30,
+   "topicCount": 36,
    "moduleCount": 13,
    "bookCount": 0,
    "courseCount": 0,
@@ -2714,13 +2714,13 @@
      "id": "10",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 5
     },
     {
      "id": "11",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 5
     },
     {
      "id": "12",

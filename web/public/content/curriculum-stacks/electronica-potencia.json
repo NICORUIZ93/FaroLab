@@ -95,7 +95,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Marco teórico y ecuaciones exactas",
@@ -120,12 +120,23 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Corrección del factor de potencia (PFC)",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-correccion-del-factor-de-potencia-pfc"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 4,
+      "fragment": "tema-4-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []
@@ -177,7 +188,7 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Marco teórico y ecuaciones exactas",
@@ -202,12 +213,23 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Seguimiento del punto de máxima potencia (MPPT)",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-seguimiento-del-punto-de-maxima-potencia-mppt"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 4,
+      "fragment": "tema-4-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []
@@ -259,7 +281,7 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Marco teórico y ecuaciones exactas",
@@ -284,12 +306,23 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Interferencia electromagnética (EMI)",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-interferencia-electromagnetica-emi"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 4,
+      "fragment": "tema-4-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []

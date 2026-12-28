@@ -350,7 +350,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Del tiempo al espectro y relación s = jω",
@@ -364,12 +364,45 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Filtros analógicos y el filtro Butterworth",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-filtros-analogicos-y-el-filtro-butterworth"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Modulación de amplitud",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 3,
+      "fragment": "tema-3-modulacion-de-amplitud"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ventanas: mirar solo un trozo de la señal",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 4,
+      "fragment": "tema-4-ventanas-mirar-solo-un-trozo-de-la-senal"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 5,
+      "fragment": "tema-5-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []
@@ -380,7 +413,7 @@
    "id": "11",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Nyquist-Shannon, Transformada Z y plano s → plano z",
@@ -394,12 +427,45 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Ecuaciones en diferencias",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-ecuaciones-en-diferencias"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Filtros digitales FIR e IIR",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 3,
+      "fragment": "tema-3-filtros-digitales-fir-e-iir"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La DFT y la FFT",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 4,
+      "fragment": "tema-4-la-dft-y-la-fft"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 5,
+      "fragment": "tema-5-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []

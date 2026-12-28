@@ -77,6 +77,33 @@ Es **inestabilidad subarmónica**: para \(D > 0{,}5\), \(m_2 > m_1\) y cualquier
 
 ---
 
+### Tema 3: Interferencia electromagnética (EMI) · Avanzado · 35 min
+
+**Para qué sirve:** un convertidor conmuta muy rápido y puede molestar a radios, sensores y comunicaciones. Las normas lo limitan.
+
+**De dónde sale.** Los cambios rápidos de voltaje (\(dv/dt\)) se acoplan por capacitancias parásitas, y los de corriente (\(di/dt\)) generan voltaje en las inductancias de las pistas.
+
+| Tipo | Por dónde viaja | Remedio |
+|---|---|---|
+| Conducida de modo diferencial | ida y vuelta por los dos cables | capacitor X y bobina en serie |
+| Conducida de modo común | por los dos cables y vuelve por tierra | choque de modo común y capacitor Y |
+| Radiada | por el aire | lazos cortos y blindaje |
+
+**Ejemplo resuelto.** Una pista con 20 nH parásitos corta 5 A en 10 ns: \(v = L\,di/dt = 20\cdot10^{-9}\cdot 5/10\cdot10^{-9} = 10\) V de pico añadido.
+
+**En la placa.** El lazo de conmutación (interruptor, diodo y capacitor de entrada) debe ser lo más pequeño posible.
+
+> **Error común:** agregar filtros sin arreglar el trazado. El ruido se salta el filtro.
+
+**Comprueba.** ¿Qué pasa con el pico si conmutas en 20 ns?
+
+<details>
+<summary>Ver solución</summary>
+
+Baja a la mitad, 5 V, a cambio de más pérdidas de conmutación.
+
+</details>
+
 ## Taller 7: Por qué hace falta la rampa
 
 > **Qué vas a resolver:** en control por corriente pico, una pequeña perturbación crece sola cuando \(D>0{,}5\). La sigues a mano durante tres ciclos y la detienes con una rampa.
@@ -149,7 +176,7 @@ El promedio de salida apenas cambia, así que un multímetro no lo delata. Se no
 | La rampa «arregla» pero responde lento | Pusiste demasiada | Con \(m_a\) muy grande se vuelve control por tensión: usa entre 0,5 y 1 vez \(m_2\). |
 | Con \(D = 0{,}3\) no ves el problema | Ahí \(m_2<m_1\) | Solo aparece con \(D>0{,}5\). |
 
-### Tema 3: Ejercicios propuestos · Integración · 40 min
+### Tema 4: Ejercicios propuestos · Integración · 40 min
 
 #### Ejercicio 1 (Nivel 1 · Modulador PWM analógico y resolución DPWM)
 Un modulador PWM analógico usa una portadora de \(V_M = 3{,}3\ \text{V}\) y una señal de control \(v_c = 1{,}32\ \text{V}\) en un Buck de \(V_i = 20\ \text{V}\). (a) Calcula \(D\) y \(V_o\). (b) Si se implementa digitalmente con un reloj de \(f_{\text{clk}} = 80\ \text{MHz}\) a \(f_s = 200\ \text{kHz}\), calcula el número de conteos por periodo, los bits efectivos de resolución y el escalón mínimo \(\Delta V_{o,\text{paso}}\).

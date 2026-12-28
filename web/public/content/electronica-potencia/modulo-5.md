@@ -82,6 +82,40 @@ Con \(D = 0{,}917\), \((1-D)^2 = 0{,}00694\), lo que amplifica el término de p�
 
 ---
 
+### Tema 3: Seguimiento del punto de máxima potencia (MPPT) · Avanzado · 45 min
+
+**Para qué sirve:** sacar de un panel solar toda la energía que puede dar en cada momento.
+
+**El problema.** La potencia \(P = VI\) del panel tiene un máximo que se mueve con el sol y la temperatura. Un convertidor DC-DC ajusta su ciclo útil para quedarse ahí.
+
+**Perturbar y observar.**
+
+1. Cambia un poco el voltaje de trabajo.
+2. Mide la potencia.
+3. Si subió, sigue en el mismo sentido; si bajó, invierte.
+
+**Ejemplo resuelto.** Panel a una batería con un boost: en el punto máximo da 18 V y la salida es de 24 V. El ciclo útil ideal es \(D = 1 - 18/24 = 0{,}25\).
+
+| Paso | V | P | Decisión |
+|---|---|---|---|
+| 1 | 17,0 V | 96 W | subir |
+| 2 | 17,5 V | 98 W | seguir |
+| 3 | 18,0 V | 100 W | seguir |
+| 4 | 18,5 V | 98 W | volver |
+
+**Conductancia incremental.** En el máximo se cumple \(dI/dV = -I/V\). Responde mejor cuando el sol cambia rápido.
+
+> **Error común:** un paso muy grande oscila y pierde energía; uno muy pequeño reacciona tarde.
+
+**Comprueba.** Si al bajar el voltaje la potencia sube, ¿qué haces después?
+
+<details>
+<summary>Ver solución</summary>
+
+Seguir bajando el voltaje.
+
+</details>
+
 ## Taller 5: Hasta dónde puede subir de verdad
 
 > **Qué vas a resolver:** una batería de 3,7 V debe alimentar 12 V y 0,5 A. La bobina tiene 0,1 Ω. Hallas el ciclo útil real y la tensión máxima que se puede alcanzar.
@@ -150,7 +184,7 @@ Un control que ve la salida baja y sube \(D\) sin límite puede pasar al otro la
 | Bobina elegida para 0,5 A | Usaste la corriente de salida | Por la bobina pasan 1,7 A más el rizado. |
 | Sin carga la tensión sube hasta dañar algo | Cada ciclo empuja energía y nadie la gasta | Un Boost nunca se deja sin carga ni sin control. |
 
-### Tema 3: Ejercicios propuestos · Integración · 40 min
+### Tema 4: Ejercicios propuestos · Integración · 40 min
 
 #### Ejercicio 1 (Nivel 1 · Convertidor Buck-Boost)
 Un convertidor Buck-Boost ideal opera con \(V_i = 15\ \text{V}\), \(V_o = -24\ \text{V}\), carga \(R = 12\ \Omega\) y \(f_s = 50\ \text{kHz}\). Calcula el ciclo útil \(D\), la corriente media del inductor \(I_L\) y la inductancia \(L\) para un rizado \(\Delta I_L = 1{,}20\ \text{A}\).

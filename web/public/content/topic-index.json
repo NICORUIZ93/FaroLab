@@ -3694,6 +3694,14 @@
       {
         "title": "Robustez del LQR",
         "fragment": "tema-2-robustez-del-lqr"
+      },
+      {
+        "title": "Sistemas no lineales y estabilidad de Lyapunov",
+        "fragment": "tema-3-sistemas-no-lineales-y-estabilidad-de-lyapunov"
+      },
+      {
+        "title": "Control predictivo (MPC)",
+        "fragment": "tema-4-control-predictivo-mpc"
       }
     ],
     "9": [
@@ -3714,6 +3722,10 @@
       {
         "title": "Coprimalidad y estabilidad interna",
         "fragment": "tema-2-coprimalidad-y-estabilidad-interna"
+      },
+      {
+        "title": "Control difuso",
+        "fragment": "tema-3-control-difuso"
       }
     ],
     "11": [
@@ -4559,8 +4571,12 @@
         "fragment": "tema-2-ejemplo-resuelto"
       },
       {
+        "title": "Corrección del factor de potencia (PFC)",
+        "fragment": "tema-3-correccion-del-factor-de-potencia-pfc"
+      },
+      {
         "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "fragment": "tema-4-ejercicios-propuestos"
       }
     ],
     "4": [
@@ -4587,8 +4603,12 @@
         "fragment": "tema-2-ejemplo-resuelto"
       },
       {
+        "title": "Seguimiento del punto de máxima potencia (MPPT)",
+        "fragment": "tema-3-seguimiento-del-punto-de-maxima-potencia-mppt"
+      },
+      {
         "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "fragment": "tema-4-ejercicios-propuestos"
       }
     ],
     "6": [
@@ -4615,8 +4635,12 @@
         "fragment": "tema-2-ejemplo-resuelto"
       },
       {
+        "title": "Interferencia electromagnética (EMI)",
+        "fragment": "tema-3-interferencia-electromagnetica-emi"
+      },
+      {
         "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "fragment": "tema-4-ejercicios-propuestos"
       }
     ],
     "8": [
@@ -7393,8 +7417,20 @@
         "fragment": "tema-1-del-tiempo-al-espectro-y-relacion-s-j"
       },
       {
+        "title": "Filtros analógicos y el filtro Butterworth",
+        "fragment": "tema-2-filtros-analogicos-y-el-filtro-butterworth"
+      },
+      {
+        "title": "Modulación de amplitud",
+        "fragment": "tema-3-modulacion-de-amplitud"
+      },
+      {
+        "title": "Ventanas: mirar solo un trozo de la señal",
+        "fragment": "tema-4-ventanas-mirar-solo-un-trozo-de-la-senal"
+      },
+      {
         "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "fragment": "tema-5-ejercicios-propuestos"
       }
     ],
     "11": [
@@ -7403,8 +7439,20 @@
         "fragment": "tema-1-nyquist-shannon-transformada-z-y-plano-s-plano-z"
       },
       {
+        "title": "Ecuaciones en diferencias",
+        "fragment": "tema-2-ecuaciones-en-diferencias"
+      },
+      {
+        "title": "Filtros digitales FIR e IIR",
+        "fragment": "tema-3-filtros-digitales-fir-e-iir"
+      },
+      {
+        "title": "La DFT y la FFT",
+        "fragment": "tema-4-la-dft-y-la-fft"
+      },
+      {
         "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "fragment": "tema-5-ejercicios-propuestos"
       }
     ],
     "12": [

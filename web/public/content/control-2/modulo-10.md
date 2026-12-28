@@ -81,6 +81,35 @@ El modo inestable desaparece de \(Y/R\) pero sigue vivo en las transferencias in
 
 </details>
 
+### Tema 3: Control difuso · Avanzado · 45 min
+
+**Para qué sirve:** convertir la experiencia de un operario («si está muy caliente, baja bastante») en un controlador, sin modelo matemático.
+
+**Pasos.**
+
+1. **Difuminar:** cuánto pertenece la medida a cada etiqueta, de 0 a 1.
+2. **Reglas:** «si el error es pequeño, potencia baja».
+3. **Concretar:** promediar las salidas según esos pesos.
+
+**Ejemplo resuelto** (tipo Sugeno). El error es 3 °C. «Pequeño» baja de 1 en 0 °C a 0 en 10 °C, y «grande» sube de 0 a 1.
+
+1. Pertenencias: pequeño 0,7 y grande 0,3.
+2. Reglas: pequeño → 20 %, grande → 80 %.
+3. Salida: \((0{,}7\cdot 20 + 0{,}3\cdot 80)/(0{,}7 + 0{,}3) = 38\%\).
+
+**Cuándo usarlo.** Cuando no hay un buen modelo pero sí reglas claras. No trae garantía de estabilidad por sí solo.
+
+> **Error común:** crear demasiadas reglas que nadie puede revisar.
+
+**Comprueba.** Con un error de 5 °C, ¿qué salida da?
+
+<details>
+<summary>Ver solución</summary>
+
+Pertenencias 0,5 y 0,5: \(50\%\).
+
+</details>
+
 ## Taller 10: Colocar tres polos con un controlador de primer orden
 
 > **Qué vas a resolver:** el motor de posición \(\frac{1}{s(s+2)}\) con polos en \(-2\pm 2j\) y \(-4\). Decides de qué grado debe ser el controlador, resuelves la diofántica y descubres por qué la respuesta se pasa más de lo esperado.

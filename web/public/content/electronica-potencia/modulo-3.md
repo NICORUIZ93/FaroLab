@@ -89,6 +89,37 @@ Omitió dos corrientes críticas del filtro capacitivo:
 
 ---
 
+### Tema 3: Corrección del factor de potencia (PFC) · Avanzado · 45 min
+
+**Para qué sirve:** un rectificador con capacitor toma corriente en picos cortos. El PFC hace que la fuente se vea como una resistencia.
+
+**Factor de potencia con armónicos.** Si el voltaje es senoidal:
+
+\[
+FP = \frac{\cos\phi_1}{\sqrt{1 + THD^2}}
+\]
+
+donde \(\phi_1\) es el desfase de la fundamental y \(THD\) la distorsión de la corriente.
+
+**PFC activo.** Un convertidor boost después del puente obliga a la corriente media a seguir la forma del voltaje. Su salida típica está cerca de 400 V, por encima del pico de la red.
+
+**Ejemplo resuelto.** \(THD = 100\%\) y \(\cos\phi_1 = 0{,}98\): \(FP = 0{,}98/\sqrt2 = 0{,}69\). Con \(THD = 5\%\): \(FP = 0{,}979\).
+
+Para 300 W a 120 V, la corriente pasa de \(300/(120\cdot0{,}69) = 3{,}62\) A a \(2{,}55\) A.
+
+**Por qué boost.** Su bobina está en serie con la entrada, así que puede moldear la corriente incluso cuando el voltaje es bajo.
+
+> **Error común:** corregir con capacitores una corriente distorsionada. Eso solo arregla el desfase.
+
+**Comprueba.** Con \(\cos\phi_1 = 1\) y \(THD = 75\%\), ¿cuál es el FP?
+
+<details>
+<summary>Ver solución</summary>
+
+\(1/\sqrt{1{,}5625} = 0{,}8\).
+
+</details>
+
 ## Taller 3: Un cargador de baterías con tiristores
 
 > **Qué vas a resolver:** desde 120 V eficaces, un puente controlado debe entregar 72 V promedio a una carga inductiva de 10 A. Hallas el ángulo y mides qué tan mal trata a la red.
@@ -158,7 +189,7 @@ En los tramos negativos la bobina devuelve energía a la red. La corriente cuadr
 | \(V_{dc}\) en 76 V con 120 V | Usaste el valor eficaz en vez del pico | \(V_m = 120\sqrt2\). |
 | El tiristor no se apaga | En continua no hay cruce por cero | Se apaga solo cuando su corriente llega a cero. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 40 min
+### Tema 4: Ejercicios propuestos · Aplicación · 40 min
 
 #### Ejercicio 1 (Nivel 1 · Puente monofásico con filtro capacitivo)
 Un puente rectificador monofásico (\(V_F = 0{,}8\ \text{V}\) por diodo) se conecta a \(120\ \text{V}_{\text{rms}}\) a \(60\ \text{Hz}\) y alimenta una carga de \(I_{\text{dc}} = 1{,}5\ \text{A}\). Calcula la capacitancia mínima \(C\) para limitar el rizado pico a pico a \(\Delta V_{\text{pp}} \le 5{,}0\ \text{V}\) y estima la tensión continua promedio \(V_{\text{dc}}\).

@@ -92,6 +92,66 @@ El LQR SISO tiene garantías clásicas de robustez: **margen de fase de al menos
 
 > **Error común:** elegir \(Q\) o \(R\) no definidas positivas; la ecuación de Riccati deja de tener solución estabilizante.
 
+### Tema 3: Sistemas no lineales y estabilidad de Lyapunov · Experto · 50 min
+
+**Para qué sirve:** decidir si un sistema no lineal es estable sin resolver sus ecuaciones.
+
+**Idea.** Busca una función \(V(x)\) que se comporte como la energía:
+
+1. \(V(0) = 0\) y \(V(x) > 0\) en cualquier otro punto.
+2. \(\dot V \le 0\) sobre las trayectorias. Entonces es estable.
+3. Si \(\dot V < 0\) fuera del origen, además vuelve al origen.
+
+**Ejemplo resuelto.** \(\dot x = -x^3\). Toma \(V = x^2/2\).
+
+1. \(\dot V = x\,\dot x = -x^4\).
+2. Es negativa para todo \(x \ne 0\): el origen es asintóticamente estable.
+3. Su linealización es \(\dot x = 0\), que no permite decidir nada.
+
+**Caso lineal.** Para \(\dot{\mathbf x} = A\mathbf x\), se resuelve \(A^TP + PA = -Q\) y \(P\) debe ser definida positiva.
+
+> **Error común:** concluir que es inestable porque tu \(V\) no sirvió. Puede existir otra.
+
+**Comprueba.** Analiza \(\dot x = -2x\) con \(V = x^2\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(\dot V = 2x(-2x) = -4x^2 < 0\): asintóticamente estable.
+
+</details>
+
+### Tema 4: Control predictivo (MPC) · Experto · 45 min
+
+**Para qué sirve:** controlar respetando límites, como una válvula que no abre más del 100 %. Se usa mucho en procesos industriales.
+
+**Ciclo.**
+
+1. Con un modelo, predice los próximos \(N\) pasos.
+2. Elige las acciones que minimizan el costo sin violar los límites.
+3. Aplica **solo la primera**.
+4. Mide y repite.
+
+**Ejemplo resuelto** (un paso). Modelo \(x_{k+1} = x_k + u_k\), con \(x_0 = 10\) y costo \(J = x_1^2 + u_0^2\).
+
+1. \(J = (10 + u)^2 + u^2\).
+2. Derivada: \(2(10+u) + 2u = 0\), así que \(u = -5\).
+3. Con el límite \(|u| \le 3\), la mejor es \(u = -3\), porque \(J\) crece al alejarse de \(-5\).
+4. Entonces \(x_1 = 7\).
+
+**Relación con LQR.** Sin límites y con horizonte muy largo, da el mismo control.
+
+> **Error común:** aplicar toda la secuencia calculada sin volver a medir.
+
+**Comprueba.** Repite el paso desde \(x = 4\) con el mismo límite.
+
+<details>
+<summary>Ver solución</summary>
+
+El óptimo es \(u = -2\), dentro del límite, y \(x\) queda en 2.
+
+</details>
+
 ## Taller 8: Resolver una ecuación de Riccati a mano
 
 > **Qué vas a resolver:** el LQR de un carrito sin fricción, \(\ddot y = u\), con multa 1 a la posición y multa \(R\) a la fuerza. Sacas \(P\) y \(K\) con lápiz, y compruebas con SciPy qué cambia al mover \(R\).
