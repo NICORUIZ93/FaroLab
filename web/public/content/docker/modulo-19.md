@@ -72,6 +72,9 @@ INSERT INTO productos (nombre, precio) VALUES
 
 `final/api/server.mjs`
 
+<details>
+<summary>Red de seguridad: ver código completo (47 líneas)</summary>
+
 ```javascript
 import http from 'node:http';
 import { readFileSync } from 'node:fs';
@@ -121,6 +124,8 @@ process.on('SIGTERM', () => {
   servidor.close(() => pool.end().then(() => process.exit(0)));
 });
 ```
+
+</details>
 
 `final/api/.dockerignore`
 
@@ -235,6 +240,9 @@ certs: aurora.crt aurora.csr aurora.key ca.crt ca.key ca.srl san.ext  secrets: d
 
 `final/proxy/default.conf`
 
+<details>
+<summary>Red de seguridad: ver código completo (45 líneas)</summary>
+
 ```nginx
 server_tokens off;
 limit_req_zone $binary_remote_addr zone=por_ip:10m rate=10r/s;
@@ -283,7 +291,12 @@ server {
 }
 ```
 
+</details>
+
 `final/compose.yaml`
+
+<details>
+<summary>Red de seguridad: ver código completo (98 líneas)</summary>
 
 ```yaml
 name: aurora-final
@@ -385,6 +398,8 @@ secrets:
   db_clave:
     file: ./secrets/db_clave.txt
 ```
+
+</details>
 
 El healthcheck del proxy pide `/salud-proxy` por HTTP dentro del contenedor: una ruta que responde el propio Nginx, para comprobar que atiende sin depender de la API ni del certificado. Todo lo demás del puerto 8080 se redirige a HTTPS.
 

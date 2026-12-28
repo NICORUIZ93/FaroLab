@@ -224,6 +224,9 @@ npx tsx probar/datos.jsx
 1. Ejecuta el ejemplo: hay dos líneas distintas y un solo componente.
 2. Explica quién cambió el DOM: React, al recibir datos nuevos.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La interfaz es una función de los datos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el nombre del componente va con mayúscula; `<carrito />` se trata como etiqueta HTML.
 
 ## Autoevaluación del capítulo

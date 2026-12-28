@@ -78,6 +78,9 @@ El botón empieza gris. Al tocarlo, el texto pasa a «Siguiendo» de inmediato y
 1. Guarda los tres archivos y toca «Seguir». Debes ver: el texto «Siguiendo» y el color pasando de gris a verde en un segundo.
 2. Borra la línea `transition` de `app.css`, guarda y toca de nuevo. Debes ver: el color cambia de golpe. Vuelve a ponerla.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Transiciones con CSS y clases», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el color no cambia → en `app.html` falta `[class.activo]="siguiendo()"` o la regla se llama distinto de `button.activo`. No hay estilos → en `app.ts` falta `styleUrl: './app.css'`.
 
 ### Tema 2: Entradas y salidas con animate.enter y animate.leave · Aplicación · 25 min
@@ -163,6 +166,9 @@ export class App {
 1. Guarda los tres archivos y toca «Agregar». Debes ver: «Almojábana» aparece poco a poco.
 2. Con F12, pestaña Elementos, abierta, toca «Quitar». Debes ver: el `<li>` recibe la clase `sale`, se desliza y un segundo después desaparece del HTML.
 3. Quita `animate.leave="sale"` de `app.html`, guarda, agrega uno y quítalo. Debes ver: se borra de golpe. Vuelve a ponerlo.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Entradas y salidas con animate.enter y animate.leave», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** aparece y se va sin moverse → el nombre en `animate.enter` o `animate.leave` no es el de la clase de `app.css`, o falta `styleUrl`.
 

@@ -115,6 +115,9 @@ sqlite3 -box aurora.db < factura.sql
 1. Ejecuta el ejemplo: 4 clientes por 5 pedidos dan 20 combinaciones.
 2. Muestra la factura del pedido 3.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «INNER JOIN de varias tablas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** «ambiguous column name» significa que falta el alias delante.
 
 ### Tema 2: LEFT JOIN y encontrar lo que falta · Aplicación · 40 min
@@ -169,6 +172,9 @@ sqlite3 -box aurora.db < left.sql
 
 1. Ejecuta el ejemplo.
 2. Encuentra los productos que nunca se han vendido.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «LEFT JOIN y encontrar lo que falta», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** comprueba con una columna que nunca sea `NULL`, como el `id`.
 

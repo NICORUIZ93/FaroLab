@@ -131,6 +131,9 @@ fl07-sqlite-transaccion
 
 **Archivo completo `lib/data/aurora_db.dart`:**
 
+<details>
+<summary>Red de seguridad: ver código completo (68 líneas)</summary>
+
 ```dart
 import 'package:sqflite/sqflite.dart';
 import '../models/producto.dart';
@@ -201,6 +204,8 @@ class AuroraDb {
   }
 }
 ```
+
+</details>
 
 ```bash
 cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze

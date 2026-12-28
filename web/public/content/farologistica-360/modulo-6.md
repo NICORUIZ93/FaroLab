@@ -710,6 +710,7 @@ OK: objeto S3 existe y worker marcó evidencia PROCESADA
 
 1. Verifica que `verify-cloud-local.sh` genera un PNG válido al vuelo con `python3` (`\x89PNG\r\n\x1a\n`), evitando binarios estáticos innecesarios en el repositorio.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Pruebas de contrato e integración», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Pipeline CI/CD reproducible · Integración · 40 min
 
 #### Explicación
@@ -817,6 +818,9 @@ flowchart LR
 | `farologistica-backend` | JDK 25 + `./gradlew test` (`ConductoresServiceApplicationTests` y `PedidoAccessTest`) | `success` |
 | `farologistica-mobile` | Flutter 3.50.1 + `flutter analyze` + `flutter test` | `success` |
 | `farologistica-live` | Certificados mTLS + Floci + Docker Compose + `verify-live.sh` + `verify-cloud-local.sh` | `success` |
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Pipeline CI/CD reproducible», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Para ir más allá:** consulta los registros reales de la ejecución pública en [GitHub Actions CI (#49063917095)](https://github.com/NICORUIZ93/FaroLab/actions/runs/49063917095).
 

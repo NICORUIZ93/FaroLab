@@ -287,6 +287,7 @@ Estructura creada en src/app/:
 1. Observa en `PedidosApiService.request()`: solo asigna `Content-Type: application/json` cuando `!(init.body instanceof FormData)`; si lo fijaras manualmente en cargas de evidencia, el navegador perdería el `boundary` del multipart.
 2. Si cambias el puerto del servidor de desarrollo, recuerda actualizar `redirectUris` y `webOrigins` en `keycloak/reparto-realm.json` y el CORS en `PedidosSecurityConfig`.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Tablero de despacho y búsqueda», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Estados de carga, error y vacío · Aplicación · 35 min
 
 #### Explicación
@@ -503,6 +504,7 @@ Error HTTP -> notice role="alert" | Éxito -> notice role="status"
 
 1. Si al enviar un formulario vacío la página se recarga, revisa que `(submit)="crear($event)"` invoca `event.preventDefault()`.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Estados de carga, error y vacío», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Accesibilidad y diseño responsive · Aplicación · 40 min
 
 #### Explicación

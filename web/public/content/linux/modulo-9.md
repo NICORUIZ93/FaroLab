@@ -146,6 +146,9 @@ pago rechazado pedido 1001
 1. Ejecuta el ejemplo.
 2. Abre `journalctl -u aurora-api -f` en otra terminal y haz peticiones.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Investigar incidentes en segundos con journalctl», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** ejecuta antes el tema 1, que crea el servicio.
 
 ### Tema 3: Límites de recursos (MemoryMax, CPUQuota) y archivos abiertos en systemd · Experto · 35 min
@@ -191,6 +194,9 @@ ExecMainStatus=9
 
 1. Ejecuta el ejemplo: el estado 9 es SIGKILL. Según el sistema, `Result` dice `oom-kill` o `signal`.
 2. Sube `MemoryMax` a `300M` y termina bien.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Límites de recursos (MemoryMax, CPUQuota) y archivos abiertos en systemd», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** limpia el intento anterior con `systemctl reset-failed`.
 

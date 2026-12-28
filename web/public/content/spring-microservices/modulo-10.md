@@ -277,6 +277,9 @@ Cuatro cobros para dos pedidos. No hubo ningún error: el código hizo exactamen
 
 1. Cuenta las filas de `pagos` antes y después de reentregar. Debes ver: el doble.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si el comando de offsets responde que el grupo está activo (`Stable`), `pagos-service` sigue corriendo: deténlo y espera unos segundos.
 
 ### Tema 2: Diseñar la tabla `eventos_procesados` y restricción `PRIMARY KEY` · Experto · 25 min
@@ -344,6 +347,9 @@ B esperó casi 4 segundos a que A confirmara y después recibió `0`. La base de
 #### Comprueba que funciona
 
 1. Ejecuta las dos sesiones. Debes ver: un `INSERT 0 1` en A y un `INSERT 0 0` en B.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Diseñar la tabla `eventos_procesados` y restricción `PRIMARY KEY`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si B también inserta, `event_id` no quedó como `PRIMARY KEY`: compruébalo con `\d eventos_procesados`.
 
@@ -515,6 +521,9 @@ $ docker compose exec -T postgres-pagos psql -U pagos -d pagos -c "SELECT (SELEC
 
 1. Con `@Transactional` y el fallo puesto, las dos cuentas dan 0. Al quitarlo y reentregar, las dos dan 1.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Deduplicación y efecto de negocio en la misma transacción `@Transactional`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si queda el apunte sin cobro, falta la anotación o importaste otra: debe ser `org.springframework.transaction.annotation.Transactional`.
 
 ### Tema 4: Prueba en caliente: la misma entrega dos veces y una prueba automática · Experto · 25 min
@@ -567,6 +576,9 @@ Agrega a las dependencias de prueba de `build.gradle.kts`:
 Borra la prueba `contextLoads` generada y crea esta:
 
 `pagos-service/src/test/java/co/reparto/pagos/PagosIdempotentesTest.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (50 líneas)</summary>
 
 ```java
 package co.reparto.pagos;
@@ -621,6 +633,8 @@ class PagosIdempotentesTest {
 }
 ```
 
+</details>
+
 ```bash
 ./gradlew :pagos-service:test
 ```
@@ -646,6 +660,9 @@ Falla, como debe. Deja el `if` como estaba.
 
 1. La prueba pasa con el `if` original y falla sin él.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Prueba en caliente: la misma entrega dos veces y una prueba automática», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si falla al arrancar con un error de Docker, Docker no está encendido: la prueba levanta un PostgreSQL real.
 
 ### Tema 5: Claves de idempotencia (`Idempotency-Key`) hacia pasarelas externas · Experto · 35 min
@@ -667,6 +684,9 @@ ms10-pasarela
 Guárdala en la raíz de `reparto-ms`. Imita lo único que importa: recordar claves, y cortar la conexión después de cobrar.
 
 `pasarela.py`
+
+<details>
+<summary>Red de seguridad: ver código completo (56 líneas)</summary>
 
 ```python
 # Pasarela de pagos de mentira, para el ejercicio: python3 pasarela.py
@@ -726,6 +746,8 @@ class Pasarela(BaseHTTPRequestHandler):
 sys.stdout.reconfigure(line_buffering=True)
 ThreadingHTTPServer(('localhost', 8099), Pasarela).serve_forever()
 ```
+
+</details>
 
 **Ejemplo 2 · El cliente y el servicio**
 
@@ -792,6 +814,9 @@ public class PasarelaClient {
 
 `pagos-service/src/main/java/co/reparto/pagos/PagosService.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (46 líneas)</summary>
+
 ```java
 package co.reparto.pagos;
 
@@ -841,9 +866,14 @@ public class PagosService {
 }
 ```
 
+</details>
+
 En la prueba, la pasarela se sustituye por un doble:
 
 `pagos-service/src/test/java/co/reparto/pagos/PagosIdempotentesTest.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (58 líneas)</summary>
 
 ```java
 package co.reparto.pagos;
@@ -906,6 +936,8 @@ class PagosIdempotentesTest {
 }
 ```
 
+</details>
+
 **Ejemplo 3 · El corte, sin clave y con clave**
 
 Comenta la línea `.header("Idempotency-Key", ...)`, empieza limpio y arranca la pasarela en otra terminal para que corte la primera respuesta:
@@ -959,6 +991,9 @@ Un cargo y un pago con el mismo recibo, `R-1`. La llamada va dentro de la transa
 #### Comprueba que funciona
 
 1. Consulta `curl -s localhost:8099` con la clave puesta. Debes ver: un solo cargo aunque hubo dos intentos.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Claves de idempotencia (`Idempotency-Key`) hacia pasarelas externas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si hay dos cargos, la clave cambia en cada intento (por ejemplo, un `UUID.randomUUID()`) o la cabecera sigue comentada.
 

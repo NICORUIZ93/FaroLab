@@ -56,6 +56,9 @@ $ curl -s localhost:8080/pedidos/650533b8-4e56-4313-bb5e-153c788634ae
 1. Con el proyecto del capítulo 13 encendido (`./gradlew bootRun`), crea un pedido con el `curl` del ejemplo. Debes ver: `{"id":"<un id>","tarifa":9000}`. Copia el id.
 2. Apaga con Ctrl+C, vuelve a ejecutar `./gradlew bootRun` y consulta `curl -s localhost:8080/pedidos/` seguido de tu id. Debes ver: `{"detail":"No existe el pedido <tu id>","status":404,"title":"Not Found"}`. El pedido se perdió con la memoria.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si el GET devuelve el pedido, no reiniciaste la aplicación entre los dos pasos → apágala de verdad con Ctrl+C y vuelve a arrancar. Si responde `500` en vez de `404`, falta el `@ExceptionHandler` de `PedidoNoEncontradoException` del tema 5 del capítulo 13.
 
 ### Tema 2: Spring Data JPA y la base de datos H2 · Fundamentos · 10 min
@@ -157,6 +160,9 @@ Todo funciona igual porque `PedidoConfig` sigue entregando `PedidoRepositoryEnMe
 
 1. En otra terminal crea un pedido y consúltalo por su id. Debes ver: `{"id":"<tu id>","cliente":"Ana Gómez",...,"estado":"CREADO","conductor":null}`. Todo sigue igual porque aún se usa el adaptador en memoria.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Spring Data JPA y la base de datos H2», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si no aparece ninguna línea de `HikariPool`, Gradle no descargó las dependencias nuevas porque `build.gradle` no se guardó → guárdalo y vuelve a ejecutar `bootRun`. Si el arranque falla con `Failed to determine a suitable driver class`, falta la línea de `runtimeOnly` de H2.
 
 ### Tema 3: La entidad JPA separada del dominio: PedidoJpaEntity · Aplicación · 15 min
@@ -180,6 +186,9 @@ cc14-entidad-jpa
 Un archivo nuevo, y una línea nueva en `application.properties` para ver el SQL que escribe Hibernate.
 
 `src/main/java/co/reparto/pedidos/adapter/out/persistence/PedidoJpaEntity.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (49 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.adapter.out.persistence;
@@ -233,6 +242,8 @@ class PedidoJpaEntity {
 }
 ```
 
+</details>
+
 `src/main/resources/application.properties` <!-- v2 -->
 
 ```properties
@@ -254,6 +265,9 @@ Hibernate leyó `PedidoJpaEntity` y creó la tabla `pedidos`: `pesoKg` se volvi�
 
 1. Guarda `PedidoJpaEntity.java` y el `application.properties` con `spring.jpa.show-sql=true`, y ejecuta `./gradlew bootRun`. Debes ver: una línea que empieza con `Hibernate: create table pedidos (`.
 2. En esa misma línea, busca cómo quedaron los campos de la clase. Debes ver: `peso_kg integer not null` (el campo `pesoKg`), `id uuid not null`, `estado enum ('ASIGNADO','CREADO','ENTREGADO')` y al final `primary key (id)`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La entidad JPA separada del dominio: PedidoJpaEntity», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si no sale ninguna línea `Hibernate:`, falta `spring.jpa.show-sql=true` o el archivo de propiedades no quedó guardado. Si sale pero sin la tabla `pedidos`, a la clase le falta `@Entity` o `@Table(name = "pedidos")`, o quedó fuera del paquete `co.reparto.pedidos` y Spring no la ve.
 
@@ -428,6 +442,9 @@ Esta vez el pedido sigue ahí: se leyó del archivo. Después de probarlo, deja 
 #### Comprueba que funciona
 
 1. Guarda `PedidoPersistenceAdapter.java`, cambia `PedidoConfig.java` por el del ejemplo 2, borra `PedidoRepositoryEnMemoria.java`, reinicia y crea y consulta un pedido. Debes ver: las mismas respuestas de antes y, en la terminal de `bootRun`, `Hibernate: insert into pedidos (calle,ciudad,cliente,conductor,estado,peso_kg,id) values (?,?,?,?,?,?,?)`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El adaptador de persistencia y su mapeo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si al arrancar sale `required a single bean, but 2 were found`, no borraste el `@Bean pedidoRepository()` de `PedidoConfig` → es justo el error del tema 5. Si `Found 0 JPA repository interface`, la interfaz no extiende `JpaRepository<PedidoJpaEntity, UUID>`.
 

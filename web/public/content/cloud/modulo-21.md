@@ -126,6 +126,9 @@ DISABLED
 1. Ejecuta los dos ejemplos.
 2. Crea uno con `--schedule-expression "cron(0 8 ? * MON *)"` y explica cuándo correrá: los lunes a las 8:00 UTC, que en Bogotá son las 3:00. Para usar tu hora, agrega `--schedule-expression-timezone America/Bogota`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «EventBridge Scheduler: hacer algo a una hora», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si `leer.sh` no muestra nada, espera medio minuto y repítelo.
 
 ### Tema 2: Cuando el destino falla: reintentos y cola de muertos · Integración · 25 min

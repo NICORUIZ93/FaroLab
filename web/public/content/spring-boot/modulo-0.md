@@ -68,6 +68,9 @@ Date: Wed, 09 Dec 2026 03:50:43 GMT
 
 1. En otra terminal, ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 200`, `Content-Type: application/json` y `["Pedido 1: Ana Gómez","Pedido 2: Luis Peña"]`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la terminal dice que no encuentra `./gradlew` → no estás dentro de `~/reparto-api`; entra con `cd ~/reparto-api`. `curl` no muestra nada → la aplicación no está corriendo; arráncala primero en la otra terminal.
 
 ### Tema 2: Instalar el JDK 25 · Fundamentos · 15 min
@@ -127,6 +130,9 @@ Hola, Reparto: Java 25 funciona
 #### Comprueba que funciona
 
 1. Abre una terminal nueva y ejecuta `java -version`. Debes ver: una primera línea con `version "25` (por ejemplo `openjdk version "25.0.5.1"`).
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Instalar el JDK 25», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** dice «command not found» → abriste la terminal antes de instalar; ciérrala y abre una nueva. Sale `version "21` u otro número → tienes otro JDK primero en el `PATH`; instala el 25 y abre otra terminal. `java Hola.java` falla en `void main()` → ese JDK no es el 25.
 
@@ -228,6 +234,9 @@ Connection: close
 
 1. Guarda `www/index.html`, arranca `jwebserver -p 8000 -d ~/primeros-pasos/www` y en otra terminal ejecuta `curl -s -i localhost:8000/index.html`. Debes ver: `HTTP/1.1 200 OK`, `Content-type: text/html` y `<h1>Domicilios Reparto</h1>`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Qué es un servidor web y una API», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `curl` no muestra nada → el servidor no está corriendo o lo detuviste; arráncalo en la otra terminal. `jwebserver` dice que la carpeta no existe → escribiste mal la ruta de `-d`; revisa que `~/primeros-pasos/www` exista.
 
 ### Tema 4: Spring Initializr (start.spring.io) · Fundamentos · 15 min
@@ -285,6 +294,9 @@ $ unzip -q reparto-api.zip -d reparto-api && cd reparto-api && find . -type f -n
 #### Comprueba que funciona
 
 1. Descomprime y lista los archivos con el comando `find` del Ejemplo 2. Debes ver: entre otros, `./build.gradle.kts`, `./gradlew` y `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Spring Initializr (start.spring.io)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** aparece `pom.xml` en vez de `build.gradle.kts` → elegiste Maven; vuelve a generar con **Gradle - Kotlin**. La ruta dice otro paquete (por ejemplo `com/example/demo`) → no cambiaste Group, Artifact y Package name; genera de nuevo con `co.reparto`, `reparto-api` y `co.reparto.api`.
 
@@ -392,6 +404,9 @@ Una línea en `build.gradle.kts` trajo el starter base de Spring Boot, el sistem
 1. Abre `build.gradle.kts` y busca la línea de dependencias. Debes ver: `implementation("org.springframework.boot:spring-boot-starter-webmvc")` y `languageVersion = JavaLanguageVersion.of(25)`.
 2. Ejecuta `./gradlew build` dentro de `~/reparto-api`. Debes ver: `BUILD SUCCESSFUL`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La estructura del proyecto y build.gradle.kts», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** falla diciendo que no encuentra una instalación de Java que cumpla `languageVersion=25` → Gradle no encuentra el JDK 25; vuelve al tema 2. Dice que no encuentra `./gradlew` → no estás en la carpeta del proyecto; entra con `cd ~/reparto-api`.
 
 ### Tema 6: @SpringBootApplication y ./gradlew bootRun · Fundamentos · 15 min
@@ -464,6 +479,9 @@ Responde `404`: el servidor funciona, pero todavía no hay ninguna dirección en
 
 1. En otra terminal, ejecuta `curl -s -i localhost:8080/`. Debes ver: `HTTP/1.1 404` y un JSON que termina en `"error":"Not Found","path":"/"}`.
 2. Vuelve a la primera terminal y oprime `Ctrl+C`. Debes ver: que la terminal queda libre otra vez y `curl -s -i localhost:8080/` ya no responde.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@SpringBootApplication y ./gradlew bootRun», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sale «Port 8080 was already in use» → hay otra aplicación arrancada; mira el tema 8. `curl` no muestra nada → la aplicación aún no terminó de arrancar; espera la línea `Started RepartoApiApplication` y repite.
 
@@ -640,6 +658,9 @@ Las dos copias responden: una en el 8080 y otra en el 8081. En el capítulo 1 ve
 
 1. Con `./gradlew bootRun` corriendo en una terminal, ejecuta el mismo comando en otra. Debes ver: `APPLICATION FAILED TO START` y `Web server failed to start. Port 8080 was already in use.`
 2. Detén las dos copias con `Ctrl+C`. Debes ver: que `curl -s localhost:8080/hola` ya no responde.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: el puerto 8080 ya está en uso», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el error sale aunque no tienes otra terminal abierta → quedó un `bootRun` vivo en una pestaña o en el IDE; ciérralo allí. El puerto sigue en `8080` → escribiste `--args` sin las comillas simples; cópialo igual al ejemplo.
 

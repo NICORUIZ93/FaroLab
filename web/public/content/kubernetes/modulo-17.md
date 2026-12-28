@@ -250,6 +250,9 @@ km17-diagnostico
 
 `observar/rotas.yaml`
 
+<details>
+<summary>Red de seguridad: ver código completo (52 líneas)</summary>
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -304,6 +307,8 @@ spec:
   ports:
     - port: 80
 ```
+
+</details>
 
 ```bash
 cd ~/labs/kubernetes/aurora/observar

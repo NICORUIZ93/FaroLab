@@ -182,6 +182,9 @@ fl14-funciones
 
 `final/pedidos.py`
 
+<details>
+<summary>Red de seguridad: ver código completo (50 líneas)</summary>
+
 ```python
 # Crea los clientes boto3 fuera del handler para reutilizar conexiones entre invocaciones calientes.
 # Exige identidad verificada en Cognito antes de operar y emite logs JSON estructurados para observabilidad.
@@ -234,6 +237,8 @@ def handler(event, context):
     propios = tabla.scan(FilterExpression=Attr("email").eq(email))["Items"]
     return responder(200, sorted(propios, key=lambda p: p["producto"]))
 ```
+
+</details>
 
 **Ejemplo 2 · La función que procesa**
 

@@ -157,6 +157,7 @@ npx tsx src/ver.tsx
 
 El mismo componente produce dos resultados. El texto peligroso aparece con `&lt;` en lugar de `<`.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Componentes», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Estado con Redux Toolkit · Experto · 45 min
 
 #### Explicación
@@ -238,6 +239,7 @@ el estado anterior quedó intacto: true
 
 El total pasa por 45000, 90000, 120000 y 30000, sin que ningún código lo guarde.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Estado con Redux Toolkit», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Consumir la API · Experto · 40 min
 
 #### Explicación

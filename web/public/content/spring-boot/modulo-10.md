@@ -90,6 +90,9 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 1. Mira la terminal de `bootRun`. Debes ver: `Enviando SMS a Ana Gómez` y, 2 segundos después, `SMS desde 00000 para Ana Gómez`, las dos en el hilo `nio-8080-exec-…`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si la respuesta llega enseguida, no reiniciaste la aplicación después de guardar. Si no sale ningún `SMS desde`, el listener no tiene `@TransactionalEventListener` o el pedido no se creó (mira el código HTTP de la respuesta).
 
 ### Tema 2: @Async y @EnableAsync · Fundamentos · 15 min
@@ -216,6 +219,9 @@ Cada SMS va en su propio hilo (`task-1` y `task-2`) y los dos esperan a la vez: 
 1. Agrega `@EnableAsync` y `@Async`, reinicia y crea un pedido con `time curl …`. Debes ver: un `real` de menos de un segundo.
 2. Crea dos pedidos seguidos. Debes ver: los dos `Enviando SMS…` en hilos distintos (`task-1` y `task-2`) y los dos `SMS desde…` casi a la misma hora.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@Async y @EnableAsync», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si sigue tardando 2 segundos y el hilo es `nio-8080-exec-…`, falta `@EnableAsync` en `RepartoApiApplication` o el `import` de `Async` no es `org.springframework.scheduling.annotation.Async`.
 
 ### Tema 3: Hilos virtuales (spring.threads.virtual.enabled) · Aplicación · 15 min
@@ -287,6 +293,9 @@ Solo cambia `application.yml`: el bloque `spring.threads.virtual.enabled`.
 
 `src/main/resources/application.yml`
 
+<details>
+<summary>Red de seguridad: ver código completo (49 líneas)</summary>
+
 ```yaml
 spring:
   application:
@@ -339,6 +348,8 @@ management:
       enabled: true
 ```
 
+</details>
+
 ```salida
 $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 2026-12-09T00:25:57.440-05:00  INFO 18271 --- [reparto-api] [omcat-handler-0] co.reparto.api.pedido.PedidoService      : Pedido creado
@@ -352,6 +363,9 @@ Ahora el SMS corre en un `VirtualThread[#…,task-1]`, montado sobre un hilo del
 
 1. Con el log del ejemplo 1, crea un pedido. Debes ver: `en Thread[#…,task-1,5,main]` en la línea `Enviando SMS…`.
 2. Agrega `spring.threads.virtual.enabled: true`, reinicia y crea otro pedido. Debes ver: `en VirtualThread[#…,task-1]` en la misma línea, y el log de `PedidoService` en un hilo `tomcat-handler-…`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Hilos virtuales (spring.threads.virtual.enabled)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sigue diciendo `Thread[#…`, el bloque `threads` quedó fuera de `spring:` en `application.yml` (revisa la sangría) o no reiniciaste.
 
@@ -475,6 +489,9 @@ public class ZonaAsync {
 
 `src/main/java/co/reparto/api/tarifa/TarifaController.java` <!-- v2 -->
 
+<details>
+<summary>Red de seguridad: ver código completo (54 líneas)</summary>
+
 ```java
 package co.reparto.api.tarifa;
 
@@ -532,6 +549,8 @@ public class TarifaController {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s -u operador:operador123 -X DELETE localhost:8080/zonas/cache
 
@@ -556,6 +575,9 @@ Un poco más de 1 segundo para los tres: las consultas salieron juntas, cada una
 
 1. Arranca `java ServicioZonas.java lento 1`, guarda el `TarifaController.java` del ejemplo 1, reinicia, vacía la caché con el `DELETE` y mide `/tarifas/comparar`. Debes ver: un `real` de unos 3 segundos y tres peticiones en la terminal del servicio de zonas.
 2. Guarda `ZonaAsync.java` y el `TarifaController.java` del ejemplo 2, reinicia, vacía la caché y repite. Debes ver: un `real` de poco más de 1 segundo y las mismas tres tarifas.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CompletableFuture», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el paso 2 sigue tardando 3 segundos, la caché no estaba vacía (falta el `DELETE`) o `ZonaAsync` no tiene `@Async`. Si responde muy rápido sin peticiones al servicio, las zonas salieron de Redis: vacía la caché antes de medir.
 
@@ -615,6 +637,9 @@ public class SolicitudFilter extends OncePerRequestFilter {
 
 `src/main/resources/application.yml` <!-- v2 -->
 
+<details>
+<summary>Red de seguridad: ver código completo (53 líneas)</summary>
+
 ```yaml
 spring:
   application:
@@ -670,6 +695,8 @@ logging:
   pattern:
     level: "%5p [%X{solicitud:-sin-solicitud}]"
 ```
+
+</details>
 
 ```salida
 $ curl -si -u operador:operador123 -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}' | grep -i x-solicitud
@@ -921,6 +948,9 @@ La respuesta vuelve en milisegundos y el SMS sale en `task-1`. La regla para rec
 
 1. Guarda el `NotificacionListener.java` del ejemplo 1 (con `enviarSms` en la misma clase), reinicia y crea un pedido con `time curl …`. Debes ver: `real	0m2…` y las líneas `recibido`, `Enviando SMS` y `SMS desde` en el mismo hilo de Tomcat.
 2. Crea `AvisoService.java`, guarda el listener del ejemplo 2, reinicia y repite. Debes ver: un `real` de menos de un segundo y `Enviando SMS…` en el hilo `task-1`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: @Async en el mismo bean», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 2 sigue tardando 2 segundos, el listener todavía llama a su propio método: debe llamar a `avisos.enviarSms(evento)`, el bean que recibe por constructor.
 

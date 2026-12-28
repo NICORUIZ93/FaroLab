@@ -110,6 +110,9 @@ sqlite3 -box aurora.db < ventana.sql
 1. Ejecuta el ejemplo: siguen las 6 filas.
 2. Añade `AVG(precio_centavos) OVER (PARTITION BY categoria)`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «OVER (PARTITION BY): agregar sin colapsar filas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** las ventanas existen en SQLite desde la versión 3.25.
 
 ### Tema 2: Top N por grupo: ROW_NUMBER, RANK y DENSE_RANK · Integración · 45 min
@@ -227,6 +230,9 @@ sqlite3 -box aurora.db < acumulado.sql
 
 1. Ejecuta el ejemplo: enero no tiene variación.
 2. Añade `LEAD(total)` para ver el mes siguiente.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Acumulados, LAG y LEAD», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** solo cuentan los pedidos pagados.
 

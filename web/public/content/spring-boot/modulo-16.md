@@ -88,6 +88,9 @@ compila bien
 
 1. Lista los archivos del proyecto. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: un proyecto nuevo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `unzip: command not found` → instala `unzip` o abre el zip con tu explorador de archivos. Gradle se queja de la versión de Java → ejecuta `java -version`; debe decir 25, y si no, apunta `JAVA_HOME` al JDK 25. Falta `spring-boot-starter-websocket` → pusiste `dependencies=web` sin `websocket`; vuelve a generar con `dependencies=websocket,web`.
 
 ### Tema 2: Configurar el servidor STOMP (`/ws-reparto`) · Aplicación · 20 min
@@ -380,6 +383,9 @@ sb18-rt-telemetria
 
 `reparto-api/src/test/java/co/reparto/api/TelemetriaWebSocketTests.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (52 líneas)</summary>
+
 ```java
 package co.reparto.api;
 
@@ -434,6 +440,8 @@ class TelemetriaWebSocketTests {
 	}
 }
 ```
+
+</details>
 
 **Nombres que aparecen aquí por primera vez:**
 
@@ -620,6 +628,9 @@ dependencies {
 
 `reparto-api/src/main/java/co/reparto/api/WebSocketConfig.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (52 líneas)</summary>
+
 ```java
 package co.reparto.api;
 
@@ -674,6 +685,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 	}
 }
 ```
+
+</details>
 
 La compilación y las pruebas existentes con `reparto.ws.broker=simple` se verificaron en verde con `./gradlew test` (`BUILD SUCCESSFUL`).
 

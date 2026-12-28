@@ -124,6 +124,9 @@ curl: /usr/bin/curl
 1. Ejecuta el ejemplo y después instala de verdad con `apt-get install -y tree`.
 2. Mira la versión disponible con `apt-cache policy tree`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Gestión de paquetes en Linux (apt, dnf) y actualizaciones seguras», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** ejecuta antes `apt-get update`.
 
 ### Tema 3: Discos, particiones, montaje y /etc/fstab sin bloquear el arranque · Aplicación · 40 min
@@ -171,6 +174,9 @@ desmontado
 
 1. Ejecuta el ejemplo y abre `docs/fstab.ejemplo`.
 2. En un servidor real, valida `/etc/fstab` con `findmnt --verify` antes de reiniciar.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Discos, particiones, montaje y /etc/fstab sin bloquear el arranque», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `mount: permission denied` indica que no eres administrador o que el contenedor no lo permite.
 

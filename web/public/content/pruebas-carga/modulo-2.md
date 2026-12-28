@@ -28,6 +28,9 @@ pc02-humo
 
 Guarda esto como `pruebas/tipos.js`. La variable `TIPO` elige cuál ejecutar; las irás usando una a una:
 
+<details>
+<summary>Red de seguridad: ver código completo (50 líneas)</summary>
+
 ```javascript
 import http from 'k6/http';
 import exec from 'k6/execution';
@@ -81,6 +84,8 @@ export default function () {
 }
 ```
 
+</details>
+
 **Ejemplo 2 · Añade a la tienda la dirección que usarás al final**
 
 Pega estas líneas en `Tienda.java`, antes de `s.start();`:
@@ -112,6 +117,9 @@ http_reqs......................: 97     9.66941/s
 #### Comprueba que funciona
 
 `http_req_failed` debe ser 0 %. Si el humo falla, no sigas con las demás.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Prueba de humo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `connection refused` significa que la tienda está apagada. Errores 404 significan que la dirección no existe: revisa `RUTA` y `Tienda.java`.
 
@@ -152,6 +160,9 @@ Salen 31 por segundo y no 40 porque el promedio incluye la subida y la bajada.
 #### Comprueba que funciona
 
 El `p(95)` debe seguir cerca de 100 ms: 4 usuarios caben en los 4 cupos.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Prueba de carga», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el tiempo se dispara, algo más está usando tu computador o quedaron otras pruebas en marcha. Revisa con `docker ps`.
 
@@ -218,6 +229,9 @@ La tienda es la misma. El modelo cerrado muestra esperas estables; el abierto mu
 
 A 38 el tiempo se queda en 100 ms; a 50 supera el segundo aunque no haya errores.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Prueba de estrés y el modelo abierto», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si a 38 ya se dispara, tu computador genera la carga y atiende la tienda a la vez y no le alcanza. Cierra otros programas.
 
 ---
@@ -260,6 +274,9 @@ Ni siquiera la fase `recuperado` cumple la meta: todavía quedaba fila cuando em
 #### Comprueba que funciona
 
 `antes` cumple, `pico` y `cola` no. Tus tiempos variarán, pero la `cola` debe seguir lenta.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Prueba de picos y recuperación», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si todo sale en verde, la tienda quedó con `CUPOS=50`. Ejecuta `unset CUPOS` y vuelve a crearla.
 

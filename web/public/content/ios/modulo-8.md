@@ -129,6 +129,9 @@ El contrato (`RepositorioEnvios`) vive junto al modelo; el doble lo cumple sin t
 
 `ruta-mvvm/Sources/ListaEnviosViewModel.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (75 líneas)</summary>
+
 ```swift
 import Foundation
 import Observation
@@ -206,6 +209,8 @@ final class ListaEnviosViewModel {
     }
 }
 ```
+
+</details>
 
 `ruta-mvvm/Sources/main.swift`
 
@@ -349,6 +354,9 @@ struct MarcarEntregado: Sendable {
 
 `ruta-mvvm/Sources/ListaEnviosViewModel.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (71 líneas)</summary>
+
 ```swift
 import Foundation
 import Observation
@@ -422,6 +430,8 @@ final class ListaEnviosViewModel {
     }
 }
 ```
+
+</details>
 
 `ruta-mvvm/Sources/main.swift`
 
@@ -500,6 +510,9 @@ La regla se probó sin ninguna pantalla: una firma vacía o de solo espacios no 
 
 `ruta-mvvm/Sources/RepositorioEnviosJSON.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (51 líneas)</summary>
+
 ```swift
 import Foundation
 
@@ -553,6 +566,8 @@ actor RepositorioEnviosJSON: RepositorioEnvios {
     }
 }
 ```
+
+</details>
 
 `ruta-mvvm/Sources/main.swift`
 
@@ -684,6 +699,9 @@ let package = Package(
 
 `ruta-mvvm/Sources/Dominio/Dominio.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (55 líneas)</summary>
+
 ```swift
 import Foundation
 
@@ -742,7 +760,12 @@ public struct MarcarEntregado: Sendable {
 }
 ```
 
+</details>
+
 `ruta-mvvm/Sources/Datos/RepositorioEnviosJSON.swift`
+
+<details>
+<summary>Red de seguridad: ver código completo (53 líneas)</summary>
 
 ```swift
 import Dominio
@@ -800,7 +823,12 @@ public actor RepositorioEnviosJSON: RepositorioEnvios {
 }
 ```
 
+</details>
+
 `ruta-mvvm/Sources/Presentacion/ListaEnviosViewModel.swift`
+
+<details>
+<summary>Red de seguridad: ver código completo (72 líneas)</summary>
 
 ```swift
 import Dominio
@@ -876,6 +904,8 @@ public final class ListaEnviosViewModel {
     }
 }
 ```
+
+</details>
 
 `ruta-mvvm/Sources/App/RepositorioFalso.swift`
 

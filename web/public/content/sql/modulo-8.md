@@ -134,6 +134,9 @@ QUERY PLAN
 1. Ejecuta el ejemplo y compara los dos planes.
 2. Borra el índice con `DROP INDEX` y vuelve a mirar el plan.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Índice B-Tree y EXPLAIN QUERY PLAN», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `eventos.sql` se carga una sola vez; repite el punto de partida si ya existía.
 
 ### Tema 2: Índices compuestos y consultas sargables · Experto · 50 min
@@ -190,6 +193,9 @@ QUERY PLAN
 
 1. Ejecuta el ejemplo y lee los cuatro planes en orden.
 2. Explica por qué el segundo no usa el índice compuesto.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Índices compuestos y consultas sargables», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** con estadísticas (`ANALYZE`) el motor puede elegir otro plan válido.
 

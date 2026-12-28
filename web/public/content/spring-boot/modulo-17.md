@@ -109,6 +109,9 @@ compila bien
 
 1. Lista los archivos del proyecto. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java` y `./build.gradle.kts`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: un proyecto nuevo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `unzip: command not found` → instala `unzip` o abre el zip con tu explorador. `curl` baja un archivo vacío o con un error → revisa que tengas internet y que escribiste `bootVersion=4.2.0` sin espacios. Gradle se queja de la versión de Java → ejecuta `java -version`; debe decir 25, y si no, apunta `JAVA_HOME` al JDK 25.
 
 ### Tema 2: `SseEmitter` y la lista de quién está mirando · Aplicación · 25 min
@@ -136,6 +139,9 @@ sb18-sse
 Crea este archivo. Los comentarios explican el porqué de cada línea no obvia.
 
 `reparto-api/src/main/java/co/reparto/api/SeguimientoSseService.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (58 líneas)</summary>
 
 ```java
 package co.reparto.api;
@@ -198,6 +204,8 @@ public class SeguimientoSseService {
 }
 ```
 
+</details>
+
 **Ejemplo 2 · Comprobar que compila**
 
 ```bash
@@ -235,6 +243,9 @@ sb17-sse-vivo
 **Ejemplo 1 · El controlador**
 
 `reparto-api/src/main/java/co/reparto/api/PedidoStreamController.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (48 líneas)</summary>
 
 ```java
 package co.reparto.api;
@@ -286,6 +297,8 @@ public class PedidoStreamController {
 	}
 }
 ```
+
+</details>
 
 **Ejemplo 2 · Arrancar la aplicación**
 
@@ -611,6 +624,9 @@ Y el servicio correcto otra vez (el mismo código del tema 2, ejemplo 1):
 
 `reparto-api/src/main/java/co/reparto/api/SeguimientoSseService.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (58 líneas)</summary>
+
 ```java
 package co.reparto.api;
 
@@ -672,6 +688,8 @@ public class SeguimientoSseService {
 }
 ```
 
+</details>
+
 ```bash
 nohup ./gradlew bootRun > ../app3.log 2>&1 &
 until curl -sf localhost:8080/pedidos/7/suscriptores; do sleep 2; done; echo
@@ -719,6 +737,9 @@ Por qué: Spring Boot apaga «con gracia»: antes de cerrar espera a que termine
 El servicio escucha el aviso de que la aplicación se está cerrando (`ContextClosedEvent`) y termina cada conexión con `complete()`. Reemplaza el servicio por esta versión final: es la del tema 2 más ese método y sus dos imports. (Un método con `@PreDestroy` no sirve aquí: se ejecuta demasiado tarde, cuando el apagado con gracia ya está esperando.)
 
 `reparto-api/src/main/java/co/reparto/api/SeguimientoSseService.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (66 líneas)</summary>
 
 ```java
 package co.reparto.api;
@@ -788,6 +809,8 @@ public class SeguimientoSseService {
 	}
 }
 ```
+
+</details>
 
 Repite la medición del Ejemplo 4:
 

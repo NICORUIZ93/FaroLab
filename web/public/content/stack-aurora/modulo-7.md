@@ -153,6 +153,7 @@ npx tsx --test --test-reporter=spec pruebas/total.test.ts 2>&1 | grep -vE 'durat
 
 Terminan en `pass 3` y `fail 0`.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Pruebas unitarias», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Pruebas de integración · Integración · 45 min
 
 #### Explicación
@@ -235,6 +236,7 @@ npx tsx --test --test-reporter=spec pruebas/api.test.ts 2>&1 | grep -vE 'duratio
 
 Tres pruebas verdes. No hace falta arrancar ningún servidor ni usar `curl`.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Pruebas de integración», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Regresiones y cobertura · Integración · 40 min
 
 #### Explicación

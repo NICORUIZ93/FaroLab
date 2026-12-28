@@ -63,6 +63,9 @@ Sin credenciales, `401`. El operador se identificó, pero no tiene permiso: `403
 
 2. Arranca con `./gradlew bootRun --args='--spring.profiles.active=dev'` y ejecuta `curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/pedidos`. Debes ver: `200`: hoy cualquiera entra sin identificarse.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** fallan las pruebas con base de datos → Docker está cerrado; ábrelo y repite. Si `jq` no existe como comando → instálalo como dice el «Para practicar»; lo necesitas en el tema 6.
 
 ### Tema 2: SecurityFilterChain · Aplicación · 20 min
@@ -86,6 +89,9 @@ sb06-filter-chain
 En `build.gradle.kts` se agregan `spring-boot-starter-security` y, para las pruebas, `spring-boot-starter-security-test`. Nada más.
 
 `build.gradle.kts`
+
+<details>
+<summary>Red de seguridad: ver código completo (48 líneas)</summary>
 
 ```kotlin
 plugins {
@@ -137,6 +143,8 @@ tasks.withType<Test> {
 	}
 }
 ```
+
+</details>
 
 ```salida
 $ ./gradlew bootRun --args='--spring.profiles.active=dev'
@@ -223,6 +231,9 @@ $ curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/pedidos
 
 1. Agrega `spring-boot-starter-security` y arranca con `dev`. Debes ver: en el log, `Using generated security password:` seguido de una clave al azar.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «SecurityFilterChain», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `/hola` sigue en `401` → la clase no tiene `@Configuration`, o el método `@Bean` no devuelve `http.build()`; cópialo del ejemplo y reinicia. `/pedidos` responde `200` → pusiste `anyRequest().authenticated()` antes de `/hola` o escribiste `permitAll()` en `anyRequest`.
 
 ### Tema 3: Usuarios y PasswordEncoder (BCrypt) · Aplicación · 20 min
@@ -246,6 +257,9 @@ sb06-usuarios
 `InMemoryUserDetailsManager` guarda los usuarios en memoria: sirve para aprender y para pruebas. En una aplicación real vendrían de la base de datos.
 
 `src/main/java/co/reparto/api/seguridad/SeguridadConfig.java` <!-- c6-usuarios -->
+
+<details>
+<summary>Red de seguridad: ver código completo (48 líneas)</summary>
 
 ```java
 package co.reparto.api.seguridad;
@@ -297,6 +311,8 @@ public class SeguridadConfig {
     }
 }
 ```
+
+</details>
 
 ```salida
 $ ./gradlew bootRun --args='--spring.profiles.active=dev'
@@ -358,6 +374,9 @@ Un hash de BCrypt empieza con `$2a$10$` (versión y costo 10), mide 60 caractere
 
 1. Agrega el `BCryptPasswordEncoder` y los dos usuarios en memoria, reinicia y mira el log. Debes ver: que ya no aparece `Using generated security password`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Usuarios y PasswordEncoder (BCrypt)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el operador recibe `401` con la clave correcta → creaste el usuario con la clave sin pasarla por el `PasswordEncoder`; usa `encoder.encode("operador123")` como en el ejemplo. Sigue saliendo la clave generada → el bean de usuarios no es un `UserDetailsService` o no tiene `@Bean`.
 
 ### Tema 4: HTTP Basic · Aplicación · 15 min
@@ -405,6 +424,9 @@ $ curl -s -H 'Authorization: Basic b3BlcmFkb3I6b3BlcmFkb3IxMjM=' localhost:8080/
 
 1. Ejecuta `echo -n operador:operador123 | base64`. Debes ver: `b3BlcmFkb3I6b3BlcmFkb3IxMjM=`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «HTTP Basic», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el Base64 termina distinto → olvidaste el `-n` de `echo` y se codificó también el salto de línea. Con la cabecera escrita a mano da `401` → copiaste el texto con un espacio o sin el `=` final.
 
 ### Tema 5: CSRF · Aplicación · 15 min
@@ -439,6 +461,9 @@ HTTP/1.1 401
 Se agregan `csrf(csrf -> csrf.disable())` y `SessionCreationPolicy.STATELESS` (Spring no crea sesiones ni la cookie `JSESSIONID`).
 
 `src/main/java/co/reparto/api/seguridad/SeguridadConfig.java` <!-- c6-sincsrf -->
+
+<details>
+<summary>Red de seguridad: ver código completo (49 líneas)</summary>
 
 ```java
 package co.reparto.api.seguridad;
@@ -492,6 +517,8 @@ public class SeguridadConfig {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s -i -u operador:operador123 -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Camilo Ortiz","direccion":"Avenida 19 # 98-03","valor":21000}'
 HTTP/1.1 201 
@@ -516,6 +543,9 @@ Date: Wed, 09 Dec 2026 04:45:15 GMT
 1. Con la `SeguridadConfig` del tema 3, manda el `POST` de Camilo Ortiz con `-u operador:operador123`. Debes ver: `HTTP/1.1 401`, aunque la clave es buena.
 2. Agrega `csrf(csrf -> csrf.disable())` y `SessionCreationPolicy.STATELESS`, reinicia y repite el `POST` con `-i`. Debes ver: `HTTP/1.1 201`, `Location: /pedidos/9` (o tu número) y ninguna línea `Set-Cookie: JSESSIONID`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CSRF», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** sigue el `401` → no reiniciaste, o el `.csrf(...)` quedó en otro bean que no es la `SecurityFilterChain` que usas. Sale `400` → el JSON tiene un error de comillas; cópialo del ejemplo.
 
 ### Tema 6: JWT con spring-boot-starter-oauth2-resource-server · Integración · 30 min
@@ -539,6 +569,9 @@ sb06-jwt
 `spring-boot-starter-security-oauth2-resource-server` en `build.gradle.kts` y el secreto en `application.yml` (HS256 pide 32 bytes o más; en producción va en una variable de entorno). En `SeguridadConfig`, `rolesDelToken()` le dice a Spring que los roles vienen en el claim `roles` y les pone el prefijo `ROLE_`. `TokenController` arma los claims con el usuario que entró por Basic.
 
 `build.gradle.kts`
+
+<details>
+<summary>Red de seguridad: ver código completo (48 líneas)</summary>
 
 ```kotlin
 plugins {
@@ -591,6 +624,8 @@ tasks.withType<Test> {
 }
 ```
 
+</details>
+
 `src/main/resources/application.yml`
 
 ```yaml
@@ -618,6 +653,9 @@ reparto:
 ```
 
 `src/main/java/co/reparto/api/seguridad/SeguridadConfig.java` <!-- c6-jwt -->
+
+<details>
+<summary>Red de seguridad: ver código completo (91 líneas)</summary>
 
 ```java
 package co.reparto.api.seguridad;
@@ -713,7 +751,12 @@ public class SeguridadConfig {
 }
 ```
 
+</details>
+
 `src/main/java/co/reparto/api/seguridad/TokenController.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (53 líneas)</summary>
 
 ```java
 package co.reparto.api.seguridad;
@@ -771,6 +814,8 @@ public class TokenController {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s -X POST -u admin:admin123 localhost:8080/token
 {"token":"eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJyZXBhcnRvLWFwaSIsInN1YiI6ImFkbWluIiwiZXhwIjoxNzk2Nzk1MjA4LCJpYXQiOjE3OTY3OTE2MDgsInJvbGVzIjpbIkFETUlOIiwiT1BFUkFET1IiXX0.34az5ztrRNdJoj4aAO3sFeZ_8O29RhUEIZvuaK2QySg","expiraEnSegundos":3600}
@@ -802,6 +847,9 @@ Los claims dicen quién es (`sub`), quién lo firmó (`iss`), cuándo vence (`ex
 
 1. Agrega el starter, el secreto en `application.yml`, `JwtEncoder`, `JwtDecoder` y `TokenController`; reinicia y ejecuta `curl -s -X POST -u admin:admin123 localhost:8080/token`. Debes ver: `{"token":"eyJ` y al final `"expiraEnSegundos":3600}`.
 2. Guarda el token con `TOKEN=$(…| jq -r .token)` y lee su segunda parte con `base64 -d`. Debes ver: `"iss":"reparto-api","sub":"admin"` y `"roles":["ADMIN","OPERADOR"]`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «JWT con spring-boot-starter-oauth2-resource-server», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `/token` falla → revisa que el secreto de `application.yml` tenga 32 caracteres o más (HS256 lo exige). El `curl` con `$TOKEN` da `401` → la variable quedó vacía porque `jq` no está instalado o el `/token` falló; ejecuta `echo $TOKEN` y revisa.
 
@@ -837,6 +885,9 @@ HTTP/1.1 401
 Se agregan `.cors(withDefaults())` y el bean. El nombre del método importa: Spring Security busca el bean llamado `corsConfigurationSource`. (Con otro nombre, en esta prueba el preflight respondió `200` pero sin cabeceras `Access-Control`.)
 
 `src/main/java/co/reparto/api/seguridad/SeguridadConfig.java` <!-- c6-cors -->
+
+<details>
+<summary>Red de seguridad: ver código completo (102 líneas)</summary>
 
 ```java
 package co.reparto.api.seguridad;
@@ -943,6 +994,8 @@ public class SeguridadConfig {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s -i -X OPTIONS localhost:8080/pedidos -H 'Origin: http://localhost:4200' -H 'Access-Control-Request-Method: GET' | grep -E '^(HTTP|Access-Control)'
 HTTP/1.1 200 
@@ -986,6 +1039,9 @@ sb06-401-403
 Crear conductores y borrar pedidos queda solo para `ADMIN`. `hasRole("ADMIN")` busca la autoridad `ROLE_ADMIN`, que tienen el usuario de Basic y el token (por `rolesDelToken`).
 
 `src/main/java/co/reparto/api/seguridad/SeguridadConfig.java` <!-- c6-roles -->
+
+<details>
+<summary>Red de seguridad: ver código completo (105 líneas)</summary>
 
 ```java
 package co.reparto.api.seguridad;
@@ -1095,6 +1151,8 @@ public class SeguridadConfig {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s -i -X POST localhost:8080/conductores -H 'Content-Type: application/json' -d '{"nombre":"Rosa Vargas","placa":"DEF321"}' | head -1
 HTTP/1.1 401 
@@ -1147,6 +1205,9 @@ Las pruebas `@WebMvcTest` no se identifican: los GET reciben `401`. Los POST rec
 Las dos clases de prueba web llevan `@Import(SeguridadConfig.class)` (nuestras reglas) y `@WithMockUser` (un usuario de mentira ya identificado). Se agregan dos pruebas para el `401` y el `403`.
 
 `src/test/java/co/reparto/api/pedido/PedidoControllerTest.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (92 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -1243,6 +1304,8 @@ class PedidoControllerTest {
 }
 ```
 
+</details>
+
 **Nombres que aparecen aquí por primera vez:**
 
 - `@WithAnonymousUser`: la prueba se ejecuta como alguien sin iniciar sesión.
@@ -1316,6 +1379,9 @@ Quince pruebas en verde, incluidas las que demuestran el `401` y el `403`. Este 
 #### Comprueba que funciona
 
 1. Agrega las reglas con `hasRole("ADMIN")`, reinicia y manda el `POST /conductores` de Rosa Vargas sin credenciales, como operador y como admin. Debes ver: `HTTP/1.1 401`, luego `HTTP/1.1 403`, y al final `{"id":4,"nombre":"Rosa Vargas","placa":"DEF321","pedidos":[]}`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: 401 frente a 403», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el admin también recibe `403` → escribiste `hasRole("ROLE_ADMIN")`; `hasRole` agrega `ROLE_` solo. Las pruebas `POST` siguen en `403` → falta `@Import(SeguridadConfig.class)` y la prueba usa la seguridad por defecto, con CSRF activo.
 

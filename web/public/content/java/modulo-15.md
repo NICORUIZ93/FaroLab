@@ -188,6 +188,9 @@ INFO  [-] tarea sin pedido
 1. Ejecuta el ejemplo y compara las dos líneas «tarea sin pedido».
 2. Explica por qué el error es grave: un log atribuye una acción al pedido de otro cliente.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «MDC: saber de qué petición es cada línea», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `%X{pedidoId:--}` muestra `-` cuando no hay valor.
 
 ### Tema 3: Archivos, rotación y lo que no se registra · Experto · 45 min

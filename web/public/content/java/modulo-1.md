@@ -90,6 +90,7 @@ CAF-001 -> stock restante: 7
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Clases, objetos, constructores y encapsulación real», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Modelos inmutables sin boilerplate con `record` · Aplicación · 40 min
 
 #### Explicación
@@ -151,6 +152,7 @@ Subtotal (centavos): 2980
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Modelos inmutables sin boilerplate con `record`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Interfaces, polimorfismo y composición sobre herencia · Aplicación · 45 min
 
 #### Explicación
@@ -230,6 +232,7 @@ VIP 15%: 8500
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Interfaces, polimorfismo y composición sobre herencia», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 4: Jerarquías cerradas con `sealed interface` y `record` · Aplicación · 45 min
 
 #### Explicación
@@ -296,6 +299,7 @@ Transferencia Nequi ref TX-901
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Jerarquías cerradas con `sealed interface` y `record`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 5: Pattern matching con guardas (`when`) y desestructuración de records · Aplicación · 45 min
 
 #### Explicación
@@ -354,6 +358,7 @@ Tarjeta 3 cuotas: 2000
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Pattern matching con guardas (`when`) y desestructuración de records», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 6: Enums enriquecidos con atributos y reglas de negocio · Aplicación · 35 min
 
 #### Explicación
@@ -420,6 +425,7 @@ ENTREGADO -> cancelable=false, reembolso=false
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Enums enriquecidos con atributos y reglas de negocio», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 7: Inmutabilidad real en records que contienen colecciones · Aplicación · 35 min
 
 #### Explicación
@@ -477,6 +483,7 @@ Pedido protegido: [CAF-001, PAN-002]
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Inmutabilidad real en records que contienen colecciones», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 8: Clases anidadas estáticas frente a internas (fuga de `this$0`) · Aplicación · 35 min
 
 #### Explicación

@@ -880,6 +880,9 @@ mkdir -p Sources/Presentacion
 
 `ruta-final/Sources/Presentacion/PantallaRutaModelo.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (47 líneas)</summary>
+
 ```swift
 import Datos
 import Dominio
@@ -929,6 +932,8 @@ public final class PantallaRutaModelo {
     }
 }
 ```
+
+</details>
 
 `ruta-final/Tests/RutaTests/Dobles.swift`
 
@@ -1097,6 +1102,9 @@ El primer intento falla y deja el estado en error; el segundo lo reemplaza por l
 
 `ruta-final/Sources/Presentacion/PantallaRutaModelo.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (46 líneas)</summary>
+
 ```swift
 import Datos
 import Dominio
@@ -1146,6 +1154,8 @@ public final class PantallaRutaModelo {
 }
 ```
 
+</details>
+
 `ruta-final/Tests/RutaTests/RompeModeloTests.swift`
 
 ```swift
@@ -1183,6 +1193,9 @@ lista de 4 (EN-4473, EN-4472, EN-4471, EN-4474), desde copia: false
 Sin usar la regla del dominio, la lista llega en el orden del servidor y la prueba lo detecta. Se restaura el archivo del Ejemplo 1:
 
 `ruta-final/Sources/Presentacion/PantallaRutaModelo.swift`
+
+<details>
+<summary>Red de seguridad: ver código completo (47 líneas)</summary>
 
 ```swift
 import Datos
@@ -1233,6 +1246,8 @@ public final class PantallaRutaModelo {
     }
 }
 ```
+
+</details>
 
 #### Comprueba que funciona
 
@@ -1299,6 +1314,9 @@ Sirve cualquier número mayor que 0: es la cantidad de simuladores de iPhone 17 
 
 `ruta-final/Sources/Interfaz/PantallaRuta.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (53 líneas)</summary>
+
 ```swift
 import Dominio
 import Presentacion
@@ -1354,6 +1372,8 @@ public struct PantallaRuta: View {
     }
 }
 ```
+
+</details>
 
 `ruta-final/Tests/RutaTests/Medidas.swift`
 
@@ -1523,6 +1543,9 @@ Sin red y sin copia, la pantalla muestra el error; al volver la red, un reintent
 
 `ruta-final/Sources/Interfaz/PantallaRuta.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (51 líneas)</summary>
+
 ```swift
 import Dominio
 import Presentacion
@@ -1576,6 +1599,8 @@ public struct PantallaRuta: View {
     }
 }
 ```
+
+</details>
 
 `ruta-final/Tests/RutaTests/RompeInterfazTests.swift`
 

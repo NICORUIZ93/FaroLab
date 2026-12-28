@@ -264,6 +264,9 @@ Marta va primero porque la siguen dos de las personas que Ana sigue. Toda la ló
 1. Ejecuta el ejemplo.
 2. Agrega a `SIGUE` el par `("ana", "marta")` y vuelve a ejecutar: Marta deja de recomendarse, porque Ana ya la sigue.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Neptune: cuando la pregunta es «quién conoce a quién»», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si la conexión falla, el motor aún arranca; espera y repite la última orden.
 
 ### Tema 4: Redshift: reportes sobre muchos datos, y cierre · Experto · 40 min
@@ -353,6 +356,9 @@ apagado
 
 1. Ejecuta los dos ejemplos en orden.
 2. Quita `--iam-roles` al crear otro clúster y repite el `COPY`: falla diciendo que el rol no está asociado. Sin rol, el almacén no puede leer tu bucket.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Redshift: reportes sobre muchos datos, y cierre», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `psql` no conecta, espera unos segundos y repite la orden.
 

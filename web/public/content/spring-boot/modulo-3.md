@@ -60,6 +60,9 @@ No hubo SMS al arrancar: los pedidos de ejemplo ya estaban guardados de una ejec
 1. Arranca el proyecto del capítulo 2 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y crea el pedido de Marta Ruiz con el `POST` del capítulo 2. Debes ver: `HTTP/1.1 201` y `Location: /pedidos/3`.
 2. Detén la aplicación con `Ctrl+C`, arráncala otra vez y ejecuta `curl -s -i localhost:8080/pedidos/3`. Debes ver: `HTTP/1.1 404` con el `"title":"Pedido no encontrado"` del capítulo 2: con el mapa en memoria, el pedido se perdió. Eso es lo que este capítulo arregla.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `/pedidos/3` responde `200` → ya estás usando una base de datos; sigue al tema 2. El `POST` responde `400` → revisa las comillas del JSON como en el capítulo 2, tema 8.
 
 ### Tema 2: PostgreSQL con Docker Compose y spring-boot-docker-compose · Fundamentos · 20 min
@@ -179,6 +182,9 @@ El nombre del contenedor sale de la carpeta del proyecto (`reparto-api`) y del s
 1. Agrega las tres dependencias a `build.gradle.kts`, guarda `compose.yaml` en la raíz del proyecto (junto a `build.gradle.kts`) y arranca con `dev`. Debes ver: `Using Docker Compose file ~/reparto-api/compose.yaml`, `Container reparto-api-postgres-1 Healthy` y luego `Started RepartoApiApplication`.
 
 2. Detén la aplicación con `Ctrl+C` y repite `docker compose ps`. Debes ver: la tabla sin la fila de `postgres`: el contenedor se detuvo con la aplicación.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «PostgreSQL con Docker Compose y spring-boot-docker-compose», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el arranque falla al llamar a `docker` → Docker Desktop está cerrado; ábrelo, espera a que diga que está corriendo y arranca otra vez. Spring no menciona `compose.yaml` → el archivo quedó dentro de `src/` o con otro nombre; muévelo a `~/reparto-api/compose.yaml`.
 
@@ -309,6 +315,9 @@ Tablas en el esquema public: 0
 1. Guarda `InfoBaseDeDatos.java` del Ejemplo 1 y arranca con `dev`. Debes ver: `DataSource: com.zaxxer.hikari.HikariDataSource`, `HikariPool-1 - Start completed.` y `Conectado a: jdbc:postgresql://127.0.0.1:` seguido del puerto y `/reparto?ApplicationName=reparto-api`.
 2. Cámbiala por la versión con `JdbcClient` y arranca. Debes ver: `Base de datos: PostgreSQL 17` y `Tablas en el esquema public: 0`.
 3. Borra `InfoBaseDeDatos.java` y arranca otra vez. Debes ver: que esas líneas ya no salen y la aplicación arranca normal.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «DataSource y JdbcClient», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el puerto de la URL no es `32858` → es normal: Docker elige uno libre en cada arranque. No aparece ninguna de las líneas → la clase no tiene `@Component` o quedó fuera de `co.reparto.api`; revisa la línea `package`.
 
@@ -458,6 +467,9 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 1. Agrega Flyway a `build.gradle.kts`, guarda `V1__crear_pedidos.sql` en `src/main/resources/db/migration` y arranca con `dev`. Debes ver: `Migrating schema "public" to version "1 - crear pedidos"` y `now at version v1`.
 2. Detén y arranca otra vez. Debes ver: `Schema "public" is up to date. No migration necessary.`
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Migraciones con Flyway», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** Flyway no aplica nada ni menciona migraciones → el archivo está en otra carpeta o el nombre tiene un solo guion bajo (`V1_crear`); debe ser `V1__crear_pedidos.sql`. `psql` dice que no encuentra el servicio → ejecuta el comando desde `~/reparto-api`, donde está `compose.yaml`.
 
 ### Tema 5: Consultas con JdbcClient: el repositorio de pedidos · Aplicación · 25 min
@@ -481,6 +493,9 @@ sb03-repositorio
 `query(Pedido.class)` convierte cada fila en un `Pedido`: la columna `creado_en` llena el campo `creadoEn` y el texto `CREADO` se vuelve el enum. `KeyHolder` recibe el `id` que generó PostgreSQL. `PedidosDeEjemplo` ahora solo crea pedidos si la tabla está vacía.
 
 `src/main/java/co/reparto/api/pedido/PedidoRepository.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (60 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -545,7 +560,12 @@ public class PedidoRepository {
 }
 ```
 
+</details>
+
 `src/main/java/co/reparto/api/pedido/PedidoService.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (49 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -598,6 +618,8 @@ public class PedidoService {
     }
 }
 ```
+
+</details>
 
 `src/main/java/co/reparto/api/pedido/PedidosDeEjemplo.java`
 
@@ -682,6 +704,9 @@ No hay SMS al arrancar: `PedidosDeEjemplo` vio que la tabla ya tenía pedidos. E
 1. Guarda `PedidoRepository`, el nuevo `PedidoService` y `PedidosDeEjemplo`, arranca con `dev` y crea el pedido de Marta Ruiz. Debes ver: `{"id":3,"cliente":"Marta Ruiz",…}`.
 2. Detén la aplicación, arráncala otra vez y ejecuta `curl -s localhost:8080/pedidos/3`. Debes ver: el pedido de `"Marta Ruiz"`, y ningún SMS al arrancar.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Consultas con JdbcClient: el repositorio de pedidos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** después de reiniciar, `/pedidos/3` da `404` → el servicio todavía usa el mapa en memoria; reemplázalo completo por la versión que recibe `PedidoRepository`. Al arrancar salen otra vez los SMS de Ana y Luis → `PedidosDeEjemplo` no revisa si la tabla está vacía; usa la versión del Ejemplo 1.
 
 ### Tema 6: @Transactional y el rollback · Aplicación · 25 min
@@ -705,6 +730,9 @@ sb03-transactional
 El servicio agrega `crearVarios` y el controlador, `POST /pedidos/lote`. Este método no lleva `@Valid` a propósito: así el pedido de valor 0 llega hasta la base y la regla `check` lo rechaza.
 
 `src/main/java/co/reparto/api/pedido/PedidoService.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (54 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -763,7 +791,12 @@ public class PedidoService {
 }
 ```
 
+</details>
+
 `src/main/java/co/reparto/api/pedido/PedidoController.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (50 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -818,6 +851,8 @@ public class PedidoController {
 }
 ```
 
+</details>
+
 ```salida
 $ ./gradlew bootRun --args='--spring.profiles.active=dev'
  :: Spring Boot ::                (v4.2.0)
@@ -855,6 +890,9 @@ La respuesta es `500`, pero Pedro Gil quedó guardado (pedido 4): cada `insert` 
 Solo cambia `crearVarios`: lleva `@Transactional`. Se manda otro lote con el mismo error.
 
 `src/main/java/co/reparto/api/pedido/PedidoService.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (56 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -914,6 +952,8 @@ public class PedidoService {
     }
 }
 ```
+
+</details>
 
 ```salida
 $ ./gradlew bootRun --args='--spring.profiles.active=dev'
@@ -1045,6 +1085,9 @@ Flyway validó la versión 1 (otra vez coincide) y aplicó la 2. Regla de oro: u
 #### Comprueba que funciona
 
 1. Agrega el índice al final de `V1__crear_pedidos.sql` y arranca. Debes ver: `Migration checksum mismatch for migration version 1` y `BUILD FAILED`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: Flyway «checksum mismatch»», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el error de checksum sigue después de devolver `V1` → el archivo no quedó idéntico (un espacio o una línea en blanco de más también cuenta); cópialo otra vez del tema 4. `V2` no se aplica → revisa los dos guiones bajos del nombre y que esté en la misma carpeta que `V1`.
 

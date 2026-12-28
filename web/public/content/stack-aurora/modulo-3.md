@@ -153,6 +153,7 @@ rechazado: jwt expired
 
 Aparecen los dos rechazos. Ejecuta `unset JWT_SECRETO` y repite: el programa se niega a firmar con el mensaje "falta JWT_SECRETO".
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Autenticación con JWT», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Autorización por roles (RBAC) · Aplicación · 40 min
 
 #### Explicación
@@ -247,6 +248,7 @@ kill $SERVIDOR; wait $SERVIDOR 2>/dev/null
 
 Los códigos salen en este orden: `401`, `200`, `403`, `200`. Esta ruta `token-de-prueba` regala tokens de admin a quien los pida: sirve para aprender y jamás debe existir en producción.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Autorización por roles (RBAC)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Endurecimiento con Helmet y secretos · Aplicación · 35 min
 
 #### Explicación

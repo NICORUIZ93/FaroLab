@@ -194,6 +194,9 @@ En tu aplicación, traduce ese detalle a un mensaje por campo. No devuelvas el e
 1. Ejecuta el ejemplo después del tema 1.
 2. Añade `cliente: ""` al primer documento y mira qué regla aparece.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Saber por qué se rechazó», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si no hay salida, la colección no existe con validador; ejecuta `crear.js`.
 
 ### Tema 3: Poner reglas sobre datos que ya existen · Experto · 40 min

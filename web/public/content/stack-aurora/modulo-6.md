@@ -170,6 +170,7 @@ kill $SERVIDOR; wait $SERVIDOR 2>/dev/null
 
 Los dos del doble clic muestran el mismo `AP-2` (uno `201` y otro `200`) y el total es `2`, no `3`. Mueve `vistas.set` después del `await` y repite: aparecerán dos cobros.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Idempotencia: nunca cobrar dos veces», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Webhooks firmados · Integración · 45 min
 
 #### Explicación
@@ -235,6 +236,7 @@ reenviado una hora después: aviso demasiado viejo
 
 Solo el primero da `ok`. En producción guarda además el id del evento procesado: la pasarela puede reenviar el mismo aviso dentro de los cinco minutos.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Webhooks firmados», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Conciliación · Integración · 40 min
 
 #### Explicación

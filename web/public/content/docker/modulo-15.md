@@ -456,6 +456,9 @@ dk15-endurecer
 
 `proxy/nginx/default.conf`
 
+<details>
+<summary>Red de seguridad: ver código completo (54 líneas)</summary>
+
 ```nginx
 resolver 127.0.0.11 valid=5s;
 
@@ -512,6 +515,8 @@ server {
     }
 }
 ```
+
+</details>
 
 ```bash
 cd ~/labs/docker/aurora/proxy

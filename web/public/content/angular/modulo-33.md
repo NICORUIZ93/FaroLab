@@ -55,6 +55,9 @@ Angular 22.3 es el mismo del curso. **Expo** es la herramienta que crea, arranca
 1. Con el proyecto `mi-app` del tema 2 ya creado, entra con `cd mi-app` y ejecuta `npm ls @ng-native/components @angular/core expo react-native typescript --depth=0`. Debes ver: `@angular/core@22.3.2` y `@ng-native/components@0.33.0`, más las líneas de `expo` y `react-native`.
 2. Ejecuta `npm run web`. Debes ver: `This app targets iOS and Android: use npm start, npm run ios or npm run android.`: no hay navegador ni HTML, solo vistas nativas.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Qué es Angular Native», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** sale `(empty)` → estás fuera de la carpeta `mi-app`; entra con `cd mi-app`. Las versiones son otras → la plantilla cambió desde que se escribió el capítulo (está en alfa); los ejemplos pueden necesitar ajustes, así que anota las versiones que tienes.
 
 ### Tema 2: Crear el proyecto con @ng-native/template · Integración · 20 min
@@ -140,6 +143,9 @@ View
 #### Comprueba que funciona
 
 1. Ejecuta `npx create-expo-app@latest mi-app --template @ng-native/template`. Debes ver: `Creating mi-app using the @ng-native/template template.` y, al final, `✅ Your project is ready!`
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Crear el proyecto con @ng-native/template», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la instalación se detiene por espacio → necesita cerca de 826 MB libres para `node_modules`. `npm test` dice que no encuentra `vitest` → la instalación no terminó; corre `npm install` dentro de `mi-app`. Corriste `npm run web` → esta plantilla no tiene versión web; usa `npm test`.
 
@@ -250,6 +256,9 @@ View
 #### Comprueba que funciona
 
 1. Guarda `src/app/tres.test.ts` y ejecuta `npx vitest run --project node --silent=false src/app/tres.test.ts`. Debes ver: `RawText "Pedidos: 3"` y `Test Files  1 passed (1)`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Componentes nativos: view, text y pressable», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el árbol no cambia → `app.ts` no se guardó, o estás corriendo la prueba en otra carpeta. Sale «Pedidos: 0» en el paso 1 → falta `(press)="count.set(count() + 1)"` en el `<pressable>`, o escribiste `(click)` (es el error del tema 8).
 
@@ -377,6 +386,9 @@ View
 
 1. Guarda `app.ts` y `escribir.test.ts` del ejemplo 1 y ejecuta `npx vitest run --project node --silent=false src/app/escribir.test.ts`. Debes ver: `TextInput placeholder="Tu nombre" value="Ana"` y `RawText "Hola, Ana"`.
 2. Guarda el `app.ts` del ejemplo 2 y repite. Debes ver: además, `RawText "Cambios: 3"`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Eventos nativos: (press) y (changeText)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la prueba falla porque no encuentra el placeholder → en el `<text-input>` debe decir exactamente `placeholder="Tu nombre"`. Sale «Hola, » sin nombre → el signal no se llama igual en `[(value)]="nombre"` y en `{{ nombre() }}`; deben ser el mismo.
 
@@ -523,6 +535,9 @@ $ npm run typecheck
 #### Comprueba que funciona
 
 1. Guarda el `app.ts` y el `color.test.ts` del ejemplo 1 y ejecuta `npx vitest run --project node --silent=false src/app/color.test.ts`. Debes ver: `backgroundColor: 'rgb(138, 75, 8)'`, `paddingTop: 14` y `Tests  1 passed (1)`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Estilos con CSS», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la prueba falla con otro color → todavía tienes `#3b6ef5` (azul) en `.button`; cambia ese valor por `#8a4b08`. El cambio de colores del modo oscuro no se ve en la prueba → es normal: eso solo se comprueba en el simulador.
 
@@ -770,6 +785,9 @@ El botón no tiene `accessibilityLabel`, así que su nombre es su texto: «Pedid
 
 1. Con el `app.ts` del tema 3, ejecuta `npm test` sin cambiar `app.test.ts`. Debes ver: `Error: Unable to find a node with role "button" and name "Tapped 0 times".` y, en el árbol, `RawText "Pedidos: 0"`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Pruebas con @ng-native/testing», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `npm test` corre más de un archivo → las pruebas de los temas anteriores (`ver.test.ts`, `tres.test.ts`…) siguen en `src/app`; fíjate en la línea de `app.test.ts` o bórralas. En el paso 1 la prueba pasa → `app.ts` sigue siendo el de la plantilla («Tapped 0 times»); guarda el del tema 3.
 
 ### Tema 8: El error más común · Integración · 10 min
@@ -876,6 +894,9 @@ Este es peor: la prueba pasa y `npm run typecheck` no da error. Solo los dos avi
 
 1. Cambia `<view>` por `<View>` como en el ejemplo 1, crea otra vez `src/app/ver.test.ts` (tema 2, ejemplo 3; lo borraste en el tema 7) y ejecuta `npx vitest run --project node src/app/ver.test.ts`. Debes ver: `element <View> is capitalized; element names in a template are lowercase, such as <view>.`; con `npm run typecheck`, `error NG8001: 'View' is not a known element`.
 2. Vuelve a escribir `<view>` y `</view>` en minúscula y repite. Debes ver: `Test Files  1 passed (1)` y el árbol con `RawText "Pedidos: 0"`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el ejemplo 2 no salen los avisos `[angular-native]` → te faltó `--silent=false`, que deja ver lo que se imprime. Sigue el error del paso 1 → quedó una `</View>` de cierre en mayúscula.
 

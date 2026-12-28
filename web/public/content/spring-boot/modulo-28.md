@@ -94,6 +94,9 @@ El número de `bytes` depende de tu imagen.
 1. Ejecuta el primer `curl`. Debes ver: un JSON con `nombreOriginal`, `tipo` y `bytes`.
 2. Ejecuta los otros dos. Debes ver: `415` (no mandaste un formulario) y `401` (no mandaste usuario).
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Recibir el archivo con `MultipartFile`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `401` en el primero → falta `-u operador:operador123`. `404` → la clase no está dentro del paquete `co.reparto.api.imagen`. `curl: (26)` → el archivo `comprobante.png` no está en la carpeta donde ejecutas el comando.
 
 ### Tema 2: Validar y guardar con un nombre seguro · Experto · 40 min
@@ -254,6 +257,9 @@ $ ls uploads
 
 Si usas Git, agrega la línea `uploads/` a `.gitignore` para no subir las fotos al repositorio.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Validar y guardar con un nombre seguro», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `500` al subir el texto → falta `SubidaErrores.java`. La aplicación no arranca con `No qualifying bean` → a `AlmacenImagenes` le falta `@Service`.
 
 ### Tema 3: Servir la imagen y enlazarla al pedido · Experto · 35 min
@@ -307,6 +313,9 @@ public class ImagenesWebConfig implements WebMvcConfigurer {
 El controlador completo, con dos endpoints nuevos para el comprobante de un pedido:
 
 `src/main/java/co/reparto/api/imagen/ImagenController.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (61 líneas)</summary>
 
 ```java
 package co.reparto.api.imagen;
@@ -372,6 +381,8 @@ public class ImagenController {
 }
 ```
 
+</details>
+
 Crea un pedido, súbele el comprobante y ábrelo. Si tu pedido sale con otro `id`, usa ese número en vez de `1`.
 
 ```salida
@@ -407,6 +418,9 @@ sb28-varios
 El controlador completo, con el endpoint `/imagenes/lote`:
 
 `src/main/java/co/reparto/api/imagen/ImagenController.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (72 líneas)</summary>
 
 ```java
 package co.reparto.api.imagen;
@@ -483,6 +497,8 @@ public class ImagenController {
 }
 ```
 
+</details>
+
 Crea una segunda foto con `cp comprobante.png paquete.png` y sube las dos:
 
 ```salida
@@ -495,6 +511,9 @@ $ curl -s -u operador:operador123 -F 'archivos=@comprobante.png' -F 'archivos=@p
 1. Sube las dos imágenes. Debes ver: un arreglo con dos URL distintas.
 
 El límite `max-request-size` se aplica a la suma de todas las fotos de una petición, no a cada una.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Subir varios archivos a la vez», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** llega una sola URL → las dos opciones `-F` deben llamarse `archivos`, en plural.
 
@@ -564,6 +583,9 @@ $ curl -s -w ' %{http_code}' -u operador:operador123 -F 'archivo=@grande.png' lo
 1. Sube `grande.png`. Debes ver: el mensaje en español y `413`.
 2. Sube `comprobante.png`. Debes ver: que sigue funcionando.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Límites de tamaño y errores claros», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** sigue el mensaje en inglés → no reiniciaste o falta `@Order`. `curl` muestra `Connection reset` → el servidor cortó la subida antes de responder; prueba con un archivo de 6 MB.
 
 ### Tema 6: Descargar con el nombre y tipo correctos · Experto · 25 min
@@ -583,6 +605,9 @@ sb28-descargar
 El controlador completo, con `/imagenes/descargar/{nombre}`:
 
 `src/main/java/co/reparto/api/imagen/ImagenController.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (96 líneas)</summary>
 
 ```java
 package co.reparto.api.imagen;
@@ -683,6 +708,8 @@ public class ImagenController {
 }
 ```
 
+</details>
+
 El primer comando toma el nombre de un archivo ya guardado y muestra las cabeceras. El segundo pide uno que no existe:
 
 ```salida
@@ -699,6 +726,9 @@ $ curl -s -u operador:operador123 -o /dev/null -w '%{http_code}' localhost:8080/
 
 1. Ejecuta los dos comandos. Debes ver: `200` con las dos cabeceras y luego `404`.
 2. Cambia `inline()` por `attachment()`, reinicia y repite. Debes ver: `Content-Disposition: attachment`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Descargar con el nombre y tipo correctos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `N` queda vacía → ejecuta el comando desde la carpeta `reparto-api`, donde está `uploads`.
 

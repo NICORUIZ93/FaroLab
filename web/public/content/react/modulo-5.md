@@ -170,6 +170,9 @@ inicio: {"carrito":{"items":[]}}
 1. Ejecuta el ejemplo.
 2. Di qué datos de tu aplicación son globales y cuáles de un solo componente.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El store y los slices», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la clave `carrito` del estado viene de `reducer: { carrito: ... }`.
 
 ### Tema 2: Acciones y reducers · Integración · 45 min
@@ -230,6 +233,9 @@ vaciado: 0
 
 1. Ejecuta el ejemplo: mutar fuera del reducer lanza `TypeError`, porque el estado está congelado.
 2. Añade una acción `quitado(id)` con `filter`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Acciones y reducers», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** cada prueba usa `crearStore()` para empezar limpia.
 

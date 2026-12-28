@@ -290,6 +290,9 @@ km08-postgres
 
 `estado/postgres.yaml`
 
+<details>
+<summary>Red de seguridad: ver código completo (67 líneas)</summary>
+
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -359,6 +362,8 @@ spec:
           requests:
             storage: 1Gi
 ```
+
+</details>
 
 ```bash
 cd ~/labs/kubernetes/aurora/estado

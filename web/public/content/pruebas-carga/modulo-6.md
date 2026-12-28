@@ -33,6 +33,9 @@ cd ~/labs/carga-recursos
 
 Guarda esto como `Recursos.java`. Es la aplicación y también un banco de mentira:
 
+<details>
+<summary>Red de seguridad: ver código completo (131 líneas)</summary>
+
 ```java
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -167,6 +170,8 @@ public class Recursos {
 }
 ```
 
+</details>
+
 Guarda esto como `compose.yaml`. La aplicación recibe **un** procesador y 128 MB de memoria para Java:
 
 ```yaml
@@ -294,6 +299,9 @@ El doble de procesador dio el doble. No repetir el cálculo dio **más de cien v
 
 `docker stats` marca cerca del 100 % y con 2 procesadores las respuestas por segundo suben casi al doble.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El procesador al máximo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si tu computador solo tiene un procesador libre, `CPUS=2` no mejorará. Guardar un resultado solo sirve si puede repetirse; si cambia, hay que decidir cada cuánto se renueva.
 
 ### Tema 2: Encontrar el código culpable · Integración · 25 min
@@ -345,6 +353,9 @@ El 97 % de las muestras cayó en `esPrimo`. Ahí se optimiza; tocar cualquier ot
 #### Comprueba que funciona
 
 `esPrimo` aparece en la primera fila con la gran mayoría de las muestras.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Encontrar el código culpable», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `No events found` significa que grabaste sin carga o que aún no había terminado. Repite con la prueba de 30 segundos en marcha.
 
@@ -418,6 +429,9 @@ Guarda solo los 200 elementos más recientes, así que la memoria no pasa de uno
 
 Con `fuga` la aplicación termina con `Exited (3)` y con `limitado` aguanta decenas de miles de peticiones sin errores.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La memoria que no se libera», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si la aplicación no muere, revisa que el comando lleve `-Xmx128m`. Para volver a encenderla: `docker compose up -d --wait app`.
 
 ### Tema 4: Un servicio externo lento · Integración · 25 min
@@ -470,6 +484,9 @@ Mirar productos pasó de 5 milisegundos a **3 segundos**, y esa petición ni siq
 #### Comprueba que funciona
 
 Las dos líneas quedan en rojo después de subir la demora.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Un servicio externo lento», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** comprueba la demora repitiendo el `curl`. Si la primera prueba ya sale en rojo, puede quedar la demora anterior: ponla en `ms=100`.
 

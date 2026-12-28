@@ -104,6 +104,7 @@ No hubo excepción ni error en ningún log. Jackson no encontró `direccion`, de
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Expand: publicar los dos nombres · Experto · 20 min
 
 #### Explicación
@@ -164,6 +165,7 @@ El orden no es el de creación: el tópico tiene 3 particiones y Kafka solo gara
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Expand: publicar los dos nombres», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Migrate y Contract: retirar el nombre viejo · Experto · 30 min
 
 #### Explicación
@@ -264,6 +266,7 @@ El evento de Ana es anterior a Expand. Deshaz este cambio: el respaldo se queda.
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Migrate y Contract: retirar el nombre viejo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 4: Un mensaje ilegible y el tópico de errores · Experto · 30 min
 
 #### Explicación
@@ -394,6 +397,7 @@ Junto al mensaje viajan cabeceras con el motivo, el tópico, la partición y la 
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Un mensaje ilegible y el tópico de errores», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 5: Recuperar lo que falló por un error tuyo · Experto · 30 min
 
 #### Explicación
@@ -530,6 +534,7 @@ INFO Aviso a Rosa Díaz: recibimos tu pedido 6 para Cll 9
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Recuperar lo que falló por un error tuyo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 6: El error más común: reprocesar antes de arreglar · Experto · 30 min
 
 #### Explicación

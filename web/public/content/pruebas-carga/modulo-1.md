@@ -88,6 +88,9 @@ http_reqs......................: 3739   236.025633/s
 
 La mediana debe rondar los 20 ms, el `p(99)` un segundo, y ese umbral debe salir con `✗`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Qué dice cada número», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si todas las respuestas son errores, la tienda no tiene `/mixto`. Revisa que pegaste las líneas antes de `s.start();` y repite el primer comando, que vuelve a arrancarla. Si no arranca, `docker compose logs tienda` dice en qué línea está el error de escritura.
 
 ---
@@ -127,6 +130,9 @@ Coincide con los 40,56 ms medidos. La diferencia es el tiempo que tarda la petic
 #### Comprueba que funciona
 
 Cambia `% 50` por `% 10` en `Tienda.java`, vuelve a crear la tienda y repite la prueba. Ahora los lentos son 10 de cada 100 y el `p(95)` debe saltar a un segundo. Al terminar, deja otra vez `% 50`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Por qué el promedio engaña», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el cambio no se aplica hasta ejecutar `docker compose up -d --force-recreate --wait tienda`.
 
@@ -168,6 +174,9 @@ Sin pausa, un solo usuario ya lanzaba miles por segundo en el capítulo 0. Olvid
 #### Comprueba que funciona
 
 Con 50 usuarios y 1 segundo de pausa deben salir cerca de 50 pedidos por segundo.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Usuarios, pausas y pedidos por segundo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si salen miles, faltó `-e PAUSA=1`. Todas las opciones `-e` van antes de la palabra `k6`.
 
@@ -229,6 +238,9 @@ Con esto puedes responder en serio: la tienda atiende 40 reportes por segundo. S
 #### Comprueba que funciona
 
 Los pedidos por segundo deben subir hasta cerca de 40 y quedarse ahí, mientras el tiempo sigue creciendo.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El punto en que ya no rinde más», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si siguen subiendo, quedó `CUPOS` en 50 desde el capítulo anterior. Ejecuta `unset CUPOS` y vuelve a crear la tienda.
 

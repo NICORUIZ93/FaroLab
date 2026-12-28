@@ -186,6 +186,9 @@ creado por upsert: 1
 1. Ejecuta el ejemplo.
 2. Ejecútalo otra vez: el total vuelve a subir 500 y `creado por upsert` pasa a `0`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Actualizar», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** ejecuta `crear.js` para volver al punto de partida.
 
 ### Tema 3: Borrar con cuidado · Fundamentos · 20 min
@@ -241,6 +244,9 @@ apagado
 
 1. Ejecuta los ejemplos en orden.
 2. Escribe el filtro que borraría solo los pedidos de Ana con total menor que 50000, y cuéntalos antes: `{ cliente: "Ana", total: { $lt: 50000 } }`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Borrar con cuidado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `quedan` es otro número, repite desde `crear.js`.
 

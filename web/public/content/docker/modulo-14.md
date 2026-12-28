@@ -197,6 +197,9 @@ dk14-publicar
 
 `ci/.github/workflows/publicar.yml`
 
+<details>
+<summary>Red de seguridad: ver código completo (48 líneas)</summary>
+
 ```yaml
 name: publicar
 
@@ -247,6 +250,8 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 ```
+
+</details>
 
 ```bash
 cd ~/labs/docker/aurora/ci
@@ -387,6 +392,9 @@ La API sigue funcionando y la puerta se abre: cero vulnerabilidades corregibles.
 
 `ci/.github/workflows/publicar.yml`
 
+<details>
+<summary>Red de seguridad: ver código completo (54 líneas)</summary>
+
 ```yaml
 name: publicar
 
@@ -444,6 +452,8 @@ jobs:
           cache-to: type=gha,mode=max
 ```
 
+</details>
+
 ```bash
 docker run --rm -v "$PWD":/repo -w /repo rhysd/actionlint:1.7.12 -color=false; echo "actionlint: código $?"
 ```
@@ -488,6 +498,9 @@ dk14-release
 **Ejemplo 1 · El flujo de versiones**
 
 `ci/.github/workflows/version.yml`
+
+<details>
+<summary>Red de seguridad: ver código completo (57 líneas)</summary>
 
 ```yaml
 name: version
@@ -548,6 +561,8 @@ jobs:
       - name: Resumen
         run: echo "Publicada la versión ${{ github.ref_name }}" >> "$GITHUB_STEP_SUMMARY"
 ```
+
+</details>
 
 ```bash
 cd ~/labs/docker/aurora/ci

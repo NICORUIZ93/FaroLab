@@ -192,6 +192,9 @@ sqlite3 -box aurora.db < orden.sql
 1. Ejecuta el ejemplo: la página 2 y la consulta sin `OFFSET` devuelven lo mismo; la segunda no tiene que leer las filas saltadas.
 2. Escribe la página 3 de dos formas.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Ordenar y paginar», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si hay precios repetidos, la condición debe incluir también el `id`.
 
 ### Tema 3: DISTINCT y el orden lógico de ejecución · Aplicación · 35 min
@@ -252,6 +255,9 @@ sqlite3 -box aurora.db < distintos.sql
 
 1. Ejecuta el ejemplo.
 2. Di por qué `ORDER BY precio` funciona: se evalúa después de `SELECT`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «DISTINCT y el orden lógico de ejecución», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `DISTINCT` compara la fila completa que pides, no solo la primera columna.
 

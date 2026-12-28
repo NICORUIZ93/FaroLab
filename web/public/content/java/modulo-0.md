@@ -84,6 +84,7 @@ Hola, bienvenido a Tienda Aurora
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Qué es un programa y tu primer saludo en pantalla», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Variables: guardar textos y números en cajas con etiqueta · Fundamentos · 40 min
 
 #### Explicación
@@ -134,6 +135,7 @@ Total: 4470 centavos | Envío gratis: true
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Variables: guardar textos y números en cajas con etiqueta», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Centavos exactos, textos limpios y leer datos desde teclado · Fundamentos · 45 min
 
 #### Explicación
@@ -185,6 +187,7 @@ Texto limpio: [CAFÉ] | ¿Igual a CAFÉ?: true
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Centavos exactos, textos limpios y leer datos desde teclado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 4: Decisiones claras con if/else y switch expresión · Fundamentos · 45 min
 
 #### Explicación
@@ -247,6 +250,7 @@ Zona: SUR | Envío: 500 | Total: 4700
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Decisiones claras con if/else y switch expresión», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 5: Bucles (for, while, for-each) y métodos reutilizables · Fundamentos · 50 min
 
 #### Explicación
@@ -313,6 +317,7 @@ Total con 10% dto: $44.82
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Bucles (for, while, for-each) y métodos reutilizables», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 6: Arreglos (arrays): índices, recorrido seguro y copias defensivas · Fundamentos · 45 min
 
 #### Explicación

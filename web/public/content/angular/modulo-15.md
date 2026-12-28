@@ -121,6 +121,9 @@ Después de tocar «Agregar pan de bono» dos veces:
 
 1. Cambia `carrito.ts`, crea `catalogo.ts` y cambia `app.ts` y `app.html` como en el ejemplo 2. Con `npm start` encendido, abre `http://localhost:4200` y toca «Agregar pan de bono» dos veces. Debes ver: «En el carrito: 2».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@Service() y ng generate service», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `ng g s` responde que el archivo ya existe → ya lo habías creado: abre el `carrito.ts` que tienes. Los archivos quedaron en otra carpeta → ejecutaste el comando fuera del proyecto; muévete con `cd` a la carpeta que tiene `angular.json` y repite.
 
 ### Tema 2: @Injectable({ providedIn: 'root' }) · Fundamentos · 10 min
@@ -397,6 +400,9 @@ El componente no escribe en `cliente`: le pide al servicio con `identificar('Ana
 #### Comprueba que funciona
 
 1. Para comprobar que `items` es de solo lectura, provoca el error del tema 7: escribe `carrito.items.set([])` en un botón y ejecuta `ng build`. Debes ver: `TS2339: Property 'set' does not exist on type 'Signal<Item[]>'`. Borra ese botón.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Estado privado con asReadonly()», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la terminal dice que `_items` es privado → en la plantilla escribiste `carrito._items()`: afuera se lee `carrito.items()`, sin guion bajo. El botón no hace nada → el objeto del `(click)` necesita `nombre` y `precio`, con esos nombres exactos.
 
@@ -734,6 +740,9 @@ Después de tocar «Agregar pan de bono» dos veces, «Agregar almojábana» una
 1. Cambia `carrito.ts` y `catalogo.ts` por los del ejemplo 1. Agrega dos panes de bono y una almojábana. Debes ver: «Cantidad: 3» y «Total: 7200».
 2. Cambia `catalogo.ts` por el del ejemplo 2, agrega dos panes de bono y una almojábana, y toca «Quitar pan de bono». Debes ver: «Cantidad: 1» y «Total: 2200».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Métodos que cambian el estado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** «Quitar pan de bono» no quita nada → el nombre que recibe `quitar()` debe ser idéntico al del producto: `'Pan de bono'`, con la misma mayúscula y los mismos espacios. «Vaciar» no hace nada → el servicio debe tener el método `vaciar()` con `this._items.set([])`.
 
 ### Tema 6: Guardar en localStorage con effect() · Aplicación · 20 min
@@ -858,6 +867,9 @@ El carrito sobrevivió. `?? '[]'` significa «si no hay nada guardado, una lista
 
 1. Recarga la página. Debes ver: «Cantidad: 0» y «Total: 0»: el carrito no se leyó al empezar.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Guardar en localStorage con effect()», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** en Local Storage no aparece nada → elige en la lista de la izquierda la dirección `http://localhost:4200`. En el ejemplo 2 aparece un número mayor → quedaron productos guardados de antes: toca «Vaciar», recarga y repite.
 
 ### Tema 7: El error más común: cambiar el estado desde afuera · Aplicación · 10 min
@@ -942,6 +954,9 @@ Regla para decidir dónde va cada dato: en el servicio, lo que varios componente
 #### Comprueba que funciona
 
 1. Con `npm start`, agrega dos panes de bono y toca «Vaciar». Debes ver: «Cantidad: 0» y «Total: 0».
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: cambiar el estado desde afuera», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `ng build` compila sin error en el ejemplo 1 → tu `carrito.ts` no usa `asReadonly()` y `items` todavía es un signal que se puede cambiar: usa el del ejemplo 2 del tema 6. La terminal dice que no encuentra el proyecto → ejecuta el comando en la carpeta que tiene `angular.json`.
 

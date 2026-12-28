@@ -56,6 +56,9 @@ La API usa **`pg`**, la librería estándar de PostgreSQL para Node. `pg` lee la
 
 `tienda/api/server.mjs`
 
+<details>
+<summary>Red de seguridad: ver código completo (48 líneas)</summary>
+
 ```js
 // API de la Tienda Aurora con PostgreSQL: los datos viven en la base, no en el código
 import http from 'node:http';
@@ -106,6 +109,8 @@ process.on('SIGTERM', () => {
   server.close(() => pool.end().then(() => process.exit(0)));
 });
 ```
+
+</details>
 
 `tienda/api/Dockerfile`
 

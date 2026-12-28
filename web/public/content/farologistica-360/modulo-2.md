@@ -503,6 +503,7 @@ BUILD SUCCESSFUL in 13s
 
 1. Si cambias el puerto de PostgreSQL local (`5433` en Compose para no chocar con instalaciones previas en `5432`), mantén el mismo puerto en `application.yml`.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Límites de servicio y persistencia», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Inicio de sesión con OIDC · Aplicación · 45 min
 
 #### Explicación
@@ -815,6 +816,7 @@ curl -fsS http://localhost:8180/realms/reparto/.well-known/openid-configuration 
 1. Observa en `PedidosSecurityConfig` la anotación `@ConditionalOnWebApplication(SERVLET)`: así el futuro `evidence-worker` (que corre sin servidor web) reutiliza el mismo JAR sin intentar crear filtros HTTP.
 2. Si Keycloak dentro de Docker emite tokens con `iss = http://localhost:8180/realms/reparto`, los contenedores deben validar `REPARTO_JWT_ISSUER_URI=http://localhost:8180/realms/reparto` mientras descargan llaves desde `REPARTO_JWK_SET_URI=http://keycloak:8080/...`.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Inicio de sesión con OIDC», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Autorización por recurso y comunicación segura · Aplicación · 50 min
 
 #### Explicación

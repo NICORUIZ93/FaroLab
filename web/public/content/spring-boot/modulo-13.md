@@ -112,6 +112,9 @@ Spring Boot arranca, crea la base H2 en memoria y el lanzador de jobs (`JobLaunc
 
 1. Guarda el proyecto del capítulo 12 en otra carpeta, genera el nuevo con el `curl` del Ejemplo 1 y lista sus archivos. Debes ver: `./build.gradle.kts` y `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la aplicación se queda corriendo con `Tomcat started on port 8080` → estás en la carpeta del proyecto web del capítulo 12; entra a la carpeta nueva. `build.gradle.kts` no menciona `batch` → faltó `batch-jdbc` en las dependencias del `curl`; genera otra vez.
 
 ### Tema 2: Job y Step · Fundamentos · 15 min
@@ -258,6 +261,9 @@ BUILD SUCCESSFUL in 4s
 1. Guarda `ImportarPedidosConfig.java` en la carpeta `lote` y ejecuta `./gradlew bootRun`. Debes ver: `Executing step: [saludar]`, `Hola desde el step saludar` y `status: [COMPLETED]`.
 2. Agrega el step `despedir` con `next` y ejecuta otra vez. Debes ver: `Hola desde el step saludar` antes de `Chao desde el step despedir`, y al final `status: [COMPLETED]`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Job y Step», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** sigue saliendo `Running default command line with: []` y nada más → la clase no tiene `@Configuration` o el `Job` no tiene `@Bean`. No sale `despedir` → el job todavía usa solo `.start(saludar)`; encadena con `.next(despedir)`.
 
 ### Tema 3: Procesamiento por chunks (chunk-oriented processing) · Aplicación · 15 min
@@ -352,6 +358,9 @@ Ahora son dos chunks: uno de 3 y otro de 2. El tamaño decide cuántos elementos
 1. Reemplaza la clase por la del Ejemplo 1 y ejecuta `./gradlew bootRun`. Debes ver: `Escribiendo chunk: [Ana, Luis]`, `Escribiendo chunk: [Marta, Pedro]` y `Escribiendo chunk: [Sofía]`.
 2. Cambia `chunk(2)` por `chunk(3)` y ejecuta otra vez. Debes ver: `Escribiendo chunk: [Ana, Luis, Marta]` y `Escribiendo chunk: [Pedro, Sofía]`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Procesamiento por chunks (chunk-oriented processing)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** cada nombre sale en su propia línea → el escritor imprime elemento por elemento; imprime el `Chunk` completo como en el ejemplo. Sale el mismo resultado con `chunk(3)` → no guardaste el archivo antes de ejecutar.
 
 ### Tema 4: ItemReader: leer un CSV con FlatFileItemReader · Aplicación · 20 min
@@ -396,6 +405,9 @@ public record PedidoCsv(Long id, String cliente, String direccion, int pesoKg) {
 ```
 
 `src/main/java/co/reparto/api/lote/ImportarPedidosConfig.java` <!-- sb13-371 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (50 líneas)</summary>
 
 ```java
 package co.reparto.api.lote;
@@ -450,6 +462,8 @@ class ImportarPedidosConfig {
 }
 ```
 
+</details>
+
 ```salida
 $ ./gradlew bootRun
 2026-12-08T22:47:58.915-05:00  INFO 3369 --- [reparto-api] [           main] o.s.batch.core.step.AbstractStep         : Executing step: [cargarPedidos]
@@ -469,6 +483,9 @@ BUILD SUCCESSFUL in 3s
 El archivo cambia cada noche, así que su ruta debe llegar al ejecutar el job. Un **parámetro del job** (job parameter) se pasa en la línea de comandos como `nombre=valor`, y `@StepScope` crea el lector en el momento en que corre el step, cuando ya existe ese valor.
 
 `src/main/java/co/reparto/api/lote/ImportarPedidosConfig.java` <!-- sb13-441 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (53 líneas)</summary>
 
 ```java
 package co.reparto.api.lote;
@@ -526,6 +543,8 @@ class ImportarPedidosConfig {
 }
 ```
 
+</details>
+
 ```salida
 $ ./gradlew bootRun --args='archivo=data/pedidos.csv'
 2026-12-08T22:48:08.943-05:00  INFO 3585 --- [reparto-api] [           main] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=importarPedidos]] launched with the following parameters: [{JobParameter{name='archivo', value=data/pedidos.csv, type=class java.lang.String, identifying=true}}]
@@ -542,6 +561,9 @@ La línea `launched with the following parameters` muestra el parámetro `archiv
 #### Comprueba que funciona
 
 1. Guarda `data/pedidos.csv` en la raíz del proyecto, el record `PedidoCsv` y el lector, y ejecuta `./gradlew bootRun`. Debes ver: cinco líneas `Leído: PedidoCsv[…]`, desde `id=1, cliente=Ana Gómez` hasta `id=5, cliente=Sofía Lara`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ItemReader: leer un CSV con FlatFileItemReader», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** falla al convertir la línea 1 (`id,cliente,direccion,pesoKg`) → falta `linesToSkip(1)` y se está leyendo el encabezado como si fuera un pedido. Falla porque no encuentra el archivo → `data` quedó dentro de `src`; muévela junto a `build.gradle.kts`.
 
@@ -592,6 +614,9 @@ class CalcularTarifa implements ItemProcessor<PedidoCsv, Pedido> {
 ```
 
 `src/main/java/co/reparto/api/lote/ImportarPedidosConfig.java` <!-- sb13-557 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (54 líneas)</summary>
 
 ```java
 package co.reparto.api.lote;
@@ -650,6 +675,8 @@ class ImportarPedidosConfig {
 }
 ```
 
+</details>
+
 ```salida
 $ ./gradlew bootRun --args='archivo=data/pedidos.csv'
 Procesado: Pedido[id=1, cliente=Ana Gómez, direccion=Calle 80 # 15-20, pesoKg=2, tarifa=9000]
@@ -705,6 +732,9 @@ El pedido 3 no llega al escritor. Fíjate en el orden: Spring Batch primero lee 
 1. Guarda `Pedido`, `CalcularTarifa` y conecta `.processor(...)`. Ejecuta con `archivo=data/pedidos.csv`. Debes ver: `Procesado: Pedido[id=1, cliente=Ana Gómez, direccion=Calle 80 # 15-20, pesoKg=2, tarifa=9000]` y `tarifa=107000` para Marta Ríos.
 2. Cambia el procesador para descartar más de 50 kg y ejecuta otra vez. Debes ver: `Descartado: Marta Ríos (51 kg)` y cuatro líneas `Procesado`, sin el `id=3`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ItemProcessor: calcular la tarifa y filtrar», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la tarifa de Ana no es `9000` → revisa la fórmula: 5000 + 2000 × kilos. No compila `.processor(...)` → el chunk sigue declarado como `<PedidoCsv, PedidoCsv>`; cámbialo a `<PedidoCsv, Pedido>`.
 
 ### Tema 6: ItemWriter: guardar en la base de datos con JdbcBatchItemWriter · Aplicación · 20 min
@@ -742,6 +772,9 @@ create table if not exists pedido (
 ```
 
 `src/main/java/co/reparto/api/lote/ImportarPedidosConfig.java` <!-- sb13-697 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (84 líneas)</summary>
 
 ```java
 package co.reparto.api.lote;
@@ -830,6 +863,8 @@ class ImportarPedidosConfig {
 }
 ```
 
+</details>
+
 ```salida
 $ ./gradlew bootRun --args='archivo=data/pedidos.csv'
 2026-12-08T22:48:52.017-05:00  INFO 4353 --- [reparto-api] [           main] o.s.batch.core.step.AbstractStep         : Executing step: [cargarPedidos]
@@ -849,6 +884,9 @@ BUILD SUCCESSFUL in 3s
 Agrega al tasklet de `listarPedidos` una consulta a la tabla `batch_step_execution`, donde Spring Batch guarda los contadores de cada step:
 
 `src/main/java/co/reparto/api/lote/ImportarPedidosConfig.java` <!-- sb13-801 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (91 líneas)</summary>
 
 ```java
 package co.reparto.api.lote;
@@ -943,6 +981,8 @@ class ImportarPedidosConfig {
     }
 }
 ```
+
+</details>
 
 ```salida
 $ ./gradlew bootRun --args='archivo=data/pedidos.csv'
@@ -1039,6 +1079,9 @@ La primera ejecución leyó 3 y escribió 2; la segunda (el reinicio) leyó solo
 
 1. Cambia `application.properties` como en el Ejemplo 1, guarda `data/pedidos-dic.csv` con `uno` en el pedido 4 y ejecuta con `archivo=data/pedidos-dic.csv`. Debes ver: `Parsing error at line: 5`, `Rolling back chunk transaction` y `status: [FAILED]`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Reiniciar un job fallido», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el reinicio vuelve a leer las 5 líneas y falla con llave duplicada → la base sigue en memoria; revisa `spring.datasource.url=jdbc:h2:file:./data/reparto`. El reinicio se trata como un job nuevo → escribiste distinto el parámetro (`archivo=data/pedidos-dic.csv` debe ser idéntico).
 
 ### Tema 8: El error más común: el job ya se completó con esos parámetros · Integración · 10 min
@@ -1104,6 +1147,9 @@ Otro valor de `archivo` es otra instancia del job: corre normal y agrega los ped
 Si necesitas reprocesar `pedidos-dic.csv`, agrega un parámetro más, como `fecha`. Pero con `insert` eso falla, porque los pedidos ya existen (se probó: `DuplicateKeyException ... Unique index or primary key violation`). Cambia el escritor a `merge ... key (id)` de H2, que inserta o actualiza:
 
 `src/main/java/co/reparto/api/lote/ImportarPedidosConfig.java` <!-- sb13-1043 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (91 líneas)</summary>
 
 ```java
 package co.reparto.api.lote;
@@ -1199,6 +1245,8 @@ class ImportarPedidosConfig {
 }
 ```
 
+</details>
+
 ```salida
 $ ./gradlew bootRun --args='archivo=data/pedidos-dic.csv fecha=2026-12-09'
 2026-12-08T22:50:51.389-05:00  INFO 7856 --- [reparto-api] [           main] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=importarPedidos]] launched with the following parameters: [{JobParameter{name='fecha', value=2026-12-09, type=class java.lang.String, identifying=true},JobParameter{name='archivo', value=data/pedidos-dic.csv, type=class java.lang.String, identifying=true}}]
@@ -1224,6 +1272,9 @@ La nueva instancia leyó las 5 líneas otra vez y la tabla sigue con 6 pedidos, 
 1. Ejecuta por tercera vez `./gradlew bootRun --args='archivo=data/pedidos-dic.csv'`. Debes ver: `JobInstanceAlreadyCompleteException: A job instance already exists and is complete` y `BUILD FAILED`.
 2. Guarda `data/pedidos-dic-2.csv` y ejecuta con `archivo=data/pedidos-dic-2.csv`. Debes ver: `6 Jorge Díaz $13000` y `7 Lucía Mora $9000` en la lista.
 3. Cambia el escritor para que no duplique y ejecuta con `archivo=data/pedidos-dic.csv fecha=2026-12-09`. Debes ver: `cargarPedidos: leídos=5 filtrados=1 escritos=4 commits=2` y la lista con los mismos 6 pedidos, sin duplicados.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: el job ya se completó con esos parámetros», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** con `fecha` sale `DuplicateKeyException` → el escritor todavía usa `insert`; cámbialo por la versión del Ejemplo 3. El error del paso 1 no sale y el job corre → la base volvió a estar en memoria; revisa `application.properties` del tema 7.
 

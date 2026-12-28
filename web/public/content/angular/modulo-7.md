@@ -770,6 +770,9 @@ Angular no esperaba un `=` en la condición: un `=` es asignar (guardar un valor
 2. Agrega `; track pan` como en el ejemplo 2 y guarda. Debes ver: el error desaparece y la lista vuelve a mostrar los tres panes.
 3. Escribe `@if (stock() = 0)` como en el ejemplo 3 y ejecuta `ng build`. Debes ver: `NG5002: Parser Error: Unexpected token '='`. Cámbialo por `===` y la página muestra «Agotado».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el error sigue en el paso 2 → el `track` quedó fuera del paréntesis o sin punto y coma; debe ser `@for (pan of panes(); track pan)`. `ng build` falla por otra cosa → la terminal está fuera de `mi-primera-app`, o hay otro archivo sin guardar con un error del tema anterior.
 
 ## Autoevaluación del capítulo

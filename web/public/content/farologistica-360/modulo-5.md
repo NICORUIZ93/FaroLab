@@ -203,6 +203,7 @@ SQS DLQ: http://localhost:4566/000000000000/farologistica-procesamiento-evidenci
 
 1. Si olvidaste configurar `.pathStyleAccessEnabled(true)`, el SDK intentará conectar a `farologistica-evidencias.floci` y fallará la resolución DNS.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Carga autorizada de evidencia en S3», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Mensajes mínimos en SQS · Integración · 35 min
 
 #### Explicación
@@ -674,6 +675,7 @@ Mensaje SQS publicado: {"evidenciaId":1}
 1. Observa cómo `objectKey` se calcula determinísticamente con `sha256(actorId + "|" + idempotencyKey)`: incluso si la primera transacción fallara en PostgreSQL tras subir a S3, un reintento idempotente sobrescribe la misma clave S3 sin dejar archivos huérfanos.
 2. Si subes un archivo `.svg` disfrazado con `Content-Type: image/png`, `validarTipoReal()` lo rechaza con `415 Unsupported Media Type`.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Mensajes mínimos en SQS», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Worker idempotente, reintentos y cola de fallos · Integración · 45 min
 
 #### Explicación

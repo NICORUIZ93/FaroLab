@@ -58,6 +58,9 @@ Son ocho archivos, pero `config-server` ya no lo usa ningún servicio, así que 
 
 1. Ejecuta `./gradlew bootJar` y después `ls -1 */build/libs/*.jar`. Debes ver: un `.jar` por cada módulo.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si `ls` no encuentra archivos, no estás en la carpeta raíz `reparto-ms` o la compilación falló: lee el primer error. Si `./gradlew` dice `Permission denied`, ejecuta `chmod +x gradlew`.
 
 ### Tema 2: Una imagen por servicio: el Dockerfile por capas · Fundamentos · 20 min
@@ -164,6 +167,9 @@ Los tamaños no se suman: la base `eclipse-temurin:25-jre-alpine` se guarda una 
 1. Construye la imagen de `conductores-service`. Debes ver: `naming to docker.io/reparto/conductores-service:0.0.1 done`.
 2. Ejecuta el mismo `docker build` otra vez con `--progress=plain`. Debes ver: `CACHED` en los pasos `COPY`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Una imagen por servicio: el Dockerfile por capas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si falla el `COPY build/libs/*-SNAPSHOT.jar`, falta el `.jar`: ejecuta `./gradlew bootJar`. Si `docker build` no logra conectarse, Docker está apagado.
 
 ### Tema 3: Docker Compose con todo el sistema · Aplicación · 30 min
@@ -203,6 +209,9 @@ Si la corres a mano sigue igual que antes, porque sin la variable `ESCUCHA` usa 
 Pega esto al final de `compose.yaml`, dentro de `services`, con el mismo sangrado que `redis`. En `depends_on`, por ahora, solo va la lista de quién depende de quién.
 
 `compose.yaml (se agrega al final)`
+
+<details>
+<summary>Red de seguridad: ver código completo (81 líneas)</summary>
 
 ```yaml
   auth-service:
@@ -288,6 +297,8 @@ Pega esto al final de `compose.yaml`, dentro de `services`, con el mismo sangrad
       - './pasarela.py:/pasarela.py:ro'
 ```
 
+</details>
+
 ```salida
 $ docker compose up -d 2>&1 | grep Started
  Container reparto-ms-auth-service-1 Started 
@@ -359,6 +370,9 @@ El pedido cruzó el gateway, se cobró en la pasarela y los avisos llegaron por 
 
 1. Ejecuta `docker compose up -d` y, dos minutos después, la consulta a Eureka. Debes ver: `GATEWAY`, `CONDUCTORES-SERVICE` y `PEDIDOS-SERVICE`.
 2. Haz el flujo del ejemplo 3. Debes ver: `ENTREGADO` con código `200`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Docker Compose con todo el sistema», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si dice que un puerto está ocupado, quedó un servicio abierto en otra terminal. Si `token` muestra un error de Python o ves `000`, el sistema aún está arrancando: espera. Si el gateway responde `503`, el servicio todavía no aparece en Eureka. Si un contenedor dice `Exited`, mira `docker compose logs <servicio>`.
 
@@ -448,6 +462,9 @@ Buscó la base dentro de su propio contenedor y se cerró. Devuelve la línea.
 1. Ejecuta el `env` del ejemplo 1. Debes ver: siete variables.
 2. Repite el ejemplo 4. Debes ver: `Exited (1)` y `Connection to localhost:5434 refused`; al devolver la línea y repetir el `up`, el servicio queda `Up`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Variables de entorno por servicio», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si `exec` dice que el servicio no está corriendo, mira sus logs. Si una variable no aparece, quedó mal sangrada: va debajo de `environment:`, con dos espacios más.
 
 ### Tema 5: Healthchecks y depends_on · Aplicación · 25 min
@@ -484,6 +501,9 @@ $ curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/api/pedidos
 Este es el `compose.yaml` final. Suma los `healthcheck`, las condiciones y un contenedor `registrar-conector`, que corre una vez, registra el conector y termina. El gateway lo espera, así que la puerta no se abre antes de tiempo.
 
 `compose.yaml`
+
+<details>
+<summary>Red de seguridad: ver código completo (245 líneas)</summary>
 
 ```yaml
 services:
@@ -733,6 +753,8 @@ services:
         condition: service_healthy
 ```
 
+</details>
+
 ```salida
 $ docker compose down
 $ docker compose up -d --wait
@@ -781,6 +803,9 @@ $ pide localhost:8080/api/pedidos
 
 1. Ejecuta `docker compose down` y `docker compose up -d --wait`. Debes ver: que termina sin errores.
 2. Ejecuta `docker compose logs registrar-conector`. Debes ver: `conector: 201`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Healthchecks y depends_on», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `--wait` falla, el mensaje nombra el contenedor: mira sus logs. Si uno queda `unhealthy`, revisa que el puerto de su `healthcheck` sea el del servicio. Si tu computador es lento, sube `retries`.
 

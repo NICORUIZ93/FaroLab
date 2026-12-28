@@ -84,6 +84,9 @@ ocupado: no se solapa
 1. Ejecuta el ejemplo (tarda algo más de un minuto).
 2. Compara esas variables con las de tu terminal (`env`).
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Sintaxis cron y los 3 errores clásicos que hacen fallar tus cron jobs», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si el servicio `cron` no está activo, nada se ejecuta.
 
 ### Tema 2: systemd timers: la alternativa moderna y observable a cron · Experto · 40 min
@@ -152,6 +155,9 @@ backup: backups/aurora-20261226-093534.tar.gz
 
 1. Ejecuta el ejemplo.
 2. Activa de nuevo el timer y míralo con `systemctl list-timers`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «systemd timers: la alternativa moderna y observable a cron», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el timer activa la unidad que tiene su mismo nombre.
 

@@ -142,6 +142,9 @@ Flyway guarda una huella (*checksum*) de cada archivo aplicado. Si el archivo ca
 2. Edita `V1__`. Debes ver: `checksum mismatch`. Deshaz el cambio y debe arrancar.
 3. Borra la carpeta `datos` y arranca. Debes ver: que se aplican las tres migraciones desde cero.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Despliegues idempotentes: migrar dos veces no rompe nada», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** sigue el error de huella después de deshacer → el archivo no quedó igual que antes, quizá con un espacio de más. Como es una base de práctica, puedes borrar la carpeta `datos`.
 
 ## Autoevaluación del capítulo

@@ -79,6 +79,9 @@ En una máquina Fedora o Rocky con SELinux ejecuta: `getenforce`, `sestatus`, `l
 1. Ejecuta el ejemplo y busca `apparmor` o `selinux` en la lista.
 2. En una máquina virtual con Fedora, anota el modo que da `getenforce`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «SELinux: contextos de seguridad, getenforce/sestatus y modos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la lista depende del kernel de tu máquina.
 
 ### Tema 2: AppArmor: perfiles por ruta y ciclo complain -> enforce · Experto · 30 min
@@ -119,6 +122,9 @@ En una máquina virtual Ubuntu: `sudo apt install apparmor-utils`, `sudo aa-stat
 
 1. Ejecuta el ejemplo.
 2. En la máquina virtual, confirma con `aa-status` cuántos perfiles están en `enforce`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «AppArmor: perfiles por ruta y ciclo complain -> enforce», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** dentro de un contenedor AppArmor lo controla el equipo anfitrión.
 

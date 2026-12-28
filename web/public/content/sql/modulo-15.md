@@ -195,6 +195,9 @@ sqlite3 -box aurora.db < rfm.sql
 1. Ejecuta el ejemplo: hay 4 clientes, también los que no compraron.
 2. Cambia `LEFT JOIN` por `JOIN` y mira quién desaparece.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Retención y recurrencia: RFM simplificado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** este tema usa la vista `ventas_pagadas` del tema 1.
 
 ### Tema 3: Auditoría final: integridad, plan y entrega · Experto · 60 min
@@ -244,6 +247,9 @@ QUERY PLAN
 
 1. Ejecuta el ejemplo y compara los dos planes.
 2. Desde una carpeta nueva, sigue tu README: debes obtener las mismas cifras.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Auditoría final: integridad, plan y entrega», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `integrity_check` distinto de `ok` indica un archivo dañado: restaura el backup.
 

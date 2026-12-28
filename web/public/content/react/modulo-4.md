@@ -278,6 +278,9 @@ después: Ana 90, Luis 40
 1. Ejecuta el ejemplo.
 2. Para verlo en el navegador, deja `node api.mjs` en una terminal y `npm run dev` en otra, con `App` devolviendo `<Pedidos />`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Consumir la API con fetch», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si el puerto 4000 está ocupado, cambia el número en `api.mjs` y en `API`.
 
 ### Tema 3: Estados de carga y error · Experto · 50 min

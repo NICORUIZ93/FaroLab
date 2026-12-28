@@ -171,6 +171,9 @@ sqlite3 -box aurora.db < cte.sql
 1. Ejecuta el ejemplo.
 2. Ejecuta solo la primera CTE cambiando la consulta final por `SELECT * FROM por_pedido`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CTEs (WITH): pasos con nombre», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** las CTE se separan con coma y solo se escribe `WITH` una vez.
 
 ### Tema 3: CTEs recursivas: jerarquías y series · Experto · 50 min
@@ -240,6 +243,9 @@ sqlite3 -box aurora.db < recursiva.sql
 
 1. Ejecuta el ejemplo: abril aparece con 0.
 2. Añade una subcategoría de «Teclados» y comprueba que sale con nivel 3.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CTEs recursivas: jerarquías y series», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la palabra `RECURSIVE` va una vez, tras `WITH`.
 

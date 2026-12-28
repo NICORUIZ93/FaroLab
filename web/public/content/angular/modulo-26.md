@@ -184,6 +184,9 @@ Funciona porque los dos son hijos directos de `App`. Si el catálogo estuviera t
 1. Guarda los cuatro archivos del ejemplo 1, abre `localhost:4200` y toca «Pan de bono» dos veces. Debes ver: «Carrito: 0 productos» arriba y «En el catálogo: 2» abajo: dos carritos que no coinciden.
 2. Guarda los archivos del ejemplo 2 y toca «Pan de bono» dos veces. Debes ver: «Carrito: 2 productos».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El problema del estado compartido», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la página muestra solo el título → falta `Encabezado` o `Catalogo` en el `imports` de `app.ts`. En el paso 2 el encabezado sigue en 0 → en `app.html` falta `(agregar)="agregarAlCarrito($event)"` o el nombre del evento no coincide con el `output()` del catálogo.
 
 ### Tema 2: Un servicio con signals como store · Fundamentos · 15 min
@@ -374,6 +377,9 @@ Después de «Pan de bono» y «Mantecada» el encabezado decía «Carrito: 2 pr
 
 1. Guarda `producto.ts`, `carrito.service.ts`, `encabezado.ts` y `catalogo.ts` del ejemplo 1 y toca «Pan de bono» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5500».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Un servicio con signals como store», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el encabezado no cambia → `app.html` sigue siendo el del ejemplo 2 del tema 1 (con `[cantidad]`); usa el del ejemplo 1, que solo tiene `<app-encabezado />` y `<app-catalogo />`. Sale `Total: 0` con productos → revisa que el `reduce` sume `p.precio` y empiece en `0`.
 
 ### Tema 3: NgRx Store: createAction y props · Aplicación · 15 min
@@ -485,6 +491,9 @@ export class App {
 #### Comprueba que funciona
 
 1. Instala con `npm install @ngrx/store`, guarda los archivos del ejemplo 1 y abre la página. Debes ver: `"type": "[Carrito] Vaciar"` dentro de llaves.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «NgRx Store: createAction y props», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el build dice que no encuentra `@ngrx/store` → no se instaló; corre `npm install @ngrx/store` y reinicia `ng serve`. Sale `[object Object]` → a `app.html` le falta `| json`. El build marca un error con el pipe `json` → a `app.ts` le falta `JsonPipe` en `imports`.
 
@@ -639,6 +648,9 @@ Cada acción tiene su `on`: `vaciarCarrito` devuelve una copia con la lista vac�
 #### Comprueba que funciona
 
 1. Guarda los del ejemplo 2. Debes ver: un tercer bloque, «Después de vaciar:», con `"items": []`, mientras «Después:» sigue con su pan.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «NgRx Store: createReducer y on», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** «Antes:» también muestra el pan → el reducer usa `push` en lugar de `[...state.items, producto]` (es el error del tema 9). El build dice que `vaciarCarrito` no existe → `carrito.actions.ts` es el del ejemplo 1 del tema 3; usa el del ejemplo 2, que exporta las dos acciones.
 
@@ -1101,6 +1113,9 @@ export class Catalogo {
 
 1. Toca «Almojábana» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5200».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «NgRx Effects: createEffect y provideEffects», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** no aparece ningún botón en el ejemplo 1 → `productos.json` no está en la carpeta `public` (al lado de `src`) o falta `provideEffects(carritoEffects)` en `app.config.ts`. La página se queda en el título con `NG0201` en la consola → falta `provideHttpClient()`.
 
 ### Tema 7: NgRx SignalStore · Integración · 20 min
@@ -1278,6 +1293,9 @@ Es lo mismo que el servicio del tema 2, escrito por piezas. `patchState(store, {
 1. Instala con `npm install @ngrx/signals`, guarda los archivos del ejemplo 1 y toca «Pan de bono» y «Mantecada». Debes ver: «Carrito: 2 productos».
 2. Guarda los del ejemplo 2 y toca los mismos dos botones. Debes ver: «Carrito: 2 productos · Total: 5500». Toca «Vaciar»: debe volver a «Carrito: 0 productos · Total: 0».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «NgRx SignalStore», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el build dice que no encuentra `@ngrx/signals` → no se instaló; instálalo y reinicia `ng serve`. El build dice que `computed` no existe → falta `import { computed } from '@angular/core';` en `carrito.store.ts`.
 
 ### Tema 8: Cuándo se justifica NgRx · Integración · 10 min
@@ -1344,6 +1362,9 @@ SignalStore cuesta 2,50 kB más que el servicio; NgRx Store, 23,82 kB. Para la p
 #### Comprueba que funciona
 
 1. Construye el servicio del tema 2 (ejemplo 1) con `ng build`. Debes ver: una línea `Initial total` cerca de `103.04 kB`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cuándo se justifica NgRx», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** los números son mucho más grandes → dejaste `provideRouter` u otros proveedores en `app.config.ts`; usa el `app.config.ts` de este tema. Todos pesan lo mismo → construiste sin guardar los archivos de la versión siguiente.
 
@@ -1495,6 +1516,9 @@ Ningún error en la consola, y el carrito sigue en 0: falla en silencio. El arre
 1. Con el reducer que hace `push` (ejemplo 1), construye con `ng build`, sirve la carpeta `browser` y toca «Pan de bono». Debes ver: «Carrito: 0 productos · Total: 0» y ningún error en la consola.
 
 2. Devuelve el reducer del tema 4 (`({ ...state, items: [...state.items, producto] })`) y toca «Pan de bono» y «Mantecada». Debes ver: «Carrito: 2 productos · Total: 5500».
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: mutar el estado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el ejemplo 1 no sale el error → estás viendo la versión construida para producción, no `ng serve`; abre `localhost:4200`. En el paso 2 sigue en 0 → no guardaste el reducer o quedó el `return state` del ejemplo.
 

@@ -957,6 +957,9 @@ Para leer el mensaje del error: `ResourceValueError` dice que el error vino de l
 1. Copia el ejemplo 1. Debes ver: «Producto: Pan de bono». Abre la consola y toca «Arepa». Debes ver: «Producto: » sin nombre y en la consola `ERROR ResourceValueError: Resource is currently in an error state`.
 2. Copia el `app.html` del ejemplo 2, recarga y toca «Arepa». Debes ver: «Error: No existe arepa», y en la consola solo el aviso del 404 del archivo, sin `ResourceValueError`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: leer value() con el resource en error», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** en el paso 1 no sale ningún error → existe un archivo `arepa.json` en `public/productos/`; bórralo o pide otro nombre. En el paso 2 sigue el `ResourceValueError` → el `@if` pregunta por `hasValue()` antes que por `error()`, o alguna línea fuera del `@if` todavía lee `value()`.
 
 ## Autoevaluación del capítulo

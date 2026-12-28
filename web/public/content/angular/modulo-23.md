@@ -148,6 +148,9 @@ El resultado es la página como la dejó la prueba. Una prueba unitaria revisar�
 
 1. Copia `app.ts` y `app.html` del ejemplo 1, guarda y, con `ng serve` encendido, abre `http://localhost:4200`. Debes ver: «Cargando productos…» durante un segundo y después los tres productos, «En el carrito: 0» y «Total: 0».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Qué es una prueba E2E», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la lista nunca aparece → el `setTimeout` quedó fuera del constructor o falta `this.productos.set(...)`. Los botones dicen «Agregar» sin nombre → dentro del botón debe ir `Agregar {{ p.nombre }}`.
 
 ### Tema 2: Playwright · Fundamentos · 20 min
@@ -364,6 +367,9 @@ Running 1 test using 1 worker
 2. Cambia el nombre del botón por solo `'Agregar'` (ejemplo 2) y ejecuta. Debes ver: `strict mode violation: getByRole('button', { name: 'Agregar' }) resolved to 3 elements`, con los tres botones listados.
 3. Vuelve a `'Agregar Pan de bono'` y ejecuta. Debes ver: `1 passed`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Selectores por rol: getByRole», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** en el ejemplo 1 falla esperando el encabezado → tu `app.html` no tiene el `<h1>Panadería La Espiga</h1>` del tema 1, o el nombre está escrito distinto. En el ejemplo 2 no sale `resolved to 3 elements` → la lista no tiene los tres productos: usa el `app.ts` del tema 1.
 
 ### Tema 4: Esperar sin sleeps · Aplicación · 15 min
@@ -476,6 +482,9 @@ Running 1 test using 1 worker
 1. Crea `e2e/espera.spec.ts` del ejemplo 1 y ejecuta `npx playwright test e2e/espera.spec.ts`. Debes ver: `› el clic espera a que aparezca el botón` y `1 passed`, aunque el botón tarda un segundo en aparecer.
 2. Cambia al ejemplo 2 (`count()`) y ejecuta. Debes ver: `Expected: 3` y `Received: 0`.
 3. Cambia al ejemplo 3 (`toHaveCount(3)`) y ejecuta. Debes ver: `› cuenta los productos` y `1 passed`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Esperar sin sleeps», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el paso 2 la prueba pasa → tu tienda no tiene la espera de un segundo: revisa el `setTimeout` de `app.ts` del tema 1. En el paso 3 falla → falta el `await` delante de `expect(...).toHaveCount(3)`.
 
@@ -672,6 +681,9 @@ Running 1 test using 1 worker
 #### Comprueba que funciona
 
 1. Abre `http://localhost:4200` y toca «Agregar Pan de bono». Debes ver: «Total: 2500»: la tienda funciona, el problema es el selector.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: un selector frágil», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el ejemplo 1 la prueba pasa → no guardaste `app.html` con `boton-verde`, o `ng serve` sigue mostrando la versión vieja: recarga y vuelve a correr. En el ejemplo 2 falla → el nombre del `getByRole` debe ser el texto completo del botón, `'Agregar Pan de bono'`.
 

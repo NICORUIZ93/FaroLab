@@ -68,6 +68,9 @@ Dos clases nuevas en `conductores-service`, activas solo con el perfil `caos`. `
 
 `conductores-service/src/main/java/co/reparto/conductores/caos/CaosFilter.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (71 líneas)</summary>
+
 ```java
 package co.reparto.conductores.caos;
 
@@ -142,6 +145,8 @@ public class CaosFilter extends OncePerRequestFilter {
 }
 ```
 
+</details>
+
 **Nombres que aparecen aquí por primera vez:**
 
 - `@Profile`: la pieza solo existe cuando ese perfil está activo.
@@ -206,6 +211,9 @@ El filtro cuenta cada petición y la escribe en el log: así vas a ver, en todo 
 1. Con los dos servicios arrancados, crea el conductor y el pedido, y ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductorId":1`.
 2. Detén `conductores-service` y repite el `curl` con `-w`. Debes ver: `"status":503` y `HTTP 503`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si `/caos` responde 404, arrancaste `conductores-service` sin el perfil `caos`: detenlo y arráncalo con `--args='--spring.profiles.active=caos'`. Si el primer `curl` da `Connection refused`, falta `docker compose up -d` o el servicio todavía está arrancando: espera la línea `Started`.
 
 ### Tema 2: Circuit Breaker con Resilience4j · Aplicación · 25 min
@@ -229,6 +237,9 @@ ms06-circuit-breaker
 Cambian `build.gradle.kts`, `application.yml` y `PedidoService.java` (ahora usa `ConductoresRemotos`); `ConductoresRemotos.java` es nuevo. La anotación funciona porque Spring envuelve el bean en un proxy: por eso va en una clase aparte y no dentro de `PedidoService`.
 
 `pedidos-service/build.gradle.kts`
+
+<details>
+<summary>Red de seguridad: ver código completo (48 líneas)</summary>
 
 ```kotlin
 plugins {
@@ -281,6 +292,8 @@ tasks.withType<Test> {
 }
 ```
 
+</details>
+
 `pedidos-service/src/main/java/co/reparto/pedidos/conductor/ConductoresRemotos.java`
 
 ```java
@@ -307,6 +320,9 @@ public class ConductoresRemotos {
 ```
 
 `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoService.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (74 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -385,7 +401,12 @@ public class PedidoService {
 }
 ```
 
+</details>
+
 `pedidos-service/src/main/resources/application.yml`
+
+<details>
+<summary>Red de seguridad: ver código completo (56 líneas)</summary>
 
 ```yaml
 spring:
@@ -446,6 +467,8 @@ management:
       enabled: true
 ```
 
+</details>
+
 Con `conductores-service` detenido, asigna seis veces seguidas:
 
 ```salida
@@ -497,6 +520,9 @@ Pasados los 10 segundos, la siguiente llamada encuentra el circuito en `HALF_OPE
 #### Comprueba que funciona
 
 1. Aplica el ejemplo 1, reinicia `pedidos-service`, detén `conductores-service` y ejecuta el `for` de seis asignaciones. Debes ver: cuatro líneas `HTTP 503` y después dos `HTTP 500`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Circuit Breaker con Resilience4j», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el estado sigue en `CLOSED` después de seis fallas, la anotación no se aplicó: falta `spring-boot-starter-aspectj` o `PedidoService` sigue usando `ConductoresClient` directo. Si `/actuator/circuitbreakers` da 404, falta `circuitbreakers` en `management.endpoints.web.exposure.include`. Si a los 10 segundos sigue dando 500 o 503, `conductores-service` todavía no terminó de arrancar.
 
@@ -590,6 +616,9 @@ public record PedidoRespuesta(Long id, String cliente, String direccion, int val
 
 `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoService.java` <!-- v2 -->
 
+<details>
+<summary>Red de seguridad: ver código completo (77 líneas)</summary>
+
 ```java
 package co.reparto.pedidos.pedido;
 
@@ -670,6 +699,8 @@ public class PedidoService {
 }
 ```
 
+</details>
+
 Con `conductores-service` detenido:
 
 ```salida
@@ -702,6 +733,9 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/99 -w " -> HTTP %{http_code}
 Mal: el servicio sí respondió (404), pero el fallback general lo convirtió en «no responde». Además, el circuito contó ese 404 como falla. El arreglo son un fallback más específico para `HttpClientErrorException.NotFound` y la lista `ignore-exceptions` del circuito.
 
 `pedidos-service/src/main/java/co/reparto/pedidos/conductor/ConductoresRemotos.java` <!-- v3 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (47 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.conductor;
@@ -753,7 +787,12 @@ public class ConductoresRemotos {
 }
 ```
 
+</details>
+
 `pedidos-service/src/main/resources/application.yml` <!-- v2 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (58 líneas)</summary>
 
 ```yaml
 spring:
@@ -816,6 +855,8 @@ management:
       enabled: true
 ```
 
+</details>
+
 ```salida
 $ curl -s -X PUT localhost:8081/pedidos/1/conductor/99 -w " -> HTTP %{http_code} en %{time_total}s\n"
 {"detail":"No existe el conductor 99","status":404,"title":"Not Found"} -> HTTP 404 en 0.257158s
@@ -829,6 +870,9 @@ Ahora el 404 llega como 404 y no cuenta para abrir el circuito: los errores 4xx 
 #### Comprueba que funciona
 
 1. Aplica el ejemplo 1, reinicia `pedidos-service`, detén `conductores-service` y asigna. Debes ver: `"detail":"conductores-service no responde; intenta de nuevo en unos segundos"` y `HTTP 503`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Fallback», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sale un 500, revisa el fallback: debe ser público, llamarse igual que en `fallbackMethod` y recibir los mismos parámetros más la excepción. Si el conductor 99 sigue dando 503, el circuito quedó abierto por las pruebas anteriores: espera 10 segundos o reinicia `pedidos-service`.
 
@@ -853,6 +897,9 @@ ms06-retry
 Cambian `ConductoresRemotos.java` (`@Retry` y una línea de log por intento) y `application.yml` (bloque `retry` y los endpoints `retries` y `retryevents`).
 
 `pedidos-service/src/main/java/co/reparto/pedidos/conductor/ConductoresRemotos.java` <!-- v4 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (50 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.conductor;
@@ -907,7 +954,12 @@ public class ConductoresRemotos {
 }
 ```
 
+</details>
+
 `pedidos-service/src/main/resources/application.yml` <!-- v3 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (66 líneas)</summary>
 
 ```yaml
 spring:
@@ -978,6 +1030,8 @@ management:
       enabled: true
 ```
 
+</details>
+
 Pide dos fallas y asigna una sola vez:
 
 ```salida
@@ -1013,6 +1067,9 @@ Un solo `curl`, tres llamadas: dos fallaron, la tercera salió bien y el cliente
 Solo cambia el bloque `retry` de `application.yml`: cuatro intentos y cada espera es el doble de la anterior (0,5 s, 1 s, 2 s).
 
 `pedidos-service/src/main/resources/application.yml` <!-- v4 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (68 líneas)</summary>
 
 ```yaml
 spring:
@@ -1085,6 +1142,8 @@ management:
       enabled: true
 ```
 
+</details>
+
 ```salida
 $ curl -s -X POST 'localhost:8082/caos?modo=falla&valor=3'
 {"modo":"falla","valor":3}
@@ -1108,6 +1167,9 @@ Mira las horas: entre la petición 1 y la 2 pasa medio segundo; entre la 2 y la 
 #### Comprueba que funciona
 
 1. Mira la terminal de `conductores-service`. Debes ver: `Petición 1: GET /conductores/1 -> 503 (caos)`, `Petición 2: … -> 503 (caos)` y `Petición 3: … -> 200`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Retry con espera», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si llega una sola petición y responde 503, el `fallbackMethod` sigue en `@CircuitBreaker`: muévelo a `@Retry`. Si responde 503 al instante, el circuito quedó abierto por la prueba anterior: reinicia `pedidos-service`. Si no hay reintentos, revisa que las clases de `retry-exceptions` estén bien escritas.
 
@@ -1146,6 +1208,9 @@ $ curl -s localhost:8081/pedidos/1 -w " -> HTTP %{http_code} en %{time_total}s\n
 Cambian `ConductoresRemotos.java` (método `nombre` y su fallback), `PedidoService.java` (`join()`) y `application.yml` (bloque `timelimiter`).
 
 `pedidos-service/src/main/java/co/reparto/pedidos/conductor/ConductoresRemotos.java` <!-- v5 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (53 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.conductor;
@@ -1203,7 +1268,12 @@ public class ConductoresRemotos {
 }
 ```
 
+</details>
+
 `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoService.java` <!-- v3 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (77 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -1285,7 +1355,12 @@ public class PedidoService {
 }
 ```
 
+</details>
+
 `pedidos-service/src/main/resources/application.yml` <!-- v5 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (73 líneas)</summary>
 
 ```yaml
 spring:
@@ -1363,6 +1438,8 @@ management:
       enabled: true
 ```
 
+</details>
+
 ```salida
 $ curl -s localhost:8081/pedidos/1 -w " -> HTTP %{http_code} en %{time_total}s\n"
 {"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","conductorId":1,"conductor":"(no disponible)"} -> HTTP 200 en 1.303293s
@@ -1381,6 +1458,9 @@ Al segundo, TimeLimiter cortó la espera y el fallback completó la respuesta. `
 
 1. Con el código del tema 4, ejecuta `curl -s -X POST 'localhost:8082/caos?modo=lento&valor=3000'` y consulta `localhost:8081/pedidos/1` con `-w`. Debes ver: `"conductor":"Carlos Ruiz"` y un tiempo de más de 3 segundos.
 2. Aplica el ejemplo 2, reinicia `pedidos-service` y repite la consulta. Debes ver: `"conductor":"(no disponible)"` y un tiempo cercano a 1 segundo.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «TimeLimiter», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `PedidoService` no compila, falta el `.join()` después de `conductores.nombre(...)`. Si sigue tardando 3 segundos, el nombre de la instancia en `@TimeLimiter` no es `conductores` o no reiniciaste `pedidos-service`. Si responde enseguida con el conductor, el modo lento no está activo: repite el `POST /caos`.
 
@@ -1405,6 +1485,9 @@ ms06-bulkhead
 Cambian `build.gradle.kts`, `ConductoresRemotos.java` y `application.yml`.
 
 `pedidos-service/build.gradle.kts` <!-- v2 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (48 líneas)</summary>
 
 ```kotlin
 plugins {
@@ -1457,7 +1540,12 @@ tasks.withType<Test> {
 }
 ```
 
+</details>
+
 `pedidos-service/src/main/java/co/reparto/pedidos/conductor/ConductoresRemotos.java` <!-- v6 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (62 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.conductor;
@@ -1524,7 +1612,12 @@ public class ConductoresRemotos {
 }
 ```
 
+</details>
+
 `pedidos-service/src/main/resources/application.yml` <!-- v6 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (79 líneas)</summary>
 
 ```yaml
 spring:
@@ -1608,6 +1701,8 @@ management:
       enabled: true
 ```
 
+</details>
+
 Con `conductores-service` tardando 2 segundos por respuesta y cuatro pedidos creados, lanza cuatro asignaciones al mismo tiempo (el `&` las deja en segundo plano):
 
 ```salida
@@ -1637,6 +1732,9 @@ Dos asignaciones entraron y esperaron sus 2 segundos; las otras dos fueron recha
 #### Comprueba que funciona
 
 1. Aplica el ejemplo 1, reinicia `pedidos-service`, crea pedidos hasta tener cuatro y ejecuta `curl -s -X POST 'localhost:8082/caos?modo=lento&valor=2000'`. Debes ver: `{"modo":"lento","valor":2000}`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Bulkhead», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si no compila porque no encuentra `BulkheadFullException`, falta `resilience4j-bulkhead` en `build.gradle.kts`. Si las cuatro dan 200, las lanzaste una tras otra: revisa el `&` antes de `done`. Si alguna da 404, ese pedido no existe: créalo con `POST /pedidos`.
 
@@ -1705,6 +1803,9 @@ public class ConductoresRemotos {
 
 `pedidos-service/src/main/resources/application.yml` <!-- v7 -->
 
+<details>
+<summary>Red de seguridad: ver código completo (52 líneas)</summary>
+
 ```yaml
 spring:
   application:
@@ -1759,6 +1860,8 @@ management:
     circuitbreakers:
       enabled: true
 ```
+
+</details>
 
 Con `conductores-service` fallando siempre (`valor=0`), diez asignaciones:
 

@@ -80,6 +80,9 @@ fl20-bloc-eventos-estados
 
 **Implementación en `lib/features/pedidos/presentation/bloc/pedido_bloc.dart`:**
 
+<details>
+<summary>Red de seguridad: ver código completo (95 líneas)</summary>
+
 ```dart
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -178,6 +181,8 @@ class PedidoBloc extends Bloc<PedidoEvent, PedidoState> {
 }
 ```
 
+</details>
+
 ```bash
 cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze lib/features/pedidos/presentation/bloc/pedido_bloc.dart
 ```
@@ -208,6 +213,9 @@ fl20-bloc-test
 ```
 
 **`test/aurora_m20_bloc_test.dart` completo y verificado:**
+
+<details>
+<summary>Red de seguridad: ver código completo (56 líneas)</summary>
 
 ```dart
 import 'package:aurora_app/features/pedidos/presentation/bloc/pedido_bloc.dart';
@@ -268,6 +276,8 @@ void main() {
 }
 ```
 
+</details>
+
 ```bash
 cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m20_bloc_test.dart --reporter expanded
 ```
@@ -323,6 +333,8 @@ No issues found! (ran in 1.7s)
 #### Comprueba que funciona
 
 1. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` y documenta en el README del equipo qué pantallas usan `ProviderScope` (catálogo) y cuáles adoptan `BlocBuilder` (checkout), evitando duplicar la misma fuente de verdad.
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Criterio arquitectónico: cuándo elegir Riverpod 3 vs BLoC en equipos grandes», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 ## Autoevaluación del capítulo
 

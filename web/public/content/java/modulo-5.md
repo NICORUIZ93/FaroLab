@@ -372,6 +372,9 @@ tasks.register("resumenProyecto") {
 }
 ```
 
+<details>
+<summary>Red de seguridad: ver código completo (46 líneas)</summary>
+
 ```java
 package com.aurora.app;
 
@@ -420,6 +423,8 @@ public class TiendaAuroraApp {
     }
 }
 ```
+
+</details>
 
 **Ejecución en caliente comprobada en OpenJDK 25:**
 

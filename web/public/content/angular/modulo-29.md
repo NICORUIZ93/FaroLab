@@ -52,6 +52,9 @@ UPDATE src/app/app.config.ts (406 bytes)
 2. Detén `ng serve`, ejecuta `ng add @angular/ssr` y acepta con Enter. Debes ver: `CREATE src/main.server.ts`, `CREATE src/app/app.config.server.ts`, `CREATE src/app/app.routes.server.ts`, `CREATE src/server.ts` y `UPDATE src/app/app.config.ts`.
 3. Abre `package.json` y busca en `scripts`. Debes ver: una línea `serve:ssr:mi-primera-app` (con el nombre de tu proyecto).
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ng new --ssr y ng add @angular/ssr», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `ng add` falla al instalar → no hay internet o ya tenías una versión distinta de `@angular/ssr`; revisa el mensaje y vuelve a correrlo con conexión. Solo salen líneas `UPDATE` → el proyecto ya tenía SSR; mira si `src/server.ts` ya existe.
 
 ### Tema 2: Construir y servir con SSR · Fundamentos · 15 min
@@ -160,6 +163,9 @@ El HTML ya trae el título y el párrafo: lo armó el servidor. `ssg` quiere dec
 1. Ejecuta `PORT=4629 node dist/mi-primera-app/server/server.mjs` y, en otra terminal, `curl http://localhost:4629/`. Debes ver: `Header "host" with value "localhost:4629" is not allowed.`
 
 2. Agrega `"security": { "allowedHosts": ["localhost"] }` en las `"options"` del `"build"` de `angular.json`, vuelve a construir, reinicia el servidor y repite el `curl`. Debes ver: dentro de la respuesta, `<h1>Panadería La Espiga</h1><p>Pan de bono recién horneado.</p>` y `ng-server-context="ssg"`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Construir y servir con SSR», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue el 400 en el paso 2 → no reconstruiste después de cambiar `angular.json`, o no detuviste (Ctrl+C) y volviste a encender el servidor viejo. En Windows PowerShell, el paso 2 es `$env:PORT=4629; node dist/mi-primera-app/server/server.mjs`.
 
@@ -386,6 +392,9 @@ Al bajar no se descargó nada. El código de opiniones se pidió al tocar «Me g
 
 1. Abre la página con F12 → Red, baja hasta las opiniones y toca «Me gusta». Debes ver: el `chunk-…js` de opiniones llega al bajar, y el botón dice «Me gusta (1)». Con el ejemplo 2 (`hydrate on interaction`), el chunk llega al tocar y el botón también dice «Me gusta (1)».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@defer (hydrate on ...)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** las opiniones no salen en el `curl` → falta la palabra `hydrate`: un `@defer (on viewport)` normal no lo arma el servidor (y sin `@placeholder` ni siquiera construye: `NG8019`). El chunk llega al abrir y no al bajar → la ventana es tan alta que el bloque ya se ve; deja el `div` de `1500px`.
 
 ### Tema 5: Caché de transferencia de HttpClient · Aplicación · 15 min
@@ -497,6 +506,9 @@ La página se ve igual, pero el `ng-state` ya no trae los productos, y en F12 �
 1. Guarda `public/productos.json`, `app.ts` y `app.html` del ejemplo 1, construye, enciende el servidor y ejecuta `curl http://localhost:4629/ | grep ng-state`. Debes ver: `<script id="ng-state" type="application/json">` con `"nombre":"Pan de bono"` y `"u":"/productos.json"`.
 2. Abre la página con F12 → Red y recarga. Debes ver: «Pan de bono: 2500», «Almojábana: 2200», «Mantecada: 3000» y ninguna petición a `productos.json`.
 3. Cambia `app.config.ts` al del ejemplo 2, reconstruye, reinicia y repite. Debes ver: el `ng-state` solo con `"__nghData__"` y, en Red, `GET /productos.json`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Caché de transferencia de HttpClient», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la lista sale vacía en el `curl` → `productos.json` no está en `public/`, al lado de `src`. En Windows, `grep` no existe → abre `http://localhost:4629/`, haz clic derecho, «Ver código fuente» y busca `ng-state`.
 
@@ -645,6 +657,9 @@ El servidor guardó la hora con `estado.set`; el navegador la leyó con `estado.
 1. Guarda el `app.ts` y el `app.html` del ejemplo 1, construye, enciende el servidor y ejecuta `curl http://localhost:4629/`. Debes ver: `Este texto lo escribió el servidor.` En el navegador, en cambio: «Este texto lo escribió el navegador.»
 2. Guarda los archivos del ejemplo 2 y repite. Debes ver: en el `curl`, «Horneado a las» con una hora; en el navegador, «Horneado a las sin dato».
 3. Guarda el `app.ts` del ejemplo 3 y repite. Debes ver: la misma hora en el `curl` y en el navegador.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «TransferState», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el paso 3 el navegador sigue con «sin dato» → el nombre de `makeStateKey` no es el mismo al guardar y al leer, o falta `this.estado.set(HORNEADO, this.horneado)`. La hora es la misma en cada visita → es normal: la página se prerenderiza al construir, y la hora es la de ese momento.
 
@@ -853,6 +868,9 @@ Cuatro rutas: inicio y los productos 1, 2 y 3, cada uno en su `browser/producto/
 
 1. Guarda los ocho archivos del ejemplo 1, construye y enciende el servidor. Debes ver: `Prerendered 1 static route.`
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Modos de render por ruta: RenderMode», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `/producto/7` responde sin «Producto 7» → falta `withComponentInputBinding()` en `app.config.ts`. `/pedido` llega armado → no reconstruiste después de cambiar `app.routes.server.ts`; cada cambio pide `ng build` y reiniciar el servidor.
 
 ### Tema 8: El error más común: localStorage y window en el servidor · Integración · 15 min
@@ -948,6 +966,9 @@ En la prueba, el navegador tenía guardado `cantidad = 3` (en la consola: `local
 #### Comprueba que funciona
 
 1. Abre la página, escribe en la consola `localStorage.setItem('cantidad', '3')` y recarga. Debes ver: «Llevas 3 productos.»
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: localStorage y window en el servidor», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue el `ReferenceError` en el ejemplo 2 → otra línea fuera de `afterNextRender` aún usa `localStorage`; búscala con Ctrl+F. En el paso 1 sigue en 0 → escribiste el `setItem` en la consola de otra dirección (por ejemplo `localhost:4200`); `localStorage` es de cada sitio: hazlo en `http://localhost:4629/`.
 

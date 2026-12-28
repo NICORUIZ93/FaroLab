@@ -125,6 +125,9 @@ sqlite3 -box aurora.db < nulos.sql
 1. Ejecuta el ejemplo: el Mouse no tiene precio en la columna `mal`.
 2. Escribe la condición que cuenta «sin 10 % de descuento», incluyendo los `NULL`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «NULL: el dato que falta», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** un `NULL` se ve como una celda vacía.
 
 ### Tema 2: Clasificar con CASE · Fundamentos · 35 min
@@ -239,6 +242,9 @@ sqlite3 -box aurora.db < funciones.sql
 
 1. Ejecuta el ejemplo.
 2. Muestra el email de cada cliente sin el dominio con `SUBSTR` e `INSTR`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Texto, números y fechas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en PostgreSQL las funciones de fecha se llaman distinto (`to_char`, `interval`).
 

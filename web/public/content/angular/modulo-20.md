@@ -131,6 +131,9 @@ El valor inicial (`1`) le dice a TypeScript que el control guarda números.
 1. Copia el ejemplo 1, guarda y, con `npm start` encendido, abre `http://localhost:4200`. Escribe «Ana» en el campo. Debes ver: «Hola, Ana», letra por letra mientras escribes.
 2. Cambia `app.html` por el del ejemplo 2, borra el campo y toca «Poner Ana». Debes ver: el campo se llena con «Ana» y el párrafo dice «Hola, Ana».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ReactiveFormsModule y FormControl», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `ng build` o `npm start` muestran `NG8002: Can't bind to 'formControl'` → falta `ReactiveFormsModule` en `imports` (es el error del tema 8). El párrafo no cambia al escribir → el `<input>` debe tener `[formControl]="nombre"`, con corchetes.
 
 ### Tema 2: FormGroup · Fundamentos · 15 min
@@ -431,6 +434,9 @@ Al abrir la página, con el campo vacío:
 2. Cambia `app.ts` por el del ejemplo 2, escribe «Mantecada» y toca «Limpiar». Debes ver: el campo vuelve a «Pan de bono» y `{ "nombre": "Pan de bono" }`.
 3. Cambia al ejemplo 3. Debes ver al abrir: «¿Está bien? false». Escribe algo: debe cambiar a `true`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «FormBuilder y NonNullableFormBuilder», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** sale `null` en el paso 2 → el `inject` sigue pidiendo `FormBuilder`; debe ser `NonNullableFormBuilder`, también en el `import`. La terminal dice que no encuentra la tubería `json` → falta `JsonPipe` en `imports`.
 
 ### Tema 4: Validators · Fundamentos · 20 min
@@ -576,6 +582,9 @@ Con «3001234567» el celular queda en `null` y el grupo en `true`. Como el celu
 
 1. Copia el ejemplo 1. Debes ver al abrir: «Errores: { "required": true }». Escribe «Ana»: debe cambiar a «Errores: null».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Validators», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `minLength` no aparece → las dos reglas deben ir dentro de una lista: `['', [Validators.required, Validators.minLength(3)]]`. El celular correcto sigue con error → el patrón debe ser `/^3\d{9}$/`, con `^` y `$`, y el número no puede tener espacios.
 
 ### Tema 5: Mostrar errores: touched, invalid y hasError · Fundamentos · 15 min
@@ -696,6 +705,9 @@ Vacío diría «El correo es obligatorio»; con «ana@correo.com» no sale ning�
 1. Copia el ejemplo 1. Debes ver al abrir, sin tocar nada: «Revisa el correo».
 2. Cambia `app.html` por el del ejemplo 2 y recarga. Debes ver: ningún mensaje. Haz clic en el campo y luego afuera: debe aparecer «Revisa el correo».
 3. Cambia `app.html` por el del ejemplo 3, escribe «ana@» y sal del campo. Debes ver: «Correo no válido». Con «ana@correo.com» no debe salir ningún mensaje.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Mostrar errores: touched, invalid y hasError», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el paso 2 el mensaje no aparece al salir → hiciste clic dentro del campo pero no afuera: `touched` cambia solo cuando el campo pierde el foco. Con «ana@» no sale ningún mensaje → falta `Validators.email` en la lista de reglas del correo.
 
@@ -875,6 +887,9 @@ Después de agregar «Almojábana» y tocar el primer «Quitar»:
 
 1. Cambia al ejemplo 3, agrega «Almojábana» y toca el primer «Quitar». Debes ver: solo el campo «Almojábana», «Productos: 1» y «Almojábana».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «FormArray», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la consola (F12) dice que no encuentra un control → falta `formArrayName="productos"` en el `<div>` o el input no usa `[formControlName]="$index"`. «Quitar» recarga la página → al botón le falta `type="button"`.
 
 ### Tema 7: Validadores propios tipados: ValidatorFn · Aplicación · 20 min
@@ -993,6 +1008,9 @@ Después de cambiar la cantidad a 30:
 
 1. Copia el ejemplo 1 y escribe tres espacios en el campo. Debes ver: «La nota no puede ser solo espacios».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Validadores propios tipados: ValidatorFn», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el mensaje nunca sale → el nombre en `hasError('soloEspacios')` debe ser idéntico a la clave que devuelve la función, `{ soloEspacios: true }`. La terminal marca un error de tipos en la función → debe devolver `ValidationErrors | null`, nunca `false` ni `undefined`.
 
 ### Tema 8: El error más común: olvidar ReactiveFormsModule · Aplicación · 10 min
@@ -1089,6 +1107,9 @@ Si ves NG8002 con `formGroup`, `formControl` o `formControlName`, revisa primero
 #### Comprueba que funciona
 
 1. Con `npm start`, escribe «Ana». Debes ver: «Pedido de Ana».
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: olvidar ReactiveFormsModule», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue NG8002 → lo pusiste en el `import` de arriba pero no en la lista `imports: [...]` del `@Component`: van las dos cosas. La terminal dice que no encuentra `ReactiveFormsModule` → se importa de `@angular/forms`, igual que `FormGroup`.
 

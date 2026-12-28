@@ -47,6 +47,9 @@ seguridad
 1. Ves las seis carpetas de la salida anterior.
 2. `./gradlew :pedidos-service:compileJava` termina en `BUILD SUCCESSFUL`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** completa primero el código de los capítulos 10 a 13; las reglas de este capítulo se escriben sobre ese proyecto.
 
 ---
@@ -140,6 +143,9 @@ BUILD FAILED in 6s
 1. Ves `was violated (3 times)`. Si tu código difiere en algo, el número puede cambiar.
 2. La prueba corre sin `docker compose up`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La primera regla: sin ciclos entre carpetas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** con `cannot find symbol` en la prueba, revisa la línea de la dependencia; con `failed to check any classes`, ve al Tema 6.
 
 ---
@@ -225,6 +231,9 @@ Desde aquí, `PedidoController` está en `web/` y `PagosClient` en `pago/`. En l
 
 1. La prueba pasa.
 2. `./gradlew :pedidos-service:test` pasa completa. Antes levanta las bases: `docker compose up -d --wait postgres-pedidos postgres-conductores postgres-pagos kafka redis`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Leer el fallo y romper los ciclos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** un `cannot find symbol` indica qué archivo sigue importando la carpeta antigua. Cambia ese `import`. El script es de un solo uso: para repetirlo, recupera antes los archivos con Git.
 
@@ -319,6 +328,9 @@ BUILD FAILED in 4s
 1. Con el campo `atajo` falla solo `controladoresSinRepositorios`.
 2. Al borrar el campo vuelven las tres a `PASSED`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dos reglas más y una infracción provocada», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** comprueba que el controlador conserve `@RestController`: la regla busca esa anotación.
 
 ---
@@ -370,6 +382,9 @@ código 1
 
 1. Con las reglas en verde, el mismo comando imprime `código 0`.
 2. Tras subir el archivo, la pestaña Actions del repositorio muestra el trabajo `arquitectura`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Que lo exija el CI», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el trabajo dice `Permission denied` al ejecutar `gradlew`, ejecuta `git update-index --chmod=+x gradlew` y sube el cambio.
 

@@ -81,6 +81,9 @@ hola
 1. Ejecuta el ejemplo: antes del `chmod 755` la ejecución da `Permission denied`.
 2. ¿Qué número es `rwxr-x---`? Compruébalo con `chmod` y `stat`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Entender rwx y el sistema octal (644, 600, 755) de una vez por todas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `bash archivo.sh` no necesita `x`; `./archivo.sh` sí.
 
 ### Tema 2: Propietarios, grupos, sudo y principio de mínimo privilegio · Aplicación · 40 min

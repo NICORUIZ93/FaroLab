@@ -240,6 +240,9 @@ farologistica-360-postgres-1              Up 14 seconds (healthy)
 uid=999(app) gid=999(app) groups=999(app)
 ```
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Arquitectura local con Floci», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Para ir más allá:** revisa el despliegue real de contenedores en [GitHub Actions CI (#49063917095)](https://github.com/NICORUIZ93/FaroLab/actions/runs/49063917095).
 
 #### Comprueba que funciona
@@ -300,6 +303,7 @@ AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1 \
 
 1. Si alguna vez limpias todo con `down -v`, vuelve a ejecutar `bash scripts/bootstrap-cloud-local.sh` porque el volumen nuevo de Floci arranca vacío.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Logs, métricas y recuperación», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: AWS opcional con presupuesto y reversión · Experto · 45 min
 
 #### Explicación

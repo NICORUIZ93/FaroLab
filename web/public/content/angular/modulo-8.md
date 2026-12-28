@@ -983,6 +983,9 @@ Con el dato obligatorio puesto, `ng build` termina sin errores y la página vuel
 1. Usa `<app-producto [precio]="2500" />`, sin `nombre`, como en el ejemplo 1, y ejecuta `ng build`. Debes ver: `✘ [ERROR] NG8008: Required input 'nombre' from component Producto must be specified.`
 2. Agrega `nombre="Pan de bono"` como en el ejemplo 2 y guarda. Debes ver: el error desaparece y la página muestra «Pan de bono: 2500».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: olvidar un input obligatorio», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** en el paso 1 no sale el error → tu `Producto` todavía tiene `nombre = input('Producto')`; cámbialo a `input.required<string>()` como en el tema 2. En el paso 2 sigue el error → el atributo está mal escrito (por ejemplo `Nombre` con mayúscula); debe ser igual al del input.
 
 ## Autoevaluación del capítulo

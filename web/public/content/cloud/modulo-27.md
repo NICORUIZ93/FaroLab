@@ -103,6 +103,9 @@ SIN DUEÑO  pruebas-viejas
 1. Ejecuta el ejemplo.
 2. Etiqueta la cola olvidada con `aws sqs tag-queue --queue-url $(aws sqs get-queue-url --queue-name pruebas-viejas --query QueueUrl --output text) --tags equipo=ventas` y repite la revisión.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Etiquetas: cada recurso con dueño», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si no aparece ninguna cola, revisa las variables `export`.
 
 ### Tema 2: Estimar antes de crear y poner un aviso · Experto · 40 min
@@ -259,6 +262,9 @@ Haz uno antes de cada cambio arriesgado, como una migración.
 1. Ejecuta los dos ejemplos.
 2. Explica por qué la copia con nombre tiene `p1` pero no `p2`: se tomó después de borrar `p2` y antes de borrar `p1`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Recuperar lo borrado en DynamoDB», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si la restauración falla porque la tabla existe, usa otro nombre de destino.
 
 ### Tema 4: Copias que nadie puede borrar, y cierre · Experto · 35 min
@@ -323,6 +329,9 @@ apagado
 
 1. Ejecuta los dos ejemplos.
 2. Escribe el RPO y el RTO de un proyecto tuyo y di con qué mecanismo cumples cada uno.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Copias que nadie puede borrar, y cierre», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el borrado de la versión funciona, el bucket no se creó con Object Lock.
 

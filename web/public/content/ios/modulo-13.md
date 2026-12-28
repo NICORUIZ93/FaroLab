@@ -306,6 +306,9 @@ ios13-layout
 
 `ruta-avanzado/Sources/Ruta/FilasDeEtiquetas.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (64 líneas)</summary>
+
 ```swift
 import SwiftUI
 
@@ -372,6 +375,8 @@ public struct Etiquetas: View {
     }
 }
 ```
+
+</details>
 
 `ruta-avanzado/Tests/RutaTests/Medidas.swift`
 
@@ -529,6 +534,9 @@ Una etiqueta más ancha que la fila ocupa su propia fila y el diseño no se romp
 
 `ruta-avanzado/Sources/Ruta/FilasDeEtiquetas.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (63 líneas)</summary>
+
 ```swift
 import SwiftUI
 
@@ -594,6 +602,8 @@ public struct Etiquetas: View {
     }
 }
 ```
+
+</details>
 
 `ruta-avanzado/Tests/RutaTests/EtiquetasTests.swift`
 

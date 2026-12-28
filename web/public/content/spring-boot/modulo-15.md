@@ -114,6 +114,9 @@ Tomcat arrancó, pero `/graphql` responde 404: Spring for GraphQL solo publica e
 1. Guarda el proyecto del capítulo 12 en otra carpeta, genera el nuevo con el `curl` del Ejemplo 1 y lista sus archivos. Debes ver: `./build.gradle.kts` y `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
 2. Arranca con `./gradlew bootRun` y, en otra terminal, manda la consulta `{ pedidos { id } }` del Ejemplo 2. Debes ver: `HTTP/1.1 404` y `"path":"/graphql"`: sin esquema no hay endpoint.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** responde algo distinto de `404` en `/graphql` → estás en otro proyecto; revisa con `pwd` que estés en la carpeta nueva. La aplicación no arranca por el puerto → el proyecto viejo sigue corriendo; detenlo con `Ctrl+C`.
 
 ### Tema 2: El esquema GraphQL (schema.graphqls) · Fundamentos · 15 min
@@ -172,6 +175,9 @@ La consulta es válida (el campo existe en el esquema), pero como nadie lo resol
 #### Comprueba que funciona
 
 1. Manda la consulta `{ pedidos { id cliente } }`. Debes ver: `{"errors":[{"message":"The field at path '/pedidos' was declared as a non null type` …: el campo existe, pero nadie lo responde todavía.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El esquema GraphQL (schema.graphqls)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue el `404` → el archivo no está en `src/main/resources/graphql` o su extensión no es `.graphqls` (con `s` al final). El log no muestra el reporte → no reiniciaste después de crear el esquema.
 
@@ -506,6 +512,9 @@ El log no tiene ninguna línea nueva de `Consulta`: el método `conductor` no se
 
 1. Guarda `Conductor`, `ConductorRepositorio`, el esquema y el método `@SchemaMapping`, reinicia y manda `{ pedido(id: 1) { cliente conductor { nombre placa } } }`. Debes ver: `"conductor":{"nombre":"Jorge Díaz","placa":"ABC123"}` y en el log `Consulta: conductor 10`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@SchemaMapping», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `conductor` llega en `null` y el reporte de inspección lista `conductor` como campo sin mapear → falta `typeName = "Pedido"` en `@SchemaMapping`, o el método no se llama `conductor`. Falla la validación del campo → no agregaste `conductor: Conductor` al tipo `Pedido` en el esquema.
 
 ### Tema 5: @MutationMapping · Aplicación · 15 min
@@ -568,6 +577,9 @@ public record CrearPedidoEntrada(String cliente, String direccion) {
 
 `src/main/java/co/reparto/api/pedido/PedidoGraphqlController.java` <!-- sb15-516 -->
 
+<details>
+<summary>Red de seguridad: ver código completo (45 líneas)</summary>
+
 ```java
 package co.reparto.api.pedido;
 
@@ -616,6 +628,8 @@ class PedidoGraphqlController {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s localhost:8080/graphql -H 'Content-Type: application/json' -d '{"query": "mutation { crearPedido(entrada: {cliente: \"Pedro Gil\", direccion: \"Calle 26 # 40-11\"}) { id cliente conductor { nombre } } }"}'
 {"data":{"crearPedido":{"id":"4","cliente":"Pedro Gil","conductor":null}}}
@@ -639,6 +653,9 @@ La consulta queda fija y solo cambian las variables. Así se evitan errores al e
 #### Comprueba que funciona
 
 1. Agrega `type Mutation` y el `input` al esquema, guarda `CrearPedidoEntrada` y el método `@MutationMapping`, reinicia y manda la mutación de Pedro Gil. Debes ver: `{"data":{"crearPedido":{"id":"4","cliente":"Pedro Gil","conductor":null}}}`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@MutationMapping», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la mutación falla con un error de comillas → en la terminal, las comillas del texto van escapadas (`\"Pedro Gil\"`); cópiala igual o usa la versión con `variables`. `crearPedido` no responde → el nombre del record no coincide con el del `input` del esquema (`CrearPedidoEntrada`) o falta `@Argument` en el parámetro `entrada`.
 
@@ -681,6 +698,9 @@ Tres pedidos, tres consultas, y el conductor 10 se buscó dos veces. Con 100 ped
 Reemplaza el método `conductor` por la versión por lotes:
 
 `src/main/java/co/reparto/api/pedido/PedidoGraphqlController.java` <!-- sb15-616 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (64 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -749,6 +769,8 @@ class PedidoGraphqlController {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s localhost:8080/graphql -H 'Content-Type: application/json' -d '{"query": "{ pedidos { cliente conductor { nombre } } }"}'
 {"data":{"pedidos":[{"cliente":"Ana Gómez","conductor":{"nombre":"Jorge Díaz"}},{"cliente":"Luis Peña","conductor":{"nombre":"Lucía Mora"}},{"cliente":"Marta Ríos","conductor":{"nombre":"Jorge Díaz"}}]}}
@@ -765,6 +787,9 @@ La respuesta es idéntica, pero hubo una sola consulta con los ids sin repetir, 
 
 1. Con el `@SchemaMapping` del tema 5, manda `{ pedidos { cliente conductor { nombre } } }`. Debes ver: en el log, tres líneas: `Consulta: conductor 10`, `Consulta: conductor 20` y `Consulta: conductor 10`.
 2. Cámbialo por `@BatchMapping`, reinicia y repite. Debes ver: la misma respuesta, con `"nombre":"Jorge Díaz"` y `"nombre":"Lucía Mora"`, y una sola línea en el log: `Consulta: conductores [10, 20]`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@BatchMapping contra el problema N+1», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** siguen saliendo tres consultas → quedaron los dos métodos (`@SchemaMapping` y `@BatchMapping`) o no reiniciaste; deja solo el de lotes.
 
@@ -906,6 +931,9 @@ El reporte queda vacío y la consulta trae el teléfono. Regla: cada campo del e
 
 1. Agrega `telefono: String!` al tipo `Conductor` del esquema y reinicia. Debes ver: en el log, `Unmapped fields: {Conductor=[telefono]}`.
 2. Agrega `telefono` al record y al repositorio, reinicia y repite la consulta. Debes ver: `Unmapped fields: {}` en el log y `"conductor":{"nombre":"Jorge Díaz","telefono":"3001234567"}`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: el campo no está en el esquema», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue el `FieldUndefined` → el campo quedó en otro tipo del esquema (por ejemplo en `Pedido`) o no reiniciaste. Sigue el error de `non null type` → el campo del record se llama distinto del esquema (`telefono`, sin tilde ni mayúsculas), o el repositorio no llena el teléfono.
 

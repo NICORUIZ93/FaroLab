@@ -56,6 +56,9 @@ El despacho lo lee de RabbitMQ y el mensaje se borra de la cola. Al final de est
 
 1. Mira la terminal de `bootRun`. Debes ver: `Enviado a RabbitMQ: PedidoCreado[…]` y `Despacho recibió el pedido …`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si `bootRun` falla con un contenedor, Docker está apagado o el disco está lleno: revisa `docker ps`. Si no aparece `Despacho recibió`, revisa que la cola no haya quedado con mensajes viejos (`rabbitmqctl list_queues`).
 
 ### Tema 2: Tópicos y particiones · Fundamentos · 20 min
@@ -79,6 +82,9 @@ sb12-topicos
 Cambian `build.gradle.kts` y `compose.yaml`; `KafkaConfig.java` es nuevo. Kafka usa el puerto fijo `9092:9092` porque le dice a sus clientes que lo busquen en `localhost:9092`.
 
 `build.gradle.kts`
+
+<details>
+<summary>Red de seguridad: ver código completo (60 líneas)</summary>
 
 ```kotlin
 plugins {
@@ -142,6 +148,8 @@ tasks.withType<Test> {
 	}
 }
 ```
+
+</details>
 
 `compose.yaml`
 
@@ -217,6 +225,9 @@ Topic: pedidos	TopicId: _qMskjtNR52b-6cOVUrTqg	PartitionCount: 3	ReplicationFact
 
 1. Guarda `build.gradle.kts`, `compose.yaml` y `KafkaConfig.java`, y arranca. Debes ver: el contenedor de `kafka` con `Started` en el log.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Tópicos y particiones», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si `bootRun` dice que el puerto `9092` ya está en uso, otro Kafka está encendido en tu computador: apágalo. Si el tópico no existe, `KafkaConfig` no tiene `@Configuration` o el método no tiene `@Bean`.
 
 ### Tema 3: KafkaTemplate · Fundamentos · 15 min
@@ -240,6 +251,9 @@ sb12-kafka-template
 Cambia `application.yml` (el bloque `spring.kafka.producer`) y `PedidoKafkaPublisher.java` es nuevo.
 
 `src/main/resources/application.yml`
+
+<details>
+<summary>Red de seguridad: ver código completo (63 líneas)</summary>
 
 ```yaml
 spring:
@@ -306,6 +320,8 @@ logging:
   pattern:
     level: "%5p [%X{solicitud:-sin-solicitud}]"
 ```
+
+</details>
 
 `src/main/java/co/reparto/api/mensajeria/PedidoKafkaPublisher.java`
 
@@ -409,6 +425,9 @@ Cambia `application.yml` (el bloque `spring.kafka.consumer`) y `FacturacionListe
 
 `src/main/resources/application.yml` <!-- v2 -->
 
+<details>
+<summary>Red de seguridad: ver código completo (68 líneas)</summary>
+
 ```yaml
 spring:
   application:
@@ -479,6 +498,8 @@ logging:
   pattern:
     level: "%5p [%X{solicitud:-sin-solicitud}]"
 ```
+
+</details>
 
 `src/main/java/co/reparto/api/facturacion/FacturacionListener.java`
 
@@ -605,6 +626,9 @@ facturacion     pedidos         2          -               0               -    
 1. Guarda el bloque `spring.kafka.consumer` y `FacturacionListener.java`, y reinicia. Debes ver: `facturacion: partitions assigned: [pedidos-0, pedidos-1, pedidos-2]` y una línea `Facturación: pedido …` por cada pedido que ya estaba en el tópico.
 2. Agrega `EstadisticasListener.java` y `concurrency = "3"`, reinicia y crea un pedido. Debes ver: tres líneas `facturacion: partitions assigned` con una partición cada una, las líneas `Estadísticas: un pedido más en …` y un solo `Facturación: pedido …` nuevo.
 3. Ejecuta `kafka-consumer-groups.sh … --describe --group facturacion`. Debes ver: `LAG` en `0` en las particiones que tienen mensajes (una partición sin mensajes muestra `-`).
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@KafkaListener y grupos de consumidores», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el consumidor repite sin parar `is not in the trusted packages`, falta `spring.json.trusted.packages: co.reparto.api.pedido` bajo `spring.kafka.consumer.properties`.
 
@@ -878,6 +902,9 @@ Los mismos eventos llegaron otra vez, y cada uno se reconoció como repetido. Ni
 
 1. Detén la aplicación, enciende los contenedores con `docker compose up -d`, ejecuta el `--reset-offsets --to-earliest … --execute` y arranca. Debes ver: en la consulta de `psql`, el pedido que ya tenía factura con `count` igual a `2`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Consumidor idempotente», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si el reset dice que el grupo está activo, `reparto-api` sigue encendida: detenla primero. Si Flyway falla al agregar `UNIQUE`, no se ejecutó el `DELETE` de la misma migración: revisa que estén en el mismo archivo.
 
 ### Tema 6: Patrón Transactional Outbox · Integración · 25 min
@@ -901,6 +928,9 @@ sb12-outbox
 Solo cambia `application.yml`: `max.block.ms: 5000` hace que el productor se rinda a los 5 segundos (por defecto espera 60). Con la aplicación encendida, apaga Kafka y crea un pedido.
 
 `src/main/resources/application.yml` <!-- v3 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (70 líneas)</summary>
 
 ```yaml
 spring:
@@ -975,6 +1005,8 @@ logging:
     level: "%5p [%X{solicitud:-sin-solicitud}]"
 ```
 
+</details>
+
 ```salida
 $ docker compose stop kafka
  Container sbb-reparto-kafka-1 Stopping 
@@ -1022,6 +1054,9 @@ CREATE TABLE outbox_eventos (
 ```
 
 `src/main/java/co/reparto/api/outbox/OutboxEvento.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (50 líneas)</summary>
 
 ```java
 package co.reparto.api.outbox;
@@ -1075,6 +1110,8 @@ public class OutboxEvento {
     public Instant getEnviado() { return enviado; }
 }
 ```
+
+</details>
 
 `src/main/java/co/reparto/api/outbox/OutboxRepository.java`
 
@@ -1210,6 +1247,9 @@ Con Kafka apagado, el pedido se creó y su evento quedó en `outbox_evento` con 
 1. Guarda la migración y las clases de la outbox, borra `PedidoKafkaPublisher.java`, reinicia, apaga Kafka y crea un pedido. Debes ver: la respuesta en menos de un segundo y una fila en `outbox_eventos` con `enviado` vacío.
 2. Enciende Kafka con `docker compose start kafka` y espera unos segundos. Debes ver: `Outbox: evento … (pedido …) enviado a Kafka` y `Facturación: factura creada para el pedido …`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Patrón Transactional Outbox», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si al arrancar Hibernate se queja del tipo de la columna `payload`, falta `@Column(columnDefinition = "text")` en ese campo (el capítulo 4 dejó `ddl-auto: validate`). Si el relay nunca escribe, falta `@EnableScheduling` en la clase principal (capítulo 8).
 
 ### Tema 7: El error más común: el error de deserialización · Integración · 15 min
@@ -1255,6 +1295,9 @@ El mismo error, miles de veces en 5 segundos: el consumidor que tiene esa partic
 Solo cambia `application.yml`: el deserializador del consumidor pasa a `ErrorHandlingDeserializer`, que delega en el de JSON (`spring.deserializer.value.delegate.class`).
 
 `src/main/resources/application.yml` <!-- v4 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (71 líneas)</summary>
 
 ```yaml
 spring:
@@ -1330,6 +1373,8 @@ logging:
     level: "%5p [%X{solicitud:-sin-solicitud}]"
 ```
 
+</details>
+
 ```salida
 $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 2026-12-09T00:42:06.128-05:00 ERROR [sin-solicitud] 7114 --- [reparto-api] [        kafka-1] o.s.kafka.listener.DefaultErrorHandler   : Backoff FixedBackOffExecution[interval=0, currentAttempts=1, maxAttempts=0] exhausted for pedidos-0@5
@@ -1347,6 +1392,9 @@ Ahora el «hola» produce un solo error por grupo (`DefaultErrorHandler`: no hay
 Las pruebas `@SpringBootTest` del capítulo 5 levantan la aplicación entera, y ahora esta usa Redis, RabbitMQ y Kafka. Igual que con PostgreSQL, Testcontainers los arranca para las pruebas: dos dependencias nuevas en `build.gradle.kts` y tres `@Bean` en `TestcontainersConfiguration`.
 
 `build.gradle.kts` <!-- v2 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (61 líneas)</summary>
 
 ```kotlin
 plugins {
@@ -1412,6 +1460,8 @@ tasks.withType<Test> {
 }
 ```
 
+</details>
+
 `src/test/java/co/reparto/api/TestcontainersConfiguration.java`
 
 ```java
@@ -1470,6 +1520,9 @@ Las 15 pruebas del capítulo 5 siguen en verde. `@ServiceConnection(name = "redi
 1. Cambia el deserializador a `ErrorHandlingDeserializer` con su `delegate.class` y reinicia. Debes ver: una línea `Backoff … exhausted for pedidos-…` por grupo y, enseguida, `Facturación: factura creada…` de los pedidos que estaban atascados.
 
 2. Agrega las dependencias y los contenedores de `TestcontainersConfiguration` y ejecuta `./gradlew test` (con Docker encendido). Debes ver: `BUILD SUCCESSFUL`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: el error de deserialización», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el error sigue repitiéndose, la propiedad `spring.deserializer.value.delegate.class` quedó fuera de `properties` o mal escrita. Si la aplicación no arranca, revisa el nombre completo `org.springframework.kafka.support.serializer.JacksonJsonDeserializer`.
 

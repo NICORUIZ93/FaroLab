@@ -707,6 +707,9 @@ Hay un tercer caso: un dato que depende de otro pero que la persona también cam
 1. Copia el ejemplo 1 y toca «Dañar». Debes ver: «Cantidad: 1» y «Total: 99»: el total copiado quedó mal.
 2. Copia el ejemplo 2 y toca «Uno más». Debes ver: «Cantidad: 2» y «Total: 5000».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cuándo no usar effect()», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** en el paso 2 sigue el botón «Dañar» → copiaste solo el `app.ts`; el `app.html` del ejemplo 2 también cambia y trae «Uno más». En el paso 1 el total no se daña → el botón no dice `total.set(99)`. La terminal dice que no encuentra `computed` → agrégalo al `import` de `@angular/core`.
 
 ### Tema 8: El error más común: olvidar los paréntesis o mutar un arreglo · Aplicación · 15 min
@@ -838,6 +841,9 @@ Ahora el signal recibe un arreglo nuevo, avisa, y el computed cuenta 2.
 #### Comprueba que funciona
 
 1. Cambia a `{{ cantidad() }}`. Debes ver: «Cantidad: 1» y ningún aviso.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: olvidar los paréntesis o mutar un arreglo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el ejemplo 2 el número sí sube → tu `agregar()` usa `update` en vez de `push`, que es el arreglo del ejemplo 3. En el ejemplo 3 la terminal marca un error de tipos → escribiste `lista.push(…)`, que devuelve un número; `update` debe devolver un arreglo nuevo: `[...lista, 'Pan de bono']`.
 

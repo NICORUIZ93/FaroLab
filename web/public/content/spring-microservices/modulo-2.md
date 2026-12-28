@@ -52,6 +52,9 @@ $ curl -s -X PUT localhost:8081/pedidos/2/conductor/99
 
 1. Arranca los dos servicios del capítulo 1 y ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si el arranque dice `Connection to localhost:5433 refused`, faltó `docker compose up -d`. Si el `PUT` responde 404, ese pedido no existe en tu base: créalo con el `POST` del ejemplo.
 
 ### Tema 2: RestClient entre servicios · Aplicación · 25 min
@@ -310,6 +313,9 @@ public class ConductoresClient {
 
 `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoService.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (58 líneas)</summary>
+
 ```java
 package co.reparto.pedidos.pedido;
 
@@ -371,6 +377,8 @@ public class PedidoService {
 }
 ```
 
+</details>
+
 Reinicia los dos servicios y prueba:
 
 ```salida
@@ -399,6 +407,9 @@ Con el conductor 1, el log muestra su nombre: llegó por HTTP. Con el 99, `condu
 1. Ejecuta `curl -s localhost:8082/conductores/1`. Debes ver: `{"id":1,"nombre":"Carlos Ruiz","placa":"ABC123"}`.
 2. Ejecuta `curl -s -X PUT localhost:8081/pedidos/2/conductor/1` y mira la terminal de `pedidos-service`. Debes ver: `Pedido 2 asignado a Carlos Ruiz`.
 3. Ejecuta `curl -s localhost:8082/conductores/99`. Debes ver: `{"detail":"No existe el conductor 99","status":404,"title":"Not Found"}`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «RestClient entre servicios», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `pedidos-service` no arranca y dice `Could not resolve placeholder 'reparto.conductores-url'`, falta esa línea en su `application.yml`. Si el paso 1 responde `[]` o 404, tu base de conductores está vacía: crea a Carlos Ruiz con el `POST` del capítulo 0.
 
@@ -506,6 +517,9 @@ El mismo resultado que con la clase escrita a mano, con menos código.
 
 1. Cambia `ConductoresClient` por la interfaz, crea `ClientesHttpConfig`, ajusta el `application.yml` y reinicia `pedidos-service`. Debes ver: `Started PedidosServiceApplication`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «HTTP Interface (@HttpExchange)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si el arranque falla porque no encuentra un bean `ConductoresClient`, falta `@ImportHttpServices` o el nombre de la interfaz en `types`. Si la llamada falla, revisa que `base-url` esté debajo de `spring.http.serviceclient.conductores` con esa sangría exacta.
 
 ### Tema 4: Timeouts de conexión y de lectura · Aplicación · 20 min
@@ -529,6 +543,9 @@ ms02-timeouts
 `ConductorController` duerme el tiempo que diga `conductores.demora` (cero si no se pone):
 
 `conductores-service/src/main/java/co/reparto/conductores/conductor/ConductorController.java` <!-- c2-lento-2 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (45 líneas)</summary>
 
 ```java
 package co.reparto.conductores.conductor;
@@ -577,6 +594,8 @@ public class ConductorController {
     }
 }
 ```
+
+</details>
 
 Arranca conductores con cinco segundos de demora y mide la llamada:
 
@@ -646,6 +665,9 @@ A los 2 segundos la llamada se cancela (`HttpTimeoutException`) y el hilo queda 
 
 1. Arranca `conductores-service` con `--args='--conductores.demora=5s'` y ejecuta el `curl` con `-w` del ejemplo 1 sin timeouts. Debes ver: la respuesta correcta y un tiempo de unos `5` segundos.
 2. Agrega `read-timeout: 2s`, reinicia `pedidos-service` y repite. Debes ver: `"status":500` y un tiempo de unos `2` segundos.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Timeouts de conexión y de lectura», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si con el timeout sigue tardando 5 segundos, `read-timeout` quedó con otra sangría (debe ir al nivel de `base-url`) o no reiniciaste `pedidos-service`. Si nunca tarda, arrancaste conductores sin `--args`: detenlo y arráncalo con la demora.
 
@@ -723,6 +745,9 @@ El pedido 50 no existe (404 de `pedidos-service`), y la asignación correcta sig
 
 1. Agrega `ManejadorDeErrores`, reinicia `pedidos-service` y ejecuta `curl -s -i -X PUT localhost:8081/pedidos/1/conductor/99`. Debes ver: `HTTP/1.1 422` y `{"detail":"No existe el conductor 99","status":422,"title":"Conductor no válido"}`.
 2. Ejecuta `curl -s localhost:8081/pedidos/50`. Debes ver: `{"detail":"No existe el pedido 50","status":404,"title":"Not Found"}`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Propagar errores (ProblemDetail)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sigue saliendo `"status":500`, la clase no está debajo de `co.reparto.pedidos` o le falta `@RestControllerAdvice`. Si el 404 del paso 2 trae `timestamp` y `path` en vez de `detail`, falta `spring.mvc.problemdetails.enabled: true` en `pedidos-service`.
 

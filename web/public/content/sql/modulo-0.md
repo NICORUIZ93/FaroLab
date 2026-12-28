@@ -143,6 +143,9 @@ Runtime error near line 9: CHECK constraint failed: precio_centavos >= 0 (19)
 1. Ejecuta el ejemplo: dos errores y siguen siendo 3 filas. El Monitor tiene stock 0 por el `DEFAULT`.
 2. Añade un producto propio y vuelve a listar.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Insertar y leer con SELECT», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** ejecuta antes el ejemplo del tema 1, que crea la tabla.
 
 ### Tema 3: Actualizar y borrar con cuidado · Fundamentos · 45 min

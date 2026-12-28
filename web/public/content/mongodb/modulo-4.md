@@ -187,6 +187,9 @@ Ojo: `$unwind` **elimina** los documentos con la lista vacía. Si debes conserva
 1. Ejecuta el ejemplo.
 2. Borra al cliente `eva` y repite: Bogotá baja a 2, porque su `$lookup` queda vacío y `$unwind` lo descarta.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Abrir listas y unir colecciones», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** comprueba que `localField` es `cliente`.
 
 ### Tema 3: Informes: por mes y varios a la vez · Experto · 40 min
@@ -259,6 +262,9 @@ apagado
 
 1. Ejecuta los ejemplos.
 2. Explica cuándo te serviría `$merge`: para un informe caro que se consulta muchas veces y puede tener unos minutos de retraso.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Informes: por mes y varios a la vez», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `$merge` debe ser la última etapa.
 

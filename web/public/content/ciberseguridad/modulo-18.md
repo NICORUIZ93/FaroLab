@@ -332,6 +332,9 @@ ciber18-agente
 
 `ia/agente.py`
 
+<details>
+<summary>Red de seguridad: ver código completo (59 líneas)</summary>
+
 ```python
 """Agente de oficina. Uso: python3 agente.py <confiado|protegido>"""
 import json, sys
@@ -393,6 +396,8 @@ if __name__ == "__main__":
         enviados, motivos = atender(pedido, acta, politica)
         print(f"{titulo}: enviados={enviados} {motivos}")
 ```
+
+</details>
 
 ```bash
 echo '[confiado]'; python3 agente.py confiado

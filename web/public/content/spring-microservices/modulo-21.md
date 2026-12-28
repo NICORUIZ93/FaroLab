@@ -62,6 +62,9 @@ docker compose config --format json | python3 puertos.py
 
 Diecisiete líneas, todas con `0.0.0.0`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: todas las puertas abiertas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** ejecuta el comando en la carpeta donde está `compose.yaml`.
 
 ---
@@ -93,6 +96,9 @@ flowchart LR
 ```
 
 **Archivo — `compose.prod.yaml`**
+
+<details>
+<summary>Red de seguridad: ver código completo (47 líneas)</summary>
 
 ```yaml
 # Encima de compose.yaml:  export COMPOSE_FILE=compose.yaml:compose.prod.yaml
@@ -143,6 +149,8 @@ services:
               '--create', '--if-not-exists', '--topic', 'pedidos', '--partitions', '3']
     depends_on: {kafka: {condition: service_healthy}}
 ```
+
+</details>
 
 **Archivo — `prometheus.prod.yml`**
 
@@ -221,6 +229,9 @@ docker compose config --format json | python3 puertos.py
 
 Cuatro líneas, todas con `127.0.0.1`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Una sola puerta», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si `!reset` da error, actualiza Docker Compose: necesitas la versión 2.24 o posterior.
 
 ---
@@ -295,6 +306,9 @@ TODO EN ORDEN
 
 Diez marcas `✓` y `TODO EN ORDEN`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El recorrido completo, en un script», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la línea `✗` dice qué paso falló y muestra lo que respondió.
 
 ---
@@ -317,6 +331,9 @@ ms21-caos
 ```
 
 **Archivo — `caos.sh`**
+
+<details>
+<summary>Red de seguridad: ver código completo (49 líneas)</summary>
 
 ```bash
 #!/usr/bin/env bash
@@ -370,6 +387,8 @@ esperar; echo "respondió tras $((SECONDS - INICIO)) s, sin tocar nada"
 N=$(nuevo); echo "confirmar: $(confirmar $N $TRES | resumido)"
 ```
 
+</details>
+
 ```bash
 bash caos.sh
 ```
@@ -402,6 +421,9 @@ confirmar: 200 ASIGNADO
 #### Comprueba que funciona
 
 Un solo cobro, el aviso tras encender Kafka y el reinicio de `0 -> 1`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Caos: apagar piezas a propósito», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en un equipo lento, sube las esperas; mira `docker compose ps` para ver qué no está `healthy`.
 

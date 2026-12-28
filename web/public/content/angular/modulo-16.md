@@ -135,6 +135,9 @@ export const appConfig: ApplicationConfig = {
 
 1. Copia el ejemplo 1 (`app.config.ts` sin `provideHttpClient`), guarda y, con `npm start` encendido, abre `http://localhost:4200`. Debes ver: «HttpClient está listo».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «provideHttpClient y withFetch()», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la página queda en blanco → abre la consola (F12): si habla de un proveedor de `HttpClient`, tu proyecto es anterior a Angular 22 y necesita `provideHttpClient()` como en el ejemplo 2. La terminal marca que no encuentra `HttpClient` → se importa de `@angular/common/http`.
 
 ### Tema 2: GET con HttpClient y toSignal · Fundamentos · 20 min
@@ -156,6 +159,9 @@ a16-get-tosignal
 En la raíz del proyecto (al lado de `src`, no dentro), crea la carpeta `api` y dentro este archivo. No hay que instalar nada: solo usa Node.js.
 
 `api/servidor.mjs`
+
+<details>
+<summary>Red de seguridad: ver código completo (52 líneas)</summary>
 
 ```js
 // La API de práctica de La Espiga: solo Node.js, sin instalar nada.
@@ -211,6 +217,8 @@ http.createServer((req, res) => {
   });
 }).listen(4416, () => console.log('API de La Espiga en http://localhost:4416'));
 ```
+
+</details>
 
 Abre una terminal nueva en VS Code (Terminal → New Terminal) y enciéndelo. Esa terminal queda ocupada: ahí aparece cada petición que llega.
 
@@ -323,6 +331,9 @@ Así se ve los dos primeros segundos: `productos()` vale `[]`, el `initialValue`
 #### Comprueba que funciona
 
 1. Copia el ejemplo 2 en `app.ts` y `app.html`, guarda y abre `http://localhost:4200`. Debes ver: «Pan de bono: 2500», «Almojábana: 2200» y «Mantecada: 3000», y en la terminal del servidor `GET /api/productos -> 200`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «GET con HttpClient y toSignal», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `node` dice que no encuentra `api/servidor.mjs` → la carpeta `api` quedó dentro de `src`, o la terminal está en otra carpeta: debe estar al lado de `src`. La lista sale vacía y la terminal del servidor no muestra nada → el servidor está apagado: enciéndelo y recarga.
 
@@ -503,6 +514,9 @@ DELETE responde 204, sin cuerpo: por eso el mensaje se escribe a mano y no sale 
 #### Comprueba que funciona
 
 1. Cambia al ejemplo 3, reinicia el servidor (Ctrl + C y `node api/servidor.mjs`) y toca Crear, Actualizar y Borrar en ese orden. Debes ver: «Borrado: Mantecada» y en el servidor `POST /api/productos -> 201`, `PUT /api/productos/1 -> 200` y `DELETE /api/productos/3 -> 204`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «POST, PUT y DELETE», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el Roscón sale con un número mayor que 4 → ya habías creado Roscones: reinicia el servidor para volver a los tres productos. «Borrar» no muestra nada y el servidor responde 404 al DELETE → la Mantecada ya estaba borrada: reinicia el servidor.
 
@@ -726,6 +740,9 @@ Así se ve después de tocar Siguiente tres veces. El servidor respondió `GET /
 
 1. Copia el ejemplo 1, guarda y toca «Siguiente» una vez. Debes ver: «Almojábana: 2200», y en la terminal del servidor `GET /api/productos/1 -> 200` y luego `GET /api/productos/2 -> 200`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «httpResource que depende de un signal», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el título no cambia al tocar → la dirección no lee el signal: debe ser `` () => `${API}/${this.id()}` ``, con los paréntesis de `id()`. Ves «Ese producto no existe» antes de tiempo → en el tema 3 borraste la Mantecada (id 3) o creaste productos: reinicia el servidor.
 
 ### Tema 6: Manejo de errores: HttpErrorResponse · Aplicación · 15 min
@@ -881,6 +898,9 @@ export class App {
 
 1. Copia el ejemplo 1 y toca «Pedir». Debes ver: «Error 500: El horno se apagó».
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Manejo de errores: HttpErrorResponse», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** no aparece «El horno se apagó» → el servidor de práctica está apagado: enciéndelo con `node api/servidor.mjs`. La terminal de `npm start` marca un error en `e.status` → falta `HttpErrorResponse` en el `import` de `@angular/common/http`.
 
 ### Tema 7: Cliente generado desde OpenAPI · Aplicación · 20 min
@@ -902,6 +922,9 @@ a16-openapi
 El contrato describe dos operaciones del servidor de práctica: listar los productos y pedir uno por su `id`. Créalo en la carpeta `api`, al lado de `servidor.mjs`.
 
 `api/openapi.yaml`
+
+<details>
+<summary>Red de seguridad: ver código completo (54 líneas)</summary>
 
 ```yaml
 openapi: 3.0.3
@@ -959,6 +982,8 @@ components:
         precio:
           type: integer
 ```
+
+</details>
 
 **Ejemplo 2 · Generar el cliente**
 
@@ -1197,6 +1222,9 @@ Si algún día cambia la dirección del servidor, se corrige en una sola línea.
 1. Copia el ejemplo 1 (`/api/producto`, sin s), ejecuta `ng build` y luego abre la página con la consola (F12). Debes ver: el build sin errores, «No se pudieron cargar los productos», en la consola `the server responded with a status of 404 (Not Found)` y en la terminal del servidor `GET /api/producto -> 404`.
 2. Cambia al ejemplo 2 (puerto 4417). Debes ver: el mismo texto en la página, en la consola `net::ERR_CONNECTION_REFUSED` y ninguna línea nueva en la terminal del servidor.
 3. Cambia al ejemplo 3, con `const API`. Debes ver: «3 productos».
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: una dirección mal escrita», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el paso 3 sigue el error → compara la dirección con lo que dice la terminal del servidor: `http://localhost:4416`. Si la terminal del servidor tampoco muestra nada, el servidor se apagó al cerrar esa terminal: vuelve a encenderlo.
 

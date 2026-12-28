@@ -42,6 +42,9 @@ km10-ingress
 
 `entrada/apps.yaml`
 
+<details>
+<summary>Red de seguridad: ver código completo (49 líneas)</summary>
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -93,6 +96,8 @@ spec:
   selector: {app: aurora-api}
   ports: [{port: 80}]
 ```
+
+</details>
 
 ```bash
 mkdir -p ~/labs/kubernetes/aurora/entrada && cd ~/labs/kubernetes/aurora/entrada

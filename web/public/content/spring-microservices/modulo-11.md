@@ -30,6 +30,9 @@ Reemplaza `pasarela.py` por esta versión. Rechaza con `402` los cargos de más 
 
 `pasarela.py`
 
+<details>
+<summary>Red de seguridad: ver código completo (74 líneas)</summary>
+
 ```python
 # Pasarela de pagos de mentira, para el ejercicio: python3 pasarela.py
 # Rechaza (402) los cargos de más de 500000. DEMORA=6 tarda 6 s en responder;
@@ -106,6 +109,8 @@ class Pasarela(BaseHTTPRequestHandler):
 sys.stdout.reconfigure(line_buffering=True)
 ThreadingHTTPServer(('localhost', 8099), Pasarela).serve_forever()
 ```
+
+</details>
 
 **Ejemplo 2 · Un pago rechazado**
 
@@ -193,6 +198,9 @@ Ana no pagó, tiene conductor, y Carlos está en dos pedidos. Además, un «no»
 
 1. Compara las dos tablas. Debes ver: un solo pago y dos pedidos `ASIGNADO` con el conductor 1.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si Ana tiene un pago, sigue corriendo la pasarela anterior: deténla y arranca la nueva.
 
 ### Tema 2: Coreografía vs Orquestación: cuándo usar cada una · Experto · 30 min
@@ -231,6 +239,9 @@ CREATE TABLE reservas (
 ```
 
 `conductores-service/src/main/java/co/reparto/conductores/conductor/ReservaController.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (48 líneas)</summary>
 
 ```java
 package co.reparto.conductores.conductor;
@@ -283,6 +294,8 @@ public class ReservaController {
 }
 ```
 
+</details>
+
 Reinicia `conductores-service` y pruébalo con el pedido imaginario 101 (la base conserva a Carlos):
 
 ```salida
@@ -313,6 +326,9 @@ En esos comandos se omite la cabecera del token: usa `auth`. Repetir la reserva 
 #### Comprueba que funciona
 
 1. Reserva el mismo conductor para dos pedidos. Debes ver: `204` y luego `409`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Coreografía vs Orquestación: cuándo usar cada una», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el segundo da `204`, falta `UNIQUE` en `conductor_id`: revisa la migración y empieza limpio.
 
@@ -479,6 +495,9 @@ La prueba del capítulo 10 cambia con la firma del servicio:
 
 `pagos-service/src/test/java/co/reparto/pagos/PagosIdempotentesTest.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (53 líneas)</summary>
+
 ```java
 package co.reparto.pagos;
 
@@ -534,6 +553,8 @@ class PagosIdempotentesTest {
     }
 }
 ```
+
+</details>
 
 **Ejemplo 2 · Los estados del pedido**
 
@@ -639,6 +660,9 @@ En `application.yml` de `pedidos-service`, dentro de `spring.http.serviceclient`
 
 `pedidos-service/src/main/java/co/reparto/pedidos/saga/PedidoSagaOrquestador.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (89 líneas)</summary>
+
 ```java
 package co.reparto.pedidos.saga;
 
@@ -730,6 +754,8 @@ public class PedidoSagaOrquestador {
     }
 }
 ```
+
+</details>
 
 En `PedidoController`, recibe el orquestador en el constructor y agrega (con los `import` de `ResponseEntity` y del orquestador):
 
@@ -828,6 +854,9 @@ Si `conductores-service` está caído al entregar, la entrega se guarda igual y 
 
 1. Ejecuta las pruebas. Debes ver: todas en `PASSED`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Implementar `PedidoSagaOrquestador` en `pedidos-service`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si `PedidosSecurityTest` falla al arrancar, falta el `@MockitoBean` del orquestador.
 
 ### Tema 4: Prueba en caliente: confirmar y compensar con curl · Experto · 20 min
@@ -902,6 +931,9 @@ Solo queda la reserva del pedido 1. Repetir la confirmación del pedido 2 devuel
 
 1. Consulta `reservas`. Debes ver: una sola fila, la del pedido 1.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Prueba en caliente: confirmar y compensar con curl», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si hay dos, la rama de rechazo no llamó a `liberar`.
 
 ### Tema 5: Aislamiento semántico (estados intermedios visibles) · Experto · 25 min
@@ -951,6 +983,9 @@ Mientras el cobro está en curso, el pedido dice `PENDIENTE_PAGO`, no se puede e
 #### Comprueba que funciona
 
 1. Consulta el pedido durante la demora. Debes ver: `PENDIENTE_PAGO`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Aislamiento semántico (estados intermedios visibles)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si ya dice `ASIGNADO`, la pasarela no tiene la demora, o tardaste más de 2 segundos: pon `DEMORA=2` y repite.
 

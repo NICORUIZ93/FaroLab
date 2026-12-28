@@ -59,6 +59,9 @@ Esta es la foto de antes. Al final del capítulo, el mismo dominio, los mismos p
 
 1. En la carpeta `reparto-nucleo` del capítulo 11 ejecuta `./gradlew -q run`. Debes ver: `Pedido <un id>, tarifa $9.000`, `¿Quedó guardado? true` y `Rechazado: El peso debe estar entre 1 y 50 kg: 51`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si sale `NullPointerException ... "this.repositorio" is null`, quedó el error del tema 7 del capítulo 11 → vuelve a poner `new PedidoRepositoryEnMemoria()` en la consola. Si una prueba sale `FAILED` con `expected: $8.000`, quedó el cambio del ejemplo 3 de su tema 6 → vuelve a `9_000`.
 
 ### Tema 2: Crear el proyecto con Spring Initializr (start.spring.io) · Fundamentos · 15 min
@@ -182,6 +185,9 @@ Aparece el logo de Spring, la versión 4.2.0 y `Started RepartoApplication`. Des
 #### Comprueba que funciona
 
 1. Sin cambiar nada, entra a la carpeta `reparto` y ejecuta `./gradlew bootRun`. Debes ver: el logo con ` :: Spring Boot ::                (v4.2.0)`, la línea `Started RepartoApplication in ...` y `BUILD SUCCESSFUL`. El programa termina solo porque aún no hay servidor web.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Crear el proyecto con Spring Initializr (start.spring.io)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el `RepartoApplication.java` aparece en otra ruta, escribiste mal el Package name → debe ser exactamente `co.reparto.pedidos`. Si Gradle dice que la versión de Java no es compatible, tu terminal usa un Java distinto del 25 → revisa con `java -version`.
 
@@ -332,6 +338,9 @@ BUILD SUCCESSFUL in 21s
 2. Ejecuta `./gradlew build`. Debes ver: `RepartoApplicationTests > contextLoads() PASSED` y `BUILD SUCCESSFUL`. Las clases compilaron sin tocarlas.
 3. Cambia `NotificadorEnConsola.java` por la versión con log del ejemplo 2 y ejecuta `./gradlew build`. Debes ver: otra vez `contextLoads() PASSED` y `BUILD SUCCESSFUL`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Mover el código sin cambiarlo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si el build falla con `cannot find symbol` en `RepartoConsola`, copiaste también `adapter/in/consola` → bórrala de `reparto`. Si falla con `package co.reparto.pedidos.domain does not exist`, copiaste las carpetas un nivel arriba o abajo → deben quedar en `src/main/java/co/reparto/pedidos/`.
 
 ### Tema 4: Configuración con @Configuration y @Bean · Aplicación · 20 min
@@ -438,6 +447,9 @@ Solo dos archivos nombran Spring: el que arranca la aplicación y el que conecta
 
 1. Guarda `PedidoConfig.java` en `src/main/java/co/reparto/pedidos/config/`, cambia la prueba por la del ejemplo 1 y ejecuta `./gradlew test`. Debes ver: `RepartoApplicationTests > laAplicacionArranca() PASSED`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Configuración con @Configuration y @Bean», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si el segundo `grep` da más de `0`, pusiste una anotación de Spring (`@Service`, `@Component`) en `PedidoService` o en el dominio → quítala; el que conecta es `PedidoConfig`. Si la prueba no encuentra beans, `PedidoConfig` quedó fuera del paquete `co.reparto.pedidos` y Spring no lo ve.
 
 ### Tema 5: Ejecutar con ./gradlew bootRun · Aplicación · 15 min
@@ -534,6 +546,9 @@ Spring arranca igual y la prueba sigue en verde. Quitar un adaptador de entrada 
 1. Guarda `PedidosDeEjemplo.java` en `src/main/java/co/reparto/pedidos/adapter/in/consola/` y ejecuta `./gradlew bootRun`. Debes ver: `Started RepartoApplication`, luego `Pedido <un id>, tarifa $9.000` y `Rechazado: El peso debe estar entre 1 y 50 kg: 51`.
 2. Borra `PedidosDeEjemplo.java` y su carpeta `adapter/in/consola`, y ejecuta `./gradlew bootRun`. Debes ver: `Started RepartoApplication` y `BUILD SUCCESSFUL`, sin las líneas del pedido.
 3. Ejecuta `./gradlew test`. Debes ver: `RepartoApplicationTests > laAplicacionArranca() PASSED`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Ejecutar con ./gradlew bootRun», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 1 Spring arranca pero no salen las líneas del pedido, a `PedidosDeEjemplo` le falta `@Component` → sin la anotación Spring no lo crea. Si en el paso 2 siguen saliendo, el archivo no se borró de verdad o quedó en otra carpeta del proyecto.
 

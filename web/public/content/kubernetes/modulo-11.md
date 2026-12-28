@@ -271,6 +271,9 @@ km11-ingress-tls
 
 `tls/web.yaml`
 
+<details>
+<summary>Red de seguridad: ver código completo (46 líneas)</summary>
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -319,6 +322,8 @@ spec:
                 name: aurora-web
                 port: {number: 80}
 ```
+
+</details>
 
 ```bash
 cd ~/labs/kubernetes/aurora/tls

@@ -30,6 +30,9 @@ Sustituye `pasarela.py` por esta versión:
 
 **Archivo — `pasarela.py`**
 
+<details>
+<summary>Red de seguridad: ver código completo (101 líneas)</summary>
+
 ```python
 # Pasarela de pagos de mentira, para el ejercicio: python3 pasarela.py
 # Rechaza (402) los cargos de más de 500000. DEMORA=6 tarda 6 s en responder;
@@ -134,6 +137,8 @@ sys.stdout.reconfigure(line_buffering=True)
 ThreadingHTTPServer((os.environ.get('ESCUCHA', 'localhost'), 8099), Pasarela).serve_forever()
 ```
 
+</details>
+
 En `compose.yaml`, deja el bloque de la pasarela así:
 
 ```yaml
@@ -190,6 +195,9 @@ La pasarela cobró 18.000 y tu base no tiene nada.
 
 `503`, cero filas en tu base y un cargo en la pasarela.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: el silencio no es un «no»», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si responde `200`, el modo no quedó puesto: repite la línea `m` y comprueba que devuelve `"demora": 6`.
 
 ---
@@ -227,6 +235,9 @@ ALTER TABLE pagos ALTER COLUMN estado SET DEFAULT 'PENDIENTE';
 ```
 
 **Archivo — `pagos-service/src/main/java/co/reparto/pagos/PagosService.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (54 líneas)</summary>
 
 ```java
 package co.reparto.pagos;
@@ -285,6 +296,8 @@ public class PagosService {
 }
 ```
 
+</details>
+
 **Archivo — `pagos-service/src/main/java/co/reparto/pagos/PasarelaClient.java`**
 
 ```java
@@ -335,6 +348,9 @@ public class PasarelaClient {
 ```
 
 **Archivo — `pagos-service/src/test/java/co/reparto/pagos/PagosIdempotentesTest.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (72 líneas)</summary>
 
 ```java
 package co.reparto.pagos;
@@ -411,6 +427,8 @@ class PagosIdempotentesTest {
 }
 ```
 
+</details>
+
 ```bash
 ./gradlew :pagos-service:test --rerun
 ```
@@ -424,6 +442,9 @@ BUILD SUCCESSFUL in 12s
 #### Comprueba que funciona
 
 Dos pruebas en `PASSED`: ocho peticiones a la vez dejan una fila, y un cobro sin respuesta queda `PENDIENTE` hasta que se aprueba.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Guardar el intento antes de cobrar», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** comprueba que Docker esté encendido: las pruebas levantan su propio PostgreSQL.
 
@@ -446,6 +467,9 @@ ms18-aviso
 ```
 
 **Archivo — `pagos-service/src/main/java/co/reparto/pagos/VerificadorDeFirma.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (59 líneas)</summary>
 
 ```java
 package co.reparto.pagos;
@@ -509,6 +533,8 @@ public class VerificadorDeFirma {
 }
 ```
 
+</details>
+
 **Archivo — `pagos-service/src/main/java/co/reparto/pagos/AvisosController.java`**
 
 ```java
@@ -559,6 +585,9 @@ public class AvisosController {
 ```
 
 **Archivo — `pagos-service/src/main/java/co/reparto/pagos/ConciliacionController.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (54 líneas)</summary>
 
 ```java
 package co.reparto.pagos;
@@ -616,6 +645,8 @@ public class ConciliacionController {
     }
 }
 ```
+
+</details>
 
 La conciliación se explica en el tema 5. En `application.yml`, el bloque `pasarela` queda así:
 
@@ -676,6 +707,9 @@ El cliente vio un `503`, pero el aviso ya había aprobado el pago. Al reintentar
 #### Comprueba que funciona
 
 El pedido 2 queda `APROBADO` aunque la primera llamada fallara.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El aviso firmado de la pasarela», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** mira `docker compose logs pasarela`: `aviso ... fallido` indica que no llegó a `pagos-service`; revisa `AVISOS_URL`.
 
@@ -787,6 +821,9 @@ BUILD SUCCESSFUL in 12s
 #### Comprueba que funciona
 
 Tres `401`, un `200` y seis pruebas en `PASSED`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Rechazar avisos falsos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el aviso auténtico da `401`, el secreto de `avisar.sh` no es el de `application.yml`.
 

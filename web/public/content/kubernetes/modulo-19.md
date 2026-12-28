@@ -162,6 +162,9 @@ La API de Kubernetes es HTTP. Este programa la llama directamente para que veas 
 
 `operadores/operador.py`
 
+<details>
+<summary>Red de seguridad: ver código completo (70 líneas)</summary>
+
 ```python
 # Convierte cada Backup en un CronJob y corrige cualquier diferencia
 import json
@@ -235,6 +238,8 @@ while True:
     time.sleep(2)
 ```
 
+</details>
+
 `kubectl proxy` abre en tu equipo un acceso a la API con tu usuario. Así pruebas el operador antes de instalarlo.
 
 ```bash
@@ -290,6 +295,9 @@ La copia es un `echo` para centrarnos en el operador. En producción ese contene
 1. Ejecuta los dos ejemplos.
 2. Explica por qué el operador compara antes de escribir: si escribiera siempre, generaría cambios sin parar y cargaría la API.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El operador: hacer real lo que se declaró», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si `operador.log` muestra `error:`, comprueba que `kubectl proxy` sigue corriendo en el puerto 8001.
 
 ### Tema 3: Instalarlo en el clúster con permisos mínimos · Experto · 50 min
@@ -313,6 +321,9 @@ km19-rbac
 **Ejemplo 1 · Cuenta, permisos y Deployment**
 
 `operadores/despliegue.yaml`
+
+<details>
+<summary>Red de seguridad: ver código completo (46 líneas)</summary>
 
 ```yaml
 apiVersion: v1
@@ -362,6 +373,8 @@ spec:
         - name: codigo
           configMap: {name: operador-codigo}
 ```
+
+</details>
 
 ```bash
 kill %1 %2 2>/dev/null; wait 2>/dev/null     # detiene el operador local y el proxy

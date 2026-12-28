@@ -73,6 +73,7 @@ Archivo leído en UTF-8: Café Bogotá — Pedido #1 (ñ)
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «NIO.2 moderno: Path, Files y UTF-8 explícito», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Procesar archivos grandes en streaming con Files.lines · Integración · 35 min
 
 #### Explicación
@@ -139,6 +140,7 @@ Total CSV procesado en streaming: 3460 centavos
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Procesar archivos grandes en streaming con Files.lines», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Contratos JSON seguros: mapeo limpio y escape de caracteres · Integración · 35 min
 
 #### Explicación
@@ -206,6 +208,7 @@ Contrato JSON seguro: {"cliente":"Ana \"La Jefe\"\nBogotá"}
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Contratos JSON seguros: mapeo limpio y escape de caracteres», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 4: Fechas y zonas horarias sin errores con java.time · Integración · 40 min
 
 #### Explicación
@@ -269,6 +272,7 @@ Hora operador Madrid: 2026-12-13T19:30:00+01:00
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Fechas y zonas horarias sin errores con java.time», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 5: Dinero y tasas exactas con BigDecimal y RoundingMode · Integración · 40 min
 
 #### Explicación
@@ -329,6 +333,7 @@ Total exacto:          178.38
 
 ---
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dinero y tasas exactas con BigDecimal y RoundingMode», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 6: Expresiones regulares eficientes con Pattern precompilado · Integración · 30 min
 
 #### Explicación

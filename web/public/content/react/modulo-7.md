@@ -286,6 +286,9 @@ con dato dañado: 1
 1. Ejecuta el ejemplo.
 2. Escribe `useContador(inicial)` que devuelva el valor, `sumar` y `reiniciar`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Hooks propios», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `renderHook` monta un componente invisible que solo llama a tu hook.
 
 ## Autoevaluación del capítulo

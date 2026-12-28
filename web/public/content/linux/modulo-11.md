@@ -82,6 +82,9 @@ Firewall stopped and disabled on system startup
 1. Ejecuta el ejemplo.
 2. Añade `ufw allow from 10.0.0.0/8 to any port 5432` y mira el estado.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Firewall en Linux (ufw y nftables): política «denegar todo por defecto»», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** un contenedor sin privilegios no puede cambiar el firewall.
 
 ### Tema 2: Auditoría de seguridad local: permisos débiles, servicios sobrantes y logs · Experto · 40 min
@@ -184,6 +187,9 @@ openat(AT_FDCWD, "/etc/aurora.conf", O_RDONLY) = -1 ENOENT (No such file or dire
 
 1. Ejecuta el ejemplo: el mensaje genérico esconde el archivo que falta; `strace` lo nombra.
 2. En tu servidor busca muertes por memoria con `journalctl -k | grep -i 'out of memory'`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Diagnóstico profundo de fallos: strace, dmesg y logs del kernel», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** instala `strace`; en contenedores puede necesitar permisos extra.
 

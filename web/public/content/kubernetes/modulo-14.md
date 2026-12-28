@@ -65,6 +65,9 @@ kubectl patch deployment metrics-server -n kube-system --type=json -p '[{"op":"a
 
 `escalar/web.yaml`
 
+<details>
+<summary>Red de seguridad: ver código completo (51 líneas)</summary>
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -118,6 +121,8 @@ spec:
     scaleDown:
       stabilizationWindowSeconds: 30    # por defecto 300: bajamos rápido para verlo
 ```
+
+</details>
 
 ```bash
 kubectl apply -f web.yaml

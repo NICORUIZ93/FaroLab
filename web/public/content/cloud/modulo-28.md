@@ -195,6 +195,9 @@ La firma se comprueba de verdad: si cambias un carácter, falla.
 1. Ejecuta el ejemplo.
 2. Cambia el permiso a `BlobSasPermissions(write=True)` y repite. El enlace vigente responde `403`: permite escribir, no leer. Restaura `read=True`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Blob Storage y enlaces temporales», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si dice que el contenedor ya existe, reinicia con `docker compose restart` y repite.
 
 ### Tema 3: Queue Storage: tareas que esperan su turno · Experto · 35 min
@@ -327,6 +330,9 @@ apagado
 
 1. Ejecuta los dos ejemplos en orden.
 2. Sin mirar la tabla inicial, di el equivalente en Azure de S3, SQS y Secrets Manager.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Key Vault: secretos con historia, y cierre», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el token sale vacío, comprueba que el emulador siga encendido con `docker compose ps`.
 

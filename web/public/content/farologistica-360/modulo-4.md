@@ -747,6 +747,7 @@ flutter test test/pedido_test.dart
 1. Comprueba que `FaroLogisticaApp` recibe dependencias opcionales por constructor para permitir dobles de prueba en `widget_test.dart` sin tocar red real.
 2. Si cambias de usuario entre pruebas, confirma que `signOut()` borra los tres registros del almacenamiento seguro (`accessToken`, `refreshToken`, `expiration`).
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Flujo de entrega en el móvil», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Cambios offline y sincronización idempotente · Integración · 50 min
 
 #### Explicación
@@ -1236,6 +1237,7 @@ flutter test test/offline_store_test.dart
 1. Observa en `enqueueEvidence()` que el `SecretBox` concatenado usa nonce de `12` bytes y MAC de `16` bytes estándar en AES-GCM.
 2. Si cambias el archivo fuente en pruebas manuales, asegúrate de pasar una extensión válida (`.jpg`, `.jpeg` o `.png`) porque `enqueueEvidence` rechaza cualquier otro formato antes de cifrar.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cambios offline y sincronización idempotente», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Ubicación y evidencia con permiso explícito · Integración · 45 min
 
 #### Explicación

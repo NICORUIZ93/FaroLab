@@ -152,6 +152,9 @@ km06-etiquetas
 
 `organizar/pods.yaml`
 
+<details>
+<summary>Red de seguridad: ver código completo (49 líneas)</summary>
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -203,6 +206,8 @@ metadata:
 spec:
   containers: [{name: app, image: alpine:3.25, command: ["sleep", "3600"]}]
 ```
+
+</details>
 
 ```bash
 cd ~/labs/kubernetes/aurora/organizar

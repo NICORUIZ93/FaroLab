@@ -135,6 +135,7 @@ farologistica-360/
 1. Ejecuta `ls -la` en `farologistica-360/` y confirma la presencia de `settings.gradle.kts`, `build.gradle.kts`, `gradlew` y las subcarpetas de ambos servicios.
 2. Verifica que tienes clara la frontera de identidad: `ana` es dueña de los pedidos que crea; `bruno` lleva `conductor_id=1` firmado en su JWT.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Personas usuarias y límites de acceso», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Ciclo de vida de un pedido · Fundamentos · 25 min
 
 #### Explicación
@@ -224,6 +225,7 @@ ENTREGADO.permite(INCIDENCIA) -> false
 
 1. Confirma que ambos archivos están exactamente bajo `pedidos-service/src/main/java/co/reparto/pedidos/pedido/` con el paquete `package co.reparto.pedidos.pedido;`.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Ciclo de vida de un pedido», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Alcance y criterios de aceptación · Fundamentos · 30 min
 
 #### Explicación

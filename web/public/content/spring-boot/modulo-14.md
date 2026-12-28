@@ -128,6 +128,9 @@ El servidor ya no es Tomcat sino **Netty**, un servidor que no bloquea hilos. Re
 
 2. En otra terminal, ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 404 Not Found` y un JSON con `"requestId"`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el log dice `Tomcat started` → estás en el proyecto del capítulo 12 o pediste `web` en vez de `webflux`; genera otra vez. Sale «Port 8080 was already in use» → el proyecto viejo sigue corriendo en otra terminal; detenlo con `Ctrl+C`.
 
 ### Tema 2: Mono y Flux · Aplicación · 20 min
@@ -289,6 +292,9 @@ La segunda prueba muestra que un error también es una señal: después de `5000
 1. Guarda `MonoFluxTest.java` en `src/test/java/co/reparto/api` y ejecuta `./gradlew test --tests co.reparto.api.MonoFluxTest`. Debes ver: `Mono entregó: Ana Gómez`, tres líneas `Flux entregó:` y `unMonoYUnFlux() PASSED`.
 2. Reemplázala por la del Ejemplo 2 y ejecuta otra vez. Debes ver: primero `Todavía no pasa nada: nadie se ha suscrito`, luego `Tarifa: 9000`, `Tarifa: 15000`, `Tarifa: 7000`, y ninguna tarifa para el pedido de `51 kg`.
 3. Reemplázala por la del Ejemplo 3 y ejecuta otra vez. Debes ver: `unErrorTambienEsUnaSenal() PASSED` y `operadores() PASSED`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Mono y Flux», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** no se imprime ninguna línea → falta `testLogging` en `build.gradle.kts`, como dice el Ejemplo 1 del tema 1. Gradle dice que no encontró pruebas → el archivo no está en `src/test/java/co/reparto/api` o su línea `package` no es `co.reparto.api`.
 
@@ -493,6 +499,9 @@ Los tres eventos llegaron uno por segundo por la misma conexión (cada uno empie
 1. Borra `MonoFluxTest.java`, guarda `Pedido` y `PedidoController`, reinicia y ejecuta `curl -s localhost:8080/pedidos/1`. Debes ver: `{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","pesoKg":2}`.
 2. Agrega `switchIfEmpty` y `spring.webflux.problemdetails.enabled=true`, reinicia y repite. Debes ver: `HTTP/1.1 404 Not Found` y `{"detail":"No existe el pedido 9","status":404,"title":"Not Found"}`.
 3. Agrega el seguimiento, reinicia y ejecuta `curl -s -N localhost:8080/pedidos/1/seguimiento`. Debes ver: `data: Pedido 1: CREADO`, `data: Pedido 1: ASIGNADO` y `data: Pedido 1: ENTREGADO`, uno por segundo.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Controladores reactivos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** los tres eventos llegan juntos al final → olvidaste `-N` en `curl` o el método no tiene `produces = MediaType.TEXT_EVENT_STREAM_VALUE`. Sigue el `200` vacío → no reiniciaste o falta el `switchIfEmpty` en `buscar`.
 
@@ -737,6 +746,9 @@ Igual tarda 1 segundo, pero ahora la respuesta es un mensaje claro en vez de un 
 1. Agrega la demora y el `timeout`, reinicia y ejecuta `curl -s "localhost:8080/cotizacion?pesoKg=30"`. Debes ver: `"status":500` en un segundo, y en el log `java.util.concurrent.TimeoutException: Did not observe any item or terminal signal within 1000ms`.
 2. Agrega `onErrorResume`, reinicia y repite. Debes ver: `El servicio de tarifas no respondió a tiempo; intenta más tarde`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «WebClient», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la aplicación no arranca porque no hay un `WebClient.Builder` → falta la dependencia `spring-webclient` en `build.gradle.kts`. El `pesoKg=30` tarda 3 segundos y responde la tarifa → el `timeout` no quedó encadenado en `TarifaCliente`; revisa el Ejemplo 2.
 
 ### Tema 5: R2DBC · Integración · 25 min
@@ -807,6 +819,9 @@ interface PedidoRepository extends ReactiveCrudRepository<Pedido, Long> {
 
 `src/main/java/co/reparto/api/pedido/PedidoController.java` <!-- sb14-724 -->
 
+<details>
+<summary>Red de seguridad: ver código completo (48 líneas)</summary>
+
 ```java
 package co.reparto.api.pedido;
 
@@ -858,6 +873,8 @@ class PedidoController {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s localhost:8080/pedidos
 [{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","pesoKg":2},{"id":2,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10","pesoKg":5}]
@@ -872,6 +889,9 @@ Las respuestas son iguales a las del tema 3, pero ahora vienen de la tabla `pedi
 Agrega un `@PostMapping` que recibe el JSON y lo guarda con `save`:
 
 `src/main/java/co/reparto/api/pedido/PedidoController.java` <!-- sb14-783 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (57 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -933,6 +953,8 @@ class PedidoController {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s -i -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","pesoKg":3}'
 HTTP/1.1 201 Created
@@ -974,6 +996,9 @@ sb14-error-block
 El controlador recibe también el `TarifaCliente` y un método nuevo, `/pedidos/{id}/tarifa`, espera la tarifa con `block()`:
 
 `src/main/java/co/reparto/api/pedido/PedidoController.java` <!-- sb14-869 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (66 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -1044,6 +1069,8 @@ class PedidoController {
 }
 ```
 
+</details>
+
 Compila y arranca sin problema. El error aparece en la petición:
 
 ```salida
@@ -1064,6 +1091,9 @@ El mensaje dice: `block()` es bloqueante y no está permitido en el hilo `reacto
 `flatMap` recibe el pedido y devuelve el `Mono` de la tarifa; Reactor se suscribe a él y sigue cuando llega.
 
 `src/main/java/co/reparto/api/pedido/PedidoController.java` <!-- sb14-957 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (67 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -1135,6 +1165,8 @@ class PedidoController {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s localhost:8080/pedidos/1/tarifa
 Ana Gómez paga $9000
@@ -1148,6 +1180,9 @@ Regla para recordar: si la función devuelve un valor normal, usa `map`; si devu
 
 1. Agrega `/pedidos/{id}/tarifa` con `block()`, reinicia y ejecuta `curl -s localhost:8080/pedidos/1/tarifa`. Debes ver: `"status":500` y en el log `block()/blockFirst()/blockLast() are blocking, which is not supported in thread reactor-http-`.
 2. Cámbialo por la versión con `flatMap`, reinicia y repite. Debes ver: `Ana Gómez paga $9000`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: bloquear dentro del flujo reactivo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** no compila con `flatMap` → la función que le pasas devuelve un número y no un `Mono`; usa el `Mono` de `TarifaCliente` como en el ejemplo. Sigue el `500` → no reiniciaste o quedó un `block()` en otro lugar del método.
 

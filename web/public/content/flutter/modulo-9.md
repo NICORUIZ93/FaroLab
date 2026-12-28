@@ -157,6 +157,9 @@ fl09-animation-controller
 
 **Archivo real `lib/widgets/pulso_oferta.dart`:**
 
+<details>
+<summary>Red de seguridad: ver código completo (46 líneas)</summary>
+
 ```dart
 import 'package:material_ui/material_ui.dart';
 
@@ -205,6 +208,8 @@ class _PulsoOfertaState extends State<PulsoOferta> with SingleTickerProviderStat
   }
 }
 ```
+
+</details>
 
 ```bash
 cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m9_animaciones_test.dart --reporter expanded
@@ -319,6 +324,9 @@ flt9-custompainter
 
 `lib/anillo_progreso.dart`
 
+<details>
+<summary>Red de seguridad: ver código completo (58 líneas)</summary>
+
 ```dart
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -379,6 +387,8 @@ class AnilloPainter extends CustomPainter {
       oldDelegate.progreso != progreso || oldDelegate.color != color;
 }
 ```
+
+</details>
 
 `test/aurora_m9_custom_painter_test.dart`
 

@@ -46,6 +46,9 @@ Si ya tenías repositorio, verás más de un commit: está bien.
 
 1. Ejecuta `git status --short`. Debes ver: nada, porque no hay cambios sin guardar.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si aparece `fatal: not a git repository`, repite `git init` en la carpeta `reparto-ms`. Si `git commit` pide tu nombre, configura `git config user.name` y `user.email`.
 
 ### Tema 2: Anatomía de un ADR y regla de inmutabilidad · Aplicación · 20 min
@@ -106,6 +109,9 @@ El código entre corchetes (`eda8721` en esta ejecución) identifica el commit. 
 #### Comprueba que funciona
 
 1. Ejecuta `git log --oneline -- docs/adr`. Debes ver: el commit `docs(adr): base por servicio y outbox`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Anatomía de un ADR y regla de inmutabilidad», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si no aparece, los archivos quedaron fuera de `docs/adr`: revisa con `git status`.
 
@@ -195,6 +201,9 @@ docs/adr/0004-configuracion-por-entorno.md:- **Estado:** Aceptado
 #### Comprueba que funciona
 
 1. Ejecuta el `grep` de estados. Debes ver: tres `Aceptado` y un `Reemplazado por ADR-0004`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Reemplazar una decisión: el ADR nuevo y el estado reemplazado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el 0003 sigue en `Aceptado`, la línea no coincidía exactamente: edítala a mano.
 
@@ -333,6 +342,9 @@ flowchart TB
 1. Ejecuta el bucle. Debes ver: ninguna línea `FALTA`.
 2. Abre el archivo en la vista previa de Markdown. Debes ver: cajas y flechas.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Diagramas C4 como código con Mermaid», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si el bucle no encuentra `docker`, instala Docker Compose. Si ves texto en lugar de un dibujo, tu editor necesita soporte de Mermaid; GitHub ya lo trae.
 
 ### Tema 5: El historial: quién decidió qué y cuándo · Aplicación · 15 min
@@ -380,6 +392,9 @@ El segundo comando cuenta la vida del ADR-0003: cuándo nació y cuándo fue ree
 #### Comprueba que funciona
 
 1. Ejecuta `git log --oneline -- docs`. Debes ver: cuatro commits, uno por paso.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El historial: quién decidió qué y cuándo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si ves menos, juntaste cambios en un solo commit o te saltaste un `git add`.
 

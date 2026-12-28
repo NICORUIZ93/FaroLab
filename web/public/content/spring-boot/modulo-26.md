@@ -455,6 +455,9 @@ sb26-sonarqube
 
 `reparto-api/build.gradle.kts`
 
+<details>
+<summary>Red de seguridad: ver código completo (62 líneas)</summary>
+
 ```kotlin
 plugins {
 	java
@@ -519,6 +522,8 @@ sonar {
 	}
 }
 ```
+
+</details>
 
 ```bash
 ./gradlew -q test jacocoTestReport 2>&1 | grep -v 'Picked\|Sharing'

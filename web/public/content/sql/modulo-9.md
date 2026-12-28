@@ -192,6 +192,9 @@ despues|100
 1. Ejecuta el ejemplo y compara la segunda lectura de cada nivel.
 2. Prueba `SERIALIZABLE` añadiéndolo a la lista.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Niveles de aislamiento y MVCC», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si PostgreSQL aún no arrancó, espera unos segundos y repite.
 
 ### Tema 3: Bloqueo pesimista, optimista y deadlocks · Experto · 60 min

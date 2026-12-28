@@ -566,6 +566,9 @@ public interface PedidoRepositorio extends JpaRepository<Pedido, Long> {
 
 `reparto-api/src/test/java/co/reparto/api/EntidadesConLombokTests.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (51 líneas)</summary>
+
 ```java
 package co.reparto.api;
 
@@ -619,6 +622,8 @@ class EntidadesConLombokTests {
 	}
 }
 ```
+
+</details>
 
 ```bash
 pkill -f '[R]epartoApiApplication'; sleep 2

@@ -350,6 +350,9 @@ ciber17-auditor
 
 `android/auditar_apk.py`
 
+<details>
+<summary>Red de seguridad: ver código completo (56 líneas)</summary>
+
 ```python
 """auditar_apk.py <app.apk>: revisa el manifiesto compilado y las cadenas del código. Corre dentro del taller."""
 import re, subprocess, sys, zipfile
@@ -408,6 +411,8 @@ for control, mensaje in hallazgos:
 print(f"hallazgos: {len(hallazgos)}")
 sys.exit(bool(hallazgos))
 ```
+
+</details>
 
 ```bash
 bash taller.sh python3 auditar_apk.py salida/notas-insegura.apk
@@ -627,6 +632,9 @@ Queda un aviso, y es correcto que quede: `Enlace` se abre desde fuera porque esa
 
 `android/pruebas/Pruebas.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (69 líneas)</summary>
+
 ```java
 import static org.junit.Assert.*;
 
@@ -698,6 +706,8 @@ public class Pruebas {
     }
 }
 ```
+
+</details>
 
 **Nombres que aparecen aquí por primera vez:**
 

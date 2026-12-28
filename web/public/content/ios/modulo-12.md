@@ -55,6 +55,9 @@ let package = Package(
 
 `ruta-seguridad/Sources/Ruta/Llavero.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (53 líneas)</summary>
+
 ```swift
 import Foundation
 import Security
@@ -110,6 +113,8 @@ struct Llavero {
     }
 }
 ```
+
+</details>
 
 `ruta-seguridad/Sources/Ruta/main.swift`
 
@@ -712,6 +717,9 @@ La espera se duplica en cada intento y nunca pasa de 30 segundos, incluso con un
 
 `ruta-sync/Sources/Sincronizacion/Cola.swift`
 
+<details>
+<summary>Red de seguridad: ver código completo (81 líneas)</summary>
+
 ```swift
 import Foundation
 
@@ -795,6 +803,8 @@ public actor Cola {
     }
 }
 ```
+
+</details>
 
 `ruta-sync/Tests/SincronizacionTests/Dobles.swift`
 

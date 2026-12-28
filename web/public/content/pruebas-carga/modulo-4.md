@@ -125,6 +125,9 @@ Un solo usuario hizo más de 16.000 peticiones porque no espera entre una y otra
 
 La última línea empieza por `summary =` y termina en `Err: 0 (0.00%)`. Tus cantidades serán distintas, porque dependen de tu computador.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El primer plan de JMeter», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `guiclass attribute is not found` indica que a algún elemento le falta ese atributo. Un `Err` del 100 % suele ser que la tienda no tiene la ruta o que el texto esperado no aparece.
 
 ### Tema 2: Leer el informe · Aplicación · 20 min
@@ -168,6 +171,9 @@ Abre `resultados/informe/index.html` con tu navegador para ver las gráficas.
 #### Comprueba que funciona
 
 Existe el archivo `resultados/informe/index.html` y el p95 es parecido a 1.300 milisegundos.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Leer el informe», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `Cannot write to '/resultados/informe' as folder is not empty` significa que quitaste `-f`. En Linux los archivos de `resultados` quedan a nombre de `root`: para borrarlos usa `sudo`.
 
@@ -218,6 +224,9 @@ RECHAZADA: 31248 errores
 
 El código de salida es 0 y, aun así, tu comando responde `RECHAZADA`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Comprobar y no fiarse del final», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** revisa que `-l` apunte a `mal.jtl` y que hayas escrito `-Jespera=zapato` sin espacios alrededor del signo igual.
 
 ### Tema 4: Encadenar pasos con token y datos · Integración · 35 min
@@ -245,6 +254,9 @@ printf 'ana\nbeto\ncaro\ndani\n' > pruebas/usuarios.csv
 ```
 
 Guarda esto como `pruebas/compra.jmx`. Tiene tres peticiones: entrar, crear el pedido y verlo.
+
+<details>
+<summary>Red de seguridad: ver código completo (105 líneas)</summary>
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -354,6 +366,8 @@ Guarda esto como `pruebas/compra.jmx`. Tiene tres peticiones: entrar, crear el p
 </jmeterTestPlan>
 ```
 
+</details>
+
 ```bash
 docker compose run --rm jmeter -n -f -t /pruebas/compra.jmx -l /resultados/compra.jtl -Jusuarios=4
 awk -F, 'NR>1{t[$3]++; if($8=="false") e[$3]++} END{for(k in t) print k": "t[k]" peticiones, "e[k]+0" errores"}' resultados/compra.jtl | sort
@@ -389,6 +403,9 @@ El primer error es la causa; los otros dos son consecuencia. Empieza siempre por
 #### Comprueba que funciona
 
 El plan bueno da `0 errores` en los tres pasos y el roto muestra `404`, `401` y `401`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Encadenar pasos con token y datos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** un `401` en el plan bueno indica que falta `/login` o que el token no se guardó. Revisa que la tienda tenga las rutas del capítulo 3 y reiníciala con `docker compose restart tienda`.
 

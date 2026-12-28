@@ -59,6 +59,9 @@ Si ves el mensaje, Java 25 ejecuta el archivo directamente, sin compilar aparte 
 
 1. Si vienes del capítulo 8, antes de empezar ejecuta `java Main.java` en tu carpeta `hexagonal-idea` (si empiezas aquí, sáltate este paso: este capítulo crea su propia carpeta). Debes ver: `[SMS a 300 123 4567] Tu pedido fue entregado, Ana Gómez`. Esa es la versión con las flechas hacia adentro.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si en el paso 1 sale `cannot find symbol` con `enviar`, quedó la versión rota del capítulo 8 → copia los cuatro archivos de su tema 6, ejemplo 3. Si en el ejemplo 1 Java no encuentra `Reparto.java`, la terminal sigue en `hexagonal-idea` → entra a `hexagonal` con `cd`.
 
 
@@ -159,6 +162,9 @@ El constructor compacto del record (`Pedido { ... }`) revisa el peso antes de cr
 1. Reemplaza el contenido de `Reparto.java` por el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `2 kg cuestan $9000` y `10 kg cuestan $21000`.
 2. Reemplaza por el ejemplo 2, con el `record Pedido`, y ejecuta. Debes ver: `Ana Gómez paga $9000` y `Rechazado: El peso debe estar entre 1 y 50 kg: 51`. El pedido de 51 kg ni siquiera se creó.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Una regla del negocio: la tarifa», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si en el paso 2 el pedido de 51 kg también paga, el constructor compacto `Pedido { ... }` no quedó dentro del record o la condición dice `> 51` → debe rechazar `pesoKg > 50`. Si la tarifa da otro número, revisa la base `6000` y los `1500` por kilo.
 
 
@@ -183,6 +189,9 @@ cc09-puerto-salida
 El dominio necesita guardar pedidos. Se agrega el puerto `PedidoRepository` (una interfaz) y un adaptador que guarda en una lista.
 
 `Reparto.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (55 líneas)</summary>
 
 ```java
 import java.util.ArrayList;
@@ -242,6 +251,8 @@ class PedidoRepositoryEnMemoria implements PedidoRepository {
 }
 ```
 
+</details>
+
 ```salida
 $ java Reparto.java
 Guardados: [Pedido[cliente=Ana Gómez, pesoKg=2], Pedido[cliente=Luis Peña, pesoKg=10]]
@@ -272,6 +283,9 @@ Una interfaz es un enchufe sin cables: dice qué se puede hacer, pero no lo hace
 
 2. Vuelve a poner `new PedidoRepositoryEnMemoria()` y ejecuta. Debes ver: otra vez la línea `Guardados: [...]` en el ejemplo 1.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Puerto de salida y adaptador en memoria», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si sale `Guardados: []`, el `main` no llama a `guardar` antes de imprimir → copia el `main` completo. Si el compilador dice que `PedidoRepositoryEnMemoria` no sobrescribe `guardar`, al método le falta `public`.
 
 
@@ -296,6 +310,9 @@ cc09-puerto-entrada
 Se agregan el puerto de entrada `CrearPedidoUseCase`, los datos que recibe (`CrearPedidoCommand`) y el servicio que lo cumple. `main` hace de adaptador de entrada.
 
 `Reparto.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (88 líneas)</summary>
 
 ```java
 import java.util.ArrayList;
@@ -388,6 +405,8 @@ class PedidoRepositoryEnMemoria implements PedidoRepository {
 }
 ```
 
+</details>
+
 ```salida
 $ java Reparto.java
 Ana Gómez paga $9000
@@ -402,6 +421,9 @@ Guardados: 2
 El adaptador de entrada procesa la lista de pedidos del día. El segundo pesa 51 kg.
 
 `Reparto.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (95 líneas)</summary>
 
 ```java
 import java.util.ArrayList;
@@ -501,6 +523,8 @@ class PedidoRepositoryEnMemoria implements PedidoRepository {
 }
 ```
 
+</details>
+
 ```salida
 $ java Reparto.java
 Ana Gómez paga $9000
@@ -514,6 +538,9 @@ La regla del peso se revisa en `Pedido`, aunque el pedido llegó por el servicio
 #### Comprueba que funciona
 
 1. Reemplaza el contenido por el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `Ana Gómez paga $9000`, `Luis Peña paga $21000` y `Guardados: 2`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Puerto de entrada y el servicio», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el programa se detiene con la traza de `IllegalArgumentException` en vez del mensaje «rechazado», falta el `try/catch` alrededor de la llamada a `crear` en el `main`. Si sale `Guardados: 3`, el servicio guarda antes de crear el `Pedido` → primero se crea el pedido (que valida) y después se guarda.
 
@@ -538,6 +565,9 @@ cc09-cambiar-adaptador
 Un segundo adaptador, `PedidoRepositoryEnArchivo`, cumple el mismo puerto guardando cada pedido como una línea de `pedidos.txt`. En `main` cambia una sola línea: la 13.
 
 `Reparto.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (125 líneas)</summary>
 
 ```java
 import java.io.IOException;
@@ -667,6 +697,8 @@ class PedidoRepositoryEnArchivo implements PedidoRepository {
 }
 ```
 
+</details>
+
 ```salida
 $ java Reparto.java
 Ana Gómez paga $9000
@@ -691,6 +723,9 @@ La primera ejecución imprime lo mismo que el tema 4. `Pedido`, `PedidoService` 
 
 2. Ejecuta otra vez `java Reparto.java`. Debes ver: `Guardados: 4`. Los pedidos de la primera vez siguen en el disco.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cambiar el adaptador sin tocar las reglas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si en el ejemplo 1 sale `Guardados: 4` o más, `pedidos.txt` ya tenía pedidos de una prueba anterior → bórralo y repite. Si `pedidos.txt` no aparece, la línea 13 del `main` todavía crea `PedidoRepositoryEnMemoria` → cámbiala por el adaptador de archivo.
 
 ### Tema 6: El error más común: el servicio crea su propio adaptador · Aplicación · 10 min
@@ -714,6 +749,9 @@ cc09-error-new
 Una versión muy común: `PedidoService` hace `new PedidoRepositoryEnMemoria()` adentro, en vez de recibir el puerto. Funciona.
 
 `Reparto.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (112 líneas)</summary>
 
 ```java
 import java.io.IOException;
@@ -829,6 +867,8 @@ class PedidoRepositoryEnArchivo implements PedidoRepository {
     }
 }
 ```
+
+</details>
 
 ```salida
 $ java Reparto.java

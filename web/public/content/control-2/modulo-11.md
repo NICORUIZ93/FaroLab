@@ -123,6 +123,9 @@ Al arrancar, el término \(K_0\,(r - \text{posición})\) y el integrador empujan
 
 `taller11.py`
 
+<details>
+<summary>Red de seguridad: ver código completo (66 líneas)</summary>
+
 ```python
 import numpy as np
 from scipy.linalg import solve_discrete_are
@@ -191,6 +194,8 @@ pruebas = {
 for texto, bien in pruebas.items():
     print("PASA " if bien else "FALLA", texto)
 ```
+
+</details>
 
 ```bash
 python3 taller11.py

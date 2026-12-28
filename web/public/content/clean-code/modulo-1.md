@@ -80,6 +80,9 @@ Sobran 5 kilos
 1. Guarda el ejemplo 1 como `Reparto.java` en tu carpeta `reparto` y ejecuta `java Reparto.java`. Debes ver: `true`, la respuesta a «¿el peso en kilos es menor o igual que el peso máximo?».
 2. Cambia el archivo por el ejemplo 2, guarda y ejecuta. Debes ver: `Sobran 5 kilos`. El nombre `kilosDeMas` dice qué es esa resta sin que haga falta un comentario.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Nombres que revelan intención», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si sale `false` en el paso 1, cambiaste el peso al copiar → revisa los dos números del ejemplo. Si sale `cannot find symbol`, escribiste un nombre distinto en la declaración y en el uso (por ejemplo `kilosdeMas`) → Java distingue mayúsculas: deja los dos iguales.
 
 
@@ -197,6 +200,9 @@ false
 2. Cambia el archivo por el ejemplo 2 (con `describirEstado`), guarda y ejecuta. Debes ver: exactamente las mismas dos líneas. Solo cambió el nombre, no el comportamiento.
 3. Cambia por el ejemplo 3 y ejecuta. Debes ver: `true` y debajo `false`: con 5 días el pedido está retrasado; con 2, no.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Nombres de métodos: verbos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si el paso 2 da `cannot find symbol`, renombraste el método en su declaración pero no en una de las dos llamadas del `main` → usa el mismo nombre en los tres lugares. Si en el paso 3 los dos valores salen iguales, cambiaste el límite de días al copiar → copia el ejemplo completo.
 
 
@@ -294,6 +300,9 @@ Misma salida. Las clases son sustantivos (`Vehiculo`, `RevisorDeCarga`) y el mé
 1. Guarda el ejemplo 1 (clases `Info` y `Procesador`) y ejecuta `java Reparto.java`. Debes ver: `KLM-123 puede llevar 40 kg: true`.
 2. Cambia el archivo por el ejemplo 2 (clases `Vehiculo` y `RevisorDeCarga`), guarda y ejecuta. Debes ver: la misma línea, `KLM-123 puede llevar 40 kg: true`. Los nombres del negocio no cambiaron el resultado.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Nombres de clases: sustantivos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si aparece un error que nombra `Info` o `Procesador` en el paso 2, quedó un uso viejo en el `main` → cámbialo por `Vehiculo` o `RevisorDeCarga`. Si dice `false`, cambiaste la capacidad del vehículo → vuelve a copiar el ejemplo.
 
 
@@ -366,6 +375,9 @@ Misma salida. Ahora, si buscas «intentos» con Ctrl+F, lo encuentras.
 #### Comprueba que funciona
 
 1. En el editor, busca «intentos» con Ctrl+F. Debes ver: que encuentra `numeroDeIntentos`, cosa que con `intNumInt` no pasaba.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Evitar abreviaturas y codificaciones», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si la salida en el ejemplo 2 pierde un espacio o el `#`, el texto entre comillas se dañó al copiar → copia de nuevo la línea del `println`. Si da `cannot find symbol`, una de las tres variables quedó con el nombre viejo en el `println` → cámbiala.
 
@@ -469,6 +481,9 @@ Misma salida que el ejemplo 1. Ahora los dos 30 tienen nombres distintos y cada 
 1. Guarda el ejemplo 1 (con los dos `30` sueltos) y ejecuta `java Reparto.java`. Debes ver: `50200` y debajo `true`.
 2. Cambia el archivo por el ejemplo 2, con las constantes `static final`, guarda y ejecuta. Debes ver: `50200` y `true` otra vez. Las constantes no cambian el resultado; solo le ponen nombre a cada número.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Números mágicos y constantes con nombre», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si la primera línea sale `42200`, falta sumar el recargo por sobrepeso → revisa que esté la línea que suma la constante del recargo. Si sale `error: cannot find symbol` con el nombre de una constante, la escribiste distinto en la declaración y en el uso → déjalas idénticas, con mayúsculas.
 
 ### Tema 6: Nombres de booleanos · Fundamentos · 10 min
@@ -565,6 +580,9 @@ Misma salida que el ejemplo 2, y la condición se lee de una: «si fue entregado
 2. Cambia por el ejemplo 2 (con `!noFueEntregado`) y ejecuta. Debes ver: `Cerrar el pedido P-104`.
 3. Cambia por el ejemplo 3 (con `fueEntregado`) y ejecuta. Debes ver: la misma línea, `Cerrar el pedido P-104`. Pasar el booleano a positivo no cambió la decisión.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Nombres de booleanos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si en el paso 3 no sale nada, invertiste el valor al pasarlo a positivo → con el nombre `fueEntregado` el valor debe ser `true` y el `if` sin `!`. Si el paso 2 no imprime, falta el `!` delante de `noFueEntregado`.
 
 
@@ -622,6 +640,9 @@ Carlos Rojas puede llevar 12 entregas
 #### Comprueba que funciona
 
 1. Guarda el ejemplo y ejecuta `java Reparto.java`. Debes ver: `Carlos Rojas puede llevar 12 entregas`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Convenciones de nombres en Java», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si da `cannot find symbol` con `conductor` o `Conductor`, cambiaste una mayúscula al copiar → en Java `Conductor` y `conductor` son nombres distintos. Si dice otro número de entregas, cambiaste el valor de `MAXIMO_DE_ENTREGAS`.
 

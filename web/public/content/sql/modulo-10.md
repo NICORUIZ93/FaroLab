@@ -118,6 +118,9 @@ sqlite3 -box aurora.db < vista.sql
 1. Ejecuta el ejemplo: la vista refleja el cambio de stock al instante.
 2. Intenta `UPDATE catalogo SET precio = 1;`. SQLite responde que no puede modificar una vista.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Vistas: consultas con nombre y columnas protegidas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si la vista ya existe, repite el punto de partida.
 
 ### Tema 2: Triggers: auditoría automática de precios · Experto · 45 min
@@ -252,6 +255,9 @@ apagado
 
 1. Ejecuta el ejemplo: el stock queda en 10, no en negativo.
 2. Cambia la segunda llamada a `CALL vender(1, 10)` y el stock queda en 0.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Funciones y procedimientos, y qué lógica dejar en el backend», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el error de la segunda llamada es el resultado esperado.
 

@@ -83,6 +83,9 @@ Guarda la lista como `pruebas/usuarios.json`:
 
 Y la prueba como `pruebas/recorrido.js`:
 
+<details>
+<summary>Red de seguridad: ver código completo (49 líneas)</summary>
+
 ```javascript
 import http from 'k6/http';
 import { check, group, sleep } from 'k6';
@@ -135,6 +138,8 @@ export function comprar() {
 }
 ```
 
+</details>
+
 **Ejemplo 3 · Enciende la tienda y pide un token**
 
 ```bash
@@ -150,6 +155,9 @@ curl -s -d '{"usuario":"ana"}' localhost:8080/login; echo
 #### Comprueba que funciona
 
 Debe aparecer el token con el nombre que enviaste.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Iniciar sesión y usar el token», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `docker compose logs tienda` indica la línea con el error. Lo más frecuente es haber pegado el método `estado` dentro de `main`.
 
@@ -193,6 +201,9 @@ Las cuatro comprobaciones salen en verde: cada usuario vio **su** pedido, y no e
 
 Los cuatro nombres deben salir con `✓` y los errores en 0 %.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Encadenar pasos (correlación)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** un `404` en `ve su pedido` significa que el número o el token no corresponden. Revisa que usas `creado.json('id')`.
 
 ---
@@ -229,6 +240,9 @@ Así un problema en la compra no queda escondido entre miles de visitas rápidas
 #### Comprueba que funciona
 
 Debes ver dos renglones, uno por escenario, cada uno con su umbral.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Mezclar tipos de usuario», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el nombre dentro de `{scenario:...}` debe ser igual al del bloque `scenarios`.
 
@@ -269,6 +283,9 @@ Lo detecta el umbral sobre `checks`. Comprueba siempre que la respuesta sea la c
 #### Comprueba que funciona
 
 El umbral de `checks` debe salir con `✗` aunque los de tiempo estén en verde.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La prueba que miente por no comprobar», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la variable va antes de la palabra `k6`.
 

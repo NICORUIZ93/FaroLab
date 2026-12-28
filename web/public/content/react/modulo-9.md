@@ -191,6 +191,9 @@ memo + useCallback: 1 renders
 1. Ejecuta el ejemplo: uno inicial más tres clics.
 2. Explica por qué la función nueva anula a `memo`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Rendimiento y re-renders», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** este contador es para aprender; en una aplicación usa el Profiler.
 
 ### Tema 2: Testing de componentes · Experto · 45 min
@@ -278,6 +281,9 @@ Tests  1 failed | 1 passed (2)
 1. Ejecuta el bloque: primero pasan las dos, luego una falla y se restaura el archivo.
 2. Escribe una tercera prueba para tres clics seguidos.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Testing de componentes», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** lanza `npx vitest run` sin filtros para leer el informe completo.
 
 ### Tema 3: Proyecto final · Experto · 75 min
@@ -336,6 +342,9 @@ export const crearStore = () => configureStore({ reducer: { carrito: carrito.red
 
 `m09/src/Tienda.jsx`
 
+<details>
+<summary>Red de seguridad: ver código completo (51 líneas)</summary>
+
 ```jsx
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useDispatch, useSelector } from 'react-redux';
@@ -390,6 +399,8 @@ export function Tienda() {
 }
 ```
 
+</details>
+
 `m09/src/App.jsx`
 
 ```jsx
@@ -425,6 +436,9 @@ export default function App() {
 **Paso 3 · Pruebas de aceptación**
 
 `m09/pruebas/tienda.test.jsx`
+
+<details>
+<summary>Red de seguridad: ver código completo (56 líneas)</summary>
 
 ```jsx
 import { render, screen } from '@testing-library/react';
@@ -484,6 +498,8 @@ test('no deja pedir un carrito vacío', async () => {
   expect(boton('Confirmar pedido').disabled).toBe(true);
 });
 ```
+
+</details>
 
 ```bash
 npx vitest run pruebas/tienda --reporter=verbose 2>&1 | grep -E '✓|✗|×|Tests ' | sed -E 's/ +[0-9]+ ?ms$//; s/^ *//'

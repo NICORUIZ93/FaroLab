@@ -339,6 +339,9 @@ Con el manifiesto rehecho las huellas vuelven a coincidir: sin firma, el engaño
 
 1. Ejecuta el Ejemplo 1. Debes ver la firma válida y las evidencias íntegras.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cadena de custodia: evidencia que resiste preguntas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si la firma nunca es válida, el correo de `firmantes` no coincide con el de `verificar.sh`. En un caso real la llave tiene frase y vive en otro equipo o en un dispositivo físico.
 
 ### Tema 3: Disco: recuperar lo borrado y ordenar el tiempo · Experto · 55 min

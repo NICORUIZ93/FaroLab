@@ -84,6 +84,9 @@ compila bien
 
 1. Lista los archivos. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: un proyecto nuevo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Más adelante, un error `required a bean of type 'RestClient$Builder'` significa que falta `spring-restclient` en la generación del proyecto.
 
 ### Tema 2: Un `RestClient` con tiempos máximos · Aplicación · 20 min
@@ -198,6 +201,9 @@ public record DireccionNormalizada(String via, String numero, String ciudad, boo
 
 `reparto-api/src/main/java/co/reparto/api/AsistenteDireccionService.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (89 líneas)</summary>
+
 ```java
 package co.reparto.api;
 
@@ -289,6 +295,8 @@ public class AsistenteDireccionService {
 	}
 }
 ```
+
+</details>
 
 **Ejemplo 3 · El endpoint**
 
@@ -521,6 +529,9 @@ sb19-ia-seguridad
 
 `reparto-api/src/test/java/co/reparto/api/AsistenteDireccionServiceTests.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (83 líneas)</summary>
+
 ```java
 package co.reparto.api;
 
@@ -606,6 +617,8 @@ class AsistenteDireccionServiceTests {
 	}
 }
 ```
+
+</details>
 
 **Ejemplo 2 · Correrlas**
 
@@ -826,6 +839,9 @@ spring.ai.ollama.chat.model=llama3.2:1b
 
 `src/test/java/demo/AsistenteTest.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (56 líneas)</summary>
+
 ```java
 package demo;
 
@@ -884,6 +900,8 @@ class AsistenteTest {
     }
 }
 ```
+
+</details>
 
 ```bash
 ./gradlew test

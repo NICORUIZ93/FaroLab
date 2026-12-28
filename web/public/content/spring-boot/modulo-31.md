@@ -83,6 +83,9 @@ Spring Boot levantó el contenedor de PostgreSQL con Docker Compose, aplicó las
 
 1. En otra terminal, pide el token y lista los pedidos como en el ejemplo 2. Debes ver: un JSON con `"id":1,"cliente":"Ana Gómez"` y `"id":2,"cliente":"Luis Peña"`, ambos con `"estado":"CREADO"`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si las pruebas fallan con un error de Docker o de `Testcontainers`, Docker está apagado → enciéndelo y repite. Si `curl` no responde nada, la aplicación aún no terminó de arrancar → espera la línea `Started` antes de pedir el token.
 
 ### Tema 2: Entregar un pedido · Aplicación · 20 min
@@ -104,6 +107,9 @@ sb18-entregar
 **Ejemplo 1 · La regla en el dominio, con su prueba**
 
 `src/main/java/co/reparto/api/pedido/Pedido.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (94 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -202,7 +208,12 @@ public class Pedido {
 }
 ```
 
+</details>
+
 `src/test/java/co/reparto/api/pedido/PedidoTest.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (51 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -258,6 +269,8 @@ class PedidoTest {
 }
 ```
 
+</details>
+
 ```salida
 $ ./gradlew test --tests co.reparto.api.pedido.PedidoTest
 PedidoTest > asignarPoneElConductorYCambiaElEstado() PASSED
@@ -272,6 +285,9 @@ Estas pruebas no necesitan Spring ni base de datos: corren en milisegundos. La s
 **Ejemplo 2 · El endpoint y el error 409**
 
 `src/main/java/co/reparto/api/pedido/PedidoService.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (105 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -381,7 +397,12 @@ public class PedidoService {
 }
 ```
 
+</details>
+
 `src/main/java/co/reparto/api/pedido/PedidoController.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (82 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -468,7 +489,12 @@ public class PedidoController {
 }
 ```
 
+</details>
+
 `src/main/java/co/reparto/api/error/ManejadorDeErrores.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (47 líneas)</summary>
 
 ```java
 package co.reparto.api.error;
@@ -520,6 +546,8 @@ public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
 }
 ```
 
+</details>
+
 Con la aplicación corriendo y un conductor asignado al pedido 3 (el tema 5 muestra cómo crearlos), entrégalo dos veces:
 
 ```salida
@@ -535,6 +563,9 @@ La primera vez pasa a `ENTREGADO`. La segunda, la regla de `Pedido` lanza la exc
 
 1. Reinicia la aplicación y entrega un pedido asignado con `curl -X PUT .../pedidos/3/entregar`. Debes ver: `"estado":"ENTREGADO"`.
 2. Repite la misma petición. Debes ver: `"status":409` y `"title":"Cambio de estado no permitido"`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Entregar un pedido», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el `PUT` responde 404 con cuerpo vacío o `No static resource`, la aplicación sigue con el código viejo → detenla con Ctrl+C y vuelve a ejecutar `bootRun`. Si la segunda entrega responde 500 en vez de 409, falta el método `estadoNoPermitido` en `ManejadorDeErrores`.
 
@@ -567,6 +598,9 @@ public record PedidoEntregado(Long id, String cliente, String conductor) {
 ```
 
 `src/main/java/co/reparto/api/pedido/PedidoService.java` <!-- sb18-550 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (110 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -681,6 +715,8 @@ public class PedidoService {
 }
 ```
 
+</details>
+
 `src/main/java/co/reparto/api/notificacion/AvisoDeEntrega.java`
 
 ```java
@@ -724,6 +760,9 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 `@RecordApplicationEvents` guarda los eventos publicados durante cada prueba, y `ApplicationEvents` permite revisarlos:
 
 `src/test/java/co/reparto/api/pedido/PedidoServiceTest.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (71 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -799,6 +838,8 @@ class PedidoServiceTest {
 }
 ```
 
+</details>
+
 ```salida
 $ ./gradlew test
 PedidoServiceTest > entregarPublicaPedidoEntregado() PASSED
@@ -838,6 +879,9 @@ sb18-punta-a-punta
 `defaultStatusHandler` evita que `RestClient` lance una excepción con el 409, para poder revisar el código de estado.
 
 `src/test/java/co/reparto/api/flujo/FlujoCompletoTest.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (54 líneas)</summary>
 
 ```java
 package co.reparto.api.flujo;
@@ -896,6 +940,8 @@ class FlujoCompletoTest {
 }
 ```
 
+</details>
+
 ```salida
 $ ./gradlew test --tests co.reparto.api.flujo.FlujoCompletoTest
 FlujoCompletoTest > crearAsignarYEntregarUnPedido() PASSED
@@ -933,6 +979,9 @@ Diecinueve pruebas: las quince del principio, dos del dominio, una del evento y 
 #### Comprueba que funciona
 
 1. Comenta en `Pedido.entregar()` la línea `throw new IllegalStateException(...)` y vuelve a ejecutar la prueba de punta a punta. Debes ver: `FAILED` en `crearAsignarYEntregarUnPedido()`, porque la segunda entrega ya no da 409. Quita el comentario y debe volver a `PASSED`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La prueba de punta a punta», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si falla con `401` al crear el conductor, el usuario del token no es `admin` (solo ADMIN crea conductores) → usa `admin`/`admin123`. Si tarda mucho y falla al conectar con Docker, Docker está apagado o sin la imagen `postgres:17-alpine` → enciéndelo; la primera vez la descarga.
 
@@ -992,6 +1041,9 @@ El pedido 3 recorrió `CREADO` → `ASIGNADO` → `ENTREGADO`, la segunda entreg
 #### Comprueba que funciona
 
 1. Crea el pedido de Marta Ríos y asígnale el conductor con `PUT /pedidos/3/conductor/1`. Debes ver: `"estado":"ASIGNADO"` y `"conductor":"Carlos Rojas"`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Todo el flujo con bootRun y curl», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si los ids son otros, la base ya tenía datos de una ejecución anterior → usa los ids que te devolvió cada respuesta. Si una petición responde 401, el token venció (dura una hora) o la variable `TOKEN` está vacía porque se pidió en otra terminal → vuelve a pedirlo en la misma terminal.
 
@@ -1054,6 +1106,9 @@ $ docker build --progress=plain -t reparto-api:final .
 
 `despliegue.yaml`
 
+<details>
+<summary>Red de seguridad: ver código completo (49 líneas)</summary>
+
 ```yaml
 name: reparto
 services:
@@ -1106,6 +1161,8 @@ services:
       redis: { condition: service_started }
 ```
 
+</details>
+
 **Lo nuevo de este archivo:**
 - `container_name`: fija el nombre del contenedor; así `docker logs reparto-api` siempre lo encuentra.
 - `healthcheck` y `depends_on`: la aplicación espera a que la base y RabbitMQ respondan.
@@ -1143,6 +1200,9 @@ Flyway aplicó las seis migraciones en la base nueva y la API respondió con el 
 #### Comprueba que funciona
 
 1. Ejecuta `./gradlew bootJar` y `docker build --progress=plain -t reparto-api:final .`. Debes ver al final: `naming to docker.io/library/reparto-api:final done`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La imagen Docker del proyecto», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `docker build` dice que no encuentra `build/libs/reparto-api-0.0.1-SNAPSHOT.jar`, faltó `./gradlew bootJar`. Si `docker compose` dice que el puerto 8080 ya está en uso, detén el `bootRun` que dejaste corriendo. Si la aplicación no arranca, mira el tema 7.
 
@@ -1206,6 +1266,9 @@ Con eso termina el proyecto final: `reparto-api` crea, asigna y entrega pedidos 
 #### Comprueba que funciona
 
 1. Arráncala con `docker compose -f despliegue.yaml up -d`, que usa `jdbc:postgresql://reparto-db:5432/reparto`. Debes ver: `Started RepartoApiApplication` en `docker logs reparto-api`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: la aplicación en Docker no encuentra la base de datos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si al repetir sale `Conflict. The container name "/rapi-err" is already in use`, borra el intento anterior con `docker rm rapi-err`. Si con `reparto-db` aún falla la conexión, el contenedor de la base no está en la misma red o aún está arrancando → arráncala con `despliegue.yaml` y espera unos segundos.
 

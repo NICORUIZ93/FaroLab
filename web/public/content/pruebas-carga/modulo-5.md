@@ -51,6 +51,9 @@ ANALYZE;
 
 Guarda esto como `Datos.java`:
 
+<details>
+<summary>Red de seguridad: ver código completo (124 líneas)</summary>
+
 ```java
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -178,6 +181,8 @@ public class Datos {
 }
 ```
 
+</details>
+
 Guarda esto como `Dockerfile`. Descarga las tres librerías que la aplicación necesita para hablar con PostgreSQL, y `--checksum` comprueba que sean las esperadas:
 
 ```dockerfile
@@ -270,6 +275,9 @@ Con 20 usuarios, el 95 % de las respuestas tarda hasta 1,3 segundos y solo salen
 
 El `curl` responde `50 pedidos, total 281800` y la prueba marca el umbral de tiempo en rojo.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Una base de datos de verdad», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `port is already allocated` significa que otra aplicación ocupa el 8080. Si la base no arranca, mira el motivo con `docker compose logs db`. Para empezar de cero: `docker compose down -v`.
 
 ### Tema 2: Encontrar la consulta culpable · Aplicación · 25 min
@@ -321,6 +329,9 @@ Para encontrar 50 pedidos leyó el millón entero (la cifra de filas descartadas
 
 La consulta de `pedidos` sale la primera y el plan contiene `Seq Scan`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Encontrar la consulta culpable», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si la tabla de estadísticas sale vacía, repite la prueba de carga antes de consultarla. `relation "pg_stat_statements" does not exist` indica que falta la línea `CREATE EXTENSION`: corrígela y usa `docker compose down -v`.
 
 ### Tema 3: Poner el índice · Integración · 20 min
@@ -359,6 +370,9 @@ La misma máquina y el mismo código pasan de **24 a 3.845** respuestas por segu
 #### Comprueba que funciona
 
 El plan dice `Index Scan` y el umbral queda en verde.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Poner el índice», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si aún aparece `Seq Scan`, el índice no se creó sobre `cliente_id`. Compruébalo con `\d pedidos` dentro de `psql`.
 
@@ -401,6 +415,9 @@ La versión lenta ejecutó 100 consultas de nombres por cada lista. Con un solo 
 #### Comprueba que funciona
 
 `calls` de la consulta de clientes es exactamente 100 veces el de la lista.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Consultas en bucle (N+1)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** ejecuta el `reset` justo antes de la prueba, para no sumar pruebas anteriores.
 
@@ -459,6 +476,9 @@ Usa `export`: si escribes `POOL=2` solo delante del primer comando, el siguiente
 #### Comprueba que funciona
 
 Las compras por segundo suben al agrandar el pool de 2 a 10.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El pool de conexiones», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** comprueba el valor con `docker compose exec datos printenv POOL`. Los errores con `POOL=2` son peticiones que esperaron más de 2 segundos una conexión.
 

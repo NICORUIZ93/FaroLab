@@ -33,6 +33,9 @@ ciber2-http
 
 `web/tienda.py`
 
+<details>
+<summary>Red de seguridad: ver código completo (75 líneas)</summary>
+
 ```python
 """Tienda de laboratorio. Uso: python3 tienda.py <puerto> <insegura|segura>"""
 import json, secrets, sqlite3, sys
@@ -110,6 +113,8 @@ class Tienda(BaseHTTPRequestHandler):
 
 ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), Tienda).serve_forever()
 ```
+
+</details>
 
 ```bash
 cd web && mkdir -p informes

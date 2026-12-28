@@ -106,6 +106,9 @@ El servidor vuelve a calcular la firma con su secreto: con el payload nuevo da o
 2. Guarda `vence.mjs` y ejecuta `node vence.mjs`. Debes ver: `2026-12-08T22:09:52.000Z` y debajo `vencido`.
 3. Con el servidor del tema 2 encendido, guarda `cambiar.mjs` y ejecuta `node cambiar.mjs`. Debes ver: `401 { mensaje: 'Token inválido o vencido' }`: el payload falso no pasó.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Qué es un JWT», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** Node dice que no encuentra el archivo → estás en otra carpeta; entra con `cd` a donde guardaste el `.mjs`. En el paso 3 sale un error de conexión en vez del 401 → el servidor no está encendido; abre otra terminal y corre `node api/servidor.mjs`.
 
 ### Tema 2: Login contra un servidor local · Aplicación · 25 min
@@ -127,6 +130,9 @@ a24-login
 Crea la carpeta `api` en la raíz del proyecto (al lado de `src`) y guarda ahí este archivo.
 
 `api/servidor.mjs`
+
+<details>
+<summary>Red de seguridad: ver código completo (55 líneas)</summary>
 
 ```js
 // Servidor de práctica: entrega un JWT al iniciar sesión y protege /api/pedidos.
@@ -185,6 +191,8 @@ http.createServer((req, res) => {
   responder(res, 404, { mensaje: 'No existe' });
 }).listen(PUERTO, '127.0.0.1', () => console.log(`API en http://127.0.0.1:${PUERTO} (el token dura ${DURACION} s)`));
 ```
+
+</details>
 
 En una terminal aparte, desde la carpeta del proyecto:
 
@@ -295,6 +303,9 @@ Después de tocar «Entrar»:
 
 1. En otra terminal, ejecuta `node probar-login.mjs`. Debes ver: `401 { mensaje: 'Correo o clave incorrectos' }` y luego una línea que empieza con `200 {` seguida de `token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`.
 2. Con `ng serve` corriendo, abre `localhost:4200` y toca «Entrar». Debes ver: «Token recibido: eyJhbGciOiJIUzI1NiIs…». Toca «Clave mala». Debes ver: «Correo o clave incorrectos».
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Login contra un servidor local», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** los dos botones dicen «Correo o clave incorrectos» → el servidor se apagó o lo cerraste; mira que su terminal siga abierta con la línea `API en …`. La página sale en blanco → falta `provideHttpClient()` en `app.config.ts` o no guardaste ese archivo.
 
@@ -472,6 +483,9 @@ Al abrir, el signal empieza con lo que haya en `localStorage`. Lo ves en las her
 2. Recarga con F5. Debes ver: «No has ingresado»: el signal en memoria se borró.
 3. Guarda el `sesion.ts` del ejemplo 2, toca «Entrar como Ana» y recarga. Debes ver: otra vez «Hola, Ana (ana@espiga.co)», y en F12, Application, Local Storage, la clave `token`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Guardar la sesión en un servicio con signals», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** después de recargar vuelve «No has ingresado» con el ejemplo 2 → `sesion.ts` no se guardó o falta `localStorage.setItem('token', respuesta.token)`. Al tocar «Entrar como Ana» no pasa nada → el servidor del tema 2 está apagado; enciéndelo con `node api/servidor.mjs`.
 
 ### Tema 4: Interceptor que agrega Authorization: Bearer · Aplicación · 20 min
@@ -645,6 +659,9 @@ Ahora sí, una página de ingreso (`/login`) y una de pedidos (`/pedidos`) prote
 
 `src/app/sesion.ts`
 
+<details>
+<summary>Red de seguridad: ver código completo (46 líneas)</summary>
+
 ```ts
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -693,6 +710,8 @@ export class Sesion {
   }
 }
 ```
+
+</details>
 
 `src/app/sesion.guard.ts`
 
@@ -880,6 +899,9 @@ Ahora `vigente()` da `true` y `/pedidos` se abre. Los pedidos llegan porque el i
 2. Escribe `ana@espiga.co` y `pandebono` y toca «Entrar». Debes ver: «Mis pedidos», «Hola, Ana», «Pan de bono x 6» y «Mantecada x 2».
 3. Abre `localhost:4200/`. Debes ver: «Mis pedidos», porque la ruta vacía redirige a `pedidos` y ya tienes sesión.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Guard que protege rutas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el botón «Entrar» no se deja tocar → falta llenar uno de los dos campos (`required`). En el paso 1 se abre «Mis pedidos» → el `token` sigue en Local Storage; bórralo y recarga. Sale «Correo o clave incorrectos» → revisa la clave o que el servidor siga encendido.
 
 ### Tema 6: Cerrar sesión y manejar 401 / token vencido · Aplicación · 20 min
@@ -1011,6 +1033,9 @@ La consola (F12) muestra `Failed to load resource: the server responded with a s
 2. Guarda el interceptor del ejemplo 2, detén el servidor (Ctrl+C) y enciéndelo con `DURACION=3 node api/servidor.mjs`. Debes ver: `API en http://127.0.0.1:4420 (el token dura 3 s)`.
 3. Ingresa, espera 4 segundos y toca «Actualizar». Debes ver: la página «Ingresar» y, en la consola (F12), `Failed to load resource: the server responded with a status of 401 (Unauthorized)`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cerrar sesión y manejar 401 / token vencido», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el paso 2 dice `(el token dura 3600 s)` → en Windows usa `$env:DURACION=3; node api/servidor.mjs`. En el paso 1 sigues viendo los pedidos → no ingresaste de nuevo después de reiniciar el servidor; cierra sesión, ingresa y espera los 4 segundos.
 
 ### Tema 7: El error más común: no registrar el interceptor · Aplicación · 10 min
@@ -1099,6 +1124,9 @@ Si una petición protegida sale sin `Authorization`, revisa primero `withInterce
 #### Comprueba que funciona
 
 1. Con el `app.config.ts` del ejemplo 1, ingresa y, en F12, pestaña Network, toca la petición `pedidos`. Debes ver: no hay ningún encabezado `Authorization`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: no registrar el interceptor», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el ejemplo 2 sigue sin lista → el servidor quedó con `DURACION=3` del tema 6 y el token ya venció; reinícialo con `node api/servidor.mjs` e ingresa otra vez. En el ejemplo 1 sí aparece la lista → no guardaste el `app.config.ts` sin interceptor.
 

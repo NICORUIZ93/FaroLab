@@ -85,6 +85,9 @@ compila bien
 
 1. Lista los archivos. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: un proyecto nuevo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Falta `spring-boot-starter-webservices` → generaste con otra dependencia; repite con `dependencies=web-services`.
 
 ### Tema 2: El contrato XSD y el WSDL que se publica solo · Aplicación · 25 min
@@ -422,6 +425,9 @@ Es el mismo archivo del tema 2, con tres añadidos al final: el `Jaxb2Marshaller
 
 `reparto-api/src/main/java/co/reparto/api/SoapConfig.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (65 líneas)</summary>
+
 ```java
 package co.reparto.api;
 
@@ -489,6 +495,8 @@ public class SoapConfig implements WsConfigurer {
 	}
 }
 ```
+
+</details>
 
 **Ejemplo 5 · Un sobre real**
 
@@ -613,6 +621,9 @@ sb18-soap-testing
 
 `reparto-api/src/test/java/co/reparto/api/GuiaEndpointTests.java`
 
+<details>
+<summary>Red de seguridad: ver código completo (55 líneas)</summary>
+
 ```java
 package co.reparto.api;
 
@@ -670,6 +681,8 @@ class GuiaEndpointTests {
 	}
 }
 ```
+
+</details>
 
 **Nombres que aparecen aquí por primera vez:**
 

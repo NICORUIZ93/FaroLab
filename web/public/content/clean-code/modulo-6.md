@@ -199,6 +199,9 @@ Gradle corre todas las clases de prueba que encuentra en `src/test/java`: por es
 2. Guarda `PrimeraPruebaTest.java` en `src/test/java/co/reparto/` y ejecuta `./gradlew test` (en PowerShell, `.\gradlew test`). Debes ver: `PrimeraPruebaTest > sumaDePrueba() PASSED` y `BUILD SUCCESSFUL`.
 3. Agrega `CalculadoraDeTarifa.java` en `src/main/java/co/reparto/` y su prueba en `src/test/java/co/reparto/`, y ejecuta otra vez. Debes ver: `CalculadoraDeTarifaTest > envioNormalDe3KilosCuesta8600() PASSED` y también la línea de `PrimeraPruebaTest`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Proyecto Gradle con JUnit 5 y AssertJ», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si `gradle wrapper` no se reconoce, Gradle no está instalado → instálalo o crea el proyecto desde IntelliJ IDEA con Build system Gradle. Si `./gradlew test` termina en `BUILD SUCCESSFUL` sin ninguna línea `PASSED`, la prueba quedó fuera de `src/test/java/co/reparto/` → muévela a esa ruta exacta.
 
 ### Tema 2: Estructura Arrange-Act-Assert (Dado-Cuando-Entonces) · Fundamentos · 15 min
@@ -350,6 +353,9 @@ Solo falla `envioExpress`, y dice qué esperaba (`12600`) y qué recibió (`8600
 1. Copia los dos archivos del ejemplo 1 y ejecuta `./gradlew test`. Debes ver: `CalculadoraDeTarifaTest > envioNormal() PASSED`.
 2. Cambia la prueba por la del ejemplo 2 y ejecuta. Debes ver: dos líneas, `envioExpress() PASSED` y `envioNormal() PASSED`, en cualquier orden.
 3. Borra el recargo express de `CalculadoraDeTarifa.java`, como en el ejemplo 3, y ejecuta. Debes ver: `envioExpress() FAILED`, `expected: 12600L`, `but was: 8600L` y `envioNormal() PASSED`. Vuelve a poner el recargo y ejecuta: las dos deben quedar en `PASSED`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Estructura Arrange-Act-Assert (Dado-Cuando-Entonces)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 3 todo sigue en `PASSED`, el archivo no quedó guardado o borraste el recargo en otra copia de la clase → revisa que editas el de `src/main`. Si el orden de las líneas cambia, no pasa nada: JUnit no promete un orden.
 
@@ -516,6 +522,9 @@ Gradle muestra la frase en lugar del nombre del método.
 1. Copia los archivos del ejemplo 1 y ejecuta `./gradlew test`. Debes ver: `test1() PASSED` y `test2() PASSED`, que no dicen qué se probó.
 2. Cambia la prueba por la del ejemplo 2 y ejecuta. Debes ver: `envioNormalDe3KilosCuesta8600() PASSED` y `envioExpressSumaRecargoDe4000() PASSED`.
 3. Cambia por el ejemplo 3, con `@DisplayName`, y ejecuta. Debes ver: `Un envío express suma 4000 de recargo PASSED` y `Un envío normal de 3 kg cuesta 8600 PASSED`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Nombres de pruebas y @DisplayName», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 3 siguen saliendo los nombres de los métodos, falta `import org.junit.jupiter.api.DisplayName;` o la anotación quedó debajo del método → ponla encima, junto a `@Test`. Si salen los nombres viejos `test1`, Gradle no recompiló porque no guardaste el archivo.
 
@@ -686,6 +695,9 @@ BUILD SUCCESSFUL in 1m 49s
 
 1. Agrega `Bodega.java` y `BodegaTest.java` del ejemplo 3 y ejecuta. Debes ver: `BodegaTest > guardaLosPedidosEnElOrdenEnQueLlegan() PASSED` y las dos pruebas de la calculadora.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Aserciones con AssertJ», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si sale `cannot find symbol: method assertThatThrownBy`, falta su `import static` arriba de la prueba. Si `isBetween` no compila, escribiste `10000` y `20000` sin la `L` → la tarifa es `long`, usa `10000L` y `20000L`.
 
 ### Tema 5: Pruebas parametrizadas con @ParameterizedTest · Aplicación · 15 min
@@ -833,6 +845,9 @@ BUILD SUCCESSFUL in 1m 49s
 1. Copia los archivos del ejemplo 1 y ejecuta `./gradlew test`. Debes ver: tres líneas, de `[1] 1, false, 6200 PASSED` a `[3] 3, true, 12600 PASSED`.
 2. Cambia la prueba por la del ejemplo 2 y ejecuta. Debes ver: cuatro líneas con nombre, la última `10 kg, express: true -> 21000 PASSED`. El caso nuevo fue solo una fila.
 3. Cambia por el ejemplo 3, con `@ValueSource`, y ejecuta. Debes ver: `0 kg se rechaza PASSED`, `-1 kg se rechaza PASSED` y `-50 kg se rechaza PASSED`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Pruebas parametrizadas con @ParameterizedTest», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sale `cannot find symbol: class ParameterizedTest`, falta la dependencia `junit-jupiter` del tema 1 o su `import` → revisa los dos. Si en el paso 3 Gradle dice que no puede convertir el valor, usaste `ints = {...}` con un parámetro `long` → cámbialo a `longs = {...}`.
 
@@ -1034,6 +1049,9 @@ La misma salida: el refactor cambió cómo se lee el código, no lo que hace. Es
 2. Cambia los archivos por los del ejemplo 2 y ejecuta. Debes ver: `unKiloCuesta6200() PASSED`, `expressSuma4000() PASSED` y `tresKilosCuestan8600() PASSED`. Eso es el verde.
 3. Cambia solo `CalculadoraDeTarifa.java` por el del ejemplo 3, con `RECARGO_EXPRESS`, y ejecuta. Debes ver: las mismas tres líneas en `PASSED`. El refactor no cambió el resultado.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «TDD: rojo, verde, refactor», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si en el paso 2 sale el mismo error del paso 1, la prueba se actualizó pero la clase no → guarda `CalculadoraDeTarifa.java` con el parámetro `esExpress`. Si en el paso 2 fallan `unKiloCuesta6200` o `tresKilosCuestan8600`, a sus llamadas les falta el `false`.
 
 
@@ -1221,6 +1239,9 @@ No se repite `new Bodega()` en cada prueba, y aun así ninguna ve lo que dejó l
 #### Comprueba que funciona
 
 1. Ejecuta solo esa prueba con `./gradlew test --tests BodegaTest.recibeOtroPedido`. Debes ver: `BodegaTest > recibeOtroPedido() PASSED`. Sola pasa: depende de la otra.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Pruebas que no se pisan», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el ejemplo 2 falla `recibeUnPedido` en vez de `recibeOtroPedido`, JUnit las corrió en otro orden; es el mismo problema → en el paso 1 ejecuta sola la que falló. Si en el ejemplo 3 sigue fallando, el campo todavía dice `static` → quítalo.
 

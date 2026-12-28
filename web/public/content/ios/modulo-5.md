@@ -61,6 +61,9 @@ let package = Package(
 
 `ruta-red/servidor.py`
 
+<details>
+<summary>Red de seguridad: ver código completo (50 líneas)</summary>
+
 ```python
 import json
 import time
@@ -113,6 +116,8 @@ class Manejador(BaseHTTPRequestHandler):
 
 ThreadingHTTPServer(("127.0.0.1", 8765), Manejador).serve_forever()
 ```
+
+</details>
 
 ```bash
 (nohup python3 servidor.py > /dev/null 2>&1 &) ; sleep 1; curl -s http://127.0.0.1:8765/envios | head -c 60; echo

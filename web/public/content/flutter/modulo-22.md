@@ -86,6 +86,9 @@ fl23-get-it-registro
 
 **`lib/core/di/service_locator.dart` dentro de `aurora_app`:**
 
+<details>
+<summary>Red de seguridad: ver código completo (55 líneas)</summary>
+
 ```dart
 import 'package:get_it/get_it.dart';
 
@@ -143,6 +146,8 @@ Future<void> configurarDependenciasAurora({String flavor = 'dev'}) async {
   );
 }
 ```
+
+</details>
 
 ```bash
 cd ~/labs/flutter/aurora-app/aurora_app && flutter analyze lib/core/di/service_locator.dart

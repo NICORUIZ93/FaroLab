@@ -101,6 +101,9 @@ SQL
 
 `final/base/bd.yaml`
 
+<details>
+<summary>Red de seguridad: ver código completo (61 líneas)</summary>
+
 ```yaml
 apiVersion: v1
 kind: Service
@@ -164,6 +167,8 @@ spec:
         resources:
           requests: { storage: 1Gi }
 ```
+
+</details>
 
 `final/base/kustomization.yaml`
 
@@ -264,6 +269,9 @@ km19-api
 
 `final/base/api.yaml`
 
+<details>
+<summary>Red de seguridad: ver código completo (67 líneas)</summary>
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -333,6 +341,8 @@ spec:
             backend:
               service: { name: api, port: { number: 80 } }
 ```
+
+</details>
 
 Agrega `api.yaml` a los recursos de la base:
 

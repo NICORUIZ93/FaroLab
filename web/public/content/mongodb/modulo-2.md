@@ -103,6 +103,9 @@ precio en el pedido: 2000
 1. Ejecuta el ejemplo.
 2. Explica qué factura saldría mal si el pedido guardara solo el `sku`: mostraría 2500 por una venta hecha a 2000.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Incrustar», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** el archivo empieza borrando la base; ejecútalo completo.
 
 ### Tema 2: Referenciar · Aplicación · 35 min
@@ -156,6 +159,9 @@ El pedido sigue apuntando a `C1`, que ya no existe. Cuidar las referencias es re
 
 1. Ejecuta `incrustar.js` y luego `referencia.js`.
 2. Señala qué habrías copiado en el pedido para conservar a quién se facturó: el nombre del cliente en ese momento, además del `clienteId`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Referenciar», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `insertOne` falla por `_id` repetido, empieza de nuevo con `incrustar.js`.
 

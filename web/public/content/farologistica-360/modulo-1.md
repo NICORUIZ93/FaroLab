@@ -271,6 +271,7 @@ Archivos creados:
 2. Comprueba que `ConductorController` devuelve `HttpStatus.NOT_FOUND` (`404`) si consultas un identificador distinto de `1`, por ejemplo `999`.
 3. Si más adelante agregas un segundo conductor de prueba, añádelo tanto al mapa de `ConductorController` como al claim `conductor_id` del nuevo usuario en Keycloak.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Modelo de dominio y propiedad de datos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Estados, idempotencia y auditoría · Fundamentos · 35 min
 
 #### Explicación
@@ -486,6 +487,7 @@ conductores-service caído           -> HTTP 503 Service Unavailable
 1. Revisa por qué `idempotencyKey` en `EventoPedido` permite `null` en los eventos `CREADO` y `ASIGNADO`, y se exige obligatoria únicamente en `PATCH /estado` y `POST /evidencias`.
 2. Si alguna transición inválida devolviera `500` en lugar de `409`, revisa que `PedidoExceptionHandler` esté en el paquete `co.reparto.pedidos.pedido` (escaneado por `@SpringBootApplication`).
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Estados, idempotencia y auditoría», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Contrato REST para los clientes · Fundamentos · 40 min
 
 #### Explicación

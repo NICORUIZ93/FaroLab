@@ -71,6 +71,9 @@ Hubo un intento fallido, pero la fila no lo cuenta.
 
 Una fila en `ASIGNADO`, sin rastro del error `404`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: el UPDATE borra la historia», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** carga los atajos con punto y espacio: `. ./sesion.sh`.
 
 ---
@@ -115,6 +118,9 @@ public sealed interface HechoPedido {
 ```
 
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/Pedido.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (173 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -292,6 +298,8 @@ public class Pedido {
 }
 ```
 
+</details>
+
 **Archivo — `pedidos-service/src/test/java/co/reparto/pedidos/pedido/PedidoHistoriaTest.java`**
 
 ```java
@@ -344,6 +352,9 @@ PedidoHistoriaTest > elEstadoSaleDeLaHistoria() PASSED
 #### Comprueba que funciona
 
 Dos pruebas en `PASSED`, sin base de datos ni contenedores.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Hechos: el estado se calcula», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si falta un `case` en `aplicar`, Java no compila: `sealed` obliga a tratar todos los hechos.
 
@@ -416,6 +427,9 @@ insert into por_proyectar select pedido_id, version from eventos_pedido;
 
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/Historia.java`**
 
+<details>
+<summary>Red de seguridad: ver código completo (60 líneas)</summary>
+
 ```java
 package co.reparto.pedidos.pedido;
 
@@ -479,6 +493,8 @@ public class Historia {
 }
 ```
 
+</details>
+
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/HistoriaCambiadaException.java`**
 
 ```java
@@ -531,6 +547,9 @@ public class AlmacenDePedidos {
 ```
 
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoConsultas.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (52 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -587,9 +606,14 @@ public class PedidoConsultas {
 }
 ```
 
+</details>
+
 En `PedidoService`, `PedidoSagaOrquestador` y `PedidoController` cambia solo quién guarda y se añaden dos consultas:
 
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/PedidoService.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (81 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -675,7 +699,12 @@ public class PedidoService {
 }
 ```
 
+</details>
+
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/saga/PedidoSagaOrquestador.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (95 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.saga;
@@ -775,7 +804,12 @@ public class PedidoSagaOrquestador {
 }
 ```
 
+</details>
+
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/web/PedidoController.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (94 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.web;
@@ -874,6 +908,8 @@ public class PedidoController {
 }
 ```
 
+</details>
+
 En `PedidosSecurityTest.java`, añade junto a los otros dobles:
 
 ```java
@@ -913,6 +949,9 @@ historia 2
 
 El pedido 1 con un solo hecho `Importado` y el 2 con su intento fallido a la vista.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Guardar la historia en la misma transacción», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** un error `Schema validation: missing column [version]` significa que falta la migración `V5`.
 
 ---
@@ -943,6 +982,9 @@ flowchart LR
 ```
 
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/Proyector.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (47 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -994,6 +1036,8 @@ public class Proyector {
 }
 ```
 
+</details>
+
 **Archivo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/ProyeccionConfig.java`**
 
 ```java
@@ -1029,6 +1073,9 @@ api localhost:8081/pedidos/resumen
 
 Dos pedidos `ASIGNADO` (con un intento sin conductor) y uno `CANCELADO`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CQRS: una vista para el tablero», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si responde `[]`, espera un segundo; si sigue vacío, falta `ProyeccionConfig`.
 
 ---
@@ -1048,6 +1095,9 @@ ms20-candado
 ```
 
 **Archivo — `pedidos-service/src/test/java/co/reparto/pedidos/pedido/AlmacenDePedidosTest.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (70 líneas)</summary>
 
 ```java
 package co.reparto.pedidos.pedido;
@@ -1122,6 +1172,8 @@ class AlmacenDePedidosTest {
 }
 ```
 
+</details>
+
 ```bash
 ./gradlew :pedidos-service:test --tests '*AlmacenDePedidosTest'
 ```
@@ -1144,6 +1196,9 @@ CONTEXT:  PL/pgSQL function historia_inmutable() line 3 at RAISE
 #### Comprueba que funciona
 
 Tres pruebas en `PASSED` y el `DELETE` rechazado.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dos a la vez: la versión es el candado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** las pruebas necesitan Docker encendido, porque levantan su propio PostgreSQL.
 

@@ -98,6 +98,9 @@ scripts
 1. Ejecuta las órdenes una por una y predice cada `pwd` antes de pulsar Enter.
 2. Escribe `cd /` y `ls`; vuelve con `cd ~/labs/linux/aurora-sys`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Qué es la terminal y cómo saber siempre dónde estás (pwd, ls, cd)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** los nombres distinguen mayúsculas. Pulsa `Tab` para autocompletar.
 
 ### Tema 2: Crear, copiar, mover y borrar archivos con seguridad (touch, cp, mv, rm) · Fundamentos · 40 min
@@ -176,6 +179,9 @@ With more than one FILE, precede each with a header giving the file name.
 
 1. Ejecuta el ejemplo.
 2. Abre `less datos/productos.csv`, busca con `/Silla` y sal con `q`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Leer archivos grandes y obtener ayuda oficial (cat, head, tail, less, man)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si la terminal parece bloqueada dentro de `less`, pulsa `q`.
 

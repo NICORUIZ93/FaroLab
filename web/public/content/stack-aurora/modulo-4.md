@@ -174,6 +174,7 @@ kill $PED; wait $PED 2>/dev/null
 
 La primera respuesta trae `"cliente":"Ana"`; la segunda, `null` y un aviso, pero sigue siendo una respuesta correcta.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Diseño por dominio y comunicación entre servicios», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Resiliencia: reintentos y concurrencia · Integración · 45 min
 
 #### Explicación
@@ -240,6 +241,7 @@ respondió en el intento 3
 
 Verás dos reintentos y éxito al tercero. Pon `retries: 1` y repite: la petición termina en error 503. Arranca siempre de cero el servidor, porque cuenta los fallos.
 
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Resiliencia: reintentos y concurrencia», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Capa anticorrupción (ACL) · Integración · 40 min
 
 #### Explicación

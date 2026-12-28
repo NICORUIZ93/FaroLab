@@ -138,6 +138,9 @@ con índice | IXSCAN > FETCH | claves: 100 | documentos: 100 | devueltos: 100
 1. Ejecuta el ejemplo.
 2. Divide documentos examinados entre devueltos: pasa de 500 a 1.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «COLLSCAN contra IXSCAN», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** ejecuta antes `semilla.js`.
 
 ### Tema 2: Índices compuestos: el orden importa · Integración · 45 min
@@ -261,6 +264,9 @@ apagado
 
 1. Ejecuta los ejemplos.
 2. Explica por qué `_id: 0` es necesario en la consulta cubierta: `_id` no está en el índice `{cliente}`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Índices que cumplen reglas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `unique` falla al crearse, ya había repetidos; bórralos antes.
 

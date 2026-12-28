@@ -48,6 +48,9 @@ ANALYZE;
 
 Guarda esto como `Final.java`. Tiene problemas puestos a propósito:
 
+<details>
+<summary>Red de seguridad: ver código completo (117 líneas)</summary>
+
 ```java
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -168,6 +171,8 @@ public class Final {
 }
 ```
 
+</details>
+
 Guarda esto como `Dockerfile`:
 
 ```dockerfile
@@ -275,6 +280,9 @@ Las tres páginas fallan y 92 de cada 100 peticiones dan error. Anota estas cifr
 
 La prueba dura unos 40 segundos y termina con los umbrales en rojo.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La meta y la primera medida», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** si `k6` se cierra solo, a Docker le falta memoria: cierra otros programas o súbele el límite en sus ajustes.
 
 ### Tema 2: Primer arreglo, la portada · Integración · 25 min
@@ -357,6 +365,9 @@ Los errores bajan de 92 % a 20 %. Aún no se cumple, pero ahora hay **otro** pri
 
 La consulta de la portada deja de ser la primera y los errores caen muchísimo.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Primer arreglo, la portada», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** comprueba que escribiste `--build`; sin él sigue corriendo el código anterior.
 
 ### Tema 3: Segundo arreglo, el índice · Integración · 20 min
@@ -392,6 +403,9 @@ La consulta pasó de 197 ms a 0,1 ms, pero los errores solo bajaron de 20 % a 14
 #### Comprueba que funciona
 
 El `UPDATE` aparece primero en las estadísticas.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Segundo arreglo, el índice», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sigue primero el `SELECT` de pedidos, revisa que el índice se creara respondiendo `CREATE INDEX`.
 
@@ -448,6 +462,9 @@ docker compose exec db psql -U tienda -d tienda -c "SELECT calls, round(mean_exe
 
 Las consultas `SELECT nombre FROM productos` ya no aparecen.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Tercer arreglo, la consulta en bucle», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** un error de compilación suele indicar que quedó parte del código anterior. Míralo con `docker compose logs tienda`.
 
 ### Tema 5: Cuarto arreglo, cobrar fuera · Máster · 30 min
@@ -502,6 +519,9 @@ Todo en verde. Comprar tarda 107 ms, casi justo lo que tarda el banco.
 #### Comprueba que funciona
 
 Los cuatro umbrales quedan en verde con 1.000 usuarios.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cuarto arreglo, cobrar fuera», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** repite la prueba una vez; la primera tras reconstruir es más lenta porque Java todavía está calentando. Si sigue en rojo, revisa que `cobrar()` esté **antes** de `atiende`.
 

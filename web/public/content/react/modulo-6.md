@@ -186,6 +186,9 @@ clic en Productos -> Catálogo
 1. Ejecuta el ejemplo.
 2. Cambia `Link` por `<a href>` en el navegador: la página entera se recarga y se pierde el estado.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «React Router», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** sin un router alrededor, `Link` lanza un error.
 
 ### Tema 2: Parámetros de ruta · Integración · 35 min
@@ -254,6 +257,9 @@ npx tsx probar/detalle.jsx
 
 1. Ejecuta el ejemplo.
 2. Agrega el producto 44 y pruébalo.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Parámetros de ruta», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el nombre tras `:` debe ser igual al que sacas de `useParams`.
 

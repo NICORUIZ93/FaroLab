@@ -28,6 +28,9 @@ Sustituye `pasarela.py` por esta versión:
 
 **Archivo — `pasarela.py`**
 
+<details>
+<summary>Red de seguridad: ver código completo (116 líneas)</summary>
+
 ```python
 # Pasarela de pagos de mentira, para el ejercicio: python3 pasarela.py
 # Rechaza (402) los cargos de más de 500000. DEMORA=6 tarda 6 s en responder;
@@ -147,6 +150,8 @@ sys.stdout.reconfigure(line_buffering=True)
 ThreadingHTTPServer((os.environ.get('ESCUCHA', 'localhost'), 8099), Pasarela).serve_forever()
 ```
 
+</details>
+
 ```bash
 docker compose down -v
 ./gradlew bootJar
@@ -177,6 +182,9 @@ Lo peor no es el `500`: es el `200`. El pago quedó `APROBADO` **sin recibo**, y
 #### Comprueba que funciona
 
 `"recibo":null` con estado `200`, una fila sin recibo y la conciliación con `500`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: el formato ajeno se cuela», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sale un recibo `R-1`, la pasarela sigue en formato 1: repite la línea `m` después de `docker compose up`.
 
@@ -227,6 +235,9 @@ public class FormatoDePasarelaException extends RuntimeException {
 ```
 
 **Archivo — `pagos-service/src/main/java/co/reparto/pagos/pasarela/Traductor.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (63 líneas)</summary>
 
 ```java
 package co.reparto.pagos.pasarela;
@@ -294,9 +305,14 @@ final class Traductor {
 }
 ```
 
+</details>
+
 Sus pruebas usan ejemplos copiados de lo que manda la pasarela. No arrancan Spring ni usan la red:
 
 **Archivo — `pagos-service/src/test/java/co/reparto/pagos/pasarela/TraductorTest.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (45 líneas)</summary>
 
 ```java
 package co.reparto.pagos.pasarela;
@@ -346,6 +362,8 @@ class TraductorTest {
 }
 ```
 
+</details>
+
 ```bash
 ./gradlew :pagos-service:test --tests '*TraductorTest'
 ```
@@ -361,6 +379,9 @@ TraductorTest > unEstadoNuevoNoSeAdivina() PASSED
 #### Comprueba que funciona
 
 Cinco pruebas en `PASSED`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El traductor: un solo sitio que sabe», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si no compila, revisa que la primera línea de cada archivo sea `package co.reparto.pagos.pasarela;`.
 
@@ -390,6 +411,9 @@ flowchart LR
 Borra el `PasarelaClient.java` anterior y mueve `PagoRechazadoException.java`, `VerificadorDeFirma.java` y su prueba a la carpeta `pasarela` (cambiando la línea `package`):
 
 **Archivo — `pagos-service/src/main/java/co/reparto/pagos/pasarela/PasarelaClient.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (54 líneas)</summary>
 
 ```java
 package co.reparto.pagos.pasarela;
@@ -447,6 +471,8 @@ public class PasarelaClient {
     }
 }
 ```
+
+</details>
 
 **Archivo — `pagos-service/src/main/java/co/reparto/pagos/pasarela/PasarelaSinRespuestaException.java`**
 
@@ -512,6 +538,9 @@ public class AvisosController {
 
 **Archivo — `pagos-service/src/main/java/co/reparto/pagos/PagosService.java`**
 
+<details>
+<summary>Red de seguridad: ver código completo (56 líneas)</summary>
+
 ```java
 package co.reparto.pagos;
 
@@ -571,6 +600,8 @@ public class PagosService {
 }
 ```
 
+</details>
+
 **Archivo — `pagos-service/src/main/java/co/reparto/pagos/PagosController.java`**
 
 ```java
@@ -613,6 +644,9 @@ public class PagosController {
 ```
 
 **Archivo — `pagos-service/src/main/java/co/reparto/pagos/ConciliacionController.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (56 líneas)</summary>
 
 ```java
 package co.reparto.pagos;
@@ -673,7 +707,12 @@ public class ConciliacionController {
 }
 ```
 
+</details>
+
 **Archivo — `pagos-service/src/test/java/co/reparto/pagos/PagosIdempotentesTest.java`**
+
+<details>
+<summary>Red de seguridad: ver código completo (73 líneas)</summary>
 
 ```java
 package co.reparto.pagos;
@@ -751,6 +790,8 @@ class PagosIdempotentesTest {
 }
 ```
 
+</details>
+
 En `compose.yaml`, la pasarela queda en el formato nuevo. Añade en su `environment`:
 
 ```yaml
@@ -806,6 +847,9 @@ q
 #### Comprueba que funciona
 
 Recibos presentes con el formato 2, y `502` con fila `PENDIENTE` con el formato 1.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La puerta del ACL», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** un `500` al arrancar suele ser una clase que quedó repetida en el paquete viejo: borra la antigua.
 
@@ -878,6 +922,9 @@ El informe en `build/reports/tests` nombra al culpable: `Field <co.reparto.pagos
 #### Comprueba que funciona
 
 Pasa sin el campo y falla con él. Quítalo al terminar.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Que nadie se salte el ACL», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si pasa con el campo puesto, comprueba el paquete de `@AnalyzeClasses`.
 

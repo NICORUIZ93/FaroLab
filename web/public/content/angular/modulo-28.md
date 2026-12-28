@@ -245,6 +245,9 @@ Con `priority` la foto se pide de inmediato y con prioridad alta. Úsalo solo en
 1. Pon una foto de 800 × 600 en `public/pan-de-bono.png`, guarda los archivos del ejemplo 1 y abre la consola. Debes ver: `ERROR RuntimeError: NG02954: The NgOptimizedImage directive …` que nombra `"width", "height"`, y la página solo con «Pan de bono».
 2. Guarda el `app.html` del ejemplo 3 y repite la línea. Debes ver: `loading="eager"` y `fetchpriority="high"`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «NgOptimizedImage», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la foto no aparece con el ejemplo 2 → el archivo no está en `public/` o el nombre no coincide letra por letra con `ngSrc`. El build dice que `ngSrc` no es una propiedad conocida → falta `NgOptimizedImage` en el `imports` de `app.ts`.
 
 ### Tema 3: @defer · Aplicación · 10 min
@@ -395,6 +398,9 @@ Construye sin error. Aquí el catálogo llega enseguida porque el placeholder ya
 
 1. Guarda `catalogo-completo.ts`, `app.ts` y `app.html` del ejemplo 1 y ejecuta `ng build`. Debes ver: en `Lazy chunk files`, una fila llamada `catalogo-completo` de `26.97 kB`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@defer», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** no aparece `catalogo-completo` en `Lazy chunk files` → otro archivo, además de `app.ts`, usa `CatalogoCompleto` fuera del `@defer`. La lista no aparece → falta el bloque `styles` con `.lista { height: 400px; }` en `catalogo-completo.ts`.
 
 ### Tema 4: track en @for · Aplicación · 15 min
@@ -509,6 +515,9 @@ Las 3 filas sobrevivieron y no hubo aviso. `track $index` (la posición) sirve s
 
 1. Escribe `[...document.querySelectorAll('.fila')].filter(e => e.marca).length`. Debes ver: `0`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «track en @for», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** en el ejemplo 1 no sale `NG0956` → estás viendo una versión construida para producción; el aviso solo sale con `ng serve`. En el ejemplo 2 sigue en `0` → no recargaste la página después de guardar, y las marcas quedaron sobre la versión vieja.
 
 ### Tema 5: Medir en el navegador con Playwright · Aplicación · 15 min
@@ -576,6 +585,9 @@ De 30 040 elementos a 77, y el tiempo de calcular posiciones (layout) bajó de 8
 
 1. Instala Playwright (`npm install -D playwright` y `npx playwright install chromium`), deja corriendo la app del tema 1, ejemplo 1, con `ng serve --configuration production`, y ejecuta `node e2e/medir.mjs`. Debes ver: `Elementos en la página: 30040`.
 2. Cambia a la app del tema 1, ejemplo 2, espera a que `ng serve` recompile y repite el script. Debes ver: `Elementos en la página: 77` y un `Tiempo de calcular posiciones` mucho menor que en el paso 1.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Medir en el navegador con Playwright», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el script dice que no encuentra `playwright` → no está instalado en esa carpeta; corre la instalación desde la raíz del proyecto. Falla al abrir `http://localhost:4200/` → `ng serve` no está encendido en otra terminal. Los milisegundos no son iguales a los del ejemplo → es normal: varían en cada corrida; compara los elementos.
 
@@ -664,6 +676,9 @@ Con `@for`, el mismo script daba 91,86 kB de `@angular/core`, 15,73 kB de `rxjs`
 #### Comprueba que funciona
 
 1. Construye la versión con `@for` (tema 1, ejemplo 1) con `ng build`. Debes ver: `Initial total | 199.56 kB`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Medir con ng build», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `pesos.mjs` dice que no encuentra `browser-stats.json` → construiste sin `--stats-json`, o tu proyecto no se llama `mi-primera-app`; cambia ese nombre en la ruta del script. Los totales son distintos → tienes otros proveedores en `app.config.ts`; lo que importa es la diferencia entre las dos versiones.
 
@@ -788,6 +803,9 @@ No sale ningún error, pero el viewport mide 0 píxeles de alto y no se ve ningu
 1. Guarda el `app.ts` del ejemplo 1 (sin `CdkFixedSizeVirtualScroll`) y abre la consola. Debes ver: `ERROR Error: Error: cdk-virtual-scroll-viewport requires the "itemSize" property to be set.` y la página solo con «Catálogo completo».
 2. Guarda el `app.ts` del ejemplo 2. Debes ver: «Producto 1: 2000», «Producto 2: 2100», «Producto 3: 2200», y en la consola `document.querySelectorAll('.fila').length` da `15`.
 3. Con `ScrollingModule`, quita la regla `.lista` de `app.css` (ejemplo 3). Debes ver: solo «Catálogo completo», sin ningún error. Devuelve la regla y vuelven las filas.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: itemSize sin CdkFixedSizeVirtualScroll», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el error del paso 1 no aparece → `app.ts` todavía importa `ScrollingModule`, que trae las tres piezas. En el paso 3 se siguen viendo filas → `app.css` no se guardó, o la regla `.lista` sigue en otro archivo de estilos.
 

@@ -44,6 +44,9 @@ Xcode 27
 
 `ruta-tienda/RutaTienda.xcodeproj/project.pbxproj`
 
+<details>
+<summary>Red de seguridad: ver código completo (54 líneas)</summary>
+
 ```text
 // !$*UTF8*$!
 {
@@ -100,6 +103,8 @@ Xcode 27
 	rootObject = 0A0000000000000000000009;
 }
 ```
+
+</details>
 
 Es el archivo de proyecto de Xcode escrito a mano en su forma mínima: un destino de aplicación, tres configuraciones (`Debug`, `Release` y `Staging`) y una carpeta sincronizada (`App`) cuyo contenido entra solo a la compilación. La versión y el identificador **no** están aquí, sino en los archivos `.xcconfig`.
 

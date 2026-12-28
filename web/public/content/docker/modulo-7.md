@@ -39,6 +39,9 @@ Además de `/salud`, la API ahora lee la contraseña de un **archivo** si existe
 
 `tienda/api/server.mjs`
 
+<details>
+<summary>Red de seguridad: ver código completo (55 líneas)</summary>
+
 ```js
 // API de la Tienda Aurora: PostgreSQL, ruta de salud y contraseña desde archivo (secreto)
 import http from 'node:http';
@@ -96,6 +99,8 @@ process.on('SIGTERM', () => {
   server.close(() => pool.end().then(() => process.exit(0)));
 });
 ```
+
+</details>
 
 **Nombres que aparecen aquí por primera vez:**
 
@@ -437,6 +442,9 @@ Agrega estos dos servicios dentro de `services:` en `compose.yaml` (debajo de `a
 
 `tienda/compose.yaml`
 
+<details>
+<summary>Red de seguridad: ver código completo (69 líneas)</summary>
+
 ```yaml
 # Pila de la Tienda Aurora con secretos y perfiles
 services:
@@ -508,6 +516,8 @@ secrets:
 volumes:
   datos-db:
 ```
+
+</details>
 
 ```bash
 docker compose up -d 2>&1 | grep -c adminer || true

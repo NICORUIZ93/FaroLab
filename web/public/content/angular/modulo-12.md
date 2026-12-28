@@ -310,6 +310,9 @@ La segunda «pan» era igual a la anterior y `distinctUntilChanged()` no la dej�
 
 1. Escribe «pan» seguido, espera un segundo, borra la n y vuelve a ponerla rápido. Debes ver: «Búsquedas: 3», con ««pan»» dos veces.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «debounceTime() y distinctUntilChanged()», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** cada letra suma una búsqueda → escribiste demasiado despacio (más de 300 milisegundos entre letras): escribe «pan» de corrido. El contador no se mueve → el `<input>` no tiene `(input)="texto.set(campo.value)"` o le falta `#campo`.
 
 ### Tema 4: switchMap() · Aplicación · 20 min
@@ -437,6 +440,9 @@ La búsqueda de «pan» ya había empezado, pero `switchMap()` la abandonó al l
 
 1. Copia el ejemplo 1, guarda y abre la página. Debes ver: un momento después, los tres productos en la lista.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «switchMap()», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** aparece «Pan de bono» y luego «Mantecada» → tardaste más de 3 segundos en cambiar el texto y la primera búsqueda alcanzó a responder: cámbialo más rápido. La lista queda vacía con «pan» → revisa que `buscar()` use `toLowerCase()` en los dos lados, porque el producto empieza con mayúscula.
 
 ### Tema 5: toSignal() · Aplicación · 15 min
@@ -527,6 +533,9 @@ A los tres segundos y medio:
 #### Comprueba que funciona
 
 1. Copia el ejemplo 1, guarda y abre la página. Debes ver: «Segundos: 0» al abrir y «Segundos: 2» hacia los tres segundos y medio.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «toSignal()», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `ng build` o `npm start` marcan un error de tipos en el `initialValue` → en el ejemplo 2 debe ser un texto (`'Van 0 segundos'`), igual que lo que entrega el `map()`. La terminal marca que no encuentra `toSignal` → se importa de `@angular/core/rxjs-interop`, no de `@angular/core`.
 
@@ -773,6 +782,9 @@ Cuándo no hace falta: `toSignal()` se cancela solo al destruir el componente. `
 3. Cambia `reloj.ts` por el del ejemplo 2, guarda y repite el clic. Debes ver: la consola se queda quieta en el último número.
 4. Cambia `reloj.ts` por el del ejemplo 3 y toca «Iniciar». Debes ver en la consola: `ERROR RuntimeError: NG0203: takeUntilDestroyed() can only be used within an injection context…`. Vuelve al ejemplo 2.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «takeUntilDestroyed()», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la consola no muestra nada → el filtro de la consola está en «Errors»: elige «All levels» o «Default levels». La consola mezcla números de antes → toca el ícono de borrar consola y recarga con F5 antes de probar.
 
 ### Tema 8: RxJS para flujos, signals para estado · Aplicación · 10 min
@@ -839,6 +851,9 @@ Para decidir, hazte estas preguntas en orden:
 #### Comprueba que funciona
 
 1. Copia el ejemplo, guarda y abre la página. Debes ver: «Total: 0» y «Llevas 0 segundos en la tienda», que sube solo.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «RxJS para flujos, signals para estado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el total no cambia → el botón cambia `cantidad`, pero el HTML lee otra cosa: debe decir `{{ total() }}`. Los segundos se quedan en 0 → falta el `initialValue` o escribiste `segundos` sin paréntesis en la plantilla.
 
@@ -948,6 +963,9 @@ Al abrir la página:
 #### Comprueba que funciona
 
 1. Abre la página con `npm start`. Debes ver: «Próximo segundo: 1».
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: toSignal() sin initialValue», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `ng build` dice que no encuentra un `angular.json` → estás en otra carpeta: entra con `cd` a la del proyecto. Con `npm start` el error sale en la terminal y en el navegador; si solo miras el navegador y ves la página vieja, recárgala.
 

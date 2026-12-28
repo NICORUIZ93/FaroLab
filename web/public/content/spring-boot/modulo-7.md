@@ -82,6 +82,9 @@ HTTP/1.1 404
 
 1. Con Docker abierto, arranca el proyecto del capítulo 6 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y manda el `POST /pedidos` de Ana Gómez del Ejemplo 1. Debes ver: un JSON con `"cliente":"Ana Gómez"` que termina en `"estado":"CREADO","creadoEn":"…","conductor":null}` (tu `id` y tu hora serán otros).
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la aplicación no arranca y habla de PostgreSQL o de Docker → Docker está cerrado; ábrelo y vuelve a arrancar. El `POST` responde `401` → la clave quedó mal escrita; es `-u operador:operador123`, el usuario del capítulo 6.
 
 ### Tema 2: @ConfigurationProperties con records · Fundamentos · 15 min
@@ -309,6 +312,9 @@ Ahora el tiempo máximo es 60 minutos. No compilaste nada distinto: cambió la c
 2. Agrega el campo `tiempoMaximo` con `@DefaultValue("45m")` (Ejemplo 2), reinicia y repite el `curl`. Debes ver: `{"km":5,"valor":9000,"minutosMaximos":45}`.
 3. Escribe `tiempo-maximo: 1h` dentro de `reparto` en `application.yml`, reinicia y repite. Debes ver: `{"km":5,"valor":9000,"minutosMaximos":60}`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@ConfigurationProperties con records», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** la aplicación no arranca porque no encuentra un bean `RepartoProperties` → falta `@ConfigurationPropertiesScan` en la clase principal. Sigue saliendo `45` → no reiniciaste (el YAML se lee al arrancar) o `tiempo-maximo` quedó fuera de `reparto:` por la sangría; debe ir dos espacios a la derecha, como `tarifa-base`.
 
 ### Tema 3: Validar la configuración con @Validated · Fundamentos · 10 min
@@ -517,6 +523,9 @@ Solo cambia `build.gradle.kts`: una línea nueva en `dependencies`.
 
 `build.gradle.kts`
 
+<details>
+<summary>Red de seguridad: ver código completo (49 líneas)</summary>
+
 ```kotlin
 plugins {
 	java
@@ -569,6 +578,8 @@ tasks.withType<Test> {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -si localhost:8080/actuator/health
 HTTP/1.1 401 
@@ -593,6 +604,9 @@ Actuator ya está, pero Spring Security del capítulo 6 protege todo lo que no e
 Solo cambia una línea de `SeguridadConfig.java`: el primer `requestMatchers`.
 
 `src/main/java/co/reparto/api/seguridad/SeguridadConfig.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (105 líneas)</summary>
 
 ```java
 package co.reparto.api.seguridad;
@@ -701,6 +715,8 @@ public class SeguridadConfig {
     }
 }
 ```
+
+</details>
 
 ```salida
 $ curl -s localhost:8080/actuator/health
@@ -820,6 +836,9 @@ management:
 
 `build.gradle.kts` <!-- v2 -->
 
+<details>
+<summary>Red de seguridad: ver código completo (53 líneas)</summary>
+
 ```kotlin
 plugins {
 	java
@@ -876,6 +895,8 @@ tasks.withType<Test> {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s localhost:8080/actuator/info
 {"app":{"nombre":"Reparto API","descripcion":"Pedidos de la empresa de domicilios"},"build":{"artifact":"reparto-api","name":"reparto-api","time":"2026-12-09T05:07:06.844Z","version":"0.0.1-SNAPSHOT","group":"co.reparto"}}
@@ -888,6 +909,9 @@ $ curl -s localhost:8080/actuator/info
 1. Agrega `spring-boot-starter-actuator` a `build.gradle.kts`, reinicia y ejecuta `curl -si localhost:8080/actuator/health`. Debes ver: `HTTP/1.1 401` y `WWW-Authenticate: Basic realm="Realm", charset="UTF-8"`.
 
 2. Con el `info` expuesto y `springBoot { buildInfo() }`, reinicia y ejecuta `curl -s localhost:8080/actuator/info`. Debes ver: `{"app":{"nombre":"Reparto API","descripcion":"Pedidos de la empresa de domicilios"},"build":{"artifact":"reparto-api"` (la hora del build será otra).
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Spring Boot Actuator: /actuator/health e /actuator/info», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `/actuator/health` sigue en `401` → no reiniciaste, o la ruta en `requestMatchers` quedó mal escrita. `/actuator/info` responde `404` → falta `info` en `management.endpoints.web.exposure.include`. El `status` sale `DOWN` → PostgreSQL está apagado; abre Docker y reinicia.
 
@@ -971,6 +995,9 @@ $ curl -s -u operador:operador123 "localhost:8080/actuator/metrics/http.server.r
 Solo cambia `PedidoService.java` (el del capítulo 6): recibe el `MeterRegistry`, crea el contador en el constructor y lo incrementa después de guardar.
 
 `src/main/java/co/reparto/api/pedido/PedidoService.java`
+
+<details>
+<summary>Red de seguridad: ver código completo (104 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -1079,6 +1106,8 @@ public class PedidoService {
 }
 ```
 
+</details>
+
 ```salida
 $ curl -s -u operador:operador123 -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000}'
 {"id":5,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-09T00:08:01","conductor":null}
@@ -1093,6 +1122,9 @@ Dos pedidos, `COUNT` 2.0. El contador vive en memoria: al reiniciar la aplicaci�
 #### Comprueba que funciona
 
 1. Agrega `metrics` a `include`, reinicia, crea un pedido y ejecuta `curl -s -u operador:operador123 "localhost:8080/actuator/metrics/http.server.requests?tag=uri:/pedidos&tag=method:POST"`. Debes ver: `{"tag":"status","values":["201"]}` y `{"statistic":"COUNT","value":1.0}`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Métricas con Micrometer», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `/actuator/metrics` responde `404` → falta `metrics` en la lista `include`, o no reiniciaste. El `COUNT` es mayor → ya habías creado pedidos desde el último arranque; el contador vive en memoria, así que reinicia y repite solo los dos `POST`.
 
@@ -1117,6 +1149,9 @@ sb07-logs
 `PedidoService.java` gana un `Logger` y una línea después de incrementar el contador.
 
 `src/main/java/co/reparto/api/pedido/PedidoService.java` <!-- v2 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (109 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -1230,6 +1265,8 @@ public class PedidoService {
 }
 ```
 
+</details>
+
 ```salida
 $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 2026-12-09T00:08:17.923-05:00  INFO 4336 --- [reparto-api] [nio-8080-exec-1] co.reparto.api.pedido.PedidoService      : Pedido 7 creado para Ana Gómez
@@ -1303,6 +1340,9 @@ Ahora cada log es un objeto JSON en el formato **ECS** (Elastic Common Schema). 
 Solo cambia el log en `PedidoService.java`: en vez de meter el id dentro del texto, lo manda como campo.
 
 `src/main/java/co/reparto/api/pedido/PedidoService.java` <!-- v3 -->
+
+<details>
+<summary>Red de seguridad: ver código completo (112 líneas)</summary>
 
 ```java
 package co.reparto.api.pedido;
@@ -1419,6 +1459,8 @@ public class PedidoService {
 }
 ```
 
+</details>
+
 ```salida
 $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 {"@timestamp":"2026-12-09T05:08:50.016755788Z","log":{"level":"INFO","logger":"co.reparto.api.pedido.PedidoService"},"process":{"pid":6096,"thread":{"name":"http-nio-8080-exec-1"}},"service":{"name":"reparto-api"},"message":"Pedido creado","pedidoId":9,"cliente":"Ana Gómez","ecs":{"version":"8.11"}}
@@ -1491,6 +1533,9 @@ Sin la variable, el log es texto y dice solo `Pedido creado`: los campos de `add
 1. Agrega el bloque `logging` con `format.console: ecs`, reinicia y crea otro pedido. Debes ver: una línea que empieza con `{"@timestamp":` y trae `"message":"Pedido 8 creado para Ana Gómez"`.
 
 2. Quita el bloque `logging`, arranca con `LOGGING_STRUCTURED_FORMAT_CONSOLE=ecs ./gradlew bootRun --args='--spring.profiles.active=dev'` y crea un pedido. Debes ver: el JSON con `"pedidoId"`; sin la variable, solo el texto `: Pedido creado`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Logs estructurados (logging.structured.format.console)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue saliendo texto en el paso 1 → no reiniciaste, o `structured` quedó mal sangrado debajo de `logging:`. En el paso 2 sale JSON aun sin la variable → la dejaste con `export` en esa terminal; abre una nueva.
 
@@ -1609,6 +1654,9 @@ Ahora responde. El primer `curl` dice que el nivel efectivo es `INFO`; el `POST`
 
 1. Con el código del tema 6, ejecuta `curl -si -u operador:operador123 localhost:8080/actuator/loggers/co.reparto.api`. Debes ver: `HTTP/1.1 404` y `"detail":"No static resource actuator/loggers/co.reparto.api."`.
 2. Agrega `loggers` a `include`, reinicia y repite sin `-i`. Debes ver: `{"effectiveLevel":"INFO"}`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: el endpoint de Actuator no está expuesto», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue el `404` → escribiste `logger` en vez de `loggers`, o lo pusiste fuera de `management.endpoints.web.exposure.include`. Responde `401` → olvidaste `-u operador:operador123`: `loggers` no es público en `SeguridadConfig`.
 

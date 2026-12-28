@@ -86,6 +86,9 @@ El import sale de `./features/ofertas/...`: la ruta del archivo ya dice a qué p
 
 1. En la carpeta del proyecto, ejecuta `ng g c features/ofertas/lista-ofertas`. Debes ver: cuatro líneas `CREATE src/app/features/ofertas/lista-ofertas/…`, terminadas en `.css`, `.spec.ts`, `.ts` y `.html`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Las carpetas core, shared y features», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** los archivos quedaron en `src/app/lista-ofertas` → escribiste el comando sin `features/ofertas/`; bórralos y repítelo con la ruta completa. Solo sale el título → a `app.ts` le falta `ListaOfertas` en `imports`.
 
 ### Tema 2: Qué va en cada carpeta · Fundamentos · 15 min
@@ -225,6 +228,9 @@ La tarjeta no importa nada de `core` ni de una feature. Por eso sirve igual en e
 
 1. Guarda `core/carrito.service.ts`, `app.ts` y `app.html` del ejemplo 1 y toca «Agregar Pan de bono» una vez. Debes ver: «Productos en el carrito: 1».
 2. Guarda `shared/tarjeta-producto.ts`, `app.ts` y `app.html` del ejemplo 2 y toca los dos botones «Agregar». Debes ver: «Productos en el carrito: 2», con «Pan de bono» y «Almojábana» encima de cada botón.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Qué va en cada carpeta», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el número no sube en el paso 2 → en `app.html` falta `(agregar)="carrito.agregar($event)"` en las tarjetas. El build dice que no encuentra `./core/carrito.service` → el archivo no está dentro de `src/app/core/`; muévelo ahí.
 
@@ -413,6 +419,9 @@ No se tocó `app.routes.ts`: la ruta `:id` de la feature queda debajo de `/catal
 
 1. Ejecuta `ng build`. Debes ver: en `Lazy chunk files`, una fila con el nombre `catalogo-routes`.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Rutas por feature con loadChildren», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** al tocar el enlace no cambia nada → falta `RouterOutlet` en el `imports` de `app.ts`. En el ejemplo 3 no aparece «Producto número 1» y la consola (F12) marca un error → falta `withComponentInputBinding()` en `app.config.ts`, o no guardaste ese archivo.
 
 ### Tema 4: Reglas de importación · Aplicación · 15 min
@@ -562,6 +571,9 @@ Ahora el pedido importa de `shared` (permitido) y no del catálogo. Las dos feat
 
 1. Busca `catalogo` dentro de `features/pedido/`. Debes ver: ningún import de esa carpeta.
 
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Reglas de importación», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
+
 **Si no ves eso:** `/pedido` sale vacío → falta la ruta `pedido` con `loadChildren` en `app.routes.ts`. El build dice que no encuentra `../../shared/tarjeta-producto` → `shared` debe estar en `src/app/shared`, al lado de `features`, no dentro.
 
 ### Tema 5: Alias de rutas en tsconfig (paths) · Aplicación · 15 min
@@ -682,6 +694,9 @@ El `*` significa «el resto del camino»: `@core/carrito.service` se vuelve `./s
 
 1. Cambia el import de `app.ts` a `'@core/carrito.service'` sin tocar `tsconfig.json` y ejecuta `ng build`. Debes ver: `✘ [ERROR] Could not resolve "@core/carrito.service"` y `TS2307: Cannot find module '@core/carrito.service'`.
 2. Agrega el bloque `paths` del ejemplo 2 en el `tsconfig.json` de la raíz y ejecuta `ng build` otra vez. Debes ver: `Application bundle generation complete.`
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Alias de rutas en tsconfig (paths)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue el error → pusiste `paths` en `tsconfig.app.json` o fuera de `compilerOptions`; va en `tsconfig.json`, dentro de `compilerOptions`. El camino no coincide → debe empezar con `./src/app/` y terminar en `/*`, igual que la clave `@core/*`.
 
@@ -820,6 +835,9 @@ Carrito y pedido piden `SeleccionService`, y ese no pide a ninguno: ya no hay c�
 #### Comprueba que funciona
 
 1. Abre la página con F12. Debes ver: página en blanco y, en la consola, `` NG0200: Circular dependency detected for `_PedidoService` `` con `Path: _PedidoService -> _CarritoService -> _PedidoService`.
+
+
+**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dependencias circulares», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue el `NG0200` en el ejemplo 2 → uno de los dos servicios aún importa al otro; en el ejemplo 2 solo importan `./seleccion.service`. La consola no muestra nada en el paso 1 → recarga con F12 ya abierto.
 
