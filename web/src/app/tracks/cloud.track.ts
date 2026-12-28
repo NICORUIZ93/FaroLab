@@ -2,10 +2,9 @@ import { CourseModule, createModule } from '../course-module.model';
 
 const m = createModule;
 // ── Track Cloud Local (Floci) ────────────────────────────────────────────────
-// Curso enfocado en AWS local con Floci: 15 módulos (0-14). Docker/Floci/CLI,
-// S3, DynamoDB, SQS, SNS+EventBridge, IAM/STS/KMS, Secrets/SSM, Lambda,
-// API Gateway, CloudWatch, CloudFormation, Step Functions, RDS+ElastiCache,
-// Cognito y un proyecto final integrador (tienda de pedidos).
+// Curso enfocado en nube local con Floci: 32 módulos (0–31). AWS (S3 a Bedrock,
+// contenedores, CI/CD, borde, auditoría, costos), Azure (floci-az), Google Cloud
+// (floci-gcp), Oracle Cloud (floci-oci) y dos proyectos integradores (M16 y M31).
 export const CLOUD_MODULES: CourseModule[] = [
   m(0, 'La nube en tu computador: Floci, AWS CLI y tu primer servicio', 'Primeros pasos', 'Fundamentos', '2 h 30 min', '#137c8b',
     'Empieza la nube de cero: qué es AWS y qué hace Floci, cómo levantarlo con Docker, cómo hablarle con la AWS CLI y credenciales de mentira, cómo dejar tus datos persistentes con Docker Compose y cómo diagnosticar un fallo con los logs, la salud y la consola web.',

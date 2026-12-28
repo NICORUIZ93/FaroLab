@@ -1212,15 +1212,15 @@ Con eso termina el proyecto final: `reparto-api` crea, asigna y entrega pedidos 
 
 ```practica
 id: sb27-integra
-pregunta: El proyecto final integra las piezas del curso. ¿Qué capa NO debe depender de Spring ni de la base de datos?
+pregunta: En una aplicación Spring Boot con arquitectura en paquetes (como el proyecto final), ¿cuál es el papel de `Pedido` (`@Entity`) frente a los controladores y servicios?
 opciones:
-- El controlador web
-- [x] El dominio (las reglas de negocio)
-- El adaptador de persistencia
-- La configuración
-pista: El núcleo se mantiene independiente del framework.
-paso: Controladores y adaptadores son infraestructura y sí usan Spring.
-paso: El dominio queda limpio, para probarse y evolucionar sin atarse al framework.
+- Atender directamente las peticiones HTTP y devolver códigos de estado
+- [x] Representar los datos persistidos en la tabla `pedidos` (y en arquitectura hexagonal pura, estudiada en Clean Code, el dominio se separa de `@Entity`)
+- Reemplazar a Flyway al crear migraciones SQL
+- Configurar el broker de Kafka y RabbitMQ
+pista: Distingue entre el enfoque práctico por paquetes de este curso y la separación estricta del curso Clean Code.
+paso: En este proyecto final, `Pedido` usa `@Entity` y `@Table(name = "pedidos")` para mapearse con JPA.
+paso: Si necesitas un dominio totalmente desacoplado de Spring y JPA, esa separación hexagonal se desarrolla en el curso Clean Code.
 ```
 
 ```practica

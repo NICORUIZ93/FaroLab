@@ -342,12 +342,12 @@ paso: Esos datos de entrada son las props.
 
 ```practica
 id: sa10-redux
-pregunta: Tras agregar dos productos (30000 y 15000) al carrito en Redux, el total es...
-respuesta: 45000
+pregunta: En `usar-carrito.ts`, tras agregar `TEC-01` (45000) dos veces y `MOU-02` (30000) al carrito en Redux, el total es...
+respuesta: 120000
 tolerancia: 0
-pista: Lo viste ejecutado.
-paso: El reducer suma el precio de cada producto agregado.
-paso: 30000 + 15000 = 45000.
+pista: Lo viste ejecutado en la salida de `npx tsx src/usar-carrito.ts`.
+paso: El reducer suma el precio de cada producto agregado: 45000 + 45000 = 90000.
+paso: Al agregar MOU-02 (30000), el total queda en 90000 + 30000 = 120000.
 ```
 
 ## Qué sigue

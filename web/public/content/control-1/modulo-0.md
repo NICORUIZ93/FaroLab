@@ -54,7 +54,7 @@ El curso está ordenado por dependencia matemática, no por capítulos del libro
 | Respuesta en frecuencia | 16–18 | Diagramas de Bode, criterio de Nyquist y compensación en frecuencia |
 | Evaluación | 19–20 | Parciales resueltos y simulacro de examen final |
 
-*Nota:* El modelado en espacio de estados, observadores, LQR y control digital se desarrollan en `control-2`.
+*Nota:* El modelado en espacio de estados, observadores, LQR y control digital se desarrollan en [Control 2](/curso/control-2/4); los ejercicios de espacio de estados que aparecen en los anexos de examen (M19–M20) son opcionales como puente hacia ese curso.
 
 **Por qué este orden.** No se puede analizar estabilidad sin polos, ni calcular polos sin resolver \(s^2+bs+c=0\), ni obtener \(G(s)\) sin Laplace. Cada módulo usa solo lo anterior.
 

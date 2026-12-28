@@ -156,7 +156,9 @@ No observable para \(c=2\) y \(c=3\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+#### Ejercicio 5 (Nivel 3 · Tipo Parcial · opcional — puente a Control 2)
+
+> **Nota:** la ubicación de polos y observadores en espacio de estados se desarrollan en [Control 2, módulos 6–7](/curso/control-2/6). Resuélvelo solo si tu plan de estudios incluye ese tema en Control 1.
 
 Con \(A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}\), \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=\begin{bmatrix}1&0\end{bmatrix}\): coloca el controlador en \(-4\pm j4\), el observador en \(-16,-16\) y halla \(N\).
 

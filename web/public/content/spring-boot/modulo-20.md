@@ -737,13 +737,13 @@ paso: Ollama corre el modelo localmente, manteniendo los datos en casa.
 
 ```practica
 id: sb20-springai
-pregunta: Spring AI aporta...
+pregunta: Al llamar a la API HTTP de Ollama con `RestClient`, ¿por qué conviene fijar un `readTimeout` explícito?
 opciones:
-- Un modelo propio de IA
-- [x] Una abstracción común para hablar con distintos modelos (Ollama, OpenAI) desde Spring
-- Una base de datos vectorial obligatoria
-- Un servidor web
-pista: Una API uniforme por encima de varios proveedores.
-paso: Cada proveedor de IA tiene su propio cliente.
-paso: Spring AI unifica el acceso para no acoplarte a uno.
+- Para que el modelo responda con más tokens
+- [x] Para que una inferencia lenta o colgada no bloquee los hilos del servidor indefinidamente
+- Para evitar usar Jackson al leer JSON
+- Para desactivar el puerto de Ollama
+pista: Un modelo de lenguaje puede tardar varios segundos en generar la respuesta.
+paso: Sin `readTimeout`, el hilo que atiende la petición espera sin límite si el modelo se atrasa o se cuelga.
+paso: Con un límite explícito, la aplicación falla de forma controlada y libera el recurso.
 ```

@@ -193,7 +193,9 @@ Forma paralela: \(C(s)=4.8+\dfrac{4.8}{s}+1.2s\). Es una sintonía agresiva: ver
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Tipo Parcial) — Espacio de estados
+#### Ejercicio 8 (Nivel 3 · Tipo Parcial) — Espacio de estados (opcional · puente a Control 2)
+
+> **Nota:** el desarrollo completo de espacio de estados se estudia en [Control 2, módulo 4](/curso/control-2/4). Este ejercicio se conserva como práctica opcional de parciales que incluyen ese tema.
 
 **Enunciado.** Para \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\), \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=\begin{bmatrix}1&0\end{bmatrix}\), \(D=0\), halla \(G(s)\), sus polos y la ganancia de continua.
 

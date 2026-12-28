@@ -302,7 +302,7 @@ id: sa6-idem
 pregunta: Con una clave de idempotencia, si el usuario da doble clic en Pagar, ¿cuántos cobros reales se crean?
 respuesta: 1
 tolerancia: 0
-pista: Lo viste ejecutado (CHG-50799c).
+pista: Lo viste ejecutado al repetir el cobro con la misma clave de idempotencia.
 paso: El primer intento cobra y guarda el resultado por la clave.
 paso: El segundo con la misma clave devuelve el guardado: 1 cobro.
 ```

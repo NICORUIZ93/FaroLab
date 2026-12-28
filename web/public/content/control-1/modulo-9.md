@@ -150,7 +150,7 @@ Ese cero no se puede cancelar con un polo inestable sin perder estabilidad inter
 - **Regla aplicada y por qué (teoría):** Efecto de un cero de fase no mínima (ubicado en el semiplano derecho, \(\operatorname{Re}(s)>0\)) en la respuesta inicial al escalón.
 - **Paso 1 · Planteamiento:** El cero \(s-2\) está en el semiplano derecho (\(s=+2\)): es de fase no mínima y produce subrespuesta inicial (respuesta inversa).
 - **Paso 2 · Comparación:** El cero \(s+2\), en el semiplano izquierdo (\(s=-2\)), adelanta la respuesta sin invertir el sentido inicial.
-- **Comprobación:** Por el teorema del valor inicial, si \(G(s)=\frac{s-2}{(s+1)(s+4)}\), la pendiente inicial del escalón es \(\dot y(0^+)=\lim_{s\to\infty} s^2 G(s)/s = 1\)? No: para \(\frac{-s+2}{2(s+1)(s+4)}\) (con \(G(0)>0\)), \(\dot y(0^+)<0\), confirmando el arranque inverso.
+- **Comprobación:** Por el teorema del valor inicial, para \(G(s)=\frac{-s+2}{2(s+1)(s+4)}\) (con \(G(0)>0\)), la pendiente inicial del escalón es \(\dot y(0^+)=\lim_{s\to\infty} s^2 \cdot \frac{G(s)}{s} = -\frac{1}{2} < 0\), confirmando el arranque inverso.
 
 </details>
 
