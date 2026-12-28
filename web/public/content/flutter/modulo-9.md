@@ -303,6 +303,120 @@ flutter test test/aurora_m9_animaciones_test.dart
 1. Confirma en `PulsoOferta` la presencia de `RepaintBoundary` rodeando `AnimatedBuilder(child: widget.child, ...)`.
 2. **Rompe y comprueba · 2 min:** en un dispositivo real o desktop, ejecuta primero `flutter run` (debug) y luego `flutter run --profile` abriendo el gráfico *Performance* de DevTools para comparar tiempos de build/raster.
 
+### Tema 5: Dibujo personalizado con CustomPainter y Canvas · Integración · 45 min
+
+#### Explicación
+
+Cuando necesitas un gráfico radial, una firma a mano alzada o un indicador de progreso a medida que no existe en Material, usas `CustomPaint` junto con una subclase de **`CustomPainter`**. En `paint(Canvas canvas, Size size)` dibujas primitivas (`drawCircle`, `drawArc`, `drawPath`) usando pinceles `Paint`.
+
+El método **`shouldRepaint`** decide si Flutter debe volver a ejecutar `paint`: devolver siempre `true` malgasta batería y cuadros; devolver `false` cuando los datos no cambiaron mantiene los 60/120 FPS.
+
+#### Ejemplos
+
+```animacion
+flt9-custompainter
+```
+
+`lib/anillo_progreso.dart`
+
+```dart
+import 'dart:math' as math;
+import 'package:flutter/material.dart';
+
+class AnilloProgreso extends StatelessWidget {
+  final double progreso;
+  final Color color;
+
+  const AnilloProgreso({
+    super.key,
+    required this.progreso,
+    this.color = Colors.teal,
+  }) : assert(progreso >= 0.0 && progreso <= 1.0, 'progreso debe estar entre 0.0 y 1.0');
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 96,
+      height: 96,
+      child: CustomPaint(
+        painter: AnilloPainter(progreso: progreso, color: color),
+      ),
+    );
+  }
+}
+
+class AnilloPainter extends CustomPainter {
+  final double progreso;
+  final Color color;
+
+  const AnilloPainter({required this.progreso, required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centro = Offset(size.width / 2, size.height / 2);
+    final radio = math.min(size.width, size.height) / 2 - 6;
+    final fondo = Paint()
+      ..color = color.withValues(alpha: 0.2)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 8;
+    final arco = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 8;
+    canvas.drawCircle(centro, radio, fondo);
+    canvas.drawArc(
+      Rect.fromCircle(center: centro, radius: radio),
+      -math.pi / 2,
+      2 * math.pi * progreso,
+      false,
+      arco,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant AnilloPainter oldDelegate) =>
+      oldDelegate.progreso != progreso || oldDelegate.color != color;
+}
+```
+
+`test/aurora_m9_custom_painter_test.dart`
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:aurora_extra/anillo_progreso.dart';
+
+void main() {
+  testWidgets('M9 CustomPainter: dibuja AnilloProgreso y controla shouldRepaint', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: AnilloProgreso(progreso: 0.75))));
+    expect(find.byType(AnilloProgreso), findsOneWidget);
+    const p1 = AnilloPainter(progreso: 0.75, color: Colors.teal);
+    const p2 = AnilloPainter(progreso: 0.75, color: Colors.teal);
+    const p3 = AnilloPainter(progreso: 0.90, color: Colors.teal);
+    expect(p1.shouldRepaint(p2), isFalse);
+    expect(p1.shouldRepaint(p3), isTrue);
+    expect(() => AnilloProgreso(progreso: 1.5), throwsAssertionError);
+  });
+}
+```
+
+```bash
+flutter test test/aurora_m9_custom_painter_test.dart --reporter expanded
+```
+
+```salida
+00:00 +0: /private/tmp/flutter-labs/aurora_extra/test/aurora_m9_custom_painter_test.dart: M9 CustomPainter: dibuja AnilloProgreso y controla shouldRepaint
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m9_custom_painter_test.dart --reporter expanded` y confirma que pasa.
+2. **Rompe y comprueba · 2 min:** cambia `shouldRepaint` para que devuelva `true` siempre y repite la prueba. Fallará `expect(p1.shouldRepaint(p2), isFalse)`, demostrando repintados innecesarios.
+
+**Si no ves eso:** envuelve `CustomPaint` en un `SizedBox` o pasa el parámetro `size:` explícito; sin tamaño, el lienzo mide `0x0` y no se ve nada.
+
 ## Autoevaluación del capítulo
 
 ```practica

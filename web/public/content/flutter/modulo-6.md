@@ -385,6 +385,120 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m6_dio_test.
 1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome` y abre **Flutter DevTools → Network** para inspeccionar cabeceras `Authorization` / `X-Client-App`, tiempos de respuesta y cancelaciones en vivo.
 2. **Rompe y comprueba · 2 min:** quita la rama `if (e.type == DioExceptionType.cancel)` en `CatalogoRepository` y verifica que `CancelToken.cancel()` devuelve un `ErrorRed` indeseado en lugar de `CanceladoRed`.
 
+### Tema 5: Consultas y mutaciones GraphQL desde Flutter · Aplicación · 45 min
+
+#### Explicación
+
+En una API REST cada pantalla suele necesitar varias rutas o recibir campos que no dibuja. **GraphQL** expone un único endpoint (`POST /graphql`) donde el cliente declara exactamente qué campos pide en una consulta (`query`) o qué dato modifica en una mutación (`mutation`), siempre pasando entradas como `variables` separadas para no interpolar cadenas.
+
+Una trampa clásica en Flutter: GraphQL devuelve **HTTP 200** incluso cuando falla un campo, colocando el detalle en la lista JSON `errors`. Tu cliente debe comprobar `errors` antes de leer `data`.
+
+#### Ejemplos
+
+```animacion
+flt6-graphql
+```
+
+`lib/graphql_client.dart`
+
+```dart
+import 'dart:convert';
+import 'dart:io';
+
+class GraphQLException implements Exception {
+  final String mensaje;
+  const GraphQLException(this.mensaje);
+  @override
+  String toString() => 'GraphQLException: $mensaje';
+}
+
+class ClienteGraphQL {
+  final Uri endpoint;
+  const ClienteGraphQL(this.endpoint);
+
+  Future<Map<String, dynamic>> ejecutar(
+    String query, {
+    Map<String, dynamic> variables = const {},
+  }) async {
+    final http = HttpClient();
+    try {
+      final req = await http.postUrl(endpoint);
+      req.headers.contentType = ContentType.json;
+      req.write(jsonEncode({'query': query, 'variables': variables}));
+      final resp = await req.close();
+      final cuerpo = jsonDecode(await utf8.decodeStream(resp)) as Map<String, dynamic>;
+      final errores = cuerpo['errors'] as List<dynamic>?;
+      if (errores != null && errores.isNotEmpty) {
+        throw GraphQLException((errores.first as Map<String, dynamic>)['message'] as String);
+      }
+      return cuerpo['data'] as Map<String, dynamic>;
+    } finally {
+      http.close();
+    }
+  }
+}
+```
+
+`test/aurora_m6_graphql_test.dart`
+
+```dart
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:aurora_extra/graphql_client.dart';
+
+void main() {
+  test('M6 GraphQL: consulta tipada y captura de errors con HTTP 200', () async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    server.listen((req) async {
+      final body = jsonDecode(await utf8.decodeStream(req)) as Map<String, dynamic>;
+      final query = body['query'] as String;
+      req.response.headers.contentType = ContentType.json;
+      if (query.contains('campoInvalido')) {
+        req.response.write(jsonEncode({
+          'data': null,
+          'errors': [{'message': 'Campo desconocido: campoInvalido'}],
+        }));
+      } else {
+        req.response.write(jsonEncode({
+          'data': {'producto': {'sku': body['variables']['sku'], 'nombre': 'Cafetera', 'precio': 60}},
+        }));
+      }
+      await req.response.close();
+    });
+    addTearDown(server.close);
+
+    final cliente = ClienteGraphQL(Uri.parse('http://127.0.0.1:${server.port}/graphql'));
+    final data = await cliente.ejecutar(
+      'query(\$sku: ID!) { producto(sku: \$sku) { sku nombre precio } }',
+      variables: {'sku': 'CAF-01'},
+    );
+    expect(data['producto']['nombre'], 'Cafetera');
+
+    await expectLater(
+      cliente.ejecutar('query { campoInvalido }'),
+      throwsA(isA<GraphQLException>().having((e) => e.mensaje, 'mensaje', contains('campoInvalido'))),
+    );
+  });
+}
+```
+
+```bash
+flutter test test/aurora_m6_graphql_test.dart --reporter expanded
+```
+
+```salida
+00:00 +0: /private/tmp/flutter-labs/aurora_extra/test/aurora_m6_graphql_test.dart: M6 GraphQL: consulta tipada y captura de errors con HTTP 200
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m6_graphql_test.dart --reporter expanded` y verifica que pasa en verde.
+2. **Rompe y comprueba · 2 min:** comenta el `if (errores != null && errores.isNotEmpty)` en `ClienteGraphQL` y repite la prueba. Fallará con un `TypeError` al castear `data: null` en lugar de lanzar `GraphQLException`.
+
+**Si no ves eso:** no mezcles este test de red con `testWidgets` en el mismo archivo sin liberar `HttpOverrides`, porque `TestWidgetsFlutterBinding` bloquea `HttpClient` por defecto.
+
 ## Autoevaluación del capítulo
 
 ```practica

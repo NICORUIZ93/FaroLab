@@ -318,7 +318,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Configurar Dio con BaseOptions y timeouts reales (connectTimeout / receiveTimeout)",
@@ -360,6 +360,17 @@
       "module": "6",
       "order": 4,
       "fragment": "tema-4-canceltoken-y-traduccion-de-dioexception-a-errores-de-dominio"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Consultas y mutaciones GraphQL desde Flutter",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 5,
+      "fragment": "tema-5-consultas-y-mutaciones-graphql-desde-flutter"
      },
      "sources": [],
      "courseSources": []
@@ -474,7 +485,7 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Animaciones implícitas: AnimatedContainer y AnimatedSwitcher con ValueKey",
@@ -516,6 +527,17 @@
       "module": "9",
       "order": 4,
       "fragment": "tema-4-medir-cuadros-en-profile-repaintboundary-y-eliminar-jank"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Dibujo personalizado con CustomPainter y Canvas",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 5,
+      "fragment": "tema-5-dibujo-personalizado-con-custompainter-y-canvas"
      },
      "sources": [],
      "courseSources": []
@@ -942,7 +964,7 @@
    "id": "18",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Entornos aislados con --dart-define-from-file sin secretos en el binario",
@@ -984,6 +1006,17 @@
       "module": "18",
       "order": 4,
       "fragment": "tema-4-firma-criptografica-empaquetado-aab-ipa-y-verificacion-pre-publicacion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Publicación en tiendas: Google Play Console y App Store Connect",
+     "status": "actual",
+     "current": {
+      "module": "18",
+      "order": 5,
+      "fragment": "tema-5-publicacion-en-tiendas-google-play-console-y-app-store-connect"
      },
      "sources": [],
      "courseSources": []

@@ -5129,6 +5129,10 @@
       {
         "title": "CancelToken y traducción de DioException a errores de dominio",
         "fragment": "tema-4-canceltoken-y-traduccion-de-dioexception-a-errores-de-dominio"
+      },
+      {
+        "title": "Consultas y mutaciones GraphQL desde Flutter",
+        "fragment": "tema-5-consultas-y-mutaciones-graphql-desde-flutter"
       }
     ],
     "7": [
@@ -5183,6 +5187,10 @@
       {
         "title": "Medir cuadros en --profile, RepaintBoundary y eliminar jank",
         "fragment": "tema-4-medir-cuadros-en-profile-repaintboundary-y-eliminar-jank"
+      },
+      {
+        "title": "Dibujo personalizado con CustomPainter y Canvas",
+        "fragment": "tema-5-dibujo-personalizado-con-custompainter-y-canvas"
       }
     ],
     "10": [
@@ -5345,6 +5353,10 @@
       {
         "title": "Firma criptográfica, empaquetado .aab / .ipa y verificación pre-publicación",
         "fragment": "tema-4-firma-criptografica-empaquetado-aab-ipa-y-verificacion-pre-publicacion"
+      },
+      {
+        "title": "Publicación en tiendas: Google Play Console y App Store Connect",
+        "fragment": "tema-5-publicacion-en-tiendas-google-play-console-y-app-store-connect"
       }
     ],
     "19": [

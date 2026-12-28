@@ -1648,4 +1648,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ciber15-csrf-ssrf': 'Bloquear CSRF con token y SSRF rechazando redes internas',
   'ciber19-ransomware': 'Entropía alta, archivo canario y restauración verificada con SHA-256',
   'ciber19-reversing': 'Análisis estático de un binario sin ejecutarlo',
+  'flt6-graphql': 'GraphQL en Flutter: pedir solo los campos necesarios y detectar errors con HTTP 200',
+  'flt9-custompainter': 'CustomPainter: dibujar arcos en Canvas y evitar repintados con shouldRepaint',
+  'flt18-tiendas': 'Publicación en tiendas: validar versión, buildNumber y bundleId antes de subir',
 };

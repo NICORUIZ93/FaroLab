@@ -265,6 +265,99 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test --dart-define-from-file=
 1. **Prueba en caliente · 2 min:** ejecuta `flutter run -d chrome --dart-define-from-file=env/dev.json` (y luego prueba con `?modo=bootstrap`) para verificar en el título de la pestaña el entorno `Tienda Aurora (dev)` inyectado en compilación.
 2. **Rompe y comprueba · 2 min:** cambia `"API_BASE_URL"` en `env/dev.json` temporalmente por `"ftp://local"` y ejecuta el test con `--dart-define-from-file=env/dev.json` para ver cómo falla la aserción `startsWith('http')`.
 
+### Tema 5: Publicación en tiendas: Google Play Console y App Store Connect · Experto · 40 min
+
+#### Explicación
+
+Compilar el `.aab` y el `.ipa` es solo la mitad del lanzamiento. En **Google Play Console** subes el `.aab` primero a la **pista interna** (pruebas en minutos), luego a **prueba cerrada** y finalmente a **producción** con despliegue escalonado (10 %, 50 %, 100 %). En **App Store Connect** subes el `.ipa` a **TestFlight** y completas la ficha, capturas, formulario de privacidad y cuenta de prueba para revisión.
+
+Subir binarios a ambas tiendas exige cuentas de desarrollador de pago (no ejecutables localmente), pero puedes automatizar en CI un validador previo que impida subir un `buildNumber` repetido, un `bundleId` de desarrollo o una URL de privacidad sin HTTPS.
+
+#### Ejemplos
+
+```animacion
+flt18-tiendas
+```
+
+`lib/validador_tienda.dart`
+
+```dart
+class MetadatosRelease {
+  final String bundleId;
+  final String version;
+  final int buildNumber;
+  final int ultimoBuildPublicado;
+  final String politicaPrivacidadUrl;
+
+  const MetadatosRelease({
+    required this.bundleId,
+    required this.version,
+    required this.buildNumber,
+    required this.ultimoBuildPublicado,
+    required this.politicaPrivacidadUrl,
+  });
+}
+
+List<String> validarParaTiendas(MetadatosRelease m) {
+  final errores = <String>[];
+  if (m.bundleId.endsWith('.dev') || m.bundleId.endsWith('.staging')) {
+    errores.add('bundleId de pruebas no permitido en produccion: ${m.bundleId}');
+  }
+  if (m.buildNumber <= m.ultimoBuildPublicado) {
+    errores.add('buildNumber (${m.buildNumber}) debe superar al publicado (${m.ultimoBuildPublicado})');
+  }
+  if (!m.politicaPrivacidadUrl.startsWith('https://')) {
+    errores.add('politicaPrivacidadUrl debe usar https://');
+  }
+  return errores;
+}
+```
+
+`test/aurora_m18_tiendas_test.dart`
+
+```dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:aurora_extra/validador_tienda.dart';
+
+void main() {
+  test('M18 Tiendas: aprueba release valido y bloquea build repetido o bundleId .dev', () {
+    const ok = MetadatosRelease(
+      bundleId: 'com.aurora.tienda',
+      version: '1.4.2',
+      buildNumber: 19,
+      ultimoBuildPublicado: 18,
+      politicaPrivacidadUrl: 'https://aurora.example/privacidad',
+    );
+    expect(validarParaTiendas(ok), isEmpty);
+
+    const roto = MetadatosRelease(
+      bundleId: 'com.aurora.tienda.dev',
+      version: '1.4.2',
+      buildNumber: 18,
+      ultimoBuildPublicado: 18,
+      politicaPrivacidadUrl: 'http://aurora.example/privacidad',
+    );
+    expect(validarParaTiendas(roto), hasLength(3));
+  });
+}
+```
+
+```bash
+flutter test test/aurora_m18_tiendas_test.dart --reporter expanded
+```
+
+```salida
+00:00 +0: /private/tmp/flutter-labs/aurora_extra/test/aurora_m18_tiendas_test.dart: M18 Tiendas: aprueba release valido y bloquea build repetido o bundleId .dev
+00:00 +1: All tests passed!
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `flutter test test/aurora_m18_tiendas_test.dart --reporter expanded` y verifica que pasa en verde.
+2. **Rompe y comprueba · 2 min:** cambia `buildNumber: 19` a `18` en `ok` y repite el test. Debe fallar `expect(validarParaTiendas(ok), isEmpty)` porque tanto Google Play como App Store rechazan un `versionCode`/`CFBundleVersion` igual o menor al ya publicado.
+
+**Si no ves eso:** revisa que `pubspec.yaml` use `version: X.Y.Z+N` donde `N` crece en cada subida.
+
 ## Autoevaluación del capítulo
 
 ```practica

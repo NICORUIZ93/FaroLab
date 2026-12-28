@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 2140,
+  "currentTopics": 2143,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 2140,
+  "provisionalTopics": 2143,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -1704,11 +1704,11 @@
    "id": "flutter",
    "asset": "content/curriculum-stacks/flutter.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 99,
+   "currentTopicCount": 102,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 99,
+   "topicCount": 102,
    "moduleCount": 25,
    "bookCount": 0,
    "courseCount": 0,
@@ -1754,7 +1754,7 @@
      "id": "6",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "7",
@@ -1772,7 +1772,7 @@
      "id": "9",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "10",
@@ -1826,7 +1826,7 @@
      "id": "18",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "19",

@@ -120,6 +120,7 @@ import { J01_ANIDADAS, J01_COMPOSICION, J01_ENCAPSULACION, J01_ENUM, J01_INMUTAB
 import { J02_COLECCIONES, J02_EQUALS_HASHCODE, J02_EXCEPCIONES, J02_GENERICOS } from './codigo-vivo/java-02';
 import { LXV05_COMPILAR, LXV05_LVM_RAID, LXV06_DHCP, LXV06_NTP, LXV07_NFS_SAMBA, LXV08_GIT, LXV10_ANSIBLE, LXV10_LOGROTATE, LXV11_CLOUD_INIT } from './codigo-vivo/linux-temas-v1';
 import { CIBER11_CERTIFICACIONES, CIBER12_AD, CIBER14_STRIDE, CIBER15_CSRF_SSRF, CIBER19_RANSOMWARE, CIBER19_REVERSING, CIBER6_BURP, CIBER6_PHISHING, CIBER9_METASPLOIT } from './codigo-vivo/ciberseguridad-temas-v1';
+import { FLT18_TIENDAS, FLT6_GRAPHQL, FLT9_CUSTOMPAINTER } from './codigo-vivo/flutter-temas-v1';
 import { J03_COLLECTORS, J03_COMPOSICION, J03_LAMBDAS, J03_OPTIONAL, J03_STREAMS } from './codigo-vivo/java-03';
 import { J04_BIGDECIMAL, J04_FILES_LINES, J04_JAVA_TIME, J04_JSON_SEGURO, J04_NIO2, J04_REGEX } from './codigo-vivo/java-04';
 import { J05_GRADLE_ESTRUCTURA, J05_GRADLE_MULTIMODULO, J05_GRADLE_RUN, J05_GRADLE_VS_MAVEN, J05_GRADLE_WRAPPER } from './codigo-vivo/java-05';
@@ -2003,4 +2004,7 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ciber15-csrf-ssrf': { title: ANIMATION_TITLES['ciber15-csrf-ssrf'], component: CodigoVivoComponent, inputs: { config: CIBER15_CSRF_SSRF } },
   'ciber19-ransomware': { title: ANIMATION_TITLES['ciber19-ransomware'], component: CodigoVivoComponent, inputs: { config: CIBER19_RANSOMWARE } },
   'ciber19-reversing': { title: ANIMATION_TITLES['ciber19-reversing'], component: CodigoVivoComponent, inputs: { config: CIBER19_REVERSING } },
+  'flt6-graphql': { title: ANIMATION_TITLES['flt6-graphql'], component: CodigoVivoComponent, inputs: { config: FLT6_GRAPHQL } },
+  'flt9-custompainter': { title: ANIMATION_TITLES['flt9-custompainter'], component: CodigoVivoComponent, inputs: { config: FLT9_CUSTOMPAINTER } },
+  'flt18-tiendas': { title: ANIMATION_TITLES['flt18-tiendas'], component: CodigoVivoComponent, inputs: { config: FLT18_TIENDAS } },
 };
