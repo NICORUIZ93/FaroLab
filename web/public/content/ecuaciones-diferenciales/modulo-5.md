@@ -153,6 +153,86 @@ paso: **Comprobar.** \(y(0) = 3 - 2 = 1\) ✓ y \(y'(0) = 6 - 6 = 0\) ✓.
 
 Con \(y = C_1 \cos 2x + C_2 \sin 2x\) (de \(y''+4y=0\)) y las condiciones \(y(0)=0\), \(y'(0)=2\): de \(y(0)=0\) sale \(C_1=0\); como \(y'=-2C_1\sin 2x + 2C_2\cos 2x\), \(y'(0)=2C_2=2\Rightarrow C_2=1\). Solución: \(y = \sin 2x\).
 
+### Tema 6: Wronskiano y reducción de orden · Avanzado · 45 min
+
+#### Explicación
+
+**Para qué sirve:** asegura que tienes dos soluciones realmente distintas y permite hallar la segunda cuando solo conoces una.
+
+**Wronskiano.**
+
+\[
+W = y_1 y_2' - y_1' y_2
+\]
+
+Si \(W \ne 0\), las soluciones son independientes y la general es \(y = c_1y_1 + c_2y_2\).
+
+#### Ejemplos
+
+**Ejemplo resuelto 1.** \(y_1 = e^{x}\), \(y_2 = e^{2x}\): \(W = e^{x}\cdot 2e^{2x} - e^{x}e^{2x} = e^{3x} \ne 0\). ✓
+
+**Reducción de orden.** Si conoces \(y_1\), busca \(y_2 = u(x)\,y_1\).
+
+**Ejemplo resuelto 2.** \(y'' - 2y' + y = 0\) con \(y_1 = e^{x}\).
+
+1. \(y = u e^{x}\), \(y' = (u' + u)e^{x}\), \(y'' = (u'' + 2u' + u)e^{x}\).
+2. Sustituye: todo se cancela menos \(u'' e^{x} = 0\).
+3. \(u'' = 0\), así que \(u = x\) (la parte nueva) y \(y_2 = x e^{x}\).
+
+Este es el origen de la \(x\) en el caso de raíz repetida.
+
+> **Error común:** tomar \(y_2 = 3y_1\). Es la misma solución y da \(W = 0\).
+
+#### Comprueba que funciona
+
+Calcula \(W\) para \(\cos x\) y \(\operatorname{sen} x\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(W = \cos x\cos x - (-\operatorname{sen} x)\operatorname{sen} x = 1\). Son independientes.
+
+</details>
+
+### Tema 7: La ecuación de Cauchy-Euler · Avanzado · 35 min
+
+#### Explicación
+
+**Para qué sirve:** aparece en problemas con simetría cilíndrica o esférica, donde los coeficientes crecen con el radio.
+
+**Forma.** \(a x^2 y'' + b x y' + c y = 0\), para \(x > 0\).
+
+**Método.** Prueba \(y = x^m\). Queda la ecuación \(a\,m(m-1) + b\,m + c = 0\).
+
+| Raíces | Solución |
+|---|---|
+| reales distintas | \(c_1x^{m_1} + c_2x^{m_2}\) |
+| repetida | \(x^{m}(c_1 + c_2\ln x)\) |
+| \(\alpha \pm i\beta\) | \(x^{\alpha}(c_1\cos(\beta\ln x) + c_2 \operatorname{sen}(\beta\ln x))\) |
+
+#### Ejemplos
+
+**Ejemplo resuelto.** \(x^2y'' - 2xy' - 4y = 0\).
+
+1. \(m(m-1) - 2m - 4 = 0\), o sea \(m^2 - 3m - 4 = 0\).
+2. \(m = 4\) y \(m = -1\).
+3. \(y = c_1x^4 + c_2x^{-1}\).
+
+**Por qué \(x^m\).** Cada derivada baja un grado y el factor \(x\) lo recupera, así que todos los términos quedan con la misma potencia.
+
+> **Error común:** usar la ecuación característica de coeficientes constantes. El término es \(m(m-1)\), no \(m^2\).
+
+#### Comprueba que funciona
+
+Resuelve \(x^2y'' - xy' + y = 0\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(m^2 - 2m + 1 = 0\), raíz doble 1: \(y = x(c_1 + c_2\ln x)\).
+
+</details>
+
 ## Taller 5: El amortiguador de una moto
 
 > **Qué vas a resolver:** una masa de 100 kg sobre un resorte de 10 000 N/m. Pruebas tres amortiguadores y ves los tres casos del capítulo en la misma gráfica.

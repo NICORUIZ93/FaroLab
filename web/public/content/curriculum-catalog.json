@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 2051,
+  "currentTopics": 2061,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 2051,
+  "provisionalTopics": 2061,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -1330,11 +1330,11 @@
    "id": "ecuaciones-diferenciales",
    "asset": "content/curriculum-stacks/ecuaciones-diferenciales.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 50,
+   "currentTopicCount": 58,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 50,
+   "topicCount": 58,
    "moduleCount": 12,
    "bookCount": 0,
    "courseCount": 0,
@@ -1362,7 +1362,7 @@
      "id": "3",
      "kind": "current",
      "title": null,
-     "topicCount": 5
+     "topicCount": 7
     },
     {
      "id": "4",
@@ -1374,13 +1374,13 @@
      "id": "5",
      "kind": "current",
      "title": null,
-     "topicCount": 5
+     "topicCount": 7
     },
     {
      "id": "6",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "7",
@@ -1392,7 +1392,7 @@
      "id": "8",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 4
     },
     {
      "id": "9",
@@ -1404,7 +1404,7 @@
      "id": "10",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 5
     },
     {
      "id": "11",
@@ -1640,11 +1640,11 @@
    "id": "fisica-em",
    "asset": "content/curriculum-stacks/fisica-em.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 34,
+   "currentTopicCount": 36,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 34,
+   "topicCount": 36,
    "moduleCount": 8,
    "bookCount": 0,
    "courseCount": 0,
@@ -1684,7 +1684,7 @@
      "id": "5",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "6",
@@ -1696,7 +1696,7 @@
      "id": "7",
      "kind": "current",
      "title": null,
-     "topicCount": 5
+     "topicCount": 6
     }
    ]
   },

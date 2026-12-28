@@ -4152,6 +4152,14 @@
       {
         "title": "Aplicación real — circuito RL y reconocer el método",
         "fragment": "tema-5-aplicacion-real-circuito-rl-y-reconocer-el-metodo"
+      },
+      {
+        "title": "Ecuaciones homogéneas por sustitución",
+        "fragment": "tema-6-ecuaciones-homogeneas-por-sustitucion"
+      },
+      {
+        "title": "La ecuación de Bernoulli",
+        "fragment": "tema-7-la-ecuacion-de-bernoulli"
       }
     ],
     "4": [
@@ -4192,6 +4200,14 @@
       {
         "title": "Problemas con dos condiciones iniciales",
         "fragment": "tema-5-problemas-con-dos-condiciones-iniciales"
+      },
+      {
+        "title": "Wronskiano y reducción de orden",
+        "fragment": "tema-6-wronskiano-y-reduccion-de-orden"
+      },
+      {
+        "title": "La ecuación de Cauchy-Euler",
+        "fragment": "tema-7-la-ecuacion-de-cauchy-euler"
       }
     ],
     "6": [
@@ -4210,6 +4226,10 @@
       {
         "title": "El caso de traslape (multiplicar por x)",
         "fragment": "tema-4-el-caso-de-traslape-multiplicar-por-x"
+      },
+      {
+        "title": "Variación de parámetros",
+        "fragment": "tema-5-variacion-de-parametros"
       }
     ],
     "7": [
@@ -4242,6 +4262,10 @@
       {
         "title": "La función de transferencia H(s)",
         "fragment": "tema-3-la-funcion-de-transferencia-h-s"
+      },
+      {
+        "title": "El teorema de convolución",
+        "fragment": "tema-4-el-teorema-de-convolucion"
       }
     ],
     "9": [
@@ -4270,6 +4294,14 @@
       {
         "title": "Reconocer la función de la serie",
         "fragment": "tema-3-reconocer-la-funcion-de-la-serie"
+      },
+      {
+        "title": "El método de Frobenius",
+        "fragment": "tema-4-el-metodo-de-frobenius"
+      },
+      {
+        "title": "Ecuaciones en derivadas parciales: el calor en una barra",
+        "fragment": "tema-5-ecuaciones-en-derivadas-parciales-el-calor-en-una-barra"
       }
     ],
     "11": [
@@ -4789,6 +4821,10 @@
       {
         "title": "Ley de Ampère y el solenoide",
         "fragment": "tema-4-ley-de-ampere-y-el-solenoide"
+      },
+      {
+        "title": "Materiales magnéticos e histéresis",
+        "fragment": "tema-5-materiales-magneticos-e-histeresis"
       }
     ],
     "6": [
@@ -4829,6 +4865,10 @@
       {
         "title": "Ecuaciones de Maxwell y ondas electromagnéticas",
         "fragment": "tema-5-ecuaciones-de-maxwell-y-ondas-electromagneticas"
+      },
+      {
+        "title": "El vector de Poynting: hacia dónde viaja la energía",
+        "fragment": "tema-6-el-vector-de-poynting-hacia-donde-viaja-la-energia"
       }
     ]
   },

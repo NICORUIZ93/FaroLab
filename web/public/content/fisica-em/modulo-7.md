@@ -155,6 +155,40 @@ Coincidía con la velocidad de la luz medida: **la luz es una onda electromagné
 
 </details>
 
+### Tema 6: El vector de Poynting: hacia dónde viaja la energía · Experto · 35 min
+
+**Para qué sirve:** dice cuánta potencia transporta una onda: antenas, radiación solar y enlaces inalámbricos.
+
+**Definición.**
+
+\[
+\mathbf{S} = \frac{1}{\mu_0}\,\mathbf{E}\times\mathbf{B}
+\]
+
+Se mide en \(\text{W/m}^2\) y apunta hacia donde va la energía. En una onda plana, \(B = E/c\), y el promedio (intensidad) es:
+
+\[
+I = \frac{E_0^2}{2\mu_0 c}
+\]
+
+**Ejemplo resuelto.** La luz del Sol llega con unos \(1361\ \text{W/m}^2\) fuera de la atmósfera.
+
+1. \(E_0 = \sqrt{2\mu_0 c I}\), con \(\mu_0 c \approx 376{,}7\ \Omega\).
+2. \(E_0 = \sqrt{2\cdot 376{,}7\cdot 1361} \approx 1013\ \text{V/m}\).
+
+**Fuente puntual.** La potencia se reparte en una esfera: \(I = P/(4\pi r^2)\). Al doble de distancia, la cuarta parte.
+
+> **Error común:** usar \(E_0\) sin el \(\tfrac12\). El promedio de \(\cos^2\) es un medio.
+
+**Comprueba.** Una antena emite 100 W en todas direcciones. ¿Intensidad a 10 m?
+
+<details>
+<summary>Ver solución</summary>
+
+\(I = 100/(4\pi\cdot 100) \approx 0{,}0796\ \text{W/m}^2\).
+
+</details>
+
 ## Taller 7: Un RLC en la red, un transformador y longitudes de onda
 
 > **Qué vas a resolver:** un RLC en serie (\(R = 30\ \Omega\), \(L = 0{,}2\ \text{H}\), \(C = 50\ \mu\text{F}\)) conectado a 120 V / 60 Hz, tipo Ejemplos 33.4 y 33.5: reactancias, impedancia, corriente, desfase, potencia y frecuencia de resonancia. Después, un transformador y tres longitudes de onda.

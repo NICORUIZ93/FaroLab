@@ -134,6 +134,82 @@ paso: Ese es el desarrollo de \(\cos x\).
 
 La solución de \(y'=2xy\) con \(y(0)=1\) es \(e^{x^2}\): su serie \(1+x^2+\tfrac{x^4}{2}+\dots\) tiene solo potencias pares, como corresponde a una función par.
 
+### Tema 4: El método de Frobenius · Experto · 45 min
+
+#### Explicación
+
+**Para qué sirve:** resuelve ecuaciones cerca de un punto donde los coeficientes se disparan, como las de Bessel en cables y antenas.
+
+**Punto singular regular.** En \(y'' + p y' + q y = 0\), el punto \(x = 0\) lo es si \(x p\) y \(x^2 q\) son finitos ahí.
+
+**Método.** Prueba \(y = \sum a_n x^{n+r}\) con \(a_0 \ne 0\). El término de menor grado da la **ecuación indicial**:
+
+\[
+r(r-1) + p_0 r + q_0 = 0
+\]
+
+con \(p_0 = \lim xp\) y \(q_0 = \lim x^2q\).
+
+#### Ejemplos
+
+**Ejemplo resuelto.** \(2xy'' + y' + y = 0\).
+
+1. En forma estándar \(p = \dfrac{1}{2x}\) y \(q = \dfrac{1}{2x}\), así que \(p_0 = \tfrac12\), \(q_0 = 0\).
+2. \(r(r-1) + \tfrac12 r = 0\), con raíces \(r = 0\) y \(r = \tfrac12\).
+3. Recurrencia: \(a_{n} = -\dfrac{a_{n-1}}{(n+r)(2n+2r-1)}\).
+4. Con \(r = 0\): \(y_1 = 1 - x + \dfrac{x^2}{6} - \cdots\)
+
+**Por qué el \(r\).** Permite que la solución arranque como \(\sqrt{x}\), algo que una serie de potencias enteras no puede.
+
+> **Error común:** aplicar la serie corriente en un punto singular y perder una solución.
+
+#### Comprueba que funciona
+
+Halla el primer término tras \(a_0\) cuando \(r = \tfrac12\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(a_1 = -a_0/((3/2)(2)) = -a_0/3\).
+
+</details>
+
+### Tema 5: Ecuaciones en derivadas parciales: el calor en una barra · Experto · 50 min
+
+#### Explicación
+
+**Para qué sirve:** describe magnitudes que cambian en el espacio y en el tiempo: temperatura, ondas en una línea de transmisión.
+
+**Ecuación del calor.** \(u_t = k\,u_{xx}\), con \(u(0,t) = u(L,t) = 0\) y \(u(x,0) = f(x)\).
+
+**Separación de variables.**
+
+1. Supón \(u = X(x)\,T(t)\).
+2. Queda \(\dfrac{T'}{kT} = \dfrac{X''}{X} = -\lambda\). Cada lado depende de una variable distinta, así que ambos son constantes.
+3. Con los extremos en cero: \(X_n = \operatorname{sen}(n\pi x/L)\).
+4. \(T_n = e^{-k(n\pi/L)^2 t}\).
+
+\[
+u = \sum_{n=1}^{\infty} b_n \operatorname{sen}\frac{n\pi x}{L}\,e^{-k(n\pi/L)^2 t}
+\]
+
+#### Ejemplos
+
+**Ejemplo resuelto.** \(L = \pi\), \(k = 1\), \(f = 3\operatorname{sen} x\). Solo hay un término: \(u = 3e^{-t}\operatorname{sen} x\). Comprueba: \(u_t = -u\) y \(u_{xx} = -u\). ✓
+
+> **Error común:** elegir \(\lambda\) negativo. Con extremos en cero solo da la solución nula.
+
+#### Comprueba que funciona
+
+Con \(f = \operatorname{sen} 2x\), ¿cuál es \(u\)?
+
+<details>
+<summary>Ver solución</summary>
+
+\(u = e^{-4t}\operatorname{sen} 2x\). Los detalles finos se apagan antes.
+
+</details>
+
 ## Taller 10: Una ecuación sin fórmula, resuelta con una serie
 
 > **Qué vas a resolver:** la ecuación de Airy, \(y''= x\,y\), que aparece en óptica y en mecánica cuántica. Ninguna combinación de senos y exponenciales la resuelve; una serie sí.

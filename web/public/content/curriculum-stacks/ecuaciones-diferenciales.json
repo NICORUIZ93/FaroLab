@@ -206,7 +206,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 7,
    "topics": [
     {
      "title": "Qué es una ecuación lineal de primer orden",
@@ -259,6 +259,28 @@
       "module": "3",
       "order": 5,
       "fragment": "tema-5-aplicacion-real-circuito-rl-y-reconocer-el-metodo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ecuaciones homogéneas por sustitución",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 6,
+      "fragment": "tema-6-ecuaciones-homogeneas-por-sustitucion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La ecuación de Bernoulli",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 7,
+      "fragment": "tema-7-la-ecuacion-de-bernoulli"
      },
      "sources": [],
      "courseSources": []
@@ -321,7 +343,7 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 7,
    "topics": [
     {
      "title": "La ecuación característica",
@@ -377,6 +399,28 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Wronskiano y reducción de orden",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 6,
+      "fragment": "tema-6-wronskiano-y-reduccion-de-orden"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La ecuación de Cauchy-Euler",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 7,
+      "fragment": "tema-7-la-ecuacion-de-cauchy-euler"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -384,7 +428,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "La estructura de la solución",
@@ -426,6 +470,17 @@
       "module": "6",
       "order": 4,
       "fragment": "tema-4-el-caso-de-traslape-multiplicar-por-x"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Variación de parámetros",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 5,
+      "fragment": "tema-5-variacion-de-parametros"
      },
      "sources": [],
      "courseSources": []
@@ -488,7 +543,7 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "El método de Laplace en cuatro pasos",
@@ -519,6 +574,17 @@
       "module": "8",
       "order": 3,
       "fragment": "tema-3-la-funcion-de-transferencia-h-s"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El teorema de convolución",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 4,
+      "fragment": "tema-4-el-teorema-de-convolucion"
      },
      "sources": [],
      "courseSources": []
@@ -570,7 +636,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "La idea de proponer una serie",
@@ -601,6 +667,28 @@
       "module": "10",
       "order": 3,
       "fragment": "tema-3-reconocer-la-funcion-de-la-serie"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El método de Frobenius",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 4,
+      "fragment": "tema-4-el-metodo-de-frobenius"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ecuaciones en derivadas parciales: el calor en una barra",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 5,
+      "fragment": "tema-5-ecuaciones-en-derivadas-parciales-el-calor-en-una-barra"
      },
      "sources": [],
      "courseSources": []

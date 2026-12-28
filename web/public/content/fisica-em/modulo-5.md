@@ -154,6 +154,35 @@ Afuera es casi cero. Un solenoide con núcleo de hierro multiplica el campo cien
 
 </details>
 
+### Tema 5: Materiales magnéticos e histéresis · Avanzado · 40 min
+
+**Para qué sirve:** explica por qué los transformadores llevan núcleo de hierro, por qué se calientan y cómo funciona un imán permanente.
+
+**Permeabilidad.** En un material, \(B = \mu_r\mu_0 H\). En el hierro \(\mu_r\) llega a miles, así que la misma corriente produce mucho más campo.
+
+| Tipo | \(\mu_r\) | Ejemplo |
+|---|---|---|
+| Diamagnético | apenas menor que 1 | cobre |
+| Paramagnético | apenas mayor que 1 | aluminio |
+| Ferromagnético | muy grande | hierro, níquel |
+
+**Saturación.** Cuando todos los dominios se han alineado, \(B\) casi deja de crecer. En el hierro de transformador ocurre entre 1,5 y 2 T.
+
+**Histéresis.** Al subir y bajar \(H\), \(B\) va por caminos distintos y forma un lazo. El área del lazo es energía perdida como calor en cada ciclo y por unidad de volumen.
+
+**Ejemplo resuelto.** Un núcleo de \(2\times10^{-4}\ \text{m}^3\) con lazo de \(150\ \text{J/m}^3\) a 60 Hz pierde \(150\cdot 2\times10^{-4}\cdot 60 = 1{,}8\) W.
+
+> **Error común:** suponer \(\mu_r\) constante. Cerca de la saturación cae mucho.
+
+**Comprueba.** ¿Qué material conviene para un transformador, de lazo ancho o estrecho?
+
+<details>
+<summary>Ver solución</summary>
+
+Estrecho (material blando): pierde poco. El lazo ancho sirve para imanes permanentes.
+
+</details>
+
 ## Taller 5: Un protón que gira, cables, un relé y un motor
 
 > **Qué vas a resolver:** cinco cálculos tipo Serway: el radio y el periodo de un protón en un campo (tipo Ejemplo 29.2), el campo de un cable doméstico, la fuerza entre dos cables, el campo de la bobina de un relé y el torque de un motor pequeño.

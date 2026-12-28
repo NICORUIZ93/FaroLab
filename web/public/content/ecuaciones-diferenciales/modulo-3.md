@@ -174,6 +174,78 @@ paso: **Interpretar.** Cuando \(t\) crece, \(e^{-2t}\to 0\) y la corriente tiend
 
 Para el mismo circuito con \(i(0) = 10\,\text{A}\): la solución general es \(i = 6 + C e^{-2t}\); con la condición, \(10 = 6 + C \Rightarrow C = 4\), así \(i(t) = 6 + 4e^{-2t}\). Nota que también tiende a \(6\,\text{A}\).
 
+### Tema 6: Ecuaciones homogéneas por sustitución · Avanzado · 35 min
+
+#### Explicación
+
+**Para qué sirve:** para ecuaciones que no son separables ni lineales pero solo dependen del cociente \(y/x\).
+
+**Cómo reconocerla.** Se puede escribir como \(y' = F(y/x)\).
+
+**Método.** Haz \(v = y/x\), o sea \(y = vx\) y \(y' = v + x v'\). La ecuación queda separable.
+
+#### Ejemplos
+
+**Ejemplo resuelto.** \(y' = \dfrac{x + y}{x} = 1 + \dfrac{y}{x}\), con \(x > 0\).
+
+1. Sustituye: \(v + xv' = 1 + v\).
+2. Simplifica: \(x v' = 1\), así que \(v = \ln x + C\).
+3. Vuelve a \(y\): \(y = x(\ln x + C)\).
+4. Comprueba: \(y' = \ln x + C + 1 = 1 + y/x\). ✓
+
+**Por qué funciona.** Al usar \(v\) como incógnita, la dependencia conjunta de \(x\) e \(y\) se reduce a una sola variable.
+
+> **Error común:** escribir \(y' = v'\) y olvidar la regla del producto.
+
+#### Comprueba que funciona
+
+Resuelve \(y' = 2y/x\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(v + xv\' = 2v\), así que \(x v\' = v\) y \(v = Cx\). Entonces \(y = Cx^2\).
+
+</details>
+
+### Tema 7: La ecuación de Bernoulli · Avanzado · 35 min
+
+#### Explicación
+
+**Para qué sirve:** modela crecimiento con límite (la curva logística) y algunos circuitos no lineales.
+
+**Forma.** \(y' + P(x)\,y = Q(x)\,y^n\), con \(n \ne 0, 1\).
+
+**Método.** Haz \(u = y^{1-n}\). Resulta una ecuación **lineal**:
+
+\[
+u' + (1-n)P\,u = (1-n)Q
+\]
+
+#### Ejemplos
+
+**Ejemplo resuelto.** \(y' - y = -y^2\) (logística).
+
+1. Aquí \(n = 2\), \(u = y^{-1}\), \(P = -1\), \(Q = -1\).
+2. Queda \(u' + u = 1\).
+3. Su solución es \(u = 1 + Ce^{-x}\).
+4. Entonces \(y = \dfrac{1}{1 + Ce^{-x}}\). Cuando \(x \to \infty\), \(y \to 1\).
+
+**Por qué funciona.** Al derivar \(u = y^{1-n}\) aparece \(y^{-n}y'\), justo lo que sale al dividir la ecuación entre \(y^n\).
+
+> **Error común:** olvidar el factor \((1-n)\) en la ecuación lineal. También se pierde la solución \(y = 0\), que hay que anotar aparte.
+
+#### Comprueba que funciona
+
+¿Qué sustitución usas en \(y' + y/x = x y^3\)?
+
+<details>
+<summary>Ver solución</summary>
+
+\(n = 3\), así que \(u = y^{-2}\).
+
+</details>
+
 ## Taller 3: ¿Cuánta sal queda en el tanque?
 
 > **Qué vas a resolver:** un problema de mezclas donde el tanque **se va llenando**. La fórmula de memoria no sirve; el factor integrante sí.

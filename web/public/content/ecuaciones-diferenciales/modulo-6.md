@@ -123,6 +123,42 @@ paso: **Solución general.** \(y = C_1 e^{x} + C_2 e^{2x} - x e^{x}\). ✓
 
 Antes de proponer \(y_p\), mira siempre \(y_h\): si el tipo de \(f(x)\) ya está entre las soluciones homogéneas, multiplica por \(x\) antes de sustituir.
 
+### Tema 5: Variación de parámetros · Avanzado · 45 min
+
+#### Explicación
+
+**Para qué sirve:** resuelve la no homogénea cuando el lado derecho no es de los que admiten coeficientes indeterminados, como \(\tan x\) o \(1/x\).
+
+**Fórmula.** Con la ecuación en forma estándar \(y'' + p y' + q y = f(x)\) y soluciones \(y_1, y_2\):
+
+\[
+y_p = -y_1\int \frac{y_2 f}{W}\,dx + y_2\int \frac{y_1 f}{W}\,dx
+\]
+
+#### Ejemplos
+
+**Ejemplo resuelto.** \(y'' - y = e^{x}\).
+
+1. \(y_1 = e^{x}\), \(y_2 = e^{-x}\), \(W = -2\).
+2. Primera integral: \(\int \dfrac{e^{-x}e^{x}}{-2}dx = -\dfrac{x}{2}\).
+3. Segunda: \(\int \dfrac{e^{x}e^{x}}{-2}dx = -\dfrac{e^{2x}}{4}\).
+4. \(y_p = \dfrac{x e^{x}}{2} - \dfrac{e^{x}}{4}\). El segundo término ya está en la homogénea, así que basta \(y_p = \dfrac{x e^{x}}{2}\).
+
+**Por qué.** Se cambian las constantes \(c_1, c_2\) por funciones y se les impone la condición que simplifica el sistema.
+
+> **Error común:** no dividir antes entre el coeficiente de \(y''\).
+
+#### Comprueba que funciona
+
+En \(2y'' + 8y = 6\tan 2x\), ¿cuál es \(f\)?
+
+<details>
+<summary>Ver solución</summary>
+
+\(f = 3\tan 2x\), después de dividir entre 2.
+
+</details>
+
 ## Taller 6: Resonancia, cuando la propuesta falla
 
 > **Qué vas a resolver:** \(y''+9y = 6\cos3t\) desde el reposo. La propuesta normal no funciona; aprendes a detectarlo **antes** y a ver qué significa.

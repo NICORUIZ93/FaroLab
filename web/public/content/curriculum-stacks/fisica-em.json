@@ -277,7 +277,7 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "La fuerza magnética sobre una carga",
@@ -319,6 +319,17 @@
       "module": "5",
       "order": 4,
       "fragment": "tema-4-ley-de-ampere-y-el-solenoide"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Materiales magnéticos e histéresis",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 5,
+      "fragment": "tema-5-materiales-magneticos-e-histeresis"
      },
      "sources": [],
      "courseSources": []
@@ -381,7 +392,7 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 6,
    "topics": [
     {
      "title": "R, L y C en corriente alterna: la reactancia",
@@ -434,6 +445,17 @@
       "module": "7",
       "order": 5,
       "fragment": "tema-5-ecuaciones-de-maxwell-y-ondas-electromagneticas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El vector de Poynting: hacia dónde viaja la energía",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 6,
+      "fragment": "tema-6-el-vector-de-poynting-hacia-donde-viaja-la-energia"
      },
      "sources": [],
      "courseSources": []

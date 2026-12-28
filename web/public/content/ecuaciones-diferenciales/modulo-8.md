@@ -138,6 +138,43 @@ paso: El factor \((s+2)=0\) da \(s=-2\); con el otro polo \(s=-1\), ambos son ne
 
 Si la respuesta al impulso de un sistema es \(\mathcal{L}^{-1}\{H(s)\}\), para \(H(s)=\dfrac{1}{(s+1)(s+2)}\) las fracciones parciales dan \(\dfrac{1}{s+1}-\dfrac{1}{s+2}\), y antitransformando, \(h(t)=e^{-t}-e^{-2t}\): una combinación de decaimientos fijada por los polos \(-1\) y \(-2\).
 
+### Tema 4: El teorema de convolución · Experto · 40 min
+
+#### Explicación
+
+**Para qué sirve:** da la respuesta de un sistema a **cualquier** entrada a partir de su respuesta al impulso.
+
+**Definición.**
+
+\[
+(f * g)(t) = \int_0^t f(\tau)\,g(t-\tau)\,d\tau
+\]
+
+**Teorema.** \(\mathcal{L}\{f * g\} = F(s)\,G(s)\). Multiplicar en \(s\) es convolucionar en el tiempo.
+
+#### Ejemplos
+
+**Ejemplo resuelto.** Antitransforma \(\dfrac{1}{s(s+1)}\).
+
+1. Son \(F = 1/s\) (\(f = 1\)) y \(G = 1/(s+1)\) (\(g = e^{-t}\)).
+2. \(\int_0^t 1\cdot e^{-(t-\tau)}\,d\tau = 1 - e^{-t}\).
+3. Comprueba con fracciones parciales: \(\dfrac1s - \dfrac1{s+1}\) da lo mismo. ✓
+
+**Idea.** Cada trozo de la entrada en el instante \(\tau\) produce una respuesta que ha envejecido \(t - \tau\). La salida es la suma de todas.
+
+> **Error común:** creer que la transformada de un producto es el producto de las transformadas.
+
+#### Comprueba que funciona
+
+Calcula \(t * 1\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(\int_0^t \tau\,d\tau = t^2/2\). Su transformada es \(1/s^3 = (1/s^2)(1/s)\).
+
+</details>
+
 ## Taller 8: Un horno que se apaga a mitad de camino
 
 > **Qué vas a resolver:** \(y'+0{,}5y = f(t)\), \(y(0)=0\), donde \(f\) vale 10 durante 4 minutos y después 0. Con los métodos anteriores tendrías que resolver dos problemas y pegarlos; con Laplace es uno.
