@@ -243,6 +243,70 @@ sqlite3 -box aurora.db < recursiva.sql
 
 **Si no ves eso:** la palabra `RECURSIVE` va una vez, tras `WITH`.
 
+### Tema 4: LATERAL: una subconsulta por cada fila · Experto · 35 min
+
+#### Explicación
+
+Una subconsulta normal en el `FROM` no puede mirar las columnas de las otras tablas. Con **`LATERAL`** sí: se ejecuta **una vez por cada fila** de la izquierda, usando sus valores. Resuelve limpio el «los N mejores de cada grupo», por ejemplo los dos pedidos más altos de cada cliente.
+
+`LEFT JOIN LATERAL ... ON true` conserva a quien no tiene resultados. Para que sea rápido conviene un índice por `(cliente_id, total)`.
+
+#### Ejemplos
+
+```animacion
+sqlx-lateral
+```
+
+**Preparación** (PostgreSQL en Docker; sirve para todos los temas de PostgreSQL)
+
+```bash
+mkdir -p ~/labs/sql/extra && cd ~/labs/sql/extra
+docker rm -f ex-pg 2>/dev/null
+docker run -d --rm --name ex-pg -e POSTGRES_PASSWORD=practica postgres:18-alpine -c shared_preload_libraries=pg_stat_statements
+sleep 5
+```
+
+`lateral.sql`
+
+```sql
+CREATE TABLE cliente (id int PRIMARY KEY, nombre text);
+CREATE TABLE pedido (id int PRIMARY KEY, cliente_id int, total int);
+INSERT INTO cliente VALUES (1,'Ana'), (2,'Luis'), (3,'Sofía');
+INSERT INTO pedido VALUES (1,1,90), (2,1,300), (3,1,120), (4,2,50);
+
+-- Los 2 pedidos más altos de CADA cliente
+SELECT c.nombre, p.id AS pedido, p.total
+FROM cliente c
+LEFT JOIN LATERAL (
+  SELECT id, total FROM pedido
+  WHERE cliente_id = c.id          -- usa la fila de fuera
+  ORDER BY total DESC LIMIT 2
+) p ON true
+ORDER BY c.id, p.total DESC;
+```
+
+```bash
+docker exec ex-pg psql -U postgres -c "drop database if exists p" -c "create database p" -c "drop role if exists app"
+docker exec -i ex-pg psql -U postgres -d p -q < lateral.sql
+```
+
+```salida
+nombre | pedido | total
+--------+--------+-------
+ Ana    |      2 |   300
+ Ana    |      3 |   120
+ Luis   |      4 |    50
+ Sofía  |        |
+(4 rows)
+```
+
+#### Comprueba que funciona
+
+1. Ana tiene tres pedidos y salen los dos mayores; Sofía aparece vacía.
+2. **Rompe y comprueba · 3 min:** cambia `LEFT JOIN LATERAL` por `JOIN LATERAL`: Sofía, que no tiene pedidos, desaparece.
+
+**Si no ves eso:** el error `invalid reference to FROM-clause entry` significa que falta la palabra `LATERAL`.
+
 ## Autoevaluación del capítulo
 
 ```practica

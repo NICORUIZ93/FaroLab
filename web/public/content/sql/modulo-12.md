@@ -223,6 +223,69 @@ sqlite3 -box aurora.db < migrar.sql
 
 **Si no ves eso:** `DROP COLUMN` necesita SQLite 3.35 o posterior.
 
+### Tema 4: Permisos con GRANT y seguridad por filas · Experto · 45 min
+
+#### Explicación
+
+La aplicación no debe conectarse como superusuario: si alguien logra inyectar SQL, podría todo. Se crea un **rol** y con **`GRANT`** se le da solo lo que necesita (**mínimo privilegio**).
+
+La **seguridad por filas** (*Row Level Security*) va más allá: una **política** decide qué filas ve cada quien, aunque la consulta olvide el `WHERE`. El dueño de la tabla y los superusuarios se la saltan, por eso se prueba con el rol de la aplicación.
+
+#### Ejemplos
+
+```animacion
+sqlx-permisos
+```
+
+**Preparación** (con el contenedor `ex-pg` encendido, carpeta `permisos`)
+
+```bash
+mkdir -p ~/labs/sql/extra && cd ~/labs/sql/extra
+docker rm -f ex-pg 2>/dev/null
+docker run -d --rm --name ex-pg -e POSTGRES_PASSWORD=practica postgres:18-alpine -c shared_preload_libraries=pg_stat_statements
+sleep 5
+```
+
+`permisos.sql`
+
+```sql
+CREATE TABLE pedido (id int, empresa text, detalle text);
+INSERT INTO pedido VALUES (1,'acme','cajas'), (2,'globex','cintas');
+
+CREATE ROLE app LOGIN PASSWORD 'solo-practica';
+GRANT SELECT ON pedido TO app;                 -- puede leer, nada más
+
+ALTER TABLE pedido ENABLE ROW LEVEL SECURITY;
+CREATE POLICY solo_mi_empresa ON pedido
+  USING (empresa = current_setting('app.empresa', true));
+
+SET ROLE app;
+SET app.empresa = 'acme';
+SELECT * FROM pedido;
+DELETE FROM pedido;                            -- no tiene ese permiso
+```
+
+```bash
+docker exec ex-pg psql -U postgres -c "drop database if exists p" -c "create database p" -c "drop role if exists app"
+docker exec -i ex-pg psql -U postgres -d p -q < permisos.sql
+```
+
+```salida
+id | empresa | detalle
+----+---------+---------
+  1 | acme    | cajas
+(1 row)
+
+ERROR:  permission denied for table pedido
+```
+
+#### Comprueba que funciona
+
+1. Solo aparece el pedido de `acme` y el `DELETE` es rechazado: el error es lo esperado.
+2. **Rompe y comprueba · 3 min:** borra la línea `ALTER TABLE ... ENABLE ROW LEVEL SECURITY;`: `app` ve también los pedidos de `globex`.
+
+**Si no ves eso:** si ves todas las filas, comprueba que hiciste `SET ROLE app`.
+
 ## Autoevaluación del capítulo
 
 ```practica

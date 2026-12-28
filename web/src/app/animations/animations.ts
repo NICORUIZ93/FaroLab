@@ -222,6 +222,7 @@ import { RXT_TS, RXT_ESTILOS, RXT_REDUCER, RXT_REF, RXT_FORM, RXT_JWT, RXT_WS, R
 import { NGT_PWA, NGT_MATERIAL, NGT_TAILWIND, NGT_WS, NGT_I18N } from './codigo-vivo/angular-temas-v1';
 import { JX_GATHER, JX_SCOPED, JX_ESTRUCT, JX_ANOT, JX_JSPEC, JX_GRAAL } from './codigo-vivo/java-temas-v1';
 import { SBX_VERSION, SBX_QUARTZ, SBX_TENANT, SBX_MONGO, SBX_ELASTIC, SBX_OTEL, SBX_AI, SBX_NATIVE } from './codigo-vivo/spring-boot-temas-v1';
+import { SQLX_LATERAL, SQLX_UPSERT, SQLX_VACUUM, SQLX_MATVIEW, SQLX_RLS, SQLX_PGSS } from './codigo-vivo/sql-temas-v1';
 import { RX04_EFECTO, RX04_FETCH, RX04_CARRERA } from './codigo-vivo/react-m04-v4';
 import { RX05_STORE, RX05_ACCIONES, RX05_COMPONENTES } from './codigo-vivo/react-m05-v4';
 import { RX06_RUTAS, RX06_PARAMS, RX06_FORMULARIO } from './codigo-vivo/react-m06-v4';
@@ -1666,6 +1667,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sbx-otel': { title: ANIMATION_TITLES['sbx-otel'], component: CodigoVivoComponent, inputs: { config: SBX_OTEL } },
   'sbx-springai': { title: ANIMATION_TITLES['sbx-springai'], component: CodigoVivoComponent, inputs: { config: SBX_AI } },
   'sbx-nativo': { title: ANIMATION_TITLES['sbx-nativo'], component: CodigoVivoComponent, inputs: { config: SBX_NATIVE } },
+  'sqlx-lateral': { title: ANIMATION_TITLES['sqlx-lateral'], component: CodigoVivoComponent, inputs: { config: SQLX_LATERAL } },
+  'sqlx-upsert': { title: ANIMATION_TITLES['sqlx-upsert'], component: CodigoVivoComponent, inputs: { config: SQLX_UPSERT } },
+  'sqlx-vacuum': { title: ANIMATION_TITLES['sqlx-vacuum'], component: CodigoVivoComponent, inputs: { config: SQLX_VACUUM } },
+  'sqlx-matview': { title: ANIMATION_TITLES['sqlx-matview'], component: CodigoVivoComponent, inputs: { config: SQLX_MATVIEW } },
+  'sqlx-permisos': { title: ANIMATION_TITLES['sqlx-permisos'], component: CodigoVivoComponent, inputs: { config: SQLX_RLS } },
+  'sqlx-pgss': { title: ANIMATION_TITLES['sqlx-pgss'], component: CodigoVivoComponent, inputs: { config: SQLX_PGSS } },
   'rx04-efecto': { title: ANIMATION_TITLES['rx04-efecto'], component: CodigoVivoComponent, inputs: { config: RX04_EFECTO } },
   'rx04-fetch': { title: ANIMATION_TITLES['rx04-fetch'], component: CodigoVivoComponent, inputs: { config: RX04_FETCH } },
   'rx04-carrera': { title: ANIMATION_TITLES['rx04-carrera'], component: CodigoVivoComponent, inputs: { config: RX04_CARRERA } },

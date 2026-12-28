@@ -255,6 +255,72 @@ apagado
 
 **Si no ves eso:** el error de la segunda llamada es el resultado esperado.
 
+### Tema 4: Vistas materializadas · Experto · 35 min
+
+#### Explicación
+
+Una vista normal es una consulta con nombre: se recalcula cada vez. Una **vista materializada** **guarda el resultado**, así un reporte pesado responde al instante, a cambio de estar **desactualizada** hasta que la refrescas.
+
+`REFRESH ... CONCURRENTLY` la actualiza sin bloquear a quien lee, y para eso exige un índice único. El refresco se programa (cron, `pg_cron` o tu aplicación).
+
+#### Ejemplos
+
+```animacion
+sqlx-matview
+```
+
+**Preparación** (con el contenedor `ex-pg` encendido, carpeta `materializada`)
+
+```bash
+mkdir -p ~/labs/sql/extra && cd ~/labs/sql/extra
+docker rm -f ex-pg 2>/dev/null
+docker run -d --rm --name ex-pg -e POSTGRES_PASSWORD=practica postgres:18-alpine -c shared_preload_libraries=pg_stat_statements
+sleep 5
+```
+
+`materializada.sql`
+
+```sql
+CREATE TABLE venta (dia date, total int);
+INSERT INTO venta VALUES ('2026-12-01', 100), ('2026-12-01', 50), ('2026-12-02', 70);
+
+CREATE MATERIALIZED VIEW ventas_dia AS
+SELECT dia, sum(total) AS total FROM venta GROUP BY dia;
+CREATE UNIQUE INDEX ON ventas_dia (dia);
+
+INSERT INTO venta VALUES ('2026-12-02', 30);
+SELECT * FROM ventas_dia ORDER BY dia;   -- todavía la foto vieja
+
+REFRESH MATERIALIZED VIEW CONCURRENTLY ventas_dia;
+SELECT * FROM ventas_dia ORDER BY dia;
+```
+
+```bash
+docker exec ex-pg psql -U postgres -c "drop database if exists p" -c "create database p" -c "drop role if exists app"
+docker exec -i ex-pg psql -U postgres -d p -q < materializada.sql
+```
+
+```salida
+dia     | total
+------------+-------
+ 2026-12-01 |   150
+ 2026-12-02 |    70
+(2 rows)
+
+    dia     | total
+------------+-------
+ 2026-12-01 |   150
+ 2026-12-02 |   100
+(2 rows)
+```
+
+#### Comprueba que funciona
+
+1. La primera consulta no ve la venta nueva; después del `REFRESH` sí.
+2. **Rompe y comprueba · 3 min:** borra la línea `CREATE UNIQUE INDEX`: el refresco concurrente falla con `cannot refresh materialized view`.
+
+**Si no ves eso:** si ves datos viejos, falta el `REFRESH`: no se actualiza sola.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -252,7 +252,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Subconsultas, EXISTS, IN y la trampa de NOT IN",
@@ -283,6 +283,17 @@
       "module": "6",
       "order": 3,
       "fragment": "tema-3-ctes-recursivas-jerarquias-y-series"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "LATERAL: una subconsulta por cada fila",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-lateral-una-subconsulta-por-cada-fila"
      },
      "sources": [],
      "courseSources": []
@@ -334,7 +345,7 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Índice B-Tree y EXPLAIN QUERY PLAN",
@@ -368,6 +379,28 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "VACUUM y el espacio muerto",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 4,
+      "fragment": "tema-4-vacuum-y-el-espacio-muerto"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Encontrar consultas lentas con pg_stat_statements",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 5,
+      "fragment": "tema-5-encontrar-consultas-lentas-con-pg-stat-statements"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -375,7 +408,7 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "ACID y transacciones: todo o nada",
@@ -409,6 +442,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "UPSERT y MERGE",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 4,
+      "fragment": "tema-4-upsert-y-merge"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -416,7 +460,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Vistas: consultas con nombre y columnas protegidas",
@@ -447,6 +491,17 @@
       "module": "10",
       "order": 3,
       "fragment": "tema-3-funciones-y-procedimientos-y-que-logica-dejar-en-el-backend"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Vistas materializadas",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 4,
+      "fragment": "tema-4-vistas-materializadas"
      },
      "sources": [],
      "courseSources": []
@@ -498,7 +553,7 @@
    "id": "12",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "SQL Injection y mínimo privilegio",
@@ -529,6 +584,17 @@
       "module": "12",
       "order": 3,
       "fragment": "tema-3-migraciones-sin-caida-expand-contract"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Permisos con GRANT y seguridad por filas",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 4,
+      "fragment": "tema-4-permisos-con-grant-y-seguridad-por-filas"
      },
      "sources": [],
      "courseSources": []

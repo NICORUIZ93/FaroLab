@@ -238,6 +238,132 @@ QUERY PLAN
 
 **Si no ves eso:** ejecuta antes los temas 1 y 2, que crean los índices anteriores.
 
+### Tema 4: VACUUM y el espacio muerto · Experto · 40 min
+
+#### Explicación
+
+PostgreSQL no sobrescribe una fila al actualizarla: crea una **versión nueva** y la vieja queda **muerta** (así quien está leyendo no se bloquea). Si nadie limpia, la tabla crece sin parar y las consultas se vuelven lentas.
+
+**`VACUUM`** marca ese espacio como reutilizable. El **autovacuum** lo hace solo; aquí está apagado para verlo. `VACUUM` no suele devolver disco al sistema: `VACUUM FULL` sí, pero **bloquea la tabla** y no se usa a la ligera. Una transacción abierta durante horas impide limpiar.
+
+#### Ejemplos
+
+```animacion
+sqlx-vacuum
+```
+
+**Preparación** (con el contenedor `ex-pg` encendido, carpeta `vacuum`)
+
+```bash
+mkdir -p ~/labs/sql/extra && cd ~/labs/sql/extra
+docker rm -f ex-pg 2>/dev/null
+docker run -d --rm --name ex-pg -e POSTGRES_PASSWORD=practica postgres:18-alpine -c shared_preload_libraries=pg_stat_statements
+sleep 5
+```
+
+`vacuum.sql`
+
+```sql
+CREATE TABLE evento (id int, dato text) WITH (autovacuum_enabled = false);
+INSERT INTO evento SELECT g, repeat('x', 100) FROM generate_series(1, 50000) g;
+SELECT pg_size_pretty(pg_relation_size('evento')) AS inicial;
+UPDATE evento SET dato = repeat('y', 100);
+SELECT pg_size_pretty(pg_relation_size('evento')) AS tras_actualizar;
+VACUUM evento;
+UPDATE evento SET dato = repeat('z', 100);
+SELECT pg_size_pretty(pg_relation_size('evento')) AS con_vacuum;
+```
+
+```bash
+docker exec ex-pg psql -U postgres -c "drop database if exists p" -c "create database p" -c "drop role if exists app"
+docker exec -i ex-pg psql -U postgres -d p -q < vacuum.sql
+```
+
+```salida
+inicial
+---------
+ 6904 kB
+(1 row)
+
+ tras_actualizar
+-----------------
+ 13 MB
+(1 row)
+
+ con_vacuum
+------------
+ 13 MB
+(1 row)
+```
+
+#### Comprueba que funciona
+
+1. De 6,9 MB pasa a 13 MB al actualizar, y tras `VACUUM` la siguiente actualización ya no la hace crecer.
+2. **Rompe y comprueba · 3 min:** borra la línea `VACUUM evento;`: el tamaño final sube a unos 20 MB en lugar de quedarse en 13.
+
+**Si no ves eso:** las cifras exactas pueden variar un poco; lo importante es que la tercera no crezca.
+
+### Tema 5: Encontrar consultas lentas con pg_stat_statements · Experto · 40 min
+
+#### Explicación
+
+`EXPLAIN` analiza **una** consulta que ya sospechas. Para saber **cuáles** gastan el tiempo del servidor está la extensión **`pg_stat_statements`**: agrupa las consultas iguales (cambia los valores por `$1`) y suma llamadas y tiempo.
+
+Se empieza por la de mayor tiempo **total**, no por la más lenta aislada: una consulta de 5 ms llamada un millón de veces pesa más. Necesita cargarse al arrancar (`shared_preload_libraries`).
+
+#### Ejemplos
+
+```animacion
+sqlx-pgss
+```
+
+**Preparación** (con el contenedor `ex-pg` encendido, carpeta `lentas`)
+
+```bash
+mkdir -p ~/labs/sql/extra && cd ~/labs/sql/extra
+docker rm -f ex-pg 2>/dev/null
+docker run -d --rm --name ex-pg -e POSTGRES_PASSWORD=practica postgres:18-alpine -c shared_preload_libraries=pg_stat_statements
+sleep 5
+```
+
+`lentas.sql`
+
+```sql
+CREATE EXTENSION pg_stat_statements;
+CREATE TABLE cliente (id int, ciudad text);
+INSERT INTO cliente SELECT g, 'c' || (g % 500) FROM generate_series(1, 200000) g;
+SELECT pg_stat_statements_reset() \g /dev/null
+
+SELECT count(*) FROM cliente WHERE ciudad = 'c7' \g /dev/null
+SELECT count(*) FROM cliente WHERE ciudad = 'c9' \g /dev/null
+SELECT count(*) FROM cliente WHERE id = 5 \g /dev/null
+
+SELECT calls, round(total_exec_time) > 0 AS tardo, query
+FROM pg_stat_statements
+WHERE query LIKE '%FROM cliente%'
+ORDER BY total_exec_time DESC;
+```
+
+```bash
+docker exec ex-pg psql -U postgres -c "drop database if exists p" -c "create database p" -c "drop role if exists app"
+docker exec -i ex-pg psql -U postgres -d p -q < lentas.sql
+```
+
+```salida
+calls | tardo |                     query
+-------+-------+------------------------------------------------
+     2 | t     | SELECT count(*) FROM cliente WHERE ciudad = $1
+     1 | t     | SELECT count(*) FROM cliente WHERE id = $1
+(2 rows)
+```
+
+#### Comprueba que funciona
+
+1. Las dos búsquedas por ciudad aparecen como una sola con 2 llamadas, arriba.
+2. **Rompe y comprueba · 3 min:** agrega otra línea `SELECT count(*) FROM cliente WHERE ciudad = 'c1' \g /dev/null`: la primera fila pasa a 3 llamadas.
+
+**Si no ves eso:** si dice que debe cargarse con `shared_preload_libraries`, vuelve a crear el contenedor con la orden de la preparación.
+
 ## Autoevaluación del capítulo
 
 ```practica

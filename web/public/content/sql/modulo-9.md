@@ -278,6 +278,76 @@ apagado
 
 **Si no ves eso:** en `deadlock.sh` ambos deben arrancar a la vez; no quites los `&`.
 
+### Tema 4: UPSERT y MERGE · Experto · 40 min
+
+#### Explicación
+
+Preguntar «¿existe?» y luego insertar o actualizar falla cuando dos usuarios lo hacen a la vez: ambos ven que no existe. **UPSERT** (`INSERT ... ON CONFLICT`) lo resuelve en **una sola instrucción** apoyada en una clave única; `EXCLUDED` es la fila que se intentó insertar.
+
+**`MERGE`** sincroniza una tabla contra otra con varias reglas: actualizar, borrar o insertar según haya o no coincidencia. Para un contador concurrente sigue siendo más segura `ON CONFLICT`.
+
+#### Ejemplos
+
+```animacion
+sqlx-upsert
+```
+
+**Preparación** (con el contenedor `ex-pg` encendido, carpeta `upsert`)
+
+```bash
+mkdir -p ~/labs/sql/extra && cd ~/labs/sql/extra
+docker rm -f ex-pg 2>/dev/null
+docker run -d --rm --name ex-pg -e POSTGRES_PASSWORD=practica postgres:18-alpine -c shared_preload_libraries=pg_stat_statements
+sleep 5
+```
+
+`upsert.sql`
+
+```sql
+CREATE TABLE stock (sku text PRIMARY KEY, unidades int NOT NULL);
+INSERT INTO stock VALUES ('CAJA', 5);
+
+-- UPSERT: inserta, y si la clave ya existe, actualiza
+INSERT INTO stock VALUES ('CAJA', 3), ('CINTA', 10)
+ON CONFLICT (sku) DO UPDATE SET unidades = stock.unidades + EXCLUDED.unidades;
+SELECT * FROM stock ORDER BY sku;
+
+-- MERGE: sincroniza contra un listado, con varias reglas
+CREATE TABLE conteo (sku text, unidades int);
+INSERT INTO conteo VALUES ('CAJA', 0), ('SELLO', 4);
+MERGE INTO stock s USING conteo c ON s.sku = c.sku
+WHEN MATCHED AND c.unidades = 0 THEN DELETE
+WHEN MATCHED THEN UPDATE SET unidades = c.unidades
+WHEN NOT MATCHED THEN INSERT VALUES (c.sku, c.unidades);
+SELECT * FROM stock ORDER BY sku;
+```
+
+```bash
+docker exec ex-pg psql -U postgres -c "drop database if exists p" -c "create database p" -c "drop role if exists app"
+docker exec -i ex-pg psql -U postgres -d p -q < upsert.sql
+```
+
+```salida
+sku  | unidades
+-------+----------
+ CAJA  |        8
+ CINTA |       10
+(2 rows)
+
+  sku  | unidades
+-------+----------
+ CINTA |       10
+ SELLO |        4
+(2 rows)
+```
+
+#### Comprueba que funciona
+
+1. Primero CAJA pasa de 5 a 8; después el `MERGE` la borra (conteo 0) y agrega SELLO.
+2. **Rompe y comprueba · 3 min:** quita la línea `ON CONFLICT ... ;` dejando el `;` tras los valores: `duplicate key value violates unique constraint`.
+
+**Si no ves eso:** `ON CONFLICT` exige una clave primaria o un índice único en esa columna.
+
 ## Autoevaluación del capítulo
 
 ```practica

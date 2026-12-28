@@ -9171,6 +9171,10 @@
       {
         "title": "CTEs recursivas: jerarquías y series",
         "fragment": "tema-3-ctes-recursivas-jerarquias-y-series"
+      },
+      {
+        "title": "LATERAL: una subconsulta por cada fila",
+        "fragment": "tema-4-lateral-una-subconsulta-por-cada-fila"
       }
     ],
     "7": [
@@ -9199,6 +9203,14 @@
       {
         "title": "Covering index: responder sin tocar la tabla",
         "fragment": "tema-3-covering-index-responder-sin-tocar-la-tabla"
+      },
+      {
+        "title": "VACUUM y el espacio muerto",
+        "fragment": "tema-4-vacuum-y-el-espacio-muerto"
+      },
+      {
+        "title": "Encontrar consultas lentas con pg_stat_statements",
+        "fragment": "tema-5-encontrar-consultas-lentas-con-pg-stat-statements"
       }
     ],
     "9": [
@@ -9213,6 +9225,10 @@
       {
         "title": "Bloqueo pesimista, optimista y deadlocks",
         "fragment": "tema-3-bloqueo-pesimista-optimista-y-deadlocks"
+      },
+      {
+        "title": "UPSERT y MERGE",
+        "fragment": "tema-4-upsert-y-merge"
       }
     ],
     "10": [
@@ -9227,6 +9243,10 @@
       {
         "title": "Funciones y procedimientos, y qué lógica dejar en el backend",
         "fragment": "tema-3-funciones-y-procedimientos-y-que-logica-dejar-en-el-backend"
+      },
+      {
+        "title": "Vistas materializadas",
+        "fragment": "tema-4-vistas-materializadas"
       }
     ],
     "11": [
@@ -9255,6 +9275,10 @@
       {
         "title": "Migraciones sin caída: Expand & Contract",
         "fragment": "tema-3-migraciones-sin-caida-expand-contract"
+      },
+      {
+        "title": "Permisos con GRANT y seguridad por filas",
+        "fragment": "tema-4-permisos-con-grant-y-seguridad-por-filas"
       }
     ],
     "13": [
