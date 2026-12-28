@@ -10,7 +10,7 @@ Trabajas en `~/labs/docker/aurora/buildkit`; todos los archivos están completos
 
 ## Aprende construyendo
 
-### Tema 1: Montajes de caché: `RUN --mount=type=cache` · Intermedio · 40 min
+### Tema 1: Montajes de caché: `RUN --mount=type=cache` · Aplicación · 40 min
 
 #### Explicación
 
@@ -132,7 +132,7 @@ La caché de `npm` no existe dentro de la imagen: solo vivió durante el `RUN`. 
 
 ---
 
-### Tema 2: Secretos al construir: `RUN --mount=type=secret` · Intermedio · 35 min
+### Tema 2: Secretos al construir: `RUN --mount=type=secret` · Aplicación · 35 min
 
 #### Explicación
 

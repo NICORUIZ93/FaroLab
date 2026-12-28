@@ -1,6 +1,8 @@
 # Módulo 1: Ley de Gauss
 
-Calcular el campo de una carga repartida sumando trocitos (Capítulo 0) es laborioso. La ley de Gauss da un atajo: si la carga tiene **simetría** (una esfera, un cable largo, una placa grande), el campo sale en dos líneas. Además explica por qué dentro de un conductor el campo es cero, que es el principio de los blindajes y de la jaula de Faraday. Cierra con el **Taller 1**: comprobar con Python que la suma de 200 000 trocitos da lo mismo que Gauss, y el campo dentro y fuera de una esfera conductora.
+Calcular el campo de una carga repartida sumando trocitos (Capítulo 0) es laborioso. La ley de Gauss da un atajo: si la carga tiene **simetría** (una esfera, un cable largo, una placa grande), el campo sale en dos líneas.
+
+Además explica por qué dentro de un conductor el campo es cero, que es el principio de los blindajes y de la jaula de Faraday. Cierra con el **Taller 1**: comprobar con Python que la suma de 200 000 trocitos da lo mismo que Gauss, y el campo dentro y fuera de una esfera conductora.
 
 > 📖 **Lee en tu libro:** Serway, capítulo 2 (en el PDF, capítulo 24), secciones 2.1 a 2.4, páginas 37–57 del índice (**PDF 45–65**).
 
@@ -10,7 +12,9 @@ Calcular el campo de una carga repartida sumando trocitos (Capítulo 0) es labor
 
 ## Aprende construyendo
 
-### Tema 1: Flujo eléctrico · Intermedio · 35 min
+### Tema 1: Flujo eléctrico · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Serway 2.1 (PDF 45–48).
 
@@ -26,9 +30,13 @@ Calcular el campo de una carga repartida sumando trocitos (Capítulo 0) es labor
 
 **Superficie cerrada:** por convención, el flujo que **sale** es positivo y el que **entra**, negativo.
 
+#### Ejemplos
+
 > **Error común:** usar el ángulo entre el campo y la **superficie**. Es el ángulo con la **perpendicular** (la normal).
 
-**Comprueba.** Un campo de \(2000\ \text{N/C}\) atraviesa una placa de \(0{,}5\ \text{m}^2\) formando 60° con su normal. ¿Cuánto flujo?
+#### Comprueba que funciona
+
+Un campo de \(2000\ \text{N/C}\) atraviesa una placa de \(0{,}5\ \text{m}^2\) formando 60° con su normal. ¿Cuánto flujo?
 
 <details>
 <summary>Ver solución</summary>
@@ -37,7 +45,9 @@ Calcular el campo de una carga repartida sumando trocitos (Capítulo 0) es labor
 
 </details>
 
-### Tema 2: La ley de Gauss · Intermedio · 40 min
+### Tema 2: La ley de Gauss · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Serway 2.2 (PDF 48–51).
 
@@ -53,9 +63,13 @@ Calcular el campo de una carga repartida sumando trocitos (Capítulo 0) es labor
 - Una carga **fuera** de la superficie no aporta flujo neto: sus líneas entran por un lado y salen por otro.
 - Si no hay carga adentro, el flujo neto es cero (aunque el campo no sea cero en la superficie).
 
+#### Ejemplos
+
 > **Error común:** creer que si el flujo es cero el campo es cero en la superficie. Puede haber campo entrando y saliendo que se compensa.
 
-**Comprueba.** Una superficie cerrada encierra \(+3\ \text{nC}\) y \(-5\ \text{nC}\); afuera hay \(+10\ \text{nC}\). ¿Flujo neto?
+#### Comprueba que funciona
+
+Una superficie cerrada encierra \(+3\ \text{nC}\) y \(-5\ \text{nC}\); afuera hay \(+10\ \text{nC}\). ¿Flujo neto?
 
 <details>
 <summary>Ver solución</summary>
@@ -64,7 +78,9 @@ Solo cuenta la carga interior: \(\frac{-2\times 10^{-9}}{8{,}854\times 10^{-12}}
 
 </details>
 
-### Tema 3: Aplicar Gauss a esferas, cables y placas · Intermedio · 50 min
+### Tema 3: Aplicar Gauss a esferas, cables y placas · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Serway 2.3 (PDF 51–55). Estudia los **Ejemplos 24.3** (simetría esférica), **24.4** (cable: simetría cilíndrica) y **24.5** (plano de carga).
 
@@ -86,9 +102,13 @@ Solo cuenta la carga interior: \(\frac{-2\times 10^{-9}}{8{,}854\times 10^{-12}}
 
 **Dos placas con cargas opuestas** (un condensador): entre ellas los campos de ambas se suman, \(E = \frac{\sigma}{\varepsilon_0}\); afuera se cancelan. Es el campo uniforme que usaste en el Taller 0.
 
+#### Ejemplos
+
 > **Error común:** aplicar Gauss a una distribución sin simetría (por ejemplo, un cubo cargado) y sacar \(E\) de la integral. La ley sigue siendo cierta, pero el campo no es constante sobre la superficie y no se puede despejar así.
 
-**Comprueba.** Una placa grande tiene \(\sigma = 3\ \mu\text{C/m}^2\). ¿Cuánto vale el campo a 1 cm? ¿Y a 5 cm?
+#### Comprueba que funciona
+
+Una placa grande tiene \(\sigma = 3\ \mu\text{C/m}^2\). ¿Cuánto vale el campo a 1 cm? ¿Y a 5 cm?
 
 <details>
 <summary>Ver solución</summary>
@@ -97,7 +117,9 @@ Solo cuenta la carga interior: \(\frac{-2\times 10^{-9}}{8{,}854\times 10^{-12}}
 
 </details>
 
-### Tema 4: Conductores en equilibrio electrostático · Intermedio · 35 min
+### Tema 4: Conductores en equilibrio electrostático · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Serway 2.4 (PDF 55–57). Estudia el **Ejemplo 24.7** (esfera dentro de un cascarón).
 
@@ -112,9 +134,13 @@ Solo cuenta la carga interior: \(\frac{-2\times 10^{-9}}{8{,}854\times 10^{-12}}
 
 **La jaula de Faraday:** una caja metálica cerrada, aunque reciba un campo externo, tiene campo cero adentro. Por eso los cables coaxiales llevan una malla y los equipos sensibles van en cajas metálicas.
 
+#### Ejemplos
+
 > **Error común:** pensar que el campo dentro de un conductor es cero **siempre**. Solo en **equilibrio**. Cuando circula corriente (Capítulo 4) sí hay campo dentro del metal: es lo que empuja a los electrones.
 
-**Comprueba.** Una esfera metálica hueca tiene \(+8\ \text{nC}\). ¿Cuánto campo hay en su centro?
+#### Comprueba que funciona
+
+Una esfera metálica hueca tiene \(+8\ \text{nC}\). ¿Cuánto campo hay en su centro?
 
 <details>
 <summary>Ver solución</summary>
@@ -250,4 +276,6 @@ unidad:
 tolerancia: 3%
 pista: \(\Phi=Q_{enc}/\varepsilon_0\); solo depende de la carga encerrada.
 solucion: \(8{,}85\times10^{-9}/8{,}85\times10^{-12}=1000\).
+paso: \(8{,}85\times10^{-9}/8{,}85\times10^{-12}=1000\).
+paso: Resultado comprobado: 1000.
 ```

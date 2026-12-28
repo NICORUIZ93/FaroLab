@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: signal() · Básico · 15 min
+### Tema 1: signal() · Fundamentos · 15 min
 
 #### Explicación
 
@@ -97,7 +97,7 @@ $ ng build
 
 **Si no ves eso:** la terminal dice que no encuentra `signal` → falta agregarlo al `import { Component, signal } from '@angular/core';`. En el paso 1 sigue el error → el tipo quedó en otro lugar; va entre `signal` y el paréntesis: `signal<string[]>([])`.
 
-### Tema 2: Leer un signal con () · Básico · 10 min
+### Tema 2: Leer un signal con () · Fundamentos · 10 min
 
 #### Explicación
 
@@ -186,7 +186,7 @@ Dentro de la clase, el signal es una propiedad: se escribe `this.cantidad()`. En
 
 **Si no ves eso:** la terminal dice que `cantidad` no existe dentro de `aPagar` → falta el `this.`: dentro de la clase es `this.cantidad()`. La terminal marca un error de tipos en la multiplicación → falta el `()`: estás multiplicando el signal, no su valor.
 
-### Tema 3: set() · Básico · 10 min
+### Tema 3: set() · Fundamentos · 10 min
 
 #### Explicación
 
@@ -283,7 +283,7 @@ Antes del clic decía «Pan de bono» y 2500. En un método, `set` se usa con `t
 
 **Si no ves eso:** la terminal dice que `set` no existe → escribiste `abierta().set(false)`; el `set` va sobre el signal, sin paréntesis: `abierta.set(false)`. En el ejemplo 2 no cambia nada → el `(click)` llama a otro nombre; debe ser `elegirMantecada()`, igual que el método.
 
-### Tema 4: update() · Básico · 10 min
+### Tema 4: update() · Fundamentos · 10 min
 
 #### Explicación
 
@@ -412,7 +412,7 @@ Después de tocar «Agregar» dos veces:
 
 **Si no ves eso:** en el ejemplo 2 la cantidad llega a 0 o a negativos → falta el `Math.max(…, 1)` en `unoMenos()`. En el ejemplo 3 la terminal marca un error en la flecha → faltan los corchetes del arreglo nuevo: `lista => [...lista, 'Almojábana']`.
 
-### Tema 5: computed() · Básico · 15 min
+### Tema 5: computed() · Fundamentos · 15 min
 
 #### Explicación
 
@@ -509,7 +509,7 @@ Un computed puede dar cualquier tipo de dato. Aquí da `true` o `false`, y el `@
 
 **Si no ves eso:** la terminal dice que no encuentra `computed` → falta en el `import` de `@angular/core`. La terminal marca un error de tipos dentro del `computed` → escribiste `this.cantidad` sin paréntesis; un computed lee sus signals con `()`.
 
-### Tema 6: effect() · Intermedio · 15 min
+### Tema 6: effect() · Aplicación · 15 min
 
 #### Explicación
 
@@ -605,7 +605,7 @@ Después de tocar «Uno más» dos veces y recargar la página con F5:
 
 **Si no ves eso:** en el ejemplo 2 al recargar vuelve a 1 → el `effect` está fuera del constructor o no lee `this.cantidad()`; así nunca guarda. Para empezar de cero, en F12 → **Application** → **Local Storage** borra la clave `cantidad`. En el ejemplo 1 solo sale la primera línea → el botón cambia otro signal; revisa que diga `cantidad.update(…)`.
 
-### Tema 7: Cuándo no usar effect() · Intermedio · 10 min
+### Tema 7: Cuándo no usar effect() · Aplicación · 10 min
 
 #### Explicación
 
@@ -709,7 +709,7 @@ Hay un tercer caso: un dato que depende de otro pero que la persona también cam
 
 **Si no ves eso:** en el paso 2 sigue el botón «Dañar» → copiaste solo el `app.ts`; el `app.html` del ejemplo 2 también cambia y trae «Uno más». En el paso 1 el total no se daña → el botón no dice `total.set(99)`. La terminal dice que no encuentra `computed` → agrégalo al `import` de `@angular/core`.
 
-### Tema 8: El error más común: olvidar los paréntesis o mutar un arreglo · Básico · 15 min
+### Tema 8: El error más común: olvidar los paréntesis o mutar un arreglo · Aplicación · 15 min
 
 #### Explicación
 

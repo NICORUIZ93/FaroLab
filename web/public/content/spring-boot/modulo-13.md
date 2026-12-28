@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -114,7 +114,7 @@ Spring Boot arranca, crea la base H2 en memoria y el lanzador de jobs (`JobLaunc
 
 **Si no ves eso:** la aplicación se queda corriendo con `Tomcat started on port 8080` → estás en la carpeta del proyecto web del capítulo 12; entra a la carpeta nueva. `build.gradle.kts` no menciona `batch` → faltó `batch-jdbc` en las dependencias del `curl`; genera otra vez.
 
-### Tema 2: Job y Step · Básico · 15 min
+### Tema 2: Job y Step · Fundamentos · 15 min
 
 #### Explicación
 
@@ -260,7 +260,7 @@ BUILD SUCCESSFUL in 4s
 
 **Si no ves eso:** sigue saliendo `Running default command line with: []` y nada más → la clase no tiene `@Configuration` o el `Job` no tiene `@Bean`. No sale `despedir` → el job todavía usa solo `.start(saludar)`; encadena con `.next(despedir)`.
 
-### Tema 3: Procesamiento por chunks (chunk-oriented processing) · Intermedio · 15 min
+### Tema 3: Procesamiento por chunks (chunk-oriented processing) · Aplicación · 15 min
 
 #### Explicación
 
@@ -354,7 +354,7 @@ Ahora son dos chunks: uno de 3 y otro de 2. El tamaño decide cuántos elementos
 
 **Si no ves eso:** cada nombre sale en su propia línea → el escritor imprime elemento por elemento; imprime el `Chunk` completo como en el ejemplo. Sale el mismo resultado con `chunk(3)` → no guardaste el archivo antes de ejecutar.
 
-### Tema 4: ItemReader: leer un CSV con FlatFileItemReader · Intermedio · 20 min
+### Tema 4: ItemReader: leer un CSV con FlatFileItemReader · Aplicación · 20 min
 
 #### Explicación
 
@@ -545,7 +545,7 @@ La línea `launched with the following parameters` muestra el parámetro `archiv
 
 **Si no ves eso:** falla al convertir la línea 1 (`id,cliente,direccion,pesoKg`) → falta `linesToSkip(1)` y se está leyendo el encabezado como si fuera un pedido. Falla porque no encuentra el archivo → `data` quedó dentro de `src`; muévela junto a `build.gradle.kts`.
 
-### Tema 5: ItemProcessor: calcular la tarifa y filtrar · Intermedio · 15 min
+### Tema 5: ItemProcessor: calcular la tarifa y filtrar · Aplicación · 15 min
 
 #### Explicación
 
@@ -707,7 +707,7 @@ El pedido 3 no llega al escritor. Fíjate en el orden: Spring Batch primero lee 
 
 **Si no ves eso:** la tarifa de Ana no es `9000` → revisa la fórmula: 5000 + 2000 × kilos. No compila `.processor(...)` → el chunk sigue declarado como `<PedidoCsv, PedidoCsv>`; cámbialo a `<PedidoCsv, Pedido>`.
 
-### Tema 6: ItemWriter: guardar en la base de datos con JdbcBatchItemWriter · Intermedio · 20 min
+### Tema 6: ItemWriter: guardar en la base de datos con JdbcBatchItemWriter · Aplicación · 20 min
 
 #### Explicación
 
@@ -964,7 +964,7 @@ BUILD SUCCESSFUL in 3s
 
 **Si no ves eso:** falla diciendo que no existe la tabla `PEDIDO` → `schema.sql` no está en `src/main/resources` o tiene otro nombre. Falla con un parámetro que no encuentra → los `:nombres` del SQL deben ser los del record (`:pesoKg`, no `:peso_kg`).
 
-### Tema 7: Reiniciar un job fallido · Avanzado · 20 min
+### Tema 7: Reiniciar un job fallido · Integración · 20 min
 
 #### Explicación
 
@@ -1041,7 +1041,7 @@ La primera ejecución leyó 3 y escribió 2; la segunda (el reinicio) leyó solo
 
 **Si no ves eso:** el reinicio vuelve a leer las 5 líneas y falla con llave duplicada → la base sigue en memoria; revisa `spring.datasource.url=jdbc:h2:file:./data/reparto`. El reinicio se trata como un job nuevo → escribiste distinto el parámetro (`archivo=data/pedidos-dic.csv` debe ser idéntico).
 
-### Tema 8: El error más común: el job ya se completó con esos parámetros · Básico · 10 min
+### Tema 8: El error más común: el job ya se completó con esos parámetros · Integración · 10 min
 
 #### Explicación
 

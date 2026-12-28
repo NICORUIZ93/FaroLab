@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: NavigationStack con un camino tipado · Intermedio · 50 min
+### Tema 1: NavigationStack con un camino tipado · Aplicación · 50 min
 
 #### Explicación
 
@@ -269,7 +269,7 @@ Los valores del camino se comparan para saber qué cambió, y eso exige `Hashabl
 
 **Si no ves eso:** si el registro sale vacío, aumenta el tiempo de `esperar()`: la ventana oculta necesita un instante para construirse. Si ves `no such module 'SwiftUI'`, compila en macOS con Xcode (`xcode-select -p` debe apuntar a Xcode). Si `NavigationStack` no se reconoce, revisa `platforms: [.macOS(.v15)]`.
 
-### Tema 2: Hojas, alertas y diálogos de confirmación · Intermedio · 45 min
+### Tema 2: Hojas, alertas y diálogos de confirmación · Aplicación · 45 min
 
 #### Explicación
 
@@ -502,7 +502,7 @@ Sin una identidad, SwiftUI no sabría si la hoja que ve es la misma de antes o u
 
 **Si no ves eso:** si una hoja no aparece en el registro, sube el tiempo de `esperar()` a 1.2 s: las presentaciones animan antes de existir. La alerta y el diálogo del Mac se dibujan distinto a los del iPhone, pero el dato que los activa es el mismo.
 
-### Tema 3: TabView: una pila por pestaña · Básico · 35 min
+### Tema 3: TabView: una pila por pestaña · Aplicación · 35 min
 
 #### Explicación
 
@@ -716,7 +716,7 @@ Los valores posibles de la selección quedan **listados** en el tipo. Para una a
 
 **Si no ves eso:** si `Tab` no se reconoce, revisa `platforms: [.macOS(.v15)]` (la sintaxis `Tab(...)` es de iOS 18 y macOS 15). Si el registro sale vacío, sube `esperar()`: el `TabView` necesita un instante para construir la primera pestaña.
 
-### Tema 4: Enlaces profundos con URL y restauración de la pila · Intermedio · 50 min
+### Tema 4: Enlaces profundos con URL y restauración de la pila · Aplicación · 50 min
 
 #### Explicación
 

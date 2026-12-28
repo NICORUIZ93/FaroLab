@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: Jobs: tareas que terminan · Intermedio · 40 min
+### Tema 1: Jobs: tareas que terminan · Aplicación · 40 min
 
 #### Explicación
 
@@ -142,7 +142,7 @@ DeadlineExceeded
 
 ---
 
-### Tema 2: CronJobs: tareas programadas · Intermedio · 40 min
+### Tema 2: CronJobs: tareas programadas · Aplicación · 40 min
 
 #### Explicación
 
@@ -247,7 +247,7 @@ Suspendido, el CronJob no crea Jobs nuevos; al ponerlo de nuevo en `false`, reto
 
 ---
 
-### Tema 3: DaemonSets: un Pod en cada nodo · Intermedio · 35 min
+### Tema 3: DaemonSets: un Pod en cada nodo · Aplicación · 35 min
 
 #### Explicación
 

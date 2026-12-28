@@ -10,7 +10,7 @@ Trabajas en `~/labs/docker/aurora/seguridad`; todos los archivos están completo
 
 ## Aprende construyendo
 
-### Tema 1: No correr como `root` · Intermedio · 40 min
+### Tema 1: No correr como `root` · Aplicación · 40 min
 
 #### Explicación
 
@@ -136,7 +136,7 @@ La API responde igual, y `docker top` muestra el proceso con el usuario que en *
 
 ---
 
-### Tema 2: Capabilities: solo los privilegios que usas · Intermedio · 40 min
+### Tema 2: Capabilities: solo los privilegios que usas · Aplicación · 40 min
 
 #### Explicación
 
@@ -225,7 +225,7 @@ Corre como `nginx`, con `CapEff` en cero, y sirve igual. Es la forma recomendada
 
 ---
 
-### Tema 3: Sistema de archivos de solo lectura · Intermedio · 35 min
+### Tema 3: Sistema de archivos de solo lectura · Aplicación · 35 min
 
 #### Explicación
 
@@ -325,7 +325,7 @@ Solo lectura: true · Capabilities quitadas: [ALL] · Opciones: [no-new-privileg
 
 ---
 
-### Tema 4: `no-new-privileges`, el socket de Docker y `--privileged` · Intermedio · 40 min
+### Tema 4: `no-new-privileges`, el socket de Docker y `--privileged` · Aplicación · 40 min
 
 #### Explicación
 

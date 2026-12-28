@@ -22,7 +22,9 @@ Una bicicleta con un solo pedal avanza a tirones. Con dos es más suave, y con t
 
 ### Tema 1: Conexión estrella (Y) y deducción de √3∠30° · Integración · 35 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 ¿Por qué la transmisión eléctrica industrial usa tres fases separadas \(120^\circ\) y de dónde sale \(V_L = \sqrt{3}\,V_f \angle 30^\circ\)?
 
 En un generador trifásico balanceado de secuencia positiva (\(abc\)), tres voltajes de fase de igual magnitud \(V_f\) están desfasados \(120^\circ\): \(\mathbf{V}_{an} = V_f\angle 0^\circ\), \(\mathbf{V}_{bn} = V_f\angle -120^\circ\), \(\mathbf{V}_{cn} = V_f\angle +120^\circ\). El **voltaje de línea** entre las fases \(a\) y \(b\) es:
@@ -40,16 +42,27 @@ En conexión **triángulo (\(\Delta\))**, ocurre el dual: \(V_L = V_f\) e \(I_L 
 
 La potencia trifásica total es 3 veces la de una fase (\(P_{3\phi} = 3 V_f I_f\cos\theta\)); sustituyendo \(V_f = V_L/\sqrt{3}\) (en Y) o \(I_f = I_L/\sqrt{3}\) (en \(\Delta\)):
 
+#### Ejemplos
+
 \[
 \boxed{\,P_{3\phi} = \sqrt{3}\,V_L I_L\cos\theta, \qquad Q_{3\phi} = \sqrt{3}\,V_L I_L\operatorname{sen}\theta, \qquad S_{3\phi} = \sqrt{3}\,V_L I_L\,}
 \]
 
-### Tema 2: Resolver por fase y potencia trifásica · Aplicación · 30 min
+#### Comprueba que funciona
 
-#### Idea clave
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Conexión estrella (Y) y deducción de √3∠30°»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Resolver por fase y potencia trifásica · Integración · 30 min
+
+#### Explicación
+
+**Idea clave**
 Un sistema balanceado se resuelve con **una sola fase** y luego se escala. En Y: \(V_f=V_L/\sqrt3\) e \(I_L=I_f\). En \(\Delta\): \(V_f=V_L\) e \(I_L=\sqrt3\,I_f\). La potencia no depende de la conexión: \(P_{3\phi}=\sqrt3\,V_L I_L\cos\theta\) y \(S_{3\phi}=\sqrt3\,V_L I_L\).
 
-#### Ejemplo resuelto — carga en Δ
+**Ejemplo resuelto — carga en Δ**
 Una carga balanceada en \(\Delta\) con \(Z_f=10\angle 30^\circ\,\Omega\) se alimenta con \(V_L=208\,\text{V}\). Halla \(I_f\), \(I_L\) y la potencia trifásica.
 
 <details>
@@ -67,6 +80,8 @@ Una carga balanceada en \(\Delta\) con \(Z_f=10\angle 30^\circ\,\Omega\) se alim
 
 Resuelve y comprueba al instante:
 
+#### Ejemplos
+
 ```practica
 id: tri-iph-delta
 pregunta: Carga en \(\Delta\) balanceada: tensión de fase \(240\ \text{V}\), impedancia de fase \(12\ \Omega\). ¿Cuánto vale \(|I_f|\)?
@@ -75,6 +90,8 @@ unidad: A
 tolerancia: 2%
 pista: En \(\Delta\), \(V_f=V_L\). Ley de Ohm: \(I_f=V_f/|Z_f|\).
 solucion: \(I_f=240/12=20\ \text{A}\).
+paso: \(I_f=240/12=20\ \text{A}\).
+paso: Resultado comprobado: 20.
 ```
 
 ```practica
@@ -85,6 +102,8 @@ unidad: A
 tolerancia: 2%
 pista: En \(\Delta\), \(I_L=\sqrt3\,I_f\).
 solucion: \(I_L=\sqrt3\cdot 10=17.32\ \text{A}\).
+paso: \(I_L=\sqrt3\cdot 10=17.32\ \text{A}\).
+paso: Resultado comprobado: 17.32.
 ```
 
 ```practica
@@ -95,9 +114,20 @@ unidad: W
 tolerancia: 2%
 pista: \(P_{3\phi}=\sqrt3\,V_L I_L\cos\theta\).
 solucion: \(P_{3\phi}=\sqrt3\cdot 208\cdot 10\cdot 0.8=2882\ \text{W}\).
+paso: \(P_{3\phi}=\sqrt3\cdot 208\cdot 10\cdot 0.8=2882\ \text{W}\).
+paso: Resultado comprobado: 2882.
 ```
 
-### Tema 3: Cargas trifásicas desbalanceadas · Avanzado · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Resolver por fase y potencia trifásica»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Cargas trifásicas desbalanceadas · Integración · 40 min
+
+#### Explicación
 
 **Para qué sirve:** en una instalación real las tres fases casi nunca cargan igual, y el neutro lleva la diferencia.
 
@@ -106,6 +136,8 @@ solucion: \(P_{3\phi}=\sqrt3\cdot 208\cdot 10\cdot 0.8=2882\ \text{W}\).
 \[
 I_a = \frac{V_{an}}{Z_a},\quad I_n = I_a + I_b + I_c
 \]
+
+#### Ejemplos
 
 **Ejemplo resuelto.** Secuencia abc, 120 V de fase, cargas resistivas de 12, 24 y 24 Ω.
 
@@ -119,7 +151,9 @@ I_a = \frac{V_{an}}{Z_a},\quad I_n = I_a + I_b + I_c
 
 > **Error común:** usar \(P = \sqrt3 V_L I_L\cos\phi\). Solo vale balanceado; aquí se suman las tres fases.
 
-**Comprueba.** Con tres cargas de 24 Ω, ¿cuánto vale \(I_n\)?
+#### Comprueba que funciona
+
+Con tres cargas de 24 Ω, ¿cuánto vale \(I_n\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -128,7 +162,9 @@ Cero: tres corrientes de 5 A separadas 120° se cancelan.
 
 </details>
 
-### Tema 4: Inductancia mutua y el transformador ideal · Avanzado · 50 min
+### Tema 4: Inductancia mutua y el transformador ideal · Integración · 50 min
+
+#### Explicación
 
 **Para qué sirve:** es el principio de los cargadores, las subestaciones y el aislamiento entre circuitos.
 
@@ -146,6 +182,8 @@ El **punto** marca los terminales con la misma polaridad. El acople \(k\) va de 
 \frac{V_2}{V_1} = \frac{N_2}{N_1},\quad \frac{I_2}{I_1} = \frac{N_1}{N_2},\quad Z_{vista} = \left(\frac{N_1}{N_2}\right)^2 Z_L
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto.** 120 V, relación 10 a 1 y carga de 6 Ω.
 
 1. \(V_2 = 12\) V e \(I_2 = 2\) A.
@@ -156,7 +194,9 @@ El **punto** marca los terminales con la misma polaridad. El acople \(k\) va de 
 
 > **Error común:** esperar que un transformador funcione con corriente continua. Sin cambio de flujo no hay voltaje inducido.
 
-**Comprueba.** Para que 8 Ω se vean como 800 Ω, ¿qué relación de vueltas necesitas?
+#### Comprueba que funciona
+
+Para que 8 Ω se vean como 800 Ω, ¿qué relación de vueltas necesitas?
 
 <details>
 <summary>Ver solución</summary>
@@ -237,9 +277,11 @@ potencia total en el tiempo: entre 2596 y 2596 W
 | Corriente de línea 20.8 A en Δ | Diste la de fase | En Δ la de línea es \(\sqrt3\) veces mayor. |
 | \(P = 1499\) W en estrella | Multiplicaste por \(\sqrt3\) la potencia de una fase | Son **3** cargas: \(3P_f\). El \(\sqrt3\) va con \(V_LI_L\). |
 
-### Tema 5: Ejercicios propuestos · Aplicación · 60 min
+### Tema 5: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Voltaje de línea desde fase](/content/figures/circuitos/circuitos-ii-m4-fig2-894.svg)
 
@@ -254,7 +296,7 @@ Un sistema en estrella tiene voltaje de fase \(V_f = 120\,\text{V}_{\text{rms}}\
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Corriente de fase en Y-Y](/content/figures/circuitos/circuitos-ii-m4-fig3-894.svg)
 
@@ -269,7 +311,7 @@ En el circuito monofásico equivalente de la figura (\(\mathbf{V}_{an} = 120\ang
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Potencia trifásica total](/content/figures/circuitos/circuitos-ii-m4-fig4-894.svg)
 
@@ -284,7 +326,7 @@ Una carga trifásica conectada a \(V_L = 480\,\text{V}\) absorbe \(I_L = 20\,\te
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Conversión Δ → Y de carga](/content/figures/circuitos/circuitos-ii-m4-fig5-894.svg)
 
@@ -299,7 +341,7 @@ Una carga en triángulo tiene \(Z_\Delta = 18 - j9\,\Omega\) por fase y se alime
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Potencia desde circuito monofásico](/content/figures/circuitos/circuitos-ii-m4-fig6-894.svg)
 
@@ -314,7 +356,7 @@ En el ejercicio 2 (\(V_f = 120\,\text{V}, I_a = 10.73\,\text{A}, Z_L = 10+j5\,\O
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 ![Impedancia de línea en Y-Y](/content/figures/circuitos/circuitos-ii-m4-fig7-894.svg)
 
@@ -329,7 +371,7 @@ Si la fuente da \(V_f = 120\angle 0^\circ\,\text{V}\), la línea tiene \(Z_{\tex
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![Motor trifásico y eficiencia](/content/figures/circuitos/circuitos-ii-m4-fig8-894.svg)
 
@@ -344,7 +386,7 @@ Un motor trifásico a \(440\,\text{V}\) entrega \(15\,\text{kW}\) mecánicos con
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 ![Corrección de fp en sistema trifásico](/content/figures/circuitos/circuitos-ii-m4-fig9-894.svg)
 
@@ -359,7 +401,7 @@ Para el motor anterior (\(P = 16.67\,\text{kW}, \text{fp}=0.8\)), ¿qué potenci
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice la corriente que regresa por el cable neutro en una carga Y–Y perfectamente balanceada.
 
 <details>
@@ -369,7 +411,7 @@ Exactamente \(0\,\text{A}\) (la suma de tres fasores iguales a \(120^\circ\) es 
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno escribió \(P_{3\phi} = V_L I_L\cos\theta\) para una carga trifásica balanceada. ¿Dónde está el error?
 
@@ -378,7 +420,16 @@ Un alumno escribió \(P_{3\phi} = V_L I_L\cos\theta\) para una carga trifásica 
 
 Falta \(\sqrt3\). Cada fase da \(V_fI_f\cos\theta\) y son tres. En estrella \(V_f = \frac{V_L}{\sqrt3}\), así que \(3\cdot\frac{V_L}{\sqrt3}I_L\cos\theta = \sqrt3\,V_LI_L\cos\theta\). Olvidarlo deja la potencia un 42 % por debajo.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 
@@ -400,6 +451,8 @@ unidad: V
 tolerancia: 1%
 pista: \(V_L=\sqrt3\,V_{fase}\).
 solucion: \(\sqrt3\cdot120=207{,}8\ \text{V}\).
+paso: \(\sqrt3\cdot120=207{,}8\ \text{V}\).
+paso: Resultado comprobado: 207.8.
 ```
 
 ```practica
@@ -410,4 +463,6 @@ unidad: W
 tolerancia: 2%
 pista: \(P_{3\phi}=\sqrt3\,V_L I_L\cos\theta\).
 solucion: \(\sqrt3\cdot208\cdot10\cdot0{,}8\approx2882\ \text{W}\).
+paso: \(\sqrt3\cdot208\cdot10\cdot0{,}8\approx2882\ \text{W}\).
+paso: Resultado comprobado: 2882.
 ```

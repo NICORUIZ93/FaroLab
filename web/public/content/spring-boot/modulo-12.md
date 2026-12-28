@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -58,7 +58,7 @@ El despacho lo lee de RabbitMQ y el mensaje se borra de la cola. Al final de est
 
 **Si no ves eso:** si `bootRun` falla con un contenedor, Docker está apagado o el disco está lleno: revisa `docker ps`. Si no aparece `Despacho recibió`, revisa que la cola no haya quedado con mensajes viejos (`rabbitmqctl list_queues`).
 
-### Tema 2: Tópicos y particiones · Básico · 20 min
+### Tema 2: Tópicos y particiones · Fundamentos · 20 min
 
 #### Explicación
 
@@ -219,7 +219,7 @@ Topic: pedidos	TopicId: _qMskjtNR52b-6cOVUrTqg	PartitionCount: 3	ReplicationFact
 
 **Si no ves eso:** si `bootRun` dice que el puerto `9092` ya está en uso, otro Kafka está encendido en tu computador: apágalo. Si el tópico no existe, `KafkaConfig` no tiene `@Configuration` o el método no tiene `@Bean`.
 
-### Tema 3: KafkaTemplate · Básico · 15 min
+### Tema 3: KafkaTemplate · Fundamentos · 15 min
 
 #### Explicación
 
@@ -387,7 +387,7 @@ Cada pedido quedó en una partición según su clave, con su offset. El consumid
 
 **Si no ves eso:** si el envío falla al convertir `PedidoCreado`, falta el `value-serializer` `JacksonJsonSerializer` o quedó fuera de `spring.kafka.producer` (revisa la sangría).
 
-### Tema 4: @KafkaListener y grupos de consumidores · Intermedio · 20 min
+### Tema 4: @KafkaListener y grupos de consumidores · Aplicación · 20 min
 
 #### Explicación
 
@@ -608,7 +608,7 @@ facturacion     pedidos         2          -               0               -    
 
 **Si no ves eso:** si el consumidor repite sin parar `is not in the trusted packages`, falta `spring.json.trusted.packages: co.reparto.api.pedido` bajo `spring.kafka.consumer.properties`.
 
-### Tema 5: Consumidor idempotente · Avanzado · 25 min
+### Tema 5: Consumidor idempotente · Integración · 25 min
 
 #### Explicación
 
@@ -880,7 +880,7 @@ Los mismos eventos llegaron otra vez, y cada uno se reconoció como repetido. Ni
 
 **Si no ves eso:** si el reset dice que el grupo está activo, `reparto-api` sigue encendida: detenla primero. Si Flyway falla al agregar `UNIQUE`, no se ejecutó el `DELETE` de la misma migración: revisa que estén en el mismo archivo.
 
-### Tema 6: Patrón Transactional Outbox · Avanzado · 25 min
+### Tema 6: Patrón Transactional Outbox · Integración · 25 min
 
 #### Explicación
 
@@ -1212,7 +1212,7 @@ Con Kafka apagado, el pedido se creó y su evento quedó en `outbox_evento` con 
 
 **Si no ves eso:** si al arrancar Hibernate se queja del tipo de la columna `payload`, falta `@Column(columnDefinition = "text")` en ese campo (el capítulo 4 dejó `ddl-auto: validate`). Si el relay nunca escribe, falta `@EnableScheduling` en la clase principal (capítulo 8).
 
-### Tema 7: El error más común: el error de deserialización · Intermedio · 15 min
+### Tema 7: El error más común: el error de deserialización · Integración · 15 min
 
 #### Explicación
 

@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: @State: el estado que pertenece a una vista · Básico · 45 min
+### Tema 1: @State: el estado que pertenece a una vista · Fundamentos · 45 min
 
 #### Explicación
 
@@ -237,7 +237,7 @@ El valor inicial de un `@State` se calcula **antes** de que exista la vista, as�
 
 **Si no ves eso:** si el registro sale vacío, aumenta el tiempo de `esperar()`: la ventana oculta necesita un instante para construirse. Si ves `no such module 'SwiftUI'`, compila en macOS con Xcode (`xcode-select -p` debe apuntar a Xcode).
 
-### Tema 2: @Binding: editar el estado de otra vista · Básico · 40 min
+### Tema 2: @Binding: editar el estado de otra vista · Fundamentos · 40 min
 
 #### Explicación
 
@@ -429,7 +429,7 @@ Un `@Binding` **siempre** necesita alguien que sea dueño del dato: el compilado
 
 **Si no ves eso:** si el registro sale vacío o incompleto, aumenta el tiempo de `esperar()`. Si `Binding(get:set:)` se queja de concurrencia, confirma que `Package.swift` usa `swift-tools-version: 6.0` y que el código está en `main.swift`.
 
-### Tema 3: @Observable y @Bindable: un modelo compartido que avisa con precisión · Intermedio · 55 min
+### Tema 3: @Observable y @Bindable: un modelo compartido que avisa con precisión · Aplicación · 55 min
 
 #### Explicación
 
@@ -659,7 +659,7 @@ el modelo ahora tiene: Pedro
 
 **Si no ves eso:** si ves `Cannot find 'Observable' in scope`, falta `import Observation` (o `import SwiftUI`) en `Modelo.swift`. Si ambas vistas se redibujan siempre, confirma que cada una lee **solo** la propiedad que muestra.
 
-### Tema 4: @Environment y cuándo se redibuja una vista · Intermedio · 45 min
+### Tema 4: @Environment y cuándo se redibuja una vista · Aplicación · 45 min
 
 #### Explicación
 

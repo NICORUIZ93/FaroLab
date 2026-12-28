@@ -10,13 +10,17 @@ Una ecuación es una pregunta: ¿qué valor hace verdadera esta igualdad? En ing
 
 ## Aprende construyendo
 
-### Tema 1: La ecuación lineal y las operaciones que la conservan · Básico · 35 min
+### Tema 1: La ecuación lineal y las operaciones que la conservan · Fundamentos · 35 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 3.1 (PDF 128–132). Estudia los **Ejemplos 3.1.1–3.1.6** (comprobar, identidad o condicional, ecuaciones lineales y multiplicar por una variable).
 
 **Para qué sirve:** cada vez que aplicas la ley de Ohm o Kirchhoff y queda una sola incógnita, tienes una ecuación lineal.
 
 **La idea de la balanza.** Una ecuación es una balanza en equilibrio. Puedes hacer **lo mismo a ambos lados** y sigue en equilibrio: sumar, restar, multiplicar o dividir (por algo distinto de cero). El objetivo es dejar la incógnita sola en un lado.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** \(3x - 7 = x + 5\).
 
@@ -33,7 +37,9 @@ Una ecuación es una pregunta: ¿qué valor hace verdadera esta igualdad? En ing
 
 > **Error común:** multiplicar por el MCM solo un lado, o solo el primer término. Debe multiplicar **cada término** de ambos lados.
 
-**Comprueba.** Resuelve \(2(x - 1) - 3(2 - x) = 7\).
+#### Comprueba que funciona
+
+Resuelve \(2(x - 1) - 3(2 - x) = 7\).
 
 <details>
 <summary>Ver solución</summary>
@@ -42,13 +48,17 @@ Distribuye: \(2x - 2 - 6 + 3x = 7 \Rightarrow 5x - 8 = 7 \Rightarrow 5x = 15 \Ri
 
 </details>
 
-### Tema 2: Despejar una letra en una fórmula · Básico · 45 min
+### Tema 2: Despejar una letra en una fórmula · Fundamentos · 45 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 3.1 (PDF 132–133), apartado *Resolución de una variable*. Estudia el **Ejemplo 3.1.7**. La sección 3.2 (PDF 134–143) enseña a pasar de palabras a ecuación.
 
 **Para qué sirve:** es la habilidad que más usarás en la carrera. La fórmula del libro tiene una letra despejada, pero tu problema pide otra.
 
 **Método: deshacer en orden inverso.** Mira qué operaciones le hacen a la letra que buscas y deshazlas de **afuera hacia adentro**, como quitarte primero la chaqueta y después el saco.
+
+#### Ejemplos
 
 **Ejemplo 1.** Despeja \(R\) en \(V = IR\). A \(R\) la multiplican por \(I\); deshazlo dividiendo: \(R = \dfrac{V}{I}\).
 
@@ -68,7 +78,9 @@ Distribuye: \(2x - 2 - 6 + 3x = 7 \Rightarrow 5x - 8 = 7 \Rightarrow 5x = 15 \Ri
 
 > **Error común:** «voltear» término a término: de \(\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2}\) concluir \(R = R_1 + R_2\). Solo puedes voltear cuando a cada lado hay **una sola** fracción.
 
-**Comprueba.** Despeja \(C\) en \(\tau = RC\), y \(I\) en \(P = I^2 R\).
+#### Comprueba que funciona
+
+Despeja \(C\) en \(\tau = RC\), y \(I\) en \(P = I^2 R\).
 
 <details>
 <summary>Ver solución</summary>
@@ -77,7 +89,9 @@ Distribuye: \(2x - 2 - 6 + 3x = 7 \Rightarrow 5x - 8 = 7 \Rightarrow 5x = 15 \Ri
 
 </details>
 
-### Tema 3: Ecuaciones con raíces y soluciones falsas · Intermedio · 40 min
+### Tema 3: Ecuaciones con raíces y soluciones falsas · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Las ecuaciones con raíces no tienen sección propia en Zill & Dewar; la idea de **solución extraña** aparece en el Ejemplo 7.3.6 (PDF 351). Para este tema, apóyate en los ejercicios propuestos de este capítulo.
 
@@ -92,6 +106,8 @@ Distribuye: \(2x - 2 - 6 + 3x = 7 \Rightarrow 5x - 8 = 7 \Rightarrow 5x = 15 \Ri
 
 **Por qué aparecen soluciones falsas.** Elevar al cuadrado no es reversible: \(3 = 3\) y \(-3 \neq 3\), pero \(3^2 = (-3)^2\). Al elevar, una ecuación falsa puede volverse verdadera.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(\sqrt{x + 3} = x - 3\).
 
 1. La raíz ya está aislada. Eleva: \(x + 3 = (x - 3)^2 = x^2 - 6x + 9\).
@@ -105,7 +121,9 @@ Distribuye: \(2x - 2 - 6 + 3x = 7 \Rightarrow 5x - 8 = 7 \Rightarrow 5x = 15 \Ri
 
 > **Error común:** dar las dos soluciones sin comprobar. En un examen eso cuenta como error; en un diseño, te lleva a un componente que no existe.
 
-**Comprueba.** Resuelve \(\sqrt{x + 5} + 1 = x\).
+#### Comprueba que funciona
+
+Resuelve \(\sqrt{x + 5} + 1 = x\).
 
 <details>
 <summary>Ver solución</summary>
@@ -114,7 +132,9 @@ Aísla: \(\sqrt{x + 5} = x - 1\). Eleva: \(x + 5 = x^2 - 2x + 1 \Rightarrow x^2 
 
 </details>
 
-### Tema 4: Desigualdades: cuando la respuesta es un intervalo · Intermedio · 40 min
+### Tema 4: Desigualdades: cuando la respuesta es un intervalo · Aplicación · 40 min
+
+#### Explicación
 
 **Para qué sirve:** en diseño casi nunca buscas un valor exacto, sino un rango: la corriente que no queme el LED o la temperatura segura de un motor.
 
@@ -138,9 +158,13 @@ Aísla: \(\sqrt{x + 5} = x - 1\). Eleva: \(x + 5 = x^2 - 2x + 1 \Rightarrow x^2 
 
 **Intervalos.** El corchete \([\,]\) incluye el extremo y el paréntesis \((\,)\) no lo incluye. El infinito siempre lleva paréntesis.
 
+#### Ejemplos
+
 > **Error común:** multiplicar por una incógnita sin saber su signo. Si puede ser negativa, hay que separar los dos casos.
 
-**Comprueba.** Resuelve \(-2 < 2x + 4 \le 10\).
+#### Comprueba que funciona
+
+Resuelve \(-2 < 2x + 4 \le 10\).
 
 <details>
 <summary>Ver solución</summary>
@@ -149,7 +173,9 @@ Resta 4 en las tres partes: \(-6 < 2x \le 6\). Divide entre 2: \(-3 < x \le 3\),
 
 </details>
 
-### Tema 5: Valor absoluto: distancia y tolerancia · Intermedio · 35 min
+### Tema 5: Valor absoluto: distancia y tolerancia · Aplicación · 35 min
+
+#### Explicación
 
 **Para qué sirve:** para escribir tolerancias y errores de medida: «5 V con un error de 0,25 V como máximo».
 
@@ -175,9 +201,13 @@ Resta 4 en las tres partes: \(-6 < 2x \le 6\). Divide entre 2: \(-3 < x \le 3\),
 1. \(-0{,}25 \le V - 5 \le 0{,}25\).
 2. Suma 5: \(4{,}75 \le V \le 5{,}25\).
 
+#### Ejemplos
+
 > **Error común:** resolver solo el caso positivo y perder la mitad de las soluciones. Y \(|u| = -2\) no tiene solución.
 
-**Comprueba.** Resuelve \(|x + 1| > 4\).
+#### Comprueba que funciona
+
+Resuelve \(|x + 1| > 4\).
 
 <details>
 <summary>Ver solución</summary>
@@ -276,7 +306,7 @@ Un parlante de \(50\ \Omega\) debe recibir \(2\ \text{W}\). De \(P = \dfrac{V^2}
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Resuelve \(5x + 3 = 2x - 9\).
 
 <details>
@@ -288,7 +318,7 @@ Resuelve \(5x + 3 = 2x - 9\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Despeja \(I\) en \(V = IR\) y calcula \(I\) con \(V = 9\ \text{V}\), \(R = 3\ \text{k}\Omega\).
 
 <details>
@@ -299,7 +329,7 @@ Despeja \(I\) en \(V = IR\) y calcula \(I\) con \(V = 9\ \text{V}\), \(R = 3\ \t
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Resuelve \(\dfrac{x - 1}{2} - \dfrac{x + 2}{3} = 1\).
 
 <details>
@@ -311,7 +341,7 @@ Resuelve \(\dfrac{x - 1}{2} - \dfrac{x + 2}{3} = 1\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Despeja \(R_1\) en \(V_{\text{out}} = V_{\text{in}}\dfrac{R_2}{R_1 + R_2}\).
 
 <details>
@@ -323,7 +353,7 @@ Despeja \(R_1\) en \(V_{\text{out}} = V_{\text{in}}\dfrac{R_2}{R_1 + R_2}\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Resuelve \(\sqrt{2x + 1} = 5\).
 
 <details>
@@ -335,7 +365,7 @@ Resuelve \(\sqrt{2x + 1} = 5\).
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «De \(\frac{1}{R} = \frac{1}{4} + \frac{1}{12}\) deduzco \(R = 4 + 12 = 16\)».
 
 <details>
@@ -367,6 +397,8 @@ unidad:
 tolerancia: 0
 pista: Resta 3 y divide entre 2.
 solucion: \(2x=8\Rightarrow x=4\).
+paso: \(2x=8\Rightarrow x=4\).
+paso: Resultado comprobado: 4.
 ```
 
 ```practica
@@ -377,4 +409,6 @@ unidad:
 tolerancia: 1%
 pista: \(R=V/I\).
 solucion: \(R=12/3=4\).
+paso: \(R=12/3=4\).
+paso: Resultado comprobado: 4.
 ```

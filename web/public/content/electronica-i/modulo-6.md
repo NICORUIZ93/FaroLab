@@ -24,7 +24,9 @@ Un diodo es una válvula: deja pasar en un sentido y bloquea en el otro. Para ab
 
 ### Tema 1: Semiconductores, unión PN y modelos del diodo · Integración · 30 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Necesitas convertir corriente alterna en directa y mantener fijos \(5.1\,\text{V}\) aunque cambie la carga. ¿Cómo modelas un diodo y un Zener sin resolver exponenciales?
 
 Un **diodo** se forma al unir silicio tipo P (exceso de huecos) con silicio tipo N (exceso de electrones). En la frontera aparece una barrera de potencial de \(\approx 0.7\,\text{V}\). Su curva \(I\text{–}V\) exacta sigue la ecuación de Shockley:
@@ -33,13 +35,33 @@ Un **diodo** se forma al unir silicio tipo P (exceso de huecos) con silicio tipo
 i_D = I_S\left(e^{v_D / (n V_T)} - 1\right), \qquad V_T \approx 25.8\,\text{mV}\;\text{a } 300\,\text{K}
 \]
 
+#### Ejemplos
+
 En análisis práctico de circuitos usamos el **modelo de caída constante**: si conduce en directa, \(v_D = 0.7\,\text{V}\); si está en inversa (\(v_D < 0.7\,\text{V}\)), \(i_D = 0\,\text{A}\) (circuito abierto).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Semiconductores, unión PN y modelos del diodo»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Diodo Zener como regulador y rectificadores · Integración · 35 min
 
+#### Explicación
+
 Un **diodo Zener** está diseñado para trabajar en **ruptura inversa** manteniendo un voltaje casi constante \(V_Z\) (por ejemplo \(5.1\,\text{V}\)). Para regular correctamente, el circuito sin el Zener debe entregar \(V_{\text{th}} > V_Z\), y la corriente inversa por el Zener \(I_Z = I_s - I_L\) debe permanecer positiva (\(I_Z \ge I_{Z,\min}\)).
 
+#### Ejemplos
+
 ![Regulador de voltaje con diodo Zener](/content/figures/circuitos/c19-zener.svg)
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Diodo Zener como regulador y rectificadores»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 6: Una fuente de 12 V desde el tomacorriente
 
@@ -113,9 +135,11 @@ La fórmula exagera un poco el rizado, porque supone que el capacitor se descarg
 | El doble de rizado | Usaste 60 Hz | El puente aprovecha los dos semiciclos: 120. |
 | Se queman diodos de 1 A al encender | El golpe inicial de carga | Usa diodos con más corriente de pico o una resistencia NTC en serie. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Diodo en directa](/content/figures/circuitos/e6-ej1-diodo-directa.svg)
 
@@ -132,7 +156,7 @@ Una fuente de \(10\,\text{V}\) alimenta una resistencia de \(470\,\Omega\) en se
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Regulador Zener sin carga](/content/figures/circuitos/e6-ej2-zener-sin-carga.svg)
 
@@ -149,7 +173,7 @@ En el regulador de la figura (\(V_i = 12\,\text{V}, R_s = 200\,\Omega, V_Z = 5.1
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Regulador Zener con carga](/content/figures/circuitos/e6-ej3-zener-con-carga.svg)
 
@@ -167,7 +191,7 @@ Con \(R_L = 510\,\Omega\) conectada en la figura, halla \(V_o, I_L, I_s\) e \(I_
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Mínima resistencia de carga para regulación](/content/figures/circuitos/e6-ej4-zener-limite.svg)
 
@@ -184,7 +208,7 @@ En el circuito anterior (\(V_i = 12\,\text{V}, R_s = 200\,\Omega, V_Z = 5.1\,\te
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Rectificador de media onda](/content/figures/circuitos/e6-ej5-media-onda.svg)
 
@@ -201,7 +225,7 @@ Una señal senoidal \(v_s(t) = 15\operatorname{sen}(120\pi t)\,\text{V}\) pasa p
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 ![Voltaje de rizado con filtro capacitivo](/content/figures/circuitos/e6-ej6-rizado.svg)
 
@@ -217,7 +241,7 @@ Un rectificador de onda completa (\(f_{\text{rizado}} = 120\,\text{Hz}\)) entreg
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![LED con resistencia limitadora](/content/figures/circuitos/e6-ej7-led.svg)
 
@@ -234,7 +258,7 @@ Un LED azul (\(V_F = 3.2\,\text{V}\)) debe operar a \(15\,\text{mA}\) desde \(5\
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 ![Rectificador con puente de diodos y filtro capacitivo](/content/figures/circuitos/ex19-8.svg)
 
@@ -250,7 +274,7 @@ En un rectificador en puente completo (conducen 2 diodos de \(0.7\,\text{V}\) en
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice si un Zener de \(5.1\,\text{V}\) regula cuando el divisor sin él entrega solo \(4.0\,\text{V}\).
 
 <details>
@@ -260,7 +284,7 @@ No regula: queda en corte (necesita \(V_{\text{th}} > V_Z\)).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero conectó el Zener de 5.1 V con el cátodo a tierra y el ánodo a \(+V_o\), y midió 0.7 V. ¿Dónde está el error?
 
@@ -269,7 +293,16 @@ Un compañero conectó el Zener de 5.1 V con el cátodo a tierra y el ánodo a \
 
 Quedó al revés: en directa se comporta como un diodo común. Para que regule va en **inversa**: el cátodo (la raya) hacia el positivo y el ánodo a tierra.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 
@@ -290,6 +323,8 @@ unidad: mA
 tolerancia: 3%
 pista: \((V-V_{LED})/R\).
 solucion: \((5-2)/220=0{,}0136\ \text{A}=13{,}6\ \text{mA}\).
+paso: \((5-2)/220=0{,}0136\ \text{A}=13{,}6\ \text{mA}\).
+paso: Resultado comprobado: 13.6.
 ```
 
 ```practica
@@ -302,4 +337,6 @@ opciones:
 - 12 V
 pista: Valor típico del Si.
 solucion: En directa, un diodo de Si cae ~0,7 V.
+paso: En directa, un diodo de Si cae ~0,7 V.
+paso: Verifica unidades y consistencia del resultado.
 ```

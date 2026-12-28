@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: @Service() y ng generate service · Básico · 15 min
+### Tema 1: @Service() y ng generate service · Fundamentos · 15 min
 
 #### Explicación
 
@@ -123,7 +123,7 @@ Después de tocar «Agregar pan de bono» dos veces:
 
 **Si no ves eso:** `ng g s` responde que el archivo ya existe → ya lo habías creado: abre el `carrito.ts` que tienes. Los archivos quedaron en otra carpeta → ejecutaste el comando fuera del proyecto; muévete con `cd` a la carpeta que tiene `angular.json` y repite.
 
-### Tema 2: @Injectable({ providedIn: 'root' }) · Básico · 10 min
+### Tema 2: @Injectable({ providedIn: 'root' }) · Fundamentos · 10 min
 
 #### Explicación
 
@@ -241,7 +241,7 @@ Después de tocar «Me gusta la mantecada»:
 
 **Si no ves eso:** la terminal marca que no encuentra `Injectable` o `Service` → el `import` de la primera línea no coincide con el decorador que usas: deben ser el mismo nombre. El texto sale vacío → falta `.join(', ')` o los paréntesis en `favoritos.lista()`.
 
-### Tema 3: Estado privado con asReadonly() · Intermedio · 20 min
+### Tema 3: Estado privado con asReadonly() · Aplicación · 20 min
 
 #### Explicación
 
@@ -400,7 +400,7 @@ El componente no escribe en `cliente`: le pide al servicio con `identificar('Ana
 
 **Si no ves eso:** la terminal dice que `_items` es privado → en la plantilla escribiste `carrito._items()`: afuera se lee `carrito.items()`, sin guion bajo. El botón no hace nada → el objeto del `(click)` necesita `nombre` y `precio`, con esos nombres exactos.
 
-### Tema 4: computed() en el servicio · Básico · 15 min
+### Tema 4: computed() en el servicio · Aplicación · 15 min
 
 #### Explicación
 
@@ -588,7 +588,7 @@ Después de tocar «Agregar pan de bono»:
 
 **Si no ves eso:** el resumen no aparece → falta `Resumen` en `imports` de `app.ts` o `<app-resumen />` en `app.html`. El total sale 0 con productos → el `reduce` necesita el `0` del final, y los productos deben traer `precio`.
 
-### Tema 5: Métodos que cambian el estado · Intermedio · 20 min
+### Tema 5: Métodos que cambian el estado · Aplicación · 20 min
 
 #### Explicación
 
@@ -736,7 +736,7 @@ Después de tocar «Agregar pan de bono» dos veces, «Agregar almojábana» una
 
 **Si no ves eso:** «Quitar pan de bono» no quita nada → el nombre que recibe `quitar()` debe ser idéntico al del producto: `'Pan de bono'`, con la misma mayúscula y los mismos espacios. «Vaciar» no hace nada → el servicio debe tener el método `vaciar()` con `this._items.set([])`.
 
-### Tema 6: Guardar en localStorage con effect() · Intermedio · 20 min
+### Tema 6: Guardar en localStorage con effect() · Aplicación · 20 min
 
 #### Explicación
 
@@ -860,7 +860,7 @@ El carrito sobrevivió. `?? '[]'` significa «si no hay nada guardado, una lista
 
 **Si no ves eso:** en Local Storage no aparece nada → elige en la lista de la izquierda la dirección `http://localhost:4200`. En el ejemplo 2 aparece un número mayor → quedaron productos guardados de antes: toca «Vaciar», recarga y repite.
 
-### Tema 7: El error más común: cambiar el estado desde afuera · Básico · 10 min
+### Tema 7: El error más común: cambiar el estado desde afuera · Aplicación · 10 min
 
 #### Explicación
 

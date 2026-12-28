@@ -10,7 +10,9 @@ Aquí pasas de calcular con números a razonar con **letras**. Es el salto que t
 
 ## Aprende construyendo
 
-### Tema 1: Variables, términos semejantes y propiedad distributiva · Básico · 35 min
+### Tema 1: Variables, términos semejantes y propiedad distributiva · Fundamentos · 35 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 2.6 (PDF 99–103). Estudia los **Ejemplos 2.6.1–2.6.4** (reconocer, sumar, restar y multiplicar polinomios).
 
@@ -32,6 +34,8 @@ Piensa en unidades: 3 resistencias más 5 resistencias son 8 resistencias; pero 
 a(b + c) = ab + ac
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Simplifica \(3(x - 2) - 2(4 - x)\).
 
 1. Distribuye el 3: \(3x - 6\).
@@ -41,7 +45,9 @@ a(b + c) = ab + ac
 
 > **Error común:** distribuir el menos solo al primer término: \(-2(4 - x) = -8 - x\). El signo afecta a **todos** los términos del paréntesis: es \(-8 + 2x\).
 
-**Comprueba.** Simplifica \(2(3a - b) - (a - 4b)\).
+#### Comprueba que funciona
+
+Simplifica \(2(3a - b) - (a - 4b)\).
 
 <details>
 <summary>Ver solución</summary>
@@ -50,7 +56,9 @@ a(b + c) = ab + ac
 
 </details>
 
-### Tema 2: Productos notables · Básico · 40 min
+### Tema 2: Productos notables · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 2.6 (PDF 104–107). Estudia los **Ejemplos 2.6.5–2.6.9** (método PEIU, cuadrados, cubos y diferencia de cuadrados).
 
@@ -72,6 +80,8 @@ El término del medio, \(2ab\), son esos dos rectángulos. Olvidarlo es el error
 (a + b)(a - b) = a^2 - ab + ab - b^2 = \boxed{a^2 - b^2}
 \]
 
+#### Ejemplos
+
 **Ejemplos.**
 
 \[
@@ -82,7 +92,9 @@ En \((2x - 5)^2\): \(a = 2x\), así que \(a^2 = 4x^2\) (el 2 también se eleva) 
 
 > **Error común:** \((x + 3)^2 = x^2 + 9\). Pruébalo con \(x = 1\): \((1 + 3)^2 = 16\), pero \(1 + 9 = 10\). Falta \(2\cdot x\cdot 3 = 6x\).
 
-**Comprueba.** Expande \((3y - 1)^2\) y \((5 + 2t)(5 - 2t)\).
+#### Comprueba que funciona
+
+Expande \((3y - 1)^2\) y \((5 + 2t)(5 - 2t)\).
 
 <details>
 <summary>Ver solución</summary>
@@ -91,7 +103,9 @@ En \((2x - 5)^2\): \(a = 2x\), así que \(a^2 = 4x^2\) (el 2 también se eleva) 
 
 </details>
 
-### Tema 3: Factorización · Intermedio · 50 min
+### Tema 3: Factorización · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 2.7 (PDF 108–113). Estudia los **Ejemplos 2.7.1–2.7.11**; si vas justo de tiempo, al menos 2.7.2 (agrupación), 2.7.8 (cuadrado perfecto) y 2.7.9 (diferencia de cuadrados).
 
@@ -125,9 +139,13 @@ En \((2x - 5)^2\): \(a = 2x\), así que \(a^2 = 4x^2\) (el 2 también se eleva) 
 \frac{x^2 - 9}{x^2 + x - 6} = \frac{(x - 3)(x + 3)}{(x + 3)(x - 2)} = \frac{x - 3}{x - 2} \quad (x \neq -3)
 \]
 
+#### Ejemplos
+
 > **Error común:** cancelar términos sueltos: \(\frac{x^2 + 3}{x^2} = 3\). Solo se cancelan factores que multiplican a **todo** el numerador y a **todo** el denominador.
 
-**Comprueba.** Factoriza \(2x^2 + 7x + 3\).
+#### Comprueba que funciona
+
+Factoriza \(2x^2 + 7x + 3\).
 
 <details>
 <summary>Ver solución</summary>
@@ -136,7 +154,9 @@ En \((2x - 5)^2\): \(a = 2x\), así que \(a^2 = 4x^2\) (el 2 también se eleva) 
 
 </details>
 
-### Tema 4: División de polinomios y división sintética · Intermedio · 40 min
+### Tema 4: División de polinomios y división sintética · Aplicación · 40 min
+
+#### Explicación
 
 **Para qué sirve:** para factorizar polinomios de grado 3 o más y para preparar las fracciones parciales que usarás con la transformada de Laplace.
 
@@ -148,6 +168,8 @@ En \((2x - 5)^2\): \(a = 2x\), así que \(a^2 = 4x^2\) (el 2 también se eleva) 
 2. Baja el primero.
 3. Multiplícalo por \(a\) y súmalo al siguiente. Repite hasta el final.
 4. El último número es el residuo; los anteriores son el cociente.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** Divide \(x^3 + 6x^2 + 11x + 6\) entre \(x + 1\). Aquí \(a = -1\).
 
@@ -165,7 +187,9 @@ El cociente es \(x^2 + 5x + 6 = (x+2)(x+3)\). Por tanto \(x^3 + 6x^2 + 11x + 6 =
 
 > **Error común:** olvidar el 0 de una potencia que falta. En \(x^3 - 8\) los coeficientes son \(1, 0, 0, -8\).
 
-**Comprueba.** Divide \(x^3 - 8\) entre \(x - 2\).
+#### Comprueba que funciona
+
+Divide \(x^3 - 8\) entre \(x - 2\).
 
 <details>
 <summary>Ver solución</summary>
@@ -275,7 +299,7 @@ Este polinomio **no** se factoriza con números reales: no hay dos números con 
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Simplifica \(4(2x + 1) - 3(x - 5)\).
 
 <details>
@@ -286,7 +310,7 @@ Simplifica \(4(2x + 1) - 3(x - 5)\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Expande \((x - 6)^2\).
 
 <details>
@@ -297,7 +321,7 @@ Expande \((x - 6)^2\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Factoriza \(x^2 - x - 12\).
 
 <details>
@@ -308,7 +332,7 @@ Factoriza \(x^2 - x - 12\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Factoriza \(4x^2 - 12x + 9\).
 
 <details>
@@ -319,7 +343,7 @@ Factoriza \(4x^2 - 12x + 9\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Simplifica \(\dfrac{x^2 - 9}{x^2 + x - 6}\) e indica qué valor de \(x\) no se permite.
 
 <details>
@@ -331,7 +355,7 @@ Simplifica \(\dfrac{x^2 - 9}{x^2 + x - 6}\) e indica qué valor de \(x\) no se p
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Factoriza \(x^3 - 8\) usando \(a^3 - b^3 = (a - b)(a^2 + ab + b^2)\), y comprueba expandiendo.
 
 <details>
@@ -362,6 +386,8 @@ unidad:
 tolerancia: 0
 pista: \((a+b)^2=a^2+2ab+b^2\).
 solucion: \(x^2+4x+4\): la constante es 4.
+paso: \(x^2+4x+4\): la constante es 4.
+paso: Resultado comprobado: 4.
 ```
 
 ```practica
@@ -372,4 +398,6 @@ unidad:
 tolerancia: 0
 pista: Dos números que multiplican 6 y suman 5.
 solucion: \(2\times3=6,\ 2+3=5\Rightarrow(x+2)(x+3)\).
+paso: \(2\times3=6,\ 2+3=5\Rightarrow(x+2)(x+3)\).
+paso: Resultado comprobado: 3.
 ```

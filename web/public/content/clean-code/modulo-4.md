@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Excepciones en vez de códigos de error · Básico · 15 min
+### Tema 1: Excepciones en vez de códigos de error · Fundamentos · 15 min
 
 #### Explicación
 
@@ -131,7 +131,7 @@ Si la línea 11 lanza la excepción, la 12 nunca se ejecuta y el programa salta 
 **Si no ves eso:** si en el paso 2 sale la factura, el `main` todavía tiene el `if` del código de error y no llama al método nuevo → copia el ejemplo 2 entero. Si en el paso 3 sale la traza completa, falta el bloque `catch (IllegalArgumentException e)`.
 
 
-### Tema 2: Excepciones propias del dominio · Intermedio · 15 min
+### Tema 2: Excepciones propias del dominio · Aplicación · 15 min
 
 #### Explicación
 
@@ -239,7 +239,7 @@ Otros errores (un `NullPointerException`, por ejemplo) no entran en ese `catch`:
 
 **Si no ves eso:** si el compilador dice que no encuentra `PesoExcedidoException`, falta la clase al principio del archivo → cópiala arriba de `Reparto`. Si el mensaje sale vacío (`null`), el constructor de la excepción no le pasa el texto a `super(...)`.
 
-### Tema 3: No devolver null: Optional · Intermedio · 20 min
+### Tema 3: No devolver null: Optional · Aplicación · 20 min
 
 #### Explicación
 
@@ -371,7 +371,7 @@ El error sale con un mensaje que dice qué faltó, en vez de un `NullPointerExce
 **Si no ves eso:** si sale `cannot find symbol: class Optional`, falta la línea `import java.util.Optional;` arriba del archivo → cópiala del ejemplo. Si en el paso 2 sigue la `NullPointerException`, el método devuelve el `get` del mapa sin envolverlo en `Optional.ofNullable(...)`.
 
 
-### Tema 4: No pasar null: Objects.requireNonNull · Intermedio · 15 min
+### Tema 4: No pasar null: Objects.requireNonNull · Aplicación · 15 min
 
 #### Explicación
 
@@ -492,7 +492,7 @@ Una entrega que existe siempre está completa.
 **Si no ves eso:** si en el paso 2 sigue saliendo `Creada: ...direccion=null`, el constructor compacto no quedó dentro de las llaves del record → copia el record completo. Si sale `cannot find symbol: variable Objects`, falta `import java.util.Objects;`.
 
 
-### Tema 5: try-with-resources · Intermedio · 15 min
+### Tema 5: try-with-resources · Aplicación · 15 min
 
 #### Explicación
 
@@ -615,7 +615,7 @@ Fíjate en el orden: primero «Registro cerrado» y después «Error». Java cie
 **Si no ves eso:** si en el paso 2 no sale `Registro cerrado`, el registro se creó dentro de las llaves del `try` y no dentro de sus paréntesis → debe ser `try (RegistroDeRuta registro = new RegistroDeRuta())`. Si el compilador se queja del `try`, falta `implements AutoCloseable` en la clase.
 
 
-### Tema 6: Mensajes de error útiles · Básico · 10 min
+### Tema 6: Mensajes de error útiles · Aplicación · 10 min
 
 #### Explicación
 
@@ -738,7 +738,7 @@ La traza muestra primero tu mensaje y, después de `Caused by`, el error origina
 **Si no ves eso:** si en el paso 2 sale literalmente `%s` en el mensaje, falta llamar `.formatted(...)` con los datos → agrégalo al final del texto. Si en el paso 3 no aparece `Caused by`, al lanzar la excepción nueva no pasaste `e` como segundo argumento.
 
 
-### Tema 7: El error más común: el catch vacío · Básico · 10 min
+### Tema 7: El error más común: el catch vacío · Aplicación · 10 min
 
 #### Explicación
 

@@ -68,7 +68,7 @@ listo
 
 ## Aprende construyendo
 
-### Tema 1: Cloud Storage: versiones y escrituras sin pisarse · Avanzado · 35 min
+### Tema 1: Cloud Storage: versiones y escrituras sin pisarse · Integración · 35 min
 
 #### Explicación
 

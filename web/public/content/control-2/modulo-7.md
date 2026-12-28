@@ -42,7 +42,9 @@ Para controlar necesitas la posición y la velocidad, pero solo compraste un sen
 
 ### Tema 1: El observador de Luenberger · Integración · 45 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 La realimentación \(u=-K\mathbf{x}\) necesita **todo** el estado, pero normalmente solo se mide la salida \(y\). El **observador** mantiene una copia del modelo y la corrige con la diferencia entre lo medido y lo estimado (la **innovación**):
 
@@ -56,11 +58,22 @@ El **error de estimación** \(\mathbf{e} = \mathbf{x} - \hat{\mathbf{x}}\) evolu
 \boxed{\dot{\mathbf{e}} = (A - LC)\,\mathbf{e}}
 \]
 
+#### Ejemplos
+
 así que si los autovalores de \((A-LC)\) tienen parte real negativa, el error tiende a cero: el estimado alcanza al real.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El observador de Luenberger»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Diseñar L · Integración · 45 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 Ubicar los polos de \((A-LC)\) es el **dual** de ubicar los de \((A-BK)\): mismo método, cambiando \(A\to A^T\) y \(B\to C^T\). Se requiere que el sistema sea **observable**.
 
@@ -69,6 +82,8 @@ Ubicar los polos de \((A-LC)\) es el **dual** de ubicar los de \((A-BK)\): mismo
 > **Error común:** diseñar el observador más lento que el controlador. Entonces el control actúa sobre un estado estimado que aún no ha convergido, y el desempeño se degrada.
 
 #### Ejemplos
+
+**Ejemplos**
 
 ```pasos
 titulo: Diseñar \(L\) para polos del observador en \(-10\) y \(-12\)
@@ -80,9 +95,18 @@ paso: **Igualar.** \(l_1 + 2 = 22 \Rightarrow l_1 = 20\); \(2(20) + l_2 = 120 \R
 paso: **Resultado.** \(L = \begin{pmatrix}20\\ 80\end{pmatrix}\). ✓
 ```
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Diseñar L»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: El principio de separación · Integración · 30 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 Al unir controlador y observador (se usa \(u = -K\hat{\mathbf{x}}\) con el estado **estimado**), el sistema aumentado \([\mathbf{x},\,\mathbf{e}]^T\) resulta triangular por bloques, y sus autovalores son la **unión** de los dos diseños:
 
@@ -92,7 +116,7 @@ Al unir controlador y observador (se usa \(u = -K\hat{\mathbf{x}}\) con el estad
 
 Esto es el **principio de separación**: se diseñan \(K\) y \(L\) **por separado** y al juntarlos cada uno conserva sus polos.
 
-#### Práctica guiada
+**Práctica guiada**
 
 ¿Cambia el diseño de \(K\) si cambias la matriz \(L\) del observador?
 
@@ -101,7 +125,16 @@ Esto es el **principio de separación**: se diseñan \(K\) y \(L\) **por separad
 
 **No.** En sistemas lineales, el error \(\dot{\mathbf{e}} = (A-LC)\mathbf{e}\) no depende de \(K\) ni de \(u\), y los polos totales son la unión de \(\operatorname{eig}(A-BK)\) y \(\operatorname{eig}(A-LC)\): controlador y observador se diseñan por separado.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El principio de separación»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 7: Adivinar la velocidad con un sensor de posición
 
@@ -194,7 +227,7 @@ El lento es el último en alcanzar la posición real. El muy rápido la alcanza 
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 3 · Integración)
+**Ejercicio 1 (Nivel 3 · Integración)**
 Para el mismo \((A,C)\), diseña \(L\) para polos del observador en \(-6\) y \(-8\).
 
 <details>
@@ -216,6 +249,8 @@ unidad:
 tolerancia: 0
 pista: Tantos como el orden del sistema.
 solucion: \(n=2\Rightarrow 2\) autovalores.
+paso: \(n=2\Rightarrow 2\) autovalores.
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -226,4 +261,6 @@ unidad:
 tolerancia: 0
 pista: Los polos del controlador y del observador no se afectan entre sí.
 solucion: Por separado (1).
+paso: Por separado (1).
+paso: Resultado comprobado: 1.
 ```

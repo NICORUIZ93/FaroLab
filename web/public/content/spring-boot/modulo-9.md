@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -133,7 +133,7 @@ En una terminal, `java ServicioZonas.java` lo arranca (desde la carpeta `servici
 
 **Si no ves eso:** si `java ServicioZonas.java` dice `Address already in use`, otro programa usa el puerto 9090 → ciérralo o detén el servicio anterior con Ctrl+C. Si la tarifa responde `401`, te faltó `-u operador:operador123`.
 
-### Tema 2: RestClient · Básico · 20 min
+### Tema 2: RestClient · Fundamentos · 20 min
 
 #### Explicación
 
@@ -404,7 +404,7 @@ El servicio de zonas respondió `404`; `RestClient` lo convierte en la excepció
 
 **Si no ves eso:** si `reparto-api` no arranca y dice `Binding to target co.reparto.api.config.RepartoProperties failed` con `zonasUrl`, falta `zonas-url: http://localhost:9090` dentro de `reparto:` en `application.yml`. Si la tarifa da `500` con Chapinero, el servicio de zonas está apagado.
 
-### Tema 3: Timeouts: connect-timeout y read-timeout · Intermedio · 15 min
+### Tema 3: Timeouts: connect-timeout y read-timeout · Aplicación · 15 min
 
 #### Explicación
 
@@ -537,7 +537,7 @@ A los 2 segundos `reparto-api` deja de esperar: `ResourceAccessException` con la
 
 **Si no ves eso:** si el paso 3 sigue tardando 5 segundos, el bloque `http` quedó fuera de `spring:` (revisa la sangría: dos espacios antes de `http`) o no reiniciaste `reparto-api`.
 
-### Tema 4: Reintentos con @Retryable · Intermedio · 20 min
+### Tema 4: Reintentos con @Retryable · Aplicación · 20 min
 
 #### Explicación
 
@@ -709,7 +709,7 @@ Para Chapinero: el intento original y 3 reintentos (`maxRetries = 3`), y luego `
 
 **Si no ves eso:** si solo aparece un intento, falta `@EnableResilientMethods` en `RepartoApiApplication` o el `import` de `Retryable` es de otro paquete: debe ser `org.springframework.resilience.annotation.Retryable`.
 
-### Tema 5: @Cacheable y @CacheEvict · Intermedio · 20 min
+### Tema 5: @Cacheable y @CacheEvict · Aplicación · 20 min
 
 #### Explicación
 
@@ -993,7 +993,7 @@ Antes de vaciar, una sola petición al servicio; después del `DELETE` (respuest
 
 **Si no ves eso:** si el servicio recibe una petición por cada tarifa, falta `@EnableCaching` (en `CacheConfig`) o `@Cacheable("zonas")` en `ZonaClient.consultar`. Si las pruebas fallan con `No qualifying bean of type 'org.springframework.cache.CacheManager'`, `@EnableCaching` sigue en `RepartoApiApplication`.
 
-### Tema 6: Caché con Redis en Docker · Avanzado · 20 min
+### Tema 6: Caché con Redis en Docker · Integración · 20 min
 
 #### Explicación
 
@@ -1218,7 +1218,7 @@ La terminal del servicio de zonas sigue mostrando una sola petición: después d
 
 **Si no ves eso:** si `docker compose exec` dice `service "redis" is not running`, `reparto-api` está apagada (Spring Boot apaga los contenedores al detenerse) o te falta el servicio `redis` en `compose.yaml`. Si Docker no responde, arráncalo antes de `bootRun`.
 
-### Tema 7: El error más común: el timeout por defecto · Intermedio · 10 min
+### Tema 7: El error más común: el timeout por defecto · Integración · 10 min
 
 #### Explicación
 

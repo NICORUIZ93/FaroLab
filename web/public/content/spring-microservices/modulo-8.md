@@ -164,7 +164,7 @@ Nada dice qué líneas son de la misma petición. Con mil peticiones a la vez, s
 
 **Si no ves eso:** si el `gateway` responde 503, todavía no conoce al servicio: espera 30 segundos. Si responde 429, el límite de peticiones del capítulo 2 está actuando: espera unos segundos.
 
-### Tema 2: Trazas distribuidas con Micrometer Tracing y `traceparent` W3C · Intermedio · 40 min
+### Tema 2: Trazas distribuidas con Micrometer Tracing y `traceparent` W3C · Integración · 40 min
 
 #### Explicación
 
@@ -320,7 +320,7 @@ Las duraciones indican dónde se va el tiempo: cada línea incluye a las que tie
 
 **Si no ves eso:** si `trazas.py` no imprime nada, espera 10 segundos: los spans se envían en grupos. Si dice `Connection refused`, falta el contenedor de Jaeger.
 
-### Tema 3: Métricas RED con Micrometer y Prometheus (`/actuator/prometheus`) · Intermedio · 40 min
+### Tema 3: Métricas RED con Micrometer y Prometheus (`/actuator/prometheus`) · Integración · 40 min
 
 #### Explicación
 
@@ -447,7 +447,7 @@ $ curl -s localhost:9090/api/v1/query --data-urlencode 'query=histogram_quantile
 
 **Si no ves eso:** si `up` vale 0, Prometheus no llega a tu equipo: revisa `extra_hosts` y que el cortafuegos permita Docker. Si la ruta responde 401, falta el `permitAll`.
 
-### Tema 4: Métricas de negocio con `MeterRegistry` y cardinalidad acotada · Intermedio · 30 min
+### Tema 4: Métricas de negocio con `MeterRegistry` y cardinalidad acotada · Integración · 30 min
 
 #### Explicación
 
@@ -530,7 +530,7 @@ Micrometer cambia los puntos por guiones bajos y agrega `_total`. «Transversal�
 
 **Si no ves eso:** si no aparece la métrica, todavía no se creó ningún pedido desde que arrancó, o `PedidosMetricas` no está dentro de `co.reparto.pedidos`.
 
-### Tema 5: Logs JSON estructurados (ECS) y alertas basadas en SLO · Avanzado · 40 min
+### Tema 5: Logs JSON estructurados (ECS) y alertas basadas en SLO · Integración · 40 min
 
 #### Explicación
 
@@ -672,7 +672,7 @@ Arranca de nuevo `conductores-service`: la consulta vuelve a traer `Carlos Ruiz`
 
 **Si no ves eso:** si la alerta no existe, Prometheus no cargó la regla: mira `docker compose logs prometheus`. Si no llega a `FIRING`, el tráfico paró antes de los 30 segundos. Si consultar responde 500, el `fallbackMethod` de `nombre` debe estar en `@CircuitBreaker`.
 
-### Tema 6: El error más común: `RestClient.create()` y tags sin límite en métricas · Intermedio · 30 min
+### Tema 6: El error más común: `RestClient.create()` y tags sin límite en métricas · Integración · 30 min
 
 #### Explicación
 

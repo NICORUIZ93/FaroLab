@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Qué trae tu imagen: escaneo y prioridades · Avanzado · 50 min
+### Tema 1: Qué trae tu imagen: escaneo y prioridades · Integración · 50 min
 
 #### Explicación
 
@@ -148,7 +148,7 @@ La misma versión de Python, con un sistema debajo muy distinto. Alpine trae men
 
 **Si no ves eso:** si Trivy dice que no puede descargar la base, revisa tu conexión o el proxy de tu empresa. Si el total sale 0 con la imagen `mala`, mira el archivo `.json`: probablemente el escaneo se cortó.
 
-### Tema 2: El secreto que creías borrado · Avanzado · 40 min
+### Tema 2: El secreto que creías borrado · Integración · 40 min
 
 #### Explicación
 

@@ -27,6 +27,8 @@ respuesta: 0,25
 unidad: A
 pista: El prefijo mili (m) vale \(10^{-3}\).
 solucion: \(250 \times 10^{-3} = 0{,}25\ \text{A}\).
+paso: \(250 \times 10^{-3} = 0{,}25\ \text{A}\).
+paso: Resultado comprobado: 0,25.
 ```
 
 ```practica
@@ -36,6 +38,8 @@ respuesta: 4700
 unidad: Ω
 pista: kilo (k) vale \(10^{3}\).
 solucion: \(4{,}7 \times 10^{3} = 4700\ \Omega\).
+paso: \(4{,}7 \times 10^{3} = 4700\ \Omega\).
+paso: Resultado comprobado: 4700.
 ```
 
 ```practica
@@ -44,6 +48,8 @@ pregunta: Si \(q(t) = 3t^2\), ¿cuánto vale \(\frac{dq}{dt}\) en \(t = 2\)?
 respuesta: 12
 pista: La derivada de \(t^2\) es \(2t\).
 solucion: \(\frac{dq}{dt} = 6t\), y en \(t = 2\) vale \(12\).
+paso: \(\frac{dq}{dt} = 6t\), y en \(t = 2\) vale \(12\).
+paso: Resultado comprobado: 12.
 ```
 
 ```practica
@@ -52,6 +58,8 @@ pregunta: ¿Cuánto vale \(\int_0^{3} 2\,dt\)?
 respuesta: 6
 pista: Es el área de un rectángulo de altura 2 y base 3.
 solucion: \(2 \cdot (3 - 0) = 6\).
+paso: \(2 \cdot (3 - 0) = 6\).
+paso: Resultado comprobado: 6.
 ```
 
 **Sigues con:** [Módulo 1: Leyes básicas: Ohm, Kirchhoff, divisores y reducción de redes](/curso/circuitos-i/1).
@@ -64,7 +72,9 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 ## Aprende construyendo
 
-### Tema 1: Sistemas de unidades y prefijos · Básico · 20 min
+### Tema 1: Sistemas de unidades y prefijos · Fundamentos · 20 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 1.2 (PDF 27). Mira la tabla de las seis unidades básicas del SI y la de prefijos.
 
@@ -86,6 +96,8 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 > **Error común:** confundir m (mili, \(10^{-3}\)) con M (mega, \(10^{6}\)). Entre los dos hay un factor de mil millones.
 
+#### Ejemplos
+
 ```practica
 id: prefijo-1
 pregunta: Un sensor entrega \(0{,}000\,035\ \text{A}\). ¿Cuántos microamperios son?
@@ -93,9 +105,20 @@ respuesta: 35
 unidad: µA
 pista: Un microamperio es \(10^{-6}\ \text{A}\): divide entre \(10^{-6}\).
 solucion: \(0{,}000\,035 / 10^{-6} = 35\ \mu\text{A}\).
+paso: \(0{,}000\,035 / 10^{-6} = 35\ \mu\text{A}\).
+paso: Resultado comprobado: 35.
 ```
 
-### Tema 2: Carga y corriente · Básico · 30 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Sistemas de unidades y prefijos»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Carga y corriente · Fundamentos · 30 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 1.3 (PDF 27–30). Estudia los **Ejemplos 1.1 a 1.3** (PDF 29–30): carga de un número de electrones, corriente a partir de la carga y carga a partir de la corriente.
 
@@ -115,6 +138,8 @@ Un amperio es un culombio por segundo. Por convención, la flecha de corriente i
 
 > **Error común:** pensar que una corriente negativa es un error. Solo significa que la carga fluye al revés de la flecha que dibujaste.
 
+#### Ejemplos
+
 ```practica
 id: carga-1
 pregunta: Por un cable pasa una corriente constante de \(2\ \text{A}\) durante \(5\ \text{s}\). ¿Cuánta carga pasó?
@@ -122,6 +147,8 @@ respuesta: 10
 unidad: C
 pista: Con corriente constante, la integral es simplemente corriente por tiempo.
 solucion: \(q = i \cdot t = 2 \cdot 5 = 10\ \text{C}\).
+paso: \(q = i \cdot t = 2 \cdot 5 = 10\ \text{C}\).
+paso: Resultado comprobado: 10.
 ```
 
 ```practica
@@ -131,9 +158,20 @@ respuesta: 8
 unidad: A
 pista: Deriva: \(i = \frac{dq}{dt}\).
 solucion: \(i = 10t - 2\), y en \(t = 1\) vale \(8\ \text{A}\).
+paso: \(i = 10t - 2\), y en \(t = 1\) vale \(8\ \text{A}\).
+paso: Resultado comprobado: 8.
 ```
 
-### Tema 3: Tensión · Básico · 20 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Carga y corriente»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Tensión · Fundamentos · 20 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 1.4 (PDF 30–31).
 
@@ -149,6 +187,8 @@ La tensión siempre se mide **entre dos puntos**, nunca en uno solo. La corrient
 
 > **Error común:** decir «la tensión de un punto». Cuando se habla así, se sobreentiende un punto de referencia (tierra o masa), que en los esquemas se dibuja con el símbolo de tierra.
 
+#### Ejemplos
+
 ```practica
 id: tension-1
 pregunta: Mover \(3\ \text{C}\) de b hasta a requiere \(36\ \text{J}\). ¿Cuánto vale \(v_{ab}\)?
@@ -156,9 +196,20 @@ respuesta: 12
 unidad: V
 pista: Tensión es energía entre carga.
 solucion: \(v_{ab} = 36 / 3 = 12\ \text{V}\).
+paso: \(v_{ab} = 36 / 3 = 12\ \text{V}\).
+paso: Resultado comprobado: 12.
 ```
 
-### Tema 4: Potencia, energía y la convención pasiva de signos · Básico · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Tensión»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 4: Potencia, energía y la convención pasiva de signos · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 1.5 (PDF 31–33). Estudia los **Ejemplos 1.4 a 1.6** (PDF 33): potencia en un elemento y energía consumida. La regla de signos está en la figura 1.8 del libro.
 
@@ -184,6 +235,8 @@ p = \frac{dw}{dt} = \frac{dw}{dq}\cdot\frac{dq}{dt} = \boxed{v\,i} \qquad 1\ \te
 
 > **Error común:** decir que «una fuente siempre entrega potencia». Una batería que se está cargando absorbe potencia: la corriente le entra por el +.
 
+#### Ejemplos
+
 ```practica
 id: potencia-1
 pregunta: A un elemento le entra una corriente de \(3\ \text{A}\) por el terminal positivo y su tensión es \(5\ \text{V}\). ¿Qué potencia absorbe?
@@ -191,6 +244,8 @@ respuesta: 15
 unidad: W
 pista: La corriente entra por el +: usa \(p = +vi\).
 solucion: \(p = 5 \cdot 3 = 15\ \text{W}\) (absorbe).
+paso: \(p = 5 \cdot 3 = 15\ \text{W}\) (absorbe).
+paso: Resultado comprobado: 15.
 ```
 
 ```practica
@@ -200,6 +255,8 @@ respuesta: -20
 unidad: W
 pista: Entrar por el − cambia el signo: \(p = -vi\).
 solucion: \(p = -10 \cdot 2 = -20\ \text{W}\): en realidad **entrega** 20 W.
+paso: \(p = -10 \cdot 2 = -20\ \text{W}\): en realidad **entrega** 20 W.
+paso: Resultado comprobado: -20.
 ```
 
 ```practica
@@ -209,6 +266,8 @@ respuesta: 0,3
 unidad: kWh
 pista: Energía = potencia × tiempo; pasa los W a kW.
 solucion: \(0{,}06\ \text{kW} \cdot 5\ \text{h} = 0{,}3\ \text{kWh}\).
+paso: \(0{,}06\ \text{kW} \cdot 5\ \text{h} = 0{,}3\ \text{kWh}\).
+paso: Resultado comprobado: 0,3.
 ```
 
 ```practica
@@ -220,9 +279,20 @@ opciones:
 - No intercambia potencia
 pista: La suma de todas las potencias absorbidas es cero: \(-40 + 15 + 20 + p_3 = 0\).
 solucion: \(p_3 = 5\ \text{W}\) positivo: el tercer elemento **absorbe** 5 W.
+paso: \(p_3 = 5\ \text{W}\) positivo: el tercer elemento **absorbe** 5 W.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
-### Tema 5: Elementos de circuito y fuentes · Básico · 30 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Potencia, energía y la convención pasiva de signos»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 5: Elementos de circuito y fuentes · Fundamentos · 30 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 1.6 (PDF 34–35). Estudia el **Ejemplo 1.7** (PDF 36), que calcula potencias en un circuito con fuente dependiente.
 
@@ -245,6 +315,8 @@ solucion: \(p_3 = 5\ \text{W}\) positivo: el tercer elemento **absorbe** 5 W.
 
 > **Error común:** «apagar» una fuente dependiente cuando se aplica superposición o se busca el Thévenin. Las dependientes **nunca** se apagan: siguen la variable que las controla (lo verás en el capítulo 3).
 
+#### Ejemplos
+
 ```practica
 id: dependiente-1
 pregunta: Una fuente de corriente controlada por corriente vale \(\beta\,i_x\) con \(\beta = 50\). Si \(i_x = 20\ \mu\text{A}\), ¿cuánta corriente entrega?
@@ -252,7 +324,16 @@ respuesta: 1
 unidad: mA
 pista: Multiplica \(50 \cdot 20 \times 10^{-6}\ \text{A}\).
 solucion: \(50 \cdot 20\ \mu\text{A} = 1000\ \mu\text{A} = 1\ \text{mA}\). Así se modela la ganancia de corriente de un transistor.
+paso: \(50 \cdot 20\ \mu\text{A} = 1000\ \mu\text{A} = 1\ \text{mA}\). Así se modela la ganancia de corriente de un transistor.
+paso: Resultado comprobado: 1.
 ```
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Elementos de circuito y fuentes»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 0: La conservación de la energía y tu factura de luz
 

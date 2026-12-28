@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: El procesador al máximo · Intermedio · 30 min
+### Tema 1: El procesador al máximo · Aplicación · 30 min
 
 #### Explicación
 
@@ -296,7 +296,7 @@ El doble de procesador dio el doble. No repetir el cálculo dio **más de cien v
 
 **Si no ves eso:** si tu computador solo tiene un procesador libre, `CPUS=2` no mejorará. Guardar un resultado solo sirve si puede repetirse; si cambia, hay que decidir cada cuánto se renueva.
 
-### Tema 2: Encontrar el código culpable · Avanzado · 25 min
+### Tema 2: Encontrar el código culpable · Integración · 25 min
 
 #### Explicación
 
@@ -348,7 +348,7 @@ El 97 % de las muestras cayó en `esPrimo`. Ahí se optimiza; tocar cualquier ot
 
 **Si no ves eso:** `No events found` significa que grabaste sin carga o que aún no había terminado. Repite con la prueba de 30 segundos en marcha.
 
-### Tema 3: La memoria que no se libera · Avanzado · 30 min
+### Tema 3: La memoria que no se libera · Integración · 30 min
 
 #### Explicación
 
@@ -420,7 +420,7 @@ Con `fuga` la aplicación termina con `Exited (3)` y con `limitado` aguanta dece
 
 **Si no ves eso:** si la aplicación no muere, revisa que el comando lleve `-Xmx128m`. Para volver a encenderla: `docker compose up -d --wait app`.
 
-### Tema 4: Un servicio externo lento · Avanzado · 25 min
+### Tema 4: Un servicio externo lento · Integración · 25 min
 
 #### Explicación
 

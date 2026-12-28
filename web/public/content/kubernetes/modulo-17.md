@@ -10,7 +10,7 @@ Necesitas un clúster local con metrics-server y `kubectl` (capítulos 0 y 14). 
 
 ## Aprende construyendo
 
-### Tema 1: Registros y eventos · Intermedio · 40 min
+### Tema 1: Registros y eventos · Aplicación · 40 min
 
 #### Explicación
 

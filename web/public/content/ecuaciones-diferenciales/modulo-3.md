@@ -18,7 +18,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Qué es una ecuación lineal de primer orden · Básico · 20 min
+### Tema 1: Qué es una ecuación lineal de primer orden · Fundamentos · 20 min
 
 #### Explicación
 
@@ -49,7 +49,7 @@ paso: **Identificar.** \(P(x) = \dfrac{1}{x}\) y \(f(x) = x\): es lineal.
 
 Para cada ecuación, intenta escribirla como \(y' + P(x)y = f(x)\). Si lo logras sin que aparezca \(y^2\), \(y\,y'\) u otra potencia de \(y\), es lineal; identifica \(P(x)\) y \(f(x)\).
 
-### Tema 2: El factor integrante y por qué funciona · Intermedio · 30 min
+### Tema 2: El factor integrante y por qué funciona · Aplicación · 30 min
 
 #### Explicación
 
@@ -85,7 +85,7 @@ paso: Para \(y' + \tfrac{1}{x}y = x\): \(\mu = e^{\int \frac{1}{x}dx} = e^{\ln x
 
 Calcula \(\mu\) para \(y' + y = x\) (debe dar \(e^{x}\)) y para \(y' + \tfrac{1}{x}y = x\) (debe dar \(x\), porque \(\int \tfrac{1}{x}dx = \ln x\) y \(e^{\ln x}=x\)).
 
-### Tema 3: Resolver paso a paso · Intermedio · 40 min
+### Tema 3: Resolver paso a paso · Aplicación · 40 min
 
 #### Explicación
 
@@ -121,7 +121,7 @@ paso: **Comprobar.** \(y' = \dfrac{2x}{3} - \dfrac{C}{x^{2}}\); entonces \(y' + 
 
 Resuelve \(y' + 2y = e^{-x}\). Debes obtener \(\mu = e^{2x}\), luego \(e^{2x}y = e^{x} + C\) y finalmente \(y = e^{-x} + C\,e^{-2x}\).
 
-### Tema 4: Problemas con valor inicial · Intermedio · 35 min
+### Tema 4: Problemas con valor inicial · Aplicación · 35 min
 
 #### Explicación
 
@@ -142,7 +142,7 @@ paso: **Comprobar la condición.** \(y(0) = 0 - 1 + 3\cdot 1 = 2\). ✓
 
 Con la solución general \(y = e^{-x} + C e^{-2x}\) de la ecuación \(y' + 2y = e^{-x}\), halla \(C\) si \(y(0) = 0\). (Respuesta: \(0 = 1 + C \Rightarrow C = -1\), así que \(y = e^{-x} - e^{-2x}\).)
 
-### Tema 5: Aplicación real — circuito RL y reconocer el método · Intermedio · 25 min
+### Tema 5: Aplicación real — circuito RL y reconocer el método · Aplicación · 25 min
 
 #### Explicación
 
@@ -174,7 +174,7 @@ paso: **Interpretar.** Cuando \(t\) crece, \(e^{-2t}\to 0\) y la corriente tiend
 
 Para el mismo circuito con \(i(0) = 10\,\text{A}\): la solución general es \(i = 6 + C e^{-2t}\); con la condición, \(10 = 6 + C \Rightarrow C = 4\), así \(i(t) = 6 + 4e^{-2t}\). Nota que también tiende a \(6\,\text{A}\).
 
-### Tema 6: Ecuaciones homogéneas por sustitución · Avanzado · 35 min
+### Tema 6: Ecuaciones homogéneas por sustitución · Integración · 35 min
 
 #### Explicación
 
@@ -208,7 +208,7 @@ Resuelve \(y' = 2y/x\).
 
 </details>
 
-### Tema 7: La ecuación de Bernoulli · Avanzado · 35 min
+### Tema 7: La ecuación de Bernoulli · Integración · 35 min
 
 #### Explicación
 

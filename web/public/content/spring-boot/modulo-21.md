@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -148,7 +148,7 @@ En los dos proyectos se borra `application.properties` y se usa `application.yml
 
 **Si no ves eso:** el paquete de `reparto-auth` sale como `co.reparto.api` → copiaste el `curl` de la API; usa el del Ejemplo 1, con `packageName=co.reparto.auth`. Los dos proyectos quedaron en la misma carpeta y uno pisó al otro → descomprime cada `.zip` en su propia carpeta.
 
-### Tema 2: OAuth2 y OpenID Connect · Básico · 15 min
+### Tema 2: OAuth2 y OpenID Connect · Fundamentos · 15 min
 
 #### Explicación
 
@@ -253,7 +253,7 @@ Una llave RSA con su identificador `kid`. Spring Authorization Server la genera 
 
 **Si no ves eso:** arranca en el `8080` → no borraste `application.properties` o `port: 9000` no quedó con dos espacios debajo de `server:`. `python3` no existe → quita `| python3 -m json.tool` y lee el JSON en una sola línea.
 
-### Tema 3: Spring Authorization Server · Intermedio · 20 min
+### Tema 3: Spring Authorization Server · Aplicación · 20 min
 
 #### Explicación
 
@@ -325,7 +325,7 @@ El servidor no dice si falló el id o el secreto: solo `invalid_client` con esta
 
 **Si no ves eso:** responde `invalid_client` con la clave correcta → en el YAML el secreto no lleva `{noop}` delante, o el `client-id` no es `app-reparto`. Responde `invalid_scope` → pediste un scope que no está en la lista del cliente; cópialo igual (`pedidos.leer`).
 
-### Tema 4: La API como resource server (OAuth2 Resource Server) · Intermedio · 20 min
+### Tema 4: La API como resource server (OAuth2 Resource Server) · Aplicación · 20 min
 
 #### Explicación
 
@@ -425,7 +425,7 @@ Otra vez 401, pero ahora con `error="invalid_token"` y la razón: el texto no es
 
 **Si no ves eso:** la API no arranca porque no puede leer el `issuer-uri` → arranca primero `reparto-auth` en el 9000. Con token sigue el `401` → el token venció (dura 5 minutos); pide otro.
 
-### Tema 5: @PreAuthorize y seguridad por método · Intermedio · 20 min
+### Tema 5: @PreAuthorize y seguridad por método · Aplicación · 20 min
 
 #### Explicación
 
@@ -532,7 +532,7 @@ El mismo cliente pidió los dos scopes y el `POST` respondió **201 Created**.
 
 **Si no ves eso:** el `POST` responde `201` con el token de solo lectura → falta `@EnableMethodSecurity` o la clase no tiene `@Configuration`. Con los dos scopes sigue `403` → escribiste la autoridad sin el prefijo; debe ser `SCOPE_pedidos.escribir`.
 
-### Tema 6: Secretos fuera del código (variables de entorno) · Intermedio · 15 min
+### Tema 6: Secretos fuera del código (variables de entorno) · Aplicación · 15 min
 
 #### Explicación
 
@@ -654,7 +654,7 @@ Ahora el olvido se nota al instante y con un mensaje claro, en vez de dejar abie
 
 **Si no ves eso:** el secreto nuevo da `invalid_client` → definiste la variable solo en la terminal de `curl` y no en la de `bootRun` (o al revés); defínela en las dos. En Windows `export` no existe → usa `$env:REPARTO_CLIENT_SECRET="..."` en PowerShell.
 
-### Tema 7: El error más común: el issuer-uri no coincide · Intermedio · 15 min
+### Tema 7: El error más común: el issuer-uri no coincide · Aplicación · 15 min
 
 #### Explicación
 

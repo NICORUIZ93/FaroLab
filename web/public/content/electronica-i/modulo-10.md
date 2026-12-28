@@ -18,7 +18,9 @@ Cambia una resistencia del amplificador por un capacitor y el circuito empieza a
 
 ### Tema 1: Integrador, derivador y controlador PI con op-amps · Integración · 40 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Necesitas implementar un controlador analógico Proporcional-Integral (PI) real antes de ver la teoría de Ogata. ¿Cómo lo construyes con un op-amp?
 
 Si en el amplificador inversor del [Módulo 1](/curso/electronica-i/1) reemplazamos \(R_f\) por un capacitor \(C\), la corriente \(i_1 = \frac{v_i}{R_1}\) que entra al nodo virtual \(v_- = 0\) pasa íntegra al capacitor: \(i_C = C\frac{d(0 - v_o)}{dt} = -C\frac{dv_o}{dt}\). Integrando:
@@ -33,9 +35,20 @@ Si ponemos \(R_f\) y \(C_f\) en **serie** en la realimentación (ver figura) con
 u(t) = -\left[\frac{R_f}{R_1}\,e(t) + \frac{1}{R_1 C_f}\int_0^t e(\tau)\,d\tau\right]
 \]
 
+#### Ejemplos
+
 ![Controlador analógico PI con amplificador operacional](/content/figures/circuitos/c23-opamp-pi.svg)
 
-### Tema 2: El temporizador 555 · Intermedio · 45 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Integrador, derivador y controlador PI con op-amps»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: El temporizador 555 · Integración · 45 min
+
+#### Explicación
 
 **Para qué sirve:** genera retardos y ondas cuadradas sin programar nada.
 
@@ -53,6 +66,8 @@ T = 1{,}1\,R\,C
 f = \frac{1{,}44}{(R_1 + 2R_2)\,C},\quad D = \frac{R_1 + R_2}{R_1 + 2R_2}
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(R_1 = R_2 = 10\) kΩ, \(C = 10\ \mu\)F.
 
 1. \(f = 1{,}44/(30000\cdot 10^{-5}) = 4{,}8\) Hz.
@@ -62,7 +77,9 @@ f = \frac{1{,}44}{(R_1 + 2R_2)\,C},\quad D = \frac{R_1 + R_2}{R_1 + 2R_2}
 
 > **Error común:** dejar la pata 4 (reset) al aire. Va a la fuente.
 
-**Comprueba.** ¿Cuánto dura el pulso con \(R = 100\) kΩ y \(C = 100\ \mu\)F?
+#### Comprueba que funciona
+
+¿Cuánto dura el pulso con \(R = 100\) kΩ y \(C = 100\ \mu\)F?
 
 <details>
 <summary>Ver solución</summary>
@@ -71,7 +88,9 @@ f = \frac{1{,}44}{(R_1 + 2R_2)\,C},\quad D = \frac{R_1 + R_2}{R_1 + 2R_2}
 
 </details>
 
-### Tema 3: Osciladores senoidales · Avanzado · 40 min
+### Tema 3: Osciladores senoidales · Integración · 40 min
+
+#### Explicación
 
 **Para qué sirve:** generan la señal de reloj o de prueba sin ninguna entrada.
 
@@ -85,13 +104,17 @@ f_0 = \frac{1}{2\pi RC},\quad \text{ganancia del amplificador} = 3
 
 **Por qué 3.** La red RC entrega exactamente un tercio a \(f_0\), sin desfase. Se arranca con ganancia algo mayor que 3 y se limita con diodos o un termistor.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(R = 10\) kΩ y \(C = 10\) nF: \(f_0 = 1592\) Hz. Para ganancia 3 en un no inversor, \(R_f = 2R_g\): 20 kΩ y 10 kΩ.
 
 **Cristal de cuarzo.** Cuando se necesita precisión, como en el reloj de un microcontrolador, el cuarzo reemplaza a la red RC.
 
 > **Error común:** ganancia exactamente menor que 3. La oscilación muere.
 
-**Comprueba.** ¿Qué pasa con ganancia 5 sin limitador?
+#### Comprueba que funciona
+
+¿Qué pasa con ganancia 5 sin limitador?
 
 <details>
 <summary>Ver solución</summary>
@@ -100,7 +123,9 @@ La amplitud crece hasta recortarse contra las fuentes y la onda deja de ser seno
 
 </details>
 
-### Tema 4: Del mundo analógico al digital: ADC y DAC · Avanzado · 45 min
+### Tema 4: Del mundo analógico al digital: ADC y DAC · Integración · 45 min
+
+#### Explicación
 
 **Para qué sirve:** un microcontrolador solo entiende números. El ADC convierte voltaje en número y el DAC hace lo contrario.
 
@@ -109,6 +134,8 @@ La amplitud crece hasta recortarse contra las fuentes y la onda deja de ser seno
 \[
 \Delta = \frac{V_{ref}}{2^N}
 \]
+
+#### Ejemplos
 
 **Ejemplo resuelto.** ADC de 10 bits con 5 V.
 
@@ -122,7 +149,9 @@ La amplitud crece hasta recortarse contra las fuentes y la onda deja de ser seno
 
 > **Error común:** creer que más bits arreglan una referencia inestable. El error de \(V_{ref}\) pasa entero al resultado.
 
-**Comprueba.** ¿Cuál es el escalón de un ADC de 12 bits a 3,3 V?
+#### Comprueba que funciona
+
+¿Cuál es el escalón de un ADC de 12 bits a 3,3 V?
 
 <details>
 <summary>Ver solución</summary>
@@ -131,7 +160,9 @@ La amplitud crece hasta recortarse contra las fuentes y la onda deja de ser seno
 
 </details>
 
-### Tema 5: El op-amp real: offset, slew rate y CMRR · Avanzado · 40 min
+### Tema 5: El op-amp real: offset, slew rate y CMRR · Integración · 40 min
+
+#### Explicación
 
 **Para qué sirve:** explica por qué el circuito armado no hace exactamente lo que dice el modelo ideal.
 
@@ -144,6 +175,8 @@ La amplitud crece hasta recortarse contra las fuentes y la onda deja de ser seno
 
 **Fórmulas.** Sin distorsión hace falta \(SR \ge 2\pi f V_p\). El ancho de banda es \(GBW/G\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** SR de 0,5 V/µs, GBW de 1 MHz, ganancia 100.
 
 1. Ancho de banda: \(10\) kHz.
@@ -154,7 +187,9 @@ La amplitud crece hasta recortarse contra las fuentes y la onda deja de ser seno
 
 > **Error común:** revisar solo el ancho de banda. Con señales grandes manda el slew rate.
 
-**Comprueba.** ¿Qué SR pide una senoide de 5 V de pico a 100 kHz?
+#### Comprueba que funciona
+
+¿Qué SR pide una senoide de 5 V de pico a 100 kHz?
 
 <details>
 <summary>Ver solución</summary>
@@ -239,9 +274,11 @@ Es un trato: aceptas que la temperatura suba y baje un poco, a cambio de que el 
 | Los umbrales salen iguales | \(R_2\) muy grande | La separación es \(5\frac{R_1}{R_1+R_2}\). |
 | Un integrador se va a la fuente sin señal | Integra el pequeño error propio del op-amp | Pon una resistencia grande en paralelo con el capacitor. |
 
-### Tema 6: Ejercicios propuestos · Aplicación · 60 min
+### Tema 6: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Integrador ante entrada constante](/content/figures/circuitos/electronica-i-m10-fig2-231.svg)
 
@@ -257,7 +294,7 @@ Un integrador ideal con \(R_1 = 10\,\text{k}\Omega\) y \(C = 10\,\mu\text{F}\) p
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Ganancias Kp y Ki del controlador PI](/content/figures/circuitos/electronica-i-m10-fig3-231.svg)
 
@@ -272,7 +309,7 @@ En la figura, \(R_1 = 10\,\text{k}\Omega, R_f = 50\,\text{k}\Omega, C_f = 20\,\m
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Comparador con histéresis (Schmitt Trigger)](/content/figures/circuitos/electronica-i-m10-fig4-231.svg)
 
@@ -287,7 +324,7 @@ Un comparador sin realimentación negativa satura en \(\pm 12\,\text{V}\). Con r
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Filtro activo pasa-bajas](/content/figures/circuitos/electronica-i-m10-fig5-231.svg)
 
@@ -302,7 +339,7 @@ Un inversor con \(R_1 = 10\,\text{k}\Omega\) y paralelo \(R_f = 100\,\text{k}\Om
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Examen)
+**Ejercicio 5 (Nivel 3 · Examen)**
 
 ![Fuente regulada Zener + Op-Amp + BJT](/content/figures/circuitos/electronica-i-m10-fig6-231.svg)
 
@@ -317,7 +354,7 @@ Un op-amp no inversor tiene referencia Zener \(V_Z = 5.0\,\text{V}\) en \(v_+\),
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Examen)
+**Ejercicio 6 (Nivel 3 · Examen)**
 
 ![Derivador ideal](/content/figures/circuitos/electronica-i-m10-fig7-231.svg)
 
@@ -332,7 +369,7 @@ Si ponemos \(C\) en la entrada y \(R_f\) en la realimentación, deduce la ecuaci
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice qué función cumple el capacitor \(C_f\) en serie con \(R_f\) en la realimentación.
 
 <details>
@@ -342,7 +379,7 @@ Integra el error acumulado en el tiempo.
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero construyó un integrador sin resistencia en paralelo con el capacitor, y la salida se fue sola hasta la fuente. ¿Dónde está el error?
 
@@ -351,7 +388,16 @@ Un compañero construyó un integrador sin resistencia en paralelo con el capaci
 
 El *offset* del amplificador es una pequeña tensión continua, y el integrador la acumula sin fin. Con 1 mV, 10 kΩ y 100 nF, sube \(\frac{0.001}{10^4\cdot10^{-7}} = 1\) V cada segundo. Una resistencia grande en paralelo con el capacitor limita la ganancia en continua.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 Integrador: \(v_o = -\frac{1}{RC}\int v_i\,dt\); Controlador PI: \(K_p = R_f/R_1,\; K_i = 1/(R_1 C_f)\).
@@ -369,6 +415,8 @@ unidad: Hz
 tolerancia: 2%
 pista: \(f_c=1/(2\pi RC)\).
 solucion: \(1/(2\pi\cdot1000\cdot10^{-6})\approx159\ \text{Hz}\).
+paso: \(1/(2\pi\cdot1000\cdot10^{-6})\approx159\ \text{Hz}\).
+paso: Resultado comprobado: 159.
 ```
 
 ```practica
@@ -381,4 +429,6 @@ opciones:
 - un inductor en la entrada
 pista: Integrar ↔ capacitor.
 solucion: El integrador usa R en la entrada y C en la realimentación.
+paso: El integrador usa R en la entrada y C en la realimentación.
+paso: Verifica unidades y consistencia del resultado.
 ```

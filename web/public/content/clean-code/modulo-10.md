@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -65,7 +65,7 @@ Desde Java 22, `java Main.java` también compila los otros archivos `.java` que 
 **Si no ves eso:** si en el paso 1 sale `cannot find symbol` con `PedidoRepositoryEnMemoria`, quedó la versión rota del tema 6 → vuelve al código del tema 4, ejemplo 1. Si en el paso 2 Java no encuentra `Main.java`, la guardaste dentro de `co/...` → muévela a la carpeta `dominio`.
 
 
-### Tema 2: Entidades: Pedido y su identidad PedidoId · Básico · 15 min
+### Tema 2: Entidades: Pedido y su identidad PedidoId · Fundamentos · 15 min
 
 #### Explicación
 
@@ -224,7 +224,7 @@ Id: 7c9e6679-7425-40de-944b-e07fc1f90ae7
 
 **Si no ves eso:** si sale `package co.reparto.pedidos.domain does not exist`, los archivos no están en `co/reparto/pedidos/domain/` o ejecutaste desde otra carpeta → ejecuta desde `dominio`. Si `¿Son el mismo pedido?` sale `true`, el `equals` de `Pedido` compara cliente y peso en vez del id.
 
-### Tema 3: Objetos de valor: Dinero · Básico · 15 min
+### Tema 3: Objetos de valor: Dinero · Fundamentos · 15 min
 
 #### Explicación
 
@@ -386,7 +386,7 @@ La regla de la tarifa quedó en un solo lugar, con nombres: `TARIFA_BASE` y `POR
 
 **Si no ves eso:** si sale `$9,000` con coma o `COP`, el formato no usa `Locale.of("es", "CO")` → copia esa línea de `Dinero.java`. Si `Pedido.java` no compila con `cannot find symbol: class Dinero`, `Dinero.java` no tiene la línea `package co.reparto.pedidos.domain;`.
 
-### Tema 4: Objeto de valor: Direccion · Básico · 10 min
+### Tema 4: Objeto de valor: Direccion · Fundamentos · 10 min
 
 #### Explicación
 
@@ -556,7 +556,7 @@ Ana Gómez recibe en Calle 80 # 15-20, Bogotá y paga $9.000
 **Si no ves eso:** si la segunda línea sale `false`, falta `calle = calle.strip();` en el constructor compacto → sin ella, los espacios de sobra hacen distintas las dos direcciones. Si en el paso 2 sale `Direccion[calle=..., ciudad=...]`, a `Direccion` le falta su `toString`.
 
 
-### Tema 5: Invariantes en el constructor · Intermedio · 15 min
+### Tema 5: Invariantes en el constructor · Aplicación · 15 min
 
 #### Explicación
 
@@ -752,7 +752,7 @@ Las líneas 8 a 12 de `Dinero.java` son la invariante. Todos los `Dinero` del pr
 **Si no ves eso:** si el pedido de 51 kg sale como `Creado`, el `Main` usa `new Pedido(...)` en vez de `Pedido.crear(...)`, o el constructor no es `private` → deja el constructor `private` y crea siempre con `crear`. Si el paso 2 no rechaza nada, falta el constructor compacto de `Dinero`.
 
 
-### Tema 6: EstadoPedido: el pedido cambia por sus métodos · Intermedio · 15 min
+### Tema 6: EstadoPedido: el pedido cambia por sus métodos · Aplicación · 15 min
 
 #### Explicación
 
@@ -952,7 +952,7 @@ El pedido se negó y su estado no cambió. La regla «primero conductor, despué
 **Si no ves eso:** si en el paso 2 sale `Sigue: ENTREGADO`, `marcarEntregado` cambia el estado antes de revisar → la revisión va primero. Si sale `cannot find symbol: class EstadoPedido`, el enum no está en la carpeta del paquete o le falta su línea `package`.
 
 
-### Tema 7: Excepciones del dominio · Intermedio · 15 min
+### Tema 7: Excepciones del dominio · Aplicación · 15 min
 
 #### Explicación
 

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractModuleTopics, getTrackEntries, stripFencedCode } from './sync-indices.mjs';
-import { revisarCapitulo, revisarFences, revisarPracticas } from './quality-rules.mjs';
+import { revisarCapitulo, revisarFences, revisarLinealidadTemas, revisarPracticas } from './quality-rules.mjs';
 import { extractTrackModuleTopics, normalizeTopicTitle } from './track-topic-parity.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -184,6 +184,9 @@ for (const entry of fs.readdirSync(contentDir, { withFileTypes: true })) {
     }
     for (const problema of revisarPracticas(raw)) {
       errors.push(`Práctica inválida en ${entry.name}/${file}: ${problema}`);
+    }
+    for (const problema of revisarLinealidadTemas(raw)) {
+      errors.push(`Linealidad en ${entry.name}/${file}: ${problema}`);
     }
     const proseNoInlineCode = prose.replace(/`[^`\n]+`/g, '');
 

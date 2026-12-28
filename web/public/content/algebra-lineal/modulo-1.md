@@ -10,7 +10,9 @@ Una matriz es una tabla de números, pero lo importante es lo que **hace**: tran
 
 ## Aprende construyendo
 
-### Tema 1: Matrices y producto matriz por vector · Básico · 40 min
+### Tema 1: Matrices y producto matriz por vector · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Lay 1.4 (PDF 52–60): el producto \(A\mathbf{x}\) como combinación de columnas. Estudia los **Ejemplos 1.4.1** y **1.4.4** (regla fila-vector).
 
@@ -37,9 +39,13 @@ Una matriz es una tabla de números, pero lo importante es lo que **hace**: tran
 \underbrace{\begin{pmatrix} 6 & -4 \\ -4 & 8 \end{pmatrix}}_{A}\underbrace{\begin{pmatrix} I_1 \\ I_2 \end{pmatrix}}_{\mathbf{x}} = \underbrace{\begin{pmatrix} 10 \\ -4 \end{pmatrix}}_{\mathbf{b}}
 \]
 
+#### Ejemplos
+
 > **Error común:** multiplicar una matriz \(2\times 3\) por un vector de 2 componentes. El número de **columnas** de la matriz debe ser igual al número de componentes del vector.
 
-**Comprueba.** Calcula \(\begin{pmatrix} 2 & 0 & -1 \\ 1 & 3 & 2 \end{pmatrix}\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}\).
+#### Comprueba que funciona
+
+Calcula \(\begin{pmatrix} 2 & 0 & -1 \\ 1 & 3 & 2 \end{pmatrix}\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -48,7 +54,9 @@ Fila 1: \(2 + 0 - 3 = -1\). Fila 2: \(1 + 6 + 6 = 13\). Resultado \(\begin{pmatr
 
 </details>
 
-### Tema 2: Transformaciones geométricas: rotación, escala y reflexión · Básico · 40 min
+### Tema 2: Transformaciones geométricas: rotación, escala y reflexión · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Lay 1.8 y 1.9 (PDF 80–97). Estudia los **Ejemplos 1.8.4–1.8.5** (contracción y rotación) y **1.9.2–1.9.3** (matriz estándar de una transformación); las tablas de reflexiones y cortes están en PDF 90–93.
 
@@ -74,9 +82,13 @@ Con \(\theta = 90°\): \(R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\), y 
 
 **Linealidad.** Todas estas transformaciones cumplen \(A(\mathbf{u} + \mathbf{v}) = A\mathbf{u} + A\mathbf{v}\) y \(A(k\mathbf{u}) = kA\mathbf{u}\): las rectas siguen siendo rectas y el origen no se mueve. Por eso se llaman **lineales**, y por eso los sistemas «lineales» de Control se pueden escribir con matrices.
 
+#### Ejemplos
+
 > **Error común:** escribir la rotación con el signo menos abajo. Compruébalo siempre con \(\theta = 90°\): \((1, 0)\) debe ir a \((0, 1)\), hacia **arriba** (giro antihorario).
 
-**Comprueba.** ¿Qué hace \(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\)? Aplícala a \((3, 1)\).
+#### Comprueba que funciona
+
+¿Qué hace \(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\)? Aplícala a \((3, 1)\).
 
 <details>
 <summary>Ver solución</summary>
@@ -85,7 +97,9 @@ Manda \((1, 0)\) a \((0, 1)\) y viceversa: intercambia las coordenadas. \((3, 1)
 
 </details>
 
-### Tema 3: Producto de matrices: componer transformaciones · Intermedio · 45 min
+### Tema 3: Producto de matrices: componer transformaciones · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Lay 2.1 (PDF 110–119): producto de matrices como composición. Estudia los **Ejemplos 2.1.3–2.1.7**; el 2.1.7 muestra que \(AB \neq BA\).
 
@@ -105,9 +119,13 @@ Manda \((1, 0)\) a \((0, 1)\) y viceversa: intercambia las coordenadas. \((3, 1)
 
 **Transpuesta** \(A^T\): las filas pasan a ser columnas. \(\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}^T = \begin{pmatrix} 1 & 3 \\ 2 & 4 \end{pmatrix}\). Para una rotación, \(R^T\) es la rotación inversa (gira hacia atrás).
 
+#### Ejemplos
+
 > **Error común:** multiplicar elemento a elemento (\(\begin{pmatrix} 1\cdot 0 & 2\cdot 1 \\ 3\cdot 1 & 4\cdot 0 \end{pmatrix}\)). El producto de matrices es **fila por columna**.
 
-**Comprueba.** Calcula \(\begin{pmatrix} 2 & 0 & 1 \\ 1 & 3 & -1 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ 0 & 1 \\ 4 & -1 \end{pmatrix}\).
+#### Comprueba que funciona
+
+Calcula \(\begin{pmatrix} 2 & 0 & 1 \\ 1 & 3 & -1 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ 0 & 1 \\ 4 & -1 \end{pmatrix}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -251,7 +269,7 @@ Cada eslabón es un vector girado. La posición de la punta es la suma de los do
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Calcula \(\begin{pmatrix} 3 & -1 \\ 2 & 5 \end{pmatrix}\begin{pmatrix} 2 \\ 1 \end{pmatrix}\).
 
 <details>
@@ -262,7 +280,7 @@ Calcula \(\begin{pmatrix} 3 & -1 \\ 2 & 5 \end{pmatrix}\begin{pmatrix} 2 \\ 1 \e
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Escribe en forma \(A\mathbf{x} = \mathbf{b}\) el sistema \(x + y + z = 6\), \(2x - y + z = 3\), \(x + 2y - z = 2\).
 
 <details>
@@ -272,7 +290,7 @@ Escribe en forma \(A\mathbf{x} = \mathbf{b}\) el sistema \(x + y + z = 6\), \(2x
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Halla la matriz que manda \((1, 0)\) a \((2, 1)\) y \((0, 1)\) a \((-1, 3)\).
 
 <details>
@@ -282,7 +300,7 @@ Las imágenes son las columnas: \(\mathbf{\begin{pmatrix} 2 & -1 \\ 1 & 3 \end{p
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Calcula \(AB\) y \(BA\) con \(A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}\), \(B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\), y explica geométricamente la diferencia.
 
 <details>
@@ -293,7 +311,7 @@ Calcula \(AB\) y \(BA\) con \(A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}\)
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Demuestra que \(R(\theta)^T R(\theta) = I\).
 
 <details>
@@ -305,7 +323,7 @@ Demuestra que \(R(\theta)^T R(\theta) = I\).
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «\((AB)^T = A^TB^T\)».
 
 <details>
@@ -337,6 +355,8 @@ unidad:
 tolerancia: 1%
 pista: Fila 1 por el vector: \(2\cdot1+0\cdot1\).
 solucion: \(=2\).
+paso: \(=2\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -347,6 +367,8 @@ unidad:
 tolerancia: 1%
 pista: Fila 2 por el vector: \(1\cdot1+0\cdot0\).
 solucion: \((1,0)\to(0,1)\): la \(y\) es 1.
+paso: \((1,0)\to(0,1)\): la \(y\) es 1.
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -357,4 +379,6 @@ unidad:
 tolerancia: 1%
 pista: Fila 1 de la primera por columna 1 de la segunda.
 solucion: \(1\cdot1+1\cdot1=2\).
+paso: \(1\cdot1+1\cdot1=2\).
+paso: Resultado comprobado: 2.
 ```

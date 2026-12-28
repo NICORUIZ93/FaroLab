@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -60,7 +60,7 @@ Este capítulo todavía no construye el servicio de la salida de arriba: eso lle
 
 **Si no ves eso:** si `modalidadDesconocidaSeRechaza()` sale en `FAILED`, quedó sin hacer el paso verde del tema 8 del capítulo 7 → copia `Modalidad.java` y `Liquidador.java` de su ejemplo 2. Si `./gradlew` no existe, estás en otra carpeta → entra a `reparto-pruebas` con `cd`.
 
-### Tema 2: El problema: el controlador que lo hace todo · Básico · 15 min
+### Tema 2: El problema: el controlador que lo hace todo · Fundamentos · 15 min
 
 #### Explicación
 
@@ -188,7 +188,7 @@ Este controlador es solo para leer: todavía no tienes un proyecto de Spring don
 
 **Si no ves eso:** si tu cuenta del paso 1 da `15000`, sumaste antes de multiplicar → primero `1500 × 2 = 3000` y después `6000 + 3000`. Si no encuentras la regla de los 50 kg, está en el bloque `// 2.`, en la condición `pesoKg > 50`.
 
-### Tema 3: La idea del hexágono: adentro y afuera · Básico · 15 min
+### Tema 3: La idea del hexágono: adentro y afuera · Fundamentos · 15 min
 
 #### Explicación
 
@@ -321,7 +321,7 @@ Prueba de las reglas: OK
 
 **Si no ves eso:** si sale `Prueba de las reglas: FALLÓ`, cambiaste un número de `Reglas` al copiar → la tarifa de 2 kg debe dar 9000. Si Java dice que no encuentra la clase principal, la clase `Hexagono` debe ser la primera del archivo, como en el ejemplo.
 
-### Tema 4: Puertos: los enchufes · Básico · 15 min
+### Tema 4: Puertos: los enchufes · Fundamentos · 15 min
 
 #### Explicación
 
@@ -445,7 +445,7 @@ Ahora hay un puerto a cada lado del centro: por `EntregarPedido` entran los pedi
 
 **Si no ves eso:** si el compilador dice que `ServicioEntregas` no es abstracta y no sobrescribe `entregar`, al método le falta `public` → los métodos que cumplen una interfaz deben ser `public`. Si sale `NullPointerException`, `main` creó el servicio sin pasarle `new NotificadorConsola()`.
 
-### Tema 5: Adaptadores: los adaptadores de viaje · Básico · 15 min
+### Tema 5: Adaptadores: los adaptadores de viaje · Fundamentos · 15 min
 
 #### Explicación
 
@@ -622,7 +622,7 @@ Con el adaptador falso se revisa el centro sin SMS, sin red y en milisegundos. E
 **Si no ves eso:** si en el paso 1 sale todavía `[consola] ...`, en `main` sigue `new NotificadorConsola()` → cámbialo por `new NotificadorSms(...)`. Si en el paso 2 sale `Prueba: FALLÓ` o la lista vacía, al servicio le pasaste otro adaptador en vez de `falso`.
 
 
-### Tema 6: La regla de dependencias (Dependency Rule) · Intermedio · 20 min
+### Tema 6: La regla de dependencias (Dependency Rule) · Aplicación · 20 min
 
 #### Explicación
 
@@ -819,7 +819,7 @@ Ahora `adentro` no importa nada y `afuera` importa `adentro`: todas las flechas 
 **Si no ves eso:** si Java dice que no encuentra el paquete `adentro`, ejecutaste el comando desde dentro de una subcarpeta → vuelve a la carpeta donde está `Main.java`. Si el paso 4 todavía muestra `import afuera`, quedó la versión vieja de `adentro/ServicioEntregas.java`.
 
 
-### Tema 7: El mapa de Reparto: dónde va cada pieza · Básico · 10 min
+### Tema 7: El mapa de Reparto: dónde va cada pieza · Aplicación · 10 min
 
 #### Explicación
 

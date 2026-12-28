@@ -211,7 +211,7 @@ túnel cerrado
 
 **Si no ves eso:** el puerto local 9000 debe estar libre.
 
-### Tema 4: Compartir carpetas en red con NFS y Samba (SMB) · Integración · 40 min
+### Tema 4: Compartir carpetas en red con NFS y Samba (SMB) · Experto · 40 min
 
 #### Explicación
 

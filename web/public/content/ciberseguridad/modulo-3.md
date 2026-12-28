@@ -11,7 +11,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Inventario de puertos: rápido, con límites y comparable · Intermedio · 50 min
+### Tema 1: Inventario de puertos: rápido, con límites y comparable · Aplicación · 50 min
 
 #### Explicación
 
@@ -120,7 +120,7 @@ El **código de salida** es el idioma entre programas: 0 es «todo bien» y cual
 
 **Si no ves eso:** si aparecen otros puertos, tienes programas usándolos. Es justo lo que hace un inventario: averigua cuáles son.
 
-### Tema 2: Auditor de cabeceras con pruebas · Intermedio · 50 min
+### Tema 2: Auditor de cabeceras con pruebas · Aplicación · 50 min
 
 #### Explicación
 
@@ -290,7 +290,7 @@ OK
 
 **Si no ves eso:** si Python no encuentra `cabeceras`, no estás dentro de la carpeta `herramientas`.
 
-### Tema 3: Vigilante de archivos: saber qué cambió · Intermedio · 45 min
+### Tema 3: Vigilante de archivos: saber qué cambió · Aplicación · 45 min
 
 #### Explicación
 

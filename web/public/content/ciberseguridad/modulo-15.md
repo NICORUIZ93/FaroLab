@@ -11,7 +11,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: La lista vigente y cómo auditar con ella · Avanzado · 40 min
+### Tema 1: La lista vigente y cómo auditar con ella · Integración · 40 min
 
 #### Explicación
 
@@ -155,7 +155,7 @@ La versión insegura revela el archivo, la línea y el motor de base de datos. C
 
 **Si no ves eso:** si `curl` no conecta, arranca `api.py` sin `> /dev/null` para leer el error.
 
-### Tema 2: A01, control de acceso: la factura de otro · Avanzado · 45 min
+### Tema 2: A01, control de acceso: la factura de otro · Integración · 45 min
 
 #### Explicación
 
@@ -246,7 +246,7 @@ La **matriz de permisos** prueba lo permitido y lo prohibido. Se corre en cada c
 
 **Si no ves eso:** si todo da 401, revisa la cabecera `Authorization`.
 
-### Tema 3: A05, inyección: cuando un dato se vuelve instrucción · Avanzado · 50 min
+### Tema 3: A05, inyección: cuando un dato se vuelve instrucción · Integración · 50 min
 
 #### Explicación
 

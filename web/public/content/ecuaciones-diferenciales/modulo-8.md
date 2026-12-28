@@ -18,7 +18,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: El método de Laplace en cuatro pasos · Avanzado · 40 min
+### Tema 1: El método de Laplace en cuatro pasos · Integración · 40 min
 
 #### Explicación
 
@@ -53,7 +53,7 @@ paso: **Comprobar.** \(y(0)=1\) ✓, \(y'(0)=0\) ✓ (un oscilador: masa-resorte
 
 Para \(y' + 2y = 0\) con \(y(0)=3\), el método da \(y=3e^{-2t}\): una exponencial que decae desde \(3\), igual que la respuesta natural de un RC del [capítulo 5 de Circuitos I](/curso/circuitos-i/5).
 
-### Tema 2: Fracciones parciales para antitransformar · Avanzado · 35 min
+### Tema 2: Fracciones parciales para antitransformar · Integración · 35 min
 
 #### Explicación
 
@@ -91,7 +91,7 @@ paso: Queda solo la constante: \(y\to 2\), el valor final o estado estable.
 
 La descomposición \(\dfrac{6}{s(s+3)} = \dfrac{2}{s} - \dfrac{2}{s+3}\) se verifica sumando: \(\dfrac{2(s+3) - 2s}{s(s+3)} = \dfrac{6}{s(s+3)}\) ✓.
 
-### Tema 3: La función de transferencia H(s) · Avanzado · 40 min
+### Tema 3: La función de transferencia H(s) · Integración · 40 min
 
 #### Explicación
 

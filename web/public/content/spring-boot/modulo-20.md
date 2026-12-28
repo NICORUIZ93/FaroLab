@@ -14,7 +14,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min
+### Tema 1: Dónde estamos: un proyecto nuevo · Fundamentos · 10 min
 
 #### Explicación
 
@@ -86,7 +86,7 @@ compila bien
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Más adelante, un error `required a bean of type 'RestClient$Builder'` significa que falta `spring-restclient` en la generación del proyecto.
 
-### Tema 2: Un `RestClient` con tiempos máximos · Intermedio · 20 min
+### Tema 2: Un `RestClient` con tiempos máximos · Aplicación · 20 min
 
 #### Explicación
 
@@ -164,7 +164,7 @@ Failed to convert from type [java.lang.String] to type [java.time.Duration] for 
 
 **Si no ves eso:** `cannot find symbol RestClient` → falta la dependencia `spring-restclient` (tema 1). Un `Duration` mal escrito en la propiedad (por ejemplo `8 segundos`) falla al arrancar: usa `8s`, `500ms` o `PT8S`.
 
-### Tema 3: Salida estructurada, validación y plan B · Avanzado · 30 min
+### Tema 3: Salida estructurada, validación y plan B · Integración · 30 min
 
 #### Explicación
 
@@ -337,7 +337,7 @@ compila bien
 
 **Si no ves eso:** `package tools.jackson.databind.json does not exist` → estás usando Jackson 2 (`com.fasterxml...`); Spring Boot 4 trae Jackson 3, cuyo paquete es `tools.jackson`. `No qualifying bean of type 'RestClient'` → falta la clase `OllamaConfig` o el `@Qualifier("ollamaClient")` no coincide con el nombre del método.
 
-### Tema 4: Prueba en caliente con un simulador de Ollama · Avanzado · 30 min
+### Tema 4: Prueba en caliente con un simulador de Ollama · Integración · 30 min
 
 #### Explicación
 
@@ -499,7 +499,7 @@ aplicación detenida
 
 **Si no ves eso:** `Address already in use` en el simulador → ya hay otro en el puerto 11434 (si tienes Ollama real corriendo, ciérralo o cambia el puerto del simulador y `reparto.ollama.url`). La aplicación siempre responde `origen: regla` aunque el simulador esté arriba → mira `../simulador.log`; si pide `Content-Length`, falta la función `leer` que acepta el cuerpo por partes.
 
-### Tema 5: Pruebas automáticas: servidor simulado en memoria · Intermedio · 25 min
+### Tema 5: Pruebas automáticas: servidor simulado en memoria · Integración · 25 min
 
 #### Explicación
 
@@ -651,7 +651,7 @@ las pruebas pasan otra vez
 
 **Si no ves eso:** `package org.springframework.test.web.client does not exist` → falta `spring-boot-starter-restclient-test` (tema 1). La prueba de los marcadores falla → el texto del prompt cambió; la prueba comprueba `<<<`, un salto de línea, el texto y otro salto con `>>>`.
 
-### Tema 6: Con un modelo de verdad (y por qué la validación importa) · Avanzado · 30 min
+### Tema 6: Con un modelo de verdad (y por qué la validación importa) · Integración · 30 min
 
 #### Explicación
 

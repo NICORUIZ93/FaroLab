@@ -10,7 +10,9 @@ Las identidades son igualdades que se cumplen para **cualquier** ángulo. No son
 
 ## Aprende construyendo
 
-### Tema 1: La identidad pitagórica y sus variantes · Básico · 30 min
+### Tema 1: La identidad pitagórica y sus variantes · Fundamentos · 30 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 9.4 (PDF 430–432). Estudia el **Ejemplo 9.4.1** (reescribir un radical con la identidad pitagórica).
 
@@ -30,6 +32,8 @@ Las identidades son igualdades que se cumplen para **cualquier** ángulo. No son
 
 donde \(\sec\theta = \frac{1}{\cos\theta}\), \(\csc\theta = \frac{1}{\operatorname{sen}\theta}\) y \(\cot\theta = \frac{1}{\tan\theta}\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Si \(\operatorname{sen}\theta = 0{,}6\) y \(\theta\) está en el primer cuadrante, halla \(\cos\theta\) y \(\tan\theta\).
 
 1. \(\cos^2\theta = 1 - 0{,}36 = 0{,}64 \Rightarrow \cos\theta = 0{,}8\) (positivo en el primer cuadrante).
@@ -39,7 +43,9 @@ Es el triángulo 3-4-5 escalado: \(\frac{3}{5}\), \(\frac{4}{5}\) y \(\frac{3}{4
 
 > **Error común:** escribir \(\operatorname{sen}^2\theta\) como \(\operatorname{sen}(\theta^2)\). La notación \(\operatorname{sen}^2\theta\) significa \((\operatorname{sen}\theta)^2\).
 
-**Comprueba.** Simplifica \(\operatorname{sen}^4 x - \cos^4 x\).
+#### Comprueba que funciona
+
+Simplifica \(\operatorname{sen}^4 x - \cos^4 x\).
 
 <details>
 <summary>Ver solución</summary>
@@ -48,7 +54,9 @@ Es una diferencia de cuadrados: \((\operatorname{sen}^2 x + \cos^2 x)(\operatorn
 
 </details>
 
-### Tema 2: Seno y coseno de una suma, deducidos con Euler · Intermedio · 45 min
+### Tema 2: Seno y coseno de una suma, deducidos con Euler · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 9.4 (PDF 432–435). Estudia los **Ejemplos 9.4.2–9.4.4** (seno, coseno y tangente de una suma). El libro las deduce con geometría; aquí con Euler: compara los dos caminos.
 
@@ -77,6 +85,8 @@ Dos complejos son iguales si sus partes reales e imaginarias lo son. Igualando:
 
 (La versión con resta sale cambiando \(b\) por \(-b\), usando que \(\cos(-b) = \cos b\) y \(\operatorname{sen}(-b) = -\operatorname{sen}b\)). Si olvidas una fórmula, puedes deducirla otra vez en un minuto.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Valor exacto de \(\cos 15°\).
 
 1. \(15° = 45° - 30°\).
@@ -87,7 +97,9 @@ Dos complejos son iguales si sus partes reales e imaginarias lo son. Igualando:
 
 > **Error común:** \(\operatorname{sen}(a + b) = \operatorname{sen}a + \operatorname{sen}b\). Pruébalo con \(a = b = 90°\): \(\operatorname{sen}180° = 0\), pero \(1 + 1 = 2\).
 
-**Comprueba.** Calcula \(\operatorname{sen}75°\) exacto.
+#### Comprueba que funciona
+
+Calcula \(\operatorname{sen}75°\) exacto.
 
 <details>
 <summary>Ver solución</summary>
@@ -96,7 +108,9 @@ Dos complejos son iguales si sus partes reales e imaginarias lo son. Igualando:
 
 </details>
 
-### Tema 3: Ángulo doble y reducción de potencias · Intermedio · 40 min
+### Tema 3: Ángulo doble y reducción de potencias · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 9.4 (PDF 435–437). Estudia los **Ejemplos 9.4.5** (ángulo doble) y **9.4.6** (mitad de ángulo).
 
@@ -118,11 +132,15 @@ Usando la pitagórica, \(\cos 2a\) tiene otras dos formas: \(1 - 2\operatorname{
 
 **Lo que dice en palabras:** \(\operatorname{sen}^2\) es una constante \(\frac{1}{2}\) más una oscilación al **doble** de frecuencia. Como la oscilación promedia cero en un periodo, **el promedio de \(\operatorname{sen}^2\) es \(\frac{1}{2}\)**. Guárdalo: es la clave del Taller 8.
 
+#### Ejemplos
+
 **Ejemplo.** Comprueba \(\operatorname{sen}2a = 2\operatorname{sen}a\cos a\) con \(a = 30°\): izquierda \(\operatorname{sen}60° \approx 0{,}866\); derecha \(2(0{,}5)(0{,}866) = 0{,}866\). ✓
 
 > **Error común:** \(\operatorname{sen}2a = 2\operatorname{sen}a\). Con \(a = 90°\): \(\operatorname{sen}180° = 0\), pero \(2\operatorname{sen}90° = 2\).
 
-**Comprueba.** Escribe \(\cos^2 x\) sin cuadrados y di su valor promedio.
+#### Comprueba que funciona
+
+Escribe \(\cos^2 x\) sin cuadrados y di su valor promedio.
 
 <details>
 <summary>Ver solución</summary>
@@ -131,7 +149,9 @@ Usando la pitagórica, \(\cos 2a\) tiene otras dos formas: \(1 - 2\operatorname{
 
 </details>
 
-### Tema 4: Suma de senoides de la misma frecuencia · Intermedio · 40 min
+### Tema 4: Suma de senoides de la misma frecuencia · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 10.5 (PDF 479–481). Estudia los **Ejemplos 10.5.1–10.5.2** (sumar un seno y un coseno en una sola senoide).
 
@@ -145,6 +165,8 @@ Usando la pitagórica, \(\cos 2a\) tiene otras dos formas: \(1 - 2\operatorname{
 
 **Por qué:** desarrolla el lado derecho con el Tema 2: \(R\operatorname{sen}\omega t\cos\varphi + R\cos\omega t\operatorname{sen}\varphi\). Para que coincida con el izquierdo, \(R\cos\varphi = A\) y \(R\operatorname{sen}\varphi = B\). Eso es pasar el complejo \(A + jB\) a polar: \(R\) es el módulo y \(\varphi\) el ángulo (Capítulo 7, con cuidado del cuadrante).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(3\operatorname{sen}\omega t + 4\cos\omega t\).
 
 1. \(R = \sqrt{9 + 16} = 5\).
@@ -155,7 +177,9 @@ Usando la pitagórica, \(\cos 2a\) tiene otras dos formas: \(1 - 2\operatorname{
 
 > **Error común:** sumar amplitudes, \(3 + 4 = 7\). Dos senoides desfasadas no alcanzan sus picos a la vez; la amplitud real (5) es menor que la suma.
 
-**Comprueba.** Escribe \(\operatorname{sen}\omega t - \cos\omega t\) como una sola senoide.
+#### Comprueba que funciona
+
+Escribe \(\operatorname{sen}\omega t - \cos\omega t\) como una sola senoide.
 
 <details>
 <summary>Ver solución</summary>
@@ -264,7 +288,7 @@ Salen la **diferencia** (100 Hz) y la **suma** (2100 Hz). Así funciona la sinto
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Si \(\cos\theta = 0{,}8\) y \(\theta\) está en el cuarto cuadrante, halla \(\operatorname{sen}\theta\).
 
 <details>
@@ -275,7 +299,7 @@ Si \(\cos\theta = 0{,}8\) y \(\theta\) está en el cuarto cuadrante, halla \(\op
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Comprueba \(\cos 2a = 1 - 2\operatorname{sen}^2 a\) con \(a = 30°\).
 
 <details>
@@ -286,7 +310,7 @@ Comprueba \(\cos 2a = 1 - 2\operatorname{sen}^2 a\) con \(a = 30°\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Desarrolla \(\cos(\omega t + 60°)\).
 
 <details>
@@ -297,7 +321,7 @@ Desarrolla \(\cos(\omega t + 60°)\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Escribe \(6\operatorname{sen}\omega t + 8\cos\omega t\) como una sola senoide.
 
 <details>
@@ -309,7 +333,7 @@ Escribe \(6\operatorname{sen}\omega t + 8\cos\omega t\) como una sola senoide.
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Demuestra que \(\dfrac{\operatorname{sen}2x}{1 + \cos 2x} = \tan x\).
 
 <details>
@@ -321,7 +345,7 @@ Demuestra que \(\dfrac{\operatorname{sen}2x}{1 + \cos 2x} = \tan x\).
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «\(\operatorname{sen}^2 x = \frac{1 - \cos x}{2}\)».
 
 <details>
@@ -351,6 +375,8 @@ unidad:
 tolerancia: 0
 pista: Identidad pitagórica fundamental.
 solucion: Siempre vale 1.
+paso: Siempre vale 1.
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -361,4 +387,6 @@ unidad:
 tolerancia: 1%
 pista: \(\sin60^\circ=\sqrt3/2\).
 solucion: \(\approx0{,}866\).
+paso: \(\approx0{,}866\).
+paso: Resultado comprobado: 0.866.
 ```

@@ -310,7 +310,7 @@ Con `--mount`, Docker se niega a arrancar porque la carpeta no existe, y no crea
 
 ---
 
-### Tema 4: tmpfs, respaldo y restauración de un volumen · Intermedio · 40 min
+### Tema 4: tmpfs, respaldo y restauración de un volumen · Aplicación · 40 min
 
 #### Explicación
 

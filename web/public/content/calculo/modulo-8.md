@@ -15,25 +15,38 @@ Un sistema de orden alto se convierte en varias ecuaciones de primer orden escri
 
 ## Aprende construyendo
 
-### Tema 1: Convertir una EDO de orden n en un sistema de primer orden · Básico · 30 min
+### Tema 1: Convertir una EDO de orden n en un sistema de primer orden · Fundamentos · 30 min
+
+#### Explicación
 
 > 📖 Zill EDO 8.1 (PDF 320–322). Estudia el **Ejemplo 8.1.1** (sistema escrito en notación matricial); la reducción de una ED de orden n a un sistema está en el texto de la sección.
 
-#### Problema de apertura
+**Problema de apertura**
 Tienes una EDO de 2.º orden \(\ddot{y} + 5\dot{y} + 6y = u\). ¿Cómo la reescribes como sistema matricial de 1.er orden para resolverla con autovalores?
 
 Definimos **variables de estado** para las derivadas sucesivas: \(x_1 = y\) y \(x_2 = \dot{y}\). Entonces \(\dot{x}_1 = x_2\) y \(\dot{x}_2 = \ddot{y}\), que despejamos directamente de la EDO.
 
-#### Ejemplo resuelto 1.1: De EDO de 2.º orden a \(\dot{\mathbf{x}} = A\mathbf{x} + B u\)
+**Ejemplo resuelto 1.1: De EDO de 2.º orden a \(\dot{\mathbf{x}} = A\mathbf{x} + B u\)**
 Convierte \(\ddot{y} + 5\dot{y} + 6y = u(t)\) a forma matricial.
 
 **Solución paso a paso:** Con \(x_1 = y\) y \(x_2 = \dot{y}\), se tiene \(\dot{x}_1 = x_2\) y \(\dot{x}_2 = -6x_1 - 5x_2 + u\):
+
+#### Ejemplos
 
 \[
 \begin{pmatrix} \dot{x}_1 \\ \dot{x}_2 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -6 & -5 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} + \begin{pmatrix} 0 \\ 1 \end{pmatrix} u(t)
 \]
 
-### Tema 2: Solución con autovalores y autovectores (2×2) · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Convertir una EDO de orden n en un sistema de primer orden»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Solución con autovalores y autovectores (2×2) · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Zill EDO 8.2 (PDF 327–339). Estudia los **Ejemplos 8.2.1–8.2.2** (valores propios distintos), **8.2.3** (repetidos) y **8.2.6** (complejos). En Lay 5.7 tienes lo mismo desde el álgebra lineal.
 
@@ -41,9 +54,18 @@ Convierte \(\ddot{y} + 5\dot{y} + 6y = u(t)\) a forma matricial.
 
 Proponiendo \(\mathbf{x}(t) = \mathbf{v} e^{\lambda t}\) en \(\dot{\mathbf{x}} = A\mathbf{x}\) resulta \(\lambda \mathbf{v} e^{\lambda t} = A\mathbf{v} e^{\lambda t}\), es decir, \(A\mathbf{v} = \lambda\mathbf{v}\): ¡\(\lambda\) y \(\mathbf{v}\) son exactamente los **autovalores y autovectores** del [Capítulo 5 de Álgebra Lineal](/curso/algebra-lineal/5)! Por tanto:
 
+#### Ejemplos
+
 \[
 \boxed{\,\mathbf{x}(t) = c_1 \mathbf{v}_1 e^{\lambda_1 t} + c_2 \mathbf{v}_2 e^{\lambda_2 t}\,}
 \]
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Solución con autovalores y autovectores (2×2)»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 8: Un motor de corriente continua en variables de estado
 
@@ -152,7 +174,7 @@ A los 3 s la velocidad ya es 0,0996, el 99,7 % del valor final que predijiste a 
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Escribe \(\ddot{y} + 3\dot{y} + 7y = 2u(t)\) en la forma \(\dot{\mathbf{x}} = A\mathbf{x} + B u\).
 
@@ -164,7 +186,7 @@ Escribe \(\ddot{y} + 3\dot{y} + 7y = 2u(t)\) en la forma \(\dot{\mathbf{x}} = A\
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Resuelve \(\dot{\mathbf{x}} = \begin{pmatrix} -2 & 0 \\ 0 & -5 \end{pmatrix}\mathbf{x}\) con \(\mathbf{x}(0) = \begin{pmatrix} 3 \\ 4 \end{pmatrix}\).
 
@@ -175,7 +197,7 @@ Resuelve \(\dot{\mathbf{x}} = \begin{pmatrix} -2 & 0 \\ 0 & -5 \end{pmatrix}\mat
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 Resuelve \(\dot{\mathbf{x}} = \begin{pmatrix} 0 & 1 \\ -6 & -5 \end{pmatrix}\mathbf{x}\) con \(\mathbf{x}(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}\).
 
@@ -187,7 +209,7 @@ Resuelve \(\dot{\mathbf{x}} = \begin{pmatrix} 0 & 1 \\ -6 & -5 \end{pmatrix}\mat
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 Resuelve \(\dot{\mathbf{x}} = \begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix}\mathbf{x}\) con \(\mathbf{x}(0) = \begin{pmatrix} 4 \\ 2 \end{pmatrix}\).
 
@@ -199,7 +221,7 @@ Resuelve \(\dot{\mathbf{x}} = \begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix}\mat
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Examen)
+**Ejercicio 5 (Nivel 3 · Examen)**
 
 Convierte \(y''' + 6y'' + 11y' + 6y = u\) a forma matricial \(3\times 3\).
 
@@ -211,7 +233,7 @@ Convierte \(y''' + 6y'' + 11y' + 6y = u\) a forma matricial \(3\times 3\).
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Examen)
+**Ejercicio 6 (Nivel 3 · Examen)**
 
 ¿Para qué valores de \(a\) es estable el sistema \(\dot{\mathbf{x}} = \begin{pmatrix} -1 & 2 \\ 0 & a \end{pmatrix}\mathbf{x}\)?
 
@@ -222,7 +244,7 @@ Convierte \(y''' + 6y'' + 11y' + 6y = u\) a forma matricial \(3\times 3\).
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice los autovalores de \(\begin{pmatrix} 0 & 1 \\ -6 & -5 \end{pmatrix}\) comparando con las raíces de \(r^2+5r+6=0\).
 
 <details>
@@ -232,7 +254,7 @@ Predice los autovalores de \(\begin{pmatrix} 0 & 1 \\ -6 & -5 \end{pmatrix}\) co
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero convirtió \(\ddot{y} + 5\dot{y} + 6y = u\) a estados y puso \([+6,\ +5]\) en la segunda fila de \(A\). ¿Dónde está el error?
 
@@ -247,10 +269,10 @@ Al despejar, los términos cambian de lado y de signo: \(\ddot y = -6y-5\dot y+u
 
 **Fundamento teórico:** En problemas integradores de análisis de curvas y optimización, primero determinas el dominio y asíntotas (límites), luego hallas puntos críticos donde \(f'(x)=0\) o no existe, y clasificas máximos, mínimos y concavidad mediante \(f'(x)\) y \(f''(x)\).
 
-#### Problema de apertura
+**Problema de apertura**
 Integra todo lo aprendido en Cálculo en problemas combinados de nivel parcial antes de entrar a Circuitos.
 
-#### Ejercicio 7 (Examen · Límites)
+**Ejercicio 7 (Examen · Límites)**
 
 Calcula \(\lim_{x \to 0} \dfrac{\operatorname{sen}(6x)}{\tan(2x)}\).
 
@@ -261,7 +283,7 @@ Calcula \(\lim_{x \to 0} \dfrac{\operatorname{sen}(6x)}{\tan(2x)}\).
 
 </details>
 
-#### Ejercicio 8 (Examen · L'Hôpital)
+**Ejercicio 8 (Examen · L'Hôpital)**
 
 Calcula \(\lim_{x \to 0} \dfrac{e^{3x} - 1 - 3x}{x^2}\).
 
@@ -272,7 +294,7 @@ Calcula \(\lim_{x \to 0} \dfrac{e^{3x} - 1 - 3x}{x^2}\).
 
 </details>
 
-#### Ejercicio 9 (Examen · Optimización)
+**Ejercicio 9 (Examen · Optimización)**
 
 Para \(P(R) = \dfrac{100 R}{(R + 4)^2}\), halla el valor de \(R\) que maximiza \(P\) y su valor máximo.
 
@@ -283,7 +305,7 @@ Para \(P(R) = \dfrac{100 R}{(R + 4)^2}\), halla el valor de \(R\) que maximiza \
 
 </details>
 
-#### Ejercicio 10 (Examen · Linealización)
+**Ejercicio 10 (Examen · Linealización)**
 
 Linealiza \(f(x, u) = \operatorname{sen}(x) + u^2\) alrededor de \((0, 1)\).
 
@@ -298,7 +320,7 @@ Linealiza \(f(x, u) = \operatorname{sen}(x) + u^2\) alrededor de \((0, 1)\).
 
 **Fundamento teórico:** Antes de elegir una técnica de integración, clasifica la estructura del integrando: ¿simplificación algebraica directa?, ¿derivada interna visible (sustitución)?, ¿producto de funciones de familias distintas (partes)?, ¿radical cuadrático (sustitución trigonométrica)? o ¿función racional propia (fracciones parciales)?
 
-#### Ejercicio 11 (Examen · Por partes)
+**Ejercicio 11 (Examen · Por partes)**
 
 Calcula \(\int_0^\infty t e^{-4t}\,dt\).
 
@@ -309,7 +331,7 @@ Calcula \(\int_0^\infty t e^{-4t}\,dt\).
 
 </details>
 
-#### Ejercicio 12 (Examen · Fracciones parciales)
+**Ejercicio 12 (Examen · Fracciones parciales)**
 
 Calcula \(\int \dfrac{4s + 10}{(s + 1)(s + 3)}\,ds\).
 
@@ -320,7 +342,7 @@ Calcula \(\int \dfrac{4s + 10}{(s + 1)(s + 3)}\,ds\).
 
 </details>
 
-#### Ejercicio 13 (Examen · Valor RMS)
+**Ejercicio 13 (Examen · Valor RMS)**
 
 Una onda de periodo \(T = 4\,\text{ms}\) vale \(12\,\text{V}\) durante \(1\,\text{ms}\) y \(0\,\text{V}\) el resto. Halla \(V_{\text{rms}}\).
 
@@ -331,7 +353,7 @@ Una onda de periodo \(T = 4\,\text{ms}\) vale \(12\,\text{V}\) durante \(1\,\tex
 
 </details>
 
-#### Ejercicio 14 (Examen · Series)
+**Ejercicio 14 (Examen · Series)**
 
 Usa la serie de \(e^x\) para verificar los tres primeros términos de \(e^{-0.2}\).
 
@@ -346,7 +368,7 @@ Usa la serie de \(e^x\) para verificar los tres primeros términos de \(e^{-0.2}
 
 **Fundamento teórico:** Al modelar sistemas físicos con EDO de 1.º y 2.º orden, recuerda separar tres etapas limpias: (1) plantear la ecuación según la ley física, (2) hallar la solución general \(y_h + y_p\) y (3) imponer las condiciones iniciales al final sobre la solución completa (nunca solo sobre \(y_h\)).
 
-#### Ejercicio 15 (Examen · EDO 1.er orden)
+**Ejercicio 15 (Examen · EDO 1.er orden)**
 
 Resuelve \(y' + 2y = 6e^{-t}\) con \(y(0) = 0\).
 
@@ -357,7 +379,7 @@ Resuelve \(y' + 2y = 6e^{-t}\) con \(y(0) = 0\).
 
 </details>
 
-#### Ejercicio 16 (Examen · EDO 1.er orden)
+**Ejercicio 16 (Examen · EDO 1.er orden)**
 
 Un circuito cumple \(0.2 v' + v = 15\) con \(v(0) = 5\). Halla \(v(t)\).
 
@@ -368,7 +390,7 @@ Un circuito cumple \(0.2 v' + v = 15\) con \(v(0) = 5\). Halla \(v(t)\).
 
 </details>
 
-#### Ejercicio 17 (Examen · EDO 2.º orden)
+**Ejercicio 17 (Examen · EDO 2.º orden)**
 
 Resuelve \(y'' + 4y' + 13y = 26\) con \(y(0) = 0,\; y'(0) = 0\).
 
@@ -381,7 +403,7 @@ Resuelve \(y'' + 4y' + 13y = 26\) con \(y(0) = 0,\; y'(0) = 0\).
 
 </details>
 
-#### Ejercicio 18 (Examen · Sistemas)
+**Ejercicio 18 (Examen · Sistemas)**
 
 Halla los autovalores del sistema asociado a \(\ddot{y} + 7\dot{y} + 10y = u\).
 
@@ -394,7 +416,7 @@ Halla los autovalores del sistema asociado a \(\ddot{y} + 7\dot{y} + 10y = u\).
 
 ### Simulacro de examen
 
-#### Ejercicio 19 (Simulacro · Punto 1)
+**Ejercicio 19 (Simulacro · Punto 1)**
 
 Calcula \(\lim_{x\to 0} \dfrac{1 - \cos x}{x\operatorname{sen} x}\).
 
@@ -405,7 +427,7 @@ Multiplicando por \(1+\cos x\): \(\lim_{x\to 0}\frac{\operatorname{sen}^2 x}{x\o
 
 </details>
 
-#### Ejercicio 20 (Simulacro · Punto 2)
+**Ejercicio 20 (Simulacro · Punto 2)**
 
 Halla \(y'\) en \(x^2 + xy + y^2 = 7\) en \((1, 2)\).
 
@@ -416,7 +438,7 @@ Halla \(y'\) en \(x^2 + xy + y^2 = 7\) en \((1, 2)\).
 
 </details>
 
-#### Ejercicio 21 (Simulacro · Punto 3)
+**Ejercicio 21 (Simulacro · Punto 3)**
 
 Calcula el área encerrada entre \(y = 4 - x^2\) e \(y = x + 2\).
 
@@ -427,7 +449,7 @@ Calcula el área encerrada entre \(y = 4 - x^2\) e \(y = x + 2\).
 
 </details>
 
-#### Ejercicio 22 (Simulacro · Punto 4)
+**Ejercicio 22 (Simulacro · Punto 4)**
 
 Resuelve \(y'' + 6y' + 9y = 0\) con \(y(0) = 1,\; y'(0) = 2\).
 
@@ -438,7 +460,7 @@ Resuelve \(y'' + 6y' + 9y = 0\) con \(y(0) = 1,\; y'(0) = 2\).
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice el orden de técnicas al ver una integral racional impropia.
 
 <details>
@@ -448,7 +470,7 @@ Fracciones parciales + límite cuando \(b \to \infty\).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno halló el valor eficaz de \(v(t) = 10\operatorname{sen}(\omega t)\) promediando la onda en un periodo, y obtuvo \(0\). ¿Dónde está el error?
 
@@ -493,6 +515,8 @@ unidad:
 tolerancia: 0
 pista: Resuelve \(\det(A-\lambda I)=\lambda^2+3\lambda+2=0\).
 solucion: \((\lambda+1)(\lambda+2)=0\Rightarrow\lambda=-1,-2\).
+paso: \((\lambda+1)(\lambda+2)=0\Rightarrow\lambda=-1,-2\).
+paso: Resultado comprobado: -2.
 ```
 
 ```practica
@@ -503,4 +527,6 @@ unidad:
 tolerancia: 0
 pista: Una por cada variable de estado.
 solucion: \(x_1'=x_2\) y \(x_2'=-2x_1-3x_2\): 2 ecuaciones.
+paso: \(x_1'=x_2\) y \(x_2'=-2x_1-3x_2\): 2 ecuaciones.
+paso: Resultado comprobado: 2.
 ```

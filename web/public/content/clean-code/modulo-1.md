@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Nombres que revelan intención · Básico · 15 min
+### Tema 1: Nombres que revelan intención · Fundamentos · 15 min
 
 #### Explicación
 
@@ -83,7 +83,7 @@ Sobran 5 kilos
 **Si no ves eso:** si sale `false` en el paso 1, cambiaste el peso al copiar → revisa los dos números del ejemplo. Si sale `cannot find symbol`, escribiste un nombre distinto en la declaración y en el uso (por ejemplo `kilosdeMas`) → Java distingue mayúsculas: deja los dos iguales.
 
 
-### Tema 2: Nombres de métodos: verbos · Básico · 10 min
+### Tema 2: Nombres de métodos: verbos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -200,7 +200,7 @@ false
 **Si no ves eso:** si el paso 2 da `cannot find symbol`, renombraste el método en su declaración pero no en una de las dos llamadas del `main` → usa el mismo nombre en los tres lugares. Si en el paso 3 los dos valores salen iguales, cambiaste el límite de días al copiar → copia el ejemplo completo.
 
 
-### Tema 3: Nombres de clases: sustantivos · Básico · 10 min
+### Tema 3: Nombres de clases: sustantivos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -297,7 +297,7 @@ Misma salida. Las clases son sustantivos (`Vehiculo`, `RevisorDeCarga`) y el mé
 **Si no ves eso:** si aparece un error que nombra `Info` o `Procesador` en el paso 2, quedó un uso viejo en el `main` → cámbialo por `Vehiculo` o `RevisorDeCarga`. Si dice `false`, cambiaste la capacidad del vehículo → vuelve a copiar el ejemplo.
 
 
-### Tema 4: Evitar abreviaturas y codificaciones · Básico · 10 min
+### Tema 4: Evitar abreviaturas y codificaciones · Fundamentos · 10 min
 
 #### Explicación
 
@@ -370,7 +370,7 @@ Misma salida. Ahora, si buscas «intentos» con Ctrl+F, lo encuentras.
 **Si no ves eso:** si la salida en el ejemplo 2 pierde un espacio o el `#`, el texto entre comillas se dañó al copiar → copia de nuevo la línea del `println`. Si da `cannot find symbol`, una de las tres variables quedó con el nombre viejo en el `println` → cámbiala.
 
 
-### Tema 5: Números mágicos y constantes con nombre · Básico · 15 min
+### Tema 5: Números mágicos y constantes con nombre · Fundamentos · 15 min
 
 #### Explicación
 
@@ -471,7 +471,7 @@ Misma salida que el ejemplo 1. Ahora los dos 30 tienen nombres distintos y cada 
 
 **Si no ves eso:** si la primera línea sale `42200`, falta sumar el recargo por sobrepeso → revisa que esté la línea que suma la constante del recargo. Si sale `error: cannot find symbol` con el nombre de una constante, la escribiste distinto en la declaración y en el uso → déjalas idénticas, con mayúsculas.
 
-### Tema 6: Nombres de booleanos · Básico · 10 min
+### Tema 6: Nombres de booleanos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -568,7 +568,7 @@ Misma salida que el ejemplo 2, y la condición se lee de una: «si fue entregado
 **Si no ves eso:** si en el paso 3 no sale nada, invertiste el valor al pasarlo a positivo → con el nombre `fueEntregado` el valor debe ser `true` y el `if` sin `!`. Si el paso 2 no imprime, falta el `!` delante de `noFueEntregado`.
 
 
-### Tema 7: Convenciones de nombres en Java · Básico · 10 min
+### Tema 7: Convenciones de nombres en Java · Fundamentos · 10 min
 
 #### Explicación
 
@@ -625,7 +625,7 @@ Carlos Rojas puede llevar 12 entregas
 
 **Si no ves eso:** si da `cannot find symbol` con `conductor` o `Conductor`, cambiaste una mayúscula al copiar → en Java `Conductor` y `conductor` son nombres distintos. Si dice otro número de entregas, cambiaste el valor de `MAXIMO_DE_ENTREGAS`.
 
-### Tema 8: El error más común: renombrar a mano · Básico · 10 min
+### Tema 8: El error más común: renombrar a mano · Fundamentos · 10 min
 
 #### Explicación
 

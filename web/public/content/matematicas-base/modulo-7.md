@@ -1,6 +1,8 @@
 # Módulo 7: Trigonometría, senoides y complejos en forma polar
 
-La corriente de tu casa es una senoide: sube y baja 60 veces por segundo. Para describirla necesitas ángulos en radianes, seno y coseno; para **calcular** con ella, los números complejos en forma polar y la fórmula de Euler, que unen todo lo del curso. Junto con los dos capítulos siguientes (identidades y geometría analítica) te deja listo para Circuitos II (corriente alterna) y para Control. Cierra con el **Taller 7**: analizar la red de 120 V / 60 Hz como fasor y calcular la potencia real de una carga.
+La corriente de tu casa es una senoide: sube y baja 60 veces por segundo. Para describirla necesitas ángulos en radianes, seno y coseno; para **calcular** con ella, los números complejos en forma polar y la fórmula de Euler, que unen todo lo del curso.
+
+Junto con los dos capítulos siguientes (identidades y geometría analítica) te deja listo para Circuitos II (corriente alterna) y para Control. Cierra con el **Taller 7**: analizar la red de 120 V / 60 Hz como fasor y calcular la potencia real de una carga.
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulos 8, 9 y 10 (PDF 372–422 y 479–492).
 
@@ -10,7 +12,9 @@ La corriente de tu casa es una senoide: sube y baja 60 veces por segundo. Para d
 
 ## Aprende construyendo
 
-### Tema 1: Ángulos en radianes, Pitágoras y el círculo unitario · Básico · 40 min
+### Tema 1: Ángulos en radianes, Pitágoras y el círculo unitario · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 8.1 y 9.1 (PDF 372–380 y 406–412). Estudia los **Ejemplos 8.1.4** (grados ↔ radianes), **8.1.6** (longitud de arco) y **9.1.1–9.1.2** (círculo unitario y periodicidad).
 
@@ -30,9 +34,13 @@ Ejemplos: \(90° = \frac{\pi}{2}\), \(45° = \frac{\pi}{4} \approx 0{,}785\), \(
 
 **El círculo unitario** (radio 1, centro en el origen) es donde la trigonometría se vuelve visual: el punto que está a un ángulo \(\theta\) tiene coordenadas \((\cos\theta, \operatorname{sen}\theta)\).
 
+#### Ejemplos
+
 > **Error común:** dejar la calculadora en modo grados (DEG) cuando la fórmula usa radianes. \(\operatorname{sen}(\pi) = 0\) en RAD, pero en DEG daría \(\operatorname{sen}(3{,}14°) \approx 0{,}055\). Revísalo siempre antes de un examen.
 
-**Comprueba.** Convierte \(120°\) a radianes y \(\frac{3\pi}{2}\) a grados.
+#### Comprueba que funciona
+
+Convierte \(120°\) a radianes y \(\frac{3\pi}{2}\) a grados.
 
 <details>
 <summary>Ver solución</summary>
@@ -41,7 +49,9 @@ Ejemplos: \(90° = \frac{\pi}{2}\), \(45° = \frac{\pi}{4} \approx 0{,}785\), \(
 
 </details>
 
-### Tema 2: Seno, coseno y tangente · Básico · 40 min
+### Tema 2: Seno, coseno y tangente · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 8.2 a 8.4 (PDF 381–401). Estudia los **Ejemplos 8.2.1–8.2.4**, **8.3.2** (valores exactos) y **8.4.6–8.4.7** (ángulo de referencia).
 
@@ -70,9 +80,13 @@ Ejemplos: \(90° = \frac{\pi}{2}\), \(45° = \frac{\pi}{4} \approx 0{,}785\), \(
 
 **El ángulo a partir de los lados: arcotangente.** Si un complejo es \(a + jb\), su ángulo es \(\theta = \arctan\frac{b}{a}\) (con cuidado del cuadrante, ver Tema 4). Para \(3 + 4j\): \(\arctan\frac{4}{3} \approx 53{,}13°\).
 
+#### Ejemplos
+
 > **Error común:** usar \(\arctan\frac{b}{a}\) sin mirar el cuadrante. \(-1 + j\) y \(1 - j\) dan la misma división (\(-1\)), pero el primero está a \(135°\) y el segundo a \(-45°\). Dibuja siempre el punto.
 
-**Comprueba.** Un triángulo tiene catetos 6 y 8. Halla la hipotenusa y el ángulo opuesto al cateto 8.
+#### Comprueba que funciona
+
+Un triángulo tiene catetos 6 y 8. Halla la hipotenusa y el ángulo opuesto al cateto 8.
 
 <details>
 <summary>Ver solución</summary>
@@ -81,7 +95,9 @@ Ejemplos: \(90° = \frac{\pi}{2}\), \(45° = \frac{\pi}{4} \approx 0{,}785\), \(
 
 </details>
 
-### Tema 3: Senoides: amplitud, frecuencia y fase · Intermedio · 45 min
+### Tema 3: Senoides: amplitud, frecuencia y fase · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 9.2 (PDF 413–422) y 10.5 (PDF 479–483). Estudia los **Ejemplos 9.2.4–9.2.7** (desfase), **9.2.8** (corriente alterna) y **10.5.1** (sumar un seno y un coseno).
 
@@ -103,13 +119,17 @@ Ejemplos: \(90° = \frac{\pi}{2}\), \(45° = \frac{\pi}{4} \approx 0{,}785\), \(
 | \(T = \frac{1}{f}\) | periodo (s) | tiempo de una vuelta |
 | \(\varphi\) | fase | ángulo de partida en \(t = 0\) |
 
+#### Ejemplos
+
 **Ejemplo.** \(v(t) = 10\operatorname{sen}(100\pi t)\): amplitud 10, \(\omega = 100\pi\), así que \(f = \frac{100\pi}{2\pi} = 50\ \text{Hz}\) y \(T = 20\ \text{ms}\).
 
 **Fase y desfase.** Dos senoides de la misma frecuencia pueden estar «corridas»: \(\operatorname{sen}(\omega t - 90°)\) va un cuarto de periodo **detrás** de \(\operatorname{sen}(\omega t)\). Ese retraso en tiempo es \(\Delta t = \frac{\varphi}{360°}T\).
 
 > **Error común:** confundir \(f\) con \(\omega\). Con \(f = 60\ \text{Hz}\), \(\omega = 2\pi\cdot 60 \approx 377\ \text{rad/s}\), no 60.
 
-**Comprueba.** Para \(i(t) = 5\operatorname{sen}(2000\pi t + 30°)\), halla \(f\), \(T\) y cuánto tiempo va adelantada respecto a una que empiece en 0°.
+#### Comprueba que funciona
+
+Para \(i(t) = 5\operatorname{sen}(2000\pi t + 30°)\), halla \(f\), \(T\) y cuánto tiempo va adelantada respecto a una que empiece en 0°.
 
 <details>
 <summary>Ver solución</summary>
@@ -118,7 +138,9 @@ Ejemplos: \(90° = \frac{\pi}{2}\), \(45° = \frac{\pi}{4} \approx 0{,}785\), \(
 
 </details>
 
-### Tema 4: Complejos en forma polar y la fórmula de Euler · Intermedio · 55 min
+### Tema 4: Complejos en forma polar y la fórmula de Euler · Aplicación · 55 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 10.6 y 10.7 (PDF 483–492). Estudia los **Ejemplos 10.6.2–10.6.6** (forma trigonométrica, producto y cociente) y **10.7.1–10.7.2** (De Moivre y raíces). Zill llama «forma trigonométrica» a lo que aquí llamamos forma polar; la fórmula de Euler no está en el libro.
 
@@ -152,9 +174,13 @@ Así, \(r\angle\theta = r\,e^{j\theta}\). Ahora la regla del producto es la ley 
 
 **Conexión con el Capítulo 5:** una raíz \(s = -1 + 2j\) produce una respuesta \(e^{st} = e^{-t}e^{2jt}\). La parte \(e^{-t}\) **apaga** y la parte \(e^{2jt}\) **gira** (oscila a 2 rad/s). Eso es exactamente lo que dijimos de los polos complejos.
 
+#### Ejemplos
+
 > **Error común:** sumar complejos en forma polar sumando módulos y ángulos. \(1\angle 0° + 1\angle 90° \neq 2\angle 90°\): es \(1 + j = 1{,}414\angle 45°\). Para **sumar**, pasa a rectangular; para **multiplicar o dividir**, a polar.
 
-**Comprueba.** Pasa \(2\angle 30°\) a rectangular.
+#### Comprueba que funciona
+
+Pasa \(2\angle 30°\) a rectangular.
 
 <details>
 <summary>Ver solución</summary>
@@ -261,7 +287,7 @@ El factor \(\cos\theta = 0{,}6\) se llama **factor de potencia**. La empresa el�
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Convierte \(45°\), \(60°\) y \(270°\) a radianes.
 
 <details>
@@ -271,7 +297,7 @@ Multiplica por \(\frac{\pi}{180}\): \(\mathbf{\frac{\pi}{4}}\), \(\mathbf{\frac{
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Sin calculadora, calcula \(\operatorname{sen}\frac{\pi}{6} + \cos\frac{\pi}{3}\).
 
 <details>
@@ -281,7 +307,7 @@ Sin calculadora, calcula \(\operatorname{sen}\frac{\pi}{6} + \cos\frac{\pi}{3}\)
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Pasa \(6 + 8j\) y \(-1 + j\) a forma polar.
 
 <details>
@@ -292,7 +318,7 @@ Pasa \(6 + 8j\) y \(-1 + j\) a forma polar.
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Calcula \((2\angle 30°)(3\angle 45°)\) y \(\dfrac{2\angle 30°}{3\angle 45°}\).
 
 <details>
@@ -303,7 +329,7 @@ Calcula \((2\angle 30°)(3\angle 45°)\) y \(\dfrac{2\angle 30°}{3\angle 45°}\
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Para \(v(t) = 10\operatorname{sen}(100\pi t)\), halla \(f\), \(T\) y el primer instante en que vale 5 V.
 
 <details>
@@ -315,7 +341,7 @@ Para \(v(t) = 10\operatorname{sen}(100\pi t)\), halla \(f\), \(T\) y el primer i
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «\(1\angle 0° + 1\angle 90° = 2\angle 90°\)».
 
 <details>
@@ -351,6 +377,8 @@ unidad:
 tolerancia: 1%
 pista: Valor notable del círculo unitario.
 solucion: \(\sin30^\circ=1/2=0{,}5\).
+paso: \(\sin30^\circ=1/2=0{,}5\).
+paso: Resultado comprobado: 0.5.
 ```
 
 ```practica
@@ -361,6 +389,8 @@ unidad:
 tolerancia: 1%
 pista: \(\sqrt{a^2+b^2}\).
 solucion: \(\sqrt{9+16}=5\).
+paso: \(\sqrt{9+16}=5\).
+paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -371,4 +401,6 @@ unidad:
 tolerancia: 1%
 pista: \(\cos\pi\).
 solucion: \(\cos\pi=-1\) (y \(\sin\pi=0\)).
+paso: \(\cos\pi=-1\) (y \(\sin\pi=0\)).
+paso: Resultado comprobado: -1.
 ```

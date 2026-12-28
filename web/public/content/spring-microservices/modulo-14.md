@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -48,7 +48,7 @@ Si ya tenías repositorio, verás más de un commit: está bien.
 
 **Si no ves eso:** si aparece `fatal: not a git repository`, repite `git init` en la carpeta `reparto-ms`. Si `git commit` pide tu nombre, configura `git config user.name` y `user.email`.
 
-### Tema 2: Anatomía de un ADR y regla de inmutabilidad · Intermedio · 20 min
+### Tema 2: Anatomía de un ADR y regla de inmutabilidad · Aplicación · 20 min
 
 #### Explicación
 
@@ -109,7 +109,7 @@ El código entre corchetes (`eda8721` en esta ejecución) identifica el commit. 
 
 **Si no ves eso:** si no aparece, los archivos quedaron fuera de `docs/adr`: revisa con `git status`.
 
-### Tema 3: Reemplazar una decisión: el ADR nuevo y el estado reemplazado · Intermedio · 20 min
+### Tema 3: Reemplazar una decisión: el ADR nuevo y el estado reemplazado · Aplicación · 20 min
 
 #### Explicación
 
@@ -198,7 +198,7 @@ docs/adr/0004-configuracion-por-entorno.md:- **Estado:** Aceptado
 
 **Si no ves eso:** si el 0003 sigue en `Aceptado`, la línea no coincidía exactamente: edítala a mano.
 
-### Tema 4: Diagramas C4 como código con Mermaid · Intermedio · 25 min
+### Tema 4: Diagramas C4 como código con Mermaid · Aplicación · 25 min
 
 #### Explicación
 
@@ -335,7 +335,7 @@ flowchart TB
 
 **Si no ves eso:** si el bucle no encuentra `docker`, instala Docker Compose. Si ves texto en lugar de un dibujo, tu editor necesita soporte de Mermaid; GitHub ya lo trae.
 
-### Tema 5: El historial: quién decidió qué y cuándo · Intermedio · 15 min
+### Tema 5: El historial: quién decidió qué y cuándo · Aplicación · 15 min
 
 #### Explicación
 
@@ -383,7 +383,7 @@ El segundo comando cuenta la vida del ADR-0003: cuándo nació y cuándo fue ree
 
 **Si no ves eso:** si ves menos, juntaste cambios en un solo commit o te saltaste un `git add`.
 
-### Tema 6: El error más común: reescribir o borrar un ADR aceptado · Intermedio · 15 min
+### Tema 6: El error más común: reescribir o borrar un ADR aceptado · Aplicación · 15 min
 
 #### Explicación
 

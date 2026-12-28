@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -59,7 +59,7 @@ El pedido se guarda y el SMS sale en otro hilo, pero todo pasa dentro del mismo 
 
 **Si no ves eso:** si `bootRun` no arranca y nombra un contenedor de Docker, Docker está apagado: arráncalo y repite. Si falta el `SMS desde`, revisa que `AvisoService` del capítulo 10 tenga `@Async` y `@Service`.
 
-### Tema 2: Colas, exchanges y bindings · Básico · 20 min
+### Tema 2: Colas, exchanges y bindings · Fundamentos · 20 min
 
 #### Explicación
 
@@ -239,7 +239,7 @@ Al arrancar, la lista de colas está vacía: nadie se ha conectado todavía. Al 
 
 **Si no ves eso:** si la cola no aparece, todavía nadie se conectó a RabbitMQ: pide `/actuator/health` con usuario. Si `docker compose exec` dice que el servicio no corre, `reparto-api` está apagada.
 
-### Tema 3: RabbitTemplate · Básico · 15 min
+### Tema 3: RabbitTemplate · Fundamentos · 15 min
 
 #### Explicación
 
@@ -323,7 +323,7 @@ La cola tiene 2 mensajes: RabbitMQ los guarda hasta que alguien los lea. Si rein
 
 **Si no ves eso:** si la cola queda en 0 y no hay log, `PedidoPublisher` no tiene `@Component` o su método no tiene `@TransactionalEventListener`. Si el log aparece pero la cola sigue en 0, revisa que la clave sea `pedido.creado`, la del binding.
 
-### Tema 4: @RabbitListener · Básico · 15 min
+### Tema 4: @RabbitListener · Fundamentos · 15 min
 
 #### Explicación
 
@@ -400,7 +400,7 @@ Al arrancar, el despacho leyó los 2 mensajes del tema 3 que esperaban en la col
 
 **Si no ves eso:** si no llega nada, el nombre de la cola en `@RabbitListener(queues = …)` no coincide con `pedidos.creados`: usa la constante `RabbitConfig.COLA_PEDIDOS`.
 
-### Tema 5: Mensajes JSON · Intermedio · 15 min
+### Tema 5: Mensajes JSON · Aplicación · 15 min
 
 #### Explicación
 
@@ -558,7 +558,7 @@ El despacho recibe un objeto con sus tres campos. Por dentro, el mensaje viaja c
 
 **Si no ves eso:** si el listener falla al convertir el mensaje, quedaron mensajes de texto de los temas anteriores en la cola: vacíala con `rabbitmqctl purge_queue pedidos.creados` y repite.
 
-### Tema 6: Cola de mensajes muertos (DLQ) · Intermedio · 20 min
+### Tema 6: Cola de mensajes muertos (DLQ) · Aplicación · 20 min
 
 #### Explicación
 
@@ -727,7 +727,7 @@ Ana Gómez se despachó; el pedido de Sofía Pardo se rechazó y quedó en `pedi
 
 **Si no ves eso:** si `delete_queue` dice que el servicio no corre, enciende los contenedores con `docker compose up -d`, todos y no solo RabbitMQ, y espera unos 15 segundos. Si el pedido de Soacha no llega a la DLQ, revisa que la excepción sea `AmqpRejectAndDontRequeueException`.
 
-### Tema 7: El error más común: el mensaje que se reintenta sin fin · Intermedio · 15 min
+### Tema 7: El error más común: el mensaje que se reintenta sin fin · Aplicación · 15 min
 
 #### Explicación
 

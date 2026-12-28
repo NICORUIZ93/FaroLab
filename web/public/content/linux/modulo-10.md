@@ -155,7 +155,7 @@ backup: backups/aurora-20261226-093534.tar.gz
 
 **Si no ves eso:** el timer activa la unidad que tiene su mismo nombre.
 
-### Tema 3: Rotación de backups (retención 7 días) con script verificable · Integración · 40 min
+### Tema 3: Rotación de backups (retención 7 días) con script verificable · Experto · 40 min
 
 #### Explicación
 
@@ -211,7 +211,7 @@ backups/aurora-20260104.tar.gz
 
 **Si no ves eso:** devuelve el nombre a la carpeta `datos`.
 
-### Tema 4: Rotación automática de registros con logrotate · Integración · 30 min
+### Tema 4: Rotación automática de registros con logrotate · Experto · 30 min
 
 #### Explicación
 
@@ -259,7 +259,7 @@ ls -la /tmp/aurora-sys/logs-rotar | awk '{print $5, $9}' | grep aurora
 
 **Si no ves eso:** usa una ruta absoluta en el encabezado del bloque de `logrotate-aurora.conf` que coincida exactamente con el archivo creado.
 
-### Tema 5: Automatización declarativa de servidores con Ansible · Integración · 45 min
+### Tema 5: Automatización declarativa de servidores con Ansible · Experto · 45 min
 
 #### Explicación
 

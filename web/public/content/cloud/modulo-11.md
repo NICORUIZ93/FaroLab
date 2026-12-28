@@ -77,7 +77,7 @@ Quedan dos roles: `rol-sf` (para las máquinas de estados) y `rol-lambda` (para 
 
 ## Aprende construyendo
 
-### Tema 1: Tu primera máquina de estados · Básico · 45 min
+### Tema 1: Tu primera máquina de estados · Fundamentos · 45 min
 
 #### Explicación
 
@@ -175,7 +175,7 @@ El estado `X` apunta a `Y`, que no existe: Step Functions lo detecta al crear la
 
 **Si no ves eso:** si la ejecución se queda en `RUNNING`, espera más (el bucle `for` espera hasta 30 segundos); si `create-state-machine` dice `InvalidDefinition`, lee el texto del error: indica qué campo falta o qué estado no existe.
 
-### Tema 2: Decisiones, esperas y errores · Intermedio · 50 min
+### Tema 2: Decisiones, esperas y errores · Aplicación · 50 min
 
 #### Explicación
 
@@ -300,7 +300,7 @@ aws stepfunctions describe-execution --execution-arn $e --query output --output 
 
 **Si no ves eso:** si el `Choice` no entra por la rama esperada, comprueba que el campo se llama exactamente igual que en la entrada (`$.total`) y que el valor es un **número**, no un texto; si `jq` no existe, instálalo (`brew install jq` / `sudo apt install jq`).
 
-### Tema 3: Llamar a Lambda, reintentar y recuperarse · Intermedio · 55 min
+### Tema 3: Llamar a Lambda, reintentar y recuperarse · Aplicación · 55 min
 
 #### Explicación
 

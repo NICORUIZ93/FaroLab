@@ -10,7 +10,9 @@ Este capítulo responde una pregunta que en Control decide si un diseño es posi
 
 ## Aprende construyendo
 
-### Tema 1: Combinaciones lineales e independencia · Intermedio · 45 min
+### Tema 1: Combinaciones lineales e independencia · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Lay 1.7 (PDF 73–79). Estudia los **Ejemplos 1.7.1–1.7.3** (dependencia por reducción de filas) y **1.7.5–1.7.6** (por inspección).
 
@@ -24,6 +26,8 @@ A\mathbf{x} = \mathbf{b} \text{ tiene solución} \iff \mathbf{b} \text{ es combi
 
 **Independencia lineal.** Unos vectores son **linealmente independientes** si ninguno se puede obtener combinando los otros. Formalmente, si la única forma de lograr \(c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0}\) es con todos los \(c_i = 0\).
 
+#### Ejemplos
+
 **Ejemplo.** ¿Son independientes \((1, 2, 3)\), \((2, 4, 6)\) y \((1, 0, 1)\)? No: el segundo es el doble del primero. Aunque haya tres vectores, solo «apuntan» en dos direcciones distintas.
 
 **Cómo comprobarlo en general:** pon los vectores como columnas (o filas) de una matriz y elimina por Gauss. Si queda un pivote por vector, son independientes; si aparece una fila de ceros, hay dependencia.
@@ -32,7 +36,9 @@ A\mathbf{x} = \mathbf{b} \text{ tiene solución} \iff \mathbf{b} \text{ es combi
 
 > **Error común:** pensar que vectores «distintos» son independientes. \((1, 2)\) y \((2, 4)\) son distintos pero paralelos: dependientes.
 
-**Comprueba.** ¿Son independientes \((1, 1)\) y \((1, -1)\)? Escribe \((3, 1)\) como combinación de ellos.
+#### Comprueba que funciona
+
+¿Son independientes \((1, 1)\) y \((1, -1)\)? Escribe \((3, 1)\) como combinación de ellos.
 
 <details>
 <summary>Ver solución</summary>
@@ -41,7 +47,9 @@ A\mathbf{x} = \mathbf{b} \text{ tiene solución} \iff \mathbf{b} \text{ es combi
 
 </details>
 
-### Tema 2: Rango, espacio columna y espacio nulo · Intermedio · 45 min
+### Tema 2: Rango, espacio columna y espacio nulo · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Lay 2.8 y 2.9 (PDF 164–177). Estudia los **Ejemplos 2.8.4–2.8.7** (espacio nulo y columna) y **2.9.3** (rango); en 4.6 (PDF 248–256), el **Ejemplo 4.6.2** y el teorema del rango.
 
@@ -61,13 +69,17 @@ A\mathbf{x} = \mathbf{b} \text{ tiene solución} \iff \mathbf{b} \text{ es combi
 
 Lo que no aporta dimensión a la salida se pierde en el espacio nulo.
 
+#### Ejemplos
+
 **Ejemplo.** \(A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 0 & 1 \end{pmatrix}\). La fila 2 es el doble de la 1, así que al eliminar queda una fila de ceros: **rango 2**. Por el teorema, el espacio nulo tiene dimensión \(3 - 2 = 1\). Resolviendo \(A\mathbf{x} = \mathbf{0}\) sale \(\mathbf{x} = t(-1, -1, 1)\). Compruébalo: \(-1 - 2 + 3 = 0\), \(-2 - 4 + 6 = 0\), \(-1 + 0 + 1 = 0\). ✓
 
 **Rango y determinante:** una matriz \(n\times n\) tiene rango completo (\(n\)) si y solo si \(\det A \neq 0\).
 
 > **Error común:** contar las filas que no son cero **antes** de eliminar. El rango se cuenta en la forma escalonada; antes, ninguna fila es cero y parece que todas aportan.
 
-**Comprueba.** ¿Qué rango tiene \(\begin{pmatrix} 1 & 2 & 1 \\ 0 & 1 & 1 \\ 1 & 3 & 2 \end{pmatrix}\)?
+#### Comprueba que funciona
+
+¿Qué rango tiene \(\begin{pmatrix} 1 & 2 & 1 \\ 0 & 1 & 1 \\ 1 & 3 & 2 \end{pmatrix}\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -76,7 +88,9 @@ La fila 3 es la suma de las filas 1 y 2: al eliminar queda una fila de ceros. **
 
 </details>
 
-### Tema 3: Bases y coordenadas · Intermedio · 35 min
+### Tema 3: Bases y coordenadas · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Lay 2.9 y 4.4 (PDF 171–173 y 234–239). Estudia los **Ejemplos 2.9.1** (coordenadas en una base) y **4.4.1–4.4.4** (sistemas de coordenadas).
 
@@ -88,9 +102,13 @@ La fila 3 es la suma de las filas 1 y 2: al eliminar queda una fila de ceros. **
 
 **Cambio de base en forma matricial:** si \(P\) tiene los vectores de la base como columnas, entonces \(\mathbf{v} = P\mathbf{c}\) y \(\mathbf{c} = P^{-1}\mathbf{v}\). Como los vectores de una base son independientes, \(P\) siempre tiene inversa.
 
+#### Ejemplos
+
 > **Error común:** creer que cualquier 2 vectores de \(\mathbb{R}^2\) son una base. Deben ser independientes: \((1, 2)\) y \((2, 4)\) no generan el plano, solo una recta.
 
-**Comprueba.** ¿Son \((1, 0, 0)\), \((1, 1, 0)\) y \((1, 1, 1)\) una base de \(\mathbb{R}^3\)?
+#### Comprueba que funciona
+
+¿Son \((1, 0, 0)\), \((1, 1, 0)\) y \((1, 1, 1)\) una base de \(\mathbb{R}^3\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -99,7 +117,9 @@ Como columnas forman una matriz triangular con diagonal \((1, 1, 1)\): \(\det = 
 
 </details>
 
-### Tema 4: Espacios vectoriales y subespacios · Intermedio · 40 min
+### Tema 4: Espacios vectoriales y subespacios · Aplicación · 40 min
+
+#### Explicación
 
 **Para qué sirve:** las señales, los polinomios y las soluciones de una ecuación diferencial se suman y se escalan igual que las flechas. Al verlos como vectores, todo lo aprendido sirve también para ellos.
 
@@ -119,9 +139,13 @@ Como columnas forman una matriz triangular con diagonal \((1, 1, 1)\): \(\det = 
 
 **Por qué importa el cero.** Si multiplicas cualquier elemento por 0 obtienes el vector cero, así que un conjunto cerrado al escalar tiene que contenerlo.
 
+#### Ejemplos
+
 > **Error común:** creer que toda recta es un subespacio. Solo las que pasan por el origen.
 
-**Comprueba.** ¿Es subespacio el conjunto de vectores \((x, y)\) con \(x \ge 0\)?
+#### Comprueba que funciona
+
+¿Es subespacio el conjunto de vectores \((x, y)\) con \(x \ge 0\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -130,7 +154,9 @@ No. \((1,0)\) está dentro, pero \(-1\cdot(1,0) = (-1,0)\) queda fuera: no es ce
 
 </details>
 
-### Tema 5: Transformaciones lineales · Intermedio · 40 min
+### Tema 5: Transformaciones lineales · Aplicación · 40 min
+
+#### Explicación
 
 **Para qué sirve:** un sistema es lineal cuando la respuesta a una suma de entradas es la suma de las respuestas. Es la condición que permite usar matrices y función de transferencia.
 
@@ -139,6 +165,8 @@ No. \((1,0)\) está dentro, pero \(-1\cdot(1,0) = (-1,0)\) queda fuera: no es ce
 \[
 T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v}), \qquad T(c\,\mathbf{u}) = c\,T(\mathbf{u})
 \]
+
+#### Ejemplos
 
 **Ejemplo resuelto.** La derivada es lineal: \((f+g)' = f' + g'\) y \((cf)' = c f'\). Sobre los polinomios \(a + bx + cx^2\) produce \(b + 2cx\). En la base \(\{1, x, x^2\}\) es la matriz
 
@@ -154,7 +182,9 @@ Para \(p = 3 + 5x + 4x^2\), los coeficientes son \((3,5,4)\) y \(D\,p = (5, 8, 0
 
 > **Error común:** llamar lineal a \(y = mx + b\) con \(b \neq 0\). En álgebra lineal eso es una función **afín**.
 
-**Comprueba.** ¿Es lineal \(T(x, y) = (x + y,\; 3x)\)? Escribe su matriz.
+#### Comprueba que funciona
+
+¿Es lineal \(T(x, y) = (x + y,\; 3x)\)? Escribe su matriz.
 
 <details>
 <summary>Ver solución</summary>
@@ -163,7 +193,9 @@ Sí: cada salida es una combinación de \(x\) e \(y\) sin constantes ni potencia
 
 </details>
 
-### Tema 6: Ortogonalización de Gram-Schmidt · Avanzado · 40 min
+### Tema 6: Ortogonalización de Gram-Schmidt · Integración · 40 min
+
+#### Explicación
 
 **Para qué sirve:** convierte una base cualquiera en una con vectores perpendiculares, donde cada coordenada se calcula por separado con un producto punto.
 
@@ -175,6 +207,8 @@ Sí: cada salida es una combinación de \(x\) e \(y\) sin constantes ni potencia
 2. \(\mathbf{u}_2 = \mathbf{v}_2 - \dfrac{\mathbf{v}_2\cdot\mathbf{u}_1}{\mathbf{u}_1\cdot\mathbf{u}_1}\,\mathbf{u}_1\).
 3. Para cada vector siguiente, resta sus proyecciones sobre **todos** los \(\mathbf{u}\) anteriores.
 4. Si quieres longitud 1, divide cada \(\mathbf{u}\) entre su norma.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** \(\mathbf{v}_1 = (3, 4)\), \(\mathbf{v}_2 = (2, 1)\).
 
@@ -188,7 +222,9 @@ Sí: cada salida es una combinación de \(x\) e \(y\) sin constantes ni potencia
 
 > **Error común:** restar la proyección sobre los \(\mathbf{v}\) originales en vez de sobre los \(\mathbf{u}\) ya corregidos.
 
-**Comprueba.** Ortogonaliza \(\mathbf{v}_1 = (1,1)\), \(\mathbf{v}_2 = (2,0)\).
+#### Comprueba que funciona
+
+Ortogonaliza \(\mathbf{v}_1 = (1,1)\), \(\mathbf{v}_2 = (2,0)\).
 
 <details>
 <summary>Ver solución</summary>
@@ -197,7 +233,9 @@ Sí: cada salida es una combinación de \(x\) e \(y\) sin constantes ni potencia
 
 </details>
 
-### Tema 7: Mínimos cuadrados: ajustar una recta a las medidas · Avanzado · 45 min
+### Tema 7: Mínimos cuadrados: ajustar una recta a las medidas · Integración · 45 min
+
+#### Explicación
 
 **Para qué sirve:** para calibrar un sensor. Tienes más medidas que incógnitas, con ruido, y ninguna recta pasa por todas.
 
@@ -211,6 +249,8 @@ Sí: cada salida es una combinación de \(x\) e \(y\) sin constantes ni potencia
 
 **Por qué.** El mejor \(A\mathbf{x}\) es la proyección de \(\mathbf{b}\) sobre el espacio columna. Entonces el error \(\mathbf{b} - A\mathbf{x}\) es perpendicular a todas las columnas: \(A^{T}(\mathbf{b} - A\mathbf{x}) = 0\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Ajusta \(y = m t + c\) a los puntos \((0,1)\), \((1,3)\), \((2,4)\).
 
 1. \(A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \\ 2 & 1 \end{pmatrix}\), \(\mathbf{b} = (1,3,4)\).
@@ -220,7 +260,9 @@ Sí: cada salida es una combinación de \(x\) e \(y\) sin constantes ni potencia
 
 > **Error común:** olvidar la columna de unos. Sin ella obligas a la recta a pasar por el origen.
 
-**Comprueba.** Ajusta una constante \(y = c\) a las medidas 4,9; 5,1; 5,3.
+#### Comprueba que funciona
+
+Ajusta una constante \(y = c\) a las medidas 4,9; 5,1; 5,3.
 
 <details>
 <summary>Ver solución</summary>
@@ -367,7 +409,7 @@ Conecta los tanques: ahora el primero alimenta al segundo, y \(A = \begin{pmatri
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 ¿Son independientes \((2, -1)\) y \((-4, 2)\)?
 
 <details>
@@ -377,7 +419,7 @@ Conecta los tanques: ahora el primero alimenta al segundo, y \(A = \begin{pmatri
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 ¿Cuál es el rango de \(\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}\)?
 
 <details>
@@ -387,7 +429,7 @@ Conecta los tanques: ahora el primero alimenta al segundo, y \(A = \begin{pmatri
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Halla el espacio nulo de \(\begin{pmatrix} 1 & -2 \\ -3 & 6 \end{pmatrix}\).
 
 <details>
@@ -398,7 +440,7 @@ Halla el espacio nulo de \(\begin{pmatrix} 1 & -2 \\ -3 & 6 \end{pmatrix}\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Escribe \((5, 1)\) en la base \(\{(1, 1), (1, -1)\}\).
 
 <details>
@@ -408,7 +450,7 @@ Escribe \((5, 1)\) en la base \(\{(1, 1), (1, -1)\}\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 ¿Es controlable \(A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\), \(B = \begin{pmatrix} 0 \\ 1 \end{pmatrix}\) (un doble integrador: una masa que empujas)?
 
 <details>
@@ -419,7 +461,7 @@ Escribe \((5, 1)\) en la base \(\{(1, 1), (1, -1)\}\).
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «Tengo 3 vectores en \(\mathbb{R}^3\), así que forman una base».
 
 <details>
@@ -452,6 +494,8 @@ unidad:
 tolerancia: 0
 pista: La fila 2 es el doble de la fila 1: son dependientes.
 solucion: Rango 1: solo una fila independiente.
+paso: Rango 1: solo una fila independiente.
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -462,4 +506,6 @@ unidad:
 tolerancia: 0
 pista: Las dos filas son independientes.
 solucion: Rango 2: base de \(\mathbb{R}^2\).
+paso: Rango 2: base de \(\mathbb{R}^2\).
+paso: Resultado comprobado: 2.
 ```

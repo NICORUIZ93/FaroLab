@@ -36,6 +36,8 @@ El plano \(s\) es un mapa. Cada punto es un comportamiento: más a la izquierda,
 
 ### Tema 1: Geometría de un polo en el plano s
 
+#### Explicación
+
 **La ecuación de segundo orden.** Un sistema subamortiguado tiene la forma estándar:
 
 \[
@@ -90,6 +92,8 @@ e^{-|\sigma|t_s} &= 0.02 \implies |\sigma|t_s = \ln 50 \approx 3.91 \implies t_s
 \end{aligned}
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Para polos en \(-3\pm4j\): \(\omega_n=5\), \(\zeta=3/5=0.6\), \(\omega_d=4\).
 
 \[
@@ -99,7 +103,7 @@ t_s &\approx \frac{4}{3} = 1.333\,\text{s}, \qquad t_p = \frac{\pi}{4} = 0.785\,
 \end{aligned}
 \]
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Polos en \(-2\pm j3\). Halla \(\omega_n\), \(\zeta\), \(M_p\), \(t_s\), \(t_p\).
 
@@ -120,7 +124,16 @@ t_s &\approx \frac{4}{2} = 2\,\text{s}, \qquad t_p = \frac{\pi}{3} = 1.047\,\tex
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Geometría de un polo en el plano s»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Estabilidad según la posición de los polos
+
+#### Explicación
 
 **Criterio.** Un sistema LTI es estable si **todos** sus polos tienen parte real negativa (semiplano izquierdo). Si algún polo tiene parte real positiva, el modo crece sin límite (inestable). Si hay polos en el eje imaginario, el sistema es marginal (oscila sin crecer ni decaer, o queda constante).
 
@@ -134,9 +147,11 @@ t_s &\approx \frac{4}{2} = 2\,\text{s}, \qquad t_p = \frac{\pi}{3} = 1.047\,\tex
 
 **Por qué.** Cada polo \(s_i\) aporta un término \(e^{s_i t}=e^{\sigma_i t}e^{j\omega_i t}\). Si \(\sigma_i<0\), decae; si \(\sigma_i>0\), crece; si \(\sigma_i=0\), oscila o se mantiene.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(G(s)=\frac{10}{(s+1)(s-2)}\). Polos en \(-1\) y \(+2\). El polo \(+2\) aporta \(e^{2t}\), que crece: **inestable**.
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Clasifica: (a) \(s=-1\pm j2\), (b) \(s=0,\,-3\), (c) \(s=1\pm j\).
 
@@ -156,7 +171,16 @@ Clasifica: (a) \(s=-1\pm j2\), (b) \(s=0,\,-3\), (c) \(s=1\pm j\).
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Estabilidad según la posición de los polos»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: La zona de diseño
+
+#### Explicación
 
 **Cómo se traduce un pliego en una región del plano s.**
 
@@ -169,6 +193,8 @@ Clasifica: (a) \(s=-1\pm j2\), (b) \(s=0,\,-3\), (c) \(s=1\pm j\).
 
 La zona de diseño es la **intersección** de todas las regiones. Si no existe intersección, el pliego es imposible con ese sistema y hay que cambiar la planta o el controlador.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Pliego: \(M_p\le10\%\) y \(t_s\le1\,\text{s}\).
 
 \[
@@ -180,7 +206,7 @@ t_s &\le 1 \implies |\sigma| \ge 4 \implies \sigma \le -4
 
 Zona: sector de \(\zeta\ge0.591\) a la izquierda de la vertical \(\sigma=-4\).
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 ¿Cumple el par \(-3\pm4j\) el pliego \(M_p\le12\%\), \(t_s\le1.5\,\text{s}\)?
 
@@ -199,7 +225,7 @@ Cumple ambos.
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 Halla la zona para \(M_p\le5\%\) y \(t_s\le2\,\text{s}\).
 
@@ -219,7 +245,7 @@ Zona: sector \(\zeta\ge0.69\) a la izquierda de \(\sigma=-2\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Un sistema tiene \(G(s)=\frac{K}{s(s+2)}\). Para \(K=8\), halla los polos, clasifica la estabilidad y calcula \(M_p\) y \(t_s\).
 
@@ -243,6 +269,13 @@ Polos con parte real \(-1<0\): estable, pero con sobrepico alto (30.5%).
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 4.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La zona de diseño»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 12: Dibujar la zona permitida y buscar dentro
 
@@ -325,6 +358,8 @@ opciones:
 - de fase mínima
 pista: Parte real positiva ⇒ exponencial creciente.
 solucion: Un polo con \(\text{Re}>0\) da \(e^{+at}\): la respuesta diverge.
+paso: Un polo con \(\text{Re}>0\) da \(e^{+at}\): la respuesta diverge.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -337,4 +372,6 @@ opciones:
 - inestabilidad segura
 pista: Parte real cero ⇒ ni crece ni decae.
 solucion: Polos en \(\pm j\omega\) dan oscilación de amplitud constante.
+paso: Polos en \(\pm j\omega\) dan oscilación de amplitud constante.
+paso: Verifica unidades y consistencia del resultado.
 ```

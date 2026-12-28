@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: Namespaces: espacios separados dentro del clúster · Básico · 35 min
+### Tema 1: Namespaces: espacios separados dentro del clúster · Fundamentos · 35 min
 
 #### Explicación
 
@@ -117,7 +117,7 @@ Borrar un namespace borra **todo** lo que contiene, en cascada. Es la forma más
 
 ---
 
-### Tema 2: Etiquetas, selectores y anotaciones · Intermedio · 40 min
+### Tema 2: Etiquetas, selectores y anotaciones · Aplicación · 40 min
 
 #### Explicación
 

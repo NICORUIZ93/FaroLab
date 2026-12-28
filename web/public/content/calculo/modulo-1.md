@@ -18,35 +18,38 @@ La derivada mide qué tan rápido cambia algo en un instante: la velocidad a par
 
 ## Aprende construyendo
 
-### Tema 1: Pendiente de la recta tangente como límite de secantes · Básico · 25 min
+### Tema 1: Pendiente de la recta tangente como límite de secantes · Fundamentos · 25 min
 
 > 📖 Larson 2.1 (PDF 114–117). Estudia los **Ejemplos 2.1.1–2.1.2** (pendiente de la tangente como límite).
 
 #### Explicación
 
-Una recta secante une dos puntos reales de la curva, \((a,f(a))\) y \((a+h,f(a+h))\), y mide la tasa de cambio *promedio* en el intervalo \([a,a+h]\). Al hacer \(h\to 0\), el segundo punto se desliza sobre la curva hacia el primero y la secante gira hasta volverse la **recta tangente**, cuya pendiente mide la tasa de cambio *instantánea* en \(x=a\).
-
-Su pendiente es el cociente \(\frac{f(x+h) - f(x)}{h}\). Cuando acercamos el segundo punto al primero haciendo \(h \to 0\), ese cociente se convierte en la pendiente de la **recta tangente** en \(x\): el paso de lo promedio a lo instantáneo.
+Una recta secante une dos puntos reales de la curva, \((a,f(a))\) y \((a+h,f(a+h))\), y su pendiente \(\frac{f(a+h)-f(a)}{h}\) mide la tasa de cambio *promedio* en el intervalo \([a,a+h]\). Al hacer \(h\to 0\), el segundo punto se desliza hacia el primero y la secante gira hasta volverse la **recta tangente**, cuya pendiente mide la tasa de cambio *instantánea* en \(x=a\).
 
 ![Rectas secantes convergiendo a la tangente](/content/figures/calculo/m02-secante-tangente.svg)
 
+Mira en la figura cómo cada recta secante se inclina más cerca de la curva al achicar \(h\), hasta tocarla en un solo punto.
+
 #### Ejemplos
 
-Tienes la carga \(q(t) = 3t^2 + 2t\) y quieres pasar de la corriente promedio en un intervalo a la corriente instantánea en \(t = 2\,\text{s}\).
+Tienes la altura \(y(x) = 3x^2 + 2x\) y quieres pasar de la pendiente promedio en \([2,\,2+h]\) a la pendiente instantánea de la tangente en \(x = 2\).
 
 ```pasos
-titulo: De la corriente promedio a la instantánea en t=2
-paso: La corriente promedio en \([2,\,2+h]\) es \(\frac{q(2+h)-q(2)}{h}\).
-paso: Con \(q(t)=3t^2+2t\), el numerador se simplifica a \(14h+3h^2\).
+titulo: De la pendiente secante a la tangente en x=2
+paso: La pendiente promedio en \([2,\,2+h]\) es \(\frac{y(2+h)-y(2)}{h}\).
+paso: Con \(y(x)=3x^2+2x\), el numerador se simplifica a \(14h+3h^2\).
 paso: El cociente queda \(14+3h\).
-paso: Al hacer \(h\to 0\), la corriente instantánea en \(t=2\) es \(14\,\text{A}\).
+paso: Al hacer \(h\to 0\), la pendiente de la tangente en \(x=2\) es \(14\).
 ```
 
 #### Comprueba que funciona
 
-La pendiente instantánea en \(t=2\) es \(14\,\text{A}\). Coincide con derivar directamente \(q(t)=3t^2+2t\) (lo verás en el Tema 3): \(i=6t+2\), así que \(i(2)=14\,\text{A}\).
+1. Evalúa la pendiente secante \(14+3h\) para \(h = 1\), \(h = 0{,}1\) y \(h = 0{,}01\): obtienes \(17\), \(14{,}3\) y \(14{,}03\), acercándose a \(14\).
+2. **Rompe y comprueba · 2 min:** sustituye \(h = 0\) antes de dividir entre \(h\) en \(\frac{14h+3h^2}{h}\). Llegas a \(0/0\), lo que demuestra por qué siempre se factoriza y simplifica \(h\) antes de tomar el límite.
 
-### Tema 2: Definición formal f'(x) = lim (f(x+h)-f(x))/h · Básico · 30 min
+**Si no ves eso:** revisa la expansión \((2+h)^2 = 4 + 4h + h^2\); olvidar el término \(4h\) cambia el coeficiente lineal y altera el resultado.
+
+### Tema 2: Definición formal f'(x) = lim (f(x+h)-f(x))/h · Fundamentos · 30 min
 
 > 📖 Larson 2.1 (PDF 117–120). Estudia los **Ejemplos 2.1.3–2.1.5** (derivada por el proceso de límite) y **2.1.6–2.1.7** (dónde no hay derivada).
 
@@ -76,7 +79,7 @@ paso: Al hacer \(h\to 0\), queda \(f'(x)=2x\).
 
 En \(x=3\), la fórmula da \(f'(3)=2(3)=6\): la pendiente de la tangente a \(y=x^2\) en ese punto. Más adelante la regla de la potencia dará el mismo \(2x\) sin pasar por el límite.
 
-### Tema 3: Derivadas por definición: constante, x^n, raíz · Intermedio · 40 min
+### Tema 3: Derivadas por definición: constante, x^n, raíz · Aplicación · 40 min
 
 > 📖 Larson 2.2 (PDF 125–129). Estudia los **Ejemplos 2.2.1–2.2.5** (constante, potencia y múltiplo constante).
 
@@ -106,7 +109,7 @@ f'(x) &= \lim_{h \to 0} \frac{\sqrt{x + h} - \sqrt{x}}{h} \cdot \frac{\sqrt{x + 
 
 El resultado coincide con la regla de la potencia aplicada a \(x^{1/2}\): \(\tfrac{1}{2}x^{-1/2}=\tfrac{1}{2\sqrt{x}}\). Así, la definición y la regla dan lo mismo; la regla solo te ahorra el límite.
 
-### Tema 4: La derivada como razón de cambio (velocidad, corriente i = dq/dt) · Básico · 25 min
+### Tema 4: La derivada como razón de cambio (velocidad, corriente i = dq/dt) · Aplicación · 25 min
 
 > 📖 Larson 2.2, final (PDF 131–133): razones de cambio. Estudia los **Ejemplos 2.2.9–2.2.10** (velocidad).
 
@@ -133,7 +136,7 @@ paso: Evalúa en \(t=0\): \(v(0)=9\,\text{m/s}\).
 
 La derivada hereda las unidades del cociente: \(i=dq/dt\) sale en \(\text{C/s}=\text{A}\) y \(v=dx/dt\) en \(\text{m/s}\). Si un resultado no cuadra dimensionalmente, hay un error en el cálculo.
 
-### Tema 5: Regla de la suma, producto y cociente (demostradas) · Básico · 35 min
+### Tema 5: Regla de la suma, producto y cociente (demostradas) · Aplicación · 35 min
 
 > 📖 Larson 2.3 (PDF 137–141). Estudia los **Ejemplos 2.3.1–2.3.5** (producto y cociente).
 
@@ -170,7 +173,7 @@ paso: Factoriza: \(x^2(3+x)e^x\).
 
 Si derivar cada factor por separado funcionara, \((x\cdot x)'\) daría \(1\cdot 1=1\); pero la regla del producto da \(x^2{}'=2x\), que es lo correcto. Derivar factores por separado está mal.
 
-### Tema 6: Regla de la cadena · Intermedio · 30 min
+### Tema 6: Regla de la cadena · Aplicación · 30 min
 
 > 📖 Larson 2.4 (PDF 148–154). Estudia los **Ejemplos 2.4.1–2.4.6** y **2.4.10–2.4.12** (cadena con funciones trigonométricas).
 
@@ -197,7 +200,7 @@ paso: Evalúa en \(x=0\): \(4(1)^3\cdot 3=12\).
 
 Sin la cadena, derivar \(\operatorname{sen}(5t)\) daría \(\cos(5t)\); con la cadena da \(5\cos(5t)\), porque la derivada interna de \(5t\) es \(5\). Olvidar ese factor es el error más común.
 
-### Tema 7: Derivadas de e^x y ln x deducidas · Intermedio · 30 min
+### Tema 7: Derivadas de e^x y ln x deducidas · Aplicación · 30 min
 
 > 📖 Larson 5.1 (PDF 342–348) y 5.4 (PDF 370–373). Estudia los **Ejemplos 5.1.3** y **5.1.6** (derivación logarítmica) y **5.4.3** (derivadas de exponenciales).
 
@@ -230,7 +233,7 @@ paso: El resultado es \(\dfrac{2x+4}{x^2+4x+5}\).
 
 La exponencial es la única función (salvo constante) que es su propia derivada: por eso aparece en todo lo que crece o decae en el tiempo, como la carga de un condensador. Deriva \(e^x\) y obtienes \(e^x\) otra vez.
 
-### Tema 8: Derivadas de seno y coseno deducidas · Intermedio · 30 min
+### Tema 8: Derivadas de seno y coseno deducidas · Aplicación · 30 min
 
 > 📖 Larson 2.2 (PDF 130) y 2.3 (PDF 142). Estudia los **Ejemplos 2.2.8** y **2.3.8** (derivadas de funciones trigonométricas).
 
@@ -262,7 +265,7 @@ paso: Multiplica por \(L\): \(v_L(t)=0{,}05\cdot 200\pi\cos(100\pi t)=10\pi\cos(
 
 Al derivar una senoide aparece un coseno: la tensión va 90° adelantada respecto a la corriente. Es el mismo desfase de \(90°\) que da el \(j\) de la impedancia de un inductor.
 
-### Tema 9: Derivación implícita y derivadas de orden superior · Intermedio · 25 min
+### Tema 9: Derivación implícita y derivadas de orden superior · Aplicación · 25 min
 
 > 📖 Larson 2.5 (PDF 159–164) y 2.3 (PDF 143–144). Estudia los **Ejemplos 2.5.1–2.5.4** (derivación implícita) y **2.3.10** (segunda derivada como aceleración).
 

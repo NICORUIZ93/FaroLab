@@ -10,7 +10,9 @@ Este es el capítulo que conecta directamente con Control. Las raíces de un pol
 
 ## Aprende construyendo
 
-### Tema 1: Ecuación cuadrática: factorizar, completar el cuadrado y fórmula general · Intermedio · 50 min
+### Tema 1: Ecuación cuadrática: factorizar, completar el cuadrado y fórmula general · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 3.3 (PDF 143–151). Estudia los **Ejemplos 3.3.1–3.3.3** (factorización), **3.3.5** (completar el cuadrado) y **3.3.6–3.3.8** (fórmula cuadrática, raíz repetida y sin raíces reales).
 
@@ -23,6 +25,8 @@ Este es el capítulo que conecta directamente con Control. Las raíces de un pol
 ![Completar el cuadrado: la esquina que falta](/content/figures/matematicas-base/m05-completar-cuadrado.svg)
 
 En el dibujo, \(x^2 + bx\) es un cuadrado de lado \(x\) más dos rectángulos de \(x\times\frac{b}{2}\). Para cerrar el cuadrado grande de lado \(x + \frac{b}{2}\) falta una esquina de área \(\left(\frac{b}{2}\right)^2\).
+
+#### Ejemplos
 
 **Ejemplo.** \(x^2 + 4x + 1 = 0\).
 
@@ -53,7 +57,9 @@ x = \frac{-3 \pm 5}{4} \;\Rightarrow\; x = \frac{2}{4} = \frac{1}{2} \quad\text{
 
 > **Error común:** escribir \(-b\) mal cuando \(b\) es negativo. Si \(b = -6\), entonces \(-b = +6\). Escribe siempre los valores de \(a\), \(b\) y \(c\) **con su signo** antes de sustituir.
 
-**Comprueba.** Calcula el discriminante de \(s^2 + 2s + 5\) y di qué tipo de raíces tiene.
+#### Comprueba que funciona
+
+Calcula el discriminante de \(s^2 + 2s + 5\) y di qué tipo de raíces tiene.
 
 <details>
 <summary>Ver solución</summary>
@@ -62,7 +68,9 @@ x = \frac{-3 \pm 5}{4} \;\Rightarrow\; x = \frac{2}{4} = \frac{1}{2} \quad\text{
 
 </details>
 
-### Tema 2: Números complejos y la unidad imaginaria j · Intermedio · 50 min
+### Tema 2: Números complejos y la unidad imaginaria j · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 3.4 (PDF 154–158). Estudia los **Ejemplos 3.4.1–3.4.6**. El libro escribe \(i\); en ingeniería eléctrica usamos \(j\) porque \(i\) es la corriente.
 
@@ -97,9 +105,13 @@ En matemáticas se escribe \(i\); en ingeniería eléctrica, \(j\), porque \(i\)
 
 Esta idea de giro es exactamente lo que hace una bobina con la corriente: la desfasa 90°.
 
+#### Ejemplos
+
 > **Error común:** en el producto, dejar \(-10j^2\) como \(-10\). Recuerda que \(j^2 = -1\), así que \(-10j^2 = +10\).
 
-**Comprueba.** Calcula \(\dfrac{10}{3 + 4j}\).
+#### Comprueba que funciona
+
+Calcula \(\dfrac{10}{3 + 4j}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -108,13 +120,17 @@ Multiplica por el conjugado: \(\dfrac{10(3 - 4j)}{9 + 16} = \dfrac{30 - 40j}{25}
 
 </details>
 
-### Tema 3: Raíces complejas de la cuadrática · Intermedio · 30 min
+### Tema 3: Raíces complejas de la cuadrática · Aplicación · 30 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 3.4 (PDF 159). Estudia el **Ejemplo 3.4.7** (soluciones complejas de una cuadrática).
 
 **Para qué sirve:** cuando el discriminante es negativo, las raíces son complejas, y en Control su parte real dice **qué tan rápido** se apaga la oscilación y su parte imaginaria **a qué ritmo** oscila.
 
 **Con \(j\), la raíz de un negativo existe:** \(\sqrt{-16} = \sqrt{16}\cdot\sqrt{-1} = 4j\).
+
+#### Ejemplos
 
 **Ejemplo resuelto.** \(s^2 + 2s + 5 = 0\).
 
@@ -127,7 +143,9 @@ Las dos raíces son **conjugadas**: siempre salen en pareja cuando el polinomio 
 
 **Lo que significan:** parte real \(-1\) → la respuesta decae como \(e^{-t}\); parte imaginaria \(2\) → oscila con frecuencia angular \(2\ \text{rad/s}\). Lo comprobarás en el Capítulo 6 (exponenciales) y en Control.
 
-**Comprueba.** Resuelve \(x^2 - 2x + 5 = 0\).
+#### Comprueba que funciona
+
+Resuelve \(x^2 - 2x + 5 = 0\).
 
 <details>
 <summary>Ver solución</summary>
@@ -231,7 +249,7 @@ Su tamaño (módulo) es \(|I| = \sqrt{1{,}2^2 + 1{,}6^2} = \sqrt{4} = \mathbf{2\
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Resuelve \(x^2 - 6x + 5 = 0\) por factorización y comprueba con la fórmula general.
 
 <details>
@@ -242,7 +260,7 @@ Resuelve \(x^2 - 6x + 5 = 0\) por factorización y comprueba con la fórmula gen
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Calcula \((2 - j)(3 + 2j)\).
 
 <details>
@@ -253,7 +271,7 @@ Calcula \((2 - j)(3 + 2j)\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Resuelve \(x^2 + 4x + 1 = 0\) completando el cuadrado.
 
 <details>
@@ -265,7 +283,7 @@ Resuelve \(x^2 + 4x + 1 = 0\) completando el cuadrado.
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Calcula \(\dfrac{2 + 3j}{1 - j}\).
 
 <details>
@@ -276,7 +294,7 @@ Calcula \(\dfrac{2 + 3j}{1 - j}\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Halla los polos de \(s^2 + 6s + 13\) y di si el sistema oscila y si es estable.
 
 <details>
@@ -288,7 +306,7 @@ Halla los polos de \(s^2 + 6s + 13\) y di si el sistema oscila y si es estable.
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «\(s^2 + 9 = 0 \Rightarrow s = \pm 3\)».
 
 <details>
@@ -318,6 +336,8 @@ unidad:
 tolerancia: 0
 pista: Factoriza \((x-2)(x-3)=0\).
 solucion: Raíces 2 y 3; la mayor es 3.
+paso: Raíces 2 y 3; la mayor es 3.
+paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -328,6 +348,8 @@ unidad:
 tolerancia: 0
 pista: Por definición \(j=\sqrt{-1}\).
 solucion: \(j^2=-1\).
+paso: \(j^2=-1\).
+paso: Resultado comprobado: -1.
 ```
 
 ```practica
@@ -338,4 +360,6 @@ unidad:
 tolerancia: 1%
 pista: \(|a+bj|=\sqrt{a^2+b^2}\).
 solucion: \(\sqrt{9+16}=5\).
+paso: \(\sqrt{9+16}=5\).
+paso: Resultado comprobado: 5.
 ```

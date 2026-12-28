@@ -20,7 +20,9 @@ Resolver un RLC en el tiempo pide plantear una ecuación diferencial y buscar co
 
 ### Tema 1: Circuitos en s, función de transferencia, polos y ceros · Integración · 45 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 ¿Cómo resuelves un circuito RLC completo con condiciones iniciales sin plantear ninguna EDO en el tiempo?
 
 Transformando \(v_L = L\,di/dt\) con Laplace obtenemos \(V_L(s) = sL\,I_L(s) - L\,i_L(0^-)\), y para el capacitor \(I_C(s) = sC\,V_C(s) - C\,v_C(0^-)\). Con **condiciones iniciales nulas**, todo circuito se vuelve puramente algebraico con impedancias \(Z_R = R\), \(Z_L = sL\) y \(Z_C = \frac{1}{sC}\):
@@ -33,11 +35,20 @@ Transformando \(v_L = L\,di/dt\) con Laplace obtenemos \(V_L(s) = sL\,I_L(s) - L
 
 Las raíces del numerador son los **ceros**, las del denominador son los **polos** (¡los mismos autovalores que en [Cálculo, capítulo 8](/curso/calculo/8)!). Un sistema LTI es estable si y solo si **todos sus polos están en el semiplano izquierdo** (\(\operatorname{Re}(p_k) < 0\)).
 
-#### Procedimiento y ejemplo resuelto paso a paso (Circuitos en s, función de transferencia, polos y ceros)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Circuitos en s, función de transferencia, polos y ceros)**
 
 **Ejemplo.** Filtro RC pasa-bajas (entrada en R+C, salida en C). En el dominio \(s\), el capacitor es \(1/(sC)\) y por divisor de tensión:
 - \(H(s)=\dfrac{1/(sC)}{R+1/(sC)}=\dfrac{1}{1+RCs}\).
 - **Polo** en \(s=-1/(RC)\) (y sin ceros finitos). Con \(R=1\,\text{k}\Omega\), \(C=1\,\mu\text{F}\): polo en \(s=-1000\,\text{rad/s}\), la frecuencia de corte.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Circuitos en s, función de transferencia, polos y ceros»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 8: Un RLC con el capacitor ya cargado
 
@@ -114,9 +125,11 @@ corriente máxima: 1.000 A en t = 0.35 s   (a mano: ln(2)/2 = 0.347 s)
 | \(I = \frac{12}{(s+2)(s+4)}\) | No restaste la carga previa | La tensión que empuja es \(12-4 = 8\) V. |
 | \(i(0) \ne 0\) | Pusiste \(\frac1{sL}\) para la bobina | La bobina es \(sL\); el capacitor es \(\frac{1}{sC}\). |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 2: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Función de transferencia RLC](/content/figures/senales/senales-sistemas-m8-fig2-719.svg)
 
@@ -132,7 +145,7 @@ Polos en \(\mathbf{s = -2}\) y \(\mathbf{s = -4}\) (estable, sobreamortiguado).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Respuesta al escalón por Laplace](/content/figures/senales/senales-sistemas-m8-fig3-719.svg)
 
@@ -147,7 +160,7 @@ Para el RLC anterior con \(V_i(s) = 12/s\) (escalón de \(12\,\text{V}\), reposo
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Condición inicial en Laplace](/content/figures/senales/senales-sistemas-m8-fig4-719.svg)
 
@@ -162,7 +175,7 @@ Un inductor \(L = 0.5\,\text{H}\) con \(i_L(0^-) = 4\,\text{A}\) se conecta en \
 
 </details>
 
-#### Ejercicio 4 (Nivel 3 · Examen)
+**Ejercicio 4 (Nivel 3 · Examen)**
 
 ![Estabilidad en el plano s](/content/figures/senales/senales-sistemas-m8-fig5-719.svg)
 
@@ -175,7 +188,7 @@ Un inductor \(L = 0.5\,\text{H}\) con \(i_L(0^-) = 4\,\text{A}\) se conecta en \
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice dónde están los polos de un sistema estable en el plano \(s\).
 
 <details>
@@ -185,7 +198,7 @@ Todos estrictamente en el semiplano izquierdo (\(\operatorname{Re}(s) < 0\)).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero pasó a Laplace un circuito cuya bobina ya llevaba 2 A, y la reemplazó solo por \(sL\). ¿Dónde está el error?
 
@@ -194,7 +207,16 @@ Un compañero pasó a Laplace un circuito cuya bobina ya llevaba 2 A, y la reemp
 
 Perdió la energía guardada. \(\mathcal{L}\{L\frac{di}{dt}\} = sLI(s)-Li(0^-)\): además de \(sL\) va una fuente de valor \(Li(0^-)\) en serie. En el capacitor, una fuente \(\frac{v(0^-)}{s}\) en serie, o \(Cv(0^-)\) de corriente en paralelo.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(G(s) = \frac{Y(s)}{U(s)}\) (con condiciones iniciales nulas); estabilidad \(\iff \operatorname{Re}(\text{polos}) < 0\).
@@ -212,4 +234,6 @@ unidad:
 tolerancia: 1%
 pista: \(k=1/C\).
 solucion: \(1/0{,}5=2\), así \(Z_C=2/s\).
+paso: \(1/0{,}5=2\), así \(Z_C=2/s\).
+paso: Resultado comprobado: 2.
 ```

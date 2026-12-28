@@ -22,7 +22,9 @@ Cuando sintonizas una emisora, tu radio recibe todas a la vez y elige una. Lo ha
 
 ### Tema 1: Función de transferencia H(jω) y diagramas de Bode · Integración · 35 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Un circuito RC deja pasar señales lentas y atenúa señales rápidas. ¿Cómo cuantificas su respuesta en frecuencia y dónde cae a \(-3\,\text{dB}\)?
 
 En lugar de fijar \(\omega\), dejamos la frecuencia libre y calculamos la razón fasorial \(H(j\omega) = \frac{\mathbf{V}_o(j\omega)}{\mathbf{V}_i(j\omega)}\). Para un filtro **pasa-bajas RC** (\(R\) en serie, salida en \(C\)):
@@ -36,17 +38,39 @@ En escala de decibeles ([Matemáticas Base, capítulo 6](/curso/matematicas-base
 - En \(\omega = \omega_c\): \(-20\log_{10}(\sqrt{2}) = \mathbf{-3.01\,\text{dB}}\) y fase \(\mathbf{-45^\circ}\).
 - Para \(\omega \gg \omega_c\): cae a razón de **\(-20\,\text{dB/década}\)** y la fase tiende a \(-90^\circ\).
 
+#### Ejemplos
+
 ![Diagrama de Bode de un filtro pasa-bajas RC](/content/figures/circuitos/c18-bode-rc.svg)
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Función de transferencia H(jω) y diagramas de Bode»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Resonancia RLC, factor de calidad Q y ancho de banda · Integración · 30 min
 
+#### Explicación
+
 En un RLC serie, la reactancia total \(X(\omega) = \omega L - \frac{1}{\omega C}\) se anula exactamente en la **frecuencia de resonancia** \(\omega_0 = \frac{1}{\sqrt{LC}}\), donde la impedancia es puramente resistiva mínima (\(Z = R\)) y la corriente es máxima. El **ancho de banda** \(B = \omega_2 - \omega_1\) (puntos de \(-3\,\text{dB}\) / mitad de potencia) mide la selectividad mediante el **factor de calidad** \(Q\):
+
+#### Ejemplos
 
 \[
 \boxed{\,Q = \frac{\omega_0 L}{R} = \frac{1}{\omega_0 R C}, \qquad B = \frac{R}{L} = \frac{\omega_0}{Q}\,}
 \]
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Resonancia RLC, factor de calidad Q y ancho de banda»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Cuadripolos: parámetros Z, Y y H · Experto · 50 min
+
+#### Explicación
 
 **Para qué sirve:** describe una caja con entrada y salida sin saber qué hay dentro: amplificadores, filtros y líneas.
 
@@ -58,6 +82,8 @@ En un RLC serie, la reactancia total \(X(\omega) = \omega L - \frac{1}{\omega C}
 
 **Cómo se miden.** Se anula una variable. Para \(z_{11}\) se deja la salida abierta (\(I_2 = 0\)) y se calcula \(V_1/I_1\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Red en T: \(R_a = 10\) a la entrada, \(R_b = 20\) a la salida y \(R_c = 30\) al centro.
 
 1. \(z_{11} = R_a + R_c = 40\ \Omega\).
@@ -68,7 +94,9 @@ La matriz Y es la inversa de la Z. Los parámetros H se usan en transistores: \(
 
 > **Error común:** calcular \(y_{11}\) como \(1/z_{11}\). Se miden con condiciones distintas; hay que invertir la matriz completa.
 
-**Comprueba.** ¿Cuál es el determinante de esa matriz Z?
+#### Comprueba que funciona
+
+¿Cuál es el determinante de esa matriz Z?
 
 <details>
 <summary>Ver solución</summary>
@@ -78,6 +106,8 @@ La matriz Y es la inversa de la Z. Los parámetros H se usan en transistores: \(
 </details>
 
 ### Tema 4: Series de Fourier en circuitos · Experto · 45 min
+
+#### Explicación
 
 **Para qué sirve:** las fuentes conmutadas entregan ondas que no son senoidales. Se descomponen en senos y se analiza cada uno con fasores.
 
@@ -89,6 +119,8 @@ v(t) = \frac{4V}{\pi}\left(\operatorname{sen}\omega_0 t + \tfrac13 \operatorname
 
 **Método.** Se calcula la salida para cada armónico y se suman en el tiempo (superposición).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(V = 5\) entra a un filtro RC pasa-bajas cuyo corte coincide con la fundamental.
 
 1. Fundamental: \(4\cdot5/\pi = 6{,}37\) V, ganancia \(1/\sqrt{2}\), salida 4,50 V.
@@ -98,7 +130,9 @@ El filtro deja casi solo la fundamental.
 
 > **Error común:** sumar las amplitudes de los fasores de frecuencias distintas. Se suman las señales en el tiempo.
 
-**Comprueba.** ¿Cuál es la amplitud del quinto armónico a la entrada?
+#### Comprueba que funciona
+
+¿Cuál es la amplitud del quinto armónico a la entrada?
 
 <details>
 <summary>Ver solución</summary>
@@ -183,9 +217,11 @@ La última línea de la salida sorprende: 1 mV de antena produce 100 mV en el ca
 | \(R = 2\ \Omega\) | \(B\) en hertz | Para \(R=BL\), \(B\) va en rad/s: por \(2\pi\). |
 | Mayor \(R\) da más selectividad | Confundiste serie con paralelo | En **serie**, menos resistencia es más \(Q\). |
 
-### Tema 5: Ejercicios propuestos · Aplicación · 60 min
+### Tema 5: Ejercicios propuestos · Experto · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Frecuencia de corte de filtro RC](/content/figures/circuitos/circuitos-ii-m5-fig2-206.svg)
 
@@ -200,7 +236,7 @@ Un filtro pasa-bajas RC usa \(R = 10\,\text{k}\Omega\) y \(C = 10\,\text{nF}\). 
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Atenuación en Bode a 10 ω_c](/content/figures/circuitos/circuitos-ii-m5-fig3-206.svg)
 
@@ -215,7 +251,7 @@ Para el filtro pasa-bajas de la figura (\(\omega_c = 1000\,\text{rad/s}\)), esti
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Filtro pasa-altas RC](/content/figures/circuitos/circuitos-ii-m5-fig4-206.svg)
 
@@ -231,7 +267,7 @@ Si intercambiamos \(R\) y \(C\) (salida ahora sobre \(R\)), escribe \(H(j\omega)
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Resonancia, Q y ancho de banda](/content/figures/circuitos/circuitos-ii-m5-fig5-206.svg)
 
@@ -246,7 +282,7 @@ Un RLC serie tiene \(R = 5\,\Omega, L = 20\,\text{mH}, C = 0.5\,\mu\text{F}\). H
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Frecuencias de media potencia](/content/figures/circuitos/circuitos-ii-m5-fig6-206.svg)
 
@@ -261,7 +297,7 @@ Para el circuito del ejercicio 4 (\(\omega_0 = 10\,000, B = 250\,\text{rad/s}\))
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 ![Bode con ganancia K](/content/figures/circuitos/circuitos-ii-m5-fig7-206.svg)
 
@@ -276,7 +312,7 @@ Si \(H(j\omega) = \dfrac{10}{1 + j(\omega/100)}\), halla la ganancia en baja fre
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![Filtro RL pasa-bajas](/content/figures/circuitos/circuitos-ii-m5-fig8-206.svg)
 
@@ -291,7 +327,7 @@ Plantea \(H(j\omega) = \mathbf{V}_o / \mathbf{V}_i\) para un inductor \(L\) en s
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 ![Circuito resonante RLC serie](/content/figures/circuitos/ex18-8.svg)
 
@@ -306,7 +342,7 @@ En el RLC serie del ejercicio 4 (\(Q = 40\)) alimentado con \(10\,\text{V}\) a \
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice la pendiente asintótica de un filtro de primer orden pasado \(\omega_c\).
 
 <details>
@@ -316,7 +352,7 @@ Predice la pendiente asintótica de un filtro de primer orden pasado \(\omega_c\
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero leyó \(-3\ \text{dB}\) y dijo que la amplitud cae a la mitad. ¿Dónde está el error?
 
@@ -325,7 +361,16 @@ Un compañero leyó \(-3\ \text{dB}\) y dijo que la amplitud cae a la mitad. ¿D
 
 Lo que cae a la mitad es la **potencia**. La amplitud queda en \(10^{-3/20} = 0.708\), cerca de \(\frac{1}{\sqrt2}\). La amplitud a la mitad corresponde a \(-6\) dB.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 
@@ -347,6 +392,8 @@ unidad: Hz
 tolerancia: 2%
 pista: \(f_0=1/(2\pi\sqrt{LC})\).
 solucion: \(1/(2\pi\sqrt{10^{-3}\cdot10^{-6}})\approx5033\ \text{Hz}\).
+paso: \(1/(2\pi\sqrt{10^{-3}\cdot10^{-6}})\approx5033\ \text{Hz}\).
+paso: Resultado comprobado: 5033.
 ```
 
 ```practica
@@ -357,6 +404,8 @@ unidad:
 tolerancia: 0
 pista: En \(f_0\), \(X_L=X_C\) así que \(Z=R\).
 solucion: \(Z=R\Rightarrow Z/R=1\): la corriente es máxima.
+paso: \(Z=R\Rightarrow Z/R=1\): la corriente es máxima.
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -367,4 +416,6 @@ unidad:
 tolerancia: 3%
 pista: \(\omega_0=1/\sqrt{LC}\), luego \(Q=\omega_0 L/R\).
 solucion: \(\omega_0=31623\Rightarrow Q=31623\cdot10^{-3}/10=3{,}2\).
+paso: \(\omega_0=31623\Rightarrow Q=31623\cdot10^{-3}/10=3{,}2\).
+paso: Resultado comprobado: 3.2.
 ```

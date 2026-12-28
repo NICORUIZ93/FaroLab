@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Proyecto Gradle con JUnit 5 y AssertJ · Básico · 20 min
+### Tema 1: Proyecto Gradle con JUnit 5 y AssertJ · Fundamentos · 20 min
 
 #### Explicación
 
@@ -201,7 +201,7 @@ Gradle corre todas las clases de prueba que encuentra en `src/test/java`: por es
 
 **Si no ves eso:** si `gradle wrapper` no se reconoce, Gradle no está instalado → instálalo o crea el proyecto desde IntelliJ IDEA con Build system Gradle. Si `./gradlew test` termina en `BUILD SUCCESSFUL` sin ninguna línea `PASSED`, la prueba quedó fuera de `src/test/java/co/reparto/` → muévela a esa ruta exacta.
 
-### Tema 2: Estructura Arrange-Act-Assert (Dado-Cuando-Entonces) · Básico · 15 min
+### Tema 2: Estructura Arrange-Act-Assert (Dado-Cuando-Entonces) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -354,7 +354,7 @@ Solo falla `envioExpress`, y dice qué esperaba (`12600`) y qué recibió (`8600
 **Si no ves eso:** si en el paso 3 todo sigue en `PASSED`, el archivo no quedó guardado o borraste el recargo en otra copia de la clase → revisa que editas el de `src/main`. Si el orden de las líneas cambia, no pasa nada: JUnit no promete un orden.
 
 
-### Tema 3: Nombres de pruebas y @DisplayName · Básico · 10 min
+### Tema 3: Nombres de pruebas y @DisplayName · Fundamentos · 10 min
 
 #### Explicación
 
@@ -520,7 +520,7 @@ Gradle muestra la frase en lugar del nombre del método.
 **Si no ves eso:** si en el paso 3 siguen saliendo los nombres de los métodos, falta `import org.junit.jupiter.api.DisplayName;` o la anotación quedó debajo del método → ponla encima, junto a `@Test`. Si salen los nombres viejos `test1`, Gradle no recompiló porque no guardaste el archivo.
 
 
-### Tema 4: Aserciones con AssertJ · Básico · 15 min
+### Tema 4: Aserciones con AssertJ · Fundamentos · 15 min
 
 #### Explicación
 
@@ -688,7 +688,7 @@ BUILD SUCCESSFUL in 1m 49s
 
 **Si no ves eso:** si sale `cannot find symbol: method assertThatThrownBy`, falta su `import static` arriba de la prueba. Si `isBetween` no compila, escribiste `10000` y `20000` sin la `L` → la tarifa es `long`, usa `10000L` y `20000L`.
 
-### Tema 5: Pruebas parametrizadas con @ParameterizedTest · Intermedio · 15 min
+### Tema 5: Pruebas parametrizadas con @ParameterizedTest · Aplicación · 15 min
 
 #### Explicación
 
@@ -837,7 +837,7 @@ BUILD SUCCESSFUL in 1m 49s
 **Si no ves eso:** si sale `cannot find symbol: class ParameterizedTest`, falta la dependencia `junit-jupiter` del tema 1 o su `import` → revisa los dos. Si en el paso 3 Gradle dice que no puede convertir el valor, usaste `ints = {...}` con un parámetro `long` → cámbialo a `longs = {...}`.
 
 
-### Tema 6: TDD: rojo, verde, refactor · Intermedio · 25 min
+### Tema 6: TDD: rojo, verde, refactor · Aplicación · 25 min
 
 #### Explicación
 
@@ -1037,7 +1037,7 @@ La misma salida: el refactor cambió cómo se lee el código, no lo que hace. Es
 **Si no ves eso:** si en el paso 2 sale el mismo error del paso 1, la prueba se actualizó pero la clase no → guarda `CalculadoraDeTarifa.java` con el parámetro `esExpress`. Si en el paso 2 fallan `unKiloCuesta6200` o `tresKilosCuestan8600`, a sus llamadas les falta el `false`.
 
 
-### Tema 7: Pruebas que no se pisan · Intermedio · 15 min
+### Tema 7: Pruebas que no se pisan · Aplicación · 15 min
 
 #### Explicación
 
@@ -1225,7 +1225,7 @@ No se repite `new Bodega()` en cada prueba, y aun así ninguna ve lo que dejó l
 **Si no ves eso:** si en el ejemplo 2 falla `recibeUnPedido` en vez de `recibeOtroPedido`, JUnit las corrió en otro orden; es el mismo problema → en el paso 1 ejecuta sola la que falló. Si en el ejemplo 3 sigue fallando, el campo todavía dice `static` → quítalo.
 
 
-### Tema 8: El error más común: build.gradle incompleto · Básico · 10 min
+### Tema 8: El error más común: build.gradle incompleto · Aplicación · 10 min
 
 #### Explicación
 

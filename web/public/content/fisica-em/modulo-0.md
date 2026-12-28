@@ -4,7 +4,9 @@
 
 > 📖 **Tu libro para este curso.** En tu biblioteca (Drive o disco Toshiba): `53_Libros/Física/Electricidad y magnetismo/Física - Electricidad y Magnetismo (9na ed.) - Serway y Jewett.pdf`. **Ojo con la numeración:** el índice del libro dice «Capítulo 1, 2, 3…», pero dentro del PDF los capítulos aparecen como **23, 24, 25…** (la numeración del original en inglés). El capítulo 1 del índice es el 23 del PDF, el 2 es el 24, y así hasta el 12, que es el 34. Para saltar a una página: **página del PDF = página del índice + 8**. Las respuestas de los problemas impares están desde la **página 378 del PDF**.
 
-Todo lo eléctrico empieza aquí: unas partículas tienen una propiedad llamada **carga** y se empujan o atraen entre sí. En este capítulo mides esa fuerza (ley de Coulomb), inventas el **campo eléctrico** para describirla sin pensar en quién la produce, y predices cómo se mueve un electrón dentro de un campo, que es como funcionaban los osciloscopios y como funciona una impresora de inyección. Cierra con el **Taller 0**: la fuerza sobre una carga rodeada de otras dos, el punto donde el campo se anula y la desviación de un electrón entre dos placas.
+Todo lo eléctrico empieza aquí: unas partículas tienen una propiedad llamada **carga** y se empujan o atraen entre sí. En este capítulo mides esa fuerza (ley de Coulomb), inventas el **campo eléctrico** para describirla sin pensar en quién la produce, y predices cómo se mueve un electrón dentro de un campo, que es como funcionaban los osciloscopios y como funciona una impresora de inyección.
+
+Cierra con el **Taller 0**: la fuerza sobre una carga rodeada de otras dos, el punto donde el campo se anula y la desviación de un electrón entre dos placas.
 
 > 📖 **Lee en tu libro:** capítulo 1 (en el PDF, capítulo 23), secciones 1.1 a 1.7, páginas 2–24 del índice (**PDF 10–32**).
 
@@ -18,7 +20,9 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 ## Aprende construyendo
 
-### Tema 1: La carga eléctrica y cómo se mueve en los materiales · Básico · 30 min
+### Tema 1: La carga eléctrica y cómo se mueve en los materiales · Fundamentos · 30 min
+
+#### Explicación
 
 > 📖 Serway 1.1 y 1.2 (PDF 10–14).
 
@@ -32,9 +36,13 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 4. En los **conductores** (metales) algunos electrones se mueven libremente; en los **aislantes** (plástico, vidrio) cada electrón queda atado a su átomo. Los **semiconductores** (silicio) están en medio, y por eso existen los transistores.
 5. **Inducción:** si acercas un objeto cargado a un conductor, sus electrones libres se redistribuyen (los atrae o los repele) sin que haya contacto. Si en ese momento conectas el conductor a tierra, queda cargado de forma permanente.
 
+#### Ejemplos
+
 > **Error común:** pensar que un objeto «positivo» ganó protones. En sólidos los protones no se mueven (están en los núcleos): un objeto positivo **perdió electrones**.
 
-**Comprueba.** ¿Cuántos electrones hay que quitarle a una esfera para que quede con \(+1\ \text{nC}\)?
+#### Comprueba que funciona
+
+¿Cuántos electrones hay que quitarle a una esfera para que quede con \(+1\ \text{nC}\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -43,7 +51,9 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 </details>
 
-### Tema 2: Ley de Coulomb y superposición · Básico · 45 min
+### Tema 2: Ley de Coulomb y superposición · Fundamentos · 45 min
+
+#### Explicación
 
 > 📖 Serway 1.3 (PDF 14–19). Estudia los **Ejemplos 23.2** (fuerza resultante sobre tres cargas) y **23.3** (dónde es cero la fuerza neta).
 
@@ -68,6 +78,8 @@ La fuerza va **sobre la recta que une las cargas**: hacia afuera si se repelen (
 3. Decide la **dirección** con el dibujo (atrae o repele) y descompón en \(x\) e \(y\).
 4. Suma componentes. Al final, magnitud con Pitágoras y ángulo con \(\arctan\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(q_1 = +6\ \mu\text{C}\) en el origen y \(q_3 = +2\ \mu\text{C}\) en \((0;\ 0{,}4\ \text{m})\). Fuerza de \(q_1\) sobre \(q_3\):
 
 \[
@@ -78,7 +90,9 @@ Como ambas son positivas se repelen: \(q_3\) es empujada hacia arriba, \(\vec F_
 
 > **Error común:** meter los signos de las cargas en la fórmula y usar el signo del resultado para decidir la dirección en 2D. Calcula la **magnitud** sin signos y saca la dirección del dibujo; es más seguro.
 
-**Comprueba.** Si duplicas ambas cargas y también la distancia, ¿qué le pasa a la fuerza?
+#### Comprueba que funciona
+
+Si duplicas ambas cargas y también la distancia, ¿qué le pasa a la fuerza?
 
 <details>
 <summary>Ver solución</summary>
@@ -87,7 +101,9 @@ Numerador ×4, denominador ×4: **la fuerza no cambia**.
 
 </details>
 
-### Tema 3: El campo eléctrico · Intermedio · 45 min
+### Tema 3: El campo eléctrico · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Serway 1.4 a 1.6 (PDF 19–30). Estudia el **Ejemplo 23.6** (campo debido a dos cargas) y mira cómo usa la integral en el **Ejemplo 23.8** (anillo de carga).
 
@@ -109,9 +125,13 @@ Una vez conocido \(\vec E\), la fuerza sobre **cualquier** carga \(q\) en ese pu
 
 **Líneas de campo (Serway 1.6):** dibujos que indican la dirección del campo en cada punto. Salen de las cargas positivas, entran en las negativas, nunca se cruzan, y donde están más juntas el campo es más intenso.
 
+#### Ejemplos
+
 > **Error común:** confundir el campo con la fuerza. El campo existe en el punto aunque no haya ninguna carga ahí; la fuerza solo existe cuando pones una.
 
-**Comprueba.** ¿Cuánto vale el campo a 3 cm de una carga de \(+1\ \text{nC}\)?
+#### Comprueba que funciona
+
+¿Cuánto vale el campo a 3 cm de una carga de \(+1\ \text{nC}\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -120,7 +140,9 @@ Una vez conocido \(\vec E\), la fuerza sobre **cualquier** carga \(q\) en ese pu
 
 </details>
 
-### Tema 4: Una carga moviéndose en un campo uniforme · Intermedio · 40 min
+### Tema 4: Una carga moviéndose en un campo uniforme · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Serway 1.7 (PDF 30–32). Estudia el **Ejemplo 23.11** (un electrón acelerado entre placas): el Taller 0 resuelve uno parecido.
 
@@ -136,9 +158,13 @@ Es el mismo problema de un proyectil de física mecánica, cambiando la gravedad
 
 **Por qué se ignora la gravedad:** para un electrón en un campo de 200 N/C, la fuerza eléctrica es unas \(10^{12}\) veces su peso (Serway lo comenta al final del Ejemplo 23.11).
 
+#### Ejemplos
+
 > **Error común:** olvidar que el electrón es negativo: se acelera en sentido **contrario** al campo.
 
-**Comprueba.** Un protón en un campo de \(1000\ \text{N/C}\): ¿cuánto vale su aceleración?
+#### Comprueba que funciona
+
+Un protón en un campo de \(1000\ \text{N/C}\): ¿cuánto vale su aceleración?
 
 <details>
 <summary>Ver solución</summary>
@@ -292,6 +318,8 @@ unidad: N/C
 tolerancia: 1%
 pista: \(E=kQ/r^2\).
 solucion: \(9\times10^9\cdot10^{-6}/1=9000\ \text{N/C}\).
+paso: \(9\times10^9\cdot10^{-6}/1=9000\ \text{N/C}\).
+paso: Resultado comprobado: 9000.
 ```
 
 ```practica
@@ -302,4 +330,6 @@ unidad: N
 tolerancia: 3%
 pista: \(F=kq_1q_2/r^2\).
 solucion: \(9\times10^9\cdot(10^{-6})^2/1=9\times10^{-3}\ \text{N}\).
+paso: \(9\times10^9\cdot(10^{-6})^2/1=9\times10^{-3}\ \text{N}\).
+paso: Resultado comprobado: 0.009.
 ```

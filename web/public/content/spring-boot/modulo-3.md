@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -62,7 +62,7 @@ No hubo SMS al arrancar: los pedidos de ejemplo ya estaban guardados de una ejec
 
 **Si no ves eso:** `/pedidos/3` responde `200` → ya estás usando una base de datos; sigue al tema 2. El `POST` responde `400` → revisa las comillas del JSON como en el capítulo 2, tema 8.
 
-### Tema 2: PostgreSQL con Docker Compose y spring-boot-docker-compose · Básico · 20 min
+### Tema 2: PostgreSQL con Docker Compose y spring-boot-docker-compose · Fundamentos · 20 min
 
 #### Explicación
 
@@ -182,7 +182,7 @@ El nombre del contenedor sale de la carpeta del proyecto (`reparto-api`) y del s
 
 **Si no ves eso:** el arranque falla al llamar a `docker` → Docker Desktop está cerrado; ábrelo, espera a que diga que está corriendo y arranca otra vez. Spring no menciona `compose.yaml` → el archivo quedó dentro de `src/` o con otro nombre; muévelo a `~/reparto-api/compose.yaml`.
 
-### Tema 3: DataSource y JdbcClient · Básico · 20 min
+### Tema 3: DataSource y JdbcClient · Fundamentos · 20 min
 
 #### Explicación
 
@@ -312,7 +312,7 @@ Tablas en el esquema public: 0
 
 **Si no ves eso:** el puerto de la URL no es `32858` → es normal: Docker elige uno libre en cada arranque. No aparece ninguna de las líneas → la clase no tiene `@Component` o quedó fuera de `co.reparto.api`; revisa la línea `package`.
 
-### Tema 4: Migraciones con Flyway · Intermedio · 20 min
+### Tema 4: Migraciones con Flyway · Aplicación · 20 min
 
 #### Explicación
 
@@ -460,7 +460,7 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 **Si no ves eso:** Flyway no aplica nada ni menciona migraciones → el archivo está en otra carpeta o el nombre tiene un solo guion bajo (`V1_crear`); debe ser `V1__crear_pedidos.sql`. `psql` dice que no encuentra el servicio → ejecuta el comando desde `~/reparto-api`, donde está `compose.yaml`.
 
-### Tema 5: Consultas con JdbcClient: el repositorio de pedidos · Intermedio · 25 min
+### Tema 5: Consultas con JdbcClient: el repositorio de pedidos · Aplicación · 25 min
 
 #### Explicación
 
@@ -684,7 +684,7 @@ No hay SMS al arrancar: `PedidosDeEjemplo` vio que la tabla ya tenía pedidos. E
 
 **Si no ves eso:** después de reiniciar, `/pedidos/3` da `404` → el servicio todavía usa el mapa en memoria; reemplázalo completo por la versión que recibe `PedidoRepository`. Al arrancar salen otra vez los SMS de Ana y Luis → `PedidosDeEjemplo` no revisa si la tabla está vacía; usa la versión del Ejemplo 1.
 
-### Tema 6: @Transactional y el rollback · Intermedio · 25 min
+### Tema 6: @Transactional y el rollback · Aplicación · 25 min
 
 #### Explicación
 
@@ -956,7 +956,7 @@ Nora Vélez no está en la tabla: al fallar el segundo `insert`, Spring deshizo 
 
 **Si no ves eso:** Nora Vélez sí quedó guardada → falta el `import org.springframework.transaction.annotation.Transactional`, el método no es `public`, o lo llamaste desde otro método de la misma clase; llámalo desde el controlador como en el ejemplo. Responde `400` en vez de `500` → pusiste `@Valid` en el lote; quítalo para este ejemplo.
 
-### Tema 7: El error más común: Flyway «checksum mismatch» · Básico · 15 min
+### Tema 7: El error más común: Flyway «checksum mismatch» · Aplicación · 15 min
 
 #### Explicación
 

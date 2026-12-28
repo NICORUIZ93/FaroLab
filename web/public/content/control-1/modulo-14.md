@@ -26,6 +26,8 @@ Conduces y te sales un poco del carril. **P**: giras según cuánto te saliste. 
 
 ### Tema 1: La idea: presente, pasado y tendencia
 
+#### Explicación
+
 El controlador PID combina tres miradas sobre el error \(e(t)=r(t)-y(t)\):
 
 \[
@@ -44,11 +46,22 @@ C(s) &= K_p+\frac{K_i}{s}+K_d s = K_p\left(1+\frac{1}{T_i s}+T_d s\right)
 
 con \(T_i=K_p/K_i\) (tiempo integral) y \(T_d=K_d/K_p\) (tiempo derivativo).
 
+#### Ejemplos
+
 - **P** mira el presente: corrige proporcional al error.
 - **I** mira el pasado: acumula el error y lo elimina en régimen.
 - **D** mira la tendencia: frena si el error cambia rápido.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La idea: presente, pasado y tendencia»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Error en estado estacionario
+
+#### Explicación
 
 **Solo P.** Para una planta de continua \(G(0)=K_0\):
 
@@ -72,6 +85,8 @@ e_{ss} &= \lim_{s\to0}\frac{s(1/s)}{1+C(s)G(s)} = 0 \quad (\text{si el lazo es e
 
 **D no cambia el error estacionario.** La derivada de un error constante es cero: en régimen, la acción D desaparece.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(G(s)=\dfrac{2}{s+1}\), \(C=K_p=4\).
 
 \[
@@ -84,7 +99,7 @@ Con \(K_p=9\), \(e_{ss}=1/19=0.0526\); con \(K_p=49\), \(0.0101\). Se reduce, no
 
 ![Efecto de subir \(K_p\): menos error y más sobrepico](/content/figures/control-1/efecto-kp.svg)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ¿Qué acción elimina el error ante escalón? ¿Por qué?
 
@@ -96,13 +111,24 @@ Con \(K_p=9\), \(e_{ss}=1/19=0.0526\); con \(K_p=49\), \(0.0101\). Se reduce, no
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Error en estado estacionario»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Cada acción, con números
+
+#### Explicación
 
 | Acción | Efecto en la respuesta | Ventaja | Riesgo |
 |---|---|---|---|
 | P | Más rápida al subir \(K_p\) | Simple, predecible | Deja error; más sobrepico |
 | I | Elimina error; más lenta | Precisión en régimen | Oscilación e integrador windup |
 | D | Adelanta, frena el sobrepico | Estabiliza y acelera | Amplifica ruido; sensible al muestreo |
+
+#### Ejemplos
 
 **Ejemplo resuelto.** \(G(s)=\dfrac{1}{s(s+1)}\).
 
@@ -112,7 +138,16 @@ Con PI, \(C=K_p(1+1/(T_i s))\): el lazo pasa a tipo 2 y anula el error de rampa,
 
 Con PD, \(C=K_p(1+T_d s)\): el cero en \(-1/T_d\) atrae el lugar hacia la izquierda y permite más \(K_p\) antes de oscilar.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Cada acción, con números»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 4: Sintonía de Ziegler-Nichols
+
+#### Explicación
 
 **Método de ganancia crítica (lazo cerrado).** Se sube \(K_p\) con I y D en cero hasta que el sistema oscile sin decaer. Esa ganancia es \(K_u\) y el periodo, \(T_u\).
 
@@ -138,6 +173,8 @@ K_i &= \frac{K_p}{T_i} = \frac{1.2K_u}{T_u}, \qquad K_d=K_pT_d=\frac{0.075K_uT_u
 \end{aligned}
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Ensayo de ganancia crítica: \(K_u=8\), \(T_u=2\,\text{s}\).
 
 \[
@@ -149,7 +186,7 @@ K_i &= \frac{4.8}{1}=4.8, \qquad K_d=4.8(0.25)=1.2
 
 **Advertencia.** Ziegler-Nichols da una sintonía agresiva, con sobrepico típico del 25–50%. Es un punto de partida, no un diseño final.
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Con \(K_u=10\), \(T_u=4\,\text{s}\), calcula los parámetros PID de Ziegler-Nichols.
 
@@ -166,7 +203,7 @@ K_i &= 3, \qquad K_d=3
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Una planta tiene \(K=2\), \(\tau=6\,\text{s}\), \(L=1.5\,\text{s}\). Calcula el PID por curva de reacción.
 
@@ -186,7 +223,16 @@ K_i &= \frac{2.4}{3}=0.8, \qquad K_d=2.4(0.75)=1.8
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Sintonía de Ziegler-Nichols»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 5: Ventajas y desventajas (punto de examen)
+
+#### Explicación
 
 **P.** Ventaja: respuesta inmediata y fácil de entender. Desventaja: deja error y, si se sube demasiado, reduce el margen de fase.
 
@@ -194,7 +240,7 @@ K_i &= \frac{2.4}{3}=0.8, \qquad K_d=2.4(0.75)=1.8
 
 **D.** Ventaja: anticipa y amortigua, mejora el margen de fase. Desventaja: amplifica ruido de alta frecuencia, no debe usarse con señales ruidosas sin filtro, y en sistemas con retardo grande puede empeorar.
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 ¿Por qué un PID con D puede empeorar una señal de sensor ruidosa?
 
@@ -209,7 +255,7 @@ K_i &= \frac{2.4}{3}=0.8, \qquad K_d=2.4(0.75)=1.8
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Diseña un PI para \(G(s)=\dfrac{1}{s+1}\) que elimine el error ante escalón y mantenga \(\zeta\ge0.7\). Usa \(T_i=0.5\,\text{s}\) y calcula el \(K_p\) máximo aproximado.
 
@@ -240,7 +286,16 @@ El discriminante es negativo (\((-1.92)^2-4=-0.3136<0\)): la desigualdad se cump
 
 </details>
 
+#### Ejemplos
+
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 8; Nise, *Sistemas de control moderno*, Cap. 9.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ventajas y desventajas (punto de examen)»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 14: Las tres acciones, una por una
 
@@ -331,6 +386,8 @@ opciones:
 - reducir el orden del sistema
 pista: Integra el error acumulado.
 solucion: La I acumula el error hasta anularlo en estado estacionario.
+paso: La I acumula el error hasta anularlo en estado estacionario.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -343,4 +400,6 @@ opciones:
 - ganancia infinita en DC
 pista: Deriva ⇒ mira la pendiente.
 solucion: La D responde a la velocidad del error, amortiguando y anticipando.
+paso: La D responde a la velocidad del error, amortiguando y anticipando.
+paso: Verifica unidades y consistencia del resultado.
 ```

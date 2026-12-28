@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: El StatefulSet: nombres estables, orden y DNS por Pod · Intermedio · 40 min
+### Tema 1: El StatefulSet: nombres estables, orden y DNS por Pod · Aplicación · 40 min
 
 #### Explicación
 
@@ -140,7 +140,7 @@ soy aurora-nodo-1
 
 ---
 
-### Tema 2: Un disco por Pod: `volumeClaimTemplates` · Intermedio · 40 min
+### Tema 2: Un disco por Pod: `volumeClaimTemplates` · Aplicación · 40 min
 
 #### Explicación
 

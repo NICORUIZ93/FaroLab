@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: La meta y la primera medida · Avanzado · 35 min
+### Tema 1: La meta y la primera medida · Integración · 35 min
 
 #### Explicación
 
@@ -277,7 +277,7 @@ La prueba dura unos 40 segundos y termina con los umbrales en rojo.
 
 **Si no ves eso:** si `k6` se cierra solo, a Docker le falta memoria: cierra otros programas o súbele el límite en sus ajustes.
 
-### Tema 2: Primer arreglo, la portada · Avanzado · 25 min
+### Tema 2: Primer arreglo, la portada · Integración · 25 min
 
 #### Explicación
 
@@ -359,7 +359,7 @@ La consulta de la portada deja de ser la primera y los errores caen muchísimo.
 
 **Si no ves eso:** comprueba que escribiste `--build`; sin él sigue corriendo el código anterior.
 
-### Tema 3: Segundo arreglo, el índice · Avanzado · 20 min
+### Tema 3: Segundo arreglo, el índice · Integración · 20 min
 
 #### Explicación
 
@@ -395,7 +395,7 @@ El `UPDATE` aparece primero en las estadísticas.
 
 **Si no ves eso:** si sigue primero el `SELECT` de pedidos, revisa que el índice se creara respondiendo `CREATE INDEX`.
 
-### Tema 4: Tercer arreglo, la consulta en bucle · Avanzado · 20 min
+### Tema 4: Tercer arreglo, la consulta en bucle · Integración · 20 min
 
 #### Explicación
 

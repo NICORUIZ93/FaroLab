@@ -47,7 +47,7 @@ Las variables `export` viven solo en esa terminal. Si abres otra, repítelas.
 
 ## Aprende construyendo
 
-### Tema 1: AppSync: la pantalla pide justo lo que usa · Avanzado · 45 min
+### Tema 1: AppSync: la pantalla pide justo lo que usa · Integración · 45 min
 
 #### Explicación
 

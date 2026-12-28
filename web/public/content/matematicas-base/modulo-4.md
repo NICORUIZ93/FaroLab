@@ -10,7 +10,9 @@ Un circuito con varias mallas, una armadura con varias fuerzas o un balance de v
 
 ## Aprende construyendo
 
-### Tema 1: Sistemas 2×2 por sustitución y eliminación · Básico · 45 min
+### Tema 1: Sistemas 2×2 por sustitución y eliminación · Fundamentos · 45 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 13.1 (PDF 576–580). Estudia los **Ejemplos 13.1.1** (sustitución) y **13.1.4** (sistema sin solución).
 
@@ -23,6 +25,8 @@ Un circuito con varias mallas, una armadura con varias fuerzas o un balance de v
 Eso explica los tres casos posibles: las rectas se cortan en un punto (una solución), son paralelas (ninguna) o son la misma recta (infinitas).
 
 **Método de eliminación.** Si multiplicas una ecuación verdadera por un número, sigue siendo verdadera; y si sumas dos ecuaciones verdaderas, el resultado también lo es. Elige multiplicadores para que una incógnita tenga coeficientes **opuestos**; al sumar, desaparece.
+
+#### Ejemplos
 
 **Ejemplo resuelto.**
 
@@ -47,7 +51,9 @@ Eso explica los tres casos posibles: las rectas se cortan en un punto (una soluc
 
 > **Error común:** al multiplicar una ecuación, olvidar multiplicar también el lado derecho. \(5I_1 - 2I_2 = 12\) por 2 es \(10I_1 - 4I_2 = \mathbf{24}\), no 12.
 
-**Comprueba.** Resuelve \(\begin{cases} 3x + 4y = 18 \\ 5x - 4y = 14 \end{cases}\).
+#### Comprueba que funciona
+
+Resuelve \(\begin{cases} 3x + 4y = 18 \\ 5x - 4y = 14 \end{cases}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -56,13 +62,17 @@ Los coeficientes de \(y\) ya son opuestos: suma directamente. \(8x = 32 \Rightar
 
 </details>
 
-### Tema 2: Sistemas 3×3 por eliminación escalonada · Intermedio · 50 min
+### Tema 2: Sistemas 3×3 por eliminación escalonada · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 13.1 (PDF 580–583). Estudia los **Ejemplos 13.1.2, 13.1.3 y 13.1.5** (eliminación y sustitución hacia atrás en 3×3) y **13.1.6** (sistema homogéneo).
 
 **Para qué sirve:** un circuito de tres mallas, o un sistema de control con tres variables de estado.
 
 **Estrategia (eliminación de Gauss):** usa una ecuación para eliminar la **misma** incógnita de las otras dos. Te queda un sistema 2×2, que ya sabes resolver. Luego sustituyes hacia atrás.
+
+#### Ejemplos
 
 **Ejemplo resuelto.**
 
@@ -85,7 +95,9 @@ x + 2y - z = 2 & (3)
 
 > **Error común:** eliminar \(z\) en un par y \(y\) en el otro. Para que quede un 2×2, **las dos** combinaciones deben eliminar la **misma** incógnita.
 
-**Comprueba.** En el sistema anterior, ¿por qué conviene eliminar \(z\) primero y no \(x\)?
+#### Comprueba que funciona
+
+En el sistema anterior, ¿por qué conviene eliminar \(z\) primero y no \(x\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -94,7 +106,9 @@ Porque los coeficientes de \(z\) son \(+1, +1, -1\): sumando directamente (1)+(3
 
 </details>
 
-### Tema 3: Regla de Cramer para 2×2 · Intermedio · 30 min
+### Tema 3: Regla de Cramer para 2×2 · Aplicación · 30 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 14.7 (PDF 657–661). Estudia los **Ejemplos 14.7.2** (regla de Cramer) y **14.7.3**. Los determinantes se explican en 14.3 (PDF 627–634).
 
@@ -118,9 +132,13 @@ Para \(x\), sustituye la **columna de \(x\)** por la columna de resultados; para
 
 **Por qué funciona:** si haces la eliminación del Tema 1 con letras en vez de números, llegas exactamente a estas fórmulas. Cramer es la eliminación ya hecha de una vez para siempre.
 
+#### Ejemplos
+
 **Si \(D = 0\)** no hay solución única: las rectas son paralelas o coinciden.
 
-**Comprueba.** Resuelve \(\begin{cases} x + 3y = 11 \\ 2x - y = 1 \end{cases}\) por Cramer.
+#### Comprueba que funciona
+
+Resuelve \(\begin{cases} x + 3y = 11 \\ 2x - y = 1 \end{cases}\) por Cramer.
 
 <details>
 <summary>Ver solución</summary>
@@ -234,7 +252,7 @@ Sustituye en las tres: (1) \(10 - 2 = 8\) ✓; (2) \(-4 + 6 + 6 = 8\) ✓; (3) \
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Resuelve \(\begin{cases} x + y = 10 \\ x - y = 4 \end{cases}\).
 
 <details>
@@ -245,7 +263,7 @@ Resuelve \(\begin{cases} x + y = 10 \\ x - y = 4 \end{cases}\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Calcula \(\begin{vmatrix} 3 & 2 \\ 5 & 4 \end{vmatrix}\) y \(\begin{vmatrix} 2 & -6 \\ -1 & 3 \end{vmatrix}\). ¿Cuál de los dos sistemas asociados tiene solución única?
 
 <details>
@@ -256,7 +274,7 @@ Calcula \(\begin{vmatrix} 3 & 2 \\ 5 & 4 \end{vmatrix}\) y \(\begin{vmatrix} 2 &
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Resuelve \(\begin{cases} \frac{x}{2} + \frac{y}{3} = 4 \\ \frac{x}{4} - \frac{y}{6} = \frac{1}{2} \end{cases}\).
 
 <details>
@@ -268,7 +286,7 @@ Resuelve \(\begin{cases} \frac{x}{2} + \frac{y}{3} = 4 \\ \frac{x}{4} - \frac{y}
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 ¿Para qué valor de \(k\) el sistema \(\begin{cases} 2x - 4y = 6 \\ -x + ky = 5 \end{cases}\) no tiene solución?
 
 <details>
@@ -279,7 +297,7 @@ Resuelve \(\begin{cases} \frac{x}{2} + \frac{y}{3} = 4 \\ \frac{x}{4} - \frac{y}
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Detecta el error: «De \(\begin{cases} 2x + 3y = 8 \\ 2x - y = 4 \end{cases}\) resto las ecuaciones y obtengo \(3y - y = 4\), es decir \(y = 2\)».
 
 <details>
@@ -291,7 +309,7 @@ Detecta el error: «De \(\begin{cases} 2x + 3y = 8 \\ 2x - y = 4 \end{cases}\) r
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Resuelve \(\begin{cases} x + y + z = 2 \\ x - y + 2z = 1 \\ 2x + y - z = 5 \end{cases}\).
 
 <details>
@@ -323,6 +341,8 @@ unidad:
 tolerancia: 0
 pista: Suma las ecuaciones: \(2x=14\).
 solucion: \(x=7\), \(y=3\).
+paso: \(x=7\), \(y=3\).
+paso: Resultado comprobado: 7.
 ```
 
 ```practica
@@ -333,4 +353,6 @@ unidad:
 tolerancia: 0
 pista: Resta las ecuaciones: \(2y=6\).
 solucion: \(y=3\).
+paso: \(y=3\).
+paso: Resultado comprobado: 3.
 ```

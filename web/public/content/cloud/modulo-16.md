@@ -43,7 +43,7 @@ aws sts get-caller-identity --query Account --output text
 
 ## Aprende construyendo
 
-### Tema 1: El diseño y la base de datos y colas · Intermedio · 50 min
+### Tema 1: El diseño y la base de datos y colas · Aplicación · 50 min
 
 #### Explicación
 

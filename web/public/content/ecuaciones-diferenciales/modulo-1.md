@@ -4,7 +4,7 @@ El caso más sencillo de todos: la ecuación te da la derivada como una función
 
 > 📖 **Lee en tu libro** (los enlaces abren el PDF en esa página, en tu red de casa): Zill (9.ª ed.), sección 2.2, el **Ejemplo 5** y el comentario sobre \(dy/dx = g(x)\) ([PDF 65](libro:zill-edo#65)); y la segunda ley de Newton en la sección 1.3 ([PDF 40–41](libro:zill-edo#40)).
 
-> 🎥 **Míralo en video:** [integración directa](https://www.youtube.com/watch?v=4I4pGVSMZ3w&t=58s).
+**Para ir más allá:** [integración directa](https://www.youtube.com/watch?v=4I4pGVSMZ3w&t=58s).
 
 **Necesitas:** el [capítulo 0](/curso/ecuaciones-diferenciales/0) y las integrales básicas ([Cálculo](/curso/calculo/0)).
 
@@ -19,7 +19,9 @@ El caso más sencillo de todos: la ecuación te da la derivada como una función
 
 ## Aprende construyendo
 
-### Tema 1: Para arrancar · Básico · 5 min
+### Tema 1: Para arrancar · Fundamentos · 5 min
+
+#### Explicación
 
 ```practica
 id: edo1-gancho
@@ -30,9 +32,24 @@ expresion: 2x
 constante: si
 pista: ¿Qué función tiene derivada 2?
 solucion: \(y = 2x + C\). La recta de pendiente 2, subida o bajada tanto como quieras.
+paso: \(y = 2x + C\). La recta de pendiente 2, subida o bajada tanto como quieras.
+paso: Resultado comprobado: 2x.
 ```
 
-### Tema 2: La idea en pocas palabras · Básico · 10 min
+#### Ejemplos
+
+Aplica **Para arrancar** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Para arrancar»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: La idea en pocas palabras · Fundamentos · 10 min
+
+#### Explicación
 
 **Cómo reconocerla:** después de despejar \(y'\), al otro lado **no aparece \(y\)**, solo \(x\): \(y' = x\cos x\), \(y' = e^{3x}\), \(y'' = 6x\).
 
@@ -46,9 +63,20 @@ y' = f(x) \quad\Longrightarrow\quad y = \int f(x)\,dx + C
 
 **Orden 2:** \(y'' = f(x)\) se integra dos veces. Salen dos constantes, \(C_1\) y \(C_2\), y hacen falta dos condiciones, normalmente \(y(0)\) y \(y'(0)\).
 
+#### Ejemplos
+
 Si al otro lado aparece \(y\) (como en \(y' = xy\)), **no** es integración directa: eso es el capítulo 2.
 
-### Tema 3: La escalera resuelta · Básico · 25 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La idea en pocas palabras»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: La escalera resuelta · Fundamentos · 25 min
+
+#### Explicación
 
 **Escalón 1 · ●○○○○ — \(y' = 6x\).**
 
@@ -84,11 +112,24 @@ La gravedad da \(h'' = -9{,}8\). Integrando: \(h' = -9{,}8t + 20\) (porque \(h'(
 
 ![Altura de la pelota en el tiempo, con su punto más alto](/content/figures/ecuaciones-diferenciales/lanzamiento.svg)
 
+#### Ejemplos
+
 > **Error común:** olvidar la constante y luego no poder cumplir la condición inicial. Escribe \(+\,C\) **justo** al integrar, no al final.
 
-### Tema 4: Tu escalera · Básico · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La escalera resuelta»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 4: Tu escalera · Fundamentos · 35 min
+
+#### Explicación
 
 Si la pregunta no trae condición inicial, puedes escribir \(+\,C\) o dejarlo fuera: se acepta igual.
+
+#### Ejemplos
 
 ```practica
 id: edo1-e1
@@ -99,6 +140,8 @@ expresion: 2x^4
 constante: si
 pista: \(\int x^n dx = \frac{x^{n+1}}{n+1}\).
 solucion: \(y = 8\cdot\frac{x^4}{4} + C = 2x^4 + C\).
+paso: \(y = 8\cdot\frac{x^4}{4} + C = 2x^4 + C\).
+paso: Resultado comprobado: 2x^4.
 ```
 
 ```practica
@@ -110,6 +153,8 @@ expresion: 5x - x^2
 constante: si
 pista: Integra cada término por separado.
 solucion: \(y = 5x - x^2 + C\).
+paso: \(y = 5x - x^2 + C\).
+paso: Resultado comprobado: 5x - x^2.
 ```
 
 ```practica
@@ -121,6 +166,8 @@ expresion: -e^(-x)
 constante: si
 pista: \(\int e^{ax}dx = \frac{1}{a}e^{ax}\), con \(a = -1\).
 solucion: \(y = -e^{-x} + C\). Compruébalo derivando: \((-e^{-x})' = e^{-x}\).
+paso: \(y = -e^{-x} + C\). Compruébalo derivando: \((-e^{-x})' = e^{-x}\).
+paso: Resultado comprobado: -e^(-x).
 ```
 
 ```practica
@@ -132,6 +179,8 @@ expresion: -cos(3x)/3
 constante: si
 pista: La integral de \(\sin(ax)\) es \(-\frac{1}{a}\cos(ax)\).
 solucion: \(y = -\tfrac13\cos 3x + C\).
+paso: \(y = -\tfrac13\cos 3x + C\).
+paso: Resultado comprobado: -cos(3x)/3.
 ```
 
 ```practica
@@ -143,6 +192,8 @@ expresion: 3ln(x) + (2/3)x^(3/2)
 constante: si
 pista: \(\sqrt{x} = x^{1/2}\).
 solucion: \(y = 3\ln x + \tfrac23 x^{3/2} + C\).
+paso: \(y = 3\ln x + \tfrac23 x^{3/2} + C\).
+paso: Resultado comprobado: 3ln(x) + (2/3)x^(3/2).
 ```
 
 ```practica
@@ -153,6 +204,8 @@ pregunta: Resuelve \(y' = 2x + 1\) con \(y(0) = 3\).
 expresion: x^2 + x + 3
 pista: Integra, sustituye \(x = 0\) y despeja \(C\).
 solucion: \(y = x^2 + x + C\) y \(y(0) = C = 3\): \(y = x^2 + x + 3\).
+paso: \(y = x^2 + x + C\) y \(y(0) = C = 3\): \(y = x^2 + x + 3\).
+paso: Resultado comprobado: x^2 + x + 3.
 ```
 
 ```practica
@@ -163,6 +216,8 @@ pregunta: Resuelve \(y' = e^{2x}\) con \(y(0) = 0\).
 expresion: (e^(2x) - 1)/2
 pista: Al integrar sale \(\tfrac12 e^{2x} + C\). En \(x = 0\), \(e^0 = 1\).
 solucion: \(\tfrac12 + C = 0\), así que \(C = -\tfrac12\) e \(y = \tfrac12(e^{2x} - 1)\).
+paso: \(\tfrac12 + C = 0\), así que \(C = -\tfrac12\) e \(y = \tfrac12(e^{2x} - 1)\).
+paso: Resultado comprobado: (e^(2x) - 1)/2.
 ```
 
 ```practica
@@ -174,6 +229,8 @@ expresion: e^(x^2)/2 + 1/2
 intervalo: 0..1.5
 pista: Sustitución \(u = x^2\), \(du = 2x\,dx\).
 solucion: \(\int x e^{x^2}dx = \tfrac12 e^{x^2} + C\). Con \(y(0) = \tfrac12 + C = 1\), \(C = \tfrac12\): \(y = \tfrac12 e^{x^2} + \tfrac12\).
+paso: \(\int x e^{x^2}dx = \tfrac12 e^{x^2} + C\). Con \(y(0) = \tfrac12 + C = 1\), \(C = \tfrac12\): \(y = \tfrac12 e^{x^2} + \tfrac12\).
+paso: Resultado comprobado: e^(x^2)/2 + 1/2.
 ```
 
 ```practica
@@ -184,6 +241,8 @@ pregunta: Resuelve \(y'' = 12x^2\) con \(y(0) = 1\) y \(y'(0) = 0\).
 expresion: x^4 + 1
 pista: Integra una vez y usa \(y'(0)\); integra otra vez y usa \(y(0)\).
 solucion: \(y' = 4x^3 + C_1\), con \(C_1 = 0\). \(y = x^4 + C_2\), con \(C_2 = 1\). Entonces \(y = x^4 + 1\).
+paso: \(y' = 4x^3 + C_1\), con \(C_1 = 0\). \(y = x^4 + C_2\), con \(C_2 = 1\). Entonces \(y = x^4 + 1\).
+paso: Resultado comprobado: x^4 + 1.
 ```
 
 ```practica
@@ -196,9 +255,20 @@ unidad: s
 tolerancia: 1%
 pista: \(h' = -9{,}8t + 15\). En el punto más alto la velocidad es cero.
 solucion: \(-9{,}8t + 15 = 0\), así que \(t = 15/9{,}8 \approx 1{,}53\ \text{s}\). La altura inicial no cambia ese instante.
+paso: \(-9{,}8t + 15 = 0\), así que \(t = 15/9{,}8 \approx 1{,}53\ \text{s}\). La altura inicial no cambia ese instante.
+paso: Resultado comprobado: 1.531.
 ```
 
-### Tema 5: ¿Qué método es? Y una aplicación real · Intermedio · 15 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Tu escalera»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 5: ¿Qué método es? Y una aplicación real · Aplicación · 15 min
+
+#### Explicación
 
 ```practica
 id: edo1-mix1
@@ -212,7 +282,11 @@ opciones:
 - \(y' = y^2\)
 pista: Busca la que, al despejar la derivada, no tiene \(y\) al otro lado.
 solucion: Solo \(y'' = e^{x}\): el lado derecho depende solo de \(x\). Las otras tienen \(y\) a la derecha; \(y' = xy\) y \(y' = y^2\) son separables (capítulo 2) y \(y' + y = x\) es lineal (capítulo 5).
+paso: Solo \(y'' = e^{x}\): el lado derecho depende solo de \(x\). Las otras tienen \(y\) a la derecha; \(y' = xy\) y \(y' = y^2\) son separables (capítulo 2) y \(y' + y = x\) es lineal (capítulo 5).
+paso: Verifica unidades y consistencia del resultado.
 ```
+
+#### Ejemplos
 
 ```practica
 id: edo1-mix2
@@ -224,6 +298,8 @@ opciones:
 - No se puede, porque \(x\) multiplica a la derivada
 pista: Despeja \(y'\) antes de decidir.
 solucion: \(y' = x^{-2}\), así que \(y = -\tfrac1x + C\). Siempre despeja primero.
+paso: \(y' = x^{-2}\), así que \(y = -\tfrac1x + C\). Siempre despeja primero.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 **Aplicación: la carga de un capacitor.** La corriente es la derivada de la carga: \(q' = i(t)\). Si sabes cómo cambia la corriente, integras y tienes la carga. Es exactamente una ecuación de este capítulo.
@@ -238,7 +314,16 @@ unidad: C
 tolerancia: 1%
 pista: \(q = \int 0{,}5t\,dt = 0{,}25t^2 + C\), con \(q(0) = 0\).
 solucion: \(q(4) = 0{,}25\cdot 16 = 4\ \text{C}\).
+paso: \(q(4) = 0{,}25\cdot 16 = 4\ \text{C}\).
+paso: Resultado comprobado: 4.
 ```
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «¿Qué método es? Y una aplicación real»:** revisa signos, unidades y cada paso algebraico.
 
 ## Problemas de tu libro
 

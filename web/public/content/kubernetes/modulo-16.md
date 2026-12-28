@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0); Kustomize viene incluido 
 
 ## Aprende construyendo
 
-### Tema 1: La base: YAML normal y un kustomization.yaml · Intermedio · 35 min
+### Tema 1: La base: YAML normal y un kustomization.yaml · Aplicación · 35 min
 
 #### Explicación
 

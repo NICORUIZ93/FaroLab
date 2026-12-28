@@ -11,7 +11,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Suricata: detectar en la red · Avanzado · 55 min
+### Tema 1: Suricata: detectar en la red · Integración · 55 min
 
 #### Explicación
 
@@ -181,7 +181,7 @@ Ahora el empleado que leía un artículo aparece como atacante. Una regla así g
 
 **Si no ves eso:** si no hay alertas, espera unos segundos: Suricata escribe por lotes. Si sigue vacío, mira `suricata.log` dentro del servidor y confirma que `HOME_NET` es la IP del servidor.
 
-### Tema 2: Wazuh: correlacionar registros y mapear a ATT&CK · Avanzado · 55 min
+### Tema 2: Wazuh: correlacionar registros y mapear a ATT&CK · Integración · 55 min
 
 #### Explicación
 

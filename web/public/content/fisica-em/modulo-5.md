@@ -10,7 +10,9 @@ Las cargas en **movimiento** sienten y producen una fuerza nueva: la magnética.
 
 ## Aprende construyendo
 
-### Tema 1: La fuerza magnética sobre una carga · Intermedio · 45 min
+### Tema 1: La fuerza magnética sobre una carga · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Serway 7.1 y 7.2 (PDF 188–198). Estudia los **Ejemplos 29.1** y **29.2** (protón con movimiento perpendicular a un campo).
 
@@ -40,9 +42,13 @@ Las cargas en **movimiento** sienten y producen una fuerza nueva: la magnética.
 
 El periodo no depende de la velocidad: es la base del **ciclotrón**. Y el radio depende de la masa: es la base del **espectrómetro de masas** (Serway 7.3).
 
+#### Ejemplos
+
 > **Error común:** creer que un campo magnético acelera una partícula y la hace más rápida. Solo la desvía.
 
-**Comprueba.** Un electrón se mueve paralelo a un campo magnético. ¿Qué fuerza siente?
+#### Comprueba que funciona
+
+Un electrón se mueve paralelo a un campo magnético. ¿Qué fuerza siente?
 
 <details>
 <summary>Ver solución</summary>
@@ -51,7 +57,9 @@ Ninguna: \(\theta = 0\) y \(\operatorname{sen}0 = 0\).
 
 </details>
 
-### Tema 2: Fuerza sobre un cable y torque sobre una espira: el motor · Intermedio · 45 min
+### Tema 2: Fuerza sobre un cable y torque sobre una espira: el motor · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Serway 7.4 a 7.6 (PDF 202–211). Estudia los **Ejemplos 29.5** (momento dipolar de una bobina) y **29.6** (rotación de una bobina).
 
@@ -73,9 +81,13 @@ Un conmutador (o la electrónica de un motor sin escobillas) invierte la corrien
 
 **Momento dipolar magnético:** \(\mu = NIA\). Una espira con corriente se comporta como un imán, y tiende a alinearse con el campo como una brújula.
 
+#### Ejemplos
+
 **Efecto Hall (Serway 7.6):** en un conductor con corriente dentro de un campo, los portadores se desvían hacia un lado y aparece una pequeña tensión transversal proporcional a \(B\). Así funcionan los sensores de corriente sin contacto y los sensores de posición de los motores BLDC.
 
-**Comprueba.** Un cable de 0,5 m con 4 A está perpendicular a un campo de 0,2 T. ¿Fuerza?
+#### Comprueba que funciona
+
+Un cable de 0,5 m con 4 A está perpendicular a un campo de 0,2 T. ¿Fuerza?
 
 <details>
 <summary>Ver solución</summary>
@@ -84,7 +96,9 @@ Un conmutador (o la electrónica de un motor sin escobillas) invierte la corrien
 
 </details>
 
-### Tema 3: Biot-Savart: el campo que produce una corriente · Intermedio · 45 min
+### Tema 3: Biot-Savart: el campo que produce una corriente · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Serway 8.1 y 8.2 (PDF 224–231). Estudia los **Ejemplos 30.1** (conductor recto) y **30.3** (eje de una espira circular).
 
@@ -112,9 +126,13 @@ Las líneas de campo son **círculos** alrededor del cable. Regla de la mano der
 
 Hasta 2019 el amperio se definía con esta fuerza.
 
+#### Ejemplos
+
 > **Error común:** pensar que corrientes iguales se repelen «como cargas iguales». En magnetismo es al revés: corrientes paralelas en el mismo sentido se **atraen**.
 
-**Comprueba.** ¿Qué campo produce un cable con 10 A a 5 cm? Compáralo con el terrestre.
+#### Comprueba que funciona
+
+¿Qué campo produce un cable con 10 A a 5 cm? Compáralo con el terrestre.
 
 <details>
 <summary>Ver solución</summary>
@@ -123,7 +141,9 @@ Hasta 2019 el amperio se definía con esta fuerza.
 
 </details>
 
-### Tema 4: Ley de Ampère y el solenoide · Intermedio · 40 min
+### Tema 4: Ley de Ampère y el solenoide · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Serway 8.3 a 8.6 (PDF 231–246). Estudia los **Ejemplos 30.5** (alambre largo) y **30.6** (toroide).
 
@@ -143,9 +163,13 @@ Aplicada a un cable, con un círculo de radio \(a\), da \(B\cdot 2\pi a = \mu_0 
 
 Afuera es casi cero. Un solenoide con núcleo de hierro multiplica el campo cientos de veces: es un **electroimán**, el corazón de relés, contactores, válvulas solenoides y altavoces.
 
+#### Ejemplos
+
 **Ley de Gauss del magnetismo (Serway 8.5):** el flujo magnético por cualquier superficie cerrada es cero. No existen «cargas magnéticas» sueltas: si partes un imán, obtienes dos imanes, cada uno con su polo norte y su polo sur.
 
-**Comprueba.** ¿Qué pasa con el campo dentro de un solenoide si duplicas las vueltas sin cambiar su largo?
+#### Comprueba que funciona
+
+¿Qué pasa con el campo dentro de un solenoide si duplicas las vueltas sin cambiar su largo?
 
 <details>
 <summary>Ver solución</summary>
@@ -154,7 +178,9 @@ Afuera es casi cero. Un solenoide con núcleo de hierro multiplica el campo cien
 
 </details>
 
-### Tema 5: Materiales magnéticos e histéresis · Avanzado · 40 min
+### Tema 5: Materiales magnéticos e histéresis · Integración · 40 min
+
+#### Explicación
 
 **Para qué sirve:** explica por qué los transformadores llevan núcleo de hierro, por qué se calientan y cómo funciona un imán permanente.
 
@@ -170,11 +196,15 @@ Afuera es casi cero. Un solenoide con núcleo de hierro multiplica el campo cien
 
 **Histéresis.** Al subir y bajar \(H\), \(B\) va por caminos distintos y forma un lazo. El área del lazo es energía perdida como calor en cada ciclo y por unidad de volumen.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Un núcleo de \(2\times10^{-4}\ \text{m}^3\) con lazo de \(150\ \text{J/m}^3\) a 60 Hz pierde \(150\cdot 2\times10^{-4}\cdot 60 = 1{,}8\) W.
 
 > **Error común:** suponer \(\mu_r\) constante. Cerca de la saturación cae mucho.
 
-**Comprueba.** ¿Qué material conviene para un transformador, de lazo ancho o estrecho?
+#### Comprueba que funciona
+
+¿Qué material conviene para un transformador, de lazo ancho o estrecho?
 
 <details>
 <summary>Ver solución</summary>
@@ -319,4 +349,6 @@ unidad: N
 tolerancia: 1%
 pista: \(F=qvB\) cuando \(v\perp B\).
 solucion: \(1\cdot2\cdot3=6\ \text{N}\).
+paso: \(1\cdot2\cdot3=6\ \text{N}\).
+paso: Resultado comprobado: 6.
 ```

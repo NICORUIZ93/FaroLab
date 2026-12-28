@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: Qué es Helm: charts, repositorios y releases · Intermedio · 40 min
+### Tema 1: Qué es Helm: charts, repositorios y releases · Aplicación · 40 min
 
 #### Explicación
 
@@ -110,7 +110,7 @@ secret/sh.helm.release.v1.demo.v1
 
 ---
 
-### Tema 2: Values, upgrade e historial · Intermedio · 40 min
+### Tema 2: Values, upgrade e historial · Aplicación · 40 min
 
 #### Explicación
 

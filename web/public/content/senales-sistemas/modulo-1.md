@@ -20,23 +20,36 @@ Atrasar un audio, ponerlo a doble velocidad, reproducirlo al revés: son las tre
 | \(x(-t)\) | Al revés |
 | \(\delta(t)\) | Impulso: dura cero, pero su área es 1 |
 
-### Tema 1: Desplazamiento, escalamiento e inversión en el tiempo · Básico · 25 min
+### Tema 1: Desplazamiento, escalamiento e inversión en el tiempo · Fundamentos · 25 min
+
+#### Explicación
 
 **Fundamento teórico:** Para transformar \(x(t)\) en \(x(at - b)\) sin cometer errores de orden, **desplaza primero y escala después** (o factoriza \(x(a(t - b/a))\)). El parámetro \(b\) traslada en el tiempo (retardo si es \(t - t_0\), adelanto si es \(t + t_0\)), mientras que \(|a|>1\) comprime temporalmente la señal y \(a<0\) la refleja respecto a \(t=0\).
 
-#### Problema de apertura
+**Problema de apertura**
 ¿Cómo representas un pulso de ancho cero y área 1 (un golpe instantáneo) para probar la respuesta de cualquier sistema?
 
 En \(y(t) = x(a t - b)\): si \(b > 0\), \(x(t - b)\) **retrasa** (mueve a la derecha) \(b\) segundos; si \(a = -1\), \(x(-t)\) **invierte** respecto a \(t=0\); si \(\lvert a\rvert > 1\) **comprime** la señal.
 
-#### Procedimiento y ejemplo resuelto paso a paso (Desplazamiento, escalamiento e inversión en el tiempo)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Desplazamiento, escalamiento e inversión en el tiempo)**
 
 **Ejemplo.** Sea \(x(t)=u(t)-u(t-2)\) (un pulso activo en \([0,2]\)). ¿Dónde es distinto de cero \(x(2t-1)\)?
 - El argumento debe caer en el soporte original: \(0 \le 2t-1 \le 2\).
 - Despejando: \(1 \le 2t \le 3 \implies \tfrac{1}{2} \le t \le \tfrac{3}{2}\).
 - El factor \(a=2\) **comprime** el pulso a la mitad de ancho (de 2 s a 1 s) y el \(-1\) lo **desplaza**.
 
-### Tema 2: Escalón, rampa e impulso de Dirac · Básico · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Desplazamiento, escalamiento e inversión en el tiempo»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Escalón, rampa e impulso de Dirac · Fundamentos · 35 min
+
+#### Explicación
 
 **Fundamento teórico:** El escalón unitario \(u(t)\) enciende una señal en \(t=0\); su derivada formal es el impulso de Dirac \(\delta(t)\), una distribución ideal de área unitaria concentrada en un instante de duración nula. Su propiedad más útil es el **muestreo**: \(\int_{-\infty}^{\infty} f(t)\delta(t-t_0)\,dt = f(t_0)\), que extrae el valor puntual de cualquier señal continua.
 
@@ -49,11 +62,20 @@ En \(y(t) = x(a t - b)\): si \(b > 0\), \(x(t - b)\) **retrasa** (mueve a la der
 
 ![Señales elementales: impulso, escalón, rampa y exponencial](/content/figures/senales/senales-elementales.svg)
 
-#### Procedimiento y ejemplo resuelto paso a paso (Escalón, rampa e impulso de Dirac)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Escalón, rampa e impulso de Dirac)**
 
 **Ejemplo.** Evalúa \(\int_{-\infty}^{\infty}(t^2+1)\,\delta(t-3)\,dt\) con la propiedad de muestreo:
 - \(\int f(t)\delta(t-t_0)\,dt = f(t_0)\), aquí \(t_0=3\).
 - \(f(3)=3^2+1=\mathbf{10}\).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Escalón, rampa e impulso de Dirac»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 1: Mover una señal sin perderse
 
@@ -129,7 +151,9 @@ Al estrechar el pulso, la lectura se acerca a 1,5. Eso es lo que quiere decir «
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Propiedad de muestreo del impulso](/content/figures/senales/senales-sistemas-m1-fig2-44.svg)
 
@@ -144,7 +168,7 @@ Evalúa \(\int_{-\infty}^{\infty} (t^2 + 3t + 5)\,\delta(t - 2)\,dt\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Pulso rectangular con escalones](/content/figures/senales/senales-sistemas-m1-fig3-44.svg)
 
@@ -159,7 +183,7 @@ Escribe un pulso de altura \(5\) activo entre \(t = 1\) y \(t = 4\) usando escal
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Orden de desplazamiento e inversión](/content/figures/senales/senales-sistemas-m1-fig4-44.svg)
 
@@ -174,7 +198,7 @@ Si \(x(t) = u(t) - u(t - 2)\) (activo en \([0, 2]\)), ¿en qué intervalo es dis
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Derivada de señal por tramos](/content/figures/senales/senales-sistemas-m1-fig5-44.svg)
 
@@ -189,7 +213,7 @@ Calcula \(\frac{dx}{dt}\) para \(x(t) = 3u(t) - 3u(t - 2)\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Examen)
+**Ejercicio 5 (Nivel 3 · Examen)**
 
 ![Muestreo con escalamiento en δ(at)](/content/figures/senales/senales-sistemas-m1-fig6-44.svg)
 
@@ -204,7 +228,7 @@ Usa \(\delta(a t) = \frac{1}{\lvert a\rvert}\delta(t)\) para evaluar \(\int_{-\i
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice \(\int_{-\infty}^\infty (t^2 + 3)\delta(t - 2)\,dt\).
 
 <details>
@@ -214,7 +238,7 @@ Predice \(\int_{-\infty}^\infty (t^2 + 3)\delta(t - 2)\,dt\).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno graficó \(x(t - 3)\) moviendo \(x(t)\) hacia la izquierda. ¿Dónde está el error?
 
@@ -223,7 +247,16 @@ Un alumno graficó \(x(t - 3)\) moviendo \(x(t)\) hacia la izquierda. ¿Dónde e
 
 Busca cuándo ocurre lo que antes pasaba en \(t = 0\): hace falta \(t-3 = 0\), o sea \(t = 3\). Pasa 3 segundos **después**: se mueve a la derecha. Restar retrasa y sumar adelanta.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(\int_{-\infty}^\infty f(t)\delta(t - t_0)\,dt = f(t_0)\); \(\frac{du}{dt} = \delta(t)\).
@@ -241,6 +274,8 @@ unidad:
 tolerancia: 0
 pista: \(5>0\).
 solucion: \(u(5)=1\).
+paso: \(u(5)=1\).
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -251,4 +286,6 @@ unidad:
 tolerancia: 0
 pista: El área del impulso unitario es 1 por definición.
 solucion: \(=1\).
+paso: \(=1\).
+paso: Resultado comprobado: 1.
 ```

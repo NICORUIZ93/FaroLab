@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: `ClusterIP`: la dirección estable dentro del clúster · Básico · 40 min
+### Tema 1: `ClusterIP`: la dirección estable dentro del clúster · Fundamentos · 40 min
 
 #### Explicación
 
@@ -142,7 +142,7 @@ El cliente nunca supo las IP de los Pods: usó el **nombre** del Service, y kube
 
 ---
 
-### Tema 2: DNS del clúster y Services *headless* · Intermedio · 40 min
+### Tema 2: DNS del clúster y Services *headless* · Aplicación · 40 min
 
 #### Explicación
 
@@ -246,7 +246,7 @@ IP devueltas por el Service normal: 1
 
 ---
 
-### Tema 3: Exponer hacia fuera: `NodePort` y `LoadBalancer` · Intermedio · 40 min
+### Tema 3: Exponer hacia fuera: `NodePort` y `LoadBalancer` · Aplicación · 40 min
 
 #### Explicación
 

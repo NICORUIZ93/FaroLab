@@ -21,7 +21,7 @@ Este curso se trabaja en la **terminal** con sus comandos; los archivos de confi
 
 ## Aprende construyendo
 
-### Tema 1: Qué es Kubernetes y por qué existe · Básico · 35 min
+### Tema 1: Qué es Kubernetes y por qué existe · Fundamentos · 35 min
 
 #### Explicación
 
@@ -112,7 +112,7 @@ Un **contexto** une un clúster, un usuario y un namespace. Si trabajas con vari
 
 ---
 
-### Tema 2: Tu clúster local, paso a paso · Básico · 40 min
+### Tema 2: Tu clúster local, paso a paso · Fundamentos · 40 min
 
 #### Explicación
 
@@ -208,7 +208,7 @@ DESCRIPTION:
 
 ---
 
-### Tema 3: Tu primer despliegue: de una imagen al navegador · Básico · 40 min
+### Tema 3: Tu primer despliegue: de una imagen al navegador · Fundamentos · 40 min
 
 #### Explicación
 
@@ -304,7 +304,7 @@ Los eventos cuentan la historia del Pod: `Scheduled` (el scheduler eligió nodo)
 
 ---
 
-### Tema 4: Estado deseado: Kubernetes se repara solo · Básico · 40 min
+### Tema 4: Estado deseado: Kubernetes se repara solo · Fundamentos · 40 min
 
 #### Explicación
 

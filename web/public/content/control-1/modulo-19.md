@@ -18,7 +18,9 @@ Estos dos parciales integran el recorrido completo de Control 1: identificación
 
 ### Tema 1: Parcial 1 resuelto paso a paso
 
-#### Ejercicio 1 (Nivel 3 · Tipo Parcial) — Elementos del lazo
+#### Explicación
+
+**Ejercicio 1 (Nivel 3 · Tipo Parcial) — Elementos del lazo**
 
 **Enunciado.** Un tanque se llena por una válvula motorizada. Un sensor de presión mide el nivel y un controlador digital compara con la consigna de \(1.5\,\text{m}\). Describe los elementos del lazo y explica por qué es de lazo cerrado.
 
@@ -42,7 +44,7 @@ Es lazo cerrado porque la salida medida \(y\) se resta de la referencia y el res
 
 </details>
 
-#### Ejercicio 2 (Nivel 3 · Tipo Parcial) — Circuito con op-amp
+**Ejercicio 2 (Nivel 3 · Tipo Parcial) — Circuito con op-amp**
 
 **Enunciado.** Op-amp inversor con \(R_1=10\,\text{k}\Omega\) de entrada, \(R_2=100\,\text{k}\Omega\) y \(C=1\,\mu\text{F}\) en paralelo con \(R_2\) en la realimentación. Halla \(G(s)\), la ganancia de continua, el polo y el tipo de acción.
 
@@ -69,7 +71,7 @@ Verificación en continua: el condensador se abre, \(Z_2=R_2=100\,\text{k}\Omega
 
 </details>
 
-#### Ejercicio 3 (Nivel 3 · Tipo Parcial) — Primer orden con retardo
+**Ejercicio 3 (Nivel 3 · Tipo Parcial) — Primer orden con retardo**
 
 **Enunciado.** Un horno responde a \(G(s)=\dfrac{2e^{-5s}}{10s+1}\). Se aplica un escalón de \(50\,^\circ\text{C}\). Halla el valor final, el tiempo al 95% y la temperatura en \(t=20\,\text{s}\).
 
@@ -95,7 +97,7 @@ El retardo se suma al tiempo de subida; no se multiplica por \(\tau\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 3 · Tipo Parcial) — Acciones de control
+**Ejercicio 4 (Nivel 3 · Tipo Parcial) — Acciones de control**
 
 **Enunciado.** Para \(G(s)=\dfrac{2}{s+1}\), un control P con \(K_p=4\). Calcula el error ante escalón. Explica qué cambia con I y con D, con un número en cada caso.
 
@@ -117,13 +119,24 @@ Queda un \(11.1\%\) del escalón sin corregir.
 - **Ruido:** D amplifica el ruido \(\omega\) veces; con sensor ruidoso hay que filtrarlo.
 - **Comprobación:** En el lazo cerrado con P, \(T(s)=\frac{8}{s+9}\), cuya ganancia DC es \(8/9\) y \(e_{ss}=1-8/9=1/9\). \(\checkmark\)
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Parcial 1 resuelto paso a paso»:** revisa signos, unidades y cada paso algebraico.
 
 ## Parcial 2
 
 ### Tema 2: Parcial 2 resuelto paso a paso
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial) — Lugar de las raíces
+#### Explicación
+
+**Ejercicio 5 (Nivel 3 · Tipo Parcial) — Lugar de las raíces**
 
 **Enunciado.** Para \(G(s)=\dfrac{K}{s(s+2)}\) con realimentación unitaria, halla \(K\) para \(\zeta=0.5\), los polos y el quiebre del lugar.
 
@@ -146,7 +159,7 @@ Quiebre: \(K=-s(s+2)=-s^2-2s\), \(dK/ds=-2s-2=0 \implies s=-1\), \(K=1\). Las ra
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Tipo Parcial) — Bode y márgenes
+**Ejercicio 6 (Nivel 3 · Tipo Parcial) — Bode y márgenes**
 
 **Enunciado.** Para \(L(s)=\dfrac{10}{s(0.1s+1)}\), halla \(\omega_{gc}\), el margen de fase y el margen de ganancia.
 
@@ -171,7 +184,7 @@ La fase tiende a \(-180^\circ\) pero no lo alcanza en frecuencia finita: \(\text
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Tipo Parcial) — Sintonía PID
+**Ejercicio 7 (Nivel 3 · Tipo Parcial) — Sintonía PID**
 
 **Enunciado.** Un ensayo de ganancia crítica da \(K_u=8\) y \(T_u=2\,\text{s}\). Calcula los parámetros PID de Ziegler-Nichols en forma estándar y paralela.
 
@@ -193,7 +206,7 @@ Forma paralela: \(C(s)=4.8+\dfrac{4.8}{s}+1.2s\). Es una sintonía agresiva: ver
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Tipo Parcial) — Espacio de estados (opcional · puente a Control 2)
+**Ejercicio 8 (Nivel 3 · Tipo Parcial) — Espacio de estados (opcional · puente a Control 2)**
 
 > **Nota:** el desarrollo completo de espacio de estados se estudia en [Control 2, módulo 4](/curso/control-2/4). Este ejercicio se conserva como práctica opcional de parciales que incluyen ese tema.
 
@@ -218,7 +231,16 @@ Verificación: \(C(-A)^{-1}B=1/2\). \(\checkmark\)
 
 </details>
 
+#### Ejemplos
+
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), caps. 2–8; los módulos 1–20 de este curso.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Parcial 2 resuelto paso a paso»:** revisa signos, unidades y cada paso algebraico.
 
 ## Práctica rápida
 

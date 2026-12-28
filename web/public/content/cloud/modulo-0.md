@@ -14,7 +14,7 @@ Este curso se trabaja en la **terminal** con sus comandos; los archivos de confi
 
 ## Aprende construyendo
 
-### Tema 1: Qué es la nube y qué es Floci · Básico · 35 min
+### Tema 1: Qué es la nube y qué es Floci · Fundamentos · 35 min
 
 #### Explicación
 
@@ -96,7 +96,7 @@ docker rm -f floci > /dev/null
 
 **Si no ves eso:** si `curl` no conecta, mira `docker ps`: si `floci` no aparece, el contenedor se cayó (`docker logs floci` dice por qué); si dice *port is already allocated*, otro programa usa el 4566 (cámbialo con `-p 4567:4566` y usa ese puerto en todo el curso).
 
-### Tema 2: La AWS CLI y las credenciales de mentira · Básico · 40 min
+### Tema 2: La AWS CLI y las credenciales de mentira · Fundamentos · 40 min
 
 #### Explicación
 
@@ -227,7 +227,7 @@ docker rm -f floci > /dev/null
 
 **Si no ves eso:** si la CLI dice `Unable to locate credentials`, falta `AWS_ACCESS_KEY_ID` o `AWS_SECRET_ACCESS_KEY`; si dice `You must specify a region`, falta `AWS_DEFAULT_REGION`.
 
-### Tema 3: Docker Compose y datos que sobreviven · Intermedio · 40 min
+### Tema 3: Docker Compose y datos que sobreviven · Aplicación · 40 min
 
 #### Explicación
 
@@ -354,7 +354,7 @@ Para «resetear» el laboratorio basta con apagar Floci y borrar la carpeta `dat
 
 **Si no ves eso:** si Compose dice `docker.sock: permission denied` en Linux, agrega tu usuario al grupo `docker` (`sudo usermod -aG docker $USER`) y abre una sesión nueva; si en Windows el montaje del socket falla, usa Docker Desktop con WSL 2.
 
-### Tema 4: La consola web, los logs y cómo diagnosticar · Intermedio · 35 min
+### Tema 4: La consola web, los logs y cómo diagnosticar · Aplicación · 35 min
 
 #### Explicación
 

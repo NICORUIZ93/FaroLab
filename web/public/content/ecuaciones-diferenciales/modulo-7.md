@@ -18,7 +18,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Qué es y para qué sirve · Intermedio · 25 min
+### Tema 1: Qué es y para qué sirve · Aplicación · 25 min
 
 #### Explicación
 
@@ -52,7 +52,7 @@ paso: Resultado: \(\mathcal{L}\{e^{at}\} = \dfrac{1}{s-a}\). ✓
 
 La transformada de \(e^{3t}\) es \(\dfrac{1}{s-3}\) (pones \(a=3\) en la fórmula). La transformada de la constante \(1\) es \(\dfrac{1}{s}\) (es el caso \(a=0\)).
 
-### Tema 2: La tabla básica y la linealidad · Intermedio · 30 min
+### Tema 2: La tabla básica y la linealidad · Aplicación · 30 min
 
 #### Explicación
 
@@ -96,7 +96,7 @@ paso: Con \(k=2\): \(\mathcal{L}\{\sin 2t\} = \dfrac{2}{s^2+4}\); el numerador e
 
 \(\mathcal{L}\{\cos 2t\} = \dfrac{s}{s^2+4}\) (de la tabla con \(k=2\)). Para \(\mathcal{L}\{5e^{3t}\}\), la linealidad da \(5\cdot\dfrac{1}{s-3} = \dfrac{5}{s-3}\).
 
-### Tema 3: La transformada de una derivada · Avanzado · 35 min
+### Tema 3: La transformada de una derivada · Integración · 35 min
 
 #### Explicación
 
@@ -124,7 +124,7 @@ paso: Sustituye \(y(0)=3\): \(sY - 3 + 2Y = 0\). ¡Ya es algebraica! (la resuelv
 
 Para \(y'' + 4y = 0\) con \(y(0)=1\), \(y'(0)=0\): transformando queda \(\big[s^2 Y - s(1) - 0\big] + 4Y = 0\), es decir \((s^2+4)Y = s\). Observa cómo las condiciones iniciales ya están dentro.
 
-### Tema 4: La transformada inversa · Intermedio · 25 min
+### Tema 4: La transformada inversa · Integración · 25 min
 
 #### Explicación
 

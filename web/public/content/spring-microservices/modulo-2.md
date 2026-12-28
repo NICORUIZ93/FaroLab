@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -54,7 +54,7 @@ $ curl -s -X PUT localhost:8081/pedidos/2/conductor/99
 
 **Si no ves eso:** si el arranque dice `Connection to localhost:5433 refused`, faltó `docker compose up -d`. Si el `PUT` responde 404, ese pedido no existe en tu base: créalo con el `POST` del ejemplo.
 
-### Tema 2: RestClient entre servicios · Intermedio · 25 min
+### Tema 2: RestClient entre servicios · Aplicación · 25 min
 
 #### Explicación
 
@@ -402,7 +402,7 @@ Con el conductor 1, el log muestra su nombre: llegó por HTTP. Con el 99, `condu
 
 **Si no ves eso:** si `pedidos-service` no arranca y dice `Could not resolve placeholder 'reparto.conductores-url'`, falta esa línea en su `application.yml`. Si el paso 1 responde `[]` o 404, tu base de conductores está vacía: crea a Carlos Ruiz con el `POST` del capítulo 0.
 
-### Tema 3: HTTP Interface (@HttpExchange) · Intermedio · 20 min
+### Tema 3: HTTP Interface (@HttpExchange) · Aplicación · 20 min
 
 #### Explicación
 
@@ -508,7 +508,7 @@ El mismo resultado que con la clase escrita a mano, con menos código.
 
 **Si no ves eso:** si el arranque falla porque no encuentra un bean `ConductoresClient`, falta `@ImportHttpServices` o el nombre de la interfaz en `types`. Si la llamada falla, revisa que `base-url` esté debajo de `spring.http.serviceclient.conductores` con esa sangría exacta.
 
-### Tema 4: Timeouts de conexión y de lectura · Intermedio · 20 min
+### Tema 4: Timeouts de conexión y de lectura · Aplicación · 20 min
 
 #### Explicación
 
@@ -649,7 +649,7 @@ A los 2 segundos la llamada se cancela (`HttpTimeoutException`) y el hilo queda 
 
 **Si no ves eso:** si con el timeout sigue tardando 5 segundos, `read-timeout` quedó con otra sangría (debe ir al nivel de `base-url`) o no reiniciaste `pedidos-service`. Si nunca tarda, arrancaste conductores sin `--args`: detenlo y arráncalo con la demora.
 
-### Tema 5: Propagar errores (ProblemDetail) · Intermedio · 20 min
+### Tema 5: Propagar errores (ProblemDetail) · Aplicación · 20 min
 
 #### Explicación
 
@@ -726,7 +726,7 @@ El pedido 50 no existe (404 de `pedidos-service`), y la asignación correcta sig
 
 **Si no ves eso:** si sigue saliendo `"status":500`, la clase no está debajo de `co.reparto.pedidos` o le falta `@RestControllerAdvice`. Si el 404 del paso 2 trae `timestamp` y `path` en vez de `detail`, falta `spring.mvc.problemdetails.enabled: true` en `pedidos-service`.
 
-### Tema 6: El error más común: Connection refused con el otro servicio apagado · Básico · 15 min
+### Tema 6: El error más común: Connection refused con el otro servicio apagado · Aplicación · 15 min
 
 #### Explicación
 

@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Prueba de humo · Básico · 15 min
+### Tema 1: Prueba de humo · Fundamentos · 15 min
 
 #### Explicación
 
@@ -117,7 +117,7 @@ http_reqs......................: 97     9.66941/s
 
 ---
 
-### Tema 2: Prueba de carga · Intermedio · 20 min
+### Tema 2: Prueba de carga · Aplicación · 20 min
 
 #### Explicación
 
@@ -157,7 +157,7 @@ El `p(95)` debe seguir cerca de 100 ms: 4 usuarios caben en los 4 cupos.
 
 ---
 
-### Tema 3: Prueba de estrés y el modelo abierto · Avanzado · 25 min
+### Tema 3: Prueba de estrés y el modelo abierto · Integración · 25 min
 
 #### Explicación
 
@@ -222,7 +222,7 @@ A 38 el tiempo se queda en 100 ms; a 50 supera el segundo aunque no haya errores
 
 ---
 
-### Tema 4: Prueba de picos y recuperación · Avanzado · 20 min
+### Tema 4: Prueba de picos y recuperación · Integración · 20 min
 
 #### Explicación
 

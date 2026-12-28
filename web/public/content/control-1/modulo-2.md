@@ -29,6 +29,8 @@ Regular la ducha es un lazo cerrado: sientes la temperatura, la comparas con la 
 
 ### Tema 1: Lazo abierto y lazo cerrado
 
+#### Explicación
+
 **Lazo abierto.** El controlador actúa sin medir la salida. Un temporizador que riega 5 minutos siempre riega igual en verano y en invierno: no corrige.
 
 **Lazo cerrado.** Se mide la salida, se compara con la referencia y se actúa sobre el error:
@@ -49,9 +51,20 @@ y &= G(r-y) \implies y(1+G)=Gr \implies \frac{y}{r} = \frac{G}{1+G}
 
 El error relativo queda \(e/r = 1/(1+G)\). Con \(G=100\), el error es \(1/101 \approx 1\%\). El precio: más ganancia puede desestabilizar (módulos 11, 16 y 17).
 
+#### Ejemplos
+
 ![Lazo cerrado con referencia, error, controlador, planta y sensor](/content/figures/control-1/lazo-cerrado.svg)
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Lazo abierto y lazo cerrado»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Los elementos de un lazo de control
+
+#### Explicación
 
 | Elemento | Función | Ejemplo en un tanque |
 |---|---|---|
@@ -65,9 +78,20 @@ El error relativo queda \(e/r = 1/(1+G)\). Con \(G=100\), el error es \(1/101 \a
 
 **Controlador no es actuador.** El controlador calcula (electrónica o software); el actuador ejecuta (válvula, motor, resistencia). Confundirlos es el error más común al describir un lazo.
 
+#### Ejemplos
+
 **Sensor no es planta.** El sensor mide; si tiene retardo o ruido, aparece en \(H(s)\), no en \(G_p(s)\).
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Los elementos de un lazo de control»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Álgebra de bloques
+
+#### Explicación
 
 **Serie.** Dos bloques encadenados multiplican:
 
@@ -109,6 +133,8 @@ Y &= G(D+C(R-HY)) \\
 
 La realimentación también atenúa la perturbación por el mismo factor \(1+GCH\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Reduce el lazo \(G(s)=\dfrac{4}{s(s+1)}\), \(H=1\).
 
 \[
@@ -119,7 +145,7 @@ T(s) &= \frac{\frac{4}{s(s+1)}}{1+\frac{4}{s(s+1)}} = \frac{4}{s^2+s+4}
 
 Polos: \(s=-0.5\pm j1.936\). \(\omega_n=2\), \(\zeta=0.25\): subamortiguado y estable.
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Identifica los elementos del lazo en un horno controlado por termostato.
 
@@ -135,7 +161,7 @@ Identifica los elementos del lazo en un horno controlado por termostato.
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Reduce \(G_1=\frac{1}{s+1}\) en serie con \(G_2=\frac{2}{s+2}\).
 
@@ -151,7 +177,7 @@ G_1G_2 &= \frac{2}{(s+1)(s+2)} = \frac{2}{s^2+3s+2}
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Para \(G=\frac{10}{s+1}\), \(C=2\), \(H=1\), calcula \(T(s)\) y la ganancia de continua.
 
@@ -168,7 +194,7 @@ T(0) &= \frac{20}{21} = 0.952
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 Con los datos anteriores, calcula el efecto de una perturbación \(D\) que entra en la planta: \(Y/D\).
 
@@ -187,7 +213,7 @@ En continua vale \(10/21=0.476\). Sin realimentación sería \(G(0)=10\): la per
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Un lazo tiene \(G=\frac{K}{s(s+2)}\), \(H=1\). Halla \(K\) para que \(\zeta=0.5\) y explica qué pasa si \(K\) crece demasiado.
 
@@ -210,6 +236,13 @@ Con \(K=4\), polos en \(-1\pm j1.732\). Al crecer \(K\), \(\zeta=1/\sqrt K\) baj
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 2; Nise, *Sistemas de control moderno*, Cap. 2.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Álgebra de bloques»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 2: Abierto contra cerrado cuando algo cambia
 
@@ -288,6 +321,8 @@ respuesta: 0.909
 tolerancia: 2%
 pista: \(T=G/(1+G)\).
 solucion: \(T=10/11=0{,}909\).
+paso: \(T=10/11=0{,}909\).
+paso: Resultado comprobado: 0.909.
 ```
 
 ```practica
@@ -300,4 +335,6 @@ opciones:
 - Hace el sistema siempre inestable
 pista: Piensa en qué compara el lazo.
 solucion: Realimenta la salida, la resta de la referencia y actúa sobre el error.
+paso: Realimenta la salida, la resta de la referencia y actúa sobre el error.
+paso: Verifica unidades y consistencia del resultado.
 ```

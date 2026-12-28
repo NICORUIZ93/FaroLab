@@ -12,7 +12,7 @@ Vas a instalar tres cosas, en este orden, y cada una se explica en su tema: **No
 
 ## Aprende construyendo
 
-### Tema 1: Node.js y npm · Básico · 15 min
+### Tema 1: Node.js y npm · Fundamentos · 15 min
 
 #### Explicación
 
@@ -68,7 +68,7 @@ Si sale 11 o más, sigue. Si tu Node.js es el 24, ya traía npm 11 y no cambia n
 
 Sale `command not found` (o el aviso de Windows de que no reconoce `node`) → la terminal se abrió antes de instalar; ciérrala, ábrela de nuevo y repite. Si sigue igual, reinstala Node.js y reinicia el computador. Sale un número que empieza con `v18` o `v20` → tienes un Node.js viejo; instala la versión LTS de nodejs.org.
 
-### Tema 2: Visual Studio Code y su terminal · Básico · 10 min
+### Tema 2: Visual Studio Code y su terminal · Fundamentos · 10 min
 
 #### Explicación
 
@@ -105,7 +105,7 @@ La terminal siempre está «parada» en una carpeta, y los comandos actúan sobr
 
 **Si no ves eso:** `node` funciona en la terminal normal pero no en la de VS Code → VS Code estaba abierto cuando instalaste Node.js; ciérralo del todo y ábrelo otra vez.
 
-### Tema 3: Angular CLI · Básico · 10 min
+### Tema 3: Angular CLI · Fundamentos · 10 min
 
 #### Explicación
 
@@ -158,7 +158,7 @@ En Windows, PowerShell puede negarse a ejecutar `ng`. El mensaje es `ng.ps1 cann
 
 **Si no ves eso:** la terminal no reconoce `ng` → la instalación no terminó o la terminal es anterior a ella; repite `npm install -g @angular/cli`, espera a que acabe y abre una terminal nueva. En Windows sale que `ng.ps1` no se puede cargar → haz el ejemplo 2.
 
-### Tema 4: Crear y arrancar tu aplicación · Básico · 20 min
+### Tema 4: Crear y arrancar tu aplicación · Fundamentos · 20 min
 
 #### Explicación
 

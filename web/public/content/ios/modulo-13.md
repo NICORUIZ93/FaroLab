@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Animaciones: resortes, fotogramas clave y cómo probarlas · Avanzado · 45 min
+### Tema 1: Animaciones: resortes, fotogramas clave y cómo probarlas · Integración · 45 min
 
 #### Explicación
 
@@ -282,7 +282,7 @@ La decisión vive en una función y se prueba: la versión correcta no anima cua
 
 **Si no ves eso:** si `xcodebuild` dice que no encuentra el destino, ejecuta `xcrun simctl list devices available` y cambia `iPhone 17` por un simulador que tengas. Si no aparece ningún archivo `salida-…txt`, la prueba falló antes de llegar a `Registro.guardar`: mira el mensaje de error completo de `xcodebuild`.
 
-### Tema 2: Un `Layout` propio: etiquetas que pasan de fila · Avanzado · 45 min
+### Tema 2: Un `Layout` propio: etiquetas que pasan de fila · Integración · 45 min
 
 #### Explicación
 
@@ -638,7 +638,7 @@ Con la regla de corte deshabilitada, la altura no cambia aunque el ancho se redu
 
 **Si no ves eso:** si el compilador dice que `Layout` no cumple el protocolo, revisa la firma de `sizeThatFits` (lleva `cache: inout ()`). Si las alturas salen en 0, `ImageRenderer` no dibujó la vista: confirma que la prueba tiene `@MainActor`.
 
-### Tema 3: `UIViewRepresentable`: un `UITextView` con coordinador · Avanzado · 45 min
+### Tema 3: `UIViewRepresentable`: un `UITextView` con coordinador · Integración · 45 min
 
 #### Explicación
 
@@ -945,7 +945,7 @@ El modelo cambió, pero la vista de UIKit sigue con el texto viejo: dos fuentes 
 
 **Si no ves eso:** si `buscarTextView` devuelve `nil`, la vista no se construyó: comprueba que `montar` crea la ventana y que `girarElBucle` se ejecuta. Si el compilador protesta por aislamiento de actores en el coordinador, confirma que lleva `@MainActor`.
 
-### Tema 4: UIKit y SwiftUI en las dos direcciones · Avanzado · 40 min
+### Tema 4: UIKit y SwiftUI en las dos direcciones · Integración · 40 min
 
 #### Explicación
 

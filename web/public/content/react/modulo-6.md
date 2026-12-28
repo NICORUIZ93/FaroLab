@@ -374,7 +374,7 @@ compila
 
 **Si no ves eso:** un `input type="number"` entrega texto; por eso se usa `Number`.
 
-### Tema 4: Validación de formularios · Integración · 45 min
+### Tema 4: Validación de formularios · Experto · 45 min
 
 #### Explicación
 

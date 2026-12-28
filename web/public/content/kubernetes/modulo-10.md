@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: Ingress: rutas por dominio y por ruta · Intermedio · 45 min
+### Tema 1: Ingress: rutas por dominio y por ruta · Aplicación · 45 min
 
 #### Explicación
 

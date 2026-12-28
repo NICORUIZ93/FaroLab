@@ -57,7 +57,7 @@ Las variables `export` viven solo en esa terminal. Si abres otra, repite esas do
 
 ## Aprende construyendo
 
-### Tema 1: La aplicación y su puerta de producción · Avanzado · 25 min
+### Tema 1: La aplicación y su puerta de producción · Integración · 25 min
 
 #### Explicación
 
@@ -116,7 +116,7 @@ prod
 
 **Si no ves eso:** `ResourceConflictException` significa que la función ya existe de un intento anterior; bórrala con `aws lambda delete-function --function-name tarifa`.
 
-### Tema 2: CodeBuild: las pruebas deciden · Avanzado · 35 min
+### Tema 2: CodeBuild: las pruebas deciden · Integración · 35 min
 
 #### Explicación
 
@@ -222,7 +222,7 @@ AssertionError: 8300 != 11000
 
 **Si no ves eso:** la primera compilación tarda más porque descarga la imagen de Python.
 
-### Tema 3: CodeDeploy: soltar el cambio a unos pocos · Avanzado · 35 min
+### Tema 3: CodeDeploy: soltar el cambio a unos pocos · Integración · 35 min
 
 #### Explicación
 

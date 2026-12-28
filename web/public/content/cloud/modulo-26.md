@@ -49,7 +49,7 @@ Las variables `export` viven solo en esa terminal. Si abres otra, repítelas.
 
 ## Aprende construyendo
 
-### Tema 1: Vectores: convertir un texto en números · Avanzado · 35 min
+### Tema 1: Vectores: convertir un texto en números · Integración · 35 min
 
 #### Explicación
 

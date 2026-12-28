@@ -42,7 +42,9 @@ Dos preguntas antes de diseñar nada. **¿Puedo moverlo?** Si la orden no llega 
 
 ### Tema 1: Controlabilidad · Integración · 45 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 Un sistema es **controlable** si la entrada puede llevar el estado desde cualquier punto a cualquier otro en tiempo finito. El criterio de **Kalman**: se forma la matriz de controlabilidad
 
@@ -54,6 +56,8 @@ y el sistema es controlable **si y solo si \(\mathcal{C}\) tiene rango completo 
 
 #### Ejemplos
 
+**Ejemplos**
+
 ```pasos
 titulo: ¿Es controlable \(A=\begin{pmatrix}0&1\\0&-2\end{pmatrix}\), \(B=\begin{pmatrix}0\\1\end{pmatrix}\)?
 paso: **Calcular \(AB\).** \(AB = \begin{pmatrix}0&1\\0&-2\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix} = \begin{pmatrix}1\\-2\end{pmatrix}\).
@@ -62,9 +66,18 @@ paso: **Rango.** \(\det\mathcal{C} = (0)(-2)-(1)(1) = -1 \neq 0\): rango 2 = \(n
 paso: **Conclusión.** **Controlable.** ✓
 ```
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Controlabilidad»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Observabilidad · Integración · 40 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 Un sistema es **observable** si, midiendo solo la salida \(y\) durante un rato, se puede reconstruir todo el estado interno. La matriz de observabilidad es
 
@@ -76,6 +89,8 @@ y el sistema es observable si y solo si \(\mathcal{O}\) tiene rango completo \(n
 
 #### Ejemplos
 
+**Ejemplos**
+
 ```pasos
 titulo: ¿Es observable el mismo sistema con \(C=\begin{pmatrix}1&0\end{pmatrix}\)?
 paso: **Calcular \(CA\).** \(CA = \begin{pmatrix}1&0\end{pmatrix}\begin{pmatrix}0&1\\0&-2\end{pmatrix} = \begin{pmatrix}0&1\end{pmatrix}\).
@@ -84,15 +99,26 @@ paso: **Rango.** \(\det\mathcal{O} = 1 \neq 0\): rango 2.
 paso: **Conclusión.** **Observable.** ✓
 ```
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Observabilidad»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Ubicación de polos por realimentación de estados · Integración · 50 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 Si el sistema es controlable, la realimentación \(u = -K\mathbf{x}\) cambia la dinámica a \(\dot{\mathbf{x}} = (A - BK)\mathbf{x}\), y se pueden poner los polos de \((A-BK)\) **donde se quiera**. El método: igualar \(\det(sI - (A-BK))\) al polinomio deseado y despejar \(K\) (fórmula de Ackermann para el caso general).
 
 > **Error común:** pedir polos extremadamente rápidos (p. ej. \(s=-200\)). El actuador real se satura de inmediato; hay que elegir polos realistas según el ancho de banda físico.
 
 #### Ejemplos
+
+**Ejemplos**
 
 ```pasos
 titulo: Diseñar \(K\) para polos en \(-3\) y \(-4\)
@@ -103,7 +129,7 @@ paso: **Igualar coeficientes.** \(2 + k_2 = 7 \Rightarrow k_2 = 5\); \(k_1 = 12\
 paso: **Resultado.** \(K = [\,12 \quad 5\,]\). ✓
 ```
 
-#### Práctica guiada
+**Práctica guiada**
 
 Si un sistema es **no** controlable, ¿qué modos no puedes mover con \(u=-K\mathbf{x}\)?
 
@@ -113,6 +139,13 @@ Si un sistema es **no** controlable, ¿qué modos no puedes mover con \(u=-K\mat
 Los autovalores asociados al subespacio **no controlable**: por el test PBH, si un autovector izquierdo \(\mathbf{v}^T\) cumple \(\mathbf{v}^T B = 0\), entonces \(\mathbf{v}^T(A-BK)=\lambda\mathbf{v}^T\) sin importar \(K\): ese polo no se mueve.
 
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ubicación de polos por realimentación de estados»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 6: Frenar el motor donde quieres, y lo que cuesta
 
@@ -190,7 +223,7 @@ Los polos no son gratis. Si el motor acepta como máximo 24 V, el diseño rápid
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 3 · Integración)
+**Ejercicio 1 (Nivel 3 · Integración)**
 Para el mismo \((A,B)\), diseña \(K\) para polos en \(-5\) y \(-5\) (dobles).
 
 <details>
@@ -212,6 +245,8 @@ unidad:
 tolerancia: 1%
 pista: El lazo cerrado da \(s^2+k_2 s+k_1=(s+2)(s+3)=s^2+5s+6\).
 solucion: \(k_1=6\) (y \(k_2=5\)).
+paso: \(k_1=6\) (y \(k_2=5\)).
+paso: Resultado comprobado: 6.
 ```
 
 ```practica
@@ -222,4 +257,6 @@ unidad:
 tolerancia: 1%
 pista: Compara coeficientes: \(k_2\) es el término en \(s\).
 solucion: \(k_2=5\).
+paso: \(k_2=5\).
+paso: Resultado comprobado: 5.
 ```

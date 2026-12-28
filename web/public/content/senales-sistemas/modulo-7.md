@@ -29,9 +29,11 @@ Ya sabes ir al mundo de \(s\). Ahora falta **volver**. La tabla solo tiene pieza
 
 ### Tema 1: Fracciones parciales para Laplace inversa · Aplicación · 45 min
 
+#### Explicación
+
 **Fundamento teórico:** Al invertir \(X(s)\) mediante fracciones parciales en Señales y Sistemas, un mismo término algebraico \(\frac{A}{s-p}\) puede corresponder a una exponencial derecha causal \(Ae^{pt}u(t)\) o a una izquierda anticausal \(-Ae^{pt}u(-t)\). La **Región de Convergencia (ROC)** es quien decide el signo y el soporte temporal: derecha del polo indica causalidad; incluir el eje \(j\omega\) indica estabilidad.
 
-#### Problema de apertura
+**Problema de apertura**
 Ya despejaste \(Y(s)\) en Laplace; ahora necesitas volver al tiempo \(y(t)\) cuando hay polos repetidos o complejos.
 
 Para volver de \(F(s)\) al tiempo \(f(t) = \mathcal{L}^{-1}\{F(s)\}\), descomponemos \(F(s)\) en fracciones simples cuyas inversas ya conocemos:
@@ -41,11 +43,20 @@ Para volver de \(F(s)\) al tiempo \(f(t) = \mathcal{L}^{-1}\{F(s)\}\), descompon
 
 ![Polos en el plano s](/content/figures/senales/s07-plano-s.svg)
 
-#### Procedimiento y ejemplo resuelto paso a paso (Fracciones parciales para Laplace inversa)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Fracciones parciales para Laplace inversa)**
 
 **Ejemplo.** Invierte \(F(s)=\dfrac{1}{s(s+2)}\):
 - Fracciones parciales: \(\dfrac{1}{s(s+2)}=\dfrac{A}{s}+\dfrac{B}{s+2}\) con \(A=\tfrac12\), \(B=-\tfrac12\).
 - \(f(t)=\mathcal{L}^{-1}\!\left\{\tfrac{1/2}{s}-\tfrac{1/2}{s+2}\right\}=\mathbf{\tfrac{1}{2}\,(1-e^{-2t})\,u(t)}\).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Fracciones parciales para Laplace inversa»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 7: Los dos casos que más se fallan
 
@@ -133,7 +144,9 @@ mayor diferencia en g(t): 1.8e-15
 
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Polos reales distintos](/content/figures/senales/senales-sistemas-m7-fig2-704.svg)
 
@@ -146,7 +159,7 @@ Halla \(f(t) = \mathcal{L}^{-1}\!\left\{\dfrac{6s + 14}{(s + 1)(s + 3)}\right\}\
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Polos complejos completando cuadrado](/content/figures/senales/senales-sistemas-m7-fig3-704.svg)
 
@@ -162,7 +175,7 @@ Halla \(f(t) = \mathcal{L}^{-1}\!\left\{\dfrac{2s + 8}{s^2 + 4s + 13}\right\}\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Polo repetido](/content/figures/senales/senales-sistemas-m7-fig4-704.svg)
 
@@ -175,7 +188,7 @@ Halla \(f(t) = \mathcal{L}^{-1}\!\left\{\dfrac{s + 5}{(s + 2)^2}\right\}\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Fracción impropia](/content/figures/senales/senales-sistemas-m7-fig5-704.svg)
 
@@ -188,7 +201,7 @@ Halla \(\mathcal{L}^{-1}\!\left\{\dfrac{s + 3}{s + 1}\right\}\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Examen)
+**Ejercicio 5 (Nivel 3 · Examen)**
 
 ![Tres polos (uno en el origen)](/content/figures/senales/senales-sistemas-m7-fig6-704.svg)
 
@@ -204,7 +217,7 @@ Luego \(\frac{2}{s} - \frac{2(s+1) + 2}{(s+1)^2+2^2} \implies \mathbf{\bigl[2 - 
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice qué forma temporal produce un polo complejo en \(s = -2 \pm j3\).
 
 <details>
@@ -214,7 +227,7 @@ Predice qué forma temporal produce un polo complejo en \(s = -2 \pm j3\).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno invirtió \(\frac{1}{(s+2)^2}\) como \(e^{-2t}\). ¿Dónde está el error?
 
@@ -223,7 +236,16 @@ Un alumno invirtió \(\frac{1}{(s+2)^2}\) como \(e^{-2t}\). ¿Dónde está el er
 
 \(e^{-2t}\) viene de \(\frac{1}{s+2}\). El polo repetido trae una \(t\): \(t\,e^{-2t}\). Comprueba en \(t = 0\): \(\lim_{s\to\infty}\frac{s}{(s+2)^2} = 0\), y \(t\,e^{-2t}\) vale 0, mientras que \(e^{-2t}\) vale 1.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(\frac{1}{(s+a)^n} \leftrightarrow \frac{t^{n-1}}{(n-1)!}e^{-at}u(t)\).
@@ -241,4 +263,6 @@ unidad:
 tolerancia: 0
 pista: \(1/(s-a)\to e^{at}\); aquí \(s+2=s-(-2)\).
 solucion: \(a=-2\): da \(e^{-2t}\).
+paso: \(a=-2\): da \(e^{-2t}\).
+paso: Resultado comprobado: -2.
 ```

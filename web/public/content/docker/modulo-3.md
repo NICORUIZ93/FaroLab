@@ -462,7 +462,7 @@ Dentro de la imagen, `node_modules` y `dist` son los que generaron `npm ci` y `t
 
 ---
 
-### Tema 4: Builds multi-stage: compilar en grande, publicar en pequeño · Intermedio · 45 min
+### Tema 4: Builds multi-stage: compilar en grande, publicar en pequeño · Aplicación · 45 min
 
 #### Explicación
 

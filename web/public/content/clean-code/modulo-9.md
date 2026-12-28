@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -62,7 +62,7 @@ Si ves el mensaje, Java 25 ejecuta el archivo directamente, sin compilar aparte 
 **Si no ves eso:** si en el paso 1 sale `cannot find symbol` con `enviar`, quedó la versión rota del capítulo 8 → copia los cuatro archivos de su tema 6, ejemplo 3. Si en el ejemplo 1 Java no encuentra `Reparto.java`, la terminal sigue en `hexagonal-idea` → entra a `hexagonal` con `cd`.
 
 
-### Tema 2: Una regla del negocio: la tarifa · Básico · 10 min
+### Tema 2: Una regla del negocio: la tarifa · Fundamentos · 10 min
 
 #### Explicación
 
@@ -162,7 +162,7 @@ El constructor compacto del record (`Pedido { ... }`) revisa el peso antes de cr
 **Si no ves eso:** si en el paso 2 el pedido de 51 kg también paga, el constructor compacto `Pedido { ... }` no quedó dentro del record o la condición dice `> 51` → debe rechazar `pesoKg > 50`. Si la tarifa da otro número, revisa la base `6000` y los `1500` por kilo.
 
 
-### Tema 3: Puerto de salida y adaptador en memoria · Básico · 15 min
+### Tema 3: Puerto de salida y adaptador en memoria · Fundamentos · 15 min
 
 #### Explicación
 
@@ -275,7 +275,7 @@ Una interfaz es un enchufe sin cables: dice qué se puede hacer, pero no lo hace
 **Si no ves eso:** si sale `Guardados: []`, el `main` no llama a `guardar` antes de imprimir → copia el `main` completo. Si el compilador dice que `PedidoRepositoryEnMemoria` no sobrescribe `guardar`, al método le falta `public`.
 
 
-### Tema 4: Puerto de entrada y el servicio · Básico · 15 min
+### Tema 4: Puerto de entrada y el servicio · Fundamentos · 15 min
 
 #### Explicación
 
@@ -517,7 +517,7 @@ La regla del peso se revisa en `Pedido`, aunque el pedido llegó por el servicio
 
 **Si no ves eso:** si el programa se detiene con la traza de `IllegalArgumentException` en vez del mensaje «rechazado», falta el `try/catch` alrededor de la llamada a `crear` en el `main`. Si sale `Guardados: 3`, el servicio guarda antes de crear el `Pedido` → primero se crea el pedido (que valida) y después se guarda.
 
-### Tema 5: Cambiar el adaptador sin tocar las reglas · Intermedio · 15 min
+### Tema 5: Cambiar el adaptador sin tocar las reglas · Aplicación · 15 min
 
 #### Explicación
 
@@ -693,7 +693,7 @@ La primera ejecución imprime lo mismo que el tema 4. `Pedido`, `PedidoService` 
 
 **Si no ves eso:** si en el ejemplo 1 sale `Guardados: 4` o más, `pedidos.txt` ya tenía pedidos de una prueba anterior → bórralo y repite. Si `pedidos.txt` no aparece, la línea 13 del `main` todavía crea `PedidoRepositoryEnMemoria` → cámbiala por el adaptador de archivo.
 
-### Tema 6: El error más común: el servicio crea su propio adaptador · Básico · 10 min
+### Tema 6: El error más común: el servicio crea su propio adaptador · Aplicación · 10 min
 
 #### Explicación
 

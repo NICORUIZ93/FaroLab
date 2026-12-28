@@ -33,9 +33,11 @@ Lo que hay que recordar de \(z^{-1}\): multiplicar por \(z^{-1}\) es atrasar una
 
 ### Tema 1: Muestreo y el teorema de Nyquist · Fundamentos · 40 min
 
+#### Explicación
+
 ![Esquema de Control Digital y Moderno](/content/figures/fundamentos/gap-control2.svg)
 
-#### Marco teórico
+**Marco teórico**
 
 Un controlador digital no ve la señal continua \(y(t)\): la mide cada \(T_s\) segundos (el **periodo de muestreo**) y obtiene una secuencia \(y[k] = y(kT_s)\). La **frecuencia de muestreo** es \(\omega_s = 2\pi/T_s\).
 
@@ -47,7 +49,7 @@ Un controlador digital no ve la señal continua \(y(t)\): la mide cada \(T_s\) s
 
 Si se muestrea demasiado lento, aparece **aliasing**: frecuencias altas se disfrazan de bajas y el control se vuelve inestable. En la práctica de control se suele muestrear entre 10 y 30 veces el ancho de banda deseado del lazo cerrado.
 
-#### Práctica guiada
+**Práctica guiada**
 
 Con \(T_s = 0{,}1\,\text{s}\), ¿cuál es la frecuencia de muestreo y la frecuencia de Nyquist (la máxima representable)?
 
@@ -56,11 +58,22 @@ Con \(T_s = 0{,}1\,\text{s}\), ¿cuál es la frecuencia de muestreo y la frecuen
 
 \(\omega_s = 2\pi/0{,}1 \approx 62{,}83\,\text{rad/s}\); la de Nyquist es la mitad, \(\omega_s/2 = \pi/0{,}1 \approx 31{,}42\,\text{rad/s}\).
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Muestreo y el teorema de Nyquist»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: El retenedor de orden cero (ZOH) · Fundamentos · 40 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 El conversor digital-analógico (DAC) no entrega impulsos: mantiene **constante** cada muestra durante todo el periodo \(T_s\). Ese comportamiento es el **retenedor de orden cero** (ZOH), cuya función de transferencia es
 
@@ -70,13 +83,24 @@ El conversor digital-analógico (DAC) no entrega impulsos: mantiene **constante*
 
 El ZOH introduce un **retardo promedio de \(T_s/2\)**, que resta margen de fase al lazo: muestrear más lento (mayor \(T_s\)) desestabiliza. Por eso el ZOH no es un detalle: forma parte de la planta que el controlador ve.
 
-#### Detecta el error
+**Detecta el error**
+
+#### Ejemplos
 
 Un estudiante aplica la Transformada Z directamente a \(G_p(s)\) e ignora el ZOH. El método correcto es: dividir \(G_p(s)\) entre \(s\), antitransformar, aplicar la Transformada Z y multiplicar por \((1 - z^{-1})\).
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El retenedor de orden cero (ZOH)»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: El mapeo de s a z y la estabilidad · Fundamentos · 45 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 Cada polo continuo \(s\) se traslada al plano \(z\) mediante
 
@@ -91,7 +115,7 @@ Consecuencias de este mapeo:
 
 Por eso, en discreto, la condición de estabilidad es **todos los polos dentro del círculo unitario**.
 
-#### Práctica guiada
+**Práctica guiada**
 
 ¿A qué punto del plano \(z\) se mapea un polo continuo en \(s = -2\) con \(T_s = 0{,}1\,\text{s}\)?
 
@@ -100,15 +124,28 @@ Por eso, en discreto, la condición de estabilidad es **todos los polos dentro d
 
 \(z = e^{-2(0{,}1)} = e^{-0{,}2} \approx 0{,}8187\). Es real y \(|z| < 1\): estable y sin oscilación.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El mapeo de s a z y la estabilidad»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Obtener G(z) paso a paso · Aplicación · 50 min
 
-#### Procedimiento
+#### Explicación
+
+**Procedimiento**
 
 \[
 G(z) = (1 - z^{-1})\,\mathcal{Z}\!\left\{\mathcal{L}^{-1}\!\left\{\frac{G_p(s)}{s}\right\}\right\}
 \]
+
+#### Ejemplos
 
 ```pasos
 titulo: Planta integradora \(G_p(s) = 1/s\) con ZOH
@@ -127,6 +164,13 @@ paso: **Transformada Z.** \(\dfrac{z}{z-1} - \dfrac{z}{z - e^{-T_s}}\).
 paso: **Multiplicar por \((1 - z^{-1})\) y simplificar.** \(G(z) = \dfrac{1 - e^{-T_s}}{z - e^{-T_s}}\).
 paso: **Sustituir \(T_s = 0{,}1\).** \(e^{-0{,}1} \approx 0{,}9048\), así \(G(z) = \dfrac{0{,}0952}{z - 0{,}9048}\). El polo \(z = 0{,}9048\) está dentro del círculo: estable. ✓
 ```
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Obtener G(z) paso a paso»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 1: De la fórmula continua a una línea de programa
 
@@ -235,7 +279,7 @@ La vibración da 9 vueltas por segundo, pero los puntos medidos dibujan una onda
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 2 · Aplicación)
+**Ejercicio 1 (Nivel 2 · Aplicación)**
 Mapea los polos continuos \(s = -5\) y \(s = 0\) al plano \(z\) con \(T_s = 0{,}1\,\text{s}\) y di si cada uno es estable.
 
 <details>
@@ -246,7 +290,7 @@ Mapea los polos continuos \(s = -5\) y \(s = 0\) al plano \(z\) con \(T_s = 0{,}
 
 </details>
 
-#### Ejercicio 2 (Nivel 3 · Aplicación)
+**Ejercicio 2 (Nivel 3 · Aplicación)**
 Obtén \(G(z)\) con ZOH para \(G_p(s) = 1/(s+2)\) con \(T_s = 0{,}1\,\text{s}\).
 
 <details>
@@ -268,6 +312,8 @@ unidad: Hz
 tolerancia: 1%
 pista: \(f_s>2f_{max}\).
 solucion: \(2\times10=20\ \text{Hz}\).
+paso: \(2\times10=20\ \text{Hz}\).
+paso: Resultado comprobado: 20.
 ```
 
 ```practica
@@ -278,4 +324,6 @@ unidad: Hz
 tolerancia: 1%
 pista: \(f_s=1/T_s\).
 solucion: \(1/0{,}1=10\ \text{Hz}\).
+paso: \(1/0{,}1=10\ \text{Hz}\).
+paso: Resultado comprobado: 10.
 ```

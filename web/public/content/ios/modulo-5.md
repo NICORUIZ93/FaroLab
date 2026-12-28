@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Una petición GET con async/await y Codable · Intermedio · 45 min
+### Tema 1: Una petición GET con async/await y Codable · Aplicación · 45 min
 
 #### Explicación
 
@@ -240,7 +240,7 @@ El servidor contestó **404** y `data(from:)` **no lo consideró un error**: ent
 
 **Si no ves eso:** si `curl` no devuelve nada, el servidor no arrancó: ejecuta `python3 servidor.py` en otra terminal y mira el error (¿el puerto 8765 está ocupado?). Si `swift run` se queda esperando, el servidor está caído. Si ves un error de seguridad de transporte (ATS) en una app real, las direcciones `http://` necesitan una excepción en `Info.plist`; en este paquete de terminal no aplica.
 
-### Tema 2: Errores de red y HTTP como un tipo propio · Intermedio · 45 min
+### Tema 2: Errores de red y HTTP como un tipo propio · Aplicación · 45 min
 
 #### Explicación
 
@@ -454,7 +454,7 @@ enum ErrorDeRed: Error, Equatable {
 
 **Si no ves eso:** si todas las rutas dan `sinConexion`, el servidor no está corriendo (`curl http://127.0.0.1:8765/envios`). Si el compilador protesta por `throws(ErrorDeRed)`, confirma `swift-tools-version: 6.0`.
 
-### Tema 3: Tiempo de espera, reintentos y cancelación · Avanzado · 50 min
+### Tema 3: Tiempo de espera, reintentos y cancelación · Integración · 50 min
 
 #### Explicación
 
@@ -644,7 +644,7 @@ Con un servidor que **siempre** falla, el tope `maximo` es lo único que detiene
 
 **Si no ves eso:** El servicio `inestable` cuenta las fallas desde que arrancó el servidor o desde el último `/reiniciar`. Si el Ejemplo 2 no imprime reintentos, ejecuta primero `curl -s http://127.0.0.1:8765/reiniciar`.
 
-### Tema 4: La pantalla con estados: cargando, datos y error · Intermedio · 45 min
+### Tema 4: La pantalla con estados: cargando, datos y error · Integración · 45 min
 
 #### Explicación
 

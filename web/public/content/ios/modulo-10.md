@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Medir antes de optimizar: reloj y `measure` · Intermedio · 45 min
+### Tema 1: Medir antes de optimizar: reloj y `measure` · Aplicación · 45 min
 
 #### Explicación
 
@@ -231,7 +231,7 @@ La versión «rápida» habría ganado la comparación de tiempos: devuelve más
 
 **Si no ves eso:** si el Ejemplo 2 falla con tiempos parecidos, el Mac estaba ocupado: repite la ejecución sin otros programas pesados. Si `measure` no imprime nada, filtra con `--filter RendimientoTests` como arriba.
 
-### Tema 2: VoiceOver: etiquetas, elementos combinados y cómo comprobarlos · Intermedio · 45 min
+### Tema 2: VoiceOver: etiquetas, elementos combinados y cómo comprobarlos · Aplicación · 45 min
 
 #### Explicación
 
@@ -479,7 +479,7 @@ Para una persona que ve, el cambio es invisible; para quien usa VoiceOver, un pa
 
 **Si no ves eso:** si `xcodebuild` no encuentra el destino, lista los simuladores con `xcrun simctl list devices available` y cambia `iPhone 17` por uno que exista. La primera ejecución tarda más porque arranca el simulador.
 
-### Tema 3: Dynamic Type: un diseño que crece con el texto · Intermedio · 40 min
+### Tema 3: Dynamic Type: un diseño que crece con el texto · Aplicación · 40 min
 
 #### Explicación
 
@@ -777,7 +777,7 @@ Aquí la medición **desmintió** la intuición: en 260 puntos de ancho, apilar 
 
 **Si no ves eso:** si las alturas son todas iguales, estás corriendo la prueba en macOS en vez del simulador: en macOS el tamaño dinámico no escala el texto, por eso estos ejemplos usan `xcodebuild` con un iPhone. Si `uiImage` es nulo, la prueba no corre en el hilo principal: marca la clase `@MainActor`.
 
-### Tema 4: Contraste, modo oscuro y las guías de interfaz de Apple · Intermedio · 40 min
+### Tema 4: Contraste, modo oscuro y las guías de interfaz de Apple · Aplicación · 40 min
 
 #### Explicación
 

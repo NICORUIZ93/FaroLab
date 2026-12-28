@@ -18,7 +18,9 @@ Reducir redes funciona en circuitos sencillos, pero con varias fuentes deja de a
 
 ## Aprende construyendo
 
-### Tema 1: Análisis nodal · Intermedio · 50 min
+### Tema 1: Análisis nodal · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 3.2 (PDF 90–95). Estudia los **Ejemplos 3.1 y 3.2** (PDF 92–93).
 
@@ -51,6 +53,8 @@ La solución da \(v_1 = v_2 = 12\ \text{V}\): por la resistencia de 2 Ω no pasa
 
 > **Error común:** olvidar el término de la resistencia que va a tierra, o escribir \(v_2 - v_1\) en el nodo 1. En la ecuación del nodo \(k\), siempre va **\(v_k\) menos el otro nodo**.
 
+#### Ejemplos
+
 ```practica
 id: nodal-1
 pregunta: Un nodo \(v\) recibe \(2\ \text{A}\) de una fuente y tiene dos resistencias a tierra, de \(10\ \Omega\) y \(10\ \Omega\). ¿Cuánto vale \(v\)?
@@ -58,9 +62,20 @@ respuesta: 10
 unidad: V
 pista: LKC: \(\frac{v}{10} + \frac{v}{10} = 2\).
 solucion: \(\frac{v}{5} = 2\), así que \(v = 10\ \text{V}\).
+paso: \(\frac{v}{5} = 2\), así que \(v = 10\ \text{V}\).
+paso: Resultado comprobado: 10.
 ```
 
-### Tema 2: Fuentes de tensión entre nodos: el supernodo · Intermedio · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Análisis nodal»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Fuentes de tensión entre nodos: el supernodo · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 3.3 (PDF 96–98). Estudia los **Ejemplos 3.3 y 3.4** (PDF 97).
 
@@ -69,6 +84,8 @@ solucion: \(\frac{v}{5} = 2\), así que \(v = 10\ \text{V}\).
 **La solución:**
 - Si la fuente va de un nodo a **tierra**, ese nodo ya está resuelto: su tensión es la de la fuente.
 - Si va **entre dos nodos**, se encierran los dos en un **supernodo**: se aplica la LKC a todo el conjunto (las corrientes que salen del supernodo) y se añade la ecuación de la fuente, \(v_a - v_b = V_s\).
+
+#### Ejemplos
 
 **Ejemplo:** una fuente de 5 V con el + en \(v_a\) y el − en \(v_b\); 10 Ω de \(v_a\) a tierra; 5 Ω de \(v_b\) a tierra; 3 A que entran a \(v_a\).
 
@@ -86,9 +103,20 @@ unidad: A
 tolerancia: 1%
 pista: \(i = v_b / 5\) con \(v_b \approx 8{,}33\ \text{V}\).
 solucion: \(8{,}333/5 \approx 1{,}667\ \text{A}\). Por la de 10 Ω bajan 1,333 A, y entre las dos suman los 3 A que entran.
+paso: \(8{,}333/5 \approx 1{,}667\ \text{A}\). Por la de 10 Ω bajan 1,333 A, y entre las dos suman los 3 A que entran.
+paso: Resultado comprobado: 1,6667.
 ```
 
-### Tema 3: Análisis de mallas · Intermedio · 50 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Fuentes de tensión entre nodos: el supernodo»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Análisis de mallas · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 3.4 (PDF 99–102). Estudia los **Ejemplos 3.5 y 3.6** (PDF 101–102).
 
@@ -116,6 +144,8 @@ Por la resistencia de 4 Ω pasa \(i_1 - i_2 \approx 3{,}18\ \text{A}\).
 
 > **Error común:** pensar que una corriente de malla es la corriente «de un cable». Es una variable auxiliar: la corriente real de una rama compartida es la diferencia de dos corrientes de malla.
 
+#### Ejemplos
+
 ```practica
 id: malla-1
 pregunta: Una sola malla tiene una fuente de \(12\ \text{V}\) y resistencias de \(1\ \Omega\), \(2\ \Omega\) y \(3\ \Omega\) en serie. ¿Cuánto vale la corriente de malla?
@@ -123,9 +153,20 @@ respuesta: 2
 unidad: A
 pista: LKV: \(-12 + (1 + 2 + 3)\,i = 0\).
 solucion: \(i = 12/6 = 2\ \text{A}\).
+paso: \(i = 12/6 = 2\ \text{A}\).
+paso: Resultado comprobado: 2.
 ```
 
-### Tema 4: Fuentes de corriente y la supermalla · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Análisis de mallas»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 4: Fuentes de corriente y la supermalla · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 3.5 (PDF 103–104). Estudia el **Ejemplo 3.7** (PDF 104).
 
@@ -135,6 +176,8 @@ solucion: \(i = 12/6 = 2\ \text{A}\).
 - Si la fuente está en una rama que pertenece a **una sola malla**, esa corriente de malla ya está resuelta: es la de la fuente.
 - Si está **entre dos mallas**, se forma una **supermalla**: se escribe la LKV por el contorno que rodea a las dos (evitando la fuente) y se añade \(i_a - i_b = I_s\).
 
+#### Ejemplos
+
 ```practica
 id: supermalla-1
 pregunta: Una fuente de corriente de \(2\ \text{A}\) está entre dos mallas, con el sentido de \(i_1\). Si \(i_2 = 3\ \text{A}\), ¿cuánto vale \(i_1\)?
@@ -142,9 +185,20 @@ respuesta: 5
 unidad: A
 pista: La fuente impone \(i_1 - i_2 = 2\).
 solucion: \(i_1 = 2 + 3 = 5\ \text{A}\).
+paso: \(i_1 = 2 + 3 = 5\ \text{A}\).
+paso: Resultado comprobado: 5.
 ```
 
-### Tema 5: Por inspección, y cómo elegir el método · Intermedio · 30 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Fuentes de corriente y la supermalla»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 5: Por inspección, y cómo elegir el método · Aplicación · 30 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 3.6 y 3.7 (PDF 105–109). Estudia los **Ejemplos 3.8 y 3.9** (PDF 106–107).
 
@@ -160,6 +214,8 @@ solucion: \(i_1 = 2 + 3 = 5\ \text{A}\).
 
 > **Error común:** usar «por inspección» con fuentes dependientes. La matriz deja de ser simétrica y hay que plantear las ecuaciones normalmente.
 
+#### Ejemplos
+
 ```practica
 id: metodo-1
 pregunta: Un circuito tiene 4 nodos y 7 ramas, sin fuentes especiales. ¿Qué método da menos ecuaciones?
@@ -169,7 +225,16 @@ opciones:
 - Dan las mismas
 pista: Nodal: \(n - 1\). Mallas: \(b - n + 1\).
 solucion: Nodal da \(4 - 1 = 3\) ecuaciones; mallas, \(7 - 4 + 1 = 4\). Gana el nodal.
+paso: Nodal da \(4 - 1 = 3\) ecuaciones; mallas, \(7 - 4 + 1 = 4\). Gana el nodal.
+paso: Verifica unidades y consistencia del resultado.
 ```
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Por inspección, y cómo elegir el método»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 2: Un circuito, dos métodos, una matriz
 

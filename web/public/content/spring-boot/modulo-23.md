@@ -14,7 +14,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min
+### Tema 1: Dónde estamos: un proyecto nuevo · Fundamentos · 10 min
 
 #### Explicación
 
@@ -92,7 +92,7 @@ compila bien
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Falta la línea de springdoc → generaste sin `springdoc-openapi` en `dependencies`.
 
-### Tema 2: La API de pedidos, con usuario y contraseña · Intermedio · 25 min
+### Tema 2: La API de pedidos, con usuario y contraseña · Aplicación · 25 min
 
 #### Explicación
 
@@ -243,7 +243,7 @@ pedido inexistente: 404
 
 **Si no ves eso:** `403` al crear con credenciales → falta `csrf.disable()`. `401` incluso con credenciales → revisa usuario y contraseña de `application.properties` (y que reiniciaste tras cambiarlos). `Port 8080 was already in use` → otra copia sigue corriendo; ciérrala con `pkill -f RepartoApiApplication`.
 
-### Tema 3: El primer contrato: automático y bloqueado por la seguridad · Intermedio · 20 min
+### Tema 3: El primer contrato: automático y bloqueado por la seguridad · Aplicación · 20 min
 
 #### Explicación
 
@@ -335,7 +335,7 @@ La documentación ya es pública; la API sigue pidiendo credenciales.
 
 **Si no ves eso:** sigue el `401` tras el cambio → no reiniciaste, o dejaste `permitAll()` después de `anyRequest()`. Un `404` en `/swagger-ui/index.html` → falta la dependencia `springdoc-openapi-starter-webmvc-ui` (la versión sin `-ui` solo da el JSON).
 
-### Tema 4: Un contrato bien descrito: `@OpenAPIDefinition`, `@Tag`, `@Operation`, `@Schema` · Intermedio · 30 min
+### Tema 4: Un contrato bien descrito: `@OpenAPIDefinition`, `@Tag`, `@Operation`, `@Schema` · Aplicación · 30 min
 
 #### Explicación
 
@@ -518,7 +518,7 @@ Con «Authorize» se escriben el usuario y la contraseña una sola vez, y «Try 
 
 **Si no ves eso:** el título sigue siendo «OpenAPI definition» → `OpenApiConfig` no está en el paquete `co.reparto.api` o le falta `@Configuration`. Falta el botón «Authorize» → no está el `@SecurityScheme` o el nombre de `@SecurityRequirement` no coincide con el suyo (`basicAuth`).
 
-### Tema 5: El contrato como red de seguridad: pruebas automáticas · Avanzado · 25 min
+### Tema 5: El contrato como red de seguridad: pruebas automáticas · Integración · 25 min
 
 #### Explicación
 
@@ -618,7 +618,7 @@ las pruebas pasan otra vez
 
 **Si no ves eso:** `package org.springframework.boot.webmvc.test.autoconfigure does not exist` → en Spring Boot 4 `@AutoConfigureMockMvc` vive en ese paquete (en Boot 3 estaba en `...boot.test.autoconfigure.web.servlet`); los ejemplos viejos de internet usan el paquete anterior. Las pruebas dan `401` → falta el `permitAll()` del tema 3.
 
-### Tema 6: Cerrar la documentación en producción · Avanzado · 20 min
+### Tema 6: Cerrar la documentación en producción · Integración · 20 min
 
 #### Explicación
 

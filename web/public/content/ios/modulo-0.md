@@ -16,7 +16,7 @@ Este curso usa **Swift**. En este módulo 0 trabajas directo en la terminal con 
 
 ## Aprende construyendo
 
-### Tema 1: Opcionales: datos que pueden faltar, sin forzar nada · Básico · 45 min
+### Tema 1: Opcionales: datos que pueden faltar, sin forzar nada · Fundamentos · 45 min
 
 #### Explicación
 
@@ -174,7 +174,7 @@ El compilador **no avisó**: `!` lo desactiva. En la calle, esto es una aplicaci
 
 **Si no ves eso:** `swift: command not found` → instala Xcode o las Herramientas de Línea de Comandos. `error: ... is not a valid executable`→ revisa que `Package.swift` apunte a `path: "Sources"` y que `main.swift` esté dentro. `typed throws` no compila → necesitas Swift 6 o posterior.
 
-### Tema 2: `struct` frente a `class`: copiar o compartir · Básico · 45 min
+### Tema 2: `struct` frente a `class`: copiar o compartir · Fundamentos · 45 min
 
 #### Explicación
 
@@ -272,7 +272,7 @@ error: cannot assign to property: 'fija' is a 'let' constant
 
 **Si no ves eso:** `error: ... has no initializer` en la clase → una `class` necesita `init` escrito (una `struct` lo recibe gratis). `error: 'main' attribute cannot be used in a module that contains top-level code` → hay un `@main` y un `main.swift` a la vez: deja uno solo.
 
-### Tema 3: Enums con valores asociados y protocolos · Intermedio · 40 min
+### Tema 3: Enums con valores asociados y protocolos · Aplicación · 40 min
 
 #### Explicación
 
@@ -385,7 +385,7 @@ El compilador marcó el `switch` de `resumen` como incompleto: no se puede olvid
 
 **Si no ves eso:** `any Describible` no compila → necesitas Swift 5.6 o posterior (aquí 6). `value of type 'Envio' has no member 'resumen'` → falta la `extension Envio: Describible`.
 
-### Tema 4: Closures, colecciones y genéricos con propósito · Intermedio · 45 min
+### Tema 4: Closures, colecciones y genéricos con propósito · Aplicación · 45 min
 
 #### Explicación
 
@@ -491,7 +491,7 @@ Una lista de enteros (`[Int]`) no se puede comparar con `>`, así que el compila
 
 **Si no ves eso:** `cannot convert value ... to closure result type` → la closure de `mayorPor` debe devolver un valor comparable. `$0` no se reconoce → la closure va **fuera** de los paréntesis (cola de la llamada) o entre llaves bien cerradas.
 
-### Tema 5: Propiedad de valores: `borrowing`, `consuming` y tipos `~Copyable` · Avanzado · 45 min
+### Tema 5: Propiedad de valores: `borrowing`, `consuming` y tipos `~Copyable` · Integración · 45 min
 
 #### Explicación
 

@@ -14,7 +14,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min
+### Tema 1: Dónde estamos: un proyecto nuevo · Fundamentos · 10 min
 
 #### Explicación
 
@@ -85,7 +85,7 @@ compila bien
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. No aparece el plugin protobuf → generaste con otra dependencia; repite con `dependencies=spring-grpc-server`.
 
-### Tema 2: El contrato `tarifa.proto` y las clases generadas · Intermedio · 20 min
+### Tema 2: El contrato `tarifa.proto` y las clases generadas · Aplicación · 20 min
 
 #### Explicación
 
@@ -164,7 +164,7 @@ Los nombres de los campos pasaron de `distancia_km` a `getDistanciaKm()`: protob
 
 **Si no ves eso:** no aparece nada en `build/generated` → el `.proto` no está en `src/main/proto/` (la carpeta tiene ese nombre exacto). `Expected ";"` → falta un punto y coma en el `.proto`.
 
-### Tema 3: El servicio: llamada normal, streaming y códigos de estado · Avanzado · 25 min
+### Tema 3: El servicio: llamada normal, streaming y códigos de estado · Integración · 25 min
 
 #### Explicación
 
@@ -265,7 +265,7 @@ Además de tu servicio, Spring publicó `ServerReflection` (para que herramienta
 
 **Si no ves eso:** `Address already in use: 9090` → otra copia sigue corriendo; ciérrala con `pkill -f RepartoApiApplication` (o Ctrl+C en su terminal). Falla con `cannot find symbol TarifaServiceGrpc` → no se generaron las clases; repite el tema 2.
 
-### Tema 4: Prueba en caliente con un cliente de otro lenguaje · Intermedio · 25 min
+### Tema 4: Prueba en caliente con un cliente de otro lenguaje · Integración · 25 min
 
 #### Explicación
 
@@ -368,7 +368,7 @@ error UNAVAILABLE - failed to connect to all addresses; last error: UNKNOWN: ipv
 
 **Si no ves eso:** `ModuleNotFoundError: No module named 'grpc'` → no se instaló `grpcio` (usa un entorno virtual y vuelve a instalar). `No module named 'tarifa_pb2'` → ejecuta el script desde dentro de la carpeta `cliente`. `UNAVAILABLE` con el servidor corriendo → puerto distinto o el servidor aún no terminó de arrancar.
 
-### Tema 5: Pruebas automáticas sin abrir puertos · Intermedio · 20 min
+### Tema 5: Pruebas automáticas sin abrir puertos · Integración · 20 min
 
 #### Explicación
 
@@ -483,7 +483,7 @@ las pruebas pasan otra vez
 
 **Si no ves eso:** `package org.springframework.boot.grpc.test.autoconfigure does not exist` → falta `spring-boot-starter-grpc-server-test` (tema 1). Cuidado al buscar ejemplos en internet: la anotación `@AutoConfigureInProcessTransport` y su paquete `org.springframework.grpc.test` son de versiones anteriores y no existen en Spring Boot 4.2.
 
-### Tema 6: Evolucionar el contrato sin romper a nadie · Avanzado · 25 min
+### Tema 6: Evolucionar el contrato sin romper a nadie · Integración · 25 min
 
 #### Explicación
 

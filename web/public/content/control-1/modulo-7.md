@@ -26,6 +26,8 @@ Una taza de café que se enfría, un tanque que se llena, un capacitor que se ca
 
 ### Tema 1: Forma estándar: K y τ
 
+#### Explicación
+
 Todo primer orden se escribe
 
 \[
@@ -45,6 +47,8 @@ G(s) &= \frac{K}{\tau s+1}
 - \(K=G(0)\): ganancia de continua (valor final por unidad de entrada).
 - \(\tau\): constante de tiempo, en segundos. Polo en \(s=-1/\tau\).
 
+#### Ejemplos
+
 **Ejemplo.** \(G(s)=\dfrac{8}{4s+2}\). Se normaliza dividiendo por 2:
 
 \[
@@ -53,7 +57,16 @@ G(s) &= \frac{4}{2s+1} \implies K=4, \quad \tau=2\,\text{s}, \quad \text{polo en
 \end{aligned}
 \]
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Forma estándar: K y τ»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Respuestas al escalón, la rampa y el impulso
+
+#### Explicación
 
 **Escalón de amplitud \(A\).** \(U(s)=A/s\):
 
@@ -94,6 +107,8 @@ Y(s) &= \frac{AK}{\tau s+1} \implies y(t)=\frac{AK}{\tau}e^{-t/\tau}
 
 ![Respuesta al escalón de un primer orden: \(63.2\%\) en \(t=\tau\)](/content/figures/control-1/primer-orden-escalon.svg)
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Para \(G(s)=\dfrac{4}{2s+1}\), halla \(y(t)\) ante un escalón de 3 y el valor en \(t=2\,\text{s}\).
 
 \[
@@ -105,7 +120,7 @@ y(2) &= 12(1-e^{-1}) = 12(0.6321) = 7.585
 
 El valor final es 12; en una constante de tiempo ya se recorrió el 63.2%.
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Escribe \(K\) y \(\tau\) de \(G(s)=\dfrac{10}{5s+1}\).
 
@@ -121,7 +136,7 @@ K=10, \qquad \tau=5\,\text{s}, \qquad \text{polo en } s=-0.2
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ¿Qué porcentaje del valor final se alcanza a \(2\tau\)?
 
@@ -137,7 +152,16 @@ K=10, \qquad \tau=5\,\text{s}, \qquad \text{polo en } s=-0.2
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Respuestas al escalón, la rampa y el impulso»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Retardo o tiempo muerto
+
+#### Explicación
 
 Un retardo de transporte \(T\) no cambia la forma de la respuesta: la desplaza.
 
@@ -167,6 +191,8 @@ e^{-Ts} &\approx \frac{1-Ts/2}{1+Ts/2}
 
 Es una aproximación: introduce un cero en \(2/T\) que no existe físicamente.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(G(s)=\dfrac{3e^{-2s}}{s+3}\). Se normaliza: \(G=\dfrac{1\cdot e^{-2s}}{s/3+1}\), \(K=1\), \(\tau=1/3\,\text{s}\), \(T=2\,\text{s}\).
 
 \[
@@ -175,7 +201,7 @@ y(t) &= 1-e^{-3(t-2)}, \qquad t\ge2
 \end{aligned}
 \]
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Para el ejemplo, calcula \(y(2.5)\) ante un escalón unitario.
 
@@ -191,7 +217,16 @@ y(2.5) &= 1-e^{-3(0.5)} = 1-e^{-1.5} = 1-0.2231 = 0.7769
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Retardo o tiempo muerto»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 4: Identificación desde una gráfica
+
+#### Explicación
 
 Para identificar un primer orden con retardo:
 
@@ -199,6 +234,8 @@ Para identificar un primer orden con retardo:
 2. **Inicio del movimiento** \(T\): el retardo.
 3. **63.2% de \(y_\infty\)**: ocurre en \(t=T+\tau\), así que \(\tau=t_{63.2}-T\).
 4. **Verificación**: a \(T+3\tau\) debe estar en el 95%.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** Un escalón de amplitud 2 produce una salida que arranca en \(t=0.4\,\text{s}\), llega a 10 y pasa por 6.32 en \(t=1.5\,\text{s}\).
 
@@ -210,7 +247,7 @@ G(s) &= \frac{5e^{-0.4s}}{1.1s+1}
 \end{aligned}
 \]
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 Una planta responde a un escalón de 4 con valor final 20, retardo 0.2 s y \(\tau=0.8\,\text{s}\). Escribe \(G(s)\) y calcula \(y(2\,\text{s})\).
 
@@ -229,7 +266,7 @@ y(2) &= 20\left(1-e^{-(2-0.2)/0.8}\right) = 20\left(1-e^{-2.25}\right) = 20(0.89
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Un horno se modela como \(G(s)=\dfrac{2e^{-5s}}{10s+1}\). Se aplica un escalón de \(50\,^\circ\text{C}\). ¿Cuándo llega al 95% del valor final?
 
@@ -251,6 +288,13 @@ A los \(35\,\text{s}\) del escalón, no a los \(30\): el retardo se suma.
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 4; Nise, *Sistemas de control moderno*, Cap. 4.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Identificación desde una gráfica»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 7: Sacar el modelo de datos reales
 
@@ -330,6 +374,8 @@ respuesta: 8
 unidad: s
 pista: \(4\tau\).
 solucion: \(4\times 2 = 8\ \text{s}\).
+paso: \(4\times 2 = 8\ \text{s}\).
+paso: Resultado comprobado: 8.
 ```
 
 ```practica
@@ -340,4 +386,6 @@ unidad: %
 tolerancia: 1%
 pista: Es \(1-e^{-1}\).
 solucion: \(1-e^{-1}=0{,}632=63{,}2\%\).
+paso: \(1-e^{-1}=0{,}632=63{,}2\%\).
+paso: Resultado comprobado: 63.2.
 ```

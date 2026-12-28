@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Variables: let y const · Básico · 10 min
+### Tema 1: Variables: let y const · Fundamentos · 10 min
 
 #### Explicación
 
@@ -96,7 +96,7 @@ Node.js v22.23.5
 
 **Si no ves eso:** Node dice que no encuentra `ejemplo.js` → la terminal está en otra carpeta; entra con `cd` a la carpeta `js` del escritorio. Sale el resultado del ejemplo anterior → no guardaste; presiona Ctrl + S (Cmd + S en Mac) y ejecuta de nuevo.
 
-### Tema 2: Template literals · Básico · 10 min
+### Tema 2: Template literals · Fundamentos · 10 min
 
 #### Explicación
 
@@ -154,7 +154,7 @@ Dentro de `${ }` cabe una cuenta: `cantidad * precio` se calcula antes de armar 
 
 **Si no ves eso:** sale literalmente `Hola, ${cliente}` → usaste comillas simples (`'`) en vez de comillas invertidas (`` ` ``); cámbialas. Sale `SyntaxError` → abriste el texto con una comilla y lo cerraste con otra; usa la invertida al principio y al final.
 
-### Tema 3: Funciones flecha (arrow functions) · Básico · 15 min
+### Tema 3: Funciones flecha (arrow functions) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -234,7 +234,7 @@ Sin dato, `nombre` toma `'invitado'`. Con dos o más parámetros, o con valor po
 
 **Si no ves eso:** sale `SyntaxError` en la línea de la flecha → escribiste `= >` con espacio o `->`; la flecha es `=>`, junta. En el ejemplo 3 falla por los paréntesis → con valor por defecto van obligatorios: `(nombre = 'invitado') =>`.
 
-### Tema 4: Métodos de arreglos: map, filter, find y reduce · Básico · 20 min
+### Tema 4: Métodos de arreglos: map, filter, find y reduce · Fundamentos · 20 min
 
 #### Explicación
 
@@ -327,7 +327,7 @@ $ node ejemplo.js
 
 **Si no ves eso:** sale `[ undefined, undefined, undefined ]` → escribiste mal el nombre del dato (por ejemplo `p.nombres`); debe coincidir con el del objeto. En el ejemplo 3 sale un texto con `[object Object]` en vez de un número → te faltó el `0` final de `reduce` o el `.precio`; copia la línea completa.
 
-### Tema 5: Destructuring · Básico · 15 min
+### Tema 5: Destructuring · Fundamentos · 15 min
 
 #### Explicación
 
@@ -405,7 +405,7 @@ En un arreglo cuenta la posición: la coma sin nombre salta el segundo.
 
 **Si no ves eso:** en el ejemplo 1 sale `undefined` → el nombre entre llaves no coincide con el del objeto (con objetos cuenta el nombre, no el orden). En el ejemplo 3 sale `Pan de bono Almojábana` → te faltó la coma vacía `[primero, , tercero]` que salta el segundo.
 
-### Tema 6: Spread y rest (...) · Básico · 15 min
+### Tema 6: Spread y rest (...) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -488,7 +488,7 @@ Pan de bono
 
 **Si no ves eso:** en el ejemplo 2 los dos salen con 2500 → pusiste `precio: 2700` antes de `...producto`; lo que va después gana, así que el spread va primero. En el ejemplo 1 sale una lista dentro de otra → te faltaron los tres puntos en `...pedido`.
 
-### Tema 7: Optional chaining (?.) y nullish coalescing (??) · Básico · 15 min
+### Tema 7: Optional chaining (?.) y nullish coalescing (??) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -570,7 +570,7 @@ Lo de la izquierda dio `undefined`, así que `??` entrega lo de la derecha. Así
 
 **Si no ves eso:** sigue el `TypeError` en el ejemplo 2 → el `?` quedó en otro lugar; va justo antes del punto que lee dentro del valor que puede ser `null`: `direccion?.ciudad`. Sale un error de sintaxis → hay un espacio entre `?` y `.`; se escriben juntos.
 
-### Tema 8: Módulos ESM: import y export · Básico · 15 min
+### Tema 8: Módulos ESM: import y export · Fundamentos · 15 min
 
 #### Explicación
 
@@ -676,7 +676,7 @@ Node no encuentra `./precios` porque el archivo se llama `precios.js`. En Node s
 
 **Si no ves eso:** en el ejemplo 1 sale `ERR_MODULE_NOT_FOUND` → el archivo no se llama exactamente `precios.js` o está en otra carpeta; los tres van juntos. Sale un `SyntaxError` que dice que `precios.js` no ofrece `conIva` → falta el `export` delante de `const conIva`.
 
-### Tema 9: Promesas y async/await · Intermedio · 20 min
+### Tema 9: Promesas y async/await · Aplicación · 20 min
 
 #### Explicación
 

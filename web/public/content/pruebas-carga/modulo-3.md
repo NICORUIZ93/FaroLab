@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Iniciar sesión y usar el token · Intermedio · 25 min
+### Tema 1: Iniciar sesión y usar el token · Aplicación · 25 min
 
 #### Explicación
 
@@ -155,7 +155,7 @@ Debe aparecer el token con el nombre que enviaste.
 
 ---
 
-### Tema 2: Encadenar pasos (correlación) · Intermedio · 20 min
+### Tema 2: Encadenar pasos (correlación) · Aplicación · 20 min
 
 #### Explicación
 
@@ -197,7 +197,7 @@ Los cuatro nombres deben salir con `✓` y los errores en 0 %.
 
 ---
 
-### Tema 3: Mezclar tipos de usuario · Avanzado · 20 min
+### Tema 3: Mezclar tipos de usuario · Integración · 20 min
 
 #### Explicación
 
@@ -234,7 +234,7 @@ Debes ver dos renglones, uno por escenario, cada uno con su umbral.
 
 ---
 
-### Tema 4: La prueba que miente por no comprobar · Avanzado · 20 min
+### Tema 4: La prueba que miente por no comprobar · Integración · 20 min
 
 #### Explicación
 
@@ -345,7 +345,7 @@ La primera prueba pasa y la segunda no, sin cambiar nada de la tienda.
 
 **Rompe y comprueba · 2 min:** repite la prueba que lee `pruebas/usuarios.json` sin reiniciar la tienda ni variar las búsquedas. Verás un resultado engañosamente bueno por efecto de la caché; reinicia la tienda antes de comparar dos pruebas.
 
-### Tema 6: Carga sobre WebSocket y gRPC: conexiones persistentes · Aplicación · 40 min
+### Tema 6: Carga sobre WebSocket y gRPC: conexiones persistentes · Integración · 40 min
 
 #### Explicación
 

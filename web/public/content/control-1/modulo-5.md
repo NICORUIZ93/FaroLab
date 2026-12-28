@@ -36,6 +36,8 @@ Modelar es escribir en una ecuación lo que cada parte del sistema empuja, frena
 
 ### Tema 1: Mecánico de traslación
 
+#### Explicación
+
 Para una masa \(m\) sobre un resorte \(k\) y un amortiguador \(b\), la segunda ley de Newton da
 
 \[
@@ -55,6 +57,8 @@ Con condiciones iniciales nulas y \(X(s)\), \(F(s)\):
 
 Forma estándar: \(\omega_n=\sqrt{k/m}\), \(2\zeta\omega_n=b/m\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Suspensión con \(m=250\,\text{kg}\), \(b=1000\,\text{N·s/m}\), \(k=25000\,\text{N/m}\).
 
 \[
@@ -67,7 +71,7 @@ M_p &= e^{-\pi(0.2)/\sqrt{1-0.04}} = e^{-0.641} = 0.527 = 52.7\%
 
 Un bache produce un rebote del 52.7%: suspensión blanda y subamortiguada.
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Para \(m=2\,\text{kg}\), \(b=4\,\text{N·s/m}\), \(k=20\,\text{N/m}\), halla \(\omega_n\) y \(\zeta\).
 
@@ -84,7 +88,16 @@ Para \(m=2\,\text{kg}\), \(b=4\,\text{N·s/m}\), \(k=20\,\text{N/m}\), halla \(\
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Mecánico de traslación»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Mecánico de rotación
+
+#### Explicación
 
 Para un eje con inercia \(J\), fricción viscosa \(b\) y resorte torsional \(k\):
 
@@ -95,9 +108,20 @@ J\ddot\theta+b\dot\theta+k\theta &= \tau(t) \\
 \end{aligned}
 \]
 
+#### Ejemplos
+
 La estructura es idéntica a la traslación: cambian los nombres, no la matemática.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Mecánico de rotación»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Motor DC
+
+#### Explicación
 
 Dos ecuaciones acopladas: la eléctrica y la mecánica.
 
@@ -136,6 +160,8 @@ El término \(K_tK_b\) es la **fuerza contraelectromotriz**: frena el motor cuan
 \end{aligned}
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(R=1\,\Omega\), \(L=0.01\,\text{H}\), \(J=0.01\), \(b=0.1\), \(K_t=K_b=0.1\).
 
 \[
@@ -148,7 +174,7 @@ K_tK_b &= 0.01 \\
 
 \(\omega_n=\sqrt{1100}=33.17\,\text{rad/s}\), \(\zeta=110/(2\cdot33.17)=1.66\): el motor es **sobreamortiguado**. Ganancia de continua: \(1000/1100=0.909\,\text{rad/s per V}\).
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ¿Qué pasa con \(\Omega/V\) en continua (\(s=0\))?
 
@@ -167,7 +193,7 @@ En continua el motor gira a velocidad proporcional al voltaje, limitada por la f
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Con los datos del ejemplo, ¿qué ganancia de continua tendría el motor si \(b=0\)?
 
@@ -186,7 +212,16 @@ Sin fricción, la única limitación es la contraelectromotriz; la velocidad de 
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Motor DC»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 4: Sistemas térmicos e hidráulicos
+
+#### Explicación
 
 **Térmico.** Balance de energía: calor que entra menos calor que sale.
 
@@ -210,6 +245,8 @@ A\frac{dh}{dt} &= q_{in}-\frac{h}{R} \\
 
 \(\tau=RA\). Cuanto más grande el tanque o más estrecha la salida, más lento responde.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Tanque con \(A=2\,\text{m}^2\), \(R=0.5\,\text{s/m}^2\).
 
 \[
@@ -220,7 +257,7 @@ A\frac{dh}{dt} &= q_{in}-\frac{h}{R} \\
 
 Ante un escalón de \(0.2\,\text{m}^3/\text{s}\), el nivel final es \(0.5(0.2)=0.1\,\text{m}\).
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 Un horno tiene \(R_t=0.02\,\text{K/W}\) y \(C_t=5000\,\text{J/K}\). Halla \(\tau\) y el valor final ante \(1000\,\text{W}\).
 
@@ -240,7 +277,16 @@ Tarda unos \(300\,\text{s}\) (\(3\tau\)) en llegar al 95% del aumento de \(20\,\
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Sistemas térmicos e hidráulicos»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 5: Analogías entre dominios
+
+#### Explicación
 
 | Concepto | Eléctrico | Mecánico traslación | Térmico | Hidráulico |
 |---|---|---|---|---|
@@ -251,7 +297,7 @@ Tarda unos \(300\,\text{s}\) (\(3\tau\)) en llegar al 95% del aumento de \(20\,\
 
 La analogía permite reutilizar la intuición: un tanque grande es un condensador grande; una válvula estrecha es una resistencia grande.
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Un motor DC tiene \(R=2\,\Omega\), \(L=0\), \(J=0.02\), \(b=0.02\), \(K_t=K_b=0.5\). Halla \(\Omega/V\), \(\tau\) y la ganancia de continua.
 
@@ -271,7 +317,16 @@ G(0) &= \frac{12.5}{7.25} = 1.724\,\text{rad/s por V}
 
 </details>
 
+#### Ejemplos
+
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 2.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Analogías entre dominios»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 5: ¿Se puede ignorar la bobina del motor?
 
@@ -343,6 +398,8 @@ respuesta: 2
 unidad: rad/s
 pista: \(\omega_n=\sqrt{k/m}\).
 solucion: \(\sqrt{8/2}=\sqrt4=2\ \text{rad/s}\).
+paso: \(\sqrt{8/2}=\sqrt4=2\ \text{rad/s}\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -355,4 +412,6 @@ opciones:
 - A un interruptor
 pista: La masa almacena energía cinética, como el inductor la magnética.
 solucion: Masa ↔ inductancia; resorte ↔ 1/C; amortiguador ↔ resistencia.
+paso: Masa ↔ inductancia; resorte ↔ 1/C; amortiguador ↔ resistencia.
+paso: Verifica unidades y consistencia del resultado.
 ```

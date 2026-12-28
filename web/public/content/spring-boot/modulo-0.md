@@ -21,7 +21,7 @@ Este curso usa **Java con Spring**. El código va en IntelliJ IDEA o VS Code, en
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -70,7 +70,7 @@ Date: Wed, 09 Dec 2026 03:50:43 GMT
 
 **Si no ves eso:** la terminal dice que no encuentra `./gradlew` → no estás dentro de `~/reparto-api`; entra con `cd ~/reparto-api`. `curl` no muestra nada → la aplicación no está corriendo; arráncala primero en la otra terminal.
 
-### Tema 2: Instalar el JDK 25 · Básico · 15 min
+### Tema 2: Instalar el JDK 25 · Fundamentos · 15 min
 
 #### Explicación
 
@@ -130,7 +130,7 @@ Hola, Reparto: Java 25 funciona
 
 **Si no ves eso:** dice «command not found» → abriste la terminal antes de instalar; ciérrala y abre una nueva. Sale `version "21` u otro número → tienes otro JDK primero en el `PATH`; instala el 25 y abre otra terminal. `java Hola.java` falla en `void main()` → ese JDK no es el 25.
 
-### Tema 3: Qué es un servidor web y una API · Básico · 15 min
+### Tema 3: Qué es un servidor web y una API · Fundamentos · 15 min
 
 #### Explicación
 
@@ -230,7 +230,7 @@ Connection: close
 
 **Si no ves eso:** `curl` no muestra nada → el servidor no está corriendo o lo detuviste; arráncalo en la otra terminal. `jwebserver` dice que la carpeta no existe → escribiste mal la ruta de `-d`; revisa que `~/primeros-pasos/www` exista.
 
-### Tema 4: Spring Initializr (start.spring.io) · Básico · 15 min
+### Tema 4: Spring Initializr (start.spring.io) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -288,7 +288,7 @@ $ unzip -q reparto-api.zip -d reparto-api && cd reparto-api && find . -type f -n
 
 **Si no ves eso:** aparece `pom.xml` en vez de `build.gradle.kts` → elegiste Maven; vuelve a generar con **Gradle - Kotlin**. La ruta dice otro paquete (por ejemplo `com/example/demo`) → no cambiaste Group, Artifact y Package name; genera de nuevo con `co.reparto`, `reparto-api` y `co.reparto.api`.
 
-### Tema 5: La estructura del proyecto y build.gradle.kts · Básico · 15 min
+### Tema 5: La estructura del proyecto y build.gradle.kts · Fundamentos · 15 min
 
 #### Explicación
 
@@ -394,7 +394,7 @@ Una línea en `build.gradle.kts` trajo el starter base de Spring Boot, el sistem
 
 **Si no ves eso:** falla diciendo que no encuentra una instalación de Java que cumpla `languageVersion=25` → Gradle no encuentra el JDK 25; vuelve al tema 2. Dice que no encuentra `./gradlew` → no estás en la carpeta del proyecto; entra con `cd ~/reparto-api`.
 
-### Tema 6: @SpringBootApplication y ./gradlew bootRun · Básico · 15 min
+### Tema 6: @SpringBootApplication y ./gradlew bootRun · Fundamentos · 15 min
 
 #### Explicación
 
@@ -467,7 +467,7 @@ Responde `404`: el servidor funciona, pero todavía no hay ninguna dirección en
 
 **Si no ves eso:** sale «Port 8080 was already in use» → hay otra aplicación arrancada; mira el tema 8. `curl` no muestra nada → la aplicación aún no terminó de arrancar; espera la línea `Started RepartoApiApplication` y repite.
 
-### Tema 7: El primer @RestController con @GetMapping · Básico · 20 min
+### Tema 7: El primer @RestController con @GetMapping · Fundamentos · 20 min
 
 #### Explicación
 
@@ -578,7 +578,7 @@ Spring convirtió la `List<String>` en un arreglo JSON y puso `Content-Type: app
 
 **Si no ves eso:** responde `404` con `"path":"/hola"` → no reiniciaste después de guardar, o el controlador quedó fuera de `co.reparto.api`; revisa la línea `package` y vuelve a arrancar. No compila porque no reconoce `GetMapping` o `RestController` → falta un `import` de `GetMapping` o `RestController`; cópialos del ejemplo.
 
-### Tema 8: El error más común: el puerto 8080 ya está en uso · Básico · 10 min
+### Tema 8: El error más común: el puerto 8080 ya está en uso · Fundamentos · 10 min
 
 #### Explicación
 

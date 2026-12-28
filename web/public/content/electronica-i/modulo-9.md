@@ -20,7 +20,9 @@ El MOSFET es una llave que se controla **sin gastar corriente**: solo con tensi�
 
 ### Tema 1: Regiones de corte, triodo y saturación e interruptor · Integración · 40 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Quieres encender y apagar una bobina de \(12\,\text{V}\) desde un microcontrolador sin consumir corriente de control ni quemar el transistor al apagar.
 
 En un MOSFET de enriquecimiento canal N, la compuerta (Gate) está aislada por óxido (\(I_G = 0\)). El voltaje \(V_{GS}\) controla el canal:
@@ -32,14 +34,25 @@ Cuando un MOSFET conmuta una bobina (motor o relé), al apagarse de golpe la bob
 
 ![MOSFET como interruptor de bobina con diodo flyback](/content/figures/circuitos/c22-mosfet-flyback.svg)
 
-#### Ejemplo resuelto 9.1: Verificación de región de operación en DC
+#### Ejemplos
+
+**Ejemplo resuelto 9.1: Verificación de región de operación en DC**
 Un NMOS tiene \(V_{th} = 1.5\,\text{V}\), \(k_n = 2\,\text{mA/V}^2\), \(V_{GS} = 3.5\,\text{V}\) y \(V_{DS} = 4\,\text{V}\).
 1. Como \(V_{GS} = 3.5\,\text{V} > V_{th} = 1.5\,\text{V}\), el canal está encendido (no está en corte).
 2. Calculamos el voltaje de saturación (overdrive): \(V_{OV} = V_{GS} - V_{th} = 3.5 - 1.5 = 2.0\,\text{V}\).
 3. Como \(V_{DS} = 4\,\text{V} \ge V_{OV} = 2.0\,\text{V}\), está en **saturación**, luego:
 \[I_D = \frac{1}{2}k_n(V_{GS} - V_{th})^2 = \frac{1}{2}(2\,\text{mA/V}^2)(2.0\,\text{V})^2 = \mathbf{4\,\text{mA}}\]
 
-### Tema 2: Cómo leer una hoja de datos · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Regiones de corte, triodo y saturación e interruptor»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Cómo leer una hoja de datos · Integración · 35 min
+
+#### Explicación
 
 **Para qué sirve:** elegir una pieza y no quemarla. La hoja de datos (*datasheet*) es el contrato del fabricante.
 
@@ -53,6 +66,8 @@ Un NMOS tiene \(V_{th} = 1.5\,\text{V}\), \(k_n = 2\,\text{mA/V}^2\), \(V_{GS} =
 
 **Método.** Diseña con el **peor caso** (mínimo o máximo), no con el típico, y deja margen.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Un transistor con \(R_{\theta JA} = 200\ ^\circ\text{C/W}\) disipa 0,3 W a 25 °C de ambiente.
 
 1. \(T_J = 25 + 0{,}3\cdot 200 = 85\ ^\circ\text{C}\).
@@ -61,7 +76,9 @@ Un NMOS tiene \(V_{th} = 1.5\,\text{V}\), \(k_n = 2\,\text{mA/V}^2\), \(V_{GS} =
 
 > **Error común:** usar el valor típico de \(\beta\). Entre dos piezas iguales puede variar mucho.
 
-**Comprueba.** Con esos datos, ¿qué potencia lleva la unión a 150 °C a 25 °C de ambiente?
+#### Comprueba que funciona
+
+Con esos datos, ¿qué potencia lleva la unión a 150 °C a 25 °C de ambiente?
 
 <details>
 <summary>Ver solución</summary>
@@ -141,9 +158,11 @@ B (logic level) con 3,3 V: corriente = 4.95 A   Vds = 0.12 V   calor = 0.59 W
 | Queda encendido al soltar el pin | La compuerta guarda carga | Pon 10 kΩ de compuerta a tierra. |
 | \(P = 0.125\) W | No elevaste la corriente al cuadrado | \(I^2R\): 25, no 5. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Corriente en saturación MOSFET](/content/figures/circuitos/electronica-i-m9-fig2-167.svg)
 
@@ -158,7 +177,7 @@ Un NMOS tiene \(V_{th} = 2\,\text{V}\) y \(k_n = 4\,\text{mA/V}^2\). Con \(V_{GS
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![MOSFET como interruptor encendido](/content/figures/circuitos/electronica-i-m9-fig3-167.svg)
 
@@ -174,7 +193,7 @@ Un MOSFET de potencia tiene \(R_{DS(\text{on})} = 0.05\,\Omega\) y conmuta una c
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Transconductancia MOSFET](/content/figures/circuitos/electronica-i-m9-fig4-167.svg)
 
@@ -190,7 +209,7 @@ Calcula \(g_m = k_n(V_{GS} - V_{th})\) para el MOSFET del ejercicio 1 en \(V_{GS
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Papel del diodo flyback](/content/figures/circuitos/electronica-i-m9-fig5-167.svg)
 
@@ -206,7 +225,7 @@ En la figura, si la bobina conduce \(1.5\,\text{A}\) y el MOSFET se abre en \(t=
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Examen)
+**Ejercicio 5 (Nivel 3 · Examen)**
 
 ![Verificación entre triodo y saturación](/content/figures/circuitos/electronica-i-m9-fig6-167.svg)
 
@@ -221,7 +240,7 @@ Si estuviera en saturación, \(I_D = 0.5(2)(4)^2 = 16\,\text{mA}\), luego \(V_{D
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Examen)
+**Ejercicio 6 (Nivel 3 · Examen)**
 
 ![Amplificador fuente común](/content/figures/circuitos/electronica-i-m9-fig7-167.svg)
 
@@ -237,7 +256,7 @@ Con \(g_m = 12\,\text{mS}\) y \(R_D \parallel R_L = 2\,\text{k}\Omega\), calcula
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice por qué un MOSFET consume prácticamente \(0\,\text{A}\) en la compuerta en DC.
 
 <details>
@@ -247,7 +266,7 @@ La compuerta está aislada por una capa de óxido.
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno controló una bobina con un MOSFET sin poner el diodo en paralelo con ella. ¿Dónde está el error?
 
@@ -256,7 +275,16 @@ Un alumno controló una bobina con un MOSFET sin poner el diodo en paralelo con 
 
 Al apagar, la bobina empuja su corriente como sea y sube la tensión del drenador hasta que algo ceda: el MOSFET entra en avalancha a su tensión máxima (por ejemplo 60 V) y absorbe \(\frac12LI^2\) en cada apagado. Con el diodo, el drenador se queda en \(V_{CC}+0.7\) V.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(I_D = \frac{1}{2}k_n(V_{GS}-V_{th})^2\) (saturación), \(g_m = k_n(V_{GS}-V_{th})\).
@@ -276,6 +304,8 @@ opciones:
 - la luz
 pista: FET = controlado por tensión.
 solucion: El MOSFET controla la corriente drain-source con la tensión gate-source \(V_{GS}\).
+paso: El MOSFET controla la corriente drain-source con la tensión gate-source \(V_{GS}\).
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -288,4 +318,6 @@ opciones:
 - igual a la de base
 pista: La puerta está aislada por óxido.
 solucion: El óxido aísla la puerta: la corriente de gate es casi nula.
+paso: El óxido aísla la puerta: la corriente de gate es casi nula.
+paso: Verifica unidades y consistencia del resultado.
 ```

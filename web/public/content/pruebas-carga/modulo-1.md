@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Qué dice cada número · Básico · 20 min
+### Tema 1: Qué dice cada número · Fundamentos · 20 min
 
 #### Explicación
 
@@ -92,7 +92,7 @@ La mediana debe rondar los 20 ms, el `p(99)` un segundo, y ese umbral debe salir
 
 ---
 
-### Tema 2: Por qué el promedio engaña · Intermedio · 20 min
+### Tema 2: Por qué el promedio engaña · Aplicación · 20 min
 
 #### Explicación
 
@@ -132,7 +132,7 @@ Cambia `% 50` por `% 10` en `Tienda.java`, vuelve a crear la tienda y repite la 
 
 ---
 
-### Tema 3: Usuarios, pausas y pedidos por segundo · Intermedio · 20 min
+### Tema 3: Usuarios, pausas y pedidos por segundo · Aplicación · 20 min
 
 #### Explicación
 
@@ -173,7 +173,7 @@ Con 50 usuarios y 1 segundo de pausa deben salir cerca de 50 pedidos por segundo
 
 ---
 
-### Tema 4: El punto en que ya no rinde más · Avanzado · 25 min
+### Tema 4: El punto en que ya no rinde más · Integración · 25 min
 
 #### Explicación
 
@@ -234,7 +234,7 @@ Los pedidos por segundo deben subir hasta cerca de 40 y quedarse ahí, mientras 
 
 ---
 
-### Tema 5: Decidir si pasa o no pasa · Avanzado · 15 min
+### Tema 5: Decidir si pasa o no pasa · Integración · 15 min
 
 #### Explicación
 

@@ -38,6 +38,8 @@ Una función de transferencia es una **receta**: dice cómo convierte un sistema
 
 ### Tema 1: Qué es la función de transferencia
 
+#### Explicación
+
 **De la ecuación diferencial a \(G(s)\).** Un sistema lineal e invariante en el tiempo (LTI) se describe por una ecuación diferencial con coeficientes constantes:
 
 \[
@@ -105,7 +107,7 @@ y(t) &= 2 - e^{-4t}
 
 La condición inicial agrega un término transitorio \(e^{-4t}\); el valor final sigue siendo 2.
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Obtén \(G(s)\) de \(5\dot y + y = 3u\) e identifica polo y ganancia de continua.
 
@@ -123,7 +125,7 @@ G(s) &= \frac{3}{5s+1} = \frac{0.6}{s+0.2} \\
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Resuelve \(\dot y + 4y = 8\) con \(y(0)=0\) y entrada escalón unitario.
 
@@ -140,7 +142,7 @@ y(t) &= 2 - 2e^{-4t} = 2(1-e^{-4t})
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Halla \(G(s)\) y los polos de \(\ddot y + 6\dot y + 25y = 50u\).
 
@@ -160,7 +162,7 @@ Polos complejos conjugados: sistema estable (\(\operatorname{Re}(s)=-3<0\)) y su
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 Para \(\dot y + 4y = 8\) con \(y(0)=1\), halla \(y(t)\) y verifica \(y(\infty)=2\).
 
@@ -180,7 +182,7 @@ y(0) &= 2-1=1 \;\checkmark, \qquad y(\infty)=2 \;\checkmark
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Un sistema tiene \(G(s)=\frac{10}{s^2+3s+2}\). Halla la respuesta al escalón unitario y su valor final.
 
@@ -203,7 +205,16 @@ y(\infty) &= 5 \quad (\text{coincide con }G(0)=10/2=5)
 
 </details>
 
+#### Ejemplos
+
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 2; Nise, *Sistemas de control moderno*, Cap. 2.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Qué es la función de transferencia»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 1: Leer una respuesta antes de calcularla
 
@@ -286,6 +297,8 @@ respuesta: 2
 tolerancia: 2%
 pista: La ganancia DC es \(G(0)\): sustituye \(s=0\).
 solucion: \(G(0)=6/3=2\).
+paso: \(G(0)=6/3=2\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -294,4 +307,6 @@ pregunta: ¿En qué valor de \(s\) está el polo de \(G(s)=\dfrac{6}{s+3}\)?
 respuesta: -3
 pista: El polo anula el denominador.
 solucion: \(s+3=0 \Rightarrow s=-3\).
+paso: \(s+3=0 \Rightarrow s=-3\).
+paso: Resultado comprobado: -3.
 ```

@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: El protocolo View y la composición · Básico · 45 min
+### Tema 1: El protocolo View y la composición · Fundamentos · 45 min
 
 #### Explicación
 
@@ -273,7 +273,7 @@ swift run -q 2>&1
 
 **Si no ves eso:** `no such module 'SwiftUI'` → compila en macOS con Xcode instalado (`xcode-select -p` debe apuntar a Xcode). `'ImageRenderer' is only available in macOS 13.0 or newer` → revisa `platforms: [.macOS(.v14)]` en `Package.swift`. Si `file` no muestra nada, la imagen no se guardó: ejecuta `swift run -q` primero y revisa que el nombre sea `tarjeta.png`.
 
-### Tema 2: El orden de los modificadores · Básico · 40 min
+### Tema 2: El orden de los modificadores · Fundamentos · 40 min
 
 #### Explicación
 
@@ -398,7 +398,7 @@ Se lee de adentro hacia afuera: el `Text`, envuelto por el margen, envuelto por 
 
 **Si no ves eso:** si ves `sin imagen`, la vista no se pudo dibujar: revisa que el archivo `main.swift` tenga `import SwiftUI`. Si la esquina da otro resultado, confirma el orden exacto de las líneas.
 
-### Tema 3: Pilas, Spacer, frame y padding: filas que no se rompen · Intermedio · 50 min
+### Tema 3: Pilas, Spacer, frame y padding: filas que no se rompen · Aplicación · 50 min
 
 #### Explicación
 
@@ -560,7 +560,7 @@ Sin `.lineLimit(1)` la fila larga **sí** cambia de tamaño respecto de la corta
 
 **Si no ves eso:** si las dos filas miden lo mismo en el Ejemplo 4, revisa que `Vistas.swift` tenga la versión **sin** `.lineLimit(1)`. Los números exactos de altura dependen de la fuente del sistema: lo que importa es la comparación entre la corta y la larga.
 
-### Tema 4: ScrollView, pilas perezosas, LazyVGrid y vistas previas · Intermedio · 50 min
+### Tema 4: ScrollView, pilas perezosas, LazyVGrid y vistas previas · Aplicación · 50 min
 
 #### Explicación
 

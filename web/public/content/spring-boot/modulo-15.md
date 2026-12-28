@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -116,7 +116,7 @@ Tomcat arrancó, pero `/graphql` responde 404: Spring for GraphQL solo publica e
 
 **Si no ves eso:** responde algo distinto de `404` en `/graphql` → estás en otro proyecto; revisa con `pwd` que estés en la carpeta nueva. La aplicación no arranca por el puerto → el proyecto viejo sigue corriendo; detenlo con `Ctrl+C`.
 
-### Tema 2: El esquema GraphQL (schema.graphqls) · Básico · 15 min
+### Tema 2: El esquema GraphQL (schema.graphqls) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -175,7 +175,7 @@ La consulta es válida (el campo existe en el esquema), pero como nadie lo resol
 
 **Si no ves eso:** sigue el `404` → el archivo no está en `src/main/resources/graphql` o su extensión no es `.graphqls` (con `s` al final). El log no muestra el reporte → no reiniciaste después de crear el esquema.
 
-### Tema 3: @QueryMapping · Básico · 15 min
+### Tema 3: @QueryMapping · Fundamentos · 15 min
 
 #### Explicación
 
@@ -348,7 +348,7 @@ Spring convierte el `ID` `2` en el `Long` del parámetro. El pedido 9 no existe 
 
 **Si no ves eso:** sigue el error de `non null type` → la clase tiene `@RestController` en vez de `@Controller`, o el método no se llama igual que el campo (`pedidos`). El reporte de inspección sigue listando `pedido` como campo sin mapear → el método no tiene `@QueryMapping` o el parámetro no tiene `@Argument`.
 
-### Tema 4: @SchemaMapping · Intermedio · 15 min
+### Tema 4: @SchemaMapping · Aplicación · 15 min
 
 #### Explicación
 
@@ -508,7 +508,7 @@ El log no tiene ninguna línea nueva de `Consulta`: el método `conductor` no se
 
 **Si no ves eso:** `conductor` llega en `null` y el reporte de inspección lista `conductor` como campo sin mapear → falta `typeName = "Pedido"` en `@SchemaMapping`, o el método no se llama `conductor`. Falla la validación del campo → no agregaste `conductor: Conductor` al tipo `Pedido` en el esquema.
 
-### Tema 5: @MutationMapping · Intermedio · 15 min
+### Tema 5: @MutationMapping · Aplicación · 15 min
 
 #### Explicación
 
@@ -642,7 +642,7 @@ La consulta queda fija y solo cambian las variables. Así se evitan errores al e
 
 **Si no ves eso:** la mutación falla con un error de comillas → en la terminal, las comillas del texto van escapadas (`\"Pedro Gil\"`); cópiala igual o usa la versión con `variables`. `crearPedido` no responde → el nombre del record no coincide con el del `input` del esquema (`CrearPedidoEntrada`) o falta `@Argument` en el parámetro `entrada`.
 
-### Tema 6: @BatchMapping contra el problema N+1 · Avanzado · 20 min
+### Tema 6: @BatchMapping contra el problema N+1 · Integración · 20 min
 
 #### Explicación
 
@@ -768,7 +768,7 @@ La respuesta es idéntica, pero hubo una sola consulta con los ids sin repetir, 
 
 **Si no ves eso:** siguen saliendo tres consultas → quedaron los dos métodos (`@SchemaMapping` y `@BatchMapping`) o no reiniciaste; deja solo el de lotes.
 
-### Tema 7: El error más común: el campo no está en el esquema · Básico · 10 min
+### Tema 7: El error más común: el campo no está en el esquema · Integración · 10 min
 
 #### Explicación
 

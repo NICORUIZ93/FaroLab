@@ -12,7 +12,7 @@ Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `
 
 ## Aprende construyendo
 
-### Tema 1: Interpolación · Básico · 15 min
+### Tema 1: Interpolación · Fundamentos · 15 min
 
 #### Explicación
 
@@ -120,7 +120,7 @@ El mismo nombre, ahora en mayúsculas.
 
 **Si no ves eso:** la página muestra literalmente `{{ producto }}` → el nombre entre llaves no es igual al de la clase (mayúsculas cuentan) o falta una llave. La terminal dice que `producto` no existe en `App` → escribiste otro nombre en la clase o no guardaste `app.ts`.
 
-### Tema 2: Event binding · Básico · 20 min
+### Tema 2: Event binding · Fundamentos · 20 min
 
 #### Explicación
 
@@ -213,7 +213,7 @@ Así se ve después de escribir «Almojábana». `(input)` avisa en cada letra; 
 
 **Si no ves eso:** en vez del número sale otro texto y la terminal avisa que `cantidad` es una función → escribiste `{{ cantidad }}` sin paréntesis; un signal se lee con `cantidad()`. En el ejemplo 2 la terminal marca un error en `campo.value` → falta `as HTMLInputElement` en la línea de `campo`.
 
-### Tema 3: Property binding · Básico · 15 min
+### Tema 3: Property binding · Fundamentos · 15 min
 
 #### Explicación
 
@@ -317,7 +317,7 @@ Así se ve después de tocar «Llegó el pan». Angular vuelve a calcular `stock
 
 **Si no ves eso:** en el ejemplo 1 el campo dice «producto» → faltan los corchetes: es `[value]="producto"`, no `value="producto"`. La terminal marca un error en la comparación → escribiste `stock === 0` sin paréntesis; compara `stock() === 0`.
 
-### Tema 4: Attribute binding · Intermedio · 15 min
+### Tema 4: Attribute binding · Aplicación · 15 min
 
 #### Explicación
 
@@ -432,7 +432,7 @@ Con `attr.`, Angular escribe `colspan="2"` en el HTML y la celda del total ocupa
 
 **Si no ves eso:** en el ejemplo 1 el atributo dice literalmente `descripcion` → faltan los corchetes: es `[attr.aria-label]="descripcion"`. En el ejemplo 3 la celda sigue ocupando una sola columna → `columnas` no vale 2 en `app.ts` o no guardaste.
 
-### Tema 5: Class binding · Básico · 15 min
+### Tema 5: Class binding · Aplicación · 15 min
 
 #### Explicación
 
@@ -544,7 +544,7 @@ Las dos condiciones dan `true`, así que el párrafo tiene las dos clases: gris,
 
 **Si no ves eso:** la clase aparece en Elements pero el texto no cambia → `app.ts` no tiene `styleUrl: './app.css'` o el nombre en el CSS es distinto (`.agotada`). La terminal marca un error en la condición → falta leer el signal con paréntesis: `stock() === 0`.
 
-### Tema 6: Style binding · Básico · 15 min
+### Tema 6: Style binding · Aplicación · 15 min
 
 #### Explicación
 
@@ -637,7 +637,7 @@ Así se ve después de tocar «Avanzar» una vez: `.%` es la unidad, y el valor 
 
 **Si no ves eso:** la barra no se ve en el ejemplo 2 → falta `styleUrl: './app.css'` (sin `height` la barra mide 0) o el `%` del binding; debe ser `[style.width.%]`. En el ejemplo 1 la terminal dice que `gray` no existe en `App` → faltan las comillas simples: `'gray'` y `'green'` son textos.
 
-### Tema 7: Two-way binding con signals · Intermedio · 20 min
+### Tema 7: Two-way binding con signals · Aplicación · 20 min
 
 #### Explicación
 
@@ -745,7 +745,7 @@ Sin `FormsModule`, Angular no conoce `ngModel`. Se arregla con el `import` y `im
 
 **Si no ves eso:** la terminal marca un error en `[(ngModel)]` → pusiste `nombre()` con paréntesis; dentro va el signal sin paréntesis. La terminal no encuentra `@angular/forms` → escribiste mal la ruta del `import`; cópiala tal cual del ejemplo 1.
 
-### Tema 8: Variables de plantilla (#ref) · Básico · 15 min
+### Tema 8: Variables de plantilla (#ref) · Aplicación · 15 min
 
 #### Explicación
 
@@ -818,7 +818,7 @@ Así se ve después de escribir «Lucía» y presionar Enter. Mientras escribes,
 
 **Si no ves eso:** la terminal dice que `campo` no existe → el `#campo` quedó en otro elemento o con otro nombre; debe estar en el `<input>` y llamarse igual que en `campo.value`. En el ejemplo 2 el párrafo cambia con cada letra → escribiste `(keyup)` sin `.enter`; debe ser `(keyup.enter)`.
 
-### Tema 9: Pipes · Intermedio · 25 min
+### Tema 9: Pipes · Aplicación · 25 min
 
 #### Explicación
 
@@ -957,7 +957,7 @@ Se arregla importando `LowerCasePipe` de `@angular/common` y agregándolo a `imp
 
 **Si no ves eso:** en el ejemplo 2 el precio sale con coma («2,500») o la fecha en inglés → `app.config.ts` no se guardó o falta el provider `LOCALE_ID`. La consola (F12) muestra `NG0701: Missing locale data` → falta la línea `registerLocaleData(localeEsCo);`.
 
-### Tema 10: @let · Básico · 15 min
+### Tema 10: @let · Aplicación · 15 min
 
 #### Explicación
 

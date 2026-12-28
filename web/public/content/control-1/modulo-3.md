@@ -28,6 +28,8 @@ Un diagrama con varios lazos se puede simplificar moviendo bloques, pero es fác
 
 ### Tema 1: Reglas para mover bloques
 
+#### Explicación
+
 Mover un bloque cambia el dibujo, no la relación entre señales. Las dos reglas que más se usan:
 
 **Mover un punto de derivación (takeoff).** Si la señal se toma antes de \(G\) y se quiere tomar después, hay que dividir por \(G\) en la rama derivada:
@@ -48,9 +50,20 @@ G(X+Z) &= GX+GZ
 
 **Regla de signos en lazos.** La realimentación negativa aporta un signo menos al lazo: \(L=-GH\). Si se invierte una resta por una suma, cambia el signo del lazo y con él todo el denominador.
 
+#### Ejemplos
+
 ![Diagrama de bloques de un lazo cerrado](/content/figures/control-1/lazo-cerrado.svg)
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Reglas para mover bloques»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Grafos de flujo de señal
+
+#### Explicación
 
 Un grafo de flujo representa las mismas ecuaciones que el diagrama, pero sin bloques: nodos (señales) y ramas (transmitancias).
 
@@ -58,9 +71,20 @@ Un grafo de flujo representa las mismas ecuaciones que el diagrama, pero sin blo
 - **Lazo \(L_i\):** camino cerrado que no repite nodos.
 - **Lazos que se tocan:** comparten al menos un nodo. Si no comparten ninguno, son **no tocantes**.
 
+#### Ejemplos
+
 **Ejemplo.** Un lazo \(L_1=-G_2H_1\) alrededor de \(G_2\) y un lazo \(L_2=-G_1G_2H_2\) alrededor de toda la cadena comparten el nodo de salida de \(G_2\): se tocan.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Grafos de flujo de señal»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Regla de Mason
+
+#### Explicación
 
 La ganancia de entrada a salida es
 
@@ -72,6 +96,8 @@ T &= \frac{1}{\Delta}\sum_k P_k\Delta_k \\
 \]
 
 **De dónde sale.** Es la solución de Cramer del sistema lineal de nodos. El determinante \(\Delta\) acumula todos los caminos cerrados; el signo alterna porque cada lazo aporta un signo menos. \(\Delta_k\) es el determinante que queda al eliminar los lazos que tocan el camino \(P_k\).
+
+#### Ejemplos
 
 **Ejemplo resuelto.** Cadena \(G_1\to G_2\), con realimentación interna \(H_1\) alrededor de \(G_2\) y realimentación externa \(H_2\) alrededor de \(G_1G_2\).
 
@@ -95,7 +121,7 @@ T &= \frac{\frac{2}{s}}{1+\frac{1}{s}+\frac{2}{s}} = \frac{2}{s+3}
 
 Comprobación por reducción: el lazo interno da \(\frac{1/s}{1+1/s}=\frac{1}{s+1}\); el externo, \(\frac{2/(s+1)}{1+2/(s+1)}=\frac{2}{s+3}\). \(\checkmark\)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ¿Qué bloque hay que añadir al mover un punto de derivación de antes a después de \(G\)?
 
@@ -109,7 +135,7 @@ Comprobación por reducción: el lazo interno da \(\frac{1/s}{1+1/s}=\frac{1}{s+
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Escribe \(\Delta\) para dos lazos no tocantes \(L_1=-2/(s+1)\) y \(L_2=-3/(s+2)\).
 
@@ -129,7 +155,7 @@ El producto aparece porque los lazos no comparten ningún nodo.
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 En el ejemplo resuelto, cambia \(H_2\) por \(3\). Calcula \(T(s)\) y sus polos.
 
@@ -147,7 +173,7 @@ Polo en \(s=-7\): más rápida que antes (el polo estaba en \(-3\)) y sin sobrep
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 Para el lazo del ejemplo, añade una perturbación \(D\) que entra justo antes de \(G_2\). Halla \(Y/D\) con \(R=0\).
 
@@ -166,7 +192,7 @@ La perturbación se atenúa por el mismo denominador que la referencia.
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Un diagrama tiene \(P_1=G_1G_2G_3\), \(L_1=-G_2H_1\), \(L_2=-G_3H_2\), y \(L_1,L_2\) no se tocan. Escribe \(T(s)\) y explica por qué aparece \(L_1L_2\).
 
@@ -188,6 +214,13 @@ T &= \frac{G_1G_2G_3}{\Delta}
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 5.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Regla de Mason»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 3: Un diagrama con dos lazos que no se tocan
 
@@ -268,6 +301,8 @@ pregunta: Dos bloques en serie con \(G_1=2\) y \(G_2=3\). ¿Ganancia equivalente
 respuesta: 6
 pista: En serie se multiplican.
 solucion: \(2\times 3 = 6\).
+paso: \(2\times 3 = 6\).
+paso: Resultado comprobado: 6.
 ```
 
 ```practica
@@ -276,4 +311,6 @@ pregunta: Dos bloques en paralelo que se suman, \(G_1=2\) y \(G_2=3\). ¿Equival
 respuesta: 5
 pista: En paralelo (suma) se suman.
 solucion: \(2+3=5\).
+paso: \(2+3=5\).
+paso: Resultado comprobado: 5.
 ```

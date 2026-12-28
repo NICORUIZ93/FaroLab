@@ -10,7 +10,7 @@ Trabajas en `~/labs/docker/aurora/produccion`, con una API pequeña que creas aq
 
 ## Aprende construyendo
 
-### Tema 1: Políticas de reinicio y apagado ordenado · Intermedio · 45 min
+### Tema 1: Políticas de reinicio y apagado ordenado · Aplicación · 45 min
 
 #### Explicación
 

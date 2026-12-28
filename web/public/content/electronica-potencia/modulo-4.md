@@ -21,11 +21,13 @@ Enciende y apaga una bombilla muy rápido y la verás a media luz. El Buck hace 
 
 ### Tema 1: Marco teórico y ecuaciones exactas · Aplicación · 30 min
 
+#### Explicación
+
 ![Convertidor Buck síncrono](/content/figures/circuitos/electronica-potencia-m4-buck.svg)
 
 El convertidor **Buck** reduce una tensión continua de entrada \(V_i\) a una tensión regulada \(V_o < V_i\) conmutando un interruptor principal (ciclo útil \(D = t_{\text{on}}/T_s\)) y un diodo o MOSFET síncrono de rueda libre, seguidos de un filtro pasa-bajos \(LC\).
 
-#### 1.1 Modo de Conducción Continua (CCM)
+**1.1 Modo de Conducción Continua (CCM)**
 En CCM, la corriente del inductor \(i_L(t)\) nunca llega a cero. Aplicando el **balance volt-segundo** en estado estacionario (\(\langle v_L \rangle = 0\)):
 $$(V_i - V_o) D T_s + (-V_o)(1 - D) T_s = 0 \implies V_o = D \cdot V_i$$
 
@@ -34,7 +36,7 @@ $$\Delta I_L = \frac{(V_i - V_o) D}{L f_s} = \frac{V_o (1 - D)}{L f_s}, \qquad \
 
 En capacitores reales (especialmente electrolíticos), la **resistencia serie equivalente (ESR)** introduce un rizado adicional \(\Delta V_{o,\text{ESR}} = \Delta I_L \cdot \text{ESR}\), que a frecuencias altas suele dominar sobre \(\Delta V_{o,C}\).
 
-#### 1.2 Frontera CCM/DCM y Modo Discontinuo (DCM)
+**1.2 Frontera CCM/DCM y Modo Discontinuo (DCM)**
 El convertidor entra en **DCM** cuando la corriente media de salida cae por debajo de la mitad del rizado (\(I_o < \Delta I_L / 2\)):
 $$I_{o,\text{crit}} = \frac{V_o (1 - D)}{2 L f_s}, \qquad L_{\text{crit}} = \frac{(1 - D) R}{2 f_s}$$
 
@@ -43,9 +45,20 @@ Definiendo el parámetro adimensional \(K = \frac{2 L f_s}{R}\) y \(K_{\text{cri
 - Si \(K < K_{\text{crit}}\): **DCM**. La corriente sube durante \(D T_s\), baja a cero durante \(D_2 T_s = D \frac{V_i - V_o}{V_o} T_s\) y permanece en cero durante \((1 - D - D_2) T_s\). Resolviendo el balance de carga:
   $$M = \frac{V_o}{V_i} = \frac{2}{1 + \sqrt{1 + \dfrac{4 K}{D^2}}}$$
 
+#### Ejemplos
+
 ---
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Marco teórico y ecuaciones exactas»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Ejemplo resuelto · Aplicación · 25 min
+
+#### Explicación
 
 Diseña un convertidor Buck en CCM con \(V_i = 48\ \text{V}\), \(V_o = 12\ \text{V}\), \(I_o = 5{,}0\ \text{A}\) y \(f_s = 100\ \text{kHz}\). Se especifica un rizado de corriente \(\Delta I_L = 30\%\) de \(I_o\) y un rizado capacitivo \(\Delta V_{o,C} \le 24\ \text{mV}\). Después, verifica el rizado real usando un capacitor comercial de \(100\ \mu\text{F}\) con \(\text{ESR} = 10\ \text{m}\Omega\).
 
@@ -54,7 +67,9 @@ Diseña un convertidor Buck en CCM con \(V_i = 48\ \text{V}\), \(V_o = 12\ \text
    $$D = \frac{V_o}{V_i} = \frac{12}{48} = 0{,}25, \qquad \Delta I_L = 0{,}30 \times 5{,}0 = 1{,}50\ \text{A}$$
 2. **Inductancia requerida:**
    $$L = \frac{(V_i - V_o) D}{\Delta I_L \cdot f_s} = \frac{(48 - 12) \times 0{,}25}{1{,}50 \times 100\times 10^3} = \frac{9{,}0}{150\,000} = 60{,}0\ \mu\text{H}$$
-3. **Capacitancia mínima ideal:**
+3.
+
+**Capacitancia mínima ideal:**
    $$C_{\min} = \frac{\Delta I_L}{8 \, \Delta V_{o,C} \, f_s} = \frac{1{,}50}{8 \times 0{,}024 \times 100\times 10^3} = 78{,}125\ \mu\text{F}$$
 4. **Verificación con \(C = 100\ \mu\text{F}\) y \(\text{ESR} = 10\ \text{m}\Omega\):**
    $$\Delta V_{o,C} = \frac{1{,}50}{8 \times 100\times 10^{-6} \times 100\times 10^3} = 18{,}75\ \text{mV}$$
@@ -64,7 +79,7 @@ Diseña un convertidor Buck en CCM con \(V_i = 48\ \text{V}\), \(V_o = 12\ \text
 
 ---
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 
 En el Buck del ejemplo anterior (\(L = 60\ \mu\text{H}\), \(V_i = 48\ \text{V}\), \(V_o = 12\ \text{V}\), \(f_s = 100\ \text{kHz}\)), si desconectas parte de la carga hasta que \(I_o\) baje a \(0{,}40\ \text{A}\) manteniendo \(D = 0{,}25\) fijo (lazo abierto), ¿qué ocurrirá con \(V_o\)?
 
@@ -77,13 +92,22 @@ El límite CCM/DCM está en \(I_{o,\text{crit}} = \Delta I_L / 2 = 0{,}75\ \text
 
 ---
 
-#### Detecta el error
+**Detecta el error**
 
 Un ingeniero sustituye el capacitor de salida por uno de \(470\ \mu\text{F}\) para reducir el rizado a la cuarta parte, pero en el osciloscopio el rizado \(\Delta V_o\) sigue casi igual. ¿Por qué?
 
 Porque en ese punto de diseño el rizado está dominado por \(\Delta V_{o,\text{ESR}} = \Delta I_L \cdot \text{ESR}\), no por \(\Delta V_{o,C}\). Aumentar la capacitancia sin bajar la ESR (o sin poner capacitores cerámicos MLCC en paralelo) no reduce el escalón de tensión generado por la corriente triangular sobre la ESR.
 
+#### Ejemplos
+
 ---
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejemplo resuelto»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 4: Un cargador de 12 V a 5 V, de la cuenta a la simulación
 
@@ -167,7 +191,9 @@ Con el mismo \(D\) y poca carga, la salida subió por encima de 5 V. Por eso un 
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 40 min
 
-#### Ejercicio 1 (Nivel 1 · Inductancia crítica CCM/DCM)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Inductancia crítica CCM/DCM)**
 Un convertidor Buck con \(V_i = 24\ \text{V}\), \(V_o = 12\ \text{V}\) y \(f_s = 200\ \text{kHz}\) debe permanecer en CCM hasta una corriente de carga mínima \(I_{o,\min} = 0{,}50\ \text{A}\) (\(R_{\max} = 24\ \Omega\)). Calcula la inductancia crítica \(L_{\text{crit}}\).
 
 <details>
@@ -181,7 +207,7 @@ Un convertidor Buck con \(V_i = 24\ \text{V}\), \(V_o = 12\ \text{V}\) y \(f_s =
 
 </details>
 
-#### Ejercicio 2 (Nivel 2 · Análisis en Modo Discontinuo DCM)
+**Ejercicio 2 (Nivel 2 · Análisis en Modo Discontinuo DCM)**
 El Buck del Ejercicio 1 se arma con \(L = 10\ \mu\text{H}\) (\(< L_{\text{crit}}\)) y opera en lazo abierto con \(V_i = 24\ \text{V}\), \(D = 0{,}40\), \(f_s = 200\ \text{kHz}\) y carga \(R = 24\ \Omega\). Verifica que opera en DCM y calcula \(V_o\), la corriente pico \(I_{L,\text{pico}}\) y el intervalo de descarga \(D_2\).
 
 <details>
@@ -200,7 +226,7 @@ El Buck del Ejercicio 1 se arma con \(L = 10\ \mu\text{H}\) (\(< L_{\text{crit}}
 
 </details>
 
-#### Ejercicio 3 (Nivel 3 · Buck síncrono con pérdidas parásitas)
+**Ejercicio 3 (Nivel 3 · Buck síncrono con pérdidas parásitas)**
 Un Buck síncrono con \(V_i = 24\ \text{V}\) entrega \(V_o = 5{,}0\ \text{V}\) a \(I_o = 10\ \text{A}\). El inductor tiene \(R_L = 30\ \text{m}\Omega\) y ambos MOSFETs tienen \(R_{DS(\text{on})} = 15\ \text{m}\Omega\). Calcula el ciclo útil real \(D\) necesario para mantener \(V_o = 5{,}0\ \text{V}\) y la eficiencia considerando pérdidas de conducción \(\eta_{\text{cond}}\).
 
 <details>
@@ -218,7 +244,16 @@ Un Buck síncrono con \(V_i = 24\ \text{V}\) entrega \(V_o = 5{,}0\ \text{V}\) a
 
 </details>
 
+#### Ejemplos
+
 ---
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## 6. Resumen de fórmulas
 

@@ -40,10 +40,14 @@ En un sistema continuo, estable quiere decir «los polos están a la izquierda»
 
 ### Tema 1: Qué dice la posición de un polo discreto · Aplicación · 40 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 La respuesta natural de un polo discreto real \(z = p\) es la secuencia \(y[k] = c\,p^{k}\). Según dónde esté \(p\):
-- \(|p| < 1\): la secuencia **decae** a cero (estable). Más cerca de 0 → más rápido.
+- \(|p| < 1\): la secuencia **decae** a cero (estable).
+
+Más cerca de 0 → más rápido.
 - \(|p| = 1\): **oscila o se mantiene** sin decaer (marginal).
 - \(|p| > 1\): **crece** sin límite (inestable).
 - \(p\) **real positivo**: decae (o crece) sin cambiar de signo.
@@ -52,7 +56,7 @@ La respuesta natural de un polo discreto real \(z = p\) es la secuencia \(y[k] =
 
 La condición de estabilidad discreta: **todos los polos con \(|z| < 1\)** (dentro del círculo unitario).
 
-#### Práctica guiada
+**Práctica guiada**
 
 ¿Qué ocurre en el tiempo si un polo discreto está en \(z = -0{,}8\)?
 
@@ -61,11 +65,22 @@ La condición de estabilidad discreta: **todos los polos con \(|z| < 1\)** (dent
 
 Oscila alternando signo cada muestra (frecuencia de Nyquist) mientras decae como \((-0{,}8)^{k}\): \(1,\ -0{,}8,\ 0{,}64,\ -0{,}512,\dots \to 0\). Como \(|-0{,}8|<1\), es estable.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Qué dice la posición de un polo discreto»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: El criterio de Jury para grado 2 · Aplicación · 50 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 El criterio de **Jury** decide la estabilidad de \(P(z)=a_2 z^2 + a_1 z + a_0\) (con \(a_2>0\)) **sin calcular las raíces**. Para grado 2, el sistema es estable si y solo si se cumplen las tres condiciones:
 
@@ -78,6 +93,8 @@ Son el equivalente discreto del criterio de Routh del mundo continuo. La tercera
 > **Error común:** aplicar Routh-Hurwitz directamente sobre un polinomio en \(z\). Routh es para el plano \(s\); en \(z\) se usa Jury (o primero la transformación bilineal y luego Routh).
 
 #### Ejemplos
+
+**Ejemplos**
 
 ```pasos
 titulo: ¿Es estable \(P(z) = z^2 - 1{,}2z + 0{,}35\)?
@@ -94,9 +111,16 @@ paso: **Condición \(P(1)>0\).** \(1 - 0{,}5 - 0{,}6 = -0{,}1 < 0\). ✗
 paso: **Conclusión.** Falla la primera condición: **inestable**, sin necesidad de seguir. (Una raíz es \(1{,}064 > 1\).)
 ```
 
-#### Práctica guiada
+**Práctica guiada**
 
 Antes de calcular raíces, evalúa siempre \(P(1)\) y \(P(-1)\): si cualquiera sale \(\le 0\), ya sabes que no es estable.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El criterio de Jury para grado 2»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 2: ¿Cuánta ganancia aguanta un lazo digital?
 
@@ -204,7 +228,7 @@ La oscilación cambia de signo en **cada** muestra: es la firma de un polo real 
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 2 · Aplicación)
+**Ejercicio 1 (Nivel 2 · Aplicación)**
 Decide con Jury si \(P(z) = z^2 - 0{,}3z - 0{,}1\) es estable.
 
 <details>
@@ -217,7 +241,7 @@ Decide con Jury si \(P(z) = z^2 - 0{,}3z - 0{,}1\) es estable.
 
 </details>
 
-#### Ejercicio 2 (Nivel 2 · Aplicación)
+**Ejercicio 2 (Nivel 2 · Aplicación)**
 Un polo discreto está en \(z = -0{,}8\). Escribe los primeros cuatro valores de su respuesta natural \((-0{,}8)^k\) y di si es estable.
 
 <details>
@@ -237,6 +261,8 @@ unidad:
 tolerancia: 0
 pista: Estable si todos los polos están dentro del círculo unitario \(|z|<1\).
 solucion: \(|0{,}5|<1\): estable.
+paso: \(|0{,}5|<1\): estable.
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -247,4 +273,6 @@ unidad:
 tolerancia: 0
 pista: \(|z|>1\) está fuera del círculo unitario.
 solucion: \(|1{,}2|>1\): inestable.
+paso: \(|1{,}2|>1\): inestable.
+paso: Resultado comprobado: 0.
 ```

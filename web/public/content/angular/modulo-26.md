@@ -12,7 +12,7 @@ En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta
 
 ## Aprende construyendo
 
-### Tema 1: El problema del estado compartido · Básico · 10 min
+### Tema 1: El problema del estado compartido · Fundamentos · 10 min
 
 #### Explicación
 
@@ -186,7 +186,7 @@ Funciona porque los dos son hijos directos de `App`. Si el catálogo estuviera t
 
 **Si no ves eso:** la página muestra solo el título → falta `Encabezado` o `Catalogo` en el `imports` de `app.ts`. En el paso 2 el encabezado sigue en 0 → en `app.html` falta `(agregar)="agregarAlCarrito($event)"` o el nombre del evento no coincide con el `output()` del catálogo.
 
-### Tema 2: Un servicio con signals como store · Básico · 15 min
+### Tema 2: Un servicio con signals como store · Fundamentos · 15 min
 
 #### Explicación
 
@@ -376,7 +376,7 @@ Después de «Pan de bono» y «Mantecada» el encabezado decía «Carrito: 2 pr
 
 **Si no ves eso:** el encabezado no cambia → `app.html` sigue siendo el del ejemplo 2 del tema 1 (con `[cantidad]`); usa el del ejemplo 1, que solo tiene `<app-encabezado />` y `<app-catalogo />`. Sale `Total: 0` con productos → revisa que el `reduce` sume `p.precio` y empiece en `0`.
 
-### Tema 3: NgRx Store: createAction y props · Intermedio · 15 min
+### Tema 3: NgRx Store: createAction y props · Aplicación · 15 min
 
 #### Explicación
 
@@ -488,7 +488,7 @@ export class App {
 
 **Si no ves eso:** el build dice que no encuentra `@ngrx/store` → no se instaló; corre `npm install @ngrx/store` y reinicia `ng serve`. Sale `[object Object]` → a `app.html` le falta `| json`. El build marca un error con el pipe `json` → a `app.ts` le falta `JsonPipe` en `imports`.
 
-### Tema 4: NgRx Store: createReducer y on · Intermedio · 15 min
+### Tema 4: NgRx Store: createReducer y on · Aplicación · 15 min
 
 #### Explicación
 
@@ -642,7 +642,7 @@ Cada acción tiene su `on`: `vaciarCarrito` devuelve una copia con la lista vac�
 
 **Si no ves eso:** «Antes:» también muestra el pan → el reducer usa `push` en lugar de `[...state.items, producto]` (es el error del tema 9). El build dice que `vaciarCarrito` no existe → `carrito.actions.ts` es el del ejemplo 1 del tema 3; usa el del ejemplo 2, que exporta las dos acciones.
 
-### Tema 5: provideStore, createSelector y selectSignal · Intermedio · 20 min
+### Tema 5: provideStore, createSelector y selectSignal · Aplicación · 20 min
 
 #### Explicación
 
@@ -808,7 +808,7 @@ El encabezado pidió el `Store` y nadie lo había registrado: la página se qued
 
 **Si no ves eso:** el encabezado se queda en 0 → el nombre en `provideStore({ carrito: … })` no es el mismo de `createFeatureSelector<CarritoState>('carrito')`; deben coincidir letra por letra. No ves el error en el ejemplo 2 → la consola tiene un filtro; borra el texto del filtro y recarga.
 
-### Tema 6: NgRx Effects: createEffect y provideEffects · Avanzado · 25 min
+### Tema 6: NgRx Effects: createEffect y provideEffects · Integración · 25 min
 
 #### Explicación
 
@@ -1103,7 +1103,7 @@ export class Catalogo {
 
 **Si no ves eso:** no aparece ningún botón en el ejemplo 1 → `productos.json` no está en la carpeta `public` (al lado de `src`) o falta `provideEffects(carritoEffects)` en `app.config.ts`. La página se queda en el título con `NG0201` en la consola → falta `provideHttpClient()`.
 
-### Tema 7: NgRx SignalStore · Intermedio · 20 min
+### Tema 7: NgRx SignalStore · Integración · 20 min
 
 #### Explicación
 
@@ -1280,7 +1280,7 @@ Es lo mismo que el servicio del tema 2, escrito por piezas. `patchState(store, {
 
 **Si no ves eso:** el build dice que no encuentra `@ngrx/signals` → no se instaló; instálalo y reinicia `ng serve`. El build dice que `computed` no existe → falta `import { computed } from '@angular/core';` en `carrito.store.ts`.
 
-### Tema 8: Cuándo se justifica NgRx · Intermedio · 10 min
+### Tema 8: Cuándo se justifica NgRx · Integración · 10 min
 
 #### Explicación
 
@@ -1347,7 +1347,7 @@ SignalStore cuesta 2,50 kB más que el servicio; NgRx Store, 23,82 kB. Para la p
 
 **Si no ves eso:** los números son mucho más grandes → dejaste `provideRouter` u otros proveedores en `app.config.ts`; usa el `app.config.ts` de este tema. Todos pesan lo mismo → construiste sin guardar los archivos de la versión siguiente.
 
-### Tema 9: El error más común: mutar el estado · Intermedio · 10 min
+### Tema 9: El error más común: mutar el estado · Integración · 10 min
 
 #### Explicación
 

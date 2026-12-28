@@ -30,7 +30,7 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 ## Aprende construyendo
 
-### Tema 1: Del problema de la velocidad instantánea al límite · Básico · 25 min
+### Tema 1: Del problema de la velocidad instantánea al límite · Fundamentos · 25 min
 
 > 📖 Larson 1.1 (PDF 60–65): una mirada previa al cálculo, con el problema de la recta tangente y el del área.
 
@@ -57,7 +57,7 @@ paso: Al hacer \(h\to 0\), la velocidad instantánea es \(4\,\text{m/s}\).
 
 El límite da \(4\,\text{m/s}\) aunque en \(h=0\) la expresión era \(0/0\): ese es el poder del límite. Verás que coincide con derivar \(s(t)=t^2\) (da \(2t\), y \(2\cdot 2=4\)).
 
-### Tema 2: Límites por tabla y por gráfica; límites laterales · Básico · 30 min
+### Tema 2: Límites por tabla y por gráfica; límites laterales · Fundamentos · 30 min
 
 > 📖 Larson 1.2 (PDF 66–76). Estudia los **Ejemplos 1.2.1–1.2.5** (límites por tabla y casos en que el límite no existe). La definición ε-δ (Ejemplos 1.2.6–1.2.8) es opcional en la primera lectura.
 
@@ -84,7 +84,7 @@ paso: Los laterales son \(1\) y \(-1\): no coinciden, así que el límite no exi
 
 Como los dos laterales difieren (\(1\neq -1\)), hay un salto en \(x=0\) y el límite bilateral no existe. La regla «existe si y solo si coinciden» lo decide de inmediato.
 
-### Tema 3: Leyes de los límites y cálculo algebraico (indeterminación 0/0) · Intermedio · 40 min
+### Tema 3: Leyes de los límites y cálculo algebraico (indeterminación 0/0) · Aplicación · 40 min
 
 > 📖 Larson 1.3 (PDF 77–84). Estudia los **Ejemplos 1.3.1–1.3.8**; los **1.3.7** (cancelación) y **1.3.8** (racionalización) son las dos técnicas para 0/0.
 
@@ -108,7 +108,7 @@ L &= \lim_{x \to 4} \frac{(\sqrt{x} - 2)(\sqrt{x} + 2)}{(x - 4)(\sqrt{x} + 2)} \
 
 Con \(x = 4{,}001\), \(\frac{\sqrt{4{,}001}-2}{0{,}001} \approx 0{,}24998 \approx 0{,}25\): el valor numérico confirma el \(1/4\) exacto.
 
-### Tema 4: Límites al infinito y asíntotas · Intermedio · 30 min
+### Tema 4: Límites al infinito y asíntotas · Aplicación · 30 min
 
 > 📖 Larson 3.5 (PDF 216–222) y 1.5 (PDF 101–106). Estudia los **Ejemplos 3.5.1–3.5.4** (límites al infinito y asíntotas horizontales) y **1.5.2–1.5.3** (asíntotas verticales).
 
@@ -130,7 +130,7 @@ Calcula \(\lim_{x \to \infty} \dfrac{3x^2 - 5x + 1}{2x^2 + 7}\) dividiendo entre
 
 El resultado \(3/2\) es el cociente de los coeficientes de mayor grado (\(3\) y \(2\)): cuando numerador y denominador tienen el mismo grado, la asíntota horizontal es siempre esa razón.
 
-### Tema 5: Definición de continuidad y tipos de discontinuidad · Básico · 25 min
+### Tema 5: Definición de continuidad y tipos de discontinuidad · Aplicación · 25 min
 
 > 📖 Larson 1.4 (PDF 88–95). Estudia los **Ejemplos 1.4.1–1.4.4** (continuidad, límites laterales y la función parte entera).
 
@@ -159,7 +159,7 @@ paso: El límite existe aunque \(f(1)\) no: la discontinuidad es evitable (un hu
 
 Como el límite existe (\(=2\)) pero \(f(1)\) no está definida, el hueco se «rellena» definiendo \(f(1)=2\): por eso es evitable, no un salto ni una asíntota.
 
-### Tema 6: Teorema del valor intermedio · Básico · 20 min
+### Tema 6: Teorema del valor intermedio · Aplicación · 20 min
 
 > 📖 Larson 1.4, final (PDF 95–96): teorema del valor intermedio. Estudia el **Ejemplo 1.4.8**.
 
@@ -182,7 +182,7 @@ paso: Hay cambio de signo y \(f\) es continua, así que existe una raíz en \((1
 
 El TVI garantiza que la raíz **existe**, no dónde está exactamente. Es la base del método de bisección: partir el intervalo por la mitad y quedarte con el trozo que conserva el cambio de signo.
 
-### Tema 7: El límite sen(x)/x = 1 demostrado geométricamente · Intermedio · 40 min
+### Tema 7: El límite sen(x)/x = 1 demostrado geométricamente · Aplicación · 40 min
 
 > 📖 Larson 1.3 (PDF 83–84): recuadro *Límites trigonométricos especiales* con su demostración geométrica. Estudia los **Ejemplos 1.3.9–1.3.10**.
 
@@ -229,7 +229,7 @@ Al sustituir \(x = 1\) obtenemos \(\frac{\operatorname{sen}(0)}{2 - 7 + 5} = \fr
 
 Para \(x = 1{,}001\), \(\frac{\operatorname{sen}(0{,}001)}{2(1{,}001)^2 - 7(1{,}001) + 5} = \frac{0{,}001}{-0{,}002998} \approx -0{,}3335 \approx -\frac{1}{3}\): el número confirma el límite exacto.
 
-### Tema 8: El límite que define a e y límites exponenciales · Intermedio · 25 min
+### Tema 8: El límite que define a e y límites exponenciales · Aplicación · 25 min
 
 > 📖 Larson 5.5, Teorema 5.15 (PDF 384): un límite que involucra al número e. Estudia el **Ejemplo 5.5.6** (interés compuesto).
 

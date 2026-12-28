@@ -12,7 +12,7 @@ Cada ejemplo trae completos los archivos que cambian.
 
 ## Aprende construyendo
 
-### Tema 1: @Component · Básico · 15 min
+### Tema 1: @Component · Fundamentos · 15 min
 
 #### Explicación
 
@@ -96,7 +96,7 @@ export class App {}
 
 **Si no ves eso:** la página sigue mostrando «Hello, mi-primera-app» → cambiaste otro archivo o no guardaste `app.html`; abre `src/app/app.html` y guarda con Ctrl + S. `ng build` dice que no encuentra el proyecto → la terminal está fuera de `mi-primera-app`; entra con `cd`.
 
-### Tema 2: template y templateUrl · Básico · 15 min
+### Tema 2: template y templateUrl · Fundamentos · 15 min
 
 #### Explicación
 
@@ -205,7 +205,7 @@ Así lo deja la CLI: el HTML va en `template` y el CSS (vacío) en `styles`. En 
 
 **Si no ves eso:** la página muestra literalmente `{{ nombre }}` en vez del texto → escribiste mal las llaves o el nombre; deben ser dos llaves a cada lado y el mismo nombre de la clase. En el ejemplo 2 no aparece el párrafo → dejaste `templateUrl` además de `template`; con los dos, Angular usa el archivo: borra `templateUrl`.
 
-### Tema 3: styles y styleUrl · Básico · 15 min
+### Tema 3: styles y styleUrl · Fundamentos · 15 min
 
 #### Explicación
 
@@ -299,7 +299,7 @@ Todo el texto pasa a una letra sin remates (`sans-serif`), en todos los componen
 
 **Si no ves eso:** el título no se pone café → el `app.ts` no tiene `styleUrl: './app.css'` o la regla quedó en `src/styles.css` con un error de escritura; revisa que diga `color: brown;`. La letra no cambia en el ejemplo 3 → pusiste la regla en `app.css`; la de `body` va en `src/styles.css`.
 
-### Tema 4: selector · Básico · 10 min
+### Tema 4: selector · Fundamentos · 10 min
 
 #### Explicación
 
@@ -424,7 +424,7 @@ La etiqueta es lo que diga `selector`. Si cambias uno y no el otro, sale el erro
 
 **Si no ves eso:** la terminal muestra `NG8001` en el ejemplo 3 → cambiaste el selector y no la etiqueta, o al revés; los dos deben decir lo mismo. La tarjeta sale una sola vez → escribiste la etiqueta una sola vez en `app.html`.
 
-### Tema 5: imports · Básico · 20 min
+### Tema 5: imports · Fundamentos · 20 min
 
 #### Explicación
 
@@ -551,7 +551,7 @@ El aviso NG8113 desaparece. En tu página, «Hoy hay pan recién horneado» sale
 
 **Si no ves eso:** la terminal dice que no encuentra el módulo `./aviso/aviso` → no generaste `Aviso` en el tema 2; ejecuta `ng g c aviso --inline-template --inline-style`. Sale el texto pero no en verde → el `styles` de `aviso.ts` no se guardó; guárdalo y mira de nuevo.
 
-### Tema 6: Encapsulación de estilos (ViewEncapsulation) · Intermedio · 20 min
+### Tema 6: Encapsulación de estilos (ViewEncapsulation) · Aplicación · 20 min
 
 #### Explicación
 
@@ -643,7 +643,7 @@ El título de `App` se pone azul, aunque la regla está en la tarjeta (sin la l�
 
 **Si no ves eso:** en el ejemplo 1 «Precio: 2500» también sale rojo → la regla quedó en `src/styles.css`, que es global; muévela a `app.css`. En el ejemplo 2 el título no se pone azul → `tarjeta-producto.css` no se guardó o la tarjeta no está en `app.html`; sin la tarjeta en la página, su CSS no se carga.
 
-### Tema 7: :host · Intermedio · 15 min
+### Tema 7: :host · Aplicación · 15 min
 
 #### Explicación
 

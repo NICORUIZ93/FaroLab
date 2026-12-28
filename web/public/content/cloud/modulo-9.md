@@ -43,7 +43,7 @@ aws sts get-caller-identity --query Account --output text
 
 ## Aprende construyendo
 
-### Tema 1: Registros: grupos, flujos y eventos · Básico · 45 min
+### Tema 1: Registros: grupos, flujos y eventos · Fundamentos · 45 min
 
 #### Explicación
 
@@ -132,7 +132,7 @@ El prefijo `/aws/lambda` sirve para ver los de todas tus funciones; `--log-group
 
 **Si no ves eso:** si `create-log-group` dice `ResourceAlreadyExistsException`, el grupo ya existe (sigue con el siguiente paso); si `put-log-events` rechaza la marca de tiempo, está en segundos y debe estar en **milisegundos** (añade `000`).
 
-### Tema 2: Buscar en los registros · Intermedio · 45 min
+### Tema 2: Buscar en los registros · Aplicación · 45 min
 
 #### Explicación
 
@@ -231,7 +231,7 @@ aws logs tail /tienda/api --since 1h --format short | cut -c1-60
 
 **Si no ves eso:** si un patrón JSON devuelve 0 y esperabas resultados, comprueba que las llaves llevan espacios (`{ $.nivel = "ERROR" }`) y que los textos van entre comillas dobles; si falla `aws logs tail`, tu CLI es antigua: usa `filter-log-events`.
 
-### Tema 3: Métricas: medir con números · Intermedio · 50 min
+### Tema 3: Métricas: medir con números · Aplicación · 50 min
 
 #### Explicación
 

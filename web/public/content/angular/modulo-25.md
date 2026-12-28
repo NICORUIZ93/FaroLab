@@ -12,7 +12,7 @@ En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta
 
 ## Aprende construyendo
 
-### Tema 1: ng build y la carpeta dist/<app>/browser · Básico · 15 min
+### Tema 1: ng build y la carpeta dist/<app>/browser · Fundamentos · 15 min
 
 #### Explicación
 
@@ -104,7 +104,7 @@ styles.css.map
 
 **Si no ves eso:** `ls` dice que la carpeta no existe → tu proyecto tiene otro nombre; mira el nombre dentro de `dist/` y úsalo. `ng` no se reconoce → estás fuera de la carpeta del proyecto o no instalaste el CLI; entra con `cd` o usa `npx ng build`.
 
-### Tema 2: Initial chunk files y Lazy chunk files · Básico · 15 min
+### Tema 2: Initial chunk files y Lazy chunk files · Fundamentos · 15 min
 
 #### Explicación
 
@@ -247,7 +247,7 @@ En la pestaña «Red» (F12), al abrir la página se piden `chunk-XOGDBNMN.js` y
 
 **Si no ves eso:** no aparece `Lazy chunk files` → `app.ts` u otro archivo sigue importando `Pedido` directamente; con un `import { Pedido }` en cualquier parte, viaja en el inicial. `ng build` falla con un error de `then` → revisa que diga `m => m.Pedido`, con la P mayúscula como el nombre de la clase.
 
-### Tema 3: Budgets · Básico · 15 min
+### Tema 3: Budgets · Fundamentos · 15 min
 
 #### Explicación
 
@@ -365,7 +365,7 @@ Dice: el límite era 200 kB, la tienda pesa 207,38 kB y se pasó por 7,38 kB. Es
 
 **Si no ves eso:** no sale el aviso → cambiaste el bloque `anyComponentStyle` en lugar del `initial`, o no guardaste `angular.json`. Los números son otros → tu tienda no es exactamente la del ejemplo 2 del tema 2; lo que importa es que el total pase de 200 kB.
 
-### Tema 4: Entornos: ng g environments y fileReplacements · Básico · 20 min
+### Tema 4: Entornos: ng g environments y fileReplacements · Fundamentos · 20 min
 
 #### Explicación
 
@@ -453,7 +453,7 @@ Producción no tiene `fileReplacements`, así que usa `environment.ts` tal cual.
 
 **Si no ves eso:** con `ng serve` sale `https://api.laespiga.co` → `ng serve` corría desde antes de `ng g environments` y no leyó el `angular.json` nuevo; deténlo con Ctrl+C y arráncalo otra vez. Error de que no encuentra el módulo → la ruta del import en `inicio.ts` debe ser `'../../environments/environment'`.
 
-### Tema 5: Servir con Nginx: try_files y el respaldo a index.html · Básico · 15 min
+### Tema 5: Servir con Nginx: try_files y el respaldo a index.html · Fundamentos · 15 min
 
 #### Explicación
 
@@ -558,7 +558,7 @@ Nginx entregó `index.html` (200); Angular leyó la dirección `/pedido` y mostr
 
 **Si no ves eso:** `docker run` dice que el nombre `espiga` ya está en uso → borra el anterior con `docker rm -f espiga` y vuelve a correrlo. Sigue el 404 después del cambio → no guardaste `nginx.conf` o no corriste `docker restart espiga`. No carga la tienda en ningún caso → no corriste `ng build` antes, o lo corriste en otra carpeta y `dist/mi-primera-app/browser` no existe.
 
-### Tema 6: GitHub Actions: un pipeline de CI · Básico · 20 min
+### Tema 6: GitHub Actions: un pipeline de CI · Fundamentos · 20 min
 
 #### Explicación
 
@@ -715,7 +715,7 @@ $ act push -P ubuntu-latest=mirror.gcr.io/library/node:22-bookworm-slim
 
 **Si no ves eso:** falla en «Instalar dependencias» con `npm error code EUSAGE` → falta `package-lock.json` (ejemplo 2); corre `npm install` para crearlo. `act` no encuentra el workflow → el archivo debe estar exactamente en `.github/workflows/`, con el punto inicial. Error de conexión con Docker → Docker Desktop está cerrado; ábrelo y espera a que arranque.
 
-### Tema 7: Actualizar con ng update · Básico · 15 min
+### Tema 7: Actualizar con ng update · Fundamentos · 15 min
 
 #### Explicación
 
@@ -829,7 +829,7 @@ En Angular 22 los componentes ya no se revisan en cada ciclo por defecto; `Eager
 
 **Si no ves eso:** `ng update` responde `everything seems to be in order. Good work!` → tu proyecto ya está en la versión nueva; no hay nada que migrar. Sigue el error del paso 2 después del commit → quedan archivos nuevos sin `git add`; mira con `git status`.
 
-### Tema 8: ESLint y Prettier: ng lint y formato automático · Básico · 20 min
+### Tema 8: ESLint y Prettier: ng lint y formato automático · Fundamentos · 20 min
 
 #### Explicación
 
@@ -987,7 +987,7 @@ Prettier siguió el `.prettierrc` que dejó `ng new`: comillas simples (`"single
 
 **Si no ves eso:** `ng lint` dice `Cannot find "lint" target for the specified project.` → no corriste `ng add angular-eslint` o falló la instalación; vuelve a correrlo. Prettier dice `command not found` o descarga algo nuevo cada vez → no lo instalaste en el proyecto: ejecuta `npm install -D prettier` en la carpeta que tiene `package.json`.
 
-### Tema 9: El error más común: bundle initial exceeded maximum budget · Básico · 10 min
+### Tema 9: El error más común: bundle initial exceeded maximum budget · Fundamentos · 10 min
 
 #### Explicación
 

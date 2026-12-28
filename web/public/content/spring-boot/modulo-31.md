@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -85,7 +85,7 @@ Spring Boot levantó el contenedor de PostgreSQL con Docker Compose, aplicó las
 
 **Si no ves eso:** si las pruebas fallan con un error de Docker o de `Testcontainers`, Docker está apagado → enciéndelo y repite. Si `curl` no responde nada, la aplicación aún no terminó de arrancar → espera la línea `Started` antes de pedir el token.
 
-### Tema 2: Entregar un pedido · Intermedio · 20 min
+### Tema 2: Entregar un pedido · Aplicación · 20 min
 
 #### Explicación
 
@@ -538,7 +538,7 @@ La primera vez pasa a `ENTREGADO`. La segunda, la regla de `Pedido` lanza la exc
 
 **Si no ves eso:** si el `PUT` responde 404 con cuerpo vacío o `No static resource`, la aplicación sigue con el código viejo → detenla con Ctrl+C y vuelve a ejecutar `bootRun`. Si la segunda entrega responde 500 en vez de 409, falta el método `estadoNoPermitido` en `ManejadorDeErrores`.
 
-### Tema 3: El evento PedidoEntregado · Intermedio · 20 min
+### Tema 3: El evento PedidoEntregado · Aplicación · 20 min
 
 #### Explicación
 
@@ -817,7 +817,7 @@ BUILD SUCCESSFUL in 56s
 
 **Si no ves eso:** si la entrega responde bien pero no aparece el SMS, a `AvisoDeEntrega` le falta `@Component` o está fuera de `co.reparto.api` → revisa la anotación y el paquete. Si la prueba falla con `No qualifying bean of type 'ApplicationEvents'`, falta `@RecordApplicationEvents` sobre la clase.
 
-### Tema 4: La prueba de punta a punta · Avanzado · 25 min
+### Tema 4: La prueba de punta a punta · Integración · 25 min
 
 #### Explicación
 
@@ -936,7 +936,7 @@ Diecinueve pruebas: las quince del principio, dos del dominio, una del evento y 
 
 **Si no ves eso:** si falla con `401` al crear el conductor, el usuario del token no es `admin` (solo ADMIN crea conductores) → usa `admin`/`admin123`. Si tarda mucho y falla al conectar con Docker, Docker está apagado o sin la imagen `postgres:17-alpine` → enciéndelo; la primera vez la descarga.
 
-### Tema 5: Todo el flujo con bootRun y curl · Intermedio · 20 min
+### Tema 5: Todo el flujo con bootRun y curl · Integración · 20 min
 
 #### Explicación
 
@@ -995,7 +995,7 @@ El pedido 3 recorrió `CREADO` → `ASIGNADO` → `ENTREGADO`, la segunda entreg
 
 **Si no ves eso:** si los ids son otros, la base ya tenía datos de una ejecución anterior → usa los ids que te devolvió cada respuesta. Si una petición responde 401, el token venció (dura una hora) o la variable `TOKEN` está vacía porque se pidió en otra terminal → vuelve a pedirlo en la misma terminal.
 
-### Tema 6: La imagen Docker del proyecto · Intermedio · 25 min
+### Tema 6: La imagen Docker del proyecto · Integración · 25 min
 
 #### Explicación
 
@@ -1146,7 +1146,7 @@ Flyway aplicó las seis migraciones en la base nueva y la API respondió con el 
 
 **Si no ves eso:** si `docker build` dice que no encuentra `build/libs/reparto-api-0.0.1-SNAPSHOT.jar`, faltó `./gradlew bootJar`. Si `docker compose` dice que el puerto 8080 ya está en uso, detén el `bootRun` que dejaste corriendo. Si la aplicación no arranca, mira el tema 7.
 
-### Tema 7: El error más común: la aplicación en Docker no encuentra la base de datos · Básico · 15 min
+### Tema 7: El error más común: la aplicación en Docker no encuentra la base de datos · Integración · 15 min
 
 #### Explicación
 

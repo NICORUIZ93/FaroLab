@@ -22,14 +22,16 @@ Aquí usas los cinco módulos en un caso que un técnico electricista resuelve e
 
 ### Tema 1: Corrección del factor de potencia e integración AC · Experto · 2,5 h
 
-#### Procedimiento y ejemplo resuelto paso a paso
+#### Explicación
+
+**Procedimiento y ejemplo resuelto paso a paso**
 
 Carga de \(P = 10\,\text{kW}\) a \(220\,\text{V}_{\text{rms}}\), \(60\,\text{Hz}\), \(\text{FP}_1 = 0.8\) inductivo; llevar a \(\text{FP}_2 = 0.95\).
 - **Paso 1:** \(Q_1 = P\tan(\arccos 0.8) = 10(0.75) = 7.5\,\text{kVAR}\).
 - **Paso 2:** \(Q_2 = 10\tan(\arccos 0.95) \approx 3.29\,\text{kVAR}\).
 - **Paso 3:** \(Q_C = Q_1 - Q_2 = 4.21\,\text{kVAR} \implies C = \frac{Q_C}{\omega V^2} \approx \mathbf{231\,\mu\text{F}}\).
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Al corregir el FP de 0.8 a 0.95 manteniendo constante \(P\), ¿sube o baja la corriente tomada de la red?
 
 <details>
@@ -39,7 +41,7 @@ Al corregir el FP de 0.8 a 0.95 manteniendo constante \(P\), ¿sube o baja la co
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un técnico conectó el banco de capacitores **en serie** con el motor para corregir el factor de potencia. ¿Dónde está el error?
 
@@ -48,9 +50,20 @@ Un técnico conectó el banco de capacitores **en serie** con el motor para corr
 
 En serie, la corriente del motor pasa por el banco y la tensión se reparte entre los dos: el motor ya no recibe su tensión nominal, y puede haber sobretensión por resonancia. En **paralelo** el motor sigue igual, y el banco solo entrega los reactivos que antes traía la red.
 
+#### Ejemplos
+
 </details>
 
-### Tema 2: Comprobar la respuesta en frecuencia con ngspice · Avanzado · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Corrección del factor de potencia e integración AC»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Comprobar la respuesta en frecuencia con ngspice · Experto · 40 min
+
+#### Explicación
 
 **Para qué sirve:** ver el diagrama de Bode de un circuito sin instrumentos y confirmar la frecuencia de corte calculada.
 
@@ -68,6 +81,8 @@ meas ac fc when vdb(out)=-3.0103
 .end
 ```
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Con `ngspice -b rc.cir` sale:
 
 ```salida
@@ -80,7 +95,9 @@ El cálculo da \(f_c = 1/(2\pi RC) = 1591{,}55\) Hz. ✓
 
 > **Error común:** olvidar `AC 1` en la fuente. Todas las salidas quedan en cero.
 
-**Comprueba.** Si cambias `C1` a `100n`, ¿dónde queda el corte?
+#### Comprueba que funciona
+
+Si cambias `C1` a `100n`, ¿dónde queda el corte?
 
 <details>
 <summary>Ver solución</summary>
@@ -169,7 +186,7 @@ La última línea muestra otro problema: de noche, con poca carga, el mismo banc
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 2 · Integración)
+**Ejercicio 1 (Nivel 2 · Integración)**
 Calcula \(Q_C\) para llevar una carga de \(5\,\text{kW}\) desde \(\text{FP}=0.7\) a \(\text{FP}=0.95\).
 
 <details>
@@ -186,7 +203,7 @@ Calcula \(Q_C\) para llevar una carga de \(5\,\text{kW}\) desde \(\text{FP}=0.7\
 2. **Criterio 2:** ¿Dimensiono el capacitor de compensación en paralelo? — Si fallas, repite el ejemplo.
 3. **Criterio 3:** ¿Distingo impedancia en serie vs paralelo en AC? — Si fallas, repasa Módulo 2.
 
-#### Puente al siguiente módulo
+**Puente al siguiente módulo**
 Con Circuitos I (DC) y Circuitos II (AC) dominados, estás listo para **[Electrónica I](/curso/electronica-i/0)** y **[Electrónica de Potencia](/curso/electronica-potencia/0)**.
 
 ## Autoevaluación del capítulo
@@ -199,6 +216,8 @@ unidad: A
 tolerancia: 1%
 pista: Con \(fp=1\): \(I=P/V\).
 solucion: \(480/120=4\ \text{A}\) (antes era 5 A con fp 0,8).
+paso: \(480/120=4\ \text{A}\) (antes era 5 A con fp 0,8).
+paso: Resultado comprobado: 4.
 ```
 
 ```practica
@@ -209,6 +228,8 @@ unidad: kVAR
 tolerancia: 3%
 pista: \(Q=P\tan\theta\), con \(\theta=\arccos(0.7)\).
 solucion: \(\theta=45.6^\circ\Rightarrow Q=10\cdot\tan 45.6^\circ=10.2\ \text{kVAR}\).
+paso: \(\theta=45.6^\circ\Rightarrow Q=10\cdot\tan 45.6^\circ=10.2\ \text{kVAR}\).
+paso: Resultado comprobado: 10.2.
 ```
 
 ```practica
@@ -219,4 +240,6 @@ unidad: kVAR
 tolerancia: 3%
 pista: \(Q_C=P(\tan\theta_1-\tan\theta_2)\), con \(\theta_1=\arccos 0.7\) y \(\theta_2=\arccos 0.95\).
 solucion: \(Q_C=10(\tan 45.6^\circ-\tan 18.2^\circ)=10(1.020-0.329)=6.92\ \text{kVAR}\).
+paso: \(Q_C=10(\tan 45.6^\circ-\tan 18.2^\circ)=10(1.020-0.329)=6.92\ \text{kVAR}\).
+paso: Resultado comprobado: 6.92.
 ```

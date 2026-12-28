@@ -12,7 +12,7 @@ En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta
 
 ## Aprende construyendo
 
-### Tema 1: HTML semántico: button, label y alt · Básico · 15 min
+### Tema 1: HTML semántico: button, label y alt · Fundamentos · 15 min
 
 #### Explicación
 
@@ -117,7 +117,7 @@ Como `pan-de-bono.jpg` no existe, el navegador muestra el `alt` en su lugar. Toc
 
 **Si no ves eso:** en el paso 1 Tab sí llega a «Agregar» → guardaste el `<button>` del ejemplo 2 desde el principio; vuelve al `<div>`. En el paso 3 el clic no pone el cursor en el campo → el `<input>` quedó fuera del `<label>`; debe ir dentro de la misma etiqueta.
 
-### Tema 2: Gestión del foco al cambiar de ruta · Intermedio · 20 min
+### Tema 2: Gestión del foco al cambiar de ruta · Aplicación · 20 min
 
 #### Explicación
 
@@ -262,7 +262,7 @@ Se ve igual, pero ahora, al tocar «Productos», el foco quedó en `<h1 tabindex
 
 **Si no ves eso:** el foco no se mueve con el ejemplo 2 → al `<h1>` le falta `tabindex="-1"`, o el `<router-outlet />` no está dentro de `<main>` y `main h1` no encuentra nada. El build dice que `filter` no existe → falta `import { filter } from 'rxjs';`.
 
-### Tema 3: cdkTrapFocus en modales · Intermedio · 20 min
+### Tema 3: cdkTrapFocus en modales · Aplicación · 20 min
 
 #### Explicación
 
@@ -367,7 +367,7 @@ Al abrir, el foco entró solo a «Confirmar». Tab fue a «Cancelar» y de ahí 
 
 **Si no ves eso:** Tab sigue saliendo del modal → falta `CdkTrapFocus` en el `imports` de `app.ts`; sin él, `cdkTrapFocus` es un atributo más. El foco no entra solo al abrir → falta `[cdkTrapFocusAutoCapture]="true"`.
 
-### Tema 4: aria-live y LiveAnnouncer · Intermedio · 15 min
+### Tema 4: aria-live y LiveAnnouncer · Aplicación · 15 min
 
 #### Explicación
 
@@ -459,7 +459,7 @@ Lo anunciado no se ve. En F12 (Elementos), al final del `<body>` apareció `<div
 
 **Si no ves eso:** no encuentras el texto del anuncio → no tocaste el botón después de recargar; el texto entra con cada `announce`, y no se ve en la página porque `cdk-visually-hidden` lo esconde. El build dice que no encuentra `@angular/cdk/a11y` → instala el CDK con `npm install @angular/cdk`.
 
-### Tema 5: Angular Aria · Avanzado · 20 min
+### Tema 5: Angular Aria · Integración · 20 min
 
 #### Explicación
 
@@ -534,7 +534,7 @@ Tab llegó a la pestaña elegida y la flecha derecha pasó a «Almojábana», qu
 
 **Si no ves eso:** no se ve ningún texto de panel → falta `selectedTab="bono"` en el `ngTabList`, o el `value` de la pestaña no coincide con el del panel. Las flechas no cambian de pestaña → falta alguna directiva en el `imports` (`Tabs, TabList, Tab, TabPanel, TabContent`).
 
-### Tema 6: Pruebas con axe-core · Avanzado · 15 min
+### Tema 6: Pruebas con axe-core · Integración · 15 min
 
 #### Explicación
 
@@ -670,7 +670,7 @@ El `alt` describe la imagen y `aria-label` le da nombre al botón: axe ya no enc
 
 **Si no ves eso:** la prueba falla con un error de conexión → `ng serve` no está encendido en `http://localhost:4200`. Sale una regla de más (por ejemplo, de contraste) → tienes estilos o contenido distinto al del ejemplo; quita lo que no está en el `app.html` del tema.
 
-### Tema 7: Navegación solo con teclado · Básico · 15 min
+### Tema 7: Navegación solo con teclado · Integración · 15 min
 
 #### Explicación
 
@@ -744,7 +744,7 @@ Al llegar con Tab, el botón «Agregar» mostró un borde café de 3 px, separad
 
 **Si no ves eso:** el borde no cambia → pusiste la regla en `app.css`, que solo aplica a ese componente; va en `src/styles.css`. En Safari, Tab salta los enlaces → es una opción del navegador (Opción+Tab los incluye).
 
-### Tema 8: El error más común · Básico · 10 min
+### Tema 8: El error más común · Integración · 10 min
 
 #### Explicación
 

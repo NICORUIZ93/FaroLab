@@ -1,6 +1,8 @@
 # Módulo 6: Inducción electromagnética e inductancia
 
-Un campo magnético que **cambia** produce una tensión. Esa sola idea, la ley de Faraday, explica cómo funcionan los generadores de todas las centrales eléctricas, los transformadores, los cargadores inalámbricos y las cocinas de inducción. De ella sale también la **bobina**, el componente que se opone a los cambios de corriente, con su ley \(v = L\,\frac{di}{dt}\). Cierra con el **Taller 6**: la tensión de un generador, la fuerza que frena una barra en movimiento, la inductancia de un solenoide y la respuesta de un circuito RL.
+Un campo magnético que **cambia** produce una tensión. Esa sola idea, la ley de Faraday, explica cómo funcionan los generadores de todas las centrales eléctricas, los transformadores, los cargadores inalámbricos y las cocinas de inducción.
+
+De ella sale también la **bobina**, el componente que se opone a los cambios de corriente, con su ley \(v = L\,\frac{di}{dt}\). Cierra con el **Taller 6**: la tensión de un generador, la fuerza que frena una barra en movimiento, la inductancia de un solenoide y la respuesta de un circuito RL.
 
 > 📖 **Lee en tu libro:** Serway, capítulos 9 y 10 (en el PDF, capítulos 31 y 32), páginas 247–309 del índice (**PDF 255–317**).
 
@@ -10,7 +12,9 @@ Un campo magnético que **cambia** produce una tensión. Esa sola idea, la ley d
 
 ## Aprende construyendo
 
-### Tema 1: Ley de Faraday y ley de Lenz · Intermedio · 50 min
+### Tema 1: Ley de Faraday y ley de Lenz · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Serway 9.1 y 9.3 (PDF 255–267). Estudia el **Ejemplo 31.1** (fem inducida en una bobina).
 
@@ -31,9 +35,13 @@ Un campo magnético que **cambia** produce una tensión. Esa sola idea, la ley d
 2. La corriente inducida crea un campo que **se opone** a ese cambio.
 3. La regla de la mano derecha (pulgar = campo creado) te da el sentido de la corriente.
 
+#### Ejemplos
+
 > **Error común:** pensar que el campo inducido siempre es opuesto al campo externo. Se opone al **cambio**: si el flujo disminuye, el campo inducido va a **favor** del externo, para sostenerlo.
 
-**Comprueba.** Una bobina de 50 vueltas ve que el flujo por cada vuelta pasa de 0 a 0,02 Wb en 0,1 s. ¿Fem media?
+#### Comprueba que funciona
+
+Una bobina de 50 vueltas ve que el flujo por cada vuelta pasa de 0 a 0,02 Wb en 0,1 s. ¿Fem media?
 
 <details>
 <summary>Ver solución</summary>
@@ -42,7 +50,9 @@ Un campo magnético que **cambia** produce una tensión. Esa sola idea, la ley d
 
 </details>
 
-### Tema 2: Fem de movimiento, generadores y corrientes de Foucault · Intermedio · 45 min
+### Tema 2: Fem de movimiento, generadores y corrientes de Foucault · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Serway 9.2, 9.5 y 9.6 (PDF 259–282). Estudia los **Ejemplos 31.3** (barra deslizante) y **31.8** (fem en un generador).
 
@@ -64,9 +74,13 @@ Esto explica **por qué la red eléctrica es senoidal**: es la derivada de un co
 
 **Motores (Serway 9.5):** un motor es un generador al revés. Al girar, también induce una fem que se opone a la tensión aplicada (la **fuerza contraelectromotriz**, el término \(K\omega\) del motor del Taller 8 de Cálculo). Por eso un motor bloqueado toma muchísima corriente: no gira, no hay contra-fem.
 
+#### Ejemplos
+
 **Corrientes de Foucault (Eddy, Serway 9.6):** en una pieza metálica maciza el flujo variable induce corrientes en remolino que la calientan y la frenan. Son el principio de las cocinas de inducción y de los frenos magnéticos de trenes, y la razón de que los núcleos de transformador se hagan con láminas aisladas.
 
-**Comprueba.** Si duplicas la velocidad de giro de un generador, ¿qué le pasa a la amplitud y a la frecuencia de su tensión?
+#### Comprueba que funciona
+
+Si duplicas la velocidad de giro de un generador, ¿qué le pasa a la amplitud y a la frecuencia de su tensión?
 
 <details>
 <summary>Ver solución</summary>
@@ -75,7 +89,9 @@ Esto explica **por qué la red eléctrica es senoidal**: es la derivada de un co
 
 </details>
 
-### Tema 3: Inductancia y circuitos RL · Intermedio · 45 min
+### Tema 3: Inductancia y circuitos RL · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Serway 10.1 y 10.2 (PDF 290–296). Estudia los **Ejemplos 32.1** (inductancia de un solenoide) y **32.2** (constante de tiempo de un RL).
 
@@ -103,9 +119,13 @@ i(t) = \frac{\varepsilon}{R}\left(1 - e^{-t/\tau}\right)
 
 Es la misma forma que el RC; solo cambia quién guarda la energía.
 
+#### Ejemplos
+
 > **Error común:** abrir de golpe un circuito con una bobina. La corriente intenta caer a cero en un instante, \(\frac{di}{dt}\) es enorme y la bobina genera un pico de tensión que puede destruir un transistor. Por eso un relé lleva un diodo en paralelo con su bobina.
 
-**Comprueba.** \(L = 50\ \text{mH}\), \(R = 10\ \Omega\). ¿Cuánto es \(\tau\)?
+#### Comprueba que funciona
+
+\(L = 50\ \text{mH}\), \(R = 10\ \Omega\). ¿Cuánto es \(\tau\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -114,7 +134,9 @@ Es la misma forma que el RC; solo cambia quién guarda la energía.
 
 </details>
 
-### Tema 4: Energía magnética, inductancia mutua y oscilaciones LC · Intermedio · 40 min
+### Tema 4: Energía magnética, inductancia mutua y oscilaciones LC · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Serway 10.3 a 10.6 (PDF 296–309). Estudia los **Ejemplos 32.3** y **32.4**.
 
@@ -134,9 +156,13 @@ y la energía vive en el **campo magnético**, con densidad \(u_B = \frac{B^2}{2
 \omega_0 = \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}}
 \]
 
+#### Ejemplos
+
 Con resistencia (**RLC**, Serway 10.6) la oscilación se apaga: es exactamente el sistema de segundo orden de Matemáticas Base (Capítulo 5) y Cálculo (Capítulo 7).
 
-**Comprueba.** ¿Cuánta energía guarda una bobina de 50 mH con 2 A?
+#### Comprueba que funciona
+
+¿Cuánta energía guarda una bobina de 50 mH con 2 A?
 
 <details>
 <summary>Ver solución</summary>
@@ -286,6 +312,8 @@ unidad: V
 tolerancia: 1%
 pista: Ley de Faraday: \(|\varepsilon|=\Delta\Phi/\Delta t\).
 solucion: \(6/2=3\ \text{V}\).
+paso: \(6/2=3\ \text{V}\).
+paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -296,4 +324,6 @@ unidad: V
 tolerancia: 1%
 pista: \(v=L\,di/dt\).
 solucion: \(2\cdot3=6\ \text{V}\).
+paso: \(2\cdot3=6\ \text{V}\).
+paso: Resultado comprobado: 6.
 ```

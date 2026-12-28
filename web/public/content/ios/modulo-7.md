@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Publicadores, suscriptores y cancelables · Intermedio · 40 min
+### Tema 1: Publicadores, suscriptores y cancelables · Aplicación · 40 min
 
 #### Explicación
 
@@ -176,7 +176,7 @@ El valor se envió pero **nadie lo recibió**: como el `AnyCancellable` no se gu
 
 **Si no ves eso:** si el compilador dice `no such module 'Combine'`, estás fuera de macOS. Si el Ejemplo 4 sí imprime el valor, revisa que `suscribir()` no guarde el resultado en ninguna parte.
 
-### Tema 2: Operadores para un buscador: `debounce`, `removeDuplicates`, `combineLatest` y `switchToLatest` · Avanzado · 50 min
+### Tema 2: Operadores para un buscador: `debounce`, `removeDuplicates`, `combineLatest` y `switchToLatest` · Integración · 50 min
 
 #### Explicación
 
@@ -357,7 +357,7 @@ Con `flatMap` **conviven** las dos consultas: la de «luis» llegó primero y la
 
 **Si no ves eso:** si el `debounce` entrega más de una consulta, aumenta la pausa entre letras o baja los 50 ms de `esperar`: los tiempos son relativos al reloj del Mac. Si no sale nada, falta `esperar`: sin avanzar el reloj, los eventos retrasados no llegan.
 
-### Tema 3: Combine en SwiftUI y la memoria: `@Published`, `assign(to:)` y `[weak self]` · Avanzado · 45 min
+### Tema 3: Combine en SwiftUI y la memoria: `@Published`, `assign(to:)` y `[weak self]` · Integración · 45 min
 
 #### Explicación
 
@@ -577,7 +577,7 @@ fin del bloque
 
 **Si no ves eso:** si en el Ejemplo 3 el objeto no se libera, revisa que no quede otra referencia (una variable global o un arreglo que lo guarde). Un `deinit` que no se imprime es la señal más sencilla de una fuga.
 
-### Tema 4: Combine frente a `async`/`await`: puentes y cuándo usar cada uno · Avanzado · 40 min
+### Tema 4: Combine frente a `async`/`await`: puentes y cuándo usar cada uno · Integración · 40 min
 
 #### Explicación
 

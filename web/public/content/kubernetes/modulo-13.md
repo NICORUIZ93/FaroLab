@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: securityContext: contenedores sin root ni privilegios · Intermedio · 40 min
+### Tema 1: securityContext: contenedores sin root ni privilegios · Aplicación · 40 min
 
 #### Explicación
 

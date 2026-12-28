@@ -39,7 +39,7 @@ listo
 
 ## Aprende construyendo
 
-### Tema 1: ECR: tu registro privado de imágenes · Avanzado · 45 min
+### Tema 1: ECR: tu registro privado de imágenes · Integración · 45 min
 
 #### Explicación
 
@@ -128,7 +128,7 @@ ECR lo rechaza. La corrección es publicar `1.1`, no tocar lo que ya está en pr
 
 **Si no ves eso:** si `docker login` falla, revisa que el puerto 4566 responda. En AWS, «no basic auth credentials» significa que la contraseña venció: vuelve a entrar.
 
-### Tema 2: EKS: Kubernetes administrado · Avanzado · 60 min
+### Tema 2: EKS: Kubernetes administrado · Integración · 60 min
 
 #### Explicación
 
@@ -245,7 +245,7 @@ La última orden le pide la página a un Pod a través del clúster: responde la
 
 **Si no ves eso:** si el clúster no pasa de `CREATING`, mira `docker logs floci-aws-eks-aurora`. Dos causas comunes: poco espacio en disco (Kubernetes exige un 10 % libre) o un Linux antiguo con cgroup v1.
 
-### Tema 3: Crecer solo: autoescalado de servicios · Avanzado · 50 min
+### Tema 3: Crecer solo: autoescalado de servicios · Integración · 50 min
 
 #### Explicación
 
@@ -351,7 +351,7 @@ Subió hasta 4 contenedores reales y ahí se detuvo, aunque la CPU siga en 95: e
 
 **Si no ves eso:** si sigue en 1, la alarma aún no evaluó: espera un minuto. Revisa que el nombre del clúster y del servicio coincidan en la medida; si no, la alarma mira datos que nadie publica.
 
-### Tema 4: Grupos de máquinas que se reparan, y cierre · Avanzado · 40 min
+### Tema 4: Grupos de máquinas que se reparan, y cierre · Integración · 40 min
 
 #### Explicación
 

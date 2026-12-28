@@ -18,24 +18,37 @@ Una ecuación diferencial relaciona una magnitud con su ritmo de cambio: es el l
 
 ## Aprende construyendo
 
-### Tema 1: Qué es una ecuación diferencial y ecuaciones separables · Básico · 30 min
+### Tema 1: Qué es una ecuación diferencial y ecuaciones separables · Fundamentos · 30 min
+
+#### Explicación
 
 > 📖 Larson 6.3 (PDF 441–443) y Zill EDO 2.2 (PDF 60–65). Estudia los **Ejemplos 6.3.1–6.3.3** de Larson (separación de variables).
 
 **Fundamento teórico:** Una ecuación diferencial ordinaria (EDO) relaciona una función desconocida con sus derivadas. Una EDO de primer orden es *separable* si puedes factorizarla como \(y' = g(x)h(y)\), permitiendo agrupar todas las \(y\) con \(dy\) a un lado y las \(x\) con \(dx\) al otro antes de integrar.
 
-#### Problema de apertura
+**Problema de apertura**
 En un circuito RC o un tanque térmico aparece \(\tau \frac{dx}{dt} + x = K\). ¿Cómo llegas desde cero a la fórmula \(x(t) = x(\infty) + [x(0)-x(\infty)]e^{-t/\tau}\)?
+
+#### Ejemplos
 
 Una **ecuación diferencial ordinaria (EDO)** relaciona una función desconocida \(y(t)\) con sus derivadas. Si puede escribirse separando las variables a lados opuestos, \(g(y)\,dy = f(t)\,dt\), se resuelve integrando directamente ambos lados.
 
-### Tema 2: EDO lineales: factor integrante deducido · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Qué es una ecuación diferencial y ecuaciones separables»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: EDO lineales: factor integrante deducido · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Larson 6.4 (PDF 452–454) y Zill EDO 2.3 (PDF 69–74). Estudia los **Ejemplos 6.4.1–6.4.3** de Larson (factor integrante).
 
 **Fundamento teórico:** En la EDO lineal \(y' + P(x)y = Q(x)\), el lado izquierdo casi parece la derivada de un producto. Multiplicar toda la ecuación por el **factor integrante** \(\mu(x) = e^{\int P(x)\,dx}\) convierte el lado izquierdo exactamente en \((\mu(x)y)'\), dejando lista la integración directa.
 
-#### De dónde sale el factor integrante \(\mu(t) = e^{\int P(t)\,dt}\)
+**De dónde sale el factor integrante \(\mu(t) = e^{\int P(t)\,dt}\)**
 Queremos resolver \(y' + P(t)y = Q(t)\). Multiplicamos toda la ecuación por una función desconocida \(\mu(t)\) elegida para que el lado izquierdo sea exactamente la **derivada de un producto** \((\mu y)' = \mu y' + \mu' y\):
 
 \[
@@ -44,11 +57,22 @@ Queremos resolver \(y' + P(t)y = Q(t)\). Multiplicamos toda la ecuación por una
 
 Para que coincida con \(\mu y' + \mu' y\), exigimos \(\mu' = \mu P(t) \implies \frac{d\mu}{\mu} = P(t)\,dt \implies \ln\mu = \int P(t)\,dt\):
 
+#### Ejemplos
+
 \[
 \boxed{\,\mu(t) = e^{\int P(t)\,dt}, \qquad (\mu y)' = \mu Q(t) \implies y(t) = \frac{1}{\mu(t)}\left[\int \mu(t) Q(t)\,dt + C\right]\,}
 \]
 
-### Tema 3: Deducción de x(t) = x(∞) + [x(0) - x(∞)] e^{-t/τ} · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «EDO lineales: factor integrante deducido»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Deducción de x(t) = x(∞) + [x(0) - x(∞)] e^{-t/τ} · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Larson 6.4 (PDF 456) y 6.2 (PDF 437). Estudia los **Ejemplos 6.4.6** (un circuito eléctrico) y **6.2.6** (ley de enfriamiento de Newton); en Zill EDO 3.1 (PDF 104), el **Ejemplo 6** (circuito en serie).
 
@@ -76,15 +100,26 @@ Observa que cuando \(t \to \infty\), \(e^{-t/\tau} \to 0\), por lo que \(K = x(\
 
 ¡Esta fórmula NO es magia: es la solución exacta de \(\tau x' + x = K\)!
 
+#### Ejemplos
+
 ![Respuesta de primer orden](/content/figures/calculo/m12-edo-primer-orden.svg)
 
-### Tema 4: Ecuación homogénea y de dónde sale la ecuación característica · Básico · 30 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Deducción de x(t) = x(∞) + [x(0) - x(∞)] e^{-t/τ}»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 4: Ecuación homogénea y de dónde sale la ecuación característica · Aplicación · 30 min
+
+#### Explicación
 
 > 📖 Zill EDO 4.3 (PDF 149–151): ecuación auxiliar de una ED lineal homogénea con coeficientes constantes.
 
 **Fundamento teórico:** En una EDO lineal homogénea de coeficientes constantes \(ay'' + by' + cy = 0\), buscamos una función cuya forma no cambie al derivarse: la exponencial \(y = e^{rx}\). Al sustituir \(y' = re^{rx}\) y \(y'' = r^2 e^{rx}\) y factorizar \(e^{rx} \neq 0\), el problema diferencial se reduce al polinomio algebraico \(ar^2 + br + c = 0\) (ecuación característica).
 
-#### Problema de apertura
+**Problema de apertura**
 Al cerrar una malla RLC obtienes \(y'' + 2y' + 5y = 0\). ¿Cómo sabes antes de resolverla si oscilará o decaerá sin oscilar?
 
 Considera \(a y'' + b y' + c y = 0\) con coeficientes constantes. Como buscamos una función cuyas derivadas sean múltiplos de ella misma, proponemos \(y(t) = e^{rt}\). Como \(y' = r e^{rt}\) y \(y'' = r^2 e^{rt}\), al sustituir:
@@ -98,11 +133,22 @@ e^{rt}\bigl(a r^2 + b r + c\bigr) &= 0
 
 Como \(e^{rt} \neq 0\) siempre, la exponencial se cancela y queda la **ecuación característica**:
 
+#### Ejemplos
+
 \[
 \boxed{\,a r^2 + b r + c = 0\,}
 \]
 
-### Tema 5: Tres casos: raíces reales distintas, repetidas y complejas · Intermedio · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ecuación homogénea y de dónde sale la ecuación característica»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 5: Tres casos: raíces reales distintas, repetidas y complejas · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Zill EDO 4.3 (PDF 151–153). Estudia los **Ejemplos 4.3.1–4.3.2** (los tres casos y un problema con valores iniciales).
 
@@ -122,15 +168,35 @@ Al sustituir \(e^{(\sigma \pm j\omega)t} = e^{\sigma t} e^{\pm j\omega t}\) y ap
 \boxed{\,y(t) = e^{\sigma t}\bigl(A\cos\omega t + B\operatorname{sen}\omega t\bigr)\,}
 \]
 
+#### Ejemplos
+
 ![Tres casos de la EDO de 2.º orden](/content/figures/calculo/m13-edo-segundo-orden.svg)
 
-### Tema 6: Ecuación no homogénea: coeficientes indeterminados · Intermedio · 30 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Tres casos: raíces reales distintas, repetidas y complejas»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 6: Ecuación no homogénea: coeficientes indeterminados · Aplicación · 30 min
+
+#### Explicación
 
 > 📖 Zill EDO 4.4 (PDF 156–163). Estudia los **Ejemplos 4.4.1–4.4.4** y **4.4.8**.
 
 **Fundamento teórico:** Por linealidad, la solución general de \(ay'' + by' + cy = g(x)\) es la suma \(y = y_h + y_p\), donde \(y_h\) describe la respuesta natural sin entrada y \(y_p\) es cualquier solución particular forzada por \(g(x)\). Si la entrada \(g(x)\) coincide con un modo ya presente en \(y_h\) (resonancia), debes multiplicar la propuesta de \(y_p\) por \(x\) (o \(x^2\)) hasta romper la duplicación.
 
+#### Ejemplos
+
 La solución total de \(a y'' + b y' + c y = g(t)\) es \(y(t) = y_h(t) + y_p(t)\), donde \(y_h\) resuelve la homogénea y \(y_p\) es una solución particular con la forma de \(g(t)\) (constante si \(g\) es constante, exponencial si \(g\) es exponencial, etc.). **Ojo:** las condiciones iniciales \(y(0), y'(0)\) se aplican al final, sobre \(y_h + y_p\) completa.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ecuación no homogénea: coeficientes indeterminados»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 7: Carga de un RC y respuesta al escalón de un RLC
 
@@ -246,7 +312,7 @@ SymPy escribe la solución de otra forma (\(12 - 8\sqrt{3}\,e^{-t}\operatorname{
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Resuelve \(\dfrac{dy}{dt} = -4y\) con \(y(0) = 10\).
 
@@ -257,7 +323,7 @@ Resuelve \(\dfrac{dy}{dt} = -4y\) con \(y(0) = 10\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Resuelve \(\dfrac{dy}{dx} = 2x y^2\) con \(y(0) = 1\).
 
@@ -268,7 +334,7 @@ Resuelve \(\dfrac{dy}{dx} = 2x y^2\) con \(y(0) = 1\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 Resuelve \(y' + 3y = 12\) con \(y(0) = 1\) usando el factor integrante.
 
@@ -279,7 +345,7 @@ Resuelve \(y' + 3y = 12\) con \(y(0) = 1\) usando el factor integrante.
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 Resuelve \(y' + \dfrac{2}{t} y = 4t\) (\(t > 0\)) con \(y(1) = 2\).
 
@@ -290,7 +356,7 @@ Resuelve \(y' + \dfrac{2}{t} y = 4t\) (\(t > 0\)) con \(y(1) = 2\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 Un cuerpo a \(90^\circ\text{C}\) se coloca en una sala a \(20^\circ\text{C}\). Su temperatura cumple \(T' + 0.1 T = 2\) (en min). Halla \(T(t)\) y \(T(10)\).
 
@@ -302,7 +368,7 @@ Un cuerpo a \(90^\circ\text{C}\) se coloca en una sala a \(20^\circ\text{C}\). S
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 El voltaje de un capacitor cumple \(0.05 \frac{dv}{dt} + v = 12\) con \(v(0) = 2\,\text{V}\). Halla \(v(t)\).
 
@@ -313,7 +379,7 @@ El voltaje de un capacitor cumple \(0.05 \frac{dv}{dt} + v = 12\) con \(v(0) = 2
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 Un tanque de \(100\,\text{L}\) con \(10\,\text{kg}\) de sal recibe salmuera a \(5\,\text{L/min}\) con \(0.2\,\text{kg/L}\) y sale mezcla bien agitada a \(5\,\text{L/min}\). Plantea y resuelve para la masa de sal \(m(t)\).
 
@@ -324,7 +390,7 @@ Un tanque de \(100\,\text{L}\) con \(10\,\text{kg}\) de sal recibe salmuera a \(
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice qué vale \(x(\infty)\) cuando \(t \to \infty\) si \(e^{-t/\tau} \to 0\).
 
 <details>
@@ -334,7 +400,7 @@ Predice qué vale \(x(\infty)\) cuando \(t \to \infty\) si \(e^{-t/\tau} \to 0\)
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero escribió la solución de \(y' + 3y = 12\) con \(y(0)=1\) como \(y(t) = 12 - 11e^{-3t}\). ¿Dónde está el error?
 
@@ -345,7 +411,7 @@ El valor final no es 12. Cuando todo se estabiliza \(y' = 0\), y queda \(3y = 12
 
 </details>
 
-#### Ejercicio 8 (Nivel 1 · Básico)
+**Ejercicio 8 (Nivel 1 · Básico)**
 
 Resuelve \(y'' + 5y' + 6y = 0\) con \(y(0) = 2,\; y'(0) = -5\).
 
@@ -357,7 +423,7 @@ Resuelve \(y'' + 5y' + 6y = 0\) con \(y(0) = 2,\; y'(0) = -5\).
 
 </details>
 
-#### Ejercicio 9 (Nivel 1 · Básico)
+**Ejercicio 9 (Nivel 1 · Básico)**
 
 Resuelve \(y'' + 4y' + 4y = 0\) con \(y(0) = 3,\; y'(0) = -2\).
 
@@ -369,7 +435,7 @@ Resuelve \(y'' + 4y' + 4y = 0\) con \(y(0) = 3,\; y'(0) = -2\).
 
 </details>
 
-#### Ejercicio 10 (Nivel 1 · Básico)
+**Ejercicio 10 (Nivel 1 · Básico)**
 
 Resuelve \(y'' + 2y' + 5y = 0\) con \(y(0) = 1,\; y'(0) = 3\).
 
@@ -381,7 +447,7 @@ Resuelve \(y'' + 2y' + 5y = 0\) con \(y(0) = 1,\; y'(0) = 3\).
 
 </details>
 
-#### Ejercicio 11 (Nivel 2 · Intermedio)
+**Ejercicio 11 (Nivel 2 · Intermedio)**
 
 Resuelve \(y'' + 3y' + 2y = 10\) con \(y(0) = 0,\; y'(0) = 0\).
 
@@ -393,7 +459,7 @@ Resuelve \(y'' + 3y' + 2y = 10\) con \(y(0) = 0,\; y'(0) = 0\).
 
 </details>
 
-#### Ejercicio 12 (Nivel 2 · Intermedio)
+**Ejercicio 12 (Nivel 2 · Intermedio)**
 
 Un sistema mecánico cumple \(2\ddot{x} + 8\dot{x} + 26x = 0\) con \(x(0)=0,\; \dot{x}(0)=6\). Halla \(x(t)\).
 
@@ -404,7 +470,7 @@ Un sistema mecánico cumple \(2\ddot{x} + 8\dot{x} + 26x = 0\) con \(x(0)=0,\; \
 
 </details>
 
-#### Ejercicio 13 (Nivel 2 · Intermedio)
+**Ejercicio 13 (Nivel 2 · Intermedio)**
 
 Halla la solución particular de \(y'' + 4y' + 3y = 6e^{-t}\).
 
@@ -415,7 +481,7 @@ Halla la solución particular de \(y'' + 4y' + 3y = 6e^{-t}\).
 
 </details>
 
-#### Ejercicio 14 (Nivel 3 · Examen)
+**Ejercicio 14 (Nivel 3 · Examen)**
 
 En \(y'' + b y' + 16 y = 0\), ¿qué valor de \(b > 0\) produce amortiguamiento crítico?
 
@@ -426,7 +492,7 @@ En \(y'' + b y' + 16 y = 0\), ¿qué valor de \(b > 0\) produce amortiguamiento 
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice si \(r^2 + 2r + 5 = 0\) tiene raíces reales o complejas.
 
 <details>
@@ -436,7 +502,7 @@ Predice si \(r^2 + 2r + 5 = 0\) tiene raíces reales o complejas.
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno escribió la solución de \(y'' + 4y' + 4y = 0\) como \(C_1 e^{-2t} + C_2 e^{-2t}\). ¿Dónde está el error?
 
@@ -488,6 +554,8 @@ unidad:
 tolerancia: 1%
 pista: La solución es \(y=5e^{-2t}\); evalúa en \(t=0\).
 solucion: \(y(0)=5e^0=5\) ✓. La solución decae desde 5.
+paso: \(y(0)=5e^0=5\) ✓. La solución decae desde 5.
+paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -498,4 +566,6 @@ unidad:
 tolerancia: 0
 pista: Factoriza \(r^2-5r+6=(r-2)(r-3)\).
 solucion: La otra raíz es \(r=3\); \(y=C_1e^{2t}+C_2e^{3t}\).
+paso: La otra raíz es \(r=3\); \(y=C_1e^{2t}+C_2e^{3t}\).
+paso: Resultado comprobado: 3.
 ```

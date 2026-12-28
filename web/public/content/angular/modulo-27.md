@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: Las carpetas core, shared y features · Básico · 10 min
+### Tema 1: Las carpetas core, shared y features · Fundamentos · 10 min
 
 #### Explicación
 
@@ -88,7 +88,7 @@ El import sale de `./features/ofertas/...`: la ruta del archivo ya dice a qué p
 
 **Si no ves eso:** los archivos quedaron en `src/app/lista-ofertas` → escribiste el comando sin `features/ofertas/`; bórralos y repítelo con la ruta completa. Solo sale el título → a `app.ts` le falta `ListaOfertas` en `imports`.
 
-### Tema 2: Qué va en cada carpeta · Básico · 15 min
+### Tema 2: Qué va en cada carpeta · Fundamentos · 15 min
 
 #### Explicación
 
@@ -228,7 +228,7 @@ La tarjeta no importa nada de `core` ni de una feature. Por eso sirve igual en e
 
 **Si no ves eso:** el número no sube en el paso 2 → en `app.html` falta `(agregar)="carrito.agregar($event)"` en las tarjetas. El build dice que no encuentra `./core/carrito.service` → el archivo no está dentro de `src/app/core/`; muévelo ahí.
 
-### Tema 3: Rutas por feature con loadChildren · Intermedio · 15 min
+### Tema 3: Rutas por feature con loadChildren · Aplicación · 15 min
 
 #### Explicación
 
@@ -415,7 +415,7 @@ No se tocó `app.routes.ts`: la ruta `:id` de la feature queda debajo de `/catal
 
 **Si no ves eso:** al tocar el enlace no cambia nada → falta `RouterOutlet` en el `imports` de `app.ts`. En el ejemplo 3 no aparece «Producto número 1» y la consola (F12) marca un error → falta `withComponentInputBinding()` en `app.config.ts`, o no guardaste ese archivo.
 
-### Tema 4: Reglas de importación · Intermedio · 15 min
+### Tema 4: Reglas de importación · Aplicación · 15 min
 
 #### Explicación
 
@@ -564,7 +564,7 @@ Ahora el pedido importa de `shared` (permitido) y no del catálogo. Las dos feat
 
 **Si no ves eso:** `/pedido` sale vacío → falta la ruta `pedido` con `loadChildren` en `app.routes.ts`. El build dice que no encuentra `../../shared/tarjeta-producto` → `shared` debe estar en `src/app/shared`, al lado de `features`, no dentro.
 
-### Tema 5: Alias de rutas en tsconfig (paths) · Intermedio · 15 min
+### Tema 5: Alias de rutas en tsconfig (paths) · Aplicación · 15 min
 
 #### Explicación
 
@@ -685,7 +685,7 @@ El `*` significa «el resto del camino»: `@core/carrito.service` se vuelve `./s
 
 **Si no ves eso:** sigue el error → pusiste `paths` en `tsconfig.app.json` o fuera de `compilerOptions`; va en `tsconfig.json`, dentro de `compilerOptions`. El camino no coincide → debe empezar con `./src/app/` y terminar en `/*`, igual que la clave `@core/*`.
 
-### Tema 6: Dependencias circulares · Avanzado · 15 min
+### Tema 6: Dependencias circulares · Integración · 15 min
 
 #### Explicación
 
@@ -823,7 +823,7 @@ Carrito y pedido piden `SeleccionService`, y ese no pide a ninguno: ya no hay c�
 
 **Si no ves eso:** sigue el `NG0200` en el ejemplo 2 → uno de los dos servicios aún importa al otro; en el ejemplo 2 solo importan `./seleccion.service`. La consola no muestra nada en el paso 1 → recarga con F12 ya abierto.
 
-### Tema 7: Un componente, una responsabilidad · Básico · 15 min
+### Tema 7: Un componente, una responsabilidad · Integración · 15 min
 
 #### Explicación
 
@@ -949,7 +949,7 @@ La página se ve igual que en el ejemplo 1, pero ahora cada pieza hace un trabaj
 
 **Si no ves eso:** el build dice que no encuentra el pipe `precio` → falta `PrecioPipe` en el `imports` de `app.ts`, o en `@Pipe` el nombre no es `'precio'`. Los precios salen con otro separador → revisa que diga `toLocaleString('es-CO')`.
 
-### Tema 8: Storybook para los componentes de shared · Intermedio · 20 min
+### Tema 8: Storybook para los componentes de shared · Integración · 20 min
 
 #### Explicación
 

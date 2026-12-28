@@ -42,7 +42,9 @@ Tienes un termómetro que se equivoca y una idea de cómo cambia la temperatura,
 
 ### Tema 1: El ciclo predicción-actualización · Experto · 50 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 El **filtro de Kalman** es el observador óptimo cuando el ruido es gaussiano. Alterna dos fases en cada muestra:
 - **Predicción:** propaga el estado y su incertidumbre (covarianza \(P\)) con el modelo, usando la covarianza del ruido de proceso \(Q_k\).
@@ -56,6 +58,8 @@ En forma escalar, la ganancia es
 
 #### Ejemplos
 
+**Ejemplos**
+
 ```pasos
 titulo: ¿En quién confía el filtro según \(R_k\)? (con \(P = 1\))
 paso: **Sensor tan bueno como el modelo (\(R_k = 1\)).** \(K_k = 1/(1+1) = 0{,}5\): mitad y mitad.
@@ -64,7 +68,7 @@ paso: **Sensor muy preciso (\(R_k = 0{,}01\)).** \(K_k = 1/(1+0{,}01) \approx 0{
 paso: **Conclusión.** \(R_k\) grande → \(K_k\) pequeño (fía del modelo); \(R_k\) pequeño → \(K_k\) cercano a 1 (fía del sensor).
 ```
 
-#### Práctica guiada
+**Práctica guiada**
 
 Si el ruido de medición \(R_k\) es enorme comparado con \(Q_k\), ¿en quién confía más el filtro?
 
@@ -77,11 +81,29 @@ En la **predicción del modelo**: al crecer \(R_k\), \(K_k \to 0\), así que la 
 
 > **Error común:** fijar \(R_k = 0\). La ganancia queda en \(K_k = P/P = 1\) y el filtro copia el ruido del sensor; si además \(P\) llega a 0, el cálculo es \(0/0\).
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El ciclo predicción-actualización»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: LQG = LQR + Kalman · Experto · 40 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
+
+#### Ejemplos
 
 Juntar un **LQR** (control óptimo, módulo 8) con un **filtro de Kalman** (estimación óptima) da un controlador **LQG**. Por el **principio de separación estocástico**, el diseño de la ganancia de control \(K\) (con \(Q,R\)) y el de la ganancia del filtro \(K_k\) (con \(Q_k,R_k\)) se resuelven por **ecuaciones de Riccati independientes**: es el análogo óptimo del principio de separación del módulo 7.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «LQG = LQR + Kalman»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 9: Tres vueltas del filtro con lápiz
 
@@ -176,7 +198,7 @@ Con \(Q_k\) enorme el filtro no confía en el modelo y copia al sensor. Con \(Q_
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 2 · Aplicación)
+**Ejercicio 1 (Nivel 2 · Aplicación)**
 Con \(P=2\) y \(R_k=2\), halla \(K_k\) e interpreta.
 
 <details>
@@ -196,4 +218,6 @@ unidad:
 tolerancia: 0
 pista: Con medición ruidosa conviene confiar más en la predicción del modelo.
 solucion: La ganancia baja (1).
+paso: La ganancia baja (1).
+paso: Resultado comprobado: 1.
 ```

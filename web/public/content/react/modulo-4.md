@@ -366,7 +366,7 @@ tras cambiar de lento a rapido: rapido
 
 **Si no ves eso:** la línea de `AbortController` en la prueba es por jsdom; en el navegador no hace falta.
 
-### Tema 4: useRef · Integración · 35 min
+### Tema 4: useRef · Experto · 35 min
 
 #### Explicación
 

@@ -31,7 +31,7 @@ Este curso usa **Java con Spring**. El código va en IntelliJ IDEA o VS Code, en
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -114,7 +114,7 @@ Los pedidos viven en el puerto 8081 y los conductores en el 8082: son dos progra
 
 **Si no ves eso:** si `./gradlew` dice `Permission denied`, dale permiso con `chmod +x gradlew`. Si no encuentra la carpeta `src`, no estás dentro de `reparto-api`: entra con `cd reparto-api`.
 
-### Tema 2: Monolito y microservicios · Básico · 15 min
+### Tema 2: Monolito y microservicios · Fundamentos · 15 min
 
 #### Explicación
 
@@ -290,7 +290,7 @@ Los paquetes `pedido` y `conductor` ya son módulos de negocio. La línea `priva
 
 **Si no ves eso:** si `unzip` dice que no encuentra el archivo, primero corre `./gradlew bootJar`. Si `grep` no muestra nada, revisa que copiaste las comillas simples y que estás en `reparto-api`.
 
-### Tema 3: Bounded Context (contexto delimitado) · Básico · 15 min
+### Tema 3: Bounded Context (contexto delimitado) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -368,7 +368,7 @@ Si los dos estados vivieran en la misma clase, cada cambio de un área tocaría 
 
 **Si no ves eso:** si sale `error: unnamed classes are a preview feature and are disabled by default.`, tu Java es el 21 o anterior: revisa `java -version` y usa el JDK 25. Si sale `file not found`, estás en otra carpeta: usa `ls` para ver dónde guardaste el archivo.
 
-### Tema 4: Partir reparto-api: el mapa de servicios · Intermedio · 20 min
+### Tema 4: Partir reparto-api: el mapa de servicios · Aplicación · 20 min
 
 #### Explicación
 
@@ -482,7 +482,7 @@ Gradle ve dos servicios. `notificaciones-service` y `gateway` se suman en los ca
 
 **Si no ves eso:** si `grep` no encuentra nada, revisa que estás en `reparto-api` y no en `reparto-ms`. Si te faltan `facturas` y `outbox_eventos`, no estás usando el `reparto-api.zip` del punto de partida: descárgalo otra vez.
 
-### Tema 5: El primer servicio: pedidos-service · Básico · 20 min
+### Tema 5: El primer servicio: pedidos-service · Aplicación · 20 min
 
 #### Explicación
 
@@ -709,7 +709,7 @@ Cada pedido recibe su número y queda en estado `CREADO`. Si reinicias el servic
 
 **Si no ves eso:** si dice `port 8080`, quedó el `application.properties` o el `application.yml` no se guardó en `src/main/resources`. Si el `POST` da 404, el controlador no está dentro de `co.reparto.pedidos` (Spring solo busca clases debajo del paquete de la clase principal).
 
-### Tema 6: El segundo servicio: conductores-service y el proyecto multiproyecto · Intermedio · 25 min
+### Tema 6: El segundo servicio: conductores-service y el proyecto multiproyecto · Aplicación · 25 min
 
 #### Explicación
 
@@ -986,7 +986,7 @@ Cada servicio solo responde lo suyo: `pedidos-service` no sabe de `/conductores`
 
 **Si no ves eso:** si Gradle dice `project 'conductores-service' not found in root project 'reparto-ms'`, falta el servicio en el `include(...)` del `settings.gradle.kts` de la raíz. Si `./gradlew` no existe en la raíz, no moviste el wrapper: repite el `mv` del ejemplo 1.
 
-### Tema 7: El error más común: dos servicios en el mismo puerto · Básico · 10 min
+### Tema 7: El error más común: dos servicios en el mismo puerto · Aplicación · 10 min
 
 #### Explicación
 

@@ -21,7 +21,9 @@ Multiplicar números grandes es difícil; sumar es fácil. Por eso se inventaron
 
 ### Tema 1: Definición F(s) = ∫₀^∞ f(t)e^{-st} dt y pares deducidos · Aplicación · 45 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 ¿Por qué la Transformada de Laplace convierte ecuaciones diferenciales en simple álgebra polinómica?
 
 La **Transformada unilateral de Laplace** convierte funciones del tiempo \(f(t)\) (\(t \ge 0\)) en funciones de la variable compleja \(s = \sigma + j\omega\):
@@ -46,12 +48,21 @@ Usando las integrales impropias que demostramos en [Cálculo, capítulo 5](/curs
 
 ![Polos en el plano s](/content/figures/senales/s07-plano-s.svg)
 
-#### Procedimiento y ejemplo resuelto paso a paso (Definición F(s) = ∫₀^∞ f(t)e^{-st} dt y pares deducidos)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Definición F(s) = ∫₀^∞ f(t)e^{-st} dt y pares deducidos)**
 
 **Ejemplo.** Deduce \(\mathcal{L}\{e^{-at}u(t)\}\) desde la definición:
 - \(F(s)=\int_0^\infty e^{-at}e^{-st}\,dt = \int_0^\infty e^{-(s+a)t}\,dt = \left[\dfrac{-e^{-(s+a)t}}{s+a}\right]_0^\infty\).
 - Para \(\operatorname{Re}(s)>-a\): \(F(s)=\mathbf{\dfrac{1}{s+a}}\).
 - Igual se obtiene \(\mathcal{L}\{t\}=1/s^2\) y \(\mathcal{L}\{\cos\omega t\}=s/(s^2+\omega^2)\).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Definición F(s) = ∫₀^∞ f(t)e^{-st} dt y pares deducidos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 5: Transformar desde cero y armar señales compuestas
 
@@ -125,9 +136,11 @@ Fíjate en lo que es \(F(s)\): para cada valor de \(s\) hay **un número**, el �
 
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
+#### Explicación
+
 > **Guía de lectura en Laplace bilateral/unilateral:** (1) Factoriza el denominador para ubicar todos los polos; (2) Si existen polos repetidos \((s-p)^k\), incluye **todas** las potencias desde \(1\) hasta \(k\); (3) Verifica la Región de Convergencia (ROC): un sistema causal y estable exige que todos los polos estén estrictamente en \(\operatorname{Re}\{s\} < 0\).
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Linealidad de Laplace](/content/figures/senales/senales-sistemas-m5-fig2-704.svg)
 
@@ -140,7 +153,7 @@ Calcula \(\mathcal{L}\{3 + 5e^{-4t} - 2\cos(3t)\}\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Transformada de seno y rampa](/content/figures/senales/senales-sistemas-m5-fig3-704.svg)
 
@@ -153,7 +166,7 @@ Calcula \(\mathcal{L}\{4t + 6\operatorname{sen}(5t)\}\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Deducción directa desde la integral](/content/figures/senales/senales-sistemas-m5-fig4-704.svg)
 
@@ -166,7 +179,7 @@ Calcula directamente con la integral impropia \(\mathcal{L}\{e^{2t}\}\) y especi
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Transformada de pulso rectangular](/content/figures/senales/senales-sistemas-m5-fig5-704.svg)
 
@@ -179,7 +192,7 @@ Calcula \(\mathcal{L}\{u(t) - u(t - 2)\}\) integrando de \(0\) a \(2\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Examen)
+**Ejercicio 5 (Nivel 3 · Examen)**
 
 ![Seno hiperbólico por definición](/content/figures/senales/senales-sistemas-m5-fig6-704.svg)
 
@@ -192,7 +205,7 @@ Deduce \(\mathcal{L}\{\operatorname{senh}(at)\}\) usando \(\operatorname{senh}(a
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice la región de convergencia de \(\mathcal{L}\{e^{2t}u(t)\}\).
 
 <details>
@@ -202,7 +215,7 @@ Predice la región de convergencia de \(\mathcal{L}\{e^{2t}u(t)\}\).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno escribió \(\mathcal{L}\{\cos\omega t\} = \frac{\omega}{s^2+\omega^2}\). ¿Dónde está el error?
 
@@ -211,7 +224,16 @@ Un alumno escribió \(\mathcal{L}\{\cos\omega t\} = \frac{\omega}{s^2+\omega^2}\
 
 Esa es la del seno. La del coseno es \(\frac{s}{s^2+\omega^2}\). Para no dudar usa el valor inicial, \(\lim_{s\to\infty}sX(s)\): con \(s\) arriba da \(1 = \cos 0\); con \(\omega\) arriba da \(0 = \operatorname{sen} 0\).
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(1 \leftrightarrow \frac{1}{s}\), \(e^{-at} \leftrightarrow \frac{1}{s+a}\), \(t \leftrightarrow \frac{1}{s^2}\), \(\cos\omega t \leftrightarrow \frac{s}{s^2+\omega^2}\), \(\operatorname{sen}\omega t \leftrightarrow \frac{\omega}{s^2+\omega^2}\).
@@ -229,6 +251,8 @@ unidad:
 tolerancia: 0
 pista: El polo anula el denominador \(s+2=0\).
 solucion: \(s=-2\).
+paso: \(s=-2\).
+paso: Resultado comprobado: -2.
 ```
 
 ```practica
@@ -239,4 +263,6 @@ unidad:
 tolerancia: 0
 pista: \(s=0\) anula el denominador.
 solucion: Polo en \(s=0\).
+paso: Polo en \(s=0\).
+paso: Resultado comprobado: 0.
 ```

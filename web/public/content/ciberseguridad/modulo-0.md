@@ -9,7 +9,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Instalación en Windows, macOS y Linux y carpeta del curso · Básico · 45 min
+### Tema 1: Instalación en Windows, macOS y Linux y carpeta del curso · Fundamentos · 45 min
 
 #### Explicación
 
@@ -139,7 +139,7 @@ Con `--rm` el contenedor se borra al terminar. El archivo creado en uno no exist
 
 **Si no ves eso:** si aparece `permission denied` con Docker en Linux, no has vuelto a iniciar sesión tras `usermod`. Si un programa sale como `FALTA` recién instalado, abre una terminal nueva.
 
-### Tema 2: Bytes, permisos y procesos · Básico · 45 min
+### Tema 2: Bytes, permisos y procesos · Fundamentos · 45 min
 
 #### Explicación
 
@@ -247,7 +247,7 @@ web      sleep 30
 
 **Si no ves eso:** si el contenedor no encuentra el guion, no estás parado en la carpeta del curso: compruébalo con `pwd`.
 
-### Tema 3: Reglas legales y un laboratorio que no puede salir · Básico · 40 min
+### Tema 3: Reglas legales y un laboratorio que no puede salir · Fundamentos · 40 min
 
 #### Explicación
 

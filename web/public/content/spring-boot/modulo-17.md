@@ -14,7 +14,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min
+### Tema 1: Dónde estamos: un proyecto nuevo · Fundamentos · 10 min
 
 #### Explicación
 
@@ -111,7 +111,7 @@ compila bien
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip` o abre el zip con tu explorador. `curl` baja un archivo vacío o con un error → revisa que tengas internet y que escribiste `bootVersion=4.2.0` sin espacios. Gradle se queja de la versión de Java → ejecuta `java -version`; debe decir 25, y si no, apunta `JAVA_HOME` al JDK 25.
 
-### Tema 2: `SseEmitter` y la lista de quién está mirando · Intermedio · 25 min
+### Tema 2: `SseEmitter` y la lista de quién está mirando · Aplicación · 25 min
 
 #### Explicación
 
@@ -214,7 +214,7 @@ compila bien
 
 **Si no ves eso:** `package org.springframework.web.servlet.mvc.method.annotation does not exist` → el proyecto no tiene la dependencia `web`; vuelve a generarlo con `dependencies=web` (tema 1). El archivo está en otra carpeta → debe quedar en `src/main/java/co/reparto/api/`, junto a `RepartoApiApplication.java`.
 
-### Tema 3: Exponer el stream y publicar cambios de estado · Intermedio · 20 min
+### Tema 3: Exponer el stream y publicar cambios de estado · Aplicación · 20 min
 
 #### Explicación
 
@@ -330,7 +330,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -H 'Accept: application/json' localhost
 
 **Si no ves eso:** `Port 8080 was already in use` → otra aplicación usa el puerto; ciérrala o agrega `server.port=8081` a `application.properties` y cambia el puerto en los `curl`. `404` en las rutas → el controlador no está en el paquete `co.reparto.api` (Spring solo lee de ahí hacia abajo). `415 Unsupported Media Type` en el `POST` → falta `-H 'content-type: application/json'`.
 
-### Tema 4: Prueba en caliente: dos terminales y `curl -N` · Intermedio · 25 min
+### Tema 4: Prueba en caliente: dos terminales y `curl -N` · Aplicación · 25 min
 
 #### Explicación
 
@@ -402,7 +402,7 @@ grep -c '^event:estado' pedido2.txt
 
 **Si no ves eso:** el evento no aparece → revisa que el número de pedido es el mismo en la escucha y en el `POST`. `suscriptores` dice `0` con la terminal abierta → la terminal de escucha se cortó (¿proxy o `--max-time`?); ábrela de nuevo.
 
-### Tema 5: Una página en el navegador con `EventSource` · Intermedio · 25 min
+### Tema 5: Una página en el navegador con `EventSource` · Aplicación · 25 min
 
 #### Explicación
 
@@ -480,7 +480,7 @@ recursos listos
 
 **Si no ves eso:** la página dice `Conectando…` y nunca cambia → el servidor no está corriendo o la URL del `EventSource` no coincide con la del controlador. `404` en `seguimiento.html` → el archivo debe estar en `src/main/resources/static/`; si lo pusiste con la app corriendo, ejecuta `./gradlew processResources` (como en el Ejemplo 2) o reinicia.
 
-### Tema 6: El error más común: conexiones fantasma y apagado colgado · Avanzado · 35 min
+### Tema 6: El error más común: conexiones fantasma y apagado colgado · Integración · 35 min
 
 #### Explicación
 

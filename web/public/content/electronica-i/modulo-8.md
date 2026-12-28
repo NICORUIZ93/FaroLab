@@ -26,7 +26,9 @@ El transistor ya está a medio abrir (módulo 7). Ahora le agregas una señal **
 
 ### Tema 1: Modelo de pequeña señal r_π y g_m deducidos · Integración · 35 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 El BJT es exponencial en DC, pero queremos amplificar una señal pequeña de audio sin distorsión. ¿Cómo linealizamos el BJT alrededor del punto Q?
 
 En DC la corriente de colector depende exponencialmente de \(v_{BE}\): \(i_C = I_S e^{v_{BE}/V_T}\). Si superponemos una señal alterna muy pequeña \(v_{be}\) alrededor de \(Q\), la **transconductancia** \(g_m\) es la pendiente de la recta tangente (linealización):
@@ -37,9 +39,20 @@ g_m = \left.\frac{\partial i_C}{\partial v_{BE}}\right|_Q = \frac{I_{CQ}}{V_T} \
 
 En emisor común (con \(R_E\) puenteada por un capacitor en AC), el voltaje de salida es \(v_o = -g_m v_{be}(R_C \parallel R_L)\), luego la ganancia de voltaje vale \(\boxed{\,A_v = -g_m (R_C \parallel R_L)\,}\).
 
+#### Ejemplos
+
 ![Amplificador BJT en pequeña señal](/content/figures/circuitos/c20-bjt-divisor.svg)
 
-### Tema 2: Amplificadores de potencia: clases A, B y AB · Avanzado · 45 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Modelo de pequeña señal r_π y g_m deducidos»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Amplificadores de potencia: clases A, B y AB · Integración · 45 min
+
+#### Explicación
 
 **Para qué sirve:** mover un parlante o un motor pide corriente, y la etapa de salida decide cuánta energía se va en calor.
 
@@ -51,6 +64,8 @@ En emisor común (con \(R_E\) puenteada por un capacitor en AC), el voltaje de s
 
 **Distorsión de cruce.** En clase B, con la señal cerca de cero ningún transistor conduce porque \(V_{BE}\) no llega a 0,7 V. La clase AB pone dos diodos que los dejan apenas encendidos.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Clase B con \(\pm 12\) V, 8 Ω y 10 V de pico a la salida.
 
 1. \(P_L = 10^2/(2\cdot 8) = 6{,}25\) W.
@@ -60,7 +75,9 @@ En emisor común (con \(R_E\) puenteada por un capacitor en AC), el voltaje de s
 
 > **Error común:** dimensionar el disipador para la potencia máxima de salida. El peor calor ocurre con señal intermedia.
 
-**Comprueba.** ¿Qué rendimiento da la clase B si el pico llega a 12 V?
+#### Comprueba que funciona
+
+¿Qué rendimiento da la clase B si el pico llega a 12 V?
 
 <details>
 <summary>Ver solución</summary>
@@ -141,9 +158,11 @@ Ganancia y calidad se cambian una por otra. Con \(R_E\) tienes poca ganancia, ca
 | \(A_v\) positiva | Perdiste la inversión | Más corriente de colector baja \(V_C\). |
 | La medida da la mitad | Conectaste una carga | La ganancia usa \(R_C\parallel R_L\). |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Parámetros g_m y r_π](/content/figures/circuitos/electronica-i-m8-fig2-594.svg)
 
@@ -160,7 +179,7 @@ Un BJT polarizado con \(I_{CQ} = 2.58\,\text{mA}\) y \(\beta = 100\) opera a \(V
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Ganancia de emisor común sin carga](/content/figures/circuitos/electronica-i-m8-fig3-594.svg)
 
@@ -176,7 +195,7 @@ Con \(g_m = 0.1\,\text{S}\) y \(R_C = 3.3\,\text{k}\Omega\) (emisor puenteado en
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Ganancia con carga R_L](/content/figures/circuitos/electronica-i-m8-fig4-594.svg)
 
@@ -193,7 +212,7 @@ Si al amplificador anterior se conecta \(R_L = 3.3\,\text{k}\Omega\), ¿a cuánt
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Impedancia de entrada Z_in](/content/figures/circuitos/electronica-i-m8-fig5-594.svg)
 
@@ -210,7 +229,7 @@ Con \(R_1 = 39\,\text{k}\Omega, R_2 = 8.2\,\text{k}\Omega, r_\pi = 1\,\text{k}\O
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Examen)
+**Ejercicio 5 (Nivel 3 · Examen)**
 
 ![Emisor común sin capacitor de bypass](/content/figures/circuitos/electronica-i-m8-fig6-594.svg)
 
@@ -227,7 +246,7 @@ Si \(R_E = 200\,\Omega\) no está puenteada en AC, estima la ganancia \(A_v \app
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Examen)
+**Ejercicio 6 (Nivel 3 · Examen)**
 
 ![Seguidor de emisor (colector común)](/content/figures/circuitos/electronica-i-m8-fig7-594.svg)
 
@@ -243,7 +262,7 @@ En un seguidor de emisor, ¿cuál es aproximadamente su ganancia de voltaje \(A_
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice qué ocurre con los capacitores de acoplamiento en el modelo de pequeña señal AC.
 
 <details>
@@ -253,7 +272,7 @@ Se comportan como cortocircuitos.
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno dejó la fuente \(+V_{CC}\) en el circuito de pequeña señal. ¿Dónde está el error?
 
@@ -262,7 +281,16 @@ Un alumno dejó la fuente \(+V_{CC}\) en el circuito de pequeña señal. ¿Dónd
 
 En pequeña señal solo se miran los **cambios**. La fuente es constante: su cambio es cero, o sea 0 V, y eso es tierra. Por eso \(R_C\), que físicamente va a \(V_{CC}\), aparece entre el colector y tierra.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(g_m = I_{CQ}/V_T\), \(r_\pi = \beta/g_m\), \(A_v = -g_m(R_C \parallel R_L)\).
@@ -280,6 +308,8 @@ unidad: mA/V
 tolerancia: 2%
 pista: \(g_m=I_C/V_T\).
 solucion: \(1\ \text{mA}/25\ \text{mV}=40\ \text{mA/V}\).
+paso: \(1\ \text{mA}/25\ \text{mV}=40\ \text{mA/V}\).
+paso: Resultado comprobado: 40.
 ```
 
 ```practica
@@ -292,4 +322,6 @@ opciones:
 - medir la temperatura
 pista: Pequeña señal = lineal alrededor del punto Q.
 solucion: Linealiza el transistor cerca del punto Q para estudiar la ganancia de señal.
+paso: Linealiza el transistor cerca del punto Q para estudiar la ganancia de señal.
+paso: Verifica unidades y consistencia del resultado.
 ```

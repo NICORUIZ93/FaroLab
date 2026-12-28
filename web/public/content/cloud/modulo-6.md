@@ -43,7 +43,7 @@ aws sts get-caller-identity --query Account --output text
 
 ## Aprende construyendo
 
-### Tema 1: Secrets Manager: guardar y leer un secreto · Básico · 45 min
+### Tema 1: Secrets Manager: guardar y leer un secreto · Fundamentos · 45 min
 
 #### Explicación
 
@@ -121,7 +121,7 @@ tienda/db	Acceso a la base de datos de la tienda	entorno	dev
 
 **Si no ves eso:** si `get-secret-value` dice `ResourceNotFoundException`, el nombre no coincide (revisa con `list-secrets`); si `jq` dice `parse error`, el valor guardado no era un JSON válido (revisa las comillas simples exteriores y las dobles interiores).
 
-### Tema 2: Versiones y borrado recuperable · Intermedio · 50 min
+### Tema 2: Versiones y borrado recuperable · Aplicación · 50 min
 
 #### Explicación
 
@@ -207,7 +207,7 @@ Con `--force-delete-without-recovery` desaparece al instante y no hay `restore`.
 
 **Si no ves eso:** si `restore-secret` no encuentra el secreto, quizá lo borraste con `--force-delete-without-recovery` (irrecuperable); si `put-secret-value` dice `ResourceNotFoundException`, el secreto no existe: créalo primero con `create-secret`.
 
-### Tema 3: SSM Parameter Store: configuración jerárquica · Intermedio · 50 min
+### Tema 3: SSM Parameter Store: configuración jerárquica · Aplicación · 50 min
 
 #### Explicación
 

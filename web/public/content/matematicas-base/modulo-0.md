@@ -30,7 +30,9 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**: aqu�
 
 ## Aprende construyendo
 
-### Tema 1: Números negativos y la recta real · Básico · 30 min
+### Tema 1: Números negativos y la recta real · Fundamentos · 30 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 2.1 y 2.2 (PDF 64–79). Estudia los **Ejemplos 2.2.1** (una desigualdad) y **2.2.2–2.2.6** (valor absoluto y distancia en la recta).
 
@@ -50,6 +52,8 @@ Piensa cada número como un **desplazamiento**: sumar un positivo te mueve a la 
 
 ¿Por qué restar un negativo suma? Porque «quitar una deuda de \(b\)» te deja \(b\) más rico. En la recta: el signo menos invierte el sentido; dos inversiones seguidas vuelven a apuntar a la derecha.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Calcula \(E = -4 - (-9) + (-7)\).
 
 1. Convierte cada resta en suma del opuesto: \(-4 - (-9) = -4 + 9\). Queda \(E = -4 + 9 - 7\).
@@ -64,7 +68,9 @@ E = -4 + 9 - 7 = \mathbf{-2}
 
 > **Error común:** escribir \(6 - (-8) = -2\), es decir, tratar el «menos menos» como si fuera solo «menos». Antes de operar, reescribe siempre \(-(-8)\) como \(+8\).
 
-**Comprueba.** Calcula \(-18 + 25 - 12\). Antes, **predice el signo**.
+#### Comprueba que funciona
+
+Calcula \(-18 + 25 - 12\). Antes, **predice el signo**.
 
 <details>
 <summary>Ver solución</summary>
@@ -73,7 +79,9 @@ Negativos: \(-18 - 12 = -30\). Positivos: \(+25\). Como 30 > 25, el resultado es
 
 </details>
 
-### Tema 2: Ley de signos en multiplicación, división y potencias · Básico · 30 min
+### Tema 2: Ley de signos en multiplicación, división y potencias · Fundamentos · 30 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 2.1 (PDF 64–73): propiedades de la suma y el producto de reales. Estudia los **Ejemplos 2.1.5–2.1.8** (inversos, propiedades y cancelación).
 
@@ -107,9 +115,13 @@ Como \((-a)(b) = -ab\), queda \((-a)(-b) - ab = 0\), y entonces \((-a)(-b) = ab\
 (-3)^2 = (-3)(-3) = 9, \qquad -3^2 = -(3\cdot 3) = -9, \qquad (-2)^3 = -8
 \]
 
+#### Ejemplos
+
 > **Error común:** escribir \(-3^2 = 9\). En una calculadora, escribe siempre `(-3)^2` con paréntesis si quieres elevar el negativo.
 
-**Comprueba.** Calcula \((-2)^4\) y \(-2^4\).
+#### Comprueba que funciona
+
+Calcula \((-2)^4\) y \(-2^4\).
 
 <details>
 <summary>Ver solución</summary>
@@ -118,7 +130,9 @@ Como \((-a)(b) = -ab\), queda \((-a)(-b) - ab = 0\), y entonces \((-a)(-b) = ab\
 
 </details>
 
-### Tema 3: Fracciones: equivalencia, suma y resta · Básico · 40 min
+### Tema 3: Fracciones: equivalencia, suma y resta · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 2.1 (PDF 70–72) para fracciones numéricas y 2.8 (PDF 114–118) para las mismas reglas con letras. Estudia los **Ejemplos 2.1.9–2.1.11** y **2.8.3** (mínimo común denominador).
 
@@ -143,6 +157,8 @@ Como \((-a)(b) = -ab\), queda \((-a)(-b) - ab = 0\), y entonces \((-a)(-b) = ab\
 3. Suma o resta los numeradores; el denominador se mantiene.
 4. Simplifica al final.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(\dfrac{5}{12} - \dfrac{3}{8}\).
 
 1. Múltiplos de 12: 12, **24**, 36… El 24 también es múltiplo de 8. MCM = 24.
@@ -157,7 +173,9 @@ Como \((-a)(b) = -ab\), queda \((-a)(-b) - ab = 0\), y entonces \((-a)(-b) = ab\
 
 > **Error común:** sumar numeradores con numeradores y denominadores con denominadores (\(\frac{1}{2} + \frac{1}{3} = \frac{2}{5}\)). Comprobación rápida: \(\frac{2}{5} = 0{,}4\), que es **menor** que \(\frac{1}{2}\) solo; una suma de positivos no puede ser menor que uno de sus sumandos.
 
-**Comprueba.** \(\dfrac{3}{4} - \dfrac{5}{6}\).
+#### Comprueba que funciona
+
+\(\dfrac{3}{4} - \dfrac{5}{6}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -166,7 +184,9 @@ MCM(4, 6) = 12. \(\dfrac{9}{12} - \dfrac{10}{12} = \mathbf{-\dfrac{1}{12}}\). El
 
 </details>
 
-### Tema 4: Producto, división y fracciones compuestas · Básico · 40 min
+### Tema 4: Producto, división y fracciones compuestas · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 2.8 (PDF 118–121): fracciones compuestas. Estudia los **Ejemplos 2.8.7–2.8.11**.
 
@@ -192,9 +212,13 @@ MCM(4, 6) = 12. \(\dfrac{9}{12} - \dfrac{10}{12} = \mathbf{-\dfrac{1}{12}}\). El
 \frac{1 + \frac{1}{2}}{1 - \frac{1}{3}} = \frac{\frac{3}{2}}{\frac{2}{3}} = \frac{3}{2}\cdot\frac{3}{2} = \mathbf{\frac{9}{4}}
 \]
 
+#### Ejemplos
+
 > **Error común:** «cancelar» sumandos: en \(\frac{2 + 3}{2}\) **no** puedes tachar los 2 (da 3, pero el valor real es 2,5). Solo se cancelan **factores** (cosas que multiplican a todo el numerador y a todo el denominador).
 
-**Comprueba.** \(\dfrac{\frac{1}{2} + \frac{1}{3}}{\frac{1}{2} - \frac{1}{3}}\).
+#### Comprueba que funciona
+
+\(\dfrac{\frac{1}{2} + \frac{1}{3}}{\frac{1}{2} - \frac{1}{3}}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -203,7 +227,9 @@ Numerador: \(\frac{3}{6} + \frac{2}{6} = \frac{5}{6}\). Denominador: \(\frac{3}{
 
 </details>
 
-### Tema 5: Porcentajes y regla de tres · Básico · 40 min
+### Tema 5: Porcentajes y regla de tres · Fundamentos · 40 min
+
+#### Explicación
 
 **Para qué sirve:** la tolerancia de una resistencia, la eficiencia de una fuente y la lectura de un sensor de 4 a 20 mA se calculan con porcentajes y proporciones.
 
@@ -230,9 +256,13 @@ Numerador: \(\frac{3}{6} + \frac{2}{6} = \frac{5}{6}\). Denominador: \(\frac{3}{
 
 **Ejemplo resuelto 3 (inversa).** Tres bombas llenan un tanque en 40 minutos. Cinco bombas iguales tardan \(x = \dfrac{3\cdot 40}{5} = 24\) minutos.
 
+#### Ejemplos
+
 > **Error común:** tomar 12 mA como \(12/20 = 60\%\). Antes de sacar el porcentaje hay que restar el cero de la escala.
 
-**Comprueba.** Una fuente toma 50 W y entrega 42 W. ¿Cuál es su eficiencia?
+#### Comprueba que funciona
+
+Una fuente toma 50 W y entrega 42 W. ¿Cuál es su eficiencia?
 
 <details>
 <summary>Ver solución</summary>
@@ -349,7 +379,7 @@ V_{\text{salida}} = 12 \cdot \frac{2}{4 + 2} = 12 \cdot \frac{2}{6} = 12\cdot\fr
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Calcula \(-7 + 12 - 9\).
 
 <details>
@@ -362,7 +392,7 @@ Calcula \(-7 + 12 - 9\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Calcula \(6 - (-8) - 15 + (-3)\).
 
 <details>
@@ -374,7 +404,7 @@ Calcula \(6 - (-8) - 15 + (-3)\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Un elemento tiene tensión \(V = -5\ \text{V}\) y corriente \(I = -2\ \text{A}\). Otro tiene \(V = 4\ \text{V}\) e \(I = -3\ \text{A}\). Calcula \(P = V\cdot I\) en cada uno y di cuál consume energía (\(P > 0\)) y cuál la entrega (\(P < 0\)).
 
 <details>
@@ -385,7 +415,7 @@ Un elemento tiene tensión \(V = -5\ \text{V}\) y corriente \(I = -2\ \text{A}\)
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Calcula \(\dfrac{5}{6} \div \dfrac{10}{9}\).
 
 <details>
@@ -397,7 +427,7 @@ Calcula \(\dfrac{5}{6} \div \dfrac{10}{9}\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Simplifica \(\dfrac{\frac{1}{a} + \frac{1}{b}}{\frac{1}{a} - \frac{1}{b}}\) y compruébalo con \(a = 2\), \(b = 3\).
 
 <details>
@@ -410,7 +440,7 @@ Simplifica \(\dfrac{\frac{1}{a} + \frac{1}{b}}{\frac{1}{a} - \frac{1}{b}}\) y co
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: un compañero escribió \(-2^2 + (-3)^2 = 4 + 9 = 13\).
 
 <details>
@@ -442,6 +472,8 @@ unidad:
 tolerancia: 0
 pista: Negativo por negativo da positivo.
 solucion: \((-3)(-4)=+12\).
+paso: \((-3)(-4)=+12\).
+paso: Resultado comprobado: 12.
 ```
 
 ```practica
@@ -452,6 +484,8 @@ unidad:
 tolerancia: 1%
 pista: Común denominador 6: \(3/6+2/6\).
 solucion: \(=5/6=0{,}833\).
+paso: \(=5/6=0{,}833\).
+paso: Resultado comprobado: 0.833.
 ```
 
 ```practica
@@ -462,4 +496,6 @@ unidad:
 tolerancia: 0
 pista: Exponente impar conserva el signo.
 solucion: \((-2)(-2)(-2)=-8\).
+paso: \((-2)(-2)(-2)=-8\).
+paso: Resultado comprobado: -8.
 ```

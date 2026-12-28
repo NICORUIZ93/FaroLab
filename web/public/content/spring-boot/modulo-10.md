@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -92,7 +92,7 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 **Si no ves eso:** si la respuesta llega enseguida, no reiniciaste la aplicación después de guardar. Si no sale ningún `SMS desde`, el listener no tiene `@TransactionalEventListener` o el pedido no se creó (mira el código HTTP de la respuesta).
 
-### Tema 2: @Async y @EnableAsync · Básico · 15 min
+### Tema 2: @Async y @EnableAsync · Fundamentos · 15 min
 
 #### Explicación
 
@@ -218,7 +218,7 @@ Cada SMS va en su propio hilo (`task-1` y `task-2`) y los dos esperan a la vez: 
 
 **Si no ves eso:** si sigue tardando 2 segundos y el hilo es `nio-8080-exec-…`, falta `@EnableAsync` en `RepartoApiApplication` o el `import` de `Async` no es `org.springframework.scheduling.annotation.Async`.
 
-### Tema 3: Hilos virtuales (spring.threads.virtual.enabled) · Intermedio · 15 min
+### Tema 3: Hilos virtuales (spring.threads.virtual.enabled) · Aplicación · 15 min
 
 #### Explicación
 
@@ -355,7 +355,7 @@ Ahora el SMS corre en un `VirtualThread[#…,task-1]`, montado sobre un hilo del
 
 **Si no ves eso:** si sigue diciendo `Thread[#…`, el bloque `threads` quedó fuera de `spring:` en `application.yml` (revisa la sangría) o no reiniciaste.
 
-### Tema 4: CompletableFuture · Intermedio · 20 min
+### Tema 4: CompletableFuture · Aplicación · 20 min
 
 #### Explicación
 
@@ -559,7 +559,7 @@ Un poco más de 1 segundo para los tres: las consultas salieron juntas, cada una
 
 **Si no ves eso:** si el paso 2 sigue tardando 3 segundos, la caché no estaba vacía (falta el `DELETE`) o `ZonaAsync` no tiene `@Async`. Si responde muy rápido sin peticiones al servicio, las zonas salieron de Redis: vacía la caché antes de medir.
 
-### Tema 5: Propagar el MDC entre hilos · Avanzado · 20 min
+### Tema 5: Propagar el MDC entre hilos · Integración · 20 min
 
 #### Explicación
 
@@ -748,7 +748,7 @@ Ahora las tres líneas tienen el mismo código, aunque las del SMS corren en otr
 
 **Si no ves eso:** si ninguna línea muestra corchetes con el código, el patrón no está bajo `logging.pattern.level` o le faltan las comillas. Si el SMS sigue en `sin-solicitud`, el método de `AsyncConfig` no tiene `@Bean`.
 
-### Tema 6: El error más común: @Async en el mismo bean · Intermedio · 15 min
+### Tema 6: El error más común: @Async en el mismo bean · Integración · 15 min
 
 #### Explicación
 

@@ -11,7 +11,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Auditoría de sudo y binarios que escalan · Avanzado · 45 min
+### Tema 1: Auditoría de sudo y binarios que escalan · Integración · 45 min
 
 #### Explicación
 
@@ -147,7 +147,7 @@ Sin reglas `NOPASSWD`, el auditor reporta `riesgos de escalada: 0`. Toda regla q
 
 **Si no ves eso:** si no se marca `deploy`, revisa que la comparación es `permiso == "ALL"`. Si falta algún binario, confirma que está en el conjunto `ESCALABLES`.
 
-### Tema 2: SUID, permisos de archivo y cron de root · Avanzado · 50 min
+### Tema 2: SUID, permisos de archivo y cron de root · Integración · 50 min
 
 #### Explicación
 
@@ -288,7 +288,7 @@ Al quitar el bit SUID, cerrar los permisos del `.env` y dejar el script solo par
 
 **Si no ves eso:** si el SUID no se detecta, confirma que `chmod 4755` se aplicó (el `4` al inicio pone el bit). Si el cron no se marca, revisa que el script existe y tiene permisos `0777` antes del Ejemplo 3.
 
-### Tema 3: Enumeración ordenada y el informe de hallazgos · Avanzado · 35 min
+### Tema 3: Enumeración ordenada y el informe de hallazgos · Integración · 35 min
 
 #### Explicación
 

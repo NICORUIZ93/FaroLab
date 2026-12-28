@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: ConfigMaps como variables de entorno · Básico · 40 min
+### Tema 1: ConfigMaps como variables de entorno · Fundamentos · 40 min
 
 #### Explicación
 
@@ -132,7 +132,7 @@ El Pod en marcha conserva el valor con el que arrancó; uno nuevo lee el actual.
 
 ---
 
-### Tema 2: ConfigMaps como archivos y cambios en caliente · Intermedio · 45 min
+### Tema 2: ConfigMaps como archivos y cambios en caliente · Aplicación · 45 min
 
 #### Explicación
 
@@ -264,7 +264,7 @@ En producción, lo habitual es que un Deployment se reinicie de forma gradual cu
 
 ---
 
-### Tema 3: Secrets: datos sensibles y sus límites reales · Intermedio · 45 min
+### Tema 3: Secrets: datos sensibles y sus límites reales · Aplicación · 45 min
 
 #### Explicación
 

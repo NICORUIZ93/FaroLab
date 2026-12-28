@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -66,7 +66,7 @@ Doce pruebas de cuatro tipos. Las que necesitan base de datos usan un PostgreSQL
 
 **Si no ves eso:** `/conductores` responde `500` → quedó la versión rota del capítulo 4, tema 8; usa el `ConductorService` del arreglo. `./gradlew test` no muestra los nombres de las pruebas → falta el bloque `testLogging` del capítulo 1, tema 8.
 
-### Tema 2: JUnit 6 y AssertJ · Básico · 20 min
+### Tema 2: JUnit 6 y AssertJ · Fundamentos · 20 min
 
 #### Explicación
 
@@ -165,7 +165,7 @@ AssertJ dice qué esperaba (`ENTREGADO`), qué encontró (`ASIGNADO`) y en qué 
 
 **Si no ves eso:** dice que no encontró pruebas para `*PedidoTest` → guardaste el archivo en `src/main/java` y no en `src/test/java`, o el nombre de la clase no coincide con el del archivo. No compila `assertThat` → falta el `import static org.assertj.core.api.Assertions.assertThat`.
 
-### Tema 3: Testcontainers con @ServiceConnection · Intermedio · 25 min
+### Tema 3: Testcontainers con @ServiceConnection · Aplicación · 25 min
 
 #### Explicación
 
@@ -323,7 +323,7 @@ BUILD SUCCESSFUL in 25s
 
 **Si no ves eso:** sigue fallando con un error de que no encuentra Docker → Docker Desktop está cerrado; ábrelo y repite. Sigue el `driver class` → falta el `@Import` en la prueba o `@ServiceConnection` en el método que crea el contenedor. La primera vez tarda: Docker está descargando la imagen.
 
-### Tema 4: @SpringBootTest · Intermedio · 20 min
+### Tema 4: @SpringBootTest · Aplicación · 20 min
 
 #### Explicación
 
@@ -416,7 +416,7 @@ Las tres pruebas usaron el mismo contexto de Spring y el mismo contenedor: Sprin
 
 **Si no ves eso:** falla con `Failed to determine a suitable driver class` → a esta clase le falta `@Import(TestcontainersConfiguration.class)`. Una prueba falla porque espera el pedido número 1 → la base se comparte entre pruebas; busca el pedido por el `id` que devolvió `crear`, como en el ejemplo.
 
-### Tema 5: @WebMvcTest con MockMvcTester · Intermedio · 25 min
+### Tema 5: @WebMvcTest con MockMvcTester · Aplicación · 25 min
 
 #### Explicación
 
@@ -501,7 +501,7 @@ Las dos pruebas pasan sin base de datos ni Docker. El `400` y el mensaje «el cl
 
 **Si no ves eso:** falla con `NoSuchBeanDefinitionException` por `PedidoService` → falta el campo con `@MockitoBean`. `devuelveUnPedidoComoJson` falla con un `404` → olvidaste el `given(...)` que le dice al mock qué pedido devolver.
 
-### Tema 6: @MockitoBean · Intermedio · 20 min
+### Tema 6: @MockitoBean · Aplicación · 20 min
 
 #### Explicación
 
@@ -618,7 +618,7 @@ La prueba del `404` demuestra que `ManejadorDeErrores` convierte la excepción e
 
 **Si no ves eso:** `unPedidoValidoLlegaAlServicio` falla en `should()` → el JSON de la prueba no coincide con el `CrearPedidoRequest` esperado (un espacio o una letra distinta en el cliente); cópialo igual. No compila `any()` → falta `import static org.mockito.ArgumentMatchers.any`.
 
-### Tema 7: @DataJpaTest · Intermedio · 20 min
+### Tema 7: @DataJpaTest · Aplicación · 20 min
 
 #### Explicación
 
@@ -689,7 +689,7 @@ La prueba usó el PostgreSQL de Testcontainers, no una base en memoria: en el re
 
 **Si no ves eso:** falla diciendo que no puede reemplazar el `DataSource` por una base en memoria → falta `@Import(TestcontainersConfiguration.class)`. La suma no coincide → la prueba cuenta pedidos que no guardó; filtra solo los que crea ella, como el ejemplo.
 
-### Tema 8: El error más común: el contexto de pruebas no arranca · Intermedio · 15 min
+### Tema 8: El error más común: el contexto de pruebas no arranca · Aplicación · 15 min
 
 #### Explicación
 

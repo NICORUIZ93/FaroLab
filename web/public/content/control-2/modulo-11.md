@@ -32,7 +32,9 @@ Hasta aquí probaste cada pieza por separado. En un equipo real corren todas a l
 
 ### Tema 1: El ciclo completo de validación · Experto · 60 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 Integrar todo el ciclo cierra la brecha entre la teoría moderna y el firmware real. El proyecto encadena lo visto:
 1. **Discretizar** la planta con ZOH: \(\Phi = e^{AT_s}\), \(\Gamma = B_d\) (módulos 4–5).
@@ -47,7 +49,7 @@ Integrar todo el ciclo cierra la brecha entre la teoría moderna y el firmware r
 - El error de estimación \(\mathbf{x}[k] - \hat{\mathbf{x}}[k]\) converge y queda acotado ante ruido.
 - Hay anti-windup si el actuador llega a saturarse (módulo 3).
 
-#### Ejemplo de simulación
+**Ejemplo de simulación**
 
 ```python
 import numpy as np
@@ -72,7 +74,7 @@ for k in range(60):
 print("estado final:", x.ravel(), "| u final:", round(u, 3))
 ```
 
-#### Práctica guiada
+**Práctica guiada**
 
 ¿Por qué siempre pruebas con ruido de sensor y perturbación de carga en la simulación final?
 
@@ -83,7 +85,16 @@ Para comprobar que las ganancias del observador y del controlador no saturan el 
 
 </details>
 
+#### Ejemplos
+
 > **Error común:** validar solo con condiciones iniciales ideales, sin ruido ni límites del actuador. El diseño parece perfecto en simulación y falla al implementarlo.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El ciclo completo de validación»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 11: El programa completo del motor
 
@@ -218,7 +229,7 @@ Cambia una cosa cada vez y mira qué prueba falla:
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 3 · Integración)
+**Ejercicio 1 (Nivel 3 · Integración)**
 Enumera las cuatro comprobaciones mínimas antes de dar por válido un diseño LQR + observador.
 
 <details>
@@ -238,4 +249,6 @@ unidad:
 tolerancia: 0
 pista: Los polos mapean \(z=e^{sT}\); si \(\text{Re}(s)<0\) entonces \(|z|<1\).
 solucion: Sigue estable (1).
+paso: Sigue estable (1).
+paso: Resultado comprobado: 1.
 ```

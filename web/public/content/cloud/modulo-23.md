@@ -47,7 +47,7 @@ Las variables `export` viven solo en esa terminal. Si abres otra, repítelas.
 
 ## Aprende construyendo
 
-### Tema 1: CloudTrail: quién hizo qué · Avanzado · 35 min
+### Tema 1: CloudTrail: quién hizo qué · Integración · 35 min
 
 #### Explicación
 

@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Olores de código: método largo y clase dios · Intermedio · 15 min
+### Tema 1: Olores de código: método largo y clase dios · Aplicación · 15 min
 
 #### Explicación
 
@@ -212,7 +212,7 @@ Misma salida otra vez. Ahora un cambio en la nómina solo toca `Nomina`, y los m
 **Si no ves eso:** si en el paso 3 sale `cannot find symbol: class GestorDeReparto`, el `main` todavía crea el gestor viejo → usa las tres clases nuevas como en el ejemplo. Si sale `has private access`, desde `main` llamas a un método de ayuda `private` → llama solo a `procesar`.
 
 
-### Tema 2: Olor: código duplicado · Básico · 10 min
+### Tema 2: Olor: código duplicado · Aplicación · 10 min
 
 #### Explicación
 
@@ -343,7 +343,7 @@ Un cambio, un lugar, y los dos resultados se mueven juntos.
 **Si no ves eso:** si en el paso 2 siguen distintos, uno de los dos métodos todavía tiene su propia cuenta → los dos deben llamar a `calcularTarifa(kilos)`. Si en el paso 3 sigue en 8900, cambiaste un número suelto y no la constante `PRECIO_POR_KILO`.
 
 
-### Tema 3: Olor: obsesión por los primitivos · Intermedio · 15 min
+### Tema 3: Olor: obsesión por los primitivos · Aplicación · 15 min
 
 #### Explicación
 
@@ -480,7 +480,7 @@ El envío se registra bien, y `new Kilos(0)` se rechaza: la regla vive en el tip
 **Si no ves eso:** si el paso 2 compila, los parámetros de `registrarEnvio` siguen siendo `long` → deben ser `Kilos kilos, Dinero valorDeclarado`. Si en el paso 3 no sale la excepción, al record `Kilos` le falta el constructor compacto que revisa el valor.
 
 
-### Tema 4: Olor: condicionales repetidos · Intermedio · 10 min
+### Tema 4: Olor: condicionales repetidos · Aplicación · 10 min
 
 #### Explicación
 
@@ -583,7 +583,7 @@ Compiló sin problema y falló en ejecución, en `textoDeGuia`. Con diez método
 **Si no ves eso:** si en el paso 2 no aparece la excepción, agregaste `NOCTURNO` también en `textoDeGuia` → el ejemplo lo deja fuera a propósito. Si la excepción nombra `recargo` en vez de `textoDeGuia`, falta el caso `NOCTURNO` en el `switch` de `recargo`.
 
 
-### Tema 5: Red de seguridad: pruebas de caracterización · Intermedio · 20 min
+### Tema 5: Red de seguridad: pruebas de caracterización · Aplicación · 20 min
 
 #### Explicación
 
@@ -764,7 +764,7 @@ Siete casos en verde. El código `X` devuelve 0, aunque parezca un error: la red
 
 **Si no ves eso:** si sale `expected: 8600` pero `but was: 8600.0` y falla, escribiste `8600` y no `8600.0` → `calc` devuelve `double`. Si Gradle no encuentra `LiquidadorTest`, la prueba no está en `src/test/java/co/reparto/` o le falta `package co.reparto;`.
 
-### Tema 6: Refactorizaciones seguras: renombrar, extraer método e introducir objeto parámetro · Intermedio · 20 min
+### Tema 6: Refactorizaciones seguras: renombrar, extraer método e introducir objeto parámetro · Aplicación · 20 min
 
 #### Explicación
 
@@ -903,7 +903,7 @@ Tres refactorizaciones, la misma salida en cada una. Si una hubiera cambiado un 
 **Si no ves eso:** si la primera línea cambia en el paso 2, los recargos se están sumando dos veces o en una sola rama → copia el método `calcularTarifa` completo del ejemplo. Si en el paso 3 sale `cannot find symbol` con `kilos`, dentro del método se lee `envio.kilos()`, no `kilos`.
 
 
-### Tema 7: Reemplazar condicional por polimorfismo · Avanzado · 20 min
+### Tema 7: Reemplazar condicional por polimorfismo · Integración · 20 min
 
 #### Explicación
 
@@ -1057,7 +1057,7 @@ Agregar una modalidad fue escribir una clase y sumarla a `permits`, sin buscar `
 
 **Si no ves eso:** si el compilador dice que `Nocturno` no puede implementar una interfaz sellada, falta `Nocturno` en la lista `permits` → agrégalo. Si sale `class, interface, enum, or record expected` con `sealed`, tu Java es anterior al 17 → revisa con `java -version` que sea el 25.
 
-### Tema 8: Refactor completo de una clase heredada de Reparto · Avanzado · 30 min
+### Tema 8: Refactor completo de una clase heredada de Reparto · Integración · 30 min
 
 #### Explicación
 
@@ -1303,7 +1303,7 @@ Un commit por paso en verde. Si el paso siguiente sale mal, `git restore .` vuel
 
 **Si no ves eso:** si `git commit` dice `not a git repository`, falta ejecutar `git init` una vez en `reparto-pruebas`. Si git pide tu nombre y correo, configúralos con `git config --global user.name` y `git config --global user.email` y repite el commit. Si en el ejemplo 2 sigue el rojo, `desdeCodigo` todavía devuelve vacío en vez de lanzar la excepción.
 
-### Tema 9: Trabajar con código heredado: costuras (seams) y estrangulador · Aplicación · 40 min
+### Tema 9: Trabajar con código heredado: costuras (seams) y estrangulador · Integración · 40 min
 
 #### Explicación
 

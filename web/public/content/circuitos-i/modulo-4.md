@@ -16,7 +16,9 @@
 
 ## Aprende construyendo
 
-### Tema 1: El capacitor · Básico · 35 min
+### Tema 1: El capacitor · Fundamentos · 35 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku, sección 6.2.
 
@@ -46,6 +48,8 @@ La energía almacenada es
 
 > **Error común:** confundir faradios con microfaradios. Casi todos los capacitores reales están en µF, nF o pF; un faradio es enorme.
 
+#### Ejemplos
+
 ```practica
 id: cap-carga
 pregunta: Un capacitor de \(2\ \mu\text{F}\) tiene \(10\ \text{V}\). ¿Qué carga almacena?
@@ -54,6 +58,8 @@ unidad: µC
 tolerancia: 1%
 pista: \(q = Cv\); cuida las unidades (µF × V = µC).
 solucion: \(q = 2\ \mu\text{F} \times 10\ \text{V} = 20\ \mu\text{C}\).
+paso: \(q = 2\ \mu\text{F} \times 10\ \text{V} = 20\ \mu\text{C}\).
+paso: Resultado comprobado: 20.
 ```
 
 ```practica
@@ -64,9 +70,20 @@ unidad: µJ
 tolerancia: 1%
 pista: \(w = \tfrac{1}{2}Cv^2\).
 solucion: \(w = \tfrac{1}{2}\,(2\ \mu\text{F})(10)^2 = 100\ \mu\text{J}\).
+paso: \(w = \tfrac{1}{2}\,(2\ \mu\text{F})(10)^2 = 100\ \mu\text{J}\).
+paso: Resultado comprobado: 100.
 ```
 
-### Tema 2: El inductor · Básico · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El capacitor»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: El inductor · Fundamentos · 35 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku, sección 6.3.
 
@@ -88,6 +105,8 @@ La energía almacenada es
 
 ![Inductor: bobina de alambre que almacena energía en el campo magnético cuando circula corriente](/content/figures/circuitos/c11-inductor.svg)
 
+#### Ejemplos
+
 ```practica
 id: ind-energia
 pregunta: Un inductor de \(5\ \text{mH}\) lleva \(2\ \text{A}\). ¿Cuánta energía almacena?
@@ -96,9 +115,20 @@ unidad: mJ
 tolerancia: 1%
 pista: \(w = \tfrac{1}{2}Li^2\).
 solucion: \(w = \tfrac{1}{2}\,(5\ \text{mH})(2)^2 = 10\ \text{mJ}\).
+paso: \(w = \tfrac{1}{2}\,(5\ \text{mH})(2)^2 = 10\ \text{mJ}\).
+paso: Resultado comprobado: 10.
 ```
 
-### Tema 3: Combinaciones en serie y en paralelo · Intermedio · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El inductor»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Combinaciones en serie y en paralelo · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku, secciones 6.2 y 6.3.
 
@@ -109,6 +139,8 @@ solucion: \(w = \tfrac{1}{2}\,(5\ \text{mH})(2)^2 = 10\ \text{mJ}\).
 - **Inductores en serie** se suman: \(L_{eq} = L_1 + L_2 + \dots\)
 - **Inductores en paralelo** se combinan como resistencias en paralelo.
 
+#### Ejemplos
+
 ```practica
 id: cap-serie
 pregunta: Dos capacitores de \(6\ \mu\text{F}\) y \(3\ \mu\text{F}\) en serie. ¿Capacitancia equivalente?
@@ -117,6 +149,8 @@ unidad: µF
 tolerancia: 1%
 pista: En serie se combinan como resistencias en paralelo: producto sobre suma.
 solucion: \(C_{eq} = \dfrac{6\cdot 3}{6+3} = \dfrac{18}{9} = 2\ \mu\text{F}\).
+paso: \(C_{eq} = \dfrac{6\cdot 3}{6+3} = \dfrac{18}{9} = 2\ \mu\text{F}\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -127,6 +161,8 @@ unidad: µF
 tolerancia: 1%
 pista: En paralelo, los capacitores se suman.
 solucion: \(C_{eq} = 6 + 3 = 9\ \mu\text{F}\).
+paso: \(C_{eq} = 6 + 3 = 9\ \mu\text{F}\).
+paso: Resultado comprobado: 9.
 ```
 
 ```practica
@@ -137,7 +173,16 @@ unidad: mH
 tolerancia: 1%
 pista: En serie, los inductores se suman (como resistencias).
 solucion: \(L_{eq} = 4 + 12 = 16\ \text{mH}\).
+paso: \(L_{eq} = 4 + 12 = 16\ \text{mH}\).
+paso: Resultado comprobado: 16.
 ```
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Combinaciones en serie y en paralelo»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 4: Capacitores e inductores
 
@@ -206,4 +251,3 @@ Fíjate en la dualidad: los capacitores en serie se combinan como los inductores
 3. El capacitor es un **circuito abierto** (no pasa corriente) y el inductor, un **cable** (no cae tensión). Borra los capacitores, reemplaza las bobinas por cables y resuelve lo que queda con Ohm y Kirchhoff.
 
 </details>
-

@@ -18,7 +18,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: La idea de proponer una serie · Intermedio · 35 min
+### Tema 1: La idea de proponer una serie · Aplicación · 35 min
 
 #### Explicación
 
@@ -60,7 +60,7 @@ paso: Así que el coeficiente de \(x^0\) en \(y'\) es \(a_1\): el subíndice es 
 
 Para \(y'=y\), la serie de \(y'\) empieza en \(a_1\) y la de \(y\) empieza en \(a_0\). Igualar los términos constantes da \(a_1=a_0\): el primer eslabón de la recurrencia.
 
-### Tema 2: La relación de recurrencia · Avanzado · 45 min
+### Tema 2: La relación de recurrencia · Integración · 45 min
 
 #### Explicación
 
@@ -98,7 +98,7 @@ paso: Entonces \(a_2=a_1/2=1/2=0{,}5\).
 
 Los coeficientes \(a_n=1/n!\) son exactamente los de la serie de Taylor de \(e^x\). La solución en serie reconstruye la función que ya conocías: \(y=a_0\,e^x\).
 
-### Tema 3: Reconocer la función de la serie · Avanzado · 35 min
+### Tema 3: Reconocer la función de la serie · Integración · 35 min
 
 #### Explicación
 

@@ -41,7 +41,9 @@ Con una sola variable, \(\dot x = ax\) se resuelve con \(x(t) = e^{at}x(0)\): el
 
 ### Tema 1: Qué es la matriz de transición · Integración · 40 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 La **matriz de transición de estados** \(\Phi(t) = e^{At}\) propaga el estado en el tiempo. La solución completa del sistema \(\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}\) es
 
@@ -57,7 +59,7 @@ e^{At} = \sum_{k=0}^{\infty} \frac{(At)^k}{k!} = I + At + \frac{(At)^2}{2!} + \d
 
 **Propiedades clave:** \(\Phi(0) = I\); \(\Phi(t_1+t_2) = \Phi(t_1)\Phi(t_2)\); \(\Phi(t)^{-1} = \Phi(-t)\); y \(\dfrac{d}{dt}\Phi(t) = A\,\Phi(t)\).
 
-#### Práctica guiada
+**Práctica guiada**
 
 ¿Cuánto vale \(\Phi(0) = e^{A\cdot 0}\) para cualquier matriz \(A\)?
 
@@ -66,11 +68,22 @@ e^{At} = \sum_{k=0}^{\infty} \frac{(At)^k}{k!} = I + At + \frac{(At)^2}{2!} + \d
 
 La identidad \(I\): en la serie, todos los términos con \(t^k\) para \(k\ge 1\) se anulan en \(t=0\). Tiene sentido físico: en \(t=0\) el estado es el inicial, \(\mathbf{x}(0)=I\,\mathbf{x}(0)\).
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Qué es la matriz de transición»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Calcular e^(At) · Integración · 50 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 Dos caminos habituales:
 1. **Por Laplace:** \(e^{At} = \mathcal{L}^{-1}\big\{(sI-A)^{-1}\big\}\). Sirve para cualquier \(A\).
@@ -79,6 +92,8 @@ Dos caminos habituales:
 Si \(A\) es **diagonal**, la exponencial se aplica a cada elemento de la diagonal; si **no** lo es, no se puede ir elemento por elemento.
 
 #### Ejemplos
+
+**Ejemplos**
 
 ```pasos
 titulo: \(A\) diagonal: \(A = \begin{pmatrix}-1 & 0\\ 0 & -3\end{pmatrix}\)
@@ -94,13 +109,22 @@ paso: **Usar la serie.** \(e^{At} = I + At = \begin{pmatrix}1 & 0\\ 0 & 1\end{pm
 paso: **Resultado.** \(e^{At} = \begin{pmatrix}1 & t\\ 0 & 1\end{pmatrix}\). (No es \(e^{0}=1\) elemento a elemento: la entrada (1,2) vale \(t\).)
 ```
 
-#### Detecta el error
+**Detecta el error**
 
 Aplicar la exponencial **elemento por elemento** a una matriz no diagonal. En el doble integrador eso daría \(\begin{pmatrix}1&1\\1&1\end{pmatrix}\), que es falso: lo correcto es \(\begin{pmatrix}1&t\\0&1\end{pmatrix}\).
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Calcular e^(At)»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: La matriz de transición discreta · Integración · 30 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 Para el modelo discreto del módulo 4, la matriz de transición en un periodo es
 
@@ -108,7 +132,16 @@ Para el modelo discreto del módulo 4, la matriz de transición en un periodo es
 \boxed{\Phi = A_d = e^{A T_s}}
 \]
 
+#### Ejemplos
+
 y el estado avanza muestra a muestra con \(\mathbf{x}[k+1] = \Phi\,\mathbf{x}[k] + B_d\,\mathbf{u}[k]\). Para \(A\) diagonal, \(\Phi = \operatorname{diag}(e^{\lambda_i T_s})\): cada autovalor continuo \(\lambda_i\) se mapea a \(e^{\lambda_i T_s}\), justo el mapeo \(z = e^{sT_s}\) del módulo 1, ahora para cada modo.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La matriz de transición discreta»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 5: Una matriz de transición completa, sin saltar pasos
 
@@ -200,7 +233,7 @@ La tercera línea de la salida es la propiedad que hace útil a \(\Phi\): avanza
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 2 · Aplicación)
+**Ejercicio 1 (Nivel 2 · Aplicación)**
 Halla \(e^{At}\) para \(A = \begin{pmatrix}-2 & 0\\ 0 & -5\end{pmatrix}\) y luego \(\Phi = e^{AT_s}\) con \(T_s = 0{,}1\).
 
 <details>
@@ -211,7 +244,7 @@ Halla \(e^{At}\) para \(A = \begin{pmatrix}-2 & 0\\ 0 & -5\end{pmatrix}\) y lueg
 
 </details>
 
-#### Ejercicio 2 (Nivel 2 · Aplicación)
+**Ejercicio 2 (Nivel 2 · Aplicación)**
 Para \(A = \begin{pmatrix}0 & 1\\ 0 & 0\end{pmatrix}\), verifica que \(\Phi(t)\Phi(-t) = I\).
 
 <details>
@@ -231,6 +264,8 @@ unidad:
 tolerancia: 1%
 pista: Traza \(=\) suma de la diagonal.
 solucion: \(-2+(-5)=-7\) (y es la suma de autovalores).
+paso: \(-2+(-5)=-7\) (y es la suma de autovalores).
+paso: Resultado comprobado: -7.
 ```
 
 ```practica
@@ -241,4 +276,6 @@ unidad:
 tolerancia: 0
 pista: \(e^{A\cdot0}=I\).
 solucion: La identidad tiene \(1\) en la diagonal.
+paso: La identidad tiene \(1\) en la diagonal.
+paso: Resultado comprobado: 1.
 ```

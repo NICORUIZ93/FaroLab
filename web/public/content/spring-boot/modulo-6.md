@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -65,7 +65,7 @@ Sin credenciales, `401`. El operador se identificó, pero no tiene permiso: `403
 
 **Si no ves eso:** fallan las pruebas con base de datos → Docker está cerrado; ábrelo y repite. Si `jq` no existe como comando → instálalo como dice el «Para practicar»; lo necesitas en el tema 6.
 
-### Tema 2: SecurityFilterChain · Intermedio · 20 min
+### Tema 2: SecurityFilterChain · Aplicación · 20 min
 
 #### Explicación
 
@@ -225,7 +225,7 @@ $ curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/pedidos
 
 **Si no ves eso:** `/hola` sigue en `401` → la clase no tiene `@Configuration`, o el método `@Bean` no devuelve `http.build()`; cópialo del ejemplo y reinicia. `/pedidos` responde `200` → pusiste `anyRequest().authenticated()` antes de `/hola` o escribiste `permitAll()` en `anyRequest`.
 
-### Tema 3: Usuarios y PasswordEncoder (BCrypt) · Intermedio · 20 min
+### Tema 3: Usuarios y PasswordEncoder (BCrypt) · Aplicación · 20 min
 
 #### Explicación
 
@@ -360,7 +360,7 @@ Un hash de BCrypt empieza con `$2a$10$` (versión y costo 10), mide 60 caractere
 
 **Si no ves eso:** el operador recibe `401` con la clave correcta → creaste el usuario con la clave sin pasarla por el `PasswordEncoder`; usa `encoder.encode("operador123")` como en el ejemplo. Sigue saliendo la clave generada → el bean de usuarios no es un `UserDetailsService` o no tiene `@Bean`.
 
-### Tema 4: HTTP Basic · Básico · 15 min
+### Tema 4: HTTP Basic · Aplicación · 15 min
 
 #### Explicación
 
@@ -407,7 +407,7 @@ $ curl -s -H 'Authorization: Basic b3BlcmFkb3I6b3BlcmFkb3IxMjM=' localhost:8080/
 
 **Si no ves eso:** el Base64 termina distinto → olvidaste el `-n` de `echo` y se codificó también el salto de línea. Con la cabecera escrita a mano da `401` → copiaste el texto con un espacio o sin el `=` final.
 
-### Tema 5: CSRF · Intermedio · 15 min
+### Tema 5: CSRF · Aplicación · 15 min
 
 #### Explicación
 
@@ -518,7 +518,7 @@ Date: Wed, 09 Dec 2026 04:45:15 GMT
 
 **Si no ves eso:** sigue el `401` → no reiniciaste, o el `.csrf(...)` quedó en otro bean que no es la `SecurityFilterChain` que usas. Sale `400` → el JSON tiene un error de comillas; cópialo del ejemplo.
 
-### Tema 6: JWT con spring-boot-starter-oauth2-resource-server · Avanzado · 30 min
+### Tema 6: JWT con spring-boot-starter-oauth2-resource-server · Integración · 30 min
 
 #### Explicación
 
@@ -805,7 +805,7 @@ Los claims dicen quién es (`sub`), quién lo firmó (`iss`), cuándo vence (`ex
 
 **Si no ves eso:** `/token` falla → revisa que el secreto de `application.yml` tenga 32 caracteres o más (HS256 lo exige). El `curl` con `$TOKEN` da `401` → la variable quedó vacía porque `jq` no está instalado o el `/token` falló; ejecuta `echo $TOKEN` y revisa.
 
-### Tema 7: CORS · Intermedio · 20 min
+### Tema 7: CORS · Integración · 20 min
 
 #### Explicación
 
@@ -965,7 +965,7 @@ El origen permitido recibe `Access-Control-Allow-Origin` y los métodos aceptado
 
 **Si no ves eso:** responde `200` pero sin cabeceras `Access-Control` → el método del bean no se llama exactamente `corsConfigurationSource`. El origen permitido recibe `403` → escribiste el origen con `/` al final o con otro puerto; debe ser `http://localhost:4200`.
 
-### Tema 8: El error más común: 401 frente a 403 · Básico · 20 min
+### Tema 8: El error más común: 401 frente a 403 · Integración · 20 min
 
 #### Explicación
 

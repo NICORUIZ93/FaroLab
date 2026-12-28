@@ -15,7 +15,7 @@ Con la derivada puedes encontrar el mejor valor posible de un diseño (máximos 
 
 ## Aprende construyendo
 
-### Tema 1: Tasas relacionadas · Básico · 25 min
+### Tema 1: Tasas relacionadas · Fundamentos · 25 min
 
 > 📖 Larson 2.6 (PDF 167–172). Estudia los **Ejemplos 2.6.1–2.6.6** y el recuadro de estrategia para resolver problemas de razones relacionadas.
 
@@ -38,7 +38,7 @@ paso: Con \(x=3\) es \(y=4\); sustituye \(x'=1\): \(y'=-\frac{x\,x'}{y}=-\frac{3
 
 El signo negativo indica que el tope **baja**, como debe ser. Fíjate que sustituimos \(x=3\) solo al final: si lo hiciéramos antes de derivar, el término cambiante desaparecería y el resultado sería erróneo.
 
-### Tema 2: Máximos, mínimos y problemas de optimización · Intermedio · 40 min
+### Tema 2: Máximos, mínimos y problemas de optimización · Aplicación · 40 min
 
 > 📖 Larson 3.1 (PDF 182–186) y 3.7 (PDF 236–240). Estudia los **Ejemplos 3.1.2–3.1.4** (extremos en un intervalo cerrado) y **3.7.1–3.7.5** (optimización).
 
@@ -65,7 +65,7 @@ Como \(V_{\text{th}} \neq 0\), el numerador se anula únicamente cuando \(\boxed
 
 Para \(R_L < R_{\text{th}}\), \(dP/dR_L > 0\) (la potencia crece); para \(R_L > R_{\text{th}}\), \(dP/dR_L < 0\) (decrece): es un **máximo absoluto**. La máxima transferencia de potencia ocurre cuando la carga iguala la resistencia interna, resultado clave en Circuitos.
 
-### Tema 3: Regla de L'Hôpital · Intermedio · 25 min
+### Tema 3: Regla de L'Hôpital · Aplicación · 25 min
 
 > 📖 Larson 8.7 (PDF 587–593). Estudia los **Ejemplos 8.7.1–8.7.7**: una forma indeterminada distinta en cada uno.
 
@@ -94,7 +94,7 @@ paso: Ahora sustituye \(x=0\): \(\frac{\cos 0}{2}=\frac{1}{2}\).
 
 El límite es \(1/2\). Antes de cada paso confirmamos que el cociente era indeterminado (\(0/0\)): si lo aplicáramos a una forma ya definida, el resultado sería falso.
 
-### Tema 4: Aproximación lineal (linealización) y diferenciales · Intermedio · 25 min
+### Tema 4: Aproximación lineal (linealización) y diferenciales · Aplicación · 25 min
 
 > 📖 Larson 3.9 (PDF 253–257). Estudia los **Ejemplos 3.9.1–3.9.4** (aproximación por la recta tangente y estimación de errores).
 

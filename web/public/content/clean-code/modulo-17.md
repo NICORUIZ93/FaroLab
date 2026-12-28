@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -51,7 +51,7 @@ Dos archivos de prueba, los dos en `adapters`. Ni una regla del negocio está pr
 
 **Si no ves eso:** si `laWebSoloUsaPuertosDeEntrada` sale en `FAILED`, el controlador quedó pidiendo `PedidoService` del ejemplo 2 del tema 4 del capítulo 16 → vuelve a `ConsultarPedidoUseCase`. Si `find` no lista nada, la terminal no está en la raíz `reparto`, donde está `settings.gradle`.
 
-### Tema 2: Pruebas del dominio con JUnit puro · Básico · 15 min
+### Tema 2: Pruebas del dominio con JUnit puro · Fundamentos · 15 min
 
 #### Explicación
 
@@ -256,7 +256,7 @@ Cinco pruebas fallan y dicen qué esperaban y qué recibieron. Vuelve a `1_500` 
 
 **Si no ves eso:** si `:domain:test` no ejecuta ninguna prueba, las guardaste en `domain/src/main/java` en vez de `domain/src/test/java`. Si sale `package org.junit.jupiter.params does not exist`, a `domain/build.gradle` le falta `junit-jupiter` completo, que trae las pruebas parametrizadas.
 
-### Tema 3: El servicio con adaptadores falsos · Básico · 15 min
+### Tema 3: El servicio con adaptadores falsos · Fundamentos · 15 min
 
 #### Explicación
 
@@ -407,7 +407,7 @@ Ni Spring ni Mockito: solo `new`. `entregarAvisaAlCliente` recorre el ciclo comp
 
 **Si no ves eso:** si sale `package org.junit.jupiter.api does not exist`, a `application/build.gradle` le faltan las líneas de JUnit del capítulo 16. Si los falsos no compilan con `does not override`, al método `avisar` o `guardar` le falta `public`.
 
-### Tema 4: El adaptador web con @WebMvcTest · Intermedio · 20 min
+### Tema 4: El adaptador web con @WebMvcTest · Aplicación · 20 min
 
 #### Explicación
 
@@ -616,7 +616,7 @@ La primera prueba revisa el `201` y el JSON plano; la segunda, que una `ReglaDeN
 **Si no ves eso:** si el error del paso 1 nombra otro caso de uso, el `@MockitoBean` que falta es ese → agrega uno por cada parámetro del constructor de `PedidoController`. Si la prueba del `422` falla con `500`, `ErroresWeb` no está en el paquete `adapter.in.web` y `@WebMvcTest` no lo carga.
 
 
-### Tema 5: El adaptador de persistencia con @DataJpaTest · Intermedio · 15 min
+### Tema 5: El adaptador de persistencia con @DataJpaTest · Aplicación · 15 min
 
 #### Explicación
 
@@ -697,7 +697,7 @@ Sin `em.clear()`, `buscar` devolvería el objeto que JPA ya tenía en memoria y 
 
 **Si no ves eso:** si el compilador dice que `PedidoPersistenceAdapter` no es pública y no se puede usar, la prueba quedó en otro paquete → debe estar en `co.reparto.pedidos.adapter.out.persistence`, igual que el adaptador. Si falla en `leido.conductor()` con `null`, `aEntidad` o `aDominio` no copian el conductor en el mapeo.
 
-### Tema 6: El adaptador HTTP con MockRestServiceServer · Intermedio · 15 min
+### Tema 6: El adaptador HTTP con MockRestServiceServer · Aplicación · 15 min
 
 #### Explicación
 
@@ -788,7 +788,7 @@ La primera prueba falla si cambian la URL, el método o el JSON. La segunda mues
 
 **Si no ves eso:** si `enviaElMensajeAlServicioExterno` falla con un error de que no se esperaba la petición, la URL o el JSON de la prueba no coinciden con los de `NotificadorRestClient` → copia de la prueba el texto exacto, con `/mensajes` y las mismas tildes. Si la prueba no compila, falta el `import` de `MockRestServiceServer`.
 
-### Tema 7: Testcontainers con un PostgreSQL de verdad · Avanzado · 25 min
+### Tema 7: Testcontainers con un PostgreSQL de verdad · Integración · 25 min
 
 #### Explicación
 

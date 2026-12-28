@@ -18,7 +18,8 @@
     "test:farologistica": "ng test farologistica-portal --watch=false",
     "e2e": "playwright test",
     "sync:indices": "node scripts/sync-indices.mjs",
-    "validate:content": "node --test scripts/quality-rules.test.mjs && node scripts/validate-content.mjs"
+    "validate:content": "node --test scripts/quality-rules.test.mjs && node scripts/validate-content.mjs",
+    "audit:pedagogy": "node scripts/audit-pedagogy.mjs"
   },
   "dependencies": {
     "@angular/common": "^21.2.0",

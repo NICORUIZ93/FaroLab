@@ -26,6 +26,8 @@ En una fila de personas que caminan juntas, el grupo avanza a la velocidad del m
 
 ### Tema 1: Polos dominantes
 
+#### Explicación
+
 En la descomposición en fracciones parciales, cada polo aporta un término \(A_i e^{s_i t}\). El que decae más lento domina la respuesta.
 
 **Criterio práctico.** Un polo \(s_1\) domina sobre \(s_2\) si su parte real es al menos 5 veces menor en magnitud:
@@ -39,6 +41,8 @@ En la descomposición en fracciones parciales, cada polo aporta un término \(A_
 Entonces \(e^{\operatorname{Re}(s_2)t}\) se extingue mucho antes y el sistema se aproxima por el polo dominante.
 
 **Por qué 5 y no 2.** Con una relación de 5, el término rápido decae a \(e^{-5}=0.0067\) cuando el lento aún vale \(e^{-1}=0.368\): aporta menos del 2%. Con relación 2, todavía pesa.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** \(G(s)=\dfrac{100}{(s+10)(s^2+2s+100)}\). Los polos del segundo orden están en \(-1\pm j9.95\); el polo adicional, en \(-10\). Relación \(10/1=10\): el polo de \(-10\) es no dominante.
 
@@ -54,7 +58,7 @@ El factor 10 sale de evaluar el polo adicional en \(s=0\): \((0+10)=10\). La gan
 
 ![Polos dominantes y polo adicional en el plano \(s\)](/content/figures/control-1/polos-dominantes.svg)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ¿Se puede aproximar \(G(s)=\dfrac{20}{(s+2)(s^2+4s+20)}\) por su segundo orden?
 
@@ -66,7 +70,7 @@ El factor 10 sale de evaluar el polo adicional en \(s=0\): \((0+10)=10\). La gan
 
 </details>
 
-#### Ejercicio 2 (Nivel 2 · Aplicación)
+**Ejercicio 2 (Nivel 2 · Aplicación)**
 
 Aproxima \(G(s)=\dfrac{50}{(s+20)(s^2+2s+50)}\) y calcula \(M_p\) del modelo reducido.
 
@@ -86,11 +90,22 @@ M_p &= e^{-\pi(0.141)/\sqrt{0.98}} = e^{-0.447}=0.639=63.9\%
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Polos dominantes»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Efecto de un polo adicional
+
+#### Explicación
 
 Un polo adicional en \(-p\) agrega una exponencial rápida y **reduce** el sobrepico, porque suaviza el arranque. Su efecto es notable si \(p\) no está mucho más a la izquierda que los polos dominantes.
 
 **Regla de ingeniería.** Si \(p\ge 5|\operatorname{Re}(s_{\text{dom}})|\), el polo se ignora. Si está entre 2 y 5 veces, se nota pero se puede corregir. Si está cerca, hay que analizar el sistema completo.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** Compara el sobrepico de \(G_2=\dfrac{100}{s^2+2s+100}\) con \(G_3=\dfrac{100\cdot10}{(s+10)(s^2+2s+100)}\).
 
@@ -98,7 +113,7 @@ Para \(G_2\): \(\zeta=0.1\), \(M_p=e^{-\pi(0.1)/\sqrt{0.99}}=e^{-0.3157}=72.9\%\
 
 Para \(G_3\), el polo en \(-10\) reduce el sobrepico real a aproximadamente \(49\%\). No se calcula con la fórmula de segundo orden: se simula o se obtiene la respuesta completa.
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 ¿Qué pasa con el sobrepico si el polo adicional se mueve de \(-10\) a \(-2\)?
 
@@ -112,7 +127,16 @@ Para \(G_3\), el polo en \(-10\) reduce el sobrepico real a aproximadamente \(49
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Efecto de un polo adicional»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Efecto de un cero
+
+#### Explicación
 
 Un cero en \(-z\) agrega un término derivativo en la respuesta: adelanta y **aumenta** el sobrepico si está cerca del origen.
 
@@ -138,9 +162,11 @@ Ese cero no se puede cancelar con un polo inestable sin perder estabilidad inter
 
 ![Efecto de un cero en la respuesta al escalón](/content/figures/control-1/efecto-cero.svg)
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(G(s)=\dfrac{s+1}{1}\cdot\dfrac{100}{s^2+2s+100}\). El cero en \(-1\) está muy cerca del origen comparado con \(\omega_n=10\): el sobrepico supera ampliamente el \(72.9\%\) del segundo orden sin cero.
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 ¿Qué cero produce subrespuesta inicial: \(s+2\) o \(s-2\)?
 
@@ -154,7 +180,7 @@ Ese cero no se puede cancelar con un polo inestable sin perder estabilidad inter
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Un sistema tiene \(G(s)=\dfrac{10(s+5)}{(s+1)(s+10)}\). Identifica polos, ceros y decide si el polo de \(-10\) es dominante.
 
@@ -169,6 +195,13 @@ Polos en \(-1\) y \(-10\); cero en \(-5\). El polo dominante es \(-1\). El polo 
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 4.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Efecto de un cero»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 9: ¿Cuándo se puede borrar un polo?
 
@@ -249,6 +282,8 @@ opciones:
 - Siempre el del numerador
 pista: Domina quien decae más lento.
 solucion: El polo con parte real menos negativa decae más lento y domina la respuesta.
+paso: El polo con parte real menos negativa decae más lento y domina la respuesta.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -261,4 +296,6 @@ opciones:
 - elimina el polo dominante
 pista: Más lejos = decae mucho más rápido.
 solucion: Decae ~10 veces más rápido, así que su efecto es casi despreciable.
+paso: Decae ~10 veces más rápido, así que su efecto es casi despreciable.
+paso: Verifica unidades y consistencia del resultado.
 ```

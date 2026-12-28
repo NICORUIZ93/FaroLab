@@ -10,7 +10,7 @@ Necesitas un clúster local funcionando y `kubectl` (capítulo 0, tema 2). Traba
 
 ## Aprende construyendo
 
-### Tema 1: El Pod y su manifiesto · Básico · 40 min
+### Tema 1: El Pod y su manifiesto · Fundamentos · 40 min
 
 #### Explicación
 
@@ -119,7 +119,7 @@ No resources found in default namespace.
 
 ---
 
-### Tema 2: Ciclo de vida: fases, reinicios y `CrashLoopBackOff` · Intermedio · 45 min
+### Tema 2: Ciclo de vida: fases, reinicios y `CrashLoopBackOff` · Aplicación · 45 min
 
 #### Explicación
 
@@ -238,7 +238,7 @@ Inventario: 3 productos
 
 ---
 
-### Tema 3: Interactuar con un Pod: `exec`, `cp`, variables, comando y argumentos · Intermedio · 40 min
+### Tema 3: Interactuar con un Pod: `exec`, `cp`, variables, comando y argumentos · Aplicación · 40 min
 
 #### Explicación
 

@@ -8,7 +8,7 @@ Cada tema agrega una parte a la misma aplicación. Cada ejemplo trae el código 
 
 ## Aprende construyendo
 
-### Tema 1: Rutas con loadComponent · Avanzado · 30 min
+### Tema 1: Rutas con loadComponent · Integración · 30 min
 
 #### Explicación
 
@@ -193,7 +193,7 @@ En `/productos`, el enlace recibe la clase `activo` (la barra lo subraya). En `/
 
 **Si no ves eso:** `/xyz` muestra Inicio o nada → la ruta `'**'` no es la última de la lista; muévela al final. El build dice que no encuentra `CarritoPagina` → el nombre de la clase en `carrito-pagina.ts` debe coincidir con el `m.CarritoPagina` de la ruta.
 
-### Tema 2: Maquetación responsive con Flexbox y CSS Grid · Avanzado · 25 min
+### Tema 2: Maquetación responsive con Flexbox y CSS Grid · Integración · 25 min
 
 #### Explicación
 
@@ -287,7 +287,7 @@ Playwright midió la cuadrícula: a 1024 px de ancho, `grid-template-columns` qu
 
 **Si no ves eso:** la barra sigue sin color → `--espiga` está en `app.css` en lugar de `src/styles.css`, que es donde va `:root`. Las tarjetas salen una debajo de otra aun con la ventana ancha → `productos.css` no se guardó, o falta `styleUrl: './productos.css'` en `productos.ts`.
 
-### Tema 3: httpResource · Avanzado · 25 min
+### Tema 3: httpResource · Integración · 25 min
 
 #### Explicación
 
@@ -555,7 +555,7 @@ Eso se ve al tocar «Pan de bono» (`/productos/1`). En `/productos/9` el archiv
 
 **Si no ves eso:** sale «No se pudieron cargar los productos.» → el JSON no está en `public/api/` o tiene una coma de más; ábrelo en `localhost:4200/api/productos.json`. Los precios no salen como «$ 2.500» → falta `{ provide: LOCALE_ID, useValue: 'es-CO' }` con su `registerLocaleData(localeEsCo)`, o `'symbol-narrow'` en el pipe. El detalle queda en blanco → falta `withComponentInputBinding()`.
 
-### Tema 4: Servicios que exponen signals · Avanzado · 25 min
+### Tema 4: Servicios que exponen signals · Integración · 25 min
 
 #### Explicación
 
@@ -763,7 +763,7 @@ Eso es con dos panes de bono y una mantecada. Al tocar «Quitar» en la mantecad
 
 **Si no ves eso:** el build dice que `Service` no existe en `@angular/core` → tu Angular es anterior a la 22; usa `@Injectable({ providedIn: 'root' })`. Al recargar el carrito vuelve a 0 → falta el `effect` que guarda en `localStorage`, o el signal no empieza con `localStorage.getItem('carrito')`.
 
-### Tema 5: Guards funcionales: CanActivateFn · Avanzado · 20 min
+### Tema 5: Guards funcionales: CanActivateFn · Integración · 20 min
 
 #### Explicación
 
@@ -851,7 +851,7 @@ Eso se ve al escribir `/pedido` en la barra con el carrito vacío: la dirección
 
 **Si no ves eso:** `/pedido` se abre con el carrito vacío → en la ruta falta `canActivate: [pedidoGuard]`. El carrito no está vacío aunque lo vaciaste → quedó guardado en `localStorage`; quita los productos con «Quitar» o borra la clave `carrito` en F12, Application, Local Storage.
 
-### Tema 6: Signal Forms · Avanzado · 25 min
+### Tema 6: Signal Forms · Integración · 25 min
 
 #### Explicación
 
@@ -988,7 +988,7 @@ Con `ana@correo.co` el botón se enciende; al tocarlo, `vaciar()` deja el menú 
 
 **Si no ves eso:** el build dice que `formField` no es una propiedad conocida → falta `FormField` en el `imports` de `pedido.ts`. El mensaje de correo sale antes de escribir → falta `&& datos.correo().touched()` en el `@if`. El botón no hace nada → en el ejemplo 2 lleva `(click)="enviar()"`.
 
-### Tema 7: Interceptores funcionales: HttpInterceptorFn · Avanzado · 20 min
+### Tema 7: Interceptores funcionales: HttpInterceptorFn · Integración · 20 min
 
 #### Explicación
 
@@ -1086,7 +1086,7 @@ Eso se ve en `/productos/9`. La primera línea la escribe el navegador; la segun
 
 **Si no ves eso:** sale la línea del navegador (`Failed to load resource`) pero no `Error HTTP` → el interceptor no está registrado; falta `withInterceptors([registroInterceptor])` en `provideHttpClient`. Escribiste `/productos/9` y abrió «Esta página no existe.» → revisa que la ruta `productos/:id` siga antes de `'**'`.
 
-### Tema 8: Pruebas y ng build · Avanzado · 25 min
+### Tema 8: Pruebas y ng build · Integración · 25 min
 
 #### Explicación
 
@@ -1268,7 +1268,7 @@ Output location: ~/tienda/dist/tienda
 
 **Si no ves eso:** falla `app.spec.ts` con `` NG0201: No provider found for `ActivatedRoute` `` → es el error del tema 9; arréglalo allá. La prueba del guard falla «con el carrito vacío» → falta `beforeEach(() => localStorage.clear())` y quedó un producto de otra prueba.
 
-### Tema 9: El error más común · Avanzado · 10 min
+### Tema 9: El error más común · Integración · 10 min
 
 #### Explicación
 

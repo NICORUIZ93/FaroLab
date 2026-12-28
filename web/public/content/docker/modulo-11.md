@@ -10,7 +10,7 @@ Trabajas en `~/labs/docker/aurora/cadena`; todos los archivos están completos a
 
 ## Aprende construyendo
 
-### Tema 1: Revisar el Dockerfile con Hadolint · Intermedio · 30 min
+### Tema 1: Revisar el Dockerfile con Hadolint · Aplicación · 30 min
 
 #### Explicación
 
@@ -136,7 +136,7 @@ La regla queda apagada solo para esa línea, con la razón escrita al lado.
 
 ---
 
-### Tema 2: Encontrar y corregir vulnerabilidades con Trivy · Intermedio · 45 min
+### Tema 2: Encontrar y corregir vulnerabilidades con Trivy · Aplicación · 45 min
 
 #### Explicación
 
@@ -246,7 +246,7 @@ En el capítulo 14, GitHub Actions usará exactamente este código para frenar u
 
 ---
 
-### Tema 3: SBOM: el inventario de tu imagen · Intermedio · 30 min
+### Tema 3: SBOM: el inventario de tu imagen · Aplicación · 30 min
 
 #### Explicación
 

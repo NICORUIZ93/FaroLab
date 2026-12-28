@@ -10,7 +10,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en el proyecto c
 
 ## Aprende construyendo
 
-### Tema 1: Qué es Angular Native · Avanzado · 15 min
+### Tema 1: Qué es Angular Native · Integración · 15 min
 
 #### Explicación
 
@@ -57,7 +57,7 @@ Angular 22.3 es el mismo del curso. **Expo** es la herramienta que crea, arranca
 
 **Si no ves eso:** sale `(empty)` → estás fuera de la carpeta `mi-app`; entra con `cd mi-app`. Las versiones son otras → la plantilla cambió desde que se escribió el capítulo (está en alfa); los ejemplos pueden necesitar ajustes, así que anota las versiones que tienes.
 
-### Tema 2: Crear el proyecto con @ng-native/template · Avanzado · 20 min
+### Tema 2: Crear el proyecto con @ng-native/template · Integración · 20 min
 
 #### Explicación
 
@@ -143,7 +143,7 @@ View
 
 **Si no ves eso:** la instalación se detiene por espacio → necesita cerca de 826 MB libres para `node_modules`. `npm test` dice que no encuentra `vitest` → la instalación no terminó; corre `npm install` dentro de `mi-app`. Corriste `npm run web` → esta plantilla no tiene versión web; usa `npm test`.
 
-### Tema 3: Componentes nativos: view, text y pressable · Avanzado · 20 min
+### Tema 3: Componentes nativos: view, text y pressable · Integración · 20 min
 
 #### Explicación
 
@@ -253,7 +253,7 @@ View
 
 **Si no ves eso:** el árbol no cambia → `app.ts` no se guardó, o estás corriendo la prueba en otra carpeta. Sale «Pedidos: 0» en el paso 1 → falta `(press)="count.set(count() + 1)"` en el `<pressable>`, o escribiste `(click)` (es el error del tema 8).
 
-### Tema 4: Eventos nativos: (press) y (changeText) · Avanzado · 15 min
+### Tema 4: Eventos nativos: (press) y (changeText) · Integración · 15 min
 
 #### Explicación
 
@@ -380,7 +380,7 @@ View
 
 **Si no ves eso:** la prueba falla porque no encuentra el placeholder → en el `<text-input>` debe decir exactamente `placeholder="Tu nombre"`. Sale «Hola, » sin nombre → el signal no se llama igual en `[(value)]="nombre"` y en `{{ nombre() }}`; deben ser el mismo.
 
-### Tema 5: Estilos con CSS · Avanzado · 15 min
+### Tema 5: Estilos con CSS · Integración · 15 min
 
 #### Explicación
 
@@ -526,7 +526,7 @@ $ npm run typecheck
 
 **Si no ves eso:** la prueba falla con otro color → todavía tienes `#3b6ef5` (azul) en `.button`; cambia ese valor por `#8a4b08`. El cambio de colores del modo oscuro no se ve en la prueba → es normal: eso solo se comprueba en el simulador.
 
-### Tema 6: Accesibilidad: accessibilityRole y accessibilityLabel · Avanzado · 10 min
+### Tema 6: Accesibilidad: accessibilityRole y accessibilityLabel · Integración · 10 min
 
 #### Explicación
 
@@ -657,7 +657,7 @@ View
 
 **Si no ves eso:** sigue fallando en el paso 2 → el texto de `accessibilityLabel` no coincide letra por letra con el `name` de la prueba (mayúsculas y espacios incluidos). Lo que dice el lector del teléfono no se puede ver aquí: se comprueba en el simulador.
 
-### Tema 7: Pruebas con @ng-native/testing · Avanzado · 15 min
+### Tema 7: Pruebas con @ng-native/testing · Integración · 15 min
 
 #### Explicación
 
@@ -772,7 +772,7 @@ El botón no tiene `accessibilityLabel`, así que su nombre es su texto: «Pedid
 
 **Si no ves eso:** `npm test` corre más de un archivo → las pruebas de los temas anteriores (`ver.test.ts`, `tres.test.ts`…) siguen en `src/app`; fíjate en la línea de `app.test.ts` o bórralas. En el paso 1 la prueba pasa → `app.ts` sigue siendo el de la plantilla («Tapped 0 times»); guarda el del tema 3.
 
-### Tema 8: El error más común · Avanzado · 10 min
+### Tema 8: El error más común · Integración · 10 min
 
 #### Explicación
 

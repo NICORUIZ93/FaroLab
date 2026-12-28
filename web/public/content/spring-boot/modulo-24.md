@@ -14,7 +14,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Un proyecto nuevo y la misma clase de tres maneras · Básico · 20 min
+### Tema 1: Un proyecto nuevo y la misma clase de tres maneras · Fundamentos · 20 min
 
 #### Explicación
 
@@ -173,7 +173,7 @@ Los tres se comportan igual por fuera. Lo que cambia es quién escribe el códig
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. `cannot find symbol` al compilar → falta un archivo de los cuatro. Si los acentos salen como `?` en la consola, es la codificación de tu terminal; por eso el ejemplo usa «Cali».
 
-### Tema 2: Configurar Lombok en Gradle: `compileOnly` y `annotationProcessor` · Intermedio · 15 min
+### Tema 2: Configurar Lombok en Gradle: `compileOnly` y `annotationProcessor` · Aplicación · 15 min
 
 #### Explicación
 
@@ -228,7 +228,7 @@ Sin el procesador, `@Value` queda como una etiqueta que nadie lee: la clase no t
 
 **Si no ves eso:** tras restaurar sigue fallando → el `cp` no se hizo; vuelve a generar el proyecto. Tu IDE marca errores aunque Gradle compile → activa «annotation processing» en la configuración del IDE (IntelliJ: *Settings → Build → Compiler → Annotation Processors*).
 
-### Tema 3: Anotaciones seguras en un servicio: `@Slf4j`, `@RequiredArgsConstructor`, `@Builder` · Intermedio · 25 min
+### Tema 3: Anotaciones seguras en un servicio: `@Slf4j`, `@RequiredArgsConstructor`, `@Builder` · Aplicación · 25 min
 
 #### Explicación
 
@@ -383,7 +383,7 @@ La aplicación **arranca sin avisar** y falla en la primera petición: sin `fina
 
 **Si no ves eso:** `Port 8080 was already in use` → queda un arranque anterior; ciérralo con `pkill -f RepartoApiApplication`. `cannot find symbol: variable log` → falta `@Slf4j` o el procesador del tema 2.
 
-### Tema 4: La trampa: `@Data` en una entidad JPA · Avanzado · 30 min
+### Tema 4: La trampa: `@Data` en una entidad JPA · Integración · 30 min
 
 #### Explicación
 
@@ -660,7 +660,7 @@ Sin `@ToString.Exclude` la versión «buena» cae en el mismo ciclo que `@Data`:
 
 **Si no ves eso:** `package org.springframework.boot.data.jpa.test.autoconfigure does not exist` → en Spring Boot 4 `@DataJpaTest` está en ese paquete (en Boot 3 estaba en `...boot.test.autoconfigure.orm.jpa`); los ejemplos viejos usan el paquete anterior. `Unable to find a @SpringBootConfiguration` → las pruebas deben estar en `co.reparto.api`.
 
-### Tema 5: Mirar el código que Lombok escribió: `javap` · Avanzado · 20 min
+### Tema 5: Mirar el código que Lombok escribió: `javap` · Integración · 20 min
 
 #### Explicación
 

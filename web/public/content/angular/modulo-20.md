@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: ReactiveFormsModule y FormControl · Básico · 15 min
+### Tema 1: ReactiveFormsModule y FormControl · Fundamentos · 15 min
 
 #### Explicación
 
@@ -133,7 +133,7 @@ El valor inicial (`1`) le dice a TypeScript que el control guarda números.
 
 **Si no ves eso:** `ng build` o `npm start` muestran `NG8002: Can't bind to 'formControl'` → falta `ReactiveFormsModule` en `imports` (es el error del tema 8). El párrafo no cambia al escribir → el `<input>` debe tener `[formControl]="nombre"`, con corchetes.
 
-### Tema 2: FormGroup · Básico · 15 min
+### Tema 2: FormGroup · Fundamentos · 15 min
 
 #### Explicación
 
@@ -293,7 +293,7 @@ Un `<button>` dentro de un `<form>` envía el formulario. `(ngSubmit)` atrapa es
 
 **Si no ves eso:** la consola (F12) dice que no encuentra un control con ese nombre → el `formControlName` del HTML no es igual al de la clase (`nombre`, `correo`). En el ejemplo 3 la página se recarga y el mensaje no aparece → falta `ReactiveFormsModule` en `imports` o el `(ngSubmit)` no está en la etiqueta `<form>`.
 
-### Tema 3: FormBuilder y NonNullableFormBuilder · Básico · 15 min
+### Tema 3: FormBuilder y NonNullableFormBuilder · Fundamentos · 15 min
 
 #### Explicación
 
@@ -433,7 +433,7 @@ Al abrir la página, con el campo vacío:
 
 **Si no ves eso:** sale `null` en el paso 2 → el `inject` sigue pidiendo `FormBuilder`; debe ser `NonNullableFormBuilder`, también en el `import`. La terminal dice que no encuentra la tubería `json` → falta `JsonPipe` en `imports`.
 
-### Tema 4: Validators · Básico · 20 min
+### Tema 4: Validators · Fundamentos · 20 min
 
 #### Explicación
 
@@ -578,7 +578,7 @@ Con «3001234567» el celular queda en `null` y el grupo en `true`. Como el celu
 
 **Si no ves eso:** `minLength` no aparece → las dos reglas deben ir dentro de una lista: `['', [Validators.required, Validators.minLength(3)]]`. El celular correcto sigue con error → el patrón debe ser `/^3\d{9}$/`, con `^` y `$`, y el número no puede tener espacios.
 
-### Tema 5: Mostrar errores: touched, invalid y hasError · Básico · 15 min
+### Tema 5: Mostrar errores: touched, invalid y hasError · Fundamentos · 15 min
 
 #### Explicación
 
@@ -699,7 +699,7 @@ Vacío diría «El correo es obligatorio»; con «ana@correo.com» no sale ning�
 
 **Si no ves eso:** en el paso 2 el mensaje no aparece al salir → hiciste clic dentro del campo pero no afuera: `touched` cambia solo cuando el campo pierde el foco. Con «ana@» no sale ningún mensaje → falta `Validators.email` en la lista de reglas del correo.
 
-### Tema 6: FormArray · Intermedio · 20 min
+### Tema 6: FormArray · Aplicación · 20 min
 
 #### Explicación
 
@@ -877,7 +877,7 @@ Después de agregar «Almojábana» y tocar el primer «Quitar»:
 
 **Si no ves eso:** la consola (F12) dice que no encuentra un control → falta `formArrayName="productos"` en el `<div>` o el input no usa `[formControlName]="$index"`. «Quitar» recarga la página → al botón le falta `type="button"`.
 
-### Tema 7: Validadores propios tipados: ValidatorFn · Intermedio · 20 min
+### Tema 7: Validadores propios tipados: ValidatorFn · Aplicación · 20 min
 
 #### Explicación
 
@@ -995,7 +995,7 @@ Después de cambiar la cantidad a 30:
 
 **Si no ves eso:** el mensaje nunca sale → el nombre en `hasError('soloEspacios')` debe ser idéntico a la clave que devuelve la función, `{ soloEspacios: true }`. La terminal marca un error de tipos en la función → debe devolver `ValidationErrors | null`, nunca `false` ni `undefined`.
 
-### Tema 8: El error más común: olvidar ReactiveFormsModule · Básico · 10 min
+### Tema 8: El error más común: olvidar ReactiveFormsModule · Aplicación · 10 min
 
 #### Explicación
 

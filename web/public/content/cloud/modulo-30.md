@@ -82,7 +82,7 @@ listo
 
 ## Aprende construyendo
 
-### Tema 1: Compartimentos y Object Storage · Avanzado · 40 min
+### Tema 1: Compartimentos y Object Storage · Integración · 40 min
 
 #### Explicación
 

@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: Detección de cambios (change detection) · Básico · 15 min
+### Tema 1: Detección de cambios (change detection) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -115,7 +115,7 @@ Cualquier evento de la plantilla hace revisar el componente: el número sube o b
 
 **Si no ves eso:** el botón no hace nada → el nombre en `(click)="sumar()"` no coincide con el método de la clase (mayúsculas incluidas). Sale «Clics:» sin número → en la plantilla escribiste `{{ clic }}` u otro nombre distinto de `clics`.
 
-### Tema 2: ChangeDetectionStrategy.OnPush · Intermedio · 20 min
+### Tema 2: ChangeDetectionStrategy.OnPush · Aplicación · 20 min
 
 #### Explicación
 
@@ -224,7 +224,7 @@ Escribirlo o no da lo mismo en Angular 22.
 
 **Si no ves eso:** aparece «Listo» solo, sin tocar nada → tu proyecto viene de una versión vieja: usa zone.js (`provideZoneChangeDetection()` en `app.config.ts`) y el componente tiene `ChangeDetectionStrategy.Eager`. Crea el proyecto con `ng new` de Angular 22 (revisa la versión con `ng version`). Tocaste antes del segundo → recarga con F5 y espera los 2 segundos completos antes del clic.
 
-### Tema 3: ChangeDetectionStrategy.Eager · Intermedio · 15 min
+### Tema 3: ChangeDetectionStrategy.Eager · Aplicación · 15 min
 
 #### Explicación
 
@@ -337,7 +337,7 @@ Si ves `changeDetection: ChangeDetectionStrategy.Eager` en todos los componentes
 
 **Si no ves eso:** no aparece la línea «Pedido» → falta `imports: [Aviso]` en `app.ts` o el selector en `app.html` no es `<app-aviso />`. Sigue «Cargando…» con Eager → no guardaste `aviso.ts` o falta `ChangeDetectionStrategy` en su `import`.
 
-### Tema 4: Zoneless: provideZonelessChangeDetection() · Básico · 10 min
+### Tema 4: Zoneless: provideZonelessChangeDetection() · Aplicación · 10 min
 
 #### Explicación
 
@@ -414,7 +414,7 @@ Compila sin errores y se comporta exactamente igual que sin la línea: el proyec
 
 **Si no ves eso:** la terminal marca que no encuentra `provideZonelessChangeDetection` → falta en el `import { ... } from '@angular/core'` de la primera línea. Si al pegar quedó una coma de más o de menos entre los `providers`, la terminal señala esa línea de `app.config.ts`: deja cada proveedor separado por una coma.
 
-### Tema 5: Por qué zone.js ya no hace falta · Básico · 10 min
+### Tema 5: Por qué zone.js ya no hace falta · Aplicación · 10 min
 
 #### Explicación
 
@@ -501,7 +501,7 @@ Sin zone.js, Angular sabe qué revisar por los eventos de la plantilla, los sign
 
 **Si no ves eso:** la página no sale en blanco en el paso 1 → tu proyecto sí tiene zone.js (viene de una versión vieja): busca `zone.js` en `package.json`. Sigue en blanco en el ejemplo 2 → quedó la línea en `providers`; también hay que quitarla de ahí, no solo del `import`.
 
-### Tema 6: El error más común: la página no se actualiza · Intermedio · 15 min
+### Tema 6: El error más común: la página no se actualiza · Aplicación · 15 min
 
 #### Explicación
 

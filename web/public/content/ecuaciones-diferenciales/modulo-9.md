@@ -18,7 +18,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Un sistema en forma matricial · Intermedio · 35 min
+### Tema 1: Un sistema en forma matricial · Aplicación · 35 min
 
 #### Explicación
 
@@ -55,7 +55,7 @@ paso: El coeficiente de \(x_1\) es \(-2\), que ocupa la posición \((2,1)\) de \
 
 La ecuación \(y''+3y'+2y=0\) se vuelve el sistema con \(A=\begin{pmatrix}0&1\\-2&-3\end{pmatrix}\). Fíjate que la primera fila siempre es \((0,1)\): solo dice que \(x_1'=x_2\).
 
-### Tema 2: Solución con autovalores y autovectores · Avanzado · 45 min
+### Tema 2: Solución con autovalores y autovectores · Integración · 45 min
 
 #### Explicación
 
@@ -99,7 +99,7 @@ paso: La segunda raíz es \(\lambda_2=-2\).
 
 Con \(\lambda_1=-1\), \(\lambda_2=-2\) y sus autovectores, la solución \(\mathbf{x}=c_1(1,-1)e^{-t}+c_2(1,-2)e^{-2t}\) decae a cero: las dos exponenciales tienen exponente negativo.
 
-### Tema 3: El plano de fase y la estabilidad · Avanzado · 40 min
+### Tema 3: El plano de fase y la estabilidad · Integración · 40 min
 
 #### Explicación
 

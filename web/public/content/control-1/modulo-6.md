@@ -35,6 +35,8 @@ Si miras una carretera curva desde muy cerca, el pedazo que ves es casi recto. L
 
 ### Tema 1: La recta tangente como modelo
 
+#### Explicación
+
 Para una función de una variable, la aproximación de Taylor de primer orden alrededor de \(x_0\) es
 
 \[
@@ -57,13 +59,24 @@ Si se define la desviación \(\Delta x=x-x_0\), el modelo lineal es
 
 **Caso multivariable.** Si \(f(x_1,\dots,x_n)\), cada derivada parcial aporta su coeficiente:
 
+#### Ejemplos
+
 \[
 \begin{aligned}
 \Delta f &\approx \frac{\partial f}{\partial x_1}\Delta x_1+\cdots+\frac{\partial f}{\partial x_n}\Delta x_n
 \end{aligned}
 \]
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La recta tangente como modelo»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Tanque de Torricelli
+
+#### Explicación
 
 El balance de volumen con salida por gravedad es
 
@@ -101,6 +114,8 @@ Entonces
 
 con \(R=\dfrac{2\sqrt{h_0}}{k}\) y \(\tau=RA=\dfrac{2A\sqrt{h_0}}{k}\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(A=1\,\text{m}^2\), \(k=0.5\,\text{m}^{5/2}/\text{s}\), \(h_0=4\,\text{m}\).
 
 \[
@@ -112,7 +127,7 @@ G(s) &= \frac{1}{s+0.125}, \qquad G(0)=8
 
 Un aumento de \(0.01\,\text{m}^3/\text{s}\) en el caudal sube el nivel, en régimen, \(0.08\,\text{m}\).
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Linealiza \(f(x)=x^2\) alrededor de \(x_0=3\).
 
@@ -132,7 +147,7 @@ En \(x=3.1\), el modelo da \(9.6\); el valor real, \(9.61\). El error es \(0.01\
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ¿Por qué la linealización de \(\sqrt h\) no vale para \(h_0=0\)?
 
@@ -146,7 +161,16 @@ En \(x=3.1\), el modelo da \(9.6\); el valor real, \(9.61\). El error es \(0.01\
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Tanque de Torricelli»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Péndulo y linealización alrededor de dos equilibrios
+
+#### Explicación
 
 La ecuación del péndulo es
 
@@ -176,7 +200,7 @@ Polos en \(\pm j\omega_n\): marginalmente estable, oscila sin decaer (sin fricci
 
 Un polo positivo: **inestable**. Cualquier desviación crece. Por eso el péndulo invertido necesita control activo.
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Para \(L=1\,\text{m}\), \(g=9.81\,\text{m/s}^2\), calcula la frecuencia de oscilación del péndulo colgando.
 
@@ -196,7 +220,7 @@ Periodo \(T=2\pi/\omega_n=2.006\,\text{s}\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 Linealiza el tanque del ejemplo si el punto de operación sube a \(h_0=9\,\text{m}\).
 
@@ -216,7 +240,7 @@ Más nivel implica más presión de salida, pero también más volumen que llena
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Un sistema tiene \(\dot x=-x^3+u\). Linealiza alrededor de \(x_0=1\), \(u_0=1\). ¿Es estable el modelo lineal?
 
@@ -239,7 +263,16 @@ Polo en \(s=-3\): estable. Alrededor de \(x_0=1\) el sistema vuelve al equilibri
 
 </details>
 
+#### Ejemplos
+
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 2.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Péndulo y linealización alrededor de dos equilibrios»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 6: ¿Hasta dónde sirve la recta?
 
@@ -318,6 +351,8 @@ pregunta: Linealizando \(f(x)=x^2\) alrededor de \(x=3\), ¿cuál es la pendient
 respuesta: 6
 pista: \(df/dx=2x\).
 solucion: \(2\cdot 3 = 6\).
+paso: \(2\cdot 3 = 6\).
+paso: Resultado comprobado: 6.
 ```
 
 ```practica
@@ -330,4 +365,6 @@ opciones:
 - Para eliminar el punto de operación
 pista: Las herramientas de Control 1 son lineales.
 solucion: Cerca del punto de operación el modelo lineal aproxima bien y permite usar Laplace, Bode, etc.
+paso: Cerca del punto de operación el modelo lineal aproxima bien y permite usar Laplace, Bode, etc.
+paso: Verifica unidades y consistencia del resultado.
 ```

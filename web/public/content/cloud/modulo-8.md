@@ -60,7 +60,7 @@ El rol existe y puedes seguir.
 
 ## Aprende construyendo
 
-### Tema 1: De una función a una dirección web · Básico · 50 min
+### Tema 1: De una función a una dirección web · Fundamentos · 50 min
 
 #### Explicación
 
@@ -163,7 +163,7 @@ Tu petición `GET /productos` pasó por API Gateway, llegó a la función `eco` 
 
 **Si no ves eso:** si `curl` devuelve `404` en una ruta que sí creaste, revisa que la etapa del `base` coincida con la que creaste (`v1`) y que la ruta esté escrita igual (con `/` inicial); si devuelve un error del lado del servidor, comprueba el permiso (`add-permission`) y que el ARN de la función sea correcto; si la primera llamada tarda, es el arranque en frío de la función.
 
-### Tema 2: Rutas, parámetros y cuerpos · Intermedio · 50 min
+### Tema 2: Rutas, parámetros y cuerpos · Aplicación · 50 min
 
 #### Explicación
 

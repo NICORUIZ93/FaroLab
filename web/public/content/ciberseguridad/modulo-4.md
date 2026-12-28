@@ -11,7 +11,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Huellas, contraseñas y mensajes sellados · Intermedio · 50 min
+### Tema 1: Huellas, contraseñas y mensajes sellados · Aplicación · 50 min
 
 #### Explicación
 
@@ -120,7 +120,7 @@ Son miles de veces más trabajo por intento, y eso en un solo núcleo: con SHA-2
 
 **Si no ves eso:** si `scrypt` da error de memoria, tu versión de OpenSSL pide más: sube `maxmem`. Si tu equipo es muy rápido y pasa de 100 intentos, sube `n` a `2**16`.
 
-### Tema 2: Cifrar y detectar cambios con AES-GCM · Intermedio · 45 min
+### Tema 2: Cifrar y detectar cambios con AES-GCM · Aplicación · 45 min
 
 #### Explicación
 
@@ -227,7 +227,7 @@ Sin conocer la clave, un observador sabe qué pagos son iguales y en qué posici
 
 **Si no ves eso:** si Python no encuentra `cryptography`, usa `.venv/bin/python` y no el del sistema.
 
-### Tema 3: Llaves públicas: firmar y dar identidad · Intermedio · 50 min
+### Tema 3: Llaves públicas: firmar y dar identidad · Aplicación · 50 min
 
 #### Explicación
 

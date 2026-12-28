@@ -18,13 +18,22 @@ export function esFormatoTemas(md) {
 // Cada tema cierra con «Comprueba que funciona»: lo que el estudiante hace y lo que debe ver.
 const PARTES_TEMA = ['Explicación', 'Ejemplos', 'Comprueba que funciona'];
 
-/** Divide el capítulo en temas: [{ nombre, cuerpo }]. */
+/** Divide el capítulo en temas: [{ nombre, cuerpo }]. Cada tema termina en el siguiente H2 (fuera de código) o H3 Tema. */
 export function temas(md) {
   const partes = md.split(/^### Tema \d+:\s*/m).slice(1);
   return partes.map(parte => {
     const salto = parte.indexOf('\n');
     const titulo = salto < 0 ? parte : parte.slice(0, salto);
-    return { nombre: titulo.split(/\s+·\s+/)[0].trim(), cuerpo: salto < 0 ? '' : parte.slice(salto + 1) };
+    const rawCuerpo = salto < 0 ? '' : parte.slice(salto + 1);
+    const lineas = rawCuerpo.split('\n');
+    let enCodigo = false;
+    const cuerpoLineas = [];
+    for (const linea of lineas) {
+      if (/^`{3,}/.test(linea)) enCodigo = !enCodigo;
+      if (!enCodigo && /^##\s+/.test(linea)) break;
+      cuerpoLineas.push(linea);
+    }
+    return { nombre: titulo.split(/\s+·\s+/)[0].trim(), cuerpo: cuerpoLineas.join('\n') };
   });
 }
 
@@ -128,6 +137,40 @@ export function revisarPracticas(md) {
     } else if (!campos['respuesta'] && !campos['expresion'] && !textos.length) {
       problemas.push(`bloque ${id}: falta «opciones:», «respuesta:», «expresion:» o «texto:»`);
     }
+  }
+  return problemas;
+}
+
+/** Comprueba que los niveles de los temas dentro de un capítulo no retrocedan y no haya referencias adelantadas. */
+export function revisarLinealidadTemas(md) {
+  const problemas = [];
+  const NIVELES = {
+    'Básico': 0, 'Fundamentos': 0,
+    'Intermedio': 1, 'Aplicación': 1,
+    'Avanzado': 2, 'Integración': 2,
+    'Experto': 3,
+  };
+  let prevRank = -1;
+  let prevNum = 0;
+  for (const m of md.matchAll(/^### Tema (\d+):\s*([^\n]+)$/gm)) {
+    const num = Number(m[1]);
+    if (prevNum > 0 && num !== prevNum + 1) {
+      problemas.push(`numeración de temas discontinua: Tema ${num} después de Tema ${prevNum}`);
+    }
+    prevNum = num;
+    const partes = m[2].split('·').map(s => s.trim());
+    const lvl = partes[1] ?? '';
+    const rank = NIVELES[lvl];
+    if (rank !== undefined) {
+      if (prevRank !== -1 && rank < prevRank) {
+        problemas.push(`retroceso de nivel en Tema ${num} («${lvl}» tras un tema de nivel superior)`);
+      }
+      prevRank = Math.max(prevRank, rank);
+    }
+  }
+  const sinCodigo = md.replace(/^```[\s\S]*?^```/gm, '\n');
+  for (const m of sinCodigo.matchAll(/lo ver[áa]s en el [Tt]ema \d+|ver[áa]s m[áa]s adelante|m[áa]s adelante veremos/gi)) {
+    problemas.push(`referencia adelantada prohibida («${m[0]}»): explica el concepto antes de usarlo`);
   }
   return problemas;
 }

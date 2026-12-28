@@ -43,7 +43,7 @@ aws sts get-caller-identity --query Account --output text
 
 ## Aprende construyendo
 
-### Tema 1: Buckets y objetos: la base de S3 · Básico · 40 min
+### Tema 1: Buckets y objetos: la base de S3 · Fundamentos · 40 min
 
 #### Explicación
 
@@ -154,7 +154,7 @@ En AWS real, `Tienda_Aurora` se rechaza (`InvalidBucketName`: nada de mayúscula
 
 **Si no ves eso:** si `mb` dice `Could not connect to the endpoint URL`, Floci no está corriendo (`docker compose up -d`); si dice `Unable to locate credentials`, repite los `export` del Punto de partida en esta terminal.
 
-### Tema 2: Prefijos, sincronización y listados grandes · Intermedio · 45 min
+### Tema 2: Prefijos, sincronización y listados grandes · Aplicación · 45 min
 
 #### Explicación
 
@@ -279,7 +279,7 @@ respaldo/indice-viejo.txt
 
 **Si no ves eso:** si `sync` no sube un archivo, revisa que no esté oculto (empieza con punto) o excluido; si `ls` no muestra nada, revisa que el prefijo termine en `/`.
 
-### Tema 3: Versionado: no perder nunca un archivo · Intermedio · 40 min
+### Tema 3: Versionado: no perder nunca un archivo · Aplicación · 40 min
 
 #### Explicación
 

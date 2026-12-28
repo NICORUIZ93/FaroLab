@@ -45,7 +45,7 @@ aws sts get-caller-identity --query Account --output text
 
 ## Aprende construyendo
 
-### Tema 1: Tu primera plantilla y tu primera pila · Básico · 45 min
+### Tema 1: Tu primera plantilla y tu primera pila · Fundamentos · 45 min
 
 #### Explicación
 
@@ -162,7 +162,7 @@ Un solo `delete-stack` borró bucket, tabla y cola. Sin CloudFormation habrías 
 
 **Si no ves eso:** si `describe-stacks` dice que la pila no existe, el nombre está mal escrito; si el estado es `ROLLBACK_COMPLETE`, algo falló al crear (el tema 4 enseña a diagnosticarlo).
 
-### Tema 2: Parámetros y salidas: la misma plantilla en varios entornos · Intermedio · 50 min
+### Tema 2: Parámetros y salidas: la misma plantilla en varios entornos · Aplicación · 50 min
 
 #### Explicación
 
@@ -278,7 +278,7 @@ La pila `uso` leyó el ARN de la cola de `web-dev` sin que lo copiaras a mano. E
 
 **Si no ves eso:** si falta una cola, espera con `wait stack-create-complete`; si `!ImportValue` falla, la pila exportadora aún no existe o el nombre de la exportación no coincide letra por letra.
 
-### Tema 3: Cambiar una pila: actualizaciones y conjuntos de cambios · Intermedio · 50 min
+### Tema 3: Cambiar una pila: actualizaciones y conjuntos de cambios · Aplicación · 50 min
 
 #### Explicación
 

@@ -11,7 +11,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Línea base: medir antes de tocar con Lynis · Avanzado · 45 min
+### Tema 1: Línea base: medir antes de tocar con Lynis · Integración · 45 min
 
 #### Explicación
 
@@ -132,7 +132,7 @@ La primera orden muestra las advertencias y la segunda agrupa las sugerencias po
 
 **Si no ves eso:** si un servicio no aparece, lee `informes/arranque.log`; casi siempre falló la descarga de paquetes. Si `informes/antes.dat` está vacío, repite la auditoría antes de copiarlo.
 
-### Tema 2: Endurecer SSH sin quedarte afuera · Avanzado · 50 min
+### Tema 2: Endurecer SSH sin quedarte afuera · Integración · 50 min
 
 #### Explicación
 
@@ -245,7 +245,7 @@ Compara el paréntesis con el del Ejemplo 1: `password` desapareció. El servido
 
 **Si no ves eso:** si la llave no entra, revisa permisos: `.ssh` debe ser 700, `authorized_keys` 600 y ambos del usuario `devops`. Si la contraseña se sigue ofreciendo, mira con `sshd -T` si otro archivo de `sshd_config.d` con un nombre anterior en orden alfabético está ganando.
 
-### Tema 3: Firewall: denegar todo y abrir lo justo · Avanzado · 45 min
+### Tema 3: Firewall: denegar todo y abrir lo justo · Integración · 45 min
 
 #### Explicación
 

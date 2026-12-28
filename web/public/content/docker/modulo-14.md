@@ -12,7 +12,7 @@ Trabajas en `~/labs/docker/aurora/ci`, con una API pequeña que creas aquí mism
 
 ## Aprende construyendo
 
-### Tema 1: El primer flujo: construir y probar en cada push · Intermedio · 40 min
+### Tema 1: El primer flujo: construir y probar en cada push · Aplicación · 40 min
 
 #### Explicación
 

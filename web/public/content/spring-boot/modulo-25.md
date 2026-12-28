@@ -14,7 +14,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Un proyecto nuevo y el problema: copiar campo por campo · Básico · 20 min
+### Tema 1: Un proyecto nuevo y el problema: copiar campo por campo · Fundamentos · 20 min
 
 #### Explicación
 
@@ -155,7 +155,7 @@ Son 14 líneas para 7 campos, y cada campo nuevo exige tocar el constructor del 
 
 **Si no ves eso:** `cannot find symbol: method getNombreCliente()` → falta Lombok (`web,lombok` en la generación) o su procesador. `unzip: command not found` → instala `unzip`.
 
-### Tema 2: Instalar MapStruct junto a Lombok: el orden importa · Intermedio · 25 min
+### Tema 2: Instalar MapStruct junto a Lombok: el orden importa · Aplicación · 25 min
 
 #### Explicación
 
@@ -291,7 +291,7 @@ Con el puente declarado, MapStruct espera a Lombok y vuelve a ver todos los camp
 
 **Si no ves eso:** no aparece `PedidoMapperImpl` → falta `mapstruct-processor` o el `@Mapper`. `warning: Unmapped target property` aparece en el IDE pero no en Gradle → activa el procesamiento de anotaciones del IDE (IntelliJ: *Settings → Build → Compiler → Annotation Processors*).
 
-### Tema 3: `@Mapping` y un controlador que usa el mapper · Intermedio · 25 min
+### Tema 3: `@Mapping` y un controlador que usa el mapper · Aplicación · 25 min
 
 #### Explicación
 
@@ -392,7 +392,7 @@ El `0` es el conteo de veces que aparece `9000` en la respuesta: el costo intern
 
 **Si no ves eso:** `No qualifying bean of type PedidoMapper` → falta `componentModel = "spring"`. `java(...)` marca error de compilación → el código dentro de `expression` es texto: revisa las comillas escapadas (`\"`).
 
-### Tema 4: La regla de oro: `unmappedTargetPolicy = ERROR` · Intermedio · 20 min
+### Tema 4: La regla de oro: `unmappedTargetPolicy = ERROR` · Aplicación · 20 min
 
 #### Explicación
 
@@ -484,7 +484,7 @@ restaurado
 
 **Si no ves eso:** el error no aparece pero la política está → no ejecutaste `compileJava` de nuevo (Gradle no recompila sin cambios). `Cannot find symbol: ReportingPolicy` → falta `import org.mapstruct.ReportingPolicy;`.
 
-### Tema 5: Mirar el código generado y pruebas del mapper · Avanzado · 30 min
+### Tema 5: Mirar el código generado y pruebas del mapper · Integración · 30 min
 
 #### Explicación
 

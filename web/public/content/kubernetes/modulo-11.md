@@ -10,7 +10,7 @@ Necesitas un clúster local con un controlador de Ingress (capítulo 10, tema 1)
 
 ## Aprende construyendo
 
-### Tema 1: Instalar cert-manager con Helm · Intermedio · 35 min
+### Tema 1: Instalar cert-manager con Helm · Aplicación · 35 min
 
 #### Explicación
 

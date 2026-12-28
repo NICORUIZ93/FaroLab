@@ -47,7 +47,7 @@ Las variables `export` viven solo en esa terminal. Si abres otra, repítelas.
 
 ## Aprende construyendo
 
-### Tema 1: EventBridge Scheduler: hacer algo a una hora · Avanzado · 30 min
+### Tema 1: EventBridge Scheduler: hacer algo a una hora · Integración · 30 min
 
 #### Explicación
 
@@ -128,7 +128,7 @@ DISABLED
 
 **Si no ves eso:** si `leer.sh` no muestra nada, espera medio minuto y repítelo.
 
-### Tema 2: Cuando el destino falla: reintentos y cola de muertos · Avanzado · 25 min
+### Tema 2: Cuando el destino falla: reintentos y cola de muertos · Integración · 25 min
 
 #### Explicación
 

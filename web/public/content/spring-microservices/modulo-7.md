@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -53,7 +53,7 @@ $ curl -s localhost:8081/pedidos
 
 **Si no ves eso:** si responde `Connection refused`, el servicio todavía no terminó de arrancar; espera la línea `Started`. Si falla al arrancar por la base de datos, ejecuta `docker compose up -d`.
 
-### Tema 2: OAuth2 Resource Server y JWKS en pedidos-service · Intermedio · 35 min
+### Tema 2: OAuth2 Resource Server y JWKS en pedidos-service · Aplicación · 35 min
 
 #### Explicación
 
@@ -239,7 +239,7 @@ WWW-Authenticate: Bearer error="insufficient_scope", error_description="The requ
 
 **Si no ves eso:** si con `$ANA` sale 401, el token venció o `auth-service` se reinició (cambia sus llaves): pide otro. Si `echo $ANA` está vacío, `auth-service` no está arrancado.
 
-### Tema 3: Control de propiedad BOLA con jwt.getSubject() · Intermedio · 30 min
+### Tema 3: Control de propiedad BOLA con jwt.getSubject() · Aplicación · 30 min
 
 #### Explicación
 
@@ -469,7 +469,7 @@ $ curl -s -X PUT localhost:8081/pedidos/2/entrega -H "Authorization: Bearer $LUI
 
 **Si no ves eso:** si `luis` lo ve, algún método sigue usando `findById`: todos deben pasar por `findByIdAndDuenio`. Si el arranque dice `Schema validation: missing column`, falta el archivo `V3__duenio.sql`.
 
-### Tema 4: Token Relay en RestClient hacia conductores-service · Intermedio · 35 min
+### Tema 4: Token Relay en RestClient hacia conductores-service · Aplicación · 35 min
 
 #### Explicación
 
@@ -617,7 +617,7 @@ $ curl -s localhost:8081/pedidos/2 -H "Authorization: Bearer $ANA"
 
 **Si no ves eso:** si la asignación da 503, el log dirá `401 Unauthorized`: revisa que el grupo del interceptor se llame `conductores`. Si asigna pero el nombre sale `(no disponible)`, falta el `DelegatingSecurityContextExecutor`.
 
-### Tema 5: mTLS entre servicios con SslBundles y reload-on-update · Avanzado · 35 min
+### Tema 5: mTLS entre servicios con SslBundles y reload-on-update · Integración · 35 min
 
 #### Explicación
 
@@ -753,7 +753,7 @@ El proceso no se reinició y ya entrega el certificado nuevo.
 
 **Si no ves eso:** si el arranque no encuentra los archivos, `certs` debe estar en la raíz de `reparto-ms` (la ruta `../certs` sale desde la carpeta del servicio). Si el número de serie no cambia, espera unos segundos más.
 
-### Tema 6: El error más común: confiar en X-User-Id · Intermedio · 25 min
+### Tema 6: El error más común: confiar en X-User-Id · Integración · 25 min
 
 #### Explicación
 

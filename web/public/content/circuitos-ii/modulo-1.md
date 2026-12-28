@@ -22,7 +22,9 @@ La tensión de tu casa sube y baja 60 veces por segundo. Dibujar y sumar esas on
 
 ### Tema 1: Por qué funcionan los fasores: Euler y Re{V e^(jωt)} · Integración · 30 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Resolver EDO cada vez que aplicas una senoide en AC es larguísimo. ¿Cómo usas la fórmula de Euler para convertir derivadas en multiplicaciones algebraicas?
 
 En estado estacionario senoidal (cuando todas las fuentes tienen la misma frecuencia \(\omega\)), cada voltaje \(v(t) = V_m\cos(\omega t + \phi)\) es, por la fórmula de Euler, la parte real de una exponencial compleja:
@@ -37,9 +39,20 @@ Al complejo \(\mathbf{V} = V_m \angle \phi\) (que guarda amplitud y fase, sin el
 \frac{d}{dt}\bigl(\mathbf{V} e^{j\omega t}\bigr) = \boxed{\,j\omega\,\mathbf{V}\,e^{j\omega t}\,}
 \]
 
+#### Ejemplos
+
 ¡Derivar en el tiempo equivale simplemente a **multiplicar por \(j\omega\)** en el dominio fasorial!
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Por qué funcionan los fasores: Euler y Re{V e^(jωt)}»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Impedancias de R, L y C deducidas · Integración · 30 min
+
+#### Explicación
 
 Aplicando la regla \(\frac{d}{dt} \leftrightarrow j\omega\) a las leyes de cada elemento:
 - **Resistor:** \(v = R i \implies \mathbf{V} = R\mathbf{I} \implies \boxed{\,Z_R = R\,}\).
@@ -48,7 +61,16 @@ Aplicando la regla \(\frac{d}{dt} \leftrightarrow j\omega\) a las leyes de cada 
 
 ![Circuito RLC en dominio fasorial y diagrama de impedancia](/content/figures/circuitos/c14-fasor-rlc.svg)
 
+#### Ejemplos
+
 ![Diagrama de impedancia Z = R + jX](/content/figures/circuitos/c14-diagrama-z.svg)
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Impedancias de R, L y C deducidas»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 1: Sumar dos ondas sin dibujarlas
 
@@ -132,11 +154,13 @@ La ecuación diferencial da el mismo pico que el fasor. La diferencia es que el 
 | \(Z = 28.85\) | Sumaste 10 y 18.85 como números reales | Son perpendiculares: \(\sqrt{10^2+18.85^2}\). |
 | Ángulo de I: +8.9° | Sumaste los ángulos al dividir | Al dividir se **restan**. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Ejercicios propuestos · Integración · 60 min
+
+#### Explicación
 
 > **Chequeo de continuidad en transitorios RC/RL:** la tensión en un condensador \(v_C(t)\) y la corriente en una bobina \(i_L(t)\) **no pueden saltar instantáneamente** (salvo impulsos ideales). Por eso siempre cumples tres fotos: \(t=0^-\) (régimen DC previo), \(t=0^+\) (reemplaza \(C\) por fuente \(v_C(0^-)\) y \(L\) por fuente \(i_L(0^-)\)) y \(t\to\infty\) (nuevo régimen DC).
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Impedancia equivalente RLC serie](/content/figures/circuitos/circuitos-ii-m1-fig2-510.svg)
 
@@ -151,7 +175,7 @@ En el circuito de la figura (\(R=3\,\Omega, Z_L=j4\,\Omega, Z_C=-j2\,\Omega\), \
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![De dominio temporal a fasor](/content/figures/circuitos/circuitos-ii-m1-fig2-401.svg)
 
@@ -166,7 +190,7 @@ Convierte \(v(t) = 20\operatorname{sen}(100t + 30^\circ)\,\text{V}\) a fasor cos
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Impedancia inductiva](/content/figures/circuitos/circuitos-ii-m1-fig3-510.svg)
 
@@ -181,7 +205,7 @@ Calcula \(Z_L\) de una bobina de \(L = 25\,\text{mH}\) a \(f = 60\,\text{Hz}\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Paralelo de impedancias](/content/figures/circuitos/circuitos-ii-m1-fig3-401.svg)
 
@@ -196,7 +220,7 @@ Calcula la impedancia equivalente de \(R = 4\,\Omega\) en paralelo con \(Z_C = -
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Divisor de voltaje en AC](/content/figures/circuitos/circuitos-ii-m1-fig4-510.svg)
 
@@ -212,7 +236,7 @@ En el tiempo: \(v_C(t) = \mathbf{7.071\cos(500t - 45^\circ)\,\text{V}}\).
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 ![Resonancia serie en fasores](/content/figures/circuitos/circuitos-ii-m1-fig5-510.svg)
 
@@ -227,7 +251,7 @@ En el tiempo: \(v_C(t) = \mathbf{7.071\cos(500t - 45^\circ)\,\text{V}}\).
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![Admitancia equivalente](/content/figures/circuitos/circuitos-ii-m1-fig4-401.svg)
 
@@ -242,7 +266,7 @@ Calcula la admitancia \(Y = 1/Z\) de \(Z = 6 + j8\,\Omega\) y exprésala como co
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 ![Respuesta estacionaria temporal](/content/figures/circuitos/circuitos-ii-m1-fig6-510.svg)
 
@@ -258,7 +282,7 @@ Una fuente \(i_s(t) = 5\cos(200t + 15^\circ)\,\text{A}\) entra a un paralelo de 
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice el ángulo de impedancia de un inductor puro \(Z_L = j\omega L\) frente a un capacitor \(Z_C = -j/(\omega C)\).
 
 <details>
@@ -268,7 +292,7 @@ Predice el ángulo de impedancia de un inductor puro \(Z_L = j\omega L\) frente 
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno sumó \(R = 3\,\Omega\) y \(X_L = 4\,\Omega\) y dijo que \(Z = 7\,\Omega\). ¿Dónde está el error?
 
@@ -277,7 +301,16 @@ Un alumno sumó \(R = 3\,\Omega\) y \(X_L = 4\,\Omega\) y dijo que \(Z = 7\,\Ome
 
 Las tensiones de la resistencia y la bobina no llegan al máximo a la vez: están a 90°. Se suman como los catetos de un triángulo: \(Z = 3+j4\), con módulo \(\sqrt{9+16} = 5\ \Omega\) y ángulo \(\arctan\frac43 = 53.13^\circ\).
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 
@@ -298,6 +331,8 @@ unidad: V
 tolerancia: 1%
 pista: \(V_{rms}=V_m/\sqrt2\).
 solucion: \(170/\sqrt2=120{,}2\ \text{V}\) (la red de 120 V).
+paso: \(170/\sqrt2=120{,}2\ \text{V}\) (la red de 120 V).
+paso: Resultado comprobado: 120.2.
 ```
 
 ```practica
@@ -308,6 +343,8 @@ unidad: Ω
 tolerancia: 1%
 pista: \(Z_L=j\omega L\), magnitud \(\omega L\).
 solucion: \(377\times0{,}1=37{,}7\ \Omega\).
+paso: \(377\times0{,}1=37{,}7\ \Omega\).
+paso: Resultado comprobado: 37.7.
 ```
 
 ```practica
@@ -318,4 +355,6 @@ unidad: Ω
 tolerancia: 1%
 pista: \(|Z_C|=1/(\omega C)\).
 solucion: \(1/(377\cdot100\times10^{-6})=26{,}5\ \Omega\).
+paso: \(1/(377\cdot100\times10^{-6})=26{,}5\ \Omega\).
+paso: Resultado comprobado: 26.5.
 ```

@@ -26,7 +26,9 @@ flowchart LR
 
 ### Tema 1: Bloque A — Frecuencia, Nyquist y compensación
 
-#### Ejercicio 1 (Nivel 3 · Tipo Parcial)
+#### Explicación
+
+**Ejercicio 1 (Nivel 3 · Tipo Parcial)**
 
 Para \(L_1(s)=\dfrac{8}{s(s^2+6s+8)}\), halla \(\omega_{pc}\), el margen de ganancia, \(\omega_{gc}\) y el margen de fase.
 
@@ -73,7 +75,7 @@ Con \(x=\omega^2\): \(x^3+20x^2+64x-64=0\). La raíz positiva es \(x=0.7947\), \
 
 </details>
 
-#### Ejercicio 2 (Nivel 3 · Tipo Parcial)
+**Ejercicio 2 (Nivel 3 · Tipo Parcial)**
 
 Para \(L_2(s)=\dfrac{K(s+3)}{s(s-1)}\), evalúa \(Z=N+P\) para \(K=0.5\) y \(K=2\).
 
@@ -97,7 +99,7 @@ s(s-1)+K(s+3) &= s^2+(K-1)s+3K
 
 </details>
 
-#### Ejercicio 3 (Nivel 3 · Tipo Parcial)
+**Ejercicio 3 (Nivel 3 · Tipo Parcial)**
 
 Para \(G_3(s)=\dfrac{1}{s(s+3)}\), diseña un adelanto con \(K_v\ge15\) y \(\text{MF}\ge50^\circ\).
 
@@ -130,11 +132,22 @@ C(s) &= \frac{1+0.201s}{1+0.0677s}
 Verificación: fase del adelanto \(29.7^\circ\), fase de \(G\) \(-160.7^\circ\), total \(-131^\circ\): MF \(=49^\circ\), cercano a \(50^\circ\). \(K_v\) no cambia porque \(C(0)=1\).
 - **Comprobación:** En \(\omega_m=8.56\,\text{rad/s}\), \(|KG_3(j\omega_m)C(j\omega_m)| = 0.580 \cdot \sqrt{2.976} = 1.00\), confirmando la nueva frecuencia de cruce. \(\checkmark\)
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Bloque A — Frecuencia, Nyquist y compensación»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Bloque B — Estado y método algebraico
 
-#### Ejercicio 4 (Nivel 3 · Tipo Parcial)
+#### Explicación
+
+**Ejercicio 4 (Nivel 3 · Tipo Parcial)**
 
 Para \(A=\begin{bmatrix}0&1\\-6&-5\end{bmatrix}\), \(C=\begin{bmatrix}c&1\end{bmatrix}\), halla los valores de \(c\) que hacen el sistema no observable.
 
@@ -156,7 +169,7 @@ No observable para \(c=2\) y \(c=3\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial · opcional — puente a Control 2)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial · opcional — puente a Control 2)**
 
 > **Nota:** la ubicación de polos y observadores en espacio de estados se desarrollan en [Control 2, módulos 6–7](/curso/control-2/6). Resuélvelo solo si tu plan de estudios incluye ese tema en Control 1.
 
@@ -203,7 +216,7 @@ C(-A+BK)^{-1}B &= \frac{1}{32} \implies N=32
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Tipo Parcial)
+**Ejercicio 6 (Nivel 3 · Tipo Parcial)**
 
 Para \(G=\dfrac{1}{s+1}\), diseña \(T_d=\dfrac{16}{s^2+4s+16}\) con uno y con dos parámetros. Compara el numerador.
 
@@ -239,8 +252,17 @@ Sin cero en el numerador: la respuesta es la del modelo deseado. El integrador e
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), caps. 7–9; Nise, *Sistemas de control moderno*, caps. 10 y 12.
 
-#### Puente a la siguiente unidad
+#### Ejemplos
+
+**Puente a la siguiente unidad**
 Continúa ahora con el curso siguiente: [Control 2 — Módulo 0](/curso/control-2/0).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Bloque B — Estado y método algebraico»:** revisa signos, unidades y cada paso algebraico.
 
 ## Práctica rápida
 

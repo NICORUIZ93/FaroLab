@@ -12,7 +12,7 @@ El primer comando crea `package.json`, la ficha del proyecto donde npm anota lo 
 
 ## Aprende construyendo
 
-### Tema 1: Tipos básicos e inferencia · Básico · 15 min
+### Tema 1: Tipos básicos e inferencia · Fundamentos · 15 min
 
 #### Explicación
 
@@ -88,7 +88,7 @@ Sale el mismo error: TypeScript dedujo `number` del 2500. Por eso en Angular cas
 
 **Si no ves eso:** `node ejemplo.ts` dice que no conoce la extensión `.ts` → tu Node es anterior a 22.18; actualízalo con la LTS de nodejs.org. `npx` responde que ese no es el `tsc` que buscas → TypeScript no está instalado en esta carpeta; ejecuta `npm install typescript` en ella.
 
-### Tema 2: interface y type · Básico · 15 min
+### Tema 2: interface y type · Fundamentos · 15 min
 
 #### Explicación
 
@@ -174,7 +174,7 @@ Funciona igual. Fíjate en el `=` después del nombre: `type` le pone nombre a u
 
 **Si no ves eso:** en el ejemplo 2 `tsc` no imprime nada → la variable no tiene el tipo; revisa que diga `const pan: Producto`. En el ejemplo 3 sale un error de sintaxis → falta el `=` en `type Producto = {`; `interface` no lo lleva, `type` sí.
 
-### Tema 3: Tipos unión y tipos literales · Básico · 15 min
+### Tema 3: Tipos unión y tipos literales · Fundamentos · 15 min
 
 #### Explicación
 
@@ -259,7 +259,7 @@ Hola, Ana
 
 **Si no ves eso:** en el ejemplo 2 `tsc` no da error → ejecutaste `node` en vez de `npx tsc --noEmit`; `node` borra los tipos sin revisarlos. Lo mismo vale para todo el capítulo: los errores de tipo solo los muestra `tsc`.
 
-### Tema 4: Clases · Básico · 20 min
+### Tema 4: Clases · Fundamentos · 20 min
 
 #### Explicación
 
@@ -364,7 +364,7 @@ $ node ejemplo.ts
 
 **Si no ves eso:** sale `items is not defined` → escribiste `items.push` sin `this.`; dentro de la clase sus datos se leen con `this`. En el ejemplo 3 `tsc` sigue con `TS2341` → todavía tienes una línea `carrito.items…` afuera de la clase; bórrala y usa `cantidad()`.
 
-### Tema 5: Genéricos · Intermedio · 20 min
+### Tema 5: Genéricos · Aplicación · 20 min
 
 #### Explicación
 
@@ -454,7 +454,7 @@ $ node ejemplo.ts
 
 **Si no ves eso:** sale un error de sintaxis en la línea de `primero` → falta `<T>` antes de los paréntesis o quedó en otro lugar: `<T>(lista: T[]): T =>`. En el ejemplo 3 `T` no existe → la clase debe declararlo junto al nombre: `class Caja<T>`.
 
-### Tema 6: Tipos utilitarios: Partial, Pick, Omit y Record · Intermedio · 20 min
+### Tema 6: Tipos utilitarios: Partial, Pick, Omit y Record · Aplicación · 20 min
 
 #### Explicación
 
@@ -541,7 +541,7 @@ ejemplo.ts(3,7): error TS2741: Property 'mantecada' is missing in type '{ pandeb
 
 **Si no ves eso:** en el ejemplo 1 el precio sigue en 2500 → el orden del spread está al revés; los cambios van al final: `{ ...p, ...cambios }`. En el ejemplo 3 el error persiste → la clave está mal escrita (por ejemplo `Mantecada` con mayúscula); debe ser igual a la del tipo `Pan`.
 
-### Tema 7: Decoradores · Intermedio · 15 min
+### Tema 7: Decoradores · Aplicación · 15 min
 
 #### Explicación
 
@@ -609,7 +609,7 @@ Saludo se dibuja en <app-saludo>
 
 **Si no ves eso:** ejecutaste `node ejemplo.ts` y sale un error de sintaxis en el `@` → Node no ejecuta decoradores; primero `tsc` y después `node ejemplo.js` (con `.js`). Sale la salida del ejemplo 1 en el ejemplo 2 → no volviste a correr `tsc`, así que `ejemplo.js` es el viejo.
 
-### Tema 8: async/await con tipos: Promise<T> · Intermedio · 15 min
+### Tema 8: async/await con tipos: Promise<T> · Aplicación · 15 min
 
 #### Explicación
 

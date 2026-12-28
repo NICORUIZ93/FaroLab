@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -84,7 +84,7 @@ HTTP/1.1 404
 
 **Si no ves eso:** la aplicación no arranca y habla de PostgreSQL o de Docker → Docker está cerrado; ábrelo y vuelve a arrancar. El `POST` responde `401` → la clave quedó mal escrita; es `-u operador:operador123`, el usuario del capítulo 6.
 
-### Tema 2: @ConfigurationProperties con records · Básico · 15 min
+### Tema 2: @ConfigurationProperties con records · Fundamentos · 15 min
 
 #### Explicación
 
@@ -311,7 +311,7 @@ Ahora el tiempo máximo es 60 minutos. No compilaste nada distinto: cambió la c
 
 **Si no ves eso:** la aplicación no arranca porque no encuentra un bean `RepartoProperties` → falta `@ConfigurationPropertiesScan` en la clase principal. Sigue saliendo `45` → no reiniciaste (el YAML se lee al arrancar) o `tiempo-maximo` quedó fuera de `reparto:` por la sangría; debe ir dos espacios a la derecha, como `tarifa-base`.
 
-### Tema 3: Validar la configuración con @Validated · Básico · 10 min
+### Tema 3: Validar la configuración con @Validated · Fundamentos · 10 min
 
 #### Explicación
 
@@ -495,7 +495,7 @@ Las reglas siguen ahí; simplemente se cumplen.
 
 **Si no ves eso:** con `500` la aplicación arranca igual → falta `@Validated` en el record, o importaste `Validated` de otro paquete; debe ser `org.springframework.validation.annotation.Validated`. Las reglas no se aplican → `@Min` debe venir de `jakarta.validation.constraints.Min`.
 
-### Tema 4: Spring Boot Actuator: /actuator/health e /actuator/info · Básico · 20 min
+### Tema 4: Spring Boot Actuator: /actuator/health e /actuator/info · Fundamentos · 20 min
 
 #### Explicación
 
@@ -891,7 +891,7 @@ $ curl -s localhost:8080/actuator/info
 
 **Si no ves eso:** `/actuator/health` sigue en `401` → no reiniciaste, o la ruta en `requestMatchers` quedó mal escrita. `/actuator/info` responde `404` → falta `info` en `management.endpoints.web.exposure.include`. El `status` sale `DOWN` → PostgreSQL está apagado; abre Docker y reinicia.
 
-### Tema 5: Métricas con Micrometer · Intermedio · 15 min
+### Tema 5: Métricas con Micrometer · Aplicación · 15 min
 
 #### Explicación
 
@@ -1096,7 +1096,7 @@ Dos pedidos, `COUNT` 2.0. El contador vive en memoria: al reiniciar la aplicaci�
 
 **Si no ves eso:** `/actuator/metrics` responde `404` → falta `metrics` en la lista `include`, o no reiniciaste. El `COUNT` es mayor → ya habías creado pedidos desde el último arranque; el contador vive en memoria, así que reinicia y repite solo los dos `POST`.
 
-### Tema 6: Logs estructurados (logging.structured.format.console) · Intermedio · 10 min
+### Tema 6: Logs estructurados (logging.structured.format.console) · Aplicación · 10 min
 
 #### Explicación
 
@@ -1494,7 +1494,7 @@ Sin la variable, el log es texto y dice solo `Pedido creado`: los campos de `add
 
 **Si no ves eso:** sigue saliendo texto en el paso 1 → no reiniciaste, o `structured` quedó mal sangrado debajo de `logging:`. En el paso 2 sale JSON aun sin la variable → la dejaste con `export` en esa terminal; abre una nueva.
 
-### Tema 7: El error más común: el endpoint de Actuator no está expuesto · Básico · 10 min
+### Tema 7: El error más común: el endpoint de Actuator no está expuesto · Aplicación · 10 min
 
 #### Explicación
 

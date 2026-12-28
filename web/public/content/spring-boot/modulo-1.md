@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -63,7 +63,7 @@ El perfil `dev` está activo, los pedidos de ejemplo se crearon al arrancar y ca
 
 **Si no ves eso:** sale «Port 8080 was already in use» → quedó otra copia corriendo; detenla con `Ctrl+C` (capítulo 0, tema 8). Responde `404` en `/pedidos` → falta `PedidoController` del capítulo 0 en la carpeta `pedido`; créalo y vuelve a arrancar.
 
-### Tema 2: El contenedor de Spring (ApplicationContext) · Básico · 15 min
+### Tema 2: El contenedor de Spring (ApplicationContext) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -176,7 +176,7 @@ El controlador responde: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]
 
 **Si no ves eso:** sale `¿Hay un pedidoController? false` → escribiste el nombre con mayúscula inicial (`PedidoController`); el nombre del bean empieza en minúscula. No compila en `IO.println` → tu JDK no es el 25; revisa el capítulo 0, tema 2.
 
-### Tema 3: @Component y @Service · Básico · 15 min
+### Tema 3: @Component y @Service · Fundamentos · 15 min
 
 #### Explicación
 
@@ -335,7 +335,7 @@ Spring creó `pedidoService` por su `@Service`, igual que con `@Component`. `lis
 
 **Si no ves eso:** dice `false` aunque la anotación está → la clase quedó en un paquete fuera de `co.reparto.api` (revisa la línea `package`). No aparece la línea del correo → falta el `import org.springframework.stereotype.Component`, o no guardaste el archivo.
 
-### Tema 4: Inyección de dependencias por constructor · Básico · 20 min
+### Tema 4: Inyección de dependencias por constructor · Fundamentos · 20 min
 
 #### Explicación
 
@@ -508,7 +508,7 @@ El controlador muestra los pedidos que creó `PedidosDeEjemplo`: los dos recibie
 
 **Si no ves eso:** sigue saliendo la lista vieja → no reiniciaste o el controlador aún tiene `List.of(...)` escrito a mano; cámbialo por `servicio.listar()`. Sale `[]` después del Ejemplo 2 → `PedidosDeEjemplo` no tiene `@Component`; agrégalo y reinicia.
 
-### Tema 5: @Configuration y @Bean · Intermedio · 15 min
+### Tema 5: @Configuration y @Bean · Aplicación · 15 min
 
 #### Explicación
 
@@ -660,7 +660,7 @@ $ curl -s localhost:8080/pedidos
 
 **Si no ves eso:** la aplicación no arranca porque no hay un bean de tipo `Clock` → falta `@Configuration` o `@Bean` en `RelojConfig`; agrégalos. Sigue diciendo `12:30` → no guardaste `RelojConfig` o no reiniciaste.
 
-### Tema 6: @Primary y @Qualifier · Intermedio · 20 min
+### Tema 6: @Primary y @Qualifier · Aplicación · 20 min
 
 #### Explicación
 
@@ -919,7 +919,7 @@ $ curl -s localhost:8080/pedidos
 
 **Si no ves eso:** con `@Qualifier` sigue saliendo `Correo para` → no guardaste `PedidoService` o el nombre está mal escrito (debe ser `notificadorSms`, con minúscula inicial). No compila `@Primary` → falta `import org.springframework.context.annotation.Primary`.
 
-### Tema 7: application.yml y perfiles (@Profile, spring.profiles.active) · Intermedio · 20 min
+### Tema 7: application.yml y perfiles (@Profile, spring.profiles.active) · Aplicación · 20 min
 
 #### Explicación
 
@@ -1078,7 +1078,7 @@ $ curl -s localhost:8080/pedidos
 
 **Si no ves eso:** la aplicación falla porque no resuelve `${reparto.sms.remitente}` → la sangría del YAML está mal; usa dos espacios por nivel, nunca tabulaciones. Con `dev` sigue saliendo `85432` → el archivo no se llama exactamente `application-dev.yml` o no está en `src/main/resources`.
 
-### Tema 8: El error más común: NoSuchBeanDefinitionException · Básico · 15 min
+### Tema 8: El error más común: NoSuchBeanDefinitionException · Aplicación · 15 min
 
 #### Explicación
 

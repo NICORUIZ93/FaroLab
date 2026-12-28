@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos: el mapa del servicio · Básico · 10 min
+### Tema 1: Dónde estamos: el mapa del servicio · Fundamentos · 10 min
 
 #### Explicación
 
@@ -96,7 +96,7 @@ Tres módulos, cada paquete en su lugar. Los archivos de `src/main` son exactame
 **Si no ves eso:** si en el paso 1 fallan cinco pruebas de tarifa, quedó `POR_KILO` en `1_000` del ejemplo 3 del tema 2 del capítulo 17 → vuelve a `1_500`. Si en la lista falta algún archivo de prueba, regresa al tema del capítulo 17 donde se escribe y guárdalo en su ruta.
 
 
-### Tema 2: El ciclo completo con bootRun y curl · Básico · 15 min
+### Tema 2: El ciclo completo con bootRun y curl · Fundamentos · 15 min
 
 #### Explicación
 
@@ -165,7 +165,7 @@ Cada petición pasó por el adaptador web, un puerto de entrada, `PedidoService`
 
 **Si no ves eso:** si `./gradlew bootRun` sin el prefijo `:adapters:` no hace nada útil, es lo esperado: la aplicación vive en el módulo `adapters`. Si el aviso no sale en el log, arrancaste con la propiedad de `mensajes.py` → arranca sin `--args`. Si un `curl` responde `404`, el id no es el que te devolvió el primer `curl`.
 
-### Tema 3: Las reglas del ciclo vistas desde HTTP · Intermedio · 15 min
+### Tema 3: Las reglas del ciclo vistas desde HTTP · Aplicación · 15 min
 
 #### Explicación
 
@@ -235,7 +235,7 @@ El conductor en blanco se rechaza; con `Carlos Ruiz` pasa a `ASIGNADO`; una segu
 
 **Si no ves eso:** si alguna regla responde `500` en vez de `422`, el dominio lanza otra excepción que no es `ReglaDeNegocioException` → revísalo en `Pedido.java`. Si el conductor en blanco queda asignado, `asignarConductor` revisa `null` pero no `isBlank()`.
 
-### Tema 4: Todas las pruebas en verde · Básico · 10 min
+### Tema 4: Todas las pruebas en verde · Aplicación · 10 min
 
 #### Explicación
 
@@ -292,7 +292,7 @@ BUILD SUCCESSFUL in 22s
 
 **Si no ves eso:** si solo falla `PedidoPostgresTest`, Docker está apagado → enciéndelo y repite. Si aparecen menos de 25 líneas, falta algún archivo de prueba del capítulo 17 o quedó en `src/main` en vez de `src/test`. Si `PedidoControllerTest` falla con `No qualifying bean`, le falta un `@MockitoBean`.
 
-### Tema 5: El error más común: la hexagonal de mentira · Intermedio · 15 min
+### Tema 5: El error más común: la hexagonal de mentira · Aplicación · 15 min
 
 #### Explicación
 
@@ -383,7 +383,7 @@ Se guardó un pedido imposible. En Reparto, el mismo pedido choca con `Pedido.cr
 **Si no ves eso:** si en el ejemplo 1 no sale la traza, falta la línea `Thread.dumpStack();` en el adaptador de salida. Si Java dice que no encuentra la clase principal, `Mentira` no es la primera clase del archivo → déjala arriba, como en el ejemplo.
 
 
-### Tema 6: Capas que solo pasan datos · Intermedio · 10 min
+### Tema 6: Capas que solo pasan datos · Aplicación · 10 min
 
 #### Explicación
 
@@ -463,7 +463,7 @@ Ocho cambios para un dato que nadie transforma.
 **Si no ves eso:** si en el paso 2 sale `telefono=null`, uno de los tres mapeos sigue sin pasar el teléfono → revísalos en orden. Si quedan errores de compilación, el `main` todavía crea el `PedidoRequest` con dos valores: agrégale `"300 123 4567"`.
 
 
-### Tema 7: Cuándo NO usar hexagonal · Básico · 10 min
+### Tema 7: Cuándo NO usar hexagonal · Aplicación · 10 min
 
 #### Explicación
 

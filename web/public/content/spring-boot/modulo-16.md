@@ -14,7 +14,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min
+### Tema 1: Dónde estamos: un proyecto nuevo · Fundamentos · 10 min
 
 #### Explicación
 
@@ -90,7 +90,7 @@ compila bien
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip` o abre el zip con tu explorador de archivos. Gradle se queja de la versión de Java → ejecuta `java -version`; debe decir 25, y si no, apunta `JAVA_HOME` al JDK 25. Falta `spring-boot-starter-websocket` → pusiste `dependencies=web` sin `websocket`; vuelve a generar con `dependencies=websocket,web`.
 
-### Tema 2: Configurar el servidor STOMP (`/ws-reparto`) · Intermedio · 20 min
+### Tema 2: Configurar el servidor STOMP (`/ws-reparto`) · Aplicación · 20 min
 
 #### Explicación
 
@@ -167,7 +167,7 @@ arrancó
 
 **Si no ves eso:** `404` en `/ws-reparto` → la clase de configuración no está en `co.reparto.api` (Spring solo lee de ahí hacia abajo) o falta `@Configuration`. `Port 8080 was already in use` → otra aplicación usa el puerto; ciérrala o agrega `server.port=8081` a `application.properties` y cambia el puerto en los comandos.
 
-### Tema 3: `@MessageMapping` y `@SendTo`: la telemetría GPS · Intermedio · 20 min
+### Tema 3: `@MessageMapping` y `@SendTo`: la telemetría GPS · Aplicación · 20 min
 
 #### Explicación
 
@@ -240,7 +240,7 @@ compila bien
 
 **Si no ves eso:** `cannot find symbol` en `DestinationVariable` → falta el `import` del paquete `org.springframework.messaging.handler.annotation`. El tema 4 mostrará los mensajes de verdad; aquí solo se compila.
 
-### Tema 4: Prueba en caliente: observadores y conductor reales · Intermedio · 25 min
+### Tema 4: Prueba en caliente: observadores y conductor reales · Aplicación · 25 min
 
 #### Explicación
 
@@ -358,7 +358,7 @@ c.txt:0
 
 **Si no ves eso:** `WebSocket is not defined` → tu Node es anterior a la versión 22; actualízalo. `ECONNREFUSED` → la aplicación no está corriendo o usa otro puerto. El observador no recibe nada → arrancó después del conductor (se suscribe tarde) o el número de pedido no coincide.
 
-### Tema 5: Prueba automática de regresión con `WebSocketStompClient` · Intermedio · 25 min
+### Tema 5: Prueba automática de regresión con `WebSocketStompClient` · Aplicación · 25 min
 
 #### Explicación
 
@@ -477,7 +477,7 @@ las pruebas pasan otra vez
 
 **Si no ves eso:** `cannot find symbol` en `JacksonJsonMessageConverter` → falta `spring-boot-starter-websocket-test` o la dependencia de Jackson; mira el tema 1. La prueba falla a veces con `null` → la suscripción tardó más que el `Thread.sleep(300)`; en un computador lento sube a 1000.
 
-### Tema 6: El error más común: aceptar cualquier origen (`*`) · Avanzado · 20 min
+### Tema 6: El error más común: aceptar cualquier origen (`*`) · Integración · 20 min
 
 #### Explicación
 
@@ -551,7 +551,7 @@ grep -c 'setAllowedOriginPatterns("http://localhost:\*")' src/main/java/co/repar
 
 **Para ir más allá:** [WebSocket en la documentación de Spring](https://docs.spring.io/spring-framework/reference/web/websocket.html) · [El protocolo STOMP](https://stomp.github.io/stomp-specification-1.2.html) · [Seguridad de WebSocket y el origen (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#websocket-implementation-hints)
 
-### Tema 7: Varias copias y broker externo con enableStompBrokerRelay · Avanzado · 25 min
+### Tema 7: Varias copias y broker externo con enableStompBrokerRelay · Integración · 25 min
 
 #### Explicación
 

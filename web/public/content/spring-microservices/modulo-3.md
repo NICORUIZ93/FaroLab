@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -62,7 +62,7 @@ Al final de este capítulo, crear un pedido producirá un aviso en otro servicio
 
 **Si no ves eso:** si el paso 2 responde 500, falta el `@ExceptionHandler(ResourceAccessException.class)` del capítulo 2. Si el paso 1 responde 404, el pedido 1 no existe en tu base: créalo con el `POST`.
 
-### Tema 2: Eventos de dominio · Básico · 20 min
+### Tema 2: Eventos de dominio · Fundamentos · 20 min
 
 #### Explicación
 
@@ -430,7 +430,7 @@ Un pedido sin conductor no se puede entregar (409). Cada hecho que sí pasó dej
 
 **Si no ves eso:** si no aparece ninguna línea `Ocurrió:`, a `RegistroDeEventos` le falta `@Component` o a sus métodos `@EventListener`. Si la entrega sin asignar responde 500, falta el `@ExceptionHandler(PedidoNoAsignadoException.class)`.
 
-### Tema 3: Publicar con Kafka desde pedidos-service · Intermedio · 25 min
+### Tema 3: Publicar con Kafka desde pedidos-service · Aplicación · 25 min
 
 #### Explicación
 
@@ -645,7 +645,7 @@ Los dos eventos del pedido 4 están guardados en Kafka, con la clave `4`, aunque
 
 **Si no ves eso:** si el log repite `Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected`, Kafka no está arriba: revisa `docker compose ps`. El `ERROR … TimeoutException` al final del consumidor de consola es normal: es `--timeout-ms` cerrándolo.
 
-### Tema 4: Consumir en notificaciones-service · Intermedio · 25 min
+### Tema 4: Consumir en notificaciones-service · Aplicación · 25 min
 
 #### Explicación
 
@@ -802,7 +802,7 @@ $ ./gradlew :notificaciones-service:bootRun
 
 **Si no ves eso:** si Gradle dice `project 'notificaciones-service' not found`, falta en el `include` de `settings.gradle.kts`. Si arranca pero no llega ningún aviso, revisa que `topics = "pedidos"` esté escrito igual que el tópico de `KafkaConfig`.
 
-### Tema 5: El contrato del evento (JSON versionado) · Intermedio · 20 min
+### Tema 5: El contrato del evento (JSON versionado) · Aplicación · 20 min
 
 #### Explicación
 
@@ -870,7 +870,7 @@ El JSON nuevo trae `"version":2` y `"valor":21000`; el consumidor viejo ignora l
 
 **Si no ves eso:** si `__TypeId__` muestra el nombre completo de la clase, falta `spring.json.type.mapping` en el productor. Si pedidos no compila, quedó el `new PedidoCreado(...)` de tres argumentos en `PedidoService`.
 
-### Tema 6: El error más común: el consumidor no conoce el tipo del mensaje · Intermedio · 15 min
+### Tema 6: El error más común: el consumidor no conoce el tipo del mensaje · Aplicación · 15 min
 
 #### Explicación
 

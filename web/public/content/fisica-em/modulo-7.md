@@ -1,6 +1,8 @@
 # Módulo 7: Circuitos de corriente alterna y ondas electromagnéticas
 
-Con resistencias, capacitores y bobinas alimentados por la tensión senoidal de un generador, aparecen la **reactancia**, la **impedancia**, el **factor de potencia** y la **resonancia**: todo el lenguaje de Circuitos II. Al final, las ecuaciones de Maxwell unen todo el curso y predicen que un campo eléctrico y uno magnético que se regeneran mutuamente viajan por el espacio a la velocidad de la luz: las ondas de radio, Wi-Fi y la luz misma. Cierra con el **Taller 7**: analizar un RLC en serie conectado a 120 V / 60 Hz, un transformador y las longitudes de onda de señales reales.
+Con resistencias, capacitores y bobinas alimentados por la tensión senoidal de un generador, aparecen la **reactancia**, la **impedancia**, el **factor de potencia** y la **resonancia**: todo el lenguaje de Circuitos II.
+
+Al final, las ecuaciones de Maxwell unen todo el curso y predicen que un campo eléctrico y uno magnético que se regeneran mutuamente viajan por el espacio a la velocidad de la luz: las ondas de radio, Wi-Fi y la luz misma. Cierra con el **Taller 7**: analizar un RLC en serie conectado a 120 V / 60 Hz, un transformador y las longitudes de onda de señales reales.
 
 > 📖 **Lee en tu libro:** Serway, capítulos 11 y 12 (en el PDF, capítulos 33 y 34), páginas 310–364 del índice (**PDF 318–377**).
 
@@ -8,7 +10,9 @@ Con resistencias, capacitores y bobinas alimentados por la tensión senoidal de 
 
 ## Aprende construyendo
 
-### Tema 1: R, L y C en corriente alterna: la reactancia · Intermedio · 45 min
+### Tema 1: R, L y C en corriente alterna: la reactancia · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Serway 11.1 a 11.4 (PDF 318–328). Estudia los **Ejemplos 33.2** y **33.3** (circuitos completamente inductivo y capacitivo).
 
@@ -32,9 +36,13 @@ Esas dos frases son el principio de **todos los filtros** (Serway 11.9).
 
 **Regla mnemotécnica:** **ELI the ICE man**: en la bobina (L) la tensión (E) va antes que la corriente (I); en el capacitor (C), la corriente (I) va antes que la tensión (E).
 
+#### Ejemplos
+
 > **Error común:** sumar \(R + X_L\) directamente. Están desfasadas 90°: se combinan como catetos de un triángulo (Tema 2).
 
-**Comprueba.** ¿Cuánto vale \(X_C\) de un capacitor de 50 µF a 60 Hz?
+#### Comprueba que funciona
+
+¿Cuánto vale \(X_C\) de un capacitor de 50 µF a 60 Hz?
 
 <details>
 <summary>Ver solución</summary>
@@ -43,7 +51,9 @@ Esas dos frases son el principio de **todos los filtros** (Serway 11.9).
 
 </details>
 
-### Tema 2: El circuito RLC en serie y la impedancia · Intermedio · 50 min
+### Tema 2: El circuito RLC en serie y la impedancia · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Serway 11.5 (PDF 327–331). Estudia el **Ejemplo 33.4** (análisis de un RLC en serie).
 
@@ -55,10 +65,14 @@ Esas dos frases son el principio de **todos los filtros** (Serway 11.9).
 
 En notación compleja es simplemente \(Z = R + j(X_L - X_C)\), y la ley de Ohm \(\mathbf{I} = \frac{\mathbf{V}}{Z}\) se hace dividiendo complejos en polar, como en el Taller 7 de Matemáticas Base.
 
+#### Ejemplos
+
 - Si \(X_L > X_C\), el circuito es **inductivo**: la corriente se atrasa.
 - Si \(X_C > X_L\), es **capacitivo**: la corriente se adelanta.
 
-**Comprueba.** \(R = 3\ \Omega\), \(X_L = 8\ \Omega\), \(X_C = 4\ \Omega\). ¿Impedancia y ángulo?
+#### Comprueba que funciona
+
+\(R = 3\ \Omega\), \(X_L = 8\ \Omega\), \(X_C = 4\ \Omega\). ¿Impedancia y ángulo?
 
 <details>
 <summary>Ver solución</summary>
@@ -67,7 +81,9 @@ En notación compleja es simplemente \(Z = R + j(X_L - X_C)\), y la ley de Ohm \
 
 </details>
 
-### Tema 3: Potencia, factor de potencia y resonancia · Intermedio · 45 min
+### Tema 3: Potencia, factor de potencia y resonancia · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Serway 11.6 y 11.7 (PDF 331–337). Estudia los **Ejemplos 33.5** (potencia promedio) y **33.6** (RLC resonante).
 
@@ -85,9 +101,13 @@ En notación compleja es simplemente \(Z = R + j(X_L - X_C)\), y la ley de Ohm \
 \boxed{\omega_0 = \frac{1}{\sqrt{LC}}}
 \]
 
+#### Ejemplos
+
 Es la misma frecuencia de oscilación del LC del Capítulo 6. Así sintoniza una radio: gira un capacitor variable hasta que la frecuencia de resonancia coincida con la de la emisora.
 
-**Comprueba.** ¿Cuánto vale el factor de potencia en resonancia?
+#### Comprueba que funciona
+
+¿Cuánto vale el factor de potencia en resonancia?
 
 <details>
 <summary>Ver solución</summary>
@@ -96,7 +116,9 @@ Es la misma frecuencia de oscilación del LC del Capítulo 6. Así sintoniza una
 
 </details>
 
-### Tema 4: El transformador y la transmisión de energía · Básico · 30 min
+### Tema 4: El transformador y la transmisión de energía · Aplicación · 30 min
+
+#### Explicación
 
 > 📖 Serway 11.8 y 11.9 (PDF 335–341). Estudia el **Ejemplo 33.7** (la economía de la potencia de CA).
 
@@ -110,9 +132,13 @@ Si baja la tensión, sube la corriente en la misma proporción: la potencia se c
 
 **Por qué la red es alterna:** solo con CA funciona el transformador, que permite subir a cientos de kilovoltios para transportar con poca corriente (pérdidas \(I^2R\) mínimas) y bajar a 120 V en tu casa.
 
+#### Ejemplos
+
 **Rectificadores y filtros (Serway 11.9):** un diodo deja pasar la corriente en un solo sentido y convierte la alterna en pulsos; un capacitor grande los «rellena». Así es cualquier fuente de alimentación, y lo estudiarás a fondo en Electrónica I.
 
-**Comprueba.** Un transformador de 120 V a 12 V tiene 1000 vueltas en el primario. ¿Cuántas en el secundario?
+#### Comprueba que funciona
+
+Un transformador de 120 V a 12 V tiene 1000 vueltas en el primario. ¿Cuántas en el secundario?
 
 <details>
 <summary>Ver solución</summary>
@@ -121,7 +147,9 @@ Si baja la tensión, sube la corriente en la misma proporción: la potencia se c
 
 </details>
 
-### Tema 5: Ecuaciones de Maxwell y ondas electromagnéticas · Intermedio · 45 min
+### Tema 5: Ecuaciones de Maxwell y ondas electromagnéticas · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Serway capítulo 12 (PDF 350–377). Estudia los **Ejemplos 34.1** (corriente de desplazamiento) y **34.2** (una onda electromagnética).
 
@@ -144,9 +172,13 @@ Coincidía con la velocidad de la luz medida: **la luz es una onda electromagné
 
 **Relaciones útiles:** \(c = \lambda f\) y \(E = cB\) en cada punto de la onda. Las antenas (Serway 12.6) se diseñan con tamaños del orden de \(\frac{\lambda}{4}\) o \(\frac{\lambda}{2}\).
 
+#### Ejemplos
+
 **El espectro (Serway 12.7):** radio, microondas, infrarrojo, luz visible, ultravioleta, rayos X y gamma son la misma onda con distinta frecuencia.
 
-**Comprueba.** ¿Qué longitud de onda tiene una emisora FM de 100 MHz?
+#### Comprueba que funciona
+
+¿Qué longitud de onda tiene una emisora FM de 100 MHz?
 
 <details>
 <summary>Ver solución</summary>
@@ -156,6 +188,8 @@ Coincidía con la velocidad de la luz medida: **la luz es una onda electromagné
 </details>
 
 ### Tema 6: El vector de Poynting: hacia dónde viaja la energía · Experto · 35 min
+
+#### Explicación
 
 **Para qué sirve:** dice cuánta potencia transporta una onda: antenas, radiación solar y enlaces inalámbricos.
 
@@ -171,6 +205,8 @@ Se mide en \(\text{W/m}^2\) y apunta hacia donde va la energía. En una onda pla
 I = \frac{E_0^2}{2\mu_0 c}
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto.** La luz del Sol llega con unos \(1361\ \text{W/m}^2\) fuera de la atmósfera.
 
 1. \(E_0 = \sqrt{2\mu_0 c I}\), con \(\mu_0 c \approx 376{,}7\ \Omega\).
@@ -180,7 +216,9 @@ I = \frac{E_0^2}{2\mu_0 c}
 
 > **Error común:** usar \(E_0\) sin el \(\tfrac12\). El promedio de \(\cos^2\) es un medio.
 
-**Comprueba.** Una antena emite 100 W en todas direcciones. ¿Intensidad a 10 m?
+#### Comprueba que funciona
+
+Una antena emite 100 W en todas direcciones. ¿Intensidad a 10 m?
 
 <details>
 <summary>Ver solución</summary>
@@ -327,6 +365,8 @@ unidad:
 tolerancia: 2%
 pista: \(f=c/\lambda\).
 solucion: \(3\times10^8/3=1\times10^8\ \text{Hz}\).
+paso: \(3\times10^8/3=1\times10^8\ \text{Hz}\).
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -337,4 +377,6 @@ unidad: Ω
 tolerancia: 1%
 pista: \(X_L=\omega L\).
 solucion: \(377\cdot0{,}1=37{,}7\ \Omega\).
+paso: \(377\cdot0{,}1=37{,}7\ \Omega\).
+paso: Resultado comprobado: 37.7.
 ```

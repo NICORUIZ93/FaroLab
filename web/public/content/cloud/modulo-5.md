@@ -43,7 +43,7 @@ aws sts get-caller-identity --query Account --output text
 
 ## Aprende construyendo
 
-### Tema 1: IAM: usuarios, grupos y claves de acceso · Básico · 45 min
+### Tema 1: IAM: usuarios, grupos y claves de acceso · Fundamentos · 45 min
 
 #### Explicación
 
@@ -132,7 +132,7 @@ Un usuario puede tener como máximo **dos** claves a la vez, para poder rotarlas
 
 **Si no ves eso:** si `add-user-to-group` dice `NoSuchEntity`, el usuario o el grupo no existe (revisa con `list-users` y `list-groups`); si `create-access-key` dice `LimitExceeded`, el usuario ya tiene dos claves: borra una con `delete-access-key`.
 
-### Tema 2: Políticas: permitir y denegar · Intermedio · 50 min
+### Tema 2: Políticas: permitir y denegar · Aplicación · 50 min
 
 #### Explicación
 

@@ -104,7 +104,7 @@ PID nuevo: systemd lo reinició (active)
 
 **Si no ves eso:** tras editar la unidad repite `daemon-reload`.
 
-### Tema 2: Investigar incidentes en segundos con journalctl · Integración · 40 min
+### Tema 2: Investigar incidentes en segundos con journalctl · Experto · 40 min
 
 #### Explicación
 

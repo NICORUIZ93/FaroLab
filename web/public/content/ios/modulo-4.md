@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: `async`/`await` y `Task`: esperar sin bloquear · Intermedio · 40 min
+### Tema 1: `async`/`await` y `Task`: esperar sin bloquear · Aplicación · 40 min
 
 #### Explicación
 
@@ -168,7 +168,7 @@ El compilador no deja llamar una función `async` desde código que no admite co
 
 **Si no ves eso:** si `swift run` se queja de `await` en el nivel superior, confirma que el archivo se llama `main.swift` y que `Package.swift` usa `swift-tools-version: 6.0`. Los tiempos se miden con una tolerancia amplia (0.6 s y 0.5 s) para que un Mac cargado no cambie el resultado.
 
-### Tema 2: Concurrencia estructurada: grupos, cancelación y tiempo límite · Avanzado · 45 min
+### Tema 2: Concurrencia estructurada: grupos, cancelación y tiempo límite · Integración · 45 min
 
 #### Explicación
 
@@ -339,7 +339,7 @@ Esa tarea ignora la cancelación con `try?`: `Task.isCancelled` es `true`, pero 
 
 **Si no ves eso:** si las líneas del Ejemplo 3 salen al revés, revisa que `cancelAll()` esté **después** de `grupo.next()`. Si el compilador protesta por `Sendable` en `conLimite`, copia la firma exactamente como está.
 
-### Tema 3: Actores: carreras de datos y reentrancia · Avanzado · 45 min
+### Tema 3: Actores: carreras de datos y reentrancia · Integración · 45 min
 
 #### Explicación
 
@@ -503,7 +503,7 @@ Ahora se verifica y se descuenta **sin pausas en medio**; el `await` quedó al f
 
 **Si no ves eso:** si el Ejemplo 2 compila, confirma que `Package.swift` usa `swift-tools-version: 6.0` (el modo Swift 6 es el que activa la comprobación). Si el orden de los dos retiros cambia entre ejecuciones, es normal: lo que importa es el saldo.
 
-### Tema 4: `Sendable`, `@MainActor` y la concurrencia estricta de Swift 6 · Avanzado · 50 min
+### Tema 4: `Sendable`, `@MainActor` y la concurrencia estricta de Swift 6 · Integración · 50 min
 
 #### Explicación
 
@@ -654,7 +654,7 @@ Sin el `await`, el compilador se niega. Es la regla que evita tocar la interfaz 
 
 **Si no ves eso:** si el Ejemplo 2 compila, confirma `swift-tools-version: 6.0` en `Package.swift`: es lo que activa la verificación estricta. Si ves advertencias en lugar de errores, falta ese modo.
 
-### Tema 5: `AsyncSequence` y `AsyncStream`: valores que llegan con el tiempo · Avanzado · 40 min
+### Tema 5: `AsyncSequence` y `AsyncStream`: valores que llegan con el tiempo · Integración · 40 min
 
 #### Explicación
 

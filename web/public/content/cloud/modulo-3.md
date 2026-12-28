@@ -49,7 +49,7 @@ aws sts get-caller-identity --query Account --output text
 
 ## Aprende construyendo
 
-### Tema 1: Colas y mensajes: enviar, recibir y borrar · Básico · 45 min
+### Tema 1: Colas y mensajes: enviar, recibir y borrar · Fundamentos · 45 min
 
 #### Explicación
 
@@ -154,7 +154,7 @@ Ahora sí: ni esperando ni escondido. El mensaje desapareció para siempre.
 
 **Si no ves eso:** si `receive-message` no devuelve nada y la cola dice tener mensajes, están «no visibles» por una recepción anterior (espera su tiempo de visibilidad); si `send-message` falla con `QueueDoesNotExist`, revisa que la URL de `$q` sea la de la cola correcta.
 
-### Tema 2: Tiempo de visibilidad, retrasos y envíos en lote · Intermedio · 50 min
+### Tema 2: Tiempo de visibilidad, retrasos y envíos en lote · Aplicación · 50 min
 
 #### Explicación
 
@@ -260,7 +260,7 @@ ampliado
 
 **Si no ves eso:** si el mensaje no reaparece, espera un segundo más que el tiempo de visibilidad; si `purge-queue` dice `PurgeQueueInProgress`, en AWS real hay que esperar un minuto entre purgas.
 
-### Tema 3: Mensajes que fallan: cola de mensajes muertos (DLQ) · Intermedio · 50 min
+### Tema 3: Mensajes que fallan: cola de mensajes muertos (DLQ) · Aplicación · 50 min
 
 #### Explicación
 

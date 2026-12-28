@@ -14,7 +14,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos: un proyecto nuevo · Básico · 10 min
+### Tema 1: Dónde estamos: un proyecto nuevo · Fundamentos · 10 min
 
 #### Explicación
 
@@ -87,7 +87,7 @@ compila bien
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Falta `spring-boot-starter-webservices` → generaste con otra dependencia; repite con `dependencies=web-services`.
 
-### Tema 2: El contrato XSD y el WSDL que se publica solo · Intermedio · 25 min
+### Tema 2: El contrato XSD y el WSDL que se publica solo · Aplicación · 25 min
 
 #### Explicación
 
@@ -257,7 +257,7 @@ Mira la línea `soap:address`: es la URL por la que lo pediste (`localhost:8080`
 
 **Si no ves eso:** `404` en `/ws/guias.wsdl` → el bean no se llama `guias` o el servlet no está en `/ws/*`. `Port 8080 was already in use` → otra copia sigue corriendo; ciérrala con `pkill -f RepartoApiApplication`.
 
-### Tema 3: El `@Endpoint`: XML tipado sin concatenar Strings · Avanzado · 30 min
+### Tema 3: El `@Endpoint`: XML tipado sin concatenar Strings · Integración · 30 min
 
 #### Explicación
 
@@ -527,7 +527,7 @@ La dirección tenía un `&` («Local 3») y en la respuesta viaja como `&amp;`: 
 
 **Si no ves eso:** `HTTP 404` con una guía válida → el espacio de nombres del sobre no es exactamente `http://reparto.co/guias` (tema 6). `HTTP 500` con `Server` → mira el tema 6. `Unsupported Media Type` → olvidaste `Content-Type: text/xml`.
 
-### Tema 4: Errores de negocio con `@SoapFault` · Intermedio · 20 min
+### Tema 4: Errores de negocio con `@SoapFault` · Integración · 20 min
 
 #### Explicación
 
@@ -591,7 +591,7 @@ Dos cosas para notar: `faultcode` es `SOAP-ENV:Client`, y el HTTP es `500`. En S
 
 **Si no ves eso:** el fault sale `Server` con tu excepción anotada → no reiniciaste el servidor tras agregar la anotación. Si no ves tu mensaje, la excepción no pasa el texto a `super(...)`.
 
-### Tema 5: Pruebas automáticas con `MockWebServiceClient` · Intermedio · 25 min
+### Tema 5: Pruebas automáticas con `MockWebServiceClient` · Integración · 25 min
 
 #### Explicación
 
@@ -713,7 +713,7 @@ las pruebas pasan otra vez
 
 **Si no ves eso:** `package org.springframework.ws.test.server does not exist` → falta `spring-boot-starter-webservices-test` (tema 1). Una prueba falla por espacios o saltos de línea → compara con `payload(...)` (XML), no con texto.
 
-### Tema 6: Los dos errores clásicos: hijos sin espacio de nombres y namespace distinto · Avanzado · 20 min
+### Tema 6: Los dos errores clásicos: hijos sin espacio de nombres y namespace distinto · Integración · 20 min
 
 #### Explicación
 

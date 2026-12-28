@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Cuándo un comentario sobra · Básico · 10 min
+### Tema 1: Cuándo un comentario sobra · Fundamentos · 10 min
 
 #### Explicación
 
@@ -86,7 +86,7 @@ Misma salida, sin un solo comentario. Si mañana cambia `PRECIO_POR_KILO`, no qu
 
 **Si no ves eso:** si sale `cannot find symbol` con `calc`, en el `main` quedó el nombre viejo → cámbialo por `calcularTarifa`. Si sale otro número, cambiaste el valor de una constante al copiar.
 
-### Tema 2: Comentarios que explican el porqué · Básico · 10 min
+### Tema 2: Comentarios que explican el porqué · Fundamentos · 10 min
 
 #### Explicación
 
@@ -164,7 +164,7 @@ Misma salida. El nombre dice el cómo; el comentario dice algo que el código nu
 
 **Si no ves eso:** si sale `8450`, falta el redondeo (el método o la cuenta que lleva a la centena) → copia el ejemplo completo. Si sale `8400`, escribiste `100` en vez de `100.0` dentro de `Math.round` y la división cortó los decimales → deja `100.0`.
 
-### Tema 3: Comentarios de advertencia y TODO · Básico · 10 min
+### Tema 3: Comentarios de advertencia y TODO · Fundamentos · 10 min
 
 #### Explicación
 
@@ -243,7 +243,7 @@ Misma salida. La advertencia dice qué no tocar y por qué; el TODO deja anotado
 
 **Si no ves eso:** si sale `9300`, el 10 % se está sumando antes de redondear, justo lo que la advertencia prohíbe → deja primero el redondeo y después el recargo. Si sale un error en la línea del comentario, se perdieron las dos barras `//` al copiar.
 
-### Tema 4: Javadoc para la API pública · Intermedio · 15 min
+### Tema 4: Javadoc para la API pública · Aplicación · 15 min
 
 #### Explicación
 
@@ -332,7 +332,7 @@ No sale ningún aviso, y la página `docs/Tarifas.html` existe: ábrela en el na
 **Si no ves eso:** si la terminal no reconoce `javadoc`, tienes un JRE y no el JDK → instala el JDK 25 (módulo 0, tema 5). Si en el ejemplo 2 sigue saliendo un aviso, falta la etiqueta que nombra ese aviso o el comentario no empieza con `/**`.
 
 
-### Tema 5: Código comentado: se borra · Básico · 10 min
+### Tema 5: Código comentado: se borra · Aplicación · 10 min
 
 #### Explicación
 
@@ -433,7 +433,7 @@ Ahí está la fórmula vieja completa. Por eso el código comentado no hace falt
 
 **Si no ves eso:** si `git` dice `not a git repository`, la carpeta no es un repositorio → ejecuta `git init` y haz los dos commits antes. Si `HEAD~1` falla, solo hay un commit → guarda primero la versión con comentarios y luego la limpia, cada una con su `git commit`.
 
-### Tema 6: Formato vertical · Básico · 10 min
+### Tema 6: Formato vertical · Aplicación · 10 min
 
 #### Explicación
 
@@ -519,7 +519,7 @@ Misma salida: el orden de los métodos no cambia lo que hace el programa, solo l
 
 **Si no ves eso:** si aparece `class, interface, enum, or record expected`, al reordenar quedó una llave `}` de más o de menos → cada método debe cerrar su llave antes de que empiece el siguiente. Si la salida cambia, se modificó un número al mover la constante.
 
-### Tema 7: Formato horizontal · Básico · 10 min
+### Tema 7: Formato horizontal · Aplicación · 10 min
 
 #### Explicación
 
@@ -588,7 +588,7 @@ Misma salida. La sangría muestra que `tarifa += 4000;` está dentro del `if`, y
 
 **Si no ves eso:** si sale `Ana Torres, express: 8600 pesos`, al separar en líneas el `tarifa += 4000;` quedó fuera del `if` o el `true` se volvió `false` → revisa las llaves del `if`. Si sale `reached end of file while parsing`, falta una llave de cierre.
 
-### Tema 8: Formateador automático · Intermedio · 15 min
+### Tema 8: Formateador automático · Aplicación · 15 min
 
 #### Explicación
 
@@ -714,7 +714,7 @@ El formateador no le agrega llaves al `if` de una línea: esa decisión es tuya.
 
 **Si no ves eso:** si la terminal dice que no existe `./gradlew`, al proyecto le falta el wrapper de Gradle → créalo como explica el capítulo 6. Si `spotlessCheck` pasa en el ejemplo 1, el archivo no quedó en la ruta `src/main/java/co/reparto/` → muévelo ahí, con esa misma ruta.
 
-### Tema 9: Revisión de código (Code Review) efectiva y lista de verificación · Fundamentos · 35 min
+### Tema 9: Revisión de código (Code Review) efectiva y lista de verificación · Aplicación · 35 min
 
 #### Explicación
 
@@ -769,7 +769,7 @@ PR con problemas (3): [PR demasiado grande (>400 lineas): dividir antes de revis
 
 **Si no ves eso:** comprueba que ejecutas `java` (JDK 21 o superior) desde la carpeta donde guardaste `RevisionPR.java`.
 
-### Tema 10: Análisis estático de calidad con SonarQube y Quality Gates · Fundamentos · 40 min
+### Tema 10: Análisis estático de calidad con SonarQube y Quality Gates · Aplicación · 40 min
 
 #### Explicación
 

@@ -9,7 +9,7 @@
 **Para practicar:** un paquete nuevo `ruta-final` con cuatro destinos (`Dominio`, `Datos`, `Presentacion`, `Interfaz`) y una carpeta de pruebas. No hay servidor real: la red se sustituye por una falsa que decide qué responder, para poder probar también los casos de error. Eso significa que **no se probó** contra un servidor de verdad ni se revisó el aspecto visual con ojos humanos.
 
 ## Aprende construyendo
-### Tema 1: Arquitectura por capas: el dominio en un paquete Swift · Avanzado · 45 min
+### Tema 1: Arquitectura por capas: el dominio en un paquete Swift · Integración · 45 min
 
 #### Explicación
 
@@ -350,7 +350,7 @@ public func resumen(_ envios: [Envio]) -> ResumenDelDia {
 
 **Si no ves eso:** si `swift test` dice que no encuentra el destino, revisa que `Package.swift` esté en la raíz de `ruta-final`. Si el filtro no ejecuta nada, comprueba el nombre exacto de la clase de pruebas.
 
-### Tema 2: Datos: cliente HTTP, copia local y repositorio · Avanzado · 50 min
+### Tema 2: Datos: cliente HTTP, copia local y repositorio · Integración · 50 min
 
 #### Explicación
 
@@ -831,7 +831,7 @@ public struct Repositorio: RepositorioDeEnvios {
 
 **Si no ves eso:** si `Falso` no se encuentra, revisa que `Falso.swift` esté en `Tests/RutaTests`. Si una prueba se queda esperando, la red falsa no tenía respuesta configurada: asigna `Falso.respuesta` antes de cada llamada.
 
-### Tema 3: Presentación: el modelo de la pantalla con `@Observable` y `@MainActor` · Avanzado · 40 min
+### Tema 3: Presentación: el modelo de la pantalla con `@Observable` y `@MainActor` · Integración · 40 min
 
 #### Explicación
 
@@ -1240,7 +1240,7 @@ public final class PantallaRutaModelo {
 
 **Si no ves eso:** si el compilador dice que el modelo no es `Sendable` o que hay aislamiento de actor, comprueba que las pruebas llevan `@MainActor`. Si una prueba no termina, el repositorio falso se quedó sin respuestas: revisa la secuencia.
 
-### Tema 4: Interfaz: cada estado en SwiftUI, comprobado en el simulador · Avanzado · 50 min
+### Tema 4: Interfaz: cada estado en SwiftUI, comprobado en el simulador · Integración · 50 min
 
 #### Explicación
 

@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: linkedSignal() · Intermedio · 20 min
+### Tema 1: linkedSignal() · Aplicación · 20 min
 
 #### Explicación
 
@@ -146,7 +146,7 @@ Se reinicia bien, pero un computed no se puede cambiar: no tiene `update`. Con `
 
 **Si no ves eso:** la terminal dice que no encuentra `linkedSignal` → falta en el `import` de `@angular/core`. En el ejemplo 2 la terminal marca un error en `anterior.value` → olvidaste `anterior &&` al comienzo; la primera vez `anterior` es `undefined`.
 
-### Tema 2: untracked() · Intermedio · 10 min
+### Tema 2: untracked() · Aplicación · 10 min
 
 #### Explicación
 
@@ -244,7 +244,7 @@ Pero la consola tiene tres líneas: `Pedido: 1 panes para Ana`, `Pedido: 2 panes
 
 **Si no ves eso:** en el ejemplo 2 siguen saliendo cuatro líneas → la línea todavía dice `${this.cliente()}`; cámbiala por `${untracked(this.cliente)}`, que pasa el signal sin llamarlo. Ves líneas de antes del cambio → la consola conservó lo anterior; recarga con F5 antes de los tres clics.
 
-### Tema 3: afterRenderEffect() · Avanzado · 15 min
+### Tema 3: afterRenderEffect() · Integración · 15 min
 
 #### Explicación
 
@@ -359,7 +359,7 @@ La primera línea solo lee el carrito, para que el efecto corra cada vez que cam
 
 **Si no ves eso:** la consola muestra un error al abrir sobre una consulta obligatoria sin valor → el `#lista` no está en la `<ul>` o tiene otro nombre que el de `viewChild.required('lista')`. En el ejemplo 2 la página no baja nunca → falta la línea `this.carrito();`; sin ella el efecto no vigila el carrito.
 
-### Tema 4: resource() · Intermedio · 20 min
+### Tema 4: resource() · Integración · 20 min
 
 #### Explicación
 
@@ -510,7 +510,7 @@ Se arregla cambiando las tres palabras `request` por `params`.
 
 **Si no ves eso:** la página queda en blanco → el archivo no está en `public/productos/` o su nombre no coincide con el `id` (`pan-de-bono.json`); abre `http://localhost:4200/productos/pan-de-bono.json` y debe salir el JSON. Si creaste el archivo con el servidor encendido y no aparece, apágalo con Ctrl + C y vuelve a correr `npm start`.
 
-### Tema 5: Estados de resource(): value(), isLoading(), error(), status() y reload() · Intermedio · 15 min
+### Tema 5: Estados de resource(): value(), isLoading(), error(), status() y reload() · Integración · 15 min
 
 #### Explicación
 
@@ -710,7 +710,7 @@ Para ver la carga lenta en tu computador:
 
 **Si no ves eso:** en el ejemplo 2 sale «Error:» con un mensaje sobre JSON en vez de «No existe arepa» → falta el `if (!respuesta.ok) { throw … }` del loader; sin él, falla al leer la página de Angular como JSON. En el ejemplo 3 el estado no es `idle` → falta `|| undefined` en `params`, o el `id` no empieza vacío: `signal('')`.
 
-### Tema 6: asReadonly() · Intermedio · 10 min
+### Tema 6: asReadonly() · Integración · 10 min
 
 #### Explicación
 
@@ -860,7 +860,7 @@ Todo cambio pasa por un método de `Carrito`.
 
 **Si no ves eso:** en el ejemplo 2 compila sin error → `lista` no tiene `.asReadonly()`; debe ser `lista = this.items.asReadonly();`. La terminal dice que `items` es privado → el HTML usa `carrito.items`; desde afuera se lee `carrito.lista()`.
 
-### Tema 7: El error más común: leer value() con el resource en error · Básico · 10 min
+### Tema 7: El error más común: leer value() con el resource en error · Integración · 10 min
 
 #### Explicación
 

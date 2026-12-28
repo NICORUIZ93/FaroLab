@@ -11,7 +11,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: La anatomía de un hallazgo completo · Avanzado · 40 min
+### Tema 1: La anatomía de un hallazgo completo · Integración · 40 min
 
 #### Explicación
 
@@ -125,7 +125,7 @@ Al quitarle los pasos al `H-01`, el validador lo marca como incompleto: sin paso
 
 **Si no ves eso:** si `H-02` sale como publicable, revisa que `faltantes` usa `not h.get(c)` para campos ausentes o vacíos. Si falla la importación, confirma que `hallazgo.py` está en la misma carpeta.
 
-### Tema 2: El resumen ejecutivo sin jerga · Avanzado · 35 min
+### Tema 2: El resumen ejecutivo sin jerga · Integración · 35 min
 
 #### Explicación
 
@@ -210,7 +210,7 @@ Con hallazgos pero ninguno crítico, la frase de riesgo cambia a «remediación 
 
 **Si no ves eso:** si el conteo no cuadra, revisa los umbrales de `franja`. Si la frase no cambia, confirma que el mensaje depende de `conteo["critica"]`.
 
-### Tema 3: El retest y la tasa de cierre · Avanzado · 35 min
+### Tema 3: El retest y la tasa de cierre · Integración · 35 min
 
 #### Explicación
 

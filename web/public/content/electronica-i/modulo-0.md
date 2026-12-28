@@ -13,9 +13,11 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los 
 
 **Objetivo:** saber qué vas a construir en este curso y comprobar, con 10 preguntas, que tienes las bases para empezar.
 
-**Sigues con:** [Módulo 1: Amplificador operacional ideal](/curso/electronica-i/1).
+**Siguiente paso:** [Módulo 1: Amplificador operacional ideal](/curso/electronica-i/1).
 
 ### Tema 1: De los circuitos a la electrónica · Fundamentos · 15 min
+
+#### Explicación
 
 En Circuitos I todos los elementos eran **pasivos**: gastan o guardan energía, pero no agrandan una señal. La electrónica empieza cuando un componente controla la energía de otra fuente: un sensor entrega 10 mV y a la salida aparecen 5 V. Esa energía extra la pone la fuente de alimentación; el transistor solo abre y cierra la llave.
 
@@ -27,13 +29,24 @@ En Circuitos I todos los elementos eran **pasivos**: gastan o guardan energía, 
 | 7 a 9 | Transistores BJT y MOSFET | Amplificar y encender cargas desde un microcontrolador |
 | 10 | Filtros, integradores y controladores | Construir un PI de verdad, antes de Control 1 |
 
+#### Ejemplos
+
 **Qué necesitas:** lápiz y calculadora. Si tienes protoboard, mejor: casi todos los circuitos se arman con componentes comunes.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «De los circuitos a la electrónica»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Prueba de entrada: 10 preguntas · Fundamentos · 40 min
 
+#### Explicación
+
 Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empieza el módulo 1. Si fallas alguna, el enlace te lleva justo al tema que te falta: repásalo y vuelve.
 
-#### Pregunta 1
+**Pregunta 1**
 Una fuente de 10 V alimenta \(R_1 = 2\ \text{k}\Omega\) en serie con \(R_2 = 3\ \text{k}\Omega\). ¿Qué tensión hay en \(R_2\)?
 
 <details>
@@ -41,11 +54,11 @@ Una fuente de 10 V alimenta \(R_1 = 2\ \text{k}\Omega\) en serie con \(R_2 = 3\ 
 
 \(10\cdot\frac{3}{2+3} = 6\ \text{V}\).
 
-**Si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
+**Repaso #1 si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
 
 </details>
 
-#### Pregunta 2
+**Pregunta 2**
 Halla el equivalente de Thévenin visto desde \(R_2\) en ese circuito, si quitas \(R_2\).
 
 <details>
@@ -53,11 +66,11 @@ Halla el equivalente de Thévenin visto desde \(R_2\) en ese circuito, si quitas
 
 Sin \(R_2\) no circula corriente: \(V_{th} = 10\ \text{V}\). Con la fuente apagada solo queda \(R_1\): \(R_{th} = 2\ \text{k}\Omega\).
 
-**Si fallaste:** [Circuitos I, módulo 3](/curso/circuitos-i/3).
+**Repaso #2 si fallaste:** [Circuitos I, módulo 3](/curso/circuitos-i/3).
 
 </details>
 
-#### Pregunta 3
+**Pregunta 3**
 ¿Cuánta corriente pasa por 470 Ω con 9,3 V?
 
 <details>
@@ -65,11 +78,11 @@ Sin \(R_2\) no circula corriente: \(V_{th} = 10\ \text{V}\). Con la fuente apaga
 
 \(\frac{9{,}3}{470} = 19{,}8\ \text{mA}\).
 
-**Si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
+**Repaso #3 si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
 
 </details>
 
-#### Pregunta 4
+**Pregunta 4**
 ¿Cuánto es 4,7 kΩ por 2 mA?
 
 <details>
@@ -77,11 +90,11 @@ Sin \(R_2\) no circula corriente: \(V_{th} = 10\ \text{V}\). Con la fuente apaga
 
 \(4700\cdot 0{,}002 = 9{,}4\ \text{V}\). Atajo: kΩ por mA da V directamente.
 
-**Si fallaste:** [Matemáticas Base, módulo 1](/curso/matematicas-base/1).
+**Repaso #4 si fallaste:** [Matemáticas Base, módulo 1](/curso/matematicas-base/1).
 
 </details>
 
-#### Pregunta 5
+**Pregunta 5**
 Un capacitor lleva mucho tiempo a 5 V fijos. ¿Cuánta corriente pasa por él?
 
 <details>
@@ -89,11 +102,11 @@ Un capacitor lleva mucho tiempo a 5 V fijos. ¿Cuánta corriente pasa por él?
 
 Cero: \(i = C\frac{dv}{dt}\) y la tensión no cambia. En continua es un circuito abierto.
 
-**Si fallaste:** [Circuitos I, módulo 4](/curso/circuitos-i/4).
+**Repaso #5 si fallaste:** [Circuitos I, módulo 4](/curso/circuitos-i/4).
 
 </details>
 
-#### Pregunta 6
+**Pregunta 6**
 Una bobina lleva mucho tiempo con 2 A fijos. ¿Qué tensión tiene?
 
 <details>
@@ -101,11 +114,11 @@ Una bobina lleva mucho tiempo con 2 A fijos. ¿Qué tensión tiene?
 
 Cero: \(v = L\frac{di}{dt}\). En continua se comporta como un cable.
 
-**Si fallaste:** [Circuitos I, módulo 4](/curso/circuitos-i/4).
+**Repaso #6 si fallaste:** [Circuitos I, módulo 4](/curso/circuitos-i/4).
 
 </details>
 
-#### Pregunta 7
+**Pregunta 7**
 Deriva \(v(t) = 12e^{-t/0{,}5}\).
 
 <details>
@@ -113,11 +126,11 @@ Deriva \(v(t) = 12e^{-t/0{,}5}\).
 
 \(-\frac{12}{0{,}5}e^{-t/0{,}5} = -24e^{-2t}\).
 
-**Si fallaste:** [Cálculo, módulo 1](/curso/calculo/1).
+**Repaso #7 si fallaste:** [Cálculo, módulo 1](/curso/calculo/1).
 
 </details>
 
-#### Pregunta 8
+**Pregunta 8**
 Resuelve \(s^2+3s+2 = 0\).
 
 <details>
@@ -125,11 +138,11 @@ Resuelve \(s^2+3s+2 = 0\).
 
 \((s+1)(s+2) = 0\): \(s = -1\) y \(s = -2\).
 
-**Si fallaste:** [Matemáticas Base, módulo 5](/curso/matematicas-base/5).
+**Repaso #8 si fallaste:** [Matemáticas Base, módulo 5](/curso/matematicas-base/5).
 
 </details>
 
-#### Pregunta 9
+**Pregunta 9**
 Despeja \(V_o\) de \(\frac{V_i - 0}{R_1} = \frac{0 - V_o}{R_f}\).
 
 <details>
@@ -137,11 +150,11 @@ Despeja \(V_o\) de \(\frac{V_i - 0}{R_1} = \frac{0 - V_o}{R_f}\).
 
 \(V_o = -\frac{R_f}{R_1}V_i\). Es la fórmula del primer circuito del módulo 1.
 
-**Si fallaste:** [Matemáticas Base, módulo 3](/curso/matematicas-base/3).
+**Repaso #9 si fallaste:** [Matemáticas Base, módulo 3](/curso/matematicas-base/3).
 
 </details>
 
-#### Pregunta 10
+**Pregunta 10**
 ¿Cuántos decibeles es una ganancia de tensión de 10?
 
 <details>
@@ -149,7 +162,15 @@ Despeja \(V_o\) de \(\frac{V_i - 0}{R_1} = \frac{0 - V_o}{R_f}\).
 
 \(20\log_{10}10 = 20\ \text{dB}\).
 
-**Si fallaste:** [Matemáticas Base, módulo 6](/curso/matematicas-base/6).
+**Repaso #10 si fallaste:** [Matemáticas Base, módulo 6](/curso/matematicas-base/6).
+
+#### Ejemplos
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Prueba de entrada: 10 preguntas»:** revisa signos, unidades y cada paso algebraico.

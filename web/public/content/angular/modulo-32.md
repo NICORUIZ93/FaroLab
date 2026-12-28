@@ -10,7 +10,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu workspace,
 
 ## Aprende construyendo
 
-### Tema 1: Monorepo · Intermedio · 10 min
+### Tema 1: Monorepo · Aplicación · 10 min
 
 #### Explicación
 
@@ -91,7 +91,7 @@ Un solo `package.json` y un solo `node_modules` para los tres proyectos (`dist/`
 
 **Si no ves eso:** aparece una carpeta `espiga/src` → olvidaste `--no-create-application`; borra la carpeta `espiga` y repite el comando completo. `ng new` se queda haciendo preguntas → faltó `--defaults`.
 
-### Tema 2: ng generate application · Intermedio · 15 min
+### Tema 2: ng generate application · Aplicación · 15 min
 
 #### Explicación
 
@@ -191,7 +191,7 @@ En otra terminal, `ng serve` (sin nombre) sigue sirviendo la tienda en `http://l
 
 **Si no ves eso:** `ng serve admin` dice que el puerto está en uso → olvidaste `--port 4201` y la tienda ya ocupa el 4200. La página de `admin` muestra la bienvenida de Angular → guardaste el `app.ts` en `src/app` de la tienda y no en `projects/admin/src/app`.
 
-### Tema 3: ng generate library · Intermedio · 20 min
+### Tema 3: ng generate library · Aplicación · 20 min
 
 #### Explicación
 
@@ -320,7 +320,7 @@ $ ng test ui-espiga --watch=false
 
 **Si no ves eso:** la prueba falla porque no encuentra `UiEspiga` → el `.spec.ts` sigue siendo el que generó la CLI; cámbialo para que importe `TarjetaProducto`. La prueba falla porque falta un input requerido → los dos `setInput` (`nombre` y `precio`) deben ir antes de `await fixture.whenStable()`.
 
-### Tema 4: Importar una librería del workspace · Intermedio · 15 min
+### Tema 4: Importar una librería del workspace · Aplicación · 15 min
 
 #### Explicación
 
@@ -424,7 +424,7 @@ Dos aplicaciones, un solo componente: lo que cambies en la librería llega a las
 
 **Si no ves eso:** sigue `Could not resolve "ui-espiga"` después de construirla → en `tsconfig.json` falta el alias `"ui-espiga": ["./dist/ui-espiga"]`, o se llama distinto. Cambiaste la tarjeta y no se ve el cambio → vuelve a correr `ng build ui-espiga`: el alias apunta a lo construido.
 
-### Tema 5: Nx · Avanzado · 15 min
+### Tema 5: Nx · Integración · 15 min
 
 #### Explicación
 
@@ -538,7 +538,7 @@ La segunda construcción terminó en milisegundos: nada cambió, así que Nx cop
 
 **Si no ves eso:** el import no compila → el alias de la plantilla es `@org/ui-espiga`; míralo en `tsconfig.base.json`. La segunda construcción no usa la caché → cambiaste algún archivo entre las dos; corre el comando una tercera vez sin tocar nada.
 
-### Tema 6: Microfrontends y Native Federation · Avanzado · 20 min
+### Tema 6: Microfrontends y Native Federation · Integración · 20 min
 
 #### Explicación
 
@@ -679,7 +679,7 @@ La tienda sigue funcionando, pero la ruta `/pedidos` no abre: el clic no lleva a
 
 **Si no ves eso:** sale `ERR_CONNECTION_REFUSED` con el remoto encendido → el puerto del manifiesto (`http://localhost:4201/remoteEntry.json`) no es el mismo en que sirves `pedidos`. El host no encuentra `./Component` → el nombre en `loadRemoteModule('pedidos', './Component')` debe ser igual al de `exposes` en `federation.config.mjs`.
 
-### Tema 7: El error más común · Avanzado · 10 min
+### Tema 7: El error más común · Integración · 10 min
 
 #### Explicación
 

@@ -24,19 +24,23 @@ Un amplificador operacional tiene dos entradas y compara cuál es mayor. Con un 
 
 ### Tema 1: Modelo del op-amp y por qué v+ = v- e i = 0 · Aplicación · 30 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Un amplificador operacional real tiene ganancia \(A = 10^5\), pero si lo dejas en lazo abierto basta \(1\,\text{mV}\) de ruido en la entrada para que la salida sature contra el riel de \(\pm 15\,\text{V}\). ¿Cómo se modela el op-amp por dentro y qué logra conectarle una resistencia desde la salida hacia la entrada inversora?
 
-#### Construcción y circuito equivalente interno
+**Construcción y circuito equivalente interno**
 El comportamiento eléctrico del op-amp en su zona lineal se representa mediante el circuito equivalente de dos puertos de la figura:
 
 ![Modelo equivalente interno del amplificador operacional](/content/figures/circuitos/c09-modelo-equivalente.svg)
 
 De este modelo físico nacen las dos propiedades ideales cuando pasamos al límite de un op-amp ideal (\(R_i \to \infty,\; R_o \to 0,\; A \to \infty\)):
 1. **Corrientes de entrada nulas (\(i_+ = i_- = 0\)):** como \(R_i\) entre los terminales \(v_+\) y \(v_-\) es del orden de megaohmios o teraohmios (en JFET/CMOS), la corriente que entra por ambos pines es despreciable (\(i_+ = \frac{v_+ - v_-}{R_i} \approx 0\)).
-2. **Ecuación de la fuente controlada (\(V_o = A(v_+ - v_-)\)):** la salida amplifica únicamente la *diferencia* entre la entrada no inversora (\(+\)) y la inversora (\(-\)), acotada siempre por las fuentes de alimentación (\(-V_{EE} \le V_o \le +V_{CC}\)).
+2.
 
-#### Por qué la realimentación negativa fuerza \(v_+ = v_-\) (deducción numérica)
+**Ecuación de la fuente controlada (\(V_o = A(v_+ - v_-)\)):** la salida amplifica únicamente la *diferencia* entre la entrada no inversora (\(+\)) y la inversora (\(-\)), acotada siempre por las fuentes de alimentación (\(-V_{EE} \le V_o \le +V_{CC}\)).
+
+**Por qué la realimentación negativa fuerza \(v_+ = v_-\) (deducción numérica)**
 Supón un op-amp con \(A = 10^5\) y alimentación \(\pm 15\,\text{V}\). Si conectas una trayectoria desde \(V_o\) hacia el pin inversor \(v_-\) (**realimentación negativa**) y el circuito fija \(V_o = 5\,\text{V}\) en la zona lineal:
 \[
 v_+ - v_- = \frac{V_o}{A} = \frac{5\,\text{V}}{10^5} = 50\,\mu\text{V} = 0.00005\,\text{V} \approx 0
@@ -47,12 +51,25 @@ Cualquier desviación mínima hace que \(V_o\) empuje a \(v_-\) en sentido opues
 \boxed{\,v_+ = v_- \quad \text{(cortocircuito virtual)}, \qquad i_+ = i_- = 0\,}
 \]
 
-#### Ejemplo resuelto 1.1: Lazo abierto (comparador) vs. realimentación negativa
+#### Ejemplos
+
+**Ejemplo resuelto 1.1: Lazo abierto (comparador) vs. realimentación negativa**
 Un op-amp tiene ganancia en lazo abierto \(A = 2\times 10^5\), \(R_i = 2\,\text{M}\Omega\) y alimentación \(\pm 12\,\text{V}\).
-- **Caso A (lazo abierto, sin realimentación):** Si aplicas \(v_+ = 1.001\,\text{V}\) y \(v_- = 1.000\,\text{V}\), la salida ideal sería \(V_o = 2\times 10^5 (0.001) = +200\,\text{V}\). Como la alimentación máxima es \(+12\,\text{V}\), el op-amp **satura en \(+12\,\text{V}\)** y **NO se cumple** \(v_+ = v_-\).
+- **Caso A (lazo abierto, sin realimentación):** Si aplicas \(v_+ = 1.001\,\text{V}\) y \(v_- = 1.000\,\text{V}\), la salida ideal sería \(V_o = 2\times 10^5 (0.001) = +200\,\text{V}\).
+
+Como la alimentación máxima es \(+12\,\text{V}\), el op-amp **satura en \(+12\,\text{V}\)** y **NO se cumple** \(v_+ = v_-\).
 - **Caso B (con realimentación negativa, \(V_o = -6\,\text{V}\)):** La diferencia real entre pines vale \(v_+ - v_- = \frac{-6}{2\times 10^5} = -30\,\mu\text{V}\) y la corriente de entrada es \(i_+ = \frac{-30\,\mu\text{V}}{2\,\text{M}\Omega} = -15\,\text{pA} \approx 0\), validando \(v_+ = v_-\) e \(i_+ = i_- = 0\).
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Modelo del op-amp y por qué v+ = v- e i = 0»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Amplificador inversor y no inversor deducidos · Aplicación · 35 min
+
+#### Explicación
 
 En el **inversor** de la figura, \(v_+ = 0 \implies v_- = 0\). Aplicando LKC en el nodo \(v_-\) (como \(i_- = 0\)):
 
@@ -64,10 +81,12 @@ En el **inversor** de la figura, \(v_+ = 0 \implies v_- = 0\). Aplicando LKC en 
 
 Para el **no inversor** (la señal \(V_i\) entra en \(v_+\) y \(R_1\) va a tierra desde \(v_-\)), \(v_- = V_i\) y \(R_1, R_f\) forman un divisor desde \(V_o\): \(V_i = V_o \frac{R_1}{R_1 + R_f} \implies \boxed{\,\frac{V_o}{V_i} = 1 + \frac{R_f}{R_1}\,}\).
 
-#### Ejemplo resuelto 2.1: Problema de examen — Op-Amp inversor con carga \(R_L = 25\,\text{k}\Omega\)
+**Ejemplo resuelto 2.1: Problema de examen — Op-Amp inversor con carga \(R_L = 25\,\text{k}\Omega\)**
 Calcula \(I\), \(V_o\), \(I_L\) y \(I_o\) para el amplificador operacional ideal de la figura (\(V_i = 1\,\text{V}\), \(R_1 = 10\,\text{k}\Omega\), \(R_f = 100\,\text{k}\Omega\), \(R_L = 25\,\text{k}\Omega\)):
 
 ![Problema real: Op-Amp inversor con carga RL = 25 kΩ](/content/figures/circuitos/c09-opamp-carga-25k.svg)
+
+#### Ejemplos
 
 **Solución paso a paso:**
 1. Por tierra virtual: \(V_p = V_n = 0\,\text{V}\).
@@ -75,6 +94,13 @@ Calcula \(I\), \(V_o\), \(I_L\) y \(I_o\) para el amplificador operacional ideal
 3. Voltaje de salida: \(V_o = -\frac{100\,\text{k}\Omega}{10\,\text{k}\Omega}(1\,\text{V}) = \mathbf{-10\,\text{V}}\).
 4. Corriente en la carga \(R_L = 25\,\text{k}\Omega\) (con la flecha hacia arriba): \(I_L = \frac{0 - (-10)}{25\,\text{k}\Omega} = \mathbf{0.4\,\text{mA}}\) hacia arriba.
 5. LKC en el nodo de salida \(V_o\): el op-amp **absorbe** ambas corrientes: \(I_o = I + I_L = 0.1 + 0.4 = \mathbf{0.5\,\text{mA}}\).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Amplificador inversor y no inversor deducidos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 1: Adaptar un sensor a un microcontrolador
 
@@ -136,7 +162,9 @@ sensor 150 mV -> 5.00 V   lectura de 10 bits: 1023
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Amplificador inversor básico](/content/figures/circuitos/electronica-i-m1-fig2-447.svg)
 
@@ -153,7 +181,7 @@ En el amplificador inversor de la figura, \(R_1 = 2\,\text{k}\Omega\), \(R_f = 1
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Amplificador no inversor](/content/figures/circuitos/c09-ej2-no-inversor.svg)
 
@@ -170,7 +198,7 @@ Un amplificador no inversor recibe \(V_i = 0.8\,\text{V}\) en su entrada \(+\) y
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Seguidor de voltaje (buffer)](/content/figures/circuitos/c09-ej3-seguidor.svg)
 
@@ -185,7 +213,7 @@ Si conectas la salida directamente a la entrada inversora (\(R_f = 0, R_1 = \inf
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Amplificador sumador inversor](/content/figures/circuitos/c09-ej4-sumador.svg)
 
@@ -201,7 +229,7 @@ Dos entradas \(V_1 = 2\,\text{V}\) (por \(10\,\text{k}\Omega\)) y \(V_2 = -1\,\t
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Saturación de rieles](/content/figures/circuitos/c09-ej5-saturacion.svg)
 
@@ -217,7 +245,7 @@ Un op-amp alimentado con \(\pm 12\,\text{V}\) tiene ganancia \(-15\) y recibe \(
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 ![Amplificador diferencial](/content/figures/circuitos/c09-ej6-diferencial.svg)
 
@@ -233,7 +261,7 @@ En un amplificador diferencial con las cuatro resistencias iguales \(R = 10\,\te
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![Dos etapas en cascada](/content/figures/circuitos/c09-ej7-cascada.svg)
 
@@ -249,7 +277,7 @@ Una primera etapa inversora (\(R_1 = 2\,\text{k}\Omega, R_f = 6\,\text{k}\Omega\
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 ![Corriente de salida con carga en inversor](/content/figures/circuitos/c09-ej8-carga3k.svg)
 
@@ -266,7 +294,7 @@ En el circuito inversor con \(V_i = 2\,\text{V}, R_1 = 4\,\text{k}\Omega, R_f = 
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice la diferencia \(v_+ - v_-\) cuando el op-amp no está saturado.
 
 <details>
@@ -276,7 +304,7 @@ Prácticamente cero (\(v_+ = v_-\)).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno usó \(v_+ = v_-\) en un circuito donde la salida regresa a la entrada **positiva**. ¿Dónde está el error?
 
@@ -285,7 +313,16 @@ Un alumno usó \(v_+ = v_-\) en un circuito donde la salida regresa a la entrada
 
 Esa igualdad no es una propiedad del amplificador: la consigue la realimentación negativa, que corrige cada diferencia. Con realimentación positiva la diferencia se **refuerza** y la salida se va a un extremo. Ese circuito es un comparador con histéresis: se analiza preguntando cuánto vale \(v_+\) con la salida arriba y con la salida abajo.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 
@@ -305,6 +342,8 @@ pregunta: Op-amp NO inversor con \(R_f=100\ \text{k}\Omega\) y \(R_{in}=50\ \tex
 respuesta: 3
 pista: No inversor: \(1+R_f/R_{in}\).
 solucion: \(1+100/50=3\).
+paso: \(1+100/50=3\).
+paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -317,4 +356,6 @@ opciones:
 - Entra corriente infinita
 pista: Son dos condiciones.
 solucion: Impedancia de entrada infinita (no entra corriente) y cortocircuito virtual \(v_+=v_-\).
+paso: Impedancia de entrada infinita (no entra corriente) y cortocircuito virtual \(v_+=v_-\).
+paso: Verifica unidades y consistencia del resultado.
 ```

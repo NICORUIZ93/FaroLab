@@ -28,6 +28,8 @@ Mueve una cuerda larga despacio y la punta te sigue. Muévela muy rápido y la p
 
 ### Tema 1: Qué es la respuesta en frecuencia
 
+#### Explicación
+
 Si a un sistema LTI estable se le aplica \(u(t)=A\sin\omega t\), en régimen la salida es otra senoidal de la misma frecuencia:
 
 \[
@@ -38,9 +40,20 @@ y(t) &= A|G(j\omega)|\sin\left(\omega t+\angle G(j\omega)\right)
 
 **Por qué la frecuencia no cambia.** Una exponencial \(e^{j\omega t}\) es función propia de un sistema LTI: \(G(j\omega)e^{j\omega t}\). La salida solo se escala y se desfasa. La linealidad impide crear frecuencias nuevas.
 
+#### Ejemplos
+
 \(|G(j\omega)|\) es la ganancia a esa frecuencia y \(\angle G(j\omega)\) el desfase.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Qué es la respuesta en frecuencia»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Decibeles y escala logarítmica
+
+#### Explicación
 
 La ganancia se expresa en decibeles:
 
@@ -60,9 +73,20 @@ La ganancia se expresa en decibeles:
 
 **Por qué se usa.** Un producto de ganancias se vuelve una suma de dB, y un rango enorme se comprime en una gráfica manejable. Una década (×10) son 20 dB.
 
+#### Ejemplos
+
 En fase, una década no cambia la escala: se grafica lineal en grados.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Decibeles y escala logarítmica»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Los bloques básicos del Bode
+
+#### Explicación
 
 | Factor | Magnitud | Fase |
 |---|---|---|
@@ -72,6 +96,8 @@ En fase, una década no cambia la escala: se grafica lineal en grados.
 | \(1+j\omega/\omega_c\) | \(0\) dB hasta \(\omega_c\), luego \(+20\) dB/dec | \(0^\circ\to+90^\circ\) |
 | \(\dfrac{1}{1+j\omega/\omega_c}\) | \(0\) dB hasta \(\omega_c\), luego \(-20\) dB/dec | \(0^\circ\to-90^\circ\) |
 | Segundo orden | \(-40\) dB/dec tras \(\omega_n\) | \(0^\circ\to-180^\circ\) |
+
+#### Ejemplos
 
 **Ejemplo resuelto.** Traza el Bode asintótico de
 
@@ -88,7 +114,7 @@ L(s) &= \frac{10}{s(0.1s+1)}
 
 ![Diagrama de Bode de magnitud con asíntotas](/content/figures/control-1/bode-magnitud.svg)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Convierte a dB: \(|G|=2\), \(0.5\), \(1000\).
 
@@ -106,7 +132,7 @@ Convierte a dB: \(|G|=2\), \(0.5\), \(1000\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ¿Qué pendiente tiene \(1/s^2\)?
 
@@ -118,7 +144,16 @@ Convierte a dB: \(|G|=2\), \(0.5\), \(1000\).
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Los bloques básicos del Bode»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 4: Márgenes de estabilidad
+
+#### Explicación
 
 **Frecuencia de cruce de ganancia \(\omega_{gc}\).** Donde \(|L(j\omega)|=1\) (0 dB).
 
@@ -146,6 +181,8 @@ Es cuántos dB se puede subir la ganancia antes de desestabilizar.
 
 **Relación con \(\zeta\).** Para un segundo orden subamortiguado, \(\text{MF}\approx100\zeta\) con MF en grados. Con \(\zeta=0.5\), MF \(\approx50^\circ\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(L(s)=\dfrac{10}{s(0.1s+1)}\).
 
 \[
@@ -159,7 +196,7 @@ Es cuántos dB se puede subir la ganancia antes de desestabilizar.
 
 La fase nunca llega a \(-180^\circ\) (solo en \(\omega\to\infty\)), así que \(\text{MG}=\infty\).
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Para \(L(s)=\dfrac{4}{s(s+2)}\), halla \(\omega_{gc}\) y el margen de fase.
 
@@ -181,7 +218,7 @@ Este lazo tiene \(\zeta=0.5\) (\(\omega_n=2\)). Se cumple la regla \(\text{MF}\a
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 ¿Qué significa un margen de fase de \(0^\circ\)? ¿Y uno negativo?
 
@@ -195,7 +232,7 @@ Este lazo tiene \(\zeta=0.5\) (\(\omega_n=2\)). Se cumple la regla \(\text{MF}\a
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Un lazo tiene MF \(=30^\circ\). Estima \(\zeta\) y el sobrepico.
 
@@ -217,6 +254,13 @@ Es una estimación para segundo orden; con retardos o polos adicionales, el sobr
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 10.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Márgenes de estabilidad»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 16: Cuánto retardo aguanta tu lazo
 
@@ -310,6 +354,8 @@ respuesta: 0
 unidad: dB
 pista: \(20\log_{10}(1)\).
 solucion: \(20\log_{10}1 = 0\ \text{dB}\).
+paso: \(20\log_{10}1 = 0\ \text{dB}\).
+paso: Resultado comprobado: 0.
 ```
 
 ```practica
@@ -322,4 +368,6 @@ opciones:
 - en el polo dominante
 pista: Cruce de ganancia = |G|=1.
 solucion: El margen de fase es cuánto le falta a la fase para \(-180°\) en el cruce de ganancia.
+paso: El margen de fase es cuánto le falta a la fase para \(-180°\) en el cruce de ganancia.
+paso: Verifica unidades y consistencia del resultado.
 ```

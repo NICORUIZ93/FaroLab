@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -66,7 +66,7 @@ Connection: close
 
 **Si no ves eso:** `curl` responde `[]` → arrancaste sin el perfil `dev`; usa el comando con `--args`. No aparece la línea de SMS → `PedidoService` aún tiene `@Qualifier("notificadorSms")` mal escrito o falta; revisa el capítulo 1, tema 6.
 
-### Tema 2: @RestController y @RequestMapping · Básico · 20 min
+### Tema 2: @RestController y @RequestMapping · Fundamentos · 20 min
 
 #### Explicación
 
@@ -271,7 +271,7 @@ Date: Wed, 09 Dec 2026 04:08:33 GMT
 
 **Si no ves eso:** sigue saliendo `"Pedido 1: Ana Gómez (…)"` como texto → no reiniciaste o el servicio todavía guarda `String`; reemplázalo completo. Responde `404` en `/pedidos` → el `@RequestMapping("/pedidos")` de la clase quedó con otra ruta, o el `@GetMapping` repite `/pedidos` y suma `/pedidos/pedidos`.
 
-### Tema 3: @PathVariable y @RequestParam · Básico · 20 min
+### Tema 3: @PathVariable y @RequestParam · Fundamentos · 20 min
 
 #### Explicación
 
@@ -531,7 +531,7 @@ Connection: close
 
 **Si no ves eso:** con `?estado=` la terminal se queda esperando o ignora el filtro → olvidaste las comillas simples alrededor de la URL. `?estado=ENTREGADO` devuelve los dos pedidos → el controlador no pasa `estado` al servicio; llama a `listarPorEstado`.
 
-### Tema 4: @RequestBody con records · Básico · 20 min
+### Tema 4: @RequestBody con records · Fundamentos · 20 min
 
 #### Explicación
 
@@ -628,7 +628,7 @@ Se creó el pedido 4 sin cliente y gratis. Java solo revisa que los tipos coinci
 
 **Si no ves eso:** responde `415` → olvidaste `-H 'Content-Type: application/json'`. Responde `405` con `Allow: GET` → no reiniciaste después de agregar `@PostMapping`. Los campos llegan en `null` o `0` → los nombres del JSON no coinciden con los del record (`cliente`, `direccion`, `valor`).
 
-### Tema 5: ResponseEntity y códigos de estado · Intermedio · 20 min
+### Tema 5: ResponseEntity y códigos de estado · Aplicación · 20 min
 
 #### Explicación
 
@@ -809,7 +809,7 @@ El pedido 9 ya no es un `500`: es un `404` sin cuerpo (`Content-Length: 0`). El 
 
 **Si no ves eso:** sigue saliendo `200` en el `POST` → el método aún devuelve `Pedido`; cambia el tipo a `ResponseEntity<Pedido>`. `/pedidos/3` responde `404` → reiniciaste entre el `POST` y el `GET`: los pedidos viven en memoria y se pierden al reiniciar; crea el pedido otra vez.
 
-### Tema 6: Bean Validation con @Valid · Intermedio · 20 min
+### Tema 6: Bean Validation con @Valid · Aplicación · 20 min
 
 #### Explicación
 
@@ -1011,7 +1011,7 @@ Los mensajes en español están en el log (en la parte `default message`), pero 
 
 **Si no ves eso:** el pedido inválido sigue creándose → falta `@Valid` antes de `@RequestBody`, o no reiniciaste la aplicación tras agregar el starter. No compila `jakarta.validation` → la dependencia no quedó en `dependencies` o tiene un error de escritura; cópiala del ejemplo.
 
-### Tema 7: @RestControllerAdvice y ProblemDetail (RFC 9457) · Intermedio · 25 min
+### Tema 7: @RestControllerAdvice y ProblemDetail (RFC 9457) · Aplicación · 25 min
 
 #### Explicación
 
@@ -1323,7 +1323,7 @@ El cliente ya sabe qué corregir: `cliente` y `valor`, con los mensajes en espa�
 
 **Si no ves eso:** `/pedidos/9` sigue respondiendo `404` sin cuerpo → `ManejadorDeErrores` no tiene `@RestControllerAdvice` o quedó fuera de `co.reparto.api`. La respuesta no trae `errores` → el método reemplazado no tiene `@Override` con la firma exacta del ejemplo; cópialo completo.
 
-### Tema 8: El error más común: 400 por JSON mal formado · Básico · 15 min
+### Tema 8: El error más común: 400 por JSON mal formado · Aplicación · 15 min
 
 #### Explicación
 

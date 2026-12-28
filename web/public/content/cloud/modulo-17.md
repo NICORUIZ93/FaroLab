@@ -38,7 +38,7 @@ make_bucket: aurora-lago
 
 ## Aprende construyendo
 
-### Tema 1: Un lago de datos: SQL sobre archivos con Athena · Avanzado · 45 min
+### Tema 1: Un lago de datos: SQL sobre archivos con Athena · Integración · 45 min
 
 #### Explicación
 
@@ -150,7 +150,7 @@ Una consulta con error no falla al enviarla: queda en estado `FAILED` y el motiv
 
 **Si no ves eso:** la primera consulta tarda más, porque Floci descarga y arranca el motor SQL. Si se queda esperando, mira `docker logs floci`.
 
-### Tema 2: Particiones: leer solo lo necesario · Avanzado · 40 min
+### Tema 2: Particiones: leer solo lo necesario · Integración · 40 min
 
 #### Explicación
 
@@ -253,7 +253,7 @@ En AWS verías ese ahorro en `DataScannedInBytes`, el dato con el que se cobra. 
 
 **Si no ves eso:** si `MSCK` no encuentra nada, revisa el nombre de las carpetas: tiene que ser `columna=valor`, igual que en `PARTITIONED BY`.
 
-### Tema 3: Kinesis: eventos en orden y para varios lectores · Avanzado · 50 min
+### Tema 3: Kinesis: eventos en orden y para varios lectores · Integración · 50 min
 
 #### Explicación
 
@@ -362,7 +362,7 @@ Con `bogota` como clave, los 20 eventos van a un solo shard. Con una clave más 
 
 **Si no ves eso:** si dice `ResourceNotFoundException`, la transmisión aún no existe: repite el `wait`.
 
-### Tema 4: Firehose: de los eventos al lago, y cierre · Avanzado · 40 min
+### Tema 4: Firehose: de los eventos al lago, y cierre · Integración · 40 min
 
 #### Explicación
 

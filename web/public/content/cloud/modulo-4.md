@@ -43,7 +43,7 @@ aws sts get-caller-identity --query Account --output text
 
 ## Aprende construyendo
 
-### Tema 1: SNS: temas y suscripciones · Básico · 45 min
+### Tema 1: SNS: temas y suscripciones · Fundamentos · 45 min
 
 #### Explicación
 
@@ -135,7 +135,7 @@ Topic does not exist
 
 **Si no ves eso:** si una cola no recibe el mensaje, comprueba con `list-subscriptions-by-topic` que la suscripción existe y que usaste el **ARN** de la cola (no la URL); si `jq` dice `parse error`, la cola estaba vacía y `receive-message` devolvió `None`.
 
-### Tema 2: Filtros y entrega cruda · Intermedio · 45 min
+### Tema 2: Filtros y entrega cruda · Aplicación · 45 min
 
 #### Explicación
 
@@ -239,7 +239,7 @@ cambiado
 
 **Si no ves eso:** si la cola con filtro no recibe nada, revisa que el nombre del atributo y su valor coincidan **exactamente** (mayúsculas incluidas) con la política; si la cola con filtro recibe todo, la política no se guardó: léela con `get-subscription-attributes`.
 
-### Tema 3: EventBridge: bus, reglas y destinos · Intermedio · 50 min
+### Tema 3: EventBridge: bus, reglas y destinos · Aplicación · 50 min
 
 #### Explicación
 

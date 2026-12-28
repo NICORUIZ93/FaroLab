@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: @Model, ModelContainer y ModelContext · Intermedio · 50 min
+### Tema 1: @Model, ModelContainer y ModelContext · Aplicación · 50 min
 
 #### Explicación
 
@@ -207,7 +207,7 @@ Sin `save()` y sin que pase tiempo para el guardado automático, el envío **no 
 
 **Si no ves eso:** si ves `no such module 'SwiftData'`, compila en macOS con Xcode (`xcode-select -p`). Si el macro `@Model` falla con un error de «plugin», abre el paquete una vez en Xcode o actualiza las herramientas. Los archivos `almacen.store*` quedan en la carpeta del paquete: son el almacén y se pueden borrar.
 
-### Tema 2: Consultas con FetchDescriptor, #Predicate y @Query · Intermedio · 50 min
+### Tema 2: Consultas con FetchDescriptor, #Predicate y @Query · Aplicación · 50 min
 
 #### Explicación
 
@@ -433,7 +433,7 @@ Una función propia no se puede traducir a una condición del almacén: el compi
 
 **Si no ves eso:** si el Ejemplo 3 deja el registro vacío, sube el tiempo de `esperar()`. Si `@Query` se queja de que falta el contenedor, falta `.modelContainer(contenedor)` en la vista raíz.
 
-### Tema 3: Relaciones y reglas de borrado · Intermedio · 40 min
+### Tema 3: Relaciones y reglas de borrado · Aplicación · 40 min
 
 #### Explicación
 
@@ -668,7 +668,7 @@ Un envío puede existir **sin** ruta: por eso el extremo hijo es opcional (`Ruta
 
 **Si no ves eso:** si el Ejemplo 1 falla con un error de relación inversa, confirma que `inverse:` apunta a `\Envio.ruta` y que ambos tipos se pasan al `ModelContainer`. Para repetir el Ejemplo 2 con `.cascade`, vuelve a poner el `Modelo.swift` del Ejemplo 1.
 
-### Tema 4: Migraciones con VersionedSchema · Avanzado · 50 min
+### Tema 4: Migraciones con VersionedSchema · Integración · 50 min
 
 #### Explicación
 

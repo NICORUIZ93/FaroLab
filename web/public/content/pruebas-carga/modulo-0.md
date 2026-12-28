@@ -15,7 +15,7 @@ En Windows usa la terminal Ubuntu de WSL. La primera vez, Docker descarga las im
 
 ## Aprende construyendo
 
-### Tema 1: La tienda que vamos a poner a prueba · Básico · 15 min
+### Tema 1: La tienda que vamos a poner a prueba · Fundamentos · 15 min
 
 #### Explicación
 
@@ -111,7 +111,7 @@ Debes ver la lista con `caja` y `sobre`.
 
 ---
 
-### Tema 2: Un solo usuario · Básico · 15 min
+### Tema 2: Un solo usuario · Fundamentos · 15 min
 
 #### Explicación
 
@@ -173,7 +173,7 @@ El reporte debe rondar los 100 ms y unos 10 pedidos por segundo: un usuario no p
 
 ---
 
-### Tema 3: Cincuenta usuarios y el primer atasco · Intermedio · 20 min
+### Tema 3: Cincuenta usuarios y el primer atasco · Aplicación · 20 min
 
 #### Explicación
 
@@ -214,7 +214,7 @@ Debes ver `✗` en el umbral y cerca de 40 pedidos por segundo.
 
 ---
 
-### Tema 4: Arreglarlo y demostrarlo · Intermedio · 20 min
+### Tema 4: Arreglarlo y demostrarlo · Aplicación · 20 min
 
 #### Explicación
 

@@ -11,7 +11,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Una petición HTTP completa · Básico · 40 min
+### Tema 1: Una petición HTTP completa · Fundamentos · 40 min
 
 #### Explicación
 
@@ -158,7 +158,7 @@ El último comando se presentó como un teléfono con una sola opción. Ninguna 
 
 **Si no ves eso:** si `curl` no conecta, la tienda no arrancó: ejecútala sin `> /dev/null` y lee el error. Si el puerto está ocupado, usa otro número.
 
-### Tema 2: Sesiones y cookies que no se pueden inventar · Básico · 45 min
+### Tema 2: Sesiones y cookies que no se pueden inventar · Fundamentos · 45 min
 
 #### Explicación
 
@@ -225,7 +225,7 @@ Las dos primeras respuestas rechazan la cookie falsa y la inventada. Solo la lla
 
 **Si no ves eso:** si el último comando dice que inicies sesión, mira `informes/cabeceras.txt`: la entrada falló y no hay cookie.
 
-### Tema 3: No le creas al cliente: precios y consultas · Intermedio · 45 min
+### Tema 3: No le creas al cliente: precios y consultas · Aplicación · 45 min
 
 #### Explicación
 

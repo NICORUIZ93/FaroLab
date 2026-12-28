@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -61,7 +61,7 @@ Esta es la foto de antes. Al final del capítulo, el mismo dominio, los mismos p
 
 **Si no ves eso:** si sale `NullPointerException ... "this.repositorio" is null`, quedó el error del tema 7 del capítulo 11 → vuelve a poner `new PedidoRepositoryEnMemoria()` en la consola. Si una prueba sale `FAILED` con `expected: $8.000`, quedó el cambio del ejemplo 3 de su tema 6 → vuelve a `9_000`.
 
-### Tema 2: Crear el proyecto con Spring Initializr (start.spring.io) · Básico · 15 min
+### Tema 2: Crear el proyecto con Spring Initializr (start.spring.io) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -185,7 +185,7 @@ Aparece el logo de Spring, la versión 4.2.0 y `Started RepartoApplication`. Des
 
 **Si no ves eso:** si el `RepartoApplication.java` aparece en otra ruta, escribiste mal el Package name → debe ser exactamente `co.reparto.pedidos`. Si Gradle dice que la versión de Java no es compatible, tu terminal usa un Java distinto del 25 → revisa con `java -version`.
 
-### Tema 3: Mover el código sin cambiarlo · Básico · 15 min
+### Tema 3: Mover el código sin cambiarlo · Fundamentos · 15 min
 
 #### Explicación
 
@@ -334,7 +334,7 @@ BUILD SUCCESSFUL in 21s
 
 **Si no ves eso:** si el build falla con `cannot find symbol` en `RepartoConsola`, copiaste también `adapter/in/consola` → bórrala de `reparto`. Si falla con `package co.reparto.pedidos.domain does not exist`, copiaste las carpetas un nivel arriba o abajo → deben quedar en `src/main/java/co/reparto/pedidos/`.
 
-### Tema 4: Configuración con @Configuration y @Bean · Intermedio · 20 min
+### Tema 4: Configuración con @Configuration y @Bean · Aplicación · 20 min
 
 #### Explicación
 
@@ -440,7 +440,7 @@ Solo dos archivos nombran Spring: el que arranca la aplicación y el que conecta
 
 **Si no ves eso:** si el segundo `grep` da más de `0`, pusiste una anotación de Spring (`@Service`, `@Component`) en `PedidoService` o en el dominio → quítala; el que conecta es `PedidoConfig`. Si la prueba no encuentra beans, `PedidoConfig` quedó fuera del paquete `co.reparto.pedidos` y Spring no lo ve.
 
-### Tema 5: Ejecutar con ./gradlew bootRun · Básico · 15 min
+### Tema 5: Ejecutar con ./gradlew bootRun · Aplicación · 15 min
 
 #### Explicación
 
@@ -538,7 +538,7 @@ Spring arranca igual y la prueba sigue en verde. Quitar un adaptador de entrada 
 **Si no ves eso:** si en el paso 1 Spring arranca pero no salen las líneas del pedido, a `PedidosDeEjemplo` le falta `@Component` → sin la anotación Spring no lo crea. Si en el paso 2 siguen saliendo, el archivo no se borró de verdad o quedó en otra carpeta del proyecto.
 
 
-### Tema 6: El error más común: falta un bean · Básico · 10 min
+### Tema 6: El error más común: falta un bean · Aplicación · 10 min
 
 #### Explicación
 

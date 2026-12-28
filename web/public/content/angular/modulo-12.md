@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: Observable y subscribe() · Básico · 15 min
+### Tema 1: Observable y subscribe() · Fundamentos · 15 min
 
 #### Explicación
 
@@ -108,7 +108,7 @@ El primer valor (0) llega al cumplirse el primer segundo; por eso a los 3,5 segu
 
 **Si no ves eso:** la terminal de `npm start` marca que no encuentra `of` o `interval` → falta ese nombre en `import { ... } from 'rxjs'`. La página no cambia al guardar → el servidor quedó apagado: vuelve a ejecutar `npm start` en la carpeta del proyecto.
 
-### Tema 2: Operadores: pipe(), map() y filter() · Básico · 15 min
+### Tema 2: Operadores: pipe(), map() y filter() · Fundamentos · 15 min
 
 #### Explicación
 
@@ -198,7 +198,7 @@ La almojábana (2200) no pasó el `filter()`. Los otros dos salieron multiplicad
 
 **Si no ves eso:** la página sigue mostrando los precios de antes → no guardaste `app.ts` (el nombre de la pestaña del editor tiene un punto). La terminal marca que no encuentra `filter` → agrégalo al `import { filter, map, of } from 'rxjs'`.
 
-### Tema 3: debounceTime() y distinctUntilChanged() · Básico · 15 min
+### Tema 3: debounceTime() y distinctUntilChanged() · Fundamentos · 15 min
 
 #### Explicación
 
@@ -312,7 +312,7 @@ La segunda «pan» era igual a la anterior y `distinctUntilChanged()` no la dej�
 
 **Si no ves eso:** cada letra suma una búsqueda → escribiste demasiado despacio (más de 300 milisegundos entre letras): escribe «pan» de corrido. El contador no se mueve → el `<input>` no tiene `(input)="texto.set(campo.value)"` o le falta `#campo`.
 
-### Tema 4: switchMap() · Intermedio · 20 min
+### Tema 4: switchMap() · Aplicación · 20 min
 
 #### Explicación
 
@@ -439,7 +439,7 @@ La búsqueda de «pan» ya había empezado, pero `switchMap()` la abandonó al l
 
 **Si no ves eso:** aparece «Pan de bono» y luego «Mantecada» → tardaste más de 3 segundos en cambiar el texto y la primera búsqueda alcanzó a responder: cámbialo más rápido. La lista queda vacía con «pan» → revisa que `buscar()` use `toLowerCase()` en los dos lados, porque el producto empieza con mayúscula.
 
-### Tema 5: toSignal() · Básico · 15 min
+### Tema 5: toSignal() · Aplicación · 15 min
 
 #### Explicación
 
@@ -530,7 +530,7 @@ A los tres segundos y medio:
 
 **Si no ves eso:** `ng build` o `npm start` marcan un error de tipos en el `initialValue` → en el ejemplo 2 debe ser un texto (`'Van 0 segundos'`), igual que lo que entrega el `map()`. La terminal marca que no encuentra `toSignal` → se importa de `@angular/core/rxjs-interop`, no de `@angular/core`.
 
-### Tema 6: toObservable() · Básico · 15 min
+### Tema 6: toObservable() · Aplicación · 15 min
 
 #### Explicación
 
@@ -629,7 +629,7 @@ Funciona, pero para una cuenta así basta un `computed()`. `toObservable()` vale
 
 **Si no ves eso:** el historial empieza vacío o no crece → `toObservable()` quedó dentro de un método en vez del constructor o de un campo de la clase: debe correr al crear el componente. El botón no hace nada → revisa que diga `(click)="cantidad.set(cantidad() + 1)"`, con los paréntesis de `cantidad()`.
 
-### Tema 7: takeUntilDestroyed() · Intermedio · 15 min
+### Tema 7: takeUntilDestroyed() · Aplicación · 15 min
 
 #### Explicación
 
@@ -775,7 +775,7 @@ Cuándo no hace falta: `toSignal()` se cancela solo al destruir el componente. `
 
 **Si no ves eso:** la consola no muestra nada → el filtro de la consola está en «Errors»: elige «All levels» o «Default levels». La consola mezcla números de antes → toca el ícono de borrar consola y recarga con F5 antes de probar.
 
-### Tema 8: RxJS para flujos, signals para estado · Básico · 10 min
+### Tema 8: RxJS para flujos, signals para estado · Aplicación · 10 min
 
 #### Explicación
 
@@ -842,7 +842,7 @@ Para decidir, hazte estas preguntas en orden:
 
 **Si no ves eso:** el total no cambia → el botón cambia `cantidad`, pero el HTML lee otra cosa: debe decir `{{ total() }}`. Los segundos se quedan en 0 → falta el `initialValue` o escribiste `segundos` sin paréntesis en la plantilla.
 
-### Tema 9: El error más común: toSignal() sin initialValue · Básico · 10 min
+### Tema 9: El error más común: toSignal() sin initialValue · Aplicación · 10 min
 
 #### Explicación
 

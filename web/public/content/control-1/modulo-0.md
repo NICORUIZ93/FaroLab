@@ -43,6 +43,8 @@ flowchart LR
 
 ### Tema 1: El mapa del curso
 
+#### Explicación
+
 El curso está ordenado por dependencia matemática, no por capítulos del libro:
 
 | Bloque | Módulos | Qué resuelves |
@@ -56,9 +58,20 @@ El curso está ordenado por dependencia matemática, no por capítulos del libro
 
 *Nota:* El modelado en espacio de estados, observadores, LQR y control digital se desarrollan en [Control 2](/curso/control-2/4); los ejercicios de espacio de estados que aparecen en los anexos de examen (M19–M20) son opcionales como puente hacia ese curso.
 
+#### Ejemplos
+
 **Por qué este orden.** No se puede analizar estabilidad sin polos, ni calcular polos sin resolver \(s^2+bs+c=0\), ni obtener \(G(s)\) sin Laplace. Cada módulo usa solo lo anterior.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El mapa del curso»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Cómo está armado cada módulo
+
+#### Explicación
 
 Cada tema sigue tres pasos:
 
@@ -68,9 +81,20 @@ Cada tema sigue tres pasos:
 
 **Cómo estudiar una fórmula.** No la memoricen: reprodúzcanla en papel desde el paso anterior. Después cambien un dato y predigan qué pasa antes de calcular. Si la predicción falla, el concepto aún no está claro.
 
+#### Ejemplos
+
 **Qué NO hacer.** Copiar la solución y decir "entiendo". El examen pide producir el desarrollo, no reconocerlo. Tapa la solución, resuelve, y solo entonces compara.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Cómo está armado cada módulo»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Plan de estudio y diagnóstico
+
+#### Explicación
 
 **Plan de seis semanas** (una hora diaria):
 
@@ -90,9 +114,20 @@ Cada tema sigue tres pasos:
 - confundir la constante de tiempo \(\tau\) con el tiempo de establecimiento;
 - repetir "I elimina el error" sin demostrarlo con la función de transferencia.
 
+#### Ejemplos
+
 **La regla de oro del curso.** Toda respuesta numérica se comprueba con un caso límite: \(s=0\) (continua), \(t\to\infty\) (valor final), \(\omega\to0\) o \(\omega\to\infty\) (Bode). Si el límite no coincide, hay un error antes de seguir.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Plan de estudio y diagnóstico»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 4: Entorno de trabajo (opcional)
+
+#### Explicación
 
 El curso se resuelve a mano. Para verificar resultados o trazar una respuesta puedes usar Python; no es obligatorio y ningún ejercicio depende de él.
 
@@ -106,7 +141,7 @@ Librerías útiles: `python3 -m pip install numpy scipy control sympy matplotlib
 
 **Regla del curso.** La herramienta verifica, no sustituye el desarrollo. Si no puedes explicar el resultado sin mirar la pantalla, todavía no lo dominas.
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ¿Por qué no se puede calcular la respuesta de un sistema antes de conocer su función de transferencia?
 
@@ -121,7 +156,7 @@ Librerías útiles: `python3 -m pip install numpy scipy control sympy matplotlib
 
 </details>
 
-#### Ejercicio 2 (Nivel 2 · Aplicación)
+**Ejercicio 2 (Nivel 2 · Aplicación)**
 
 Un compañero memorizó \(M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}\) pero no sabe qué es \(\zeta\). ¿Qué debería estudiar primero y por qué?
 
@@ -140,5 +175,13 @@ G(s) &= \frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}
 
 </details>
 
+#### Ejemplos
+
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), caps. 1–2; Nise, *Sistemas de control moderno*, cap. 1.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Entorno de trabajo (opcional)»:** revisa signos, unidades y cada paso algebraico.

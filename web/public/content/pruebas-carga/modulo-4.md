@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: El primer plan de JMeter · Intermedio · 30 min
+### Tema 1: El primer plan de JMeter · Aplicación · 30 min
 
 #### Explicación
 
@@ -127,7 +127,7 @@ La última línea empieza por `summary =` y termina en `Err: 0 (0.00%)`. Tus can
 
 **Si no ves eso:** `guiclass attribute is not found` indica que a algún elemento le falta ese atributo. Un `Err` del 100 % suele ser que la tienda no tiene la ruta o que el texto esperado no aparece.
 
-### Tema 2: Leer el informe · Intermedio · 20 min
+### Tema 2: Leer el informe · Aplicación · 20 min
 
 #### Explicación
 
@@ -171,7 +171,7 @@ Existe el archivo `resultados/informe/index.html` y el p95 es parecido a 1.300 m
 
 **Si no ves eso:** `Cannot write to '/resultados/informe' as folder is not empty` significa que quitaste `-f`. En Linux los archivos de `resultados` quedan a nombre de `root`: para borrarlos usa `sudo`.
 
-### Tema 3: Comprobar y no fiarse del final · Avanzado · 25 min
+### Tema 3: Comprobar y no fiarse del final · Integración · 25 min
 
 #### Explicación
 
@@ -220,7 +220,7 @@ El código de salida es 0 y, aun así, tu comando responde `RECHAZADA`.
 
 **Si no ves eso:** revisa que `-l` apunte a `mal.jtl` y que hayas escrito `-Jespera=zapato` sin espacios alrededor del signo igual.
 
-### Tema 4: Encadenar pasos con token y datos · Avanzado · 35 min
+### Tema 4: Encadenar pasos con token y datos · Integración · 35 min
 
 #### Explicación
 
@@ -582,7 +582,7 @@ A 30 por segundo aparecen códigos 429 y a 15 por segundo no.
 
 **Rompe y comprueba · 3 min:** cambia `LIMITE = 20` por `LIMITE = 100`, ejecuta `docker compose restart tienda` y repite la prueba de 30 por segundo. Ya no habrá ningún 429. Luego vuelve a dejarlo en 20 y reinicia.
 
-### Tema 7: La misma prueba con Postman · Intermedio · 25 min
+### Tema 7: La misma prueba con Postman · Integración · 25 min
 
 #### Explicación
 

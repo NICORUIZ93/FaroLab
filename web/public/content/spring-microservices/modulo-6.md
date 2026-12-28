@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -208,7 +208,7 @@ El filtro cuenta cada petición y la escribe en el log: así vas a ver, en todo 
 
 **Si no ves eso:** si `/caos` responde 404, arrancaste `conductores-service` sin el perfil `caos`: detenlo y arráncalo con `--args='--spring.profiles.active=caos'`. Si el primer `curl` da `Connection refused`, falta `docker compose up -d` o el servicio todavía está arrancando: espera la línea `Started`.
 
-### Tema 2: Circuit Breaker con Resilience4j · Intermedio · 25 min
+### Tema 2: Circuit Breaker con Resilience4j · Aplicación · 25 min
 
 #### Explicación
 
@@ -500,7 +500,7 @@ Pasados los 10 segundos, la siguiente llamada encuentra el circuito en `HALF_OPE
 
 **Si no ves eso:** si el estado sigue en `CLOSED` después de seis fallas, la anotación no se aplicó: falta `spring-boot-starter-aspectj` o `PedidoService` sigue usando `ConductoresClient` directo. Si `/actuator/circuitbreakers` da 404, falta `circuitbreakers` en `management.endpoints.web.exposure.include`. Si a los 10 segundos sigue dando 500 o 503, `conductores-service` todavía no terminó de arrancar.
 
-### Tema 3: Fallback · Intermedio · 20 min
+### Tema 3: Fallback · Aplicación · 20 min
 
 #### Explicación
 
@@ -832,7 +832,7 @@ Ahora el 404 llega como 404 y no cuenta para abrir el circuito: los errores 4xx 
 
 **Si no ves eso:** si sale un 500, revisa el fallback: debe ser público, llamarse igual que en `fallbackMethod` y recibir los mismos parámetros más la excepción. Si el conductor 99 sigue dando 503, el circuito quedó abierto por las pruebas anteriores: espera 10 segundos o reinicia `pedidos-service`.
 
-### Tema 4: Retry con espera · Intermedio · 20 min
+### Tema 4: Retry con espera · Aplicación · 20 min
 
 #### Explicación
 
@@ -1111,7 +1111,7 @@ Mira las horas: entre la petición 1 y la 2 pasa medio segundo; entre la 2 y la 
 
 **Si no ves eso:** si llega una sola petición y responde 503, el `fallbackMethod` sigue en `@CircuitBreaker`: muévelo a `@Retry`. Si responde 503 al instante, el circuito quedó abierto por la prueba anterior: reinicia `pedidos-service`. Si no hay reintentos, revisa que las clases de `retry-exceptions` estén bien escritas.
 
-### Tema 5: TimeLimiter · Intermedio · 20 min
+### Tema 5: TimeLimiter · Aplicación · 20 min
 
 #### Explicación
 
@@ -1384,7 +1384,7 @@ Al segundo, TimeLimiter cortó la espera y el fallback completó la respuesta. `
 
 **Si no ves eso:** si `PedidoService` no compila, falta el `.join()` después de `conductores.nombre(...)`. Si sigue tardando 3 segundos, el nombre de la instancia en `@TimeLimiter` no es `conductores` o no reiniciaste `pedidos-service`. Si responde enseguida con el conductor, el modo lento no está activo: repite el `POST /caos`.
 
-### Tema 6: Bulkhead · Avanzado · 20 min
+### Tema 6: Bulkhead · Integración · 20 min
 
 #### Explicación
 
@@ -1640,7 +1640,7 @@ Dos asignaciones entraron y esperaron sus 2 segundos; las otras dos fueron recha
 
 **Si no ves eso:** si no compila porque no encuentra `BulkheadFullException`, falta `resilience4j-bulkhead` en `build.gradle.kts`. Si las cuatro dan 200, las lanzaste una tras otra: revisa el `&` antes de `done`. Si alguna da 404, ese pedido no existe: créalo con `POST /pedidos`.
 
-### Tema 7: El error más común: reintentos que tumban al servicio que ya estaba mal · Avanzado · 20 min
+### Tema 7: El error más común: reintentos que tumban al servicio que ya estaba mal · Integración · 20 min
 
 #### Explicación
 

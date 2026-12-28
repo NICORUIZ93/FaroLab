@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: Qué es un JWT · Básico · 15 min
+### Tema 1: Qué es un JWT · Fundamentos · 15 min
 
 #### Explicación
 
@@ -108,7 +108,7 @@ El servidor vuelve a calcular la firma con su secreto: con el payload nuevo da o
 
 **Si no ves eso:** Node dice que no encuentra el archivo → estás en otra carpeta; entra con `cd` a donde guardaste el `.mjs`. En el paso 3 sale un error de conexión en vez del 401 → el servidor no está encendido; abre otra terminal y corre `node api/servidor.mjs`.
 
-### Tema 2: Login contra un servidor local · Intermedio · 25 min
+### Tema 2: Login contra un servidor local · Aplicación · 25 min
 
 #### Explicación
 
@@ -298,7 +298,7 @@ Después de tocar «Entrar»:
 
 **Si no ves eso:** los dos botones dicen «Correo o clave incorrectos» → el servidor se apagó o lo cerraste; mira que su terminal siga abierta con la línea `API en …`. La página sale en blanco → falta `provideHttpClient()` en `app.config.ts` o no guardaste ese archivo.
 
-### Tema 3: Guardar la sesión en un servicio con signals · Intermedio · 20 min
+### Tema 3: Guardar la sesión en un servicio con signals · Aplicación · 20 min
 
 #### Explicación
 
@@ -474,7 +474,7 @@ Al abrir, el signal empieza con lo que haya en `localStorage`. Lo ves en las her
 
 **Si no ves eso:** después de recargar vuelve «No has ingresado» con el ejemplo 2 → `sesion.ts` no se guardó o falta `localStorage.setItem('token', respuesta.token)`. Al tocar «Entrar como Ana» no pasa nada → el servidor del tema 2 está apagado; enciéndelo con `node api/servidor.mjs`.
 
-### Tema 4: Interceptor que agrega Authorization: Bearer · Intermedio · 20 min
+### Tema 4: Interceptor que agrega Authorization: Bearer · Aplicación · 20 min
 
 #### Explicación
 
@@ -627,7 +627,7 @@ Después de tocar «Entrar como Ana» y «Ver pedidos»:
 
 **Si no ves eso:** sigue el mensaje en el ejemplo 1 → `app.config.ts` no se guardó o le falta `withInterceptors([authInterceptor])` (es el error del tema 7). El mensaje sale incluso con el interceptor → el servidor está apagado; revisa su terminal.
 
-### Tema 5: Guard que protege rutas · Intermedio · 15 min
+### Tema 5: Guard que protege rutas · Aplicación · 15 min
 
 #### Explicación
 
@@ -882,7 +882,7 @@ Ahora `vigente()` da `true` y `/pedidos` se abre. Los pedidos llegan porque el i
 
 **Si no ves eso:** el botón «Entrar» no se deja tocar → falta llenar uno de los dos campos (`required`). En el paso 1 se abre «Mis pedidos» → el `token` sigue en Local Storage; bórralo y recarga. Sale «Correo o clave incorrectos» → revisa la clave o que el servidor siga encendido.
 
-### Tema 6: Cerrar sesión y manejar 401 / token vencido · Intermedio · 20 min
+### Tema 6: Cerrar sesión y manejar 401 / token vencido · Aplicación · 20 min
 
 #### Explicación
 
@@ -1013,7 +1013,7 @@ La consola (F12) muestra `Failed to load resource: the server responded with a s
 
 **Si no ves eso:** el paso 2 dice `(el token dura 3600 s)` → en Windows usa `$env:DURACION=3; node api/servidor.mjs`. En el paso 1 sigues viendo los pedidos → no ingresaste de nuevo después de reiniciar el servidor; cierra sesión, ingresa y espera los 4 segundos.
 
-### Tema 7: El error más común: no registrar el interceptor · Básico · 10 min
+### Tema 7: El error más común: no registrar el interceptor · Aplicación · 10 min
 
 #### Explicación
 

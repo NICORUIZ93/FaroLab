@@ -47,7 +47,7 @@ Las variables `export` viven solo en esa terminal. Si abres otra, repítelas.
 
 ## Aprende construyendo
 
-### Tema 1: OpenSearch: buscar como busca una persona · Avanzado · 35 min
+### Tema 1: OpenSearch: buscar como busca una persona · Integración · 35 min
 
 #### Explicación
 
@@ -136,7 +136,7 @@ Escribiste `cafetra` y aparecieron las dos cafeteras.
 
 **Si no ves eso:** si el dominio no termina de arrancar, revisa con `docker logs floci` que haya disco libre.
 
-### Tema 2: DocumentDB: registros que no son todos iguales · Avanzado · 30 min
+### Tema 2: DocumentDB: registros que no son todos iguales · Integración · 30 min
 
 #### Explicación
 

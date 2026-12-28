@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -210,7 +210,7 @@ Compila y funciona como siempre. Lo nuevo empieza en el tema 2: preguntarle a Sp
 
 **Si no ves eso:** falta `spring-modulith-events-api` → agrégala a mano; start.spring.io no la incluye y la necesitas en el tema 4. Gradle no resuelve las versiones de Modulith → falta el bloque `mavenBom(...spring-modulith-bom...)` que trae el archivo generado; no lo borres.
 
-### Tema 2: Spring Modulith: módulos por paquete · Básico · 15 min
+### Tema 2: Spring Modulith: módulos por paquete · Fundamentos · 15 min
 
 #### Explicación
 
@@ -302,7 +302,7 @@ Siguen siendo dos módulos: un subpaquete no crea un módulo nuevo, sino una par
 
 **Si no ves eso:** sale un solo módulo o ninguno → `pedido` y `notificacion` no están directamente debajo de `co/reparto/api`; muévelos ahí. No se imprime nada → falta `testLogging` en `build.gradle.kts`, como en el Ejemplo 1 del tema 1.
 
-### Tema 3: ApplicationModules.verify() · Intermedio · 15 min
+### Tema 3: ApplicationModules.verify() · Aplicación · 15 min
 
 #### Explicación
 
@@ -439,7 +439,7 @@ Compila y arranca, pero `verify()` encontró el ciclo `notificacion -> pedido ->
 
 **Si no ves eso:** `verify()` pasa con el ciclo → ejecutaste sin compilar los cambios (no guardaste `Notificador`), o el `Pedido` que usaste no es el de `co.reparto.api.pedido`. Si no compila → el `PedidoService` aún llama a `avisar` con dos textos; usa la versión del Ejemplo 2.
 
-### Tema 4: Eventos entre módulos · Intermedio · 20 min
+### Tema 4: Eventos entre módulos · Aplicación · 20 min
 
 #### Explicación
 
@@ -626,7 +626,7 @@ BUILD SUCCESSFUL in 28s
 
 **Si no ves eso:** el pedido se crea pero no sale el `Aviso` → el evento se publica fuera de un método `@Transactional`; `@ApplicationModuleListener` solo escucha después del commit. La aplicación no arranca por falta de un manejador de transacciones → faltan las dependencias `jdbc` y `h2`.
 
-### Tema 5: Imagen Docker por capas (java -Djarmode=tools) · Intermedio · 25 min
+### Tema 5: Imagen Docker por capas (java -Djarmode=tools) · Aplicación · 25 min
 
 #### Explicación
 
@@ -765,7 +765,7 @@ Las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies` salen `
 
 **Si no ves eso:** `docker build` falla en `COPY build/libs/…` → no ejecutaste `./gradlew bootJar` antes. `docker run` dice que el nombre `reparto-api` ya existe → borra el contenedor anterior con `docker rm -f reparto-api`. El puerto 8080 está ocupado → detén el `bootRun` que dejaste corriendo.
 
-### Tema 6: Arranque más rápido con CDS · Avanzado · 20 min
+### Tema 6: Arranque más rápido con CDS · Integración · 20 min
 
 #### Explicación
 
@@ -867,7 +867,7 @@ cds: Started RepartoApiApplication in 1.824 seconds (process running for 2.032)
 
 **Si no ves eso:** no se crea `application.jsa` → ejecutaste el jar original de `build/libs` y no el extraído en `application/`. Con `-XX:SharedArchiveFile` sale una advertencia de que el archivo no coincide → volviste a construir el jar después del entrenamiento; repite la extracción y el entrenamiento.
 
-### Tema 7: El error más común: un módulo usa una clase interna de otro · Intermedio · 15 min
+### Tema 7: El error más común: un módulo usa una clase interna de otro · Integración · 15 min
 
 #### Explicación
 

@@ -12,7 +12,7 @@ Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `
 
 ## Aprende construyendo
 
-### Tema 1: Qué es una prueba E2E · Básico · 10 min
+### Tema 1: Qué es una prueba E2E · Fundamentos · 10 min
 
 #### Explicación
 
@@ -150,7 +150,7 @@ El resultado es la página como la dejó la prueba. Una prueba unitaria revisar�
 
 **Si no ves eso:** la lista nunca aparece → el `setTimeout` quedó fuera del constructor o falta `this.productos.set(...)`. Los botones dicen «Agregar» sin nombre → dentro del botón debe ir `Agregar {{ p.nombre }}`.
 
-### Tema 2: Playwright · Básico · 20 min
+### Tema 2: Playwright · Fundamentos · 20 min
 
 #### Explicación
 
@@ -271,7 +271,7 @@ Playwright esperó 5 segundos a que apareciera «Total: 5000» y no lo encontró
 
 **Si no ves eso:** la prueba falla con un error de conexión en `page.goto` → la tienda no está encendida: corre `ng serve` en otra terminal y déjala abierta. Playwright dice que no encuentra pruebas → `testDir` en `playwright.config.ts` debe ser `'./e2e'` y el archivo debe terminar en `.spec.ts`.
 
-### Tema 3: Selectores por rol: getByRole · Básico · 15 min
+### Tema 3: Selectores por rol: getByRole · Fundamentos · 15 min
 
 #### Explicación
 
@@ -366,7 +366,7 @@ Running 1 test using 1 worker
 
 **Si no ves eso:** en el ejemplo 1 falla esperando el encabezado → tu `app.html` no tiene el `<h1>Panadería La Espiga</h1>` del tema 1, o el nombre está escrito distinto. En el ejemplo 2 no sale `resolved to 3 elements` → la lista no tiene los tres productos: usa el `app.ts` del tema 1.
 
-### Tema 4: Esperar sin sleeps · Intermedio · 15 min
+### Tema 4: Esperar sin sleeps · Aplicación · 15 min
 
 #### Explicación
 
@@ -479,7 +479,7 @@ Running 1 test using 1 worker
 
 **Si no ves eso:** en el paso 2 la prueba pasa → tu tienda no tiene la espera de un segundo: revisa el `setTimeout` de `app.ts` del tema 1. En el paso 3 falla → falta el `await` delante de `expect(...).toHaveCount(3)`.
 
-### Tema 5: Cypress · Básico · 10 min
+### Tema 5: Cypress · Aplicación · 10 min
 
 #### Explicación
 
@@ -565,7 +565,7 @@ Después de tocar «Agregar Pan de bono»:
 
 **Si no ves eso:** el total no cambia al tocar → la tienda no es la del ejemplo 1 del tema 1. La prueba de Playwright falla en `page.goto` → `ng serve` no está encendido en otra terminal.
 
-### Tema 6: El error más común: un selector frágil · Básico · 15 min
+### Tema 6: El error más común: un selector frágil · Aplicación · 15 min
 
 #### Explicación
 

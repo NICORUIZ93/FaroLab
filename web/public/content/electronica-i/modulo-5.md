@@ -22,10 +22,12 @@ Con una bobina **y** un capacitor hay dos depósitos de energía que se la pasan
 
 ### Tema 1: RLC serie sin fuente: EDO y deducción de α y ω₀ · Integración · 40 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Al juntar una resistencia, una bobina y un capacitor en un mismo lazo aparecen oscilaciones. ¿De dónde salen exactamente \(\alpha = \frac{R}{2L}\) y \(\omega_0 = \frac{1}{\sqrt{LC}}\)?
 
-#### De dónde salen \(\alpha = \dfrac{R}{2L}\) y \(\omega_0 = \dfrac{1}{\sqrt{LC}}\)
+**De dónde salen \(\alpha = \dfrac{R}{2L}\) y \(\omega_0 = \dfrac{1}{\sqrt{LC}}\)**
 Considera un resistor \(R\), un inductor \(L\) y un capacitor \(C\) en una sola malla cerrada sin fuentes externas. Aplicando **LKV** alrededor de la malla:
 
 ![Circuito RLC serie sin fuente](/content/figures/circuitos/c13-rlc-serie.svg)
@@ -60,7 +62,7 @@ s_{1,2} &= \frac{-\frac{R}{L} \pm \sqrt{\left(\frac{R}{L}\right)^2 - \frac{4}{LC
 \boxed{\,\alpha_{\text{serie}} = \frac{R}{2L}, \qquad \omega_0 = \frac{1}{\sqrt{LC}}, \qquad s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}\,}
 \]
 
-#### Cómo hallar la segunda condición inicial \(\dfrac{dv_C}{dt}(0^+)\) o \(\dfrac{di_L}{dt}(0^+)\)
+**Cómo hallar la segunda condición inicial \(\dfrac{dv_C}{dt}(0^+)\) o \(\dfrac{di_L}{dt}(0^+)\)**
 En un circuito de 2.º orden tienes dos constantes por hallar (\(A_1, A_2\) o \(A, B\)), así que necesitas dos ecuaciones en \(t = 0^+\):
 1. El valor inicial \(v_C(0^+) = v_C(0^-)\) (o \(i_L(0^+) = i_L(0^-)\)).
 2. Su derivada inicial, que **siempre sale de las leyes de los elementos** evaluadas en \(t = 0^+\):
@@ -69,9 +71,20 @@ En un circuito de 2.º orden tienes dos constantes por hallar (\(A_1, A_2\) o \(
 \boxed{\,\frac{dv_C}{dt}(0^+) = \frac{i_C(0^+)}{C}, \qquad \frac{di_L}{dt}(0^+) = \frac{v_L(0^+)}{L}\,}
 \]
 
+#### Ejemplos
+
 Para hallar \(i_C(0^+)\) o \(v_L(0^+)\), dibuja el circuito en \(t = 0^+\) reemplazando el capacitor por una fuente de voltaje fija \(v_C(0^+)\) y el inductor por una fuente de corriente fija \(i_L(0^+)\), y aplica LKC/LKV.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «RLC serie sin fuente: EDO y deducción de α y ω₀»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Sobreamortiguado, crítico, subamortiguado y RLC paralelo · Integración · 35 min
+
+#### Explicación
 
 1. **\(\alpha > \omega_0\) (Sobreamortiguado):** dos raíces reales negativas \(s_1, s_2\): \(v_C(t) = A_1 e^{s_1 t} + A_2 e^{s_2 t}\).
 2. **\(\alpha = \omega_0\) (Críticamente amortiguado):** raíz repetida \(s = -\alpha\): \(v_C(t) = (A_1 + A_2 t)e^{-\alpha t}\).
@@ -80,7 +93,16 @@ Para hallar \(i_C(0^+)\) o \(v_L(0^+)\), dibuja el circuito en \(t = 0^+\) reemp
 
 ![Tres regímenes de respuesta natural en un RLC](/content/figures/circuitos/c13-rlc-casos.svg)
 
+#### Ejemplos
+
 En un **RLC paralelo** (aplicando LKC en el nodo común y derivando respecto al tiempo) se obtiene \(s^2 + \frac{1}{RC}s + \frac{1}{LC} = 0\), de donde \(\boxed{\,\alpha_{\text{paralelo}} = \frac{1}{2RC}\,}\) y la misma \(\omega_0 = \frac{1}{\sqrt{LC}}\).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Sobreamortiguado, crítico, subamortiguado y RLC paralelo»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 5: El rebote en un cable largo
 
@@ -144,9 +166,11 @@ R = 0.632: zeta = 1.00   pico = 5.00 V
 | \(\omega_0 = 10^{11}\) | Faltó la raíz | \(\frac{1}{\sqrt{LC}}\). |
 | Pico de 10 V | Supusiste \(R=0\) | Sin pérdidas llega al doble; con pérdidas, a menos. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Cálculo de α y ω₀ en RLC serie](/content/figures/circuitos/electronica-i-m5-fig2-72.svg)
 
@@ -162,7 +186,7 @@ Como \(\alpha < \omega_0\), es **subamortiguado**.
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![RLC serie críticamente amortiguado](/content/figures/circuitos/electronica-i-m5-fig3-72.svg)
 
@@ -177,7 +201,7 @@ Para \(L = 1\,\text{H}\) y \(C = 0.04\,\text{F}\), ¿qué resistencia \(R\) prod
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Raíces en RLC paralelo](/content/figures/circuitos/electronica-i-m5-fig4-72.svg)
 
@@ -193,7 +217,7 @@ Como \(\alpha < \omega_0\), es **subamortiguado**.
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Respuesta natural RLC serie completo](/content/figures/circuitos/electronica-i-m5-fig5-72.svg)
 
@@ -208,7 +232,7 @@ En el RLC serie sin fuente (\(R = 6\,\Omega, L = 1\,\text{H}, C = 0.125\,\text{F
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Respuesta subamortiguada con Euler](/content/figures/circuitos/electronica-i-m5-fig6-72.svg)
 
@@ -223,7 +247,7 @@ En un RLC serie (\(R = 2\,\Omega, L = 1\,\text{H}, C = 0.2\,\text{F}\)) con \(v_
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 ![Respuesta al escalón RLC serie](/content/figures/circuitos/electronica-i-m5-fig7-72.svg)
 
@@ -238,7 +262,7 @@ Al circuito del ejercicio 4 inicialmente en reposo (\(v_C(0)=0, i(0)=0\)) se le 
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![Hallar dv_C/dt(0+) desde LKC](/content/figures/circuitos/electronica-i-m5-fig8-72.svg)
 
@@ -253,7 +277,7 @@ En un RLC paralelo (\(R = 100\,\Omega, L = 0.25\,\text{H}, C = 100\,\mu\text{F}\
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 ![Oscilador sin pérdidas (R = 0)](/content/figures/circuitos/electronica-i-m5-fig9-72.svg)
 
@@ -268,7 +292,7 @@ Si en el ejercicio 1 hacemos \(R \to 0\), ¿cómo queda la respuesta natural?
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice si un RLC serie con \(R = 0\) se amortigua o oscila para siempre.
 
 <details>
@@ -278,7 +302,7 @@ Oscila sin amortiguarse (\(\alpha = 0\)).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero usó \(\alpha = \frac{R}{2L}\) en un RLC **paralelo**. ¿Dónde está el error?
 
@@ -287,7 +311,16 @@ Un compañero usó \(\alpha = \frac{R}{2L}\) en un RLC **paralelo**. ¿Dónde es
 
 Esa es la del RLC en serie. En paralelo es \(\alpha = \frac{1}{2RC}\). Se recuerda pensando en quién frena: en serie frena más una \(R\) **grande**; en paralelo frena más una \(R\) **pequeña**, porque deja pasar más corriente.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 
@@ -311,6 +344,8 @@ opciones:
 - inestable
 pista: Compara \(\alpha\) con \(\omega_0\).
 solucion: \(\alpha>\omega_0\): raíces reales, sin oscilación.
+paso: \(\alpha>\omega_0\): raíces reales, sin oscilación.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -323,4 +358,6 @@ opciones:
 - \(\omega_0=L/C\)
 pista: Depende de L y C.
 solucion: \(\omega_0=1/\sqrt{LC}\).
+paso: \(\omega_0=1/\sqrt{LC}\).
+paso: Verifica unidades y consistencia del resultado.
 ```

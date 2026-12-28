@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Replicación por streaming: primario y réplica · Avanzado · 40 min
+### Tema 1: Replicación por streaming: primario y réplica · Integración · 40 min
 
 #### Explicación
 
@@ -65,7 +65,7 @@ psql -c "SELECT client_addr, state, replay_lag FROM pg_stat_replication;"
 
 **Para ir más allá:** [Streaming Replication en PostgreSQL](https://www.postgresql.org/docs/current/warm-standby.html) · [pg_stat_replication](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-VIEW).
 
-### Tema 2: Failover: ascender una réplica cuando el primario muere · Avanzado · 35 min
+### Tema 2: Failover: ascender una réplica cuando el primario muere · Integración · 35 min
 
 #### Explicación
 
@@ -115,7 +115,7 @@ psql -c "SELECT pg_is_in_recovery();"
 
 **Para ir más allá:** [Failover en PostgreSQL](https://www.postgresql.org/docs/current/warm-standby-failover.html) · [Patroni](https://patroni.readthedocs.io/).
 
-### Tema 3: Repartir las lecturas entre réplicas · Avanzado · 45 min
+### Tema 3: Repartir las lecturas entre réplicas · Integración · 45 min
 
 #### Explicación
 

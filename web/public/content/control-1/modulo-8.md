@@ -28,6 +28,8 @@ Empuja un columpio y suéltalo: va, vuelve y se detiene poco a poco. Una puerta 
 
 ### Tema 1: Forma estándar: K, ωn y ζ
 
+#### Explicación
+
 Un segundo orden se normaliza así:
 
 \[
@@ -56,9 +58,20 @@ G(s) &= \frac{100}{100\left(\frac{s^2}{100}+\frac{10}{100}s+1\right)} = \frac{1}
 \end{aligned}
 \]
 
+#### Ejemplos
+
 Comparando: \(\omega_n^2=100 \implies \omega_n=10\); \(2\zeta\omega_n=10 \implies \zeta=0.5\).
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Forma estándar: K, ωn y ζ»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Los cuatro casos según ζ
+
+#### Explicación
 
 | \(\zeta\) | Polos | Respuesta |
 |---|---|---|
@@ -71,9 +84,20 @@ Comparando: \(\omega_n^2=100 \implies \omega_n=10\); \(2\zeta\omega_n=10 \implie
 
 ![Respuesta al escalón para distintos valores de \(\zeta\)](/content/figures/control-1/segundo-orden-zetas.svg)
 
+#### Ejemplos
+
 [Simulador: mueve \(\zeta\) y \(\omega_n\) y observa el escalón (Pestaña 2)](/visuals/temas/ingenieria/control-lab.html)
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Los cuatro casos según ζ»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Fórmulas del caso subamortiguado
+
+#### Explicación
 
 La respuesta al escalón unitario, con \(K=1\), es
 
@@ -118,6 +142,8 @@ t_r &= \frac{\pi-\varphi}{\omega_d}
 \end{aligned}
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(G(s)=\dfrac{100}{s^2+10s+100}\). Ya se obtuvo \(\omega_n=10\), \(\zeta=0.5\).
 
 \[
@@ -129,7 +155,7 @@ t_r &= \frac{\pi-\arccos(0.5)}{8.660} = \frac{3.1416-1.0472}{8.660}=0.242\,\text
 \end{aligned}
 \]
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Para \(G(s)=\dfrac{25}{s^2+4s+25}\), halla \(\omega_n\), \(\zeta\) y clasifica el caso.
 
@@ -147,7 +173,7 @@ Subamortiguado (\(0<\zeta<1\)).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Calcula \(M_p\) y \(t_p\) del ejercicio anterior.
 
@@ -166,7 +192,16 @@ M_p &= e^{-\pi(0.4)/\sqrt{0.84}} = e^{-1.371}=0.254=25.4\% \\
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Fórmulas del caso subamortiguado»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 4: De las especificaciones a la función de transferencia
+
+#### Explicación
 
 El procedimiento inverso:
 
@@ -184,6 +219,8 @@ M_p &= e^{-\pi\zeta/\sqrt{1-\zeta^2}} \implies \ln M_p = -\frac{\pi\zeta}{\sqrt{
 \end{aligned}
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Diseña \(G(s)\) con \(M_p=10\%\) y \(t_s=2\,\text{s}\) (criterio 2%).
 
 \[
@@ -195,7 +232,7 @@ G(s) &= \frac{11.45}{s^2+4s+11.45}
 \end{aligned}
 \]
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Diseña \(G(s)\) con \(M_p=5\%\) y \(t_s=1\,\text{s}\).
 
@@ -215,7 +252,7 @@ G(s) &= \frac{33.61}{s^2+8s+33.61}
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 ¿Qué \(\zeta\) da \(M_p=0\%\)? ¿Y \(M_p=100\%\)?
 
@@ -227,7 +264,7 @@ G(s) &= \frac{33.61}{s^2+8s+33.61}
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Para \(G(s)=\dfrac{K}{s(s+2)}\) en lazo cerrado unitario, halla \(K\) para \(\zeta=0.5\) y calcula \(M_p\), \(t_p\) y \(t_s\).
 
@@ -249,6 +286,13 @@ M_p &= 16.3\%, \qquad t_p=\frac{\pi}{1.732}=1.814\,\text{s}, \qquad t_s=\frac{4}
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 4.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «De las especificaciones a la función de transferencia»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 8: De la gráfica a la función, y de vuelta
 
@@ -332,6 +376,8 @@ unidad: %
 tolerancia: 4%
 pista: Sustituye \(\zeta=0{,}5\).
 solucion: \(e^{-0{,}5\pi/\sqrt{0{,}75}}\approx0{,}163=16{,}3\%\).
+paso: \(e^{-0{,}5\pi/\sqrt{0{,}75}}\approx0{,}163=16{,}3\%\).
+paso: Resultado comprobado: 16.3.
 ```
 
 ```practica
@@ -342,4 +388,6 @@ unidad: rad/s
 tolerancia: 3%
 pista: \(\omega_d=\omega_n\sqrt{1-\zeta^2}\).
 solucion: \(4\sqrt{0{,}75}=3{,}46\ \text{rad/s}\).
+paso: \(4\sqrt{0{,}75}=3{,}46\ \text{rad/s}\).
+paso: Resultado comprobado: 3.46.
 ```

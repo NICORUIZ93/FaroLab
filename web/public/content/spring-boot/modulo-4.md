@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -68,7 +68,7 @@ curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{
 
 **Si no ves eso:** el arranque falla al llamar a `docker` → abre Docker Desktop y espera a que esté corriendo. `/pedidos/3` da `404` → en tu base el pedido de Marta tiene otro número; búscalo con `curl -s localhost:8080/pedidos` y usa el tuyo.
 
-### Tema 2: @Entity e @Id · Intermedio · 25 min
+### Tema 2: @Entity e @Id · Aplicación · 25 min
 
 #### Explicación
 
@@ -431,7 +431,7 @@ Hibernate no encontró la columna `precio` en la tabla `pedidos` y no dejó arra
 
 **Si no ves eso:** falla con un error de que la entidad no tiene constructor por defecto → `Pedido` necesita un constructor vacío (`protected Pedido()`); cópialo del ejemplo. No sale el error de `precio` → `ddl-auto` no quedó en `validate` dentro de `spring.jpa.hibernate` en `application.yml`; revisa la sangría.
 
-### Tema 3: JpaRepository · Básico · 20 min
+### Tema 3: JpaRepository · Aplicación · 20 min
 
 #### Explicación
 
@@ -649,7 +649,7 @@ $ curl -s -X DELETE localhost:8080/pedidos/8
 
 **Si no ves eso:** no aparece ninguna línea `Hibernate:` → `show-sql` quedó fuera de `spring.jpa` o con tabulaciones; usa dos espacios. El `DELETE` responde `405` → no reiniciaste después de agregar `@DeleteMapping`.
 
-### Tema 4: Consultas derivadas y @Query · Intermedio · 25 min
+### Tema 4: Consultas derivadas y @Query · Aplicación · 25 min
 
 #### Explicación
 
@@ -951,7 +951,7 @@ Hibernate tradujo `sum(p.valor)` de la clase `Pedido` a `sum(p1_0.valor)` de la 
 
 **Si no ves eso:** la aplicación no arranca y el error menciona una propiedad que no existe → escribiste mal el nombre del método (por ejemplo `findByEstad`); debe coincidir con el campo `estado`. El SQL sigue sin `where` → el servicio aún filtra en Java; cambia `listarPorEstado` para que llame al método nuevo.
 
-### Tema 5: Paginación con Pageable · Intermedio · 20 min
+### Tema 5: Paginación con Pageable · Aplicación · 20 min
 
 #### Explicación
 
@@ -1177,7 +1177,7 @@ Ya no hay advertencia (la primera línea es solo el comando: el log no mostró n
 
 **Si no ves eso:** la terminal ignora `&size=2` y trae todo → faltan las comillas simples alrededor de la URL; sin ellas, `&` corta el comando. La advertencia no se va → `PaginacionConfig` no tiene `@Configuration` o quedó fuera de `co.reparto.api`.
 
-### Tema 6: Relaciones @ManyToOne y @OneToMany · Intermedio · 30 min
+### Tema 6: Relaciones @ManyToOne y @OneToMany · Aplicación · 30 min
 
 #### Explicación
 
@@ -1855,7 +1855,7 @@ Carlos lleva los pedidos 1 y 2; Diana, el 3; Jorge, el 4. La respuesta es correc
 
 **Si no ves eso:** al arrancar sale `Schema validation: missing column` (como en el tema 2) con la columna `conductor_id` → Flyway no aplicó `V3`; revisa el nombre del archivo y los dos guiones bajos. Un pedido sale con `"pedidos":[]` en su conductor → el `PUT` usó otro número; repítelo con los `id` que te devolvieron.
 
-### Tema 7: El problema N+1 y @EntityGraph / JOIN FETCH · Avanzado · 25 min
+### Tema 7: El problema N+1 y @EntityGraph / JOIN FETCH · Integración · 25 min
 
 #### Explicación
 
@@ -1956,7 +1956,7 @@ Otra vez una sola consulta. Las dos formas sirven; `@EntityGraph` evita escribir
 
 **Si no ves eso:** siguen saliendo cuatro consultas → el servicio todavía llama `findAll`; cámbialo por el método nuevo y reinicia. Conductor 1 aparece dos veces con `JOIN FETCH` → falta `distinct` en la consulta.
 
-### Tema 8: El error más común: LazyInitializationException · Intermedio · 15 min
+### Tema 8: El error más común: LazyInitializationException · Integración · 15 min
 
 #### Explicación
 

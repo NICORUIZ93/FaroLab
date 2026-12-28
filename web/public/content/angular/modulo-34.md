@@ -12,7 +12,7 @@ En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta
 
 ## Aprende construyendo
 
-### Tema 1: Transiciones con CSS y clases · Intermedio · 20 min
+### Tema 1: Transiciones con CSS y clases · Aplicación · 20 min
 
 #### Explicación
 
@@ -80,7 +80,7 @@ El botón empieza gris. Al tocarlo, el texto pasa a «Siguiendo» de inmediato y
 
 **Si no ves eso:** el color no cambia → en `app.html` falta `[class.activo]="siguiendo()"` o la regla se llama distinto de `button.activo`. No hay estilos → en `app.ts` falta `styleUrl: './app.css'`.
 
-### Tema 2: Entradas y salidas con animate.enter y animate.leave · Intermedio · 25 min
+### Tema 2: Entradas y salidas con animate.enter y animate.leave · Aplicación · 25 min
 
 #### Explicación
 

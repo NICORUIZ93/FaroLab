@@ -10,7 +10,7 @@ Trabajas en `~/labs/docker/aurora/diagnostico`, con todo lo necesario creado aqu
 
 ## Aprende construyendo
 
-### Tema 1: Un contenedor que no arranca: leer el código de salida · Intermedio · 40 min
+### Tema 1: Un contenedor que no arranca: leer el código de salida · Aplicación · 40 min
 
 #### Explicación
 

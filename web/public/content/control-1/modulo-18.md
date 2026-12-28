@@ -27,6 +27,8 @@ Bode te dijo cuánto margen tienes. Este módulo es para cuando no alcanza. El a
 
 ### Tema 1: Adelanto por margen de fase
 
+#### Explicación
+
 Forma del adelanto:
 
 \[
@@ -51,6 +53,8 @@ El cero está en \(-1/(\alpha T)\) y el polo en \(-1/T\). La fase máxima ocurre
 4. Calcula \(T=\dfrac{1}{\omega_m\sqrt\alpha}\).
 5. Verifica el margen resultante.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(G(s)=\dfrac{10}{s(s+1)}\), objetivo \(\text{MF}\ge50^\circ\).
 
 Cruce actual: \(|G|=1\) en \(\omega=3.084\), fase \(-162^\circ\), MF \(=18^\circ\). Déficit: \(50-18+5=37^\circ\).
@@ -68,7 +72,7 @@ Fase aportada en \(\omega_m\): \(37^\circ\). Fase de \(G\): \(-90^\circ-\arctan(
 
 ![Bode del lazo antes y después del adelanto](/content/figures/control-1/adelanto-bode.svg)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ¿Qué hace un adelanto con la ganancia de continua?
 
@@ -80,7 +84,16 @@ Fase aportada en \(\omega_m\): \(37^\circ\). Fase de \(G\): \(-90^\circ-\arctan(
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Adelanto por margen de fase»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Atraso por margen de fase y Kv
+
+#### Explicación
 
 Forma del atraso:
 
@@ -98,6 +111,8 @@ En continua, \(C(0)=\beta\): multiplica \(K_v\) por \(\beta\). En alta frecuenci
 2. Coloca el cero una década por debajo del cruce: \(z=\omega_{gc}/10\).
 3. Coloca el polo en \(p=z/\beta\).
 4. Verifica que la pérdida de fase en el cruce sea pequeña (5–10°).
+
+#### Ejemplos
 
 **Ejemplo resuelto.** \(G(s)=\dfrac{1}{s(s+1)}\), se quiere \(K_v=10\) conservando MF \(\ge45^\circ\).
 
@@ -121,7 +136,7 @@ Pérdida de fase en el cruce:
 
 Nuevo MF: \(51.8-5.1=46.7^\circ\). \(\checkmark\) Y \(K_v=10\).
 
-#### Ejercicio 2 (Nivel 2 · Aplicación)
+**Ejercicio 2 (Nivel 2 · Aplicación)**
 
 Diseña un atraso para \(G=\dfrac{2}{s(s+1)}\) con \(K_v=20\).
 
@@ -141,7 +156,16 @@ C(s) &= \frac{s+0.1250}{s+0.01250}
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Atraso por margen de fase y Kv»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Atraso-adelanto y sensibilidad
+
+#### Explicación
 
 **Atraso-adelanto.** Combina las dos ideas: el atraso mejora el régimen y el adelanto el margen. Se diseña primero el atraso para \(K_v\) y después el adelanto para el MF, verificando que las fases no se cancelen.
 
@@ -163,6 +187,8 @@ Su valor máximo \(M_s=\max|S(j\omega)|\) indica robustez. Valores típicos:
 
 **Relación con los márgenes.** Un MF pequeño implica \(M_s\) grande: el pico de sensibilidad crece cuando el diagrama pasa cerca de \(-1\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(L=\dfrac{10}{s(s+1)}\). En el cruce \(\omega=3.084\),
 
 \[
@@ -175,7 +201,7 @@ L(j3.084) &= -0.951-j0.308 \\
 
 El máximo es \(M_s\approx3.35\) cerca de \(\omega=3.24\). Un margen de fase de \(18^\circ\) ya anuncia esa fragilidad: el diagrama pasa muy cerca de \(-1\).
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 ¿Qué indica \(M_s=3\)?
 
@@ -189,7 +215,7 @@ El máximo es \(M_s\approx3.35\) cerca de \(\omega=3.24\). Un margen de fase de 
 
 </details>
 
-#### Ejercicio 4 (Nivel 3 · Tipo Parcial)
+**Ejercicio 4 (Nivel 3 · Tipo Parcial)**
 
 Un adelanto tiene \(\alpha=9\). Calcula la fase máxima que aporta y la frecuencia donde ocurre si \(T=0.05\,\text{s}\).
 
@@ -207,7 +233,7 @@ Un adelanto tiene \(\alpha=9\). Calcula la fase máxima que aporta y la frecuenc
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 ¿Por qué no conviene poner el polo del atraso justo en el cruce?
 
@@ -222,6 +248,13 @@ Porque el polo aporta \(-45^\circ\) exactamente en su frecuencia y más retraso 
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 9.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Atraso-adelanto y sensibilidad»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 18: De frágil a robusto
 
@@ -305,6 +338,8 @@ opciones:
 - quitar la realimentación
 pista: Se diseña sobre el Bode del lazo.
 solucion: Se ajustan margen de fase (amortiguamiento) y ancho de banda (rapidez).
+paso: Se ajustan margen de fase (amortiguamiento) y ancho de banda (rapidez).
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -317,4 +352,6 @@ opciones:
 - −90°
 pista: Ni muy poco ni de más.
 solucion: Entre 45° y 60° suele dar buena respuesta transitoria.
+paso: Entre 45° y 60° suele dar buena respuesta transitoria.
+paso: Verifica unidades y consistencia del resultado.
 ```

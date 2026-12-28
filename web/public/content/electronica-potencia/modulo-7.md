@@ -21,34 +21,58 @@ Hasta aquí \(D\) era un número fijo. En la realidad la batería se gasta y la 
 
 ### Tema 1: Marco teórico y ecuaciones exactas · Integración · 30 min
 
-#### 1.1 Modulador PWM
+#### Explicación
+
+**1.1 Modulador PWM**
+
 Al comparar una señal de control \(v_c(t)\) con una portadora triangular de amplitud pico a pico \(V_M\), el ciclo útil es \(D = v_c / V_M\) y la ganancia de pequeña señal del modulador es:
 $$F_m = \frac{\hat{d}}{\hat{v}_c} = \frac{1}{V_M}$$
 
-#### 1.2 Planta en Control Modo Voltaje (VMC) para Buck
+**1.2 Planta en Control Modo Voltaje (VMC) para Buck**
+
 La función de transferencia ciclo útil-a-salida \(G_{vd}(s) = \hat{v}_o(s)/\hat{d}(s)\) presenta un **polo doble** en la resonancia del filtro \(LC\) y un **cero** debido a la ESR del capacitor:
 $$G_{vd}(s) = V_i \frac{1 + s \cdot \text{ESR} \cdot C}{1 + s \left(\dfrac{L}{R} + \text{ESR} \cdot C\right) + s^2 L C}$$
-$$f_0 = \frac{1}{2\pi \sqrt{L C}}, \qquad f_{z,\text{ESR}} = \frac{1}{2\pi \cdot \text{ESR} \cdot C}$$
+$$f_0 = \frac{1}{2\pi \sqrt{L C}}.
+
+\qquad f_{z,\text{ESR}} = \frac{1}{2\pi \cdot \text{ESR} \cdot C}$$
 Por encima de \(f_0\), \(G_{vd}(s)\) cae a \(-40\ \text{dB/década}\) con un desfase de \(-180^\circ\), por lo que suele requerir un **compensador Tipo III** (o Tipo II si \(f_{z,\text{ESR}}\) aporta suficiente adelanto de fase antes del cruce \(f_c\)).
 
-#### 1.3 Control Modo Corriente Pico (CMC) y rampa de compensación
-En CMC, un lazo interno rápido compara la corriente del inductor sensada (\(R_i \cdot i_L\)) con la referencia \(v_c\). Esto convierte la planta de segundo orden en una de primer orden en bajas frecuencias, pero para \(D > 0{,}5\) surge **oscilación subarmónica** a \(f_s/2\) si \(m_2 > m_1\). Se añade una rampa artificial de pendiente \(m_a\):
+**1.3 Control Modo Corriente Pico (CMC) y rampa de compensación**
+
+En CMC, un lazo interno rápido compara la corriente del inductor sensada (\(R_i \cdot i_L\)) con la referencia \(v_c\). Esto convierte la planta de segundo orden en una de primer orden en bajas frecuencias, pero para \(D > 0{,}5\) surge **oscilación subarmónica** a \(f_s/2\) si \(m_2 > m_1\).
+
+Se añade una rampa artificial de pendiente \(m_a\):
 $$m_1 = \frac{V_i - V_o}{L} R_i, \qquad m_2 = \frac{V_o}{L} R_i, \qquad \alpha = \frac{m_2 - m_a}{m_1 + m_a}$$
 Para garantizar estabilidad en todo \(D \in (0, 1)\) se exige \(m_a \ge \frac{1}{2} m_2\) (lo que asegura \(|\alpha| < 1\)).
 
+#### Ejemplos
+
 ---
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Marco teórico y ecuaciones exactas»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Ejemplo resuelto · Integración · 25 min
+
+#### Explicación
 
 Un convertidor Buck en VMC tiene \(V_i = 24\ \text{V}\), \(V_o = 5{,}0\ \text{V}\), \(L = 22\ \mu\text{H}\), \(C = 100\ \mu\text{F}\), \(\text{ESR} = 20\ \text{m}\Omega\), \(f_s = 200\ \text{kHz}\) y portadora \(V_M = 2{,}0\ \text{V}\). Calcula: (a) la ganancia DC combinada \(F_m G_{vd0}\), (b) \(f_0\) y \(f_{z,\text{ESR}}\), y (c) la ganancia aproximada de la planta+modulador en \(f_c = 20\ \text{kHz}\).
 
 **Solución paso a paso:**
+
 1. **Ganancia DC combinada:**
    $$F_m = \frac{1}{2{,}0} = 0{,}50\ \text{V}^{-1} \implies F_m G_{vd0} = 0{,}50 \times 24 = 12{,}0 \quad (20\log_{10}(12) \approx 21{,}58\ \text{dB})$$
 2. **Frecuencias características:**
    $$f_0 = \frac{1}{2\pi \sqrt{22\times 10^{-6} \times 100\times 10^{-6}}} \approx 3393{,}2\ \text{Hz} \approx 3{,}39\ \text{kHz}$$
    $$f_{z,\text{ESR}} = \frac{1}{2\pi \times 0{,}020 \times 100\times 10^{-6}} \approx 79\,577\ \text{Hz} \approx 79{,}6\ \text{kHz}$$
-3. **Ganancia en \(f_c = 20\ \text{kHz}\):**
+3.
+
+**Ganancia en \(f_c = 20\ \text{kHz}\):**
+
    Como \(f_0 < f_c < f_{z,\text{ESR}}\), la pendiente es \(-40\ \text{dB/década}\):
    $$|F_m G_{vd}(f_c)|_{\text{dB}} \approx 21{,}58 - 40 \log_{10}\left(\frac{20\,000}{3393{,}2}\right) = 21{,}58 - 30{,}82 = -9{,}23\ \text{dB}$$
 
@@ -56,7 +80,7 @@ Un convertidor Buck en VMC tiene \(V_i = 24\ \text{V}\), \(V_o = 5{,}0\ \text{V}
 
 ---
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 
 Si sustituyes el capacitor electrolítico del ejemplo por un banco cerámico MLCC de \(100\ \mu\text{F}\) con \(\text{ESR} = 2\ \text{m}\Omega\), ¿qué pasa con \(f_{z,\text{ESR}}\) y con el diseño del compensador?
 
@@ -69,15 +93,26 @@ Si sustituyes el capacitor electrolítico del ejemplo por un banco cerámico MLC
 
 ---
 
-#### Detecta el error
+**Detecta el error**
 
 Un ingeniero implementa un convertidor Buck en modo corriente pico con \(D = 0{,}70\) sin rampa de compensación. En el osciloscopio observa pulsos alternados (uno ancho, uno estrecho) a \(f_s/2\) y un aumento fuerte del rizado. ¿Cuál es la causa?
 
 Es **inestabilidad subarmónica**: para \(D > 0{,}5\), \(m_2 > m_1\) y cualquier perturbación en la corriente del inductor se amplifica por un factor \(|\alpha| = m_2/m_1 > 1\) en cada periodo. La solución es añadir una rampa de compensación \(m_a \ge 0{,}5\,m_2\).
 
+#### Ejemplos
+
 ---
 
-### Tema 3: Interferencia electromagnética (EMI) · Avanzado · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejemplo resuelto»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Interferencia electromagnética (EMI) · Integración · 35 min
+
+#### Explicación
 
 **Para qué sirve:** un convertidor conmuta muy rápido y puede molestar a radios, sensores y comunicaciones. Las normas lo limitan.
 
@@ -89,13 +124,17 @@ Es **inestabilidad subarmónica**: para \(D > 0{,}5\), \(m_2 > m_1\) y cualquier
 | Conducida de modo común | por los dos cables y vuelve por tierra | choque de modo común y capacitor Y |
 | Radiada | por el aire | lazos cortos y blindaje |
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Una pista con 20 nH parásitos corta 5 A en 10 ns: \(v = L\,di/dt = 20\cdot10^{-9}\cdot 5/10\cdot10^{-9} = 10\) V de pico añadido.
 
 **En la placa.** El lazo de conmutación (interruptor, diodo y capacitor de entrada) debe ser lo más pequeño posible.
 
 > **Error común:** agregar filtros sin arreglar el trazado. El ruido se salta el filtro.
 
-**Comprueba.** ¿Qué pasa con el pico si conmutas en 20 ns?
+#### Comprueba que funciona
+
+¿Qué pasa con el pico si conmutas en 20 ns?
 
 <details>
 <summary>Ver solución</summary>
@@ -178,7 +217,10 @@ El promedio de salida apenas cambia, así que un multímetro no lo delata. Se no
 
 ### Tema 4: Ejercicios propuestos · Integración · 40 min
 
-#### Ejercicio 1 (Nivel 1 · Modulador PWM analógico y resolución DPWM)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Modulador PWM analógico y resolución DPWM)**
+
 Un modulador PWM analógico usa una portadora de \(V_M = 3{,}3\ \text{V}\) y una señal de control \(v_c = 1{,}32\ \text{V}\) en un Buck de \(V_i = 20\ \text{V}\). (a) Calcula \(D\) y \(V_o\). (b) Si se implementa digitalmente con un reloj de \(f_{\text{clk}} = 80\ \text{MHz}\) a \(f_s = 200\ \text{kHz}\), calcula el número de conteos por periodo, los bits efectivos de resolución y el escalón mínimo \(\Delta V_{o,\text{paso}}\).
 
 <details>
@@ -193,7 +235,8 @@ Un modulador PWM analógico usa una portadora de \(V_M = 3{,}3\ \text{V}\) y una
 
 </details>
 
-#### Ejercicio 2 (Nivel 2 · Rampa de compensación en Control Modo Corriente)
+**Ejercicio 2 (Nivel 2 · Rampa de compensación en Control Modo Corriente)**
+
 Un Buck en CMC opera con \(V_i = 12\ \text{V}\), \(V_o = 8{,}0\ \text{V}\), \(L = 10\ \mu\text{H}\) y una resistencia de sensado \(R_i = 0{,}10\ \Omega\). Calcula las pendientes \(m_1\) y \(m_2\), el factor de perturbación sin rampa, y la rampa mínima \(m_{a,\min} = 0{,}5\,m_2\) junto con el nuevo factor \(\alpha\).
 
 <details>
@@ -210,7 +253,8 @@ Un Buck en CMC opera con \(V_i = 12\ \text{V}\), \(V_o = 8{,}0\ \text{V}\), \(L 
 
 </details>
 
-#### Ejercicio 3 (Nivel 3 · Síntesis de compensador Tipo II)
+**Ejercicio 3 (Nivel 3 · Síntesis de compensador Tipo II)**
+
 Se diseña un compensador Tipo II con el método del factor \(k\) a una frecuencia de cruce \(f_c = 15\ \text{kHz}\), con \(k = 3{,}0\) (correspondiente a un refuerzo de fase \(\phi_{\text{boost}} = 53{,}13^\circ\)), \(R_1 = 10\ \text{k}\Omega\) y ganancia requerida de \(+12\ \text{dB}\) (\(3{,}981\ \text{V/V}\)) en \(f_c\). Calcula \(R_2\), \(f_z\), \(f_p\), \(C_1\) y \(C_2\).
 
 <details>
@@ -226,7 +270,16 @@ Se diseña un compensador Tipo II con el método del factor \(k\) a una frecuenc
 
 </details>
 
+#### Ejemplos
+
 ---
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## 6. Resumen de fórmulas
 

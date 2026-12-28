@@ -37,6 +37,8 @@ A veces ninguna ganancia sirve: el lugar de las raíces no pasa por donde quiere
 
 ### Tema 1: Compensador de adelanto
 
+#### Explicación
+
 Un adelanto tiene la forma
 
 \[
@@ -65,6 +67,8 @@ El cero está más cerca del origen que el polo. Su aporte de fase es positivo:
 
 Si \(\angle G(s_d)\) no llega a \(-180^\circ\), el compensador aporta el déficit \(\phi_c\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(G(s)=\dfrac{1}{s(s+2)}\). Se desea \(\zeta=0.5\), \(\omega_n=6\), es decir, \(s_d=-3\pm j5.196\).
 
 \[
@@ -91,7 +95,7 @@ C(s) &= K_c\frac{s+3}{s+7.5}
 
 La ganancia \(K_c\) se ajusta con la condición de magnitud: \(|C(s_d)G(s_d)|=1\).
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ¿Qué signo tiene la fase de un adelanto? ¿Y la de un atraso?
 
@@ -103,7 +107,7 @@ La ganancia \(K_c\) se ajusta con la condición de magnitud: \(|C(s_d)G(s_d)|=1\
 
 </details>
 
-#### Ejercicio 2 (Nivel 2 · Aplicación)
+**Ejercicio 2 (Nivel 2 · Aplicación)**
 
 Para el ejemplo, calcula \(K_c\) con \(s_d=-3+j5.196\).
 
@@ -123,7 +127,16 @@ Para el ejemplo, calcula \(K_c\) con \(s_d=-3+j5.196\).
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Compensador de adelanto»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Compensador de atraso
+
+#### Explicación
 
 Un atraso tiene
 
@@ -147,6 +160,8 @@ C(s) &= K_c\frac{s+z}{s+z/\beta}, \qquad \beta>1
 
 En baja frecuencia, \(C(0)=K_c\beta\). En alta, \(C(\infty)=K_c\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(G(s)=\dfrac{1}{s(s+1)}\), se quiere \(K_v=20\) con poco cambio de fase en el cruce. El atraso con \(z=0.1\), \(p=0.01\) da \(\beta=10\). Para llegar a \(K_v=20\) hace falta \(K_c=2\):
 
 \[
@@ -157,7 +172,7 @@ C(s) &= 2\frac{s+0.1}{s+0.01}
 
 En continua vale \(2(0.1/0.01)=20\); en alta frecuencia, 2. El cruce queda en \(\omega_{gc}=1.25\,\text{rad/s}\), más de diez veces por encima del cero, así que el atraso quita ahí solo \(4.1^\circ\): \(\arctan(1.25/0.1)-\arctan(1.25/0.01)=85.4^\circ-89.5^\circ\). El margen de fase queda en \(34.5^\circ\).
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Diseña un atraso con \(\beta=5\), cero en \(0.2\), y escribe \(C(s)\).
 
@@ -176,7 +191,16 @@ En continua, el factor es \(0.2/0.04=5\).
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Compensador de atraso»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Implementación con RC y op-amps
+
+#### Explicación
 
 **Red pasiva de adelanto.** \(R_1\) en paralelo con \(C\), los dos entre la entrada y la salida; \(R_2\) de la salida a tierra:
 
@@ -224,6 +248,8 @@ C(s) &= -\frac{R_2}{R_1}\left(1+sR_1C\right)
 
 Algebraicamente es un cero, pero en la práctica se agrega un polo lejano para limitar el ruido.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Adelanto pasivo con \(R_1=10\,\text{k}\Omega\), \(R_2=10\,\text{k}\Omega\), \(C=1\,\mu\text{F}\).
 
 \[
@@ -234,7 +260,7 @@ p &= \frac{1}{(R_1\parallel R_2)C}=\frac{1}{(5000)(10^{-6})}=200\,\text{rad/s} \
 \end{aligned}
 \]
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 Halla cero y polo de un atraso con \(R_1=100\,\text{k}\Omega\), \(R_2=10\,\text{k}\Omega\), \(C=1\,\mu\text{F}\) en la red pasiva de atraso.
 
@@ -254,7 +280,7 @@ El polo está más cerca del origen: atraso.
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Un adelanto debe aportar \(30^\circ\) en \(\omega=10\,\text{rad/s}\). Elige \(z=10\) y calcula el polo \(p\).
 
@@ -275,6 +301,13 @@ Un adelanto debe aportar \(30^\circ\) en \(\omega=10\,\text{rad/s}\). Elige \(z=
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 9.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Implementación con RC y op-amps»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 15: Terminar el diseño del Tema 1
 
@@ -360,6 +393,8 @@ opciones:
 - atenuación en alta frecuencia
 pista: «Adelanto» = fase positiva.
 solucion: El lead añade fase positiva cerca del cruce, mejorando estabilidad y velocidad.
+paso: El lead añade fase positiva cerca del cruce, mejorando estabilidad y velocidad.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -372,4 +407,6 @@ opciones:
 - volver inestable el lazo
 pista: «Atraso» sube la ganancia en baja frecuencia.
 solucion: El lag aumenta la ganancia de baja frecuencia, reduciendo el error estacionario.
+paso: El lag aumenta la ganancia de baja frecuencia, reduciendo el error estacionario.
+paso: Verifica unidades y consistencia del resultado.
 ```

@@ -51,7 +51,7 @@ La cuenta de Floci y los dos clientes responden: puedes seguir. Si falta alguno,
 
 ## Aprende construyendo
 
-### Tema 1: Una base de datos PostgreSQL con RDS · Básico · 50 min
+### Tema 1: Una base de datos PostgreSQL con RDS · Fundamentos · 50 min
 
 #### Explicación
 
@@ -136,7 +136,7 @@ La base **rechaza** la contraseña incorrecta, como cualquier PostgreSQL.
 
 **Si no ves eso:** si `psql` dice «Connection refused», la instancia aún no está `available` o el Compose no publica los puertos 7001–7099 (revisa el archivo y haz `docker compose up -d` de nuevo); la primera vez, Docker descarga la imagen de PostgreSQL y puede tardar un par de minutos.
 
-### Tema 2: Instantáneas, restaurar y apagar · Intermedio · 55 min
+### Tema 2: Instantáneas, restaurar y apagar · Aplicación · 55 min
 
 #### Explicación
 
@@ -242,7 +242,7 @@ for i in $(seq 30); do n=$(aws rds describe-db-instances --query 'length(DBInsta
 
 **Si no ves eso:** si `wait db-snapshot-available` o `restore` fallan, comprueba que el identificador de la instantánea está bien escrito; si `psql` no conecta tras `start`, espera unos segundos más (el bucle `for` reintenta).
 
-### Tema 3: Caché con ElastiCache y Redis · Intermedio · 45 min
+### Tema 3: Caché con ElastiCache y Redis · Aplicación · 45 min
 
 #### Explicación
 

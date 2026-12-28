@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: ngOnInit · Básico · 15 min
+### Tema 1: ngOnInit · Fundamentos · 15 min
 
 #### Explicación
 
@@ -126,7 +126,7 @@ La consola muestra, en este orden: `Creando un producto`, `Creando un producto`,
 
 **Si no ves eso:** la consola no muestra nada → estás en otra pestaña de F12; abre **Console**. Sale la página pero nunca el `Listo` → escribiste mal el método (por ejemplo `ngOninit`); con `implements OnInit` la terminal te marca el nombre equivocado.
 
-### Tema 2: ngOnDestroy · Básico · 15 min
+### Tema 2: ngOnDestroy · Fundamentos · 15 min
 
 #### Explicación
 
@@ -295,7 +295,7 @@ La consola muestra `Quedan 59`, `Quedan 58`, `Oferta cerrada` y no cuenta más. 
 
 **Si no ves eso:** la consola sigue contando en el ejemplo 3 → falta `clearInterval(this.reloj)` en `ngOnDestroy`, o no guardas el número: debe ser `this.reloj = setInterval(…)`. Sigue contando aunque cerraste la oferta y el `ngOnDestroy` está bien → es el reloj en el ejemplo 2, que nadie detuvo; recarga con F5 y repite.
 
-### Tema 3: DestroyRef · Intermedio · 15 min
+### Tema 3: DestroyRef · Aplicación · 15 min
 
 #### Explicación
 
@@ -429,7 +429,7 @@ export class Oferta implements OnInit {
 
 **Si no ves eso:** la terminal no encuentra `takeUntilDestroyed` → la ruta del `import` es `'@angular/core/rxjs-interop'`, no `'@angular/core'`. En el ejemplo 2 el reloj nunca arranca → falta el `.subscribe(…)` al final; sin él, `interval` no hace nada.
 
-### Tema 4: afterNextRender y afterEveryRender · Intermedio · 15 min
+### Tema 4: afterNextRender y afterEveryRender · Aplicación · 15 min
 
 #### Explicación
 
@@ -558,7 +558,7 @@ Cuando corre el constructor, el `<input>` todavía no existe. Se arregla volvien
 
 **Si no ves eso:** en el ejemplo 1 el cursor no aparece → el nombre de `#buscador` no coincide con el de `viewChild.required('buscador')`, o hiciste clic en la barra de direcciones después de recargar. En el ejemplo 2 sale una sola línea → usaste `afterNextRender`, que corre una vez; aquí va `afterEveryRender`.
 
-### Tema 5: @defer · Básico · 15 min
+### Tema 5: @defer · Aplicación · 15 min
 
 #### Explicación
 
@@ -677,7 +677,7 @@ styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
 
 **Si no ves eso:** en el paso 1 no sale `Lazy chunk files` → `<app-comentarios />` también está fuera del `@defer` en algún lado, o la usa otro componente; déjala solo dentro. Los números y nombres de los `chunk-…js` son distintos a los del ejemplo → es normal: cambian en cada build; lo que importa es la palabra `comentarios`.
 
-### Tema 6: Disparadores de @defer · Básico · 15 min
+### Tema 6: Disparadores de @defer · Aplicación · 15 min
 
 #### Explicación
 
@@ -800,7 +800,7 @@ Los comentarios siguen ahí: un `@defer` carga una sola vez y no se devuelve. Pa
 
 **Si no ves eso:** la terminal muestra `NG8019` en el ejemplo 1 → falta el `@placeholder` (tema 8). En el ejemplo 2 la terminal marca un error en el disparador → los dos van separados por punto y coma: `(on interaction; on timer(3s))`.
 
-### Tema 7: @placeholder, @loading y @error · Intermedio · 15 min
+### Tema 7: @placeholder, @loading y @error · Aplicación · 15 min
 
 #### Explicación
 
@@ -883,7 +883,7 @@ En tu computador: abre F12, pestaña **Network** (Red), cambia «No throttling»
 
 **Si no ves eso:** los comentarios salen sin pasar por «Cargando…» ni por el error → el servidor corre con HMR y la consola muestra `NG0751`; arráncalo con `npx ng serve --no-hmr`. En el ejemplo 2 el error no sale → pusiste «Offline» después de tocar el botón, o ya estaban cargados: recarga, pon «Offline» y solo entonces toca.
 
-### Tema 8: El error más común: @defer sin @placeholder · Básico · 10 min
+### Tema 8: El error más común: @defer sin @placeholder · Aplicación · 10 min
 
 #### Explicación
 

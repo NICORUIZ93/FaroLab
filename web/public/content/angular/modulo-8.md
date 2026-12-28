@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: input() · Básico · 15 min
+### Tema 1: input() · Fundamentos · 15 min
 
 #### Explicación
 
@@ -133,7 +133,7 @@ Un input es un signal, así que `computed` lo puede leer: si el padre cambia el 
 
 **Si no ves eso:** la terminal muestra `NG8001: 'app-producto' is not a known element` → falta `Producto` en el `imports` de `app.ts`. Sale `TS2322: Type 'string' is not assignable to type 'number'` → escribiste `precio="2500"` sin corchetes; el número va con `[precio]` (lo ves en el tema 2).
 
-### Tema 2: input.required() · Básico · 10 min
+### Tema 2: input.required() · Fundamentos · 10 min
 
 #### Explicación
 
@@ -232,7 +232,7 @@ Con corchetes, Angular evalúa lo de adentro y llega el número 2200. El texto f
 
 **Si no ves eso:** en el ejemplo 1 la terminal dice que falta el tipo o marca `required` → escribiste `input.required()` sin `<string>`, o `input().required`; es `input.required<string>()`. En el ejemplo 3 sigue el error → los corchetes quedaron en `nombre` y no en `precio`.
 
-### Tema 3: output() · Básico · 15 min
+### Tema 3: output() · Fundamentos · 15 min
 
 #### Explicación
 
@@ -382,7 +382,7 @@ Después de tocar «Agregar» en el pan de bono, en la mantecada y otra vez en e
 
 **Si no ves eso:** el número no sube → el nombre entre paréntesis en `app.html` no es igual al del output; si en la clase se llama `agregar`, el padre escucha `(agregar)`. En el ejemplo 2 la terminal marca un error de tipos en `guardar($event)` → falta `<string>` en `output<string>()`.
 
-### Tema 4: model() y two-way binding · Intermedio · 20 min
+### Tema 4: model() y two-way binding · Aplicación · 20 min
 
 #### Explicación
 
@@ -507,7 +507,7 @@ Dentro de `[( )]` va el signal sin paréntesis, para que el hijo pueda cambiarlo
 
 **Si no ves eso:** el selector cambia pero el párrafo de App no → escribiste `[valor]="panes()"`, solo con corchetes; para que el dato vuelva al padre son corchetes y paréntesis: `[(valor)]="panes"`. La terminal dice que `update` no existe en `valor` → usaste `input(1)` en vez de `model(1)`.
 
-### Tema 5: Proyección de contenido con ng-content · Básico · 15 min
+### Tema 5: Proyección de contenido con ng-content · Aplicación · 15 min
 
 #### Explicación
 
@@ -655,7 +655,7 @@ Lo proyectado puede ser cualquier cosa: texto, botones u otros componentes.
 
 **Si no ves eso:** el borde sale vacío y el texto no aparece → falta `<ng-content />` en `tarjeta.html`. El texto sale sin borde → `tarjeta.ts` no tiene `styleUrl: './tarjeta.css'` o la clase del `div` no es `tarjeta`.
 
-### Tema 6: ng-content con select · Intermedio · 15 min
+### Tema 6: ng-content con select · Aplicación · 15 min
 
 #### Explicación
 
@@ -745,7 +745,7 @@ Se agrega un pie con un hueco para lo que tenga el atributo `boton`.
 
 **Si no ves eso:** desaparece lo que no cumple ningún `select` → borraste el `<ng-content />` sin `select`; ese recibe todo lo que sobra. El botón no baja al pie en el ejemplo 2 → el atributo del botón no coincide con el selector: debe decir `boton` en el botón y `[boton]`, con corchetes, en el `select`.
 
-### Tema 7: viewChild() · Intermedio · 20 min
+### Tema 7: viewChild() · Aplicación · 20 min
 
 #### Explicación
 
@@ -912,7 +912,7 @@ No sale ningún error. Con el selector oculto, `selector()` vale `undefined`, y 
 
 **Si no ves eso:** en el ejemplo 1 la consola muestra un error al tocar el botón → el nombre de `#campo` no es igual al texto de `viewChild.required('campo')`. En el ejemplo 3 la consola marca un error al tocar «Empezar de nuevo» → falta el `?` en `this.selector()?.reiniciar()`.
 
-### Tema 8: El error más común: olvidar un input obligatorio · Básico · 10 min
+### Tema 8: El error más común: olvidar un input obligatorio · Aplicación · 10 min
 
 #### Explicación
 

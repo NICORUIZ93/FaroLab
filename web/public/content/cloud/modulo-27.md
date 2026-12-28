@@ -45,7 +45,7 @@ Las variables `export` viven solo en esa terminal. Si abres otra, repítelas.
 
 ## Aprende construyendo
 
-### Tema 1: Etiquetas: cada recurso con dueño · Avanzado · 30 min
+### Tema 1: Etiquetas: cada recurso con dueño · Integración · 30 min
 
 #### Explicación
 

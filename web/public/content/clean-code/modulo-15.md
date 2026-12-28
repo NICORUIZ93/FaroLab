@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -91,7 +91,7 @@ La aplicación arranca igual que en el capítulo 14 y `PedidoConfig` ya entrega 
 
 **Si no ves eso:** si sale `required a single bean, but 2 were found`, quedó el error del tema 5 del capítulo 14 → quita el `@Bean pedidoRepository()` de `PedidoConfig`. Si `bootRun` falla con `Port 8080 was already in use`, apaga la otra aplicación con Ctrl+C.
 
-### Tema 2: El servicio usa el puerto: asignar conductor y marcar entregado · Intermedio · 20 min
+### Tema 2: El servicio usa el puerto: asignar conductor y marcar entregado · Aplicación · 20 min
 
 #### Explicación
 
@@ -460,7 +460,7 @@ La tercera petición dejó el pedido `ENTREGADO` y en la terminal de `bootRun` a
 
 **Si no ves eso:** si el `PUT` responde `404`, usaste el id de un pedido creado antes de reiniciar → crea uno nuevo y usa su id. Si el pedido queda `ENTREGADO` pero no sale el aviso, `marcarEntregado` del servicio no llama a `notificador.avisar(...)` después de guardar.
 
-### Tema 3: Un adaptador HTTP con RestClient: NotificadorRestClient · Intermedio · 20 min
+### Tema 3: Un adaptador HTTP con RestClient: NotificadorRestClient · Aplicación · 20 min
 
 #### Explicación
 
@@ -603,7 +603,7 @@ El aviso viajó por HTTP: `POST /mensajes` con un JSON que armó `RestClient` de
 
 **Si no ves eso:** si `python3` no se reconoce, en Windows usa `python mensajes.py 9090` o instala Python 3. Si la entrega responde `500`, `mensajes.py` no está corriendo o lo arrancaste con otro puerto → debe ser `9090`, el mismo de la URL del adaptador.
 
-### Tema 4: Elegir el adaptador con @Bean y una propiedad · Intermedio · 15 min
+### Tema 4: Elegir el adaptador con @Bean y una propiedad · Aplicación · 15 min
 
 #### Explicación
 
@@ -698,7 +698,7 @@ El mismo código, otro adaptador. En un servidor, la propiedad se pone en `appli
 
 **Si no ves eso:** si en el paso 1 el aviso sigue saliendo en el log, la propiedad no llegó → revisa que el nombre sea exactamente `reparto.notificaciones.url` y que esté dentro de `--args='...'`. Si en el ejemplo 1 la aplicación no arranca, quitaste los dos puntos de `${reparto.notificaciones.url:}`.
 
-### Tema 5: El error más común: el servicio de afuera está apagado · Intermedio · 15 min
+### Tema 5: El error más común: el servicio de afuera está apagado · Aplicación · 15 min
 
 #### Explicación
 

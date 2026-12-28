@@ -27,6 +27,8 @@ Un controlador no tiene que ser un computador. Con un amplificador operacional, 
 
 ### Tema 1: Impedancias de resistencia, bobina y condensador en s
 
+#### Explicación
+
 Las leyes en el tiempo son
 
 \[
@@ -52,9 +54,20 @@ Z_R = R, \qquad Z_L = sL, \qquad Z_C = \frac{1}{sC}
 \end{aligned}
 \]
 
+#### Ejemplos
+
 **Comprobación física.** En continua (\(s=0\)), el inductor es un cortocircuito (\(Z_L=0\)) y el condensador un circuito abierto (\(Z_C\to\infty\)). En alta frecuencia ocurre al revés. Si tu resultado no cumple esos límites, está mal.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Impedancias de resistencia, bobina y condensador en s»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Divisor de voltaje y circuitos pasivos
+
+#### Explicación
 
 Para dos impedancias en serie, la misma corriente las atraviesa:
 
@@ -83,7 +96,7 @@ Polo en \(s=-1/(RC)\). La constante de tiempo \(\tau=RC\) fija la rapidez de car
 \end{aligned}
 \]
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Para \(R=1\,\text{k}\Omega\) y \(C=1\,\mu\text{F}\), halla el polo del RC pasa-bajos y su constante de tiempo.
 
@@ -98,9 +111,20 @@ s &= -\frac{1}{RC} = -1000\,\text{rad/s}
 \]
 - **Comprobación:** El polo es real negativo (\(-1000\,\text{rad/s}\)) y en continua (\(s=0\)) el filtro tiene ganancia unitaria \(G(0)=1\).
 
+#### Ejemplos
+
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Divisor de voltaje y circuitos pasivos»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: El op-amp inversor y la tierra virtual
+
+#### Explicación
 
 Un op-amp ideal con realimentación negativa tiene ganancia infinita. Si la salida no satura, la única forma de que la entrada diferencial sea finita es que sea cero:
 
@@ -121,9 +145,20 @@ i_+ &= i_- = 0 \qquad (\text{impedancia de entrada infinita})
 
 El signo menos viene de que la entrada está en el terminal inversor.
 
+#### Ejemplos
+
 ![Op-amp inversor con \(Z_1\) a la entrada y \(Z_2\) en la realimentación](/content/figures/control-1/opamp-inversor.svg)
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El op-amp inversor y la tierra virtual»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 4: No inversor y acciones P, I, D
+
+#### Explicación
 
 **No inversor.** La entrada va a \(v_+\) y la realimentación forma un divisor en \(v_-\):
 
@@ -168,6 +203,8 @@ G_D &= -\frac{R_2}{R_1+\frac{1}{sC}} = -\frac{R_2Cs}{1+R_1Cs}
 
 Un derivador puro (\(R_1=0\)) amplifica ruido sin límite; por eso se agrega \(R_1\), que limita la ganancia en alta frecuencia.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Diseña un PI con \(K_p=5\) y \(K_i=50\,\text{s}^{-1}\), usando \(R_1=10\,\text{k}\Omega\).
 
 \[
@@ -178,7 +215,7 @@ G(s) &= -\left(5+\frac{50}{s}\right)
 \end{aligned}
 \]
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Halla \(G(s)\) del inversor con \(Z_1=2\,\text{k}\Omega\) y \(Z_2=20\,\text{k}\Omega\).
 
@@ -194,7 +231,7 @@ G &= -\frac{20\,\text{k}}{2\,\text{k}} = -10
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Obtén \(G(s)=V_C/V_i\) del RLC con \(R=10\,\Omega\), \(L=1\,\text{mH}\), \(C=1\,\mu\text{F}\). Indica \(\omega_n\) y \(\zeta\).
 
@@ -216,7 +253,7 @@ Subamortiguado: oscila con poco amortiguamiento.
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 Diseña un derivador con \(R_2=100\,\text{k}\Omega\), \(C=1\,\mu\text{F}\) y \(R_1=1\,\text{k}\Omega\). ¿Qué ganancia tiene a \(1\,\text{kHz}\)?
 
@@ -236,7 +273,7 @@ A baja frecuencia se comporta como derivador; a alta, la ganancia se satura en \
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Dos etapas inversoras en cascada: \(A_1=-10\) y \(A_2=-5\). ¿Cuál es la ganancia total y el signo? ¿Por qué no se cancela la tierra virtual?
 
@@ -257,6 +294,13 @@ Cada etapa tiene su propia tierra virtual en su nodo de entrada. La segunda etap
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Coughlin & Driscoll, *Amplificadores operacionales*, caps. 1–3.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «No inversor y acciones P, I, D»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 4: Un PI con piezas de cajón
 
@@ -338,6 +382,8 @@ pregunta: Amplificador operacional inversor con \(R_f=100\ \text{k}\Omega\) y \(
 respuesta: -5
 pista: Inversor: \(-R_f/R_{in}\).
 solucion: \(-100/20=-5\).
+paso: \(-100/20=-5\).
+paso: Resultado comprobado: -5.
 ```
 
 ```practica
@@ -350,4 +396,6 @@ opciones:
 - Entra toda la corriente por la entrada +
 pista: Son las dos reglas de oro.
 solucion: Corriente de entrada nula y tensión igual entre + y -.
+paso: Corriente de entrada nula y tensión igual entre + y -.
+paso: Verifica unidades y consistencia del resultado.
 ```

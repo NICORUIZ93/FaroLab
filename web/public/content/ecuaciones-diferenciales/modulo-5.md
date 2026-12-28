@@ -18,7 +18,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: La ecuación característica · Intermedio · 25 min
+### Tema 1: La ecuación característica · Aplicación · 25 min
 
 #### Explicación
 
@@ -48,7 +48,7 @@ paso: \(y'' + 4y = 0 \;\to\; r^{2} + 4 = 0\).
 
 Para \(y'' - 5y' + 6y = 0\), escribe la característica \(r^{2} - 5r + 6 = 0\). Para \(y'' + 4y = 0\), es \(r^{2} + 4 = 0\).
 
-### Tema 2: Caso 1 — raíces reales distintas · Intermedio · 30 min
+### Tema 2: Caso 1 — raíces reales distintas · Aplicación · 30 min
 
 #### Explicación
 
@@ -73,7 +73,7 @@ paso: **Comprobar.** \(y' = 2C_1 e^{2x} + 3C_2 e^{3x}\), \(y'' = 4C_1 e^{2x} + 9
 
 Resuelve \(y'' - y = 0\). La característica \(r^{2}-1=0\) da \(r = \pm 1\), así que \(y = C_1 e^{x} + C_2 e^{-x}\).
 
-### Tema 3: Caso 2 — raíz real repetida · Intermedio · 30 min
+### Tema 3: Caso 2 — raíz real repetida · Aplicación · 30 min
 
 #### Explicación
 
@@ -98,7 +98,7 @@ paso: **Comprobar.** Con \(y = (C_1 + C_2 x)e^{2x}\) se obtiene \(y'' - 4y' + 4y
 
 Resuelve \(y'' + 6y' + 9y = 0\). La característica \((r+3)^{2}=0\) da \(r=-3\) doble, así que \(y = (C_1 + C_2 x)e^{-3x}\).
 
-### Tema 4: Caso 3 — raíces complejas conjugadas · Intermedio · 35 min
+### Tema 4: Caso 3 — raíces complejas conjugadas · Aplicación · 35 min
 
 #### Explicación
 
@@ -130,7 +130,7 @@ paso: **Comprobar.** Sustituyendo, \(y'' - 2y' + 5y = 0\). ✓
 
 Resuelve \(y'' + y = 0\): raíces \(\pm i\) (\(\alpha=0,\beta=1\)), solución \(y = C_1 \cos x + C_2 \sin x\).
 
-### Tema 5: Problemas con dos condiciones iniciales · Intermedio · 35 min
+### Tema 5: Problemas con dos condiciones iniciales · Aplicación · 35 min
 
 #### Explicación
 
@@ -153,7 +153,7 @@ paso: **Comprobar.** \(y(0) = 3 - 2 = 1\) ✓ y \(y'(0) = 6 - 6 = 0\) ✓.
 
 Con \(y = C_1 \cos 2x + C_2 \sin 2x\) (de \(y''+4y=0\)) y las condiciones \(y(0)=0\), \(y'(0)=2\): de \(y(0)=0\) sale \(C_1=0\); como \(y'=-2C_1\sin 2x + 2C_2\cos 2x\), \(y'(0)=2C_2=2\Rightarrow C_2=1\). Solución: \(y = \sin 2x\).
 
-### Tema 6: Wronskiano y reducción de orden · Avanzado · 45 min
+### Tema 6: Wronskiano y reducción de orden · Integración · 45 min
 
 #### Explicación
 
@@ -194,7 +194,7 @@ Calcula \(W\) para \(\cos x\) y \(\operatorname{sen} x\).
 
 </details>
 
-### Tema 7: La ecuación de Cauchy-Euler · Avanzado · 35 min
+### Tema 7: La ecuación de Cauchy-Euler · Integración · 35 min
 
 #### Explicación
 

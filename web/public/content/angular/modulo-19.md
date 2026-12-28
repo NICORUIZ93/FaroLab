@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de los archivos que necesita: cópialo en 
 
 ## Aprende construyendo
 
-### Tema 1: loadComponent · Básico · 15 min
+### Tema 1: loadComponent · Fundamentos · 15 min
 
 #### Explicación
 
@@ -145,7 +145,7 @@ Funciona igual: si el archivo tiene un `export default`, Angular lo toma solo.
 
 **Si no ves eso:** Network no muestra el chunk nuevo → estaba abierta después de cargar: abre F12 primero, recarga en `/` y luego toca Productos. Si `app.routes.ts` todavía tiene `import { Productos }` arriba, el chunk no se separa: es el error del tema 9.
 
-### Tema 2: loadChildren con un archivo de rutas · Intermedio · 20 min
+### Tema 2: loadChildren con un archivo de rutas · Aplicación · 20 min
 
 #### Explicación
 
@@ -253,7 +253,7 @@ Así se ve en `localhost:4200/cuenta/datos`; en `/cuenta` dice «Tienes 2 pedido
 
 **Si no ves eso:** la terminal dice que no encuentra `../pedidos/pedidos` → `cuenta.routes.ts` no quedó dentro de la carpeta `src/app/cuenta`. La página queda en blanco al entrar a `/cuenta` → el nombre en `.then(m => m.CUENTA_ROUTES)` no es igual al que exporta `cuenta.routes.ts`.
 
-### Tema 3: Los Lazy chunks en ng build · Básico · 10 min
+### Tema 3: Los Lazy chunks en ng build · Aplicación · 10 min
 
 #### Explicación
 
@@ -320,7 +320,7 @@ Aparece Lazy chunk files, con una fila por cada grupo perezoso. El chunk sin nom
 
 **Si no ves eso:** `ng build` dice que no encuentra el proyecto → ejecútalo en la carpeta que tiene `angular.json`. Falta la fila `productos` en el paso 1 → `app.routes.ts` todavía tiene `import { Productos }` arriba. Los nombres de archivo (`chunk-….js`) y los tamaños no serán idénticos a los del ejemplo: lo que importa son las filas.
 
-### Tema 4: Guards funcionales: CanActivateFn · Intermedio · 20 min
+### Tema 4: Guards funcionales: CanActivateFn · Aplicación · 20 min
 
 #### Explicación
 
@@ -439,7 +439,7 @@ Después de tocar «Mi cuenta» sin haber entrado:
 
 **Si no ves eso:** entras a la cuenta sin sesión → el guard no está en la ruta: revisa `canActivate: [sesionGuard]` en la ruta `cuenta`. El botón «Entrar» no te lleva a `/cuenta` → `entrar.ts` debe activar la sesión antes de `navigateByUrl('/cuenta')`.
 
-### Tema 5: CanDeactivateFn · Intermedio · 15 min
+### Tema 5: CanDeactivateFn · Aplicación · 15 min
 
 #### Explicación
 
@@ -529,7 +529,7 @@ Al tocar Inicio el navegador pregunta «Tienes cambios sin guardar. ¿Salir de t
 
 **Si no ves eso:** sales sin pregunta aunque escribiste → falta `canDeactivate: [cambiosGuard]` en la ruta `pedido`, o el `<input>` no tiene `(input)="sinGuardar.set(true)"`. La terminal marca que `sinGuardar` no existe → el guard debe ser `CanDeactivateFn<Pedido>`, con el componente entre `< >`.
 
-### Tema 6: CanMatchFn · Intermedio · 15 min
+### Tema 6: CanMatchFn · Aplicación · 15 min
 
 #### Explicación
 
@@ -661,7 +661,7 @@ En la pestaña Network no se pide ningún chunk. Vuelve a Inicio, toca «Soy adm
 
 **Si no ves eso:** en el paso 1 la página se queda en Inicio y la consola dice `NG04002: Cannot match any routes. URL Segment: 'admin'` → falta la ruta `'**'` al final de la lista. En el paso 2 sigue «Esa página no existe» → recargaste la página y la sesión volvió a `false`: toca «Soy admin» sin recargar.
 
-### Tema 7: Resolvers: ResolveFn · Intermedio · 20 min
+### Tema 7: Resolvers: ResolveFn · Aplicación · 20 min
 
 #### Explicación
 
@@ -847,7 +847,7 @@ El servidor responde `GET /api/productos/99 -> 404`, la consola muestra un `ERRO
 
 **Si no ves eso:** la página de detalle nunca aparece y la terminal del servidor no muestra nada → el servidor está apagado. La terminal de `npm start` dice que falta el input `producto` → `app.config.ts` necesita `withComponentInputBinding()` y la clave de `resolve` debe llamarse `producto`, igual que el input.
 
-### Tema 8: ng g guard y ng g resolver · Básico · 10 min
+### Tema 8: ng g guard y ng g resolver · Aplicación · 10 min
 
 #### Explicación
 
@@ -938,7 +938,7 @@ El tipo viene como `ResolveFn<boolean>`: cámbialo por lo que traiga, como `Reso
 
 **Si no ves eso:** el comando responde que el archivo ya existe → lo creaste en los temas 6 o 7: bórralo o usa otro nombre, por ejemplo `ng g guard admin2 --implements CanMatch`. Si `ng g guard` se queda esperando una respuesta, olvidaste `--implements`: elige el tipo con las flechas y Enter.
 
-### Tema 9: El error más común: importar arriba la página perezosa · Básico · 10 min
+### Tema 9: El error más común: importar arriba la página perezosa · Aplicación · 10 min
 
 #### Explicación
 

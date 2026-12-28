@@ -11,7 +11,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Direcciones: nombre, IP y MAC · Básico · 45 min
+### Tema 1: Direcciones: nombre, IP y MAC · Fundamentos · 45 min
 
 #### Explicación
 
@@ -140,7 +140,7 @@ Antes de hablar, el cliente preguntó a toda la red quién tenía `10.77.1.10`. 
 
 **Si no ves eso:** si la captura sale vacía, falta `NET_RAW` en `compose.yaml`. Si la subred ya está en uso, cámbiala en el archivo.
 
-### Tema 2: Puertos y el saludo de TCP · Básico · 45 min
+### Tema 2: Puertos y el saludo de TCP · Fundamentos · 45 min
 
 #### Explicación
 
@@ -204,7 +204,7 @@ Para repasar sin terminal, usa el [simulador visual de puertos y firewall](/visu
 
 **Si no ves eso:** si la regla dice que ya existe, borra la tabla con `nft delete table inet lab` dentro del servidor.
 
-### Tema 3: Qué protege HTTPS, visto en el cable · Básico · 50 min
+### Tema 3: Qué protege HTTPS, visto en el cable · Fundamentos · 50 min
 
 #### Explicación
 

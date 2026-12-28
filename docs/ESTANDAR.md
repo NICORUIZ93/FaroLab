@@ -17,14 +17,21 @@ Todo tema nuevo o reescrito usa estas tres secciones, en este orden, dentro de
 #### Comprueba que funciona
 ```
 
-- **Explicación:** desarrolla la idea con precisión y lenguaje claro. Define los términos técnicos al
-  presentarlos y explica para qué sirven. Mantén los párrafos breves y evita contenido de relleno.
-- **Ejemplos:** enseña el código o procedimiento completo, en pasos que aumentan gradualmente. En cursos de
-  programación incluye la animación requerida por el validador; en matemáticas puede usar pasos, prácticas,
-  tablas o diagramas; en cursos de proyecto puede usar diagramas Mermaid o animaciones. Muestra resultados
-  ejecutados y comprobados, o aclara honestamente lo que no se pudo ejecutar.
-- **Comprueba que funciona:** indica de dos a cuatro acciones concretas, qué resultado observar y cómo corregir
-  el fallo más probable. Es una verificación guiada, no un cuestionario ni una lista de ejercicios.
+- **Explicación (4 pasos breves, cero repetición):**
+  1. *El problema:* qué falla o qué necesidad real resuelve el concepto (2 líneas).
+  2. *La idea central:* intuición clara y definición de cada término nuevo en el momento en que aparece (nunca usar un concepto antes de definirlo ni remitir a «lo verás en el tema N»).
+  3. *Cómo funciona:* mecanismo paso a paso apoyado en un recurso visual que se lee explícitamente en el texto.
+  4. *Criterio:* cuándo usarlo y cuándo evitarlo.
+- **Ejemplos (escalera progresiva):** avanza de a un escalón: Ejemplo 1 (mínimo, una sola idea) → Ejemplo 2 (caso realista) → Ejemplo 3 (caso borde o error típico). En cursos de programación incluye la animación requerida; en matemáticas usa pasos, gráficas SVG, tablas o prácticas. Muestra siempre resultados ejecutados y comprobados, o aclara honestamente lo que no se pudo ejecutar.
+- **Comprueba que funciona (verificación activa):** acción concreta que el estudiante ejecuta o calcula, un experimento **Rompe y comprueba** (cambio controlado que provoca un error o resultado distinto) y **Si no ves eso** (causa y solución). No repitas los pasos de `Ejemplos` ni pongas comentarios pasivos.
+
+### Escala única de niveles y linealidad estricta
+
+Usa una sola escala ascendente en títulos de módulo y encabezados `### Tema N: Título · Nivel · NN min`:
+
+`Fundamentos` → `Aplicación` → `Integración` → `Experto`
+
+Dentro de un mismo módulo el nivel **nunca retrocede** (no puede haber un tema `Fundamentos` después de uno `Aplicación` o `Integración`), y ningún tema puede depender de un concepto introducido en un tema posterior.
 
 ## Metodología visual y aprendizaje consciente (toda la migración)
 
@@ -36,7 +43,7 @@ Todo capítulo nuevo o migrado aplica la metodología validada en `FaroLogístic
    **Ejercicios de escribir (`texto:`):** solo para un nombre o un comando, nunca para una frase; con todas las formas que funcionan de verdad. Si la respuesta es una idea, usa `opciones:`.
 4. **Código extenso como *Red de seguridad*:** todo archivo completo de ≥ 45 líneas va dentro de `<details><summary>Red de seguridad: comparar con el archivo completo — …</summary>…</details>` para que el estudiante razone y compare, sin muros de código estático.
 5. **Verificación activa (*Rompe y comprueba · 2 min*):** al cierre de `Comprueba que funciona`, un experimento guiado donde el alumno predice qué fallará, provoca un cambio controlado de 1 línea, observa el error real y restaura el estado.
-6. **Diagramas Mermaid a color:** usa paleta semántica limpia (`%%{init: {'theme': 'base', ...}}%%`) y valida todos los diagramas con el parser real de Mermaid antes de publicar.
+6. **Sistema visual unificado (3 tipos permitidos):** usa exclusivamente (a) **diagramas/gráficas SVG editoriales** legibles en modo claro y oscuro (`web/public/content/figures/<curso>/`), (b) **animaciones `codigo-vivo`** de 2–3 pasos (*Error típico → Corrección → Salida real*), y (c) **capturas PNG reales** de UI o reportes (`./figures/<archivo>.png`). Evita añadir nuevos bloques Mermaid; los existentes se migran progresivamente a SVG editorial (ver [VISUAL_DIAGRAM_GUIDE.md](VISUAL_DIAGRAM_GUIDE.md)).
 7. **Prueba en caliente obligatoria (no solo tests unitarios):** las pruebas unitarias (`./gradlew test`, `MockMvc`, `InProcessServerBuilder`) validan regresión en CI, pero **NO sustituyen la prueba en caliente**. Todo módulo con servidor o aplicación ejecutable DEBE incluir un tema o paso donde el alumno arranca el proceso real (`./gradlew bootRun`, `ng serve`, `flutter run`, etc.) y lo prueba en vivo desde otra terminal o navegador (`curl`, `curl -N`, página HTML/WS, `grpcurl`, etc.) viendo la respuesta real en pantalla — y el autor debe ejecutar ese flujo en vivo antes de publicar.
 8. **Un capítulo por tecnología principal:** nunca comprimir 2 o más tecnologías independientes (por ejemplo gRPC + SOAP + Ollama, o WebSockets + SSE) en un único módulo resumido. Cada tecnología se enseña en su propio capítulo completo y a profundidad.
 9. **Código comentado con intención y contratos documentados:** ningún bloque de código didáctico (Java, Kotlin DSL, YAML, TypeScript, Dart, SQL, Dockerfile) se entrega sin explicación interna. Incluye comentarios breves que expliquen el *porqué* de cada anotación, puerto, bean, consulta o regla no obvia, además de JavaDoc/JSDoc en contratos públicos, para evitar que el estudiante transcriba sin comprender.

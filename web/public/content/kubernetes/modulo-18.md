@@ -10,7 +10,7 @@ Necesitas un clúster local, `kubectl`, Helm (capítulo 15), Kustomize (capítul
 
 ## Aprende construyendo
 
-### Tema 1: Qué es GitOps e instalar Argo CD · Intermedio · 40 min
+### Tema 1: Qué es GitOps e instalar Argo CD · Aplicación · 40 min
 
 #### Explicación
 

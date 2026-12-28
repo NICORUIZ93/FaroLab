@@ -18,7 +18,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: La estructura de la solución · Intermedio · 20 min
+### Tema 1: La estructura de la solución · Aplicación · 20 min
 
 #### Explicación
 
@@ -42,7 +42,7 @@ paso: Falta sumar una particular \(y_p\) (tema siguiente): \(y = y_h + y_p\).
 
 Para \(y'' - 3y' + 2y = e^{3x}\), primero halla \(y_h\): la característica \(r^2-3r+2=0\) da \(r=1,2\), así \(y_h = C_1 e^{x} + C_2 e^{2x}\). Falta solo \(y_p\).
 
-### Tema 2: Elegir la forma de la solución particular · Intermedio · 30 min
+### Tema 2: Elegir la forma de la solución particular · Aplicación · 30 min
 
 #### Explicación
 
@@ -68,7 +68,7 @@ paso: Si \(f(x) = e^{3x}\) y 3 no es raíz: \(y_p = A e^{3x}\).
 
 Si \(f(x) = 4x^{2}\), propón \(y_p = Ax^{2} + Bx + C\) (polinomio completo de grado 2, aunque falten términos en \(f\)). Si \(f(x)=e^{3x}\), propón \(y_p = Ae^{3x}\).
 
-### Tema 3: Resolver paso a paso · Intermedio · 40 min
+### Tema 3: Resolver paso a paso · Aplicación · 40 min
 
 #### Explicación
 
@@ -100,7 +100,7 @@ paso: **Solución general.** \(y = C_1 e^{x} + C_2 e^{2x} + 2x^{2} + 6x + 7\). �
 
 Resuelve \(y'' - y = 3\) (constante). Propón \(y_p = A\): \(0 - A = 3 \Rightarrow A = -3\); con \(y_h = C_1 e^{x}+C_2 e^{-x}\), la general es \(y = C_1 e^{x} + C_2 e^{-x} - 3\).
 
-### Tema 4: El caso de traslape (multiplicar por x) · Avanzado · 30 min
+### Tema 4: El caso de traslape (multiplicar por x) · Integración · 30 min
 
 #### Explicación
 
@@ -123,7 +123,7 @@ paso: **Solución general.** \(y = C_1 e^{x} + C_2 e^{2x} - x e^{x}\). ✓
 
 Antes de proponer \(y_p\), mira siempre \(y_h\): si el tipo de \(f(x)\) ya está entre las soluciones homogéneas, multiplica por \(x\) antes de sustituir.
 
-### Tema 5: Variación de parámetros · Avanzado · 45 min
+### Tema 5: Variación de parámetros · Integración · 45 min
 
 #### Explicación
 

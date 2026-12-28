@@ -1,6 +1,8 @@
 # Módulo 3: Teoremas de circuitos: superposición, Thévenin, Norton y máxima potencia
 
-Los métodos del capítulo 2 resuelven todo, pero a veces solo interesa una parte del circuito: lo que «ve» una carga, un sensor o un amplificador conectado en dos terminales. Los teoremas de este capítulo permiten separar las fuentes (superposición), cambiar unas fuentes por otras (transformación) y reemplazar una red entera por una fuente y una resistencia (Thévenin y Norton). Cierra con el **Taller 3**: obtener el equivalente de Thévenin, comprobar que da lo mismo que la red completa y encontrar la carga que recibe la máxima potencia.
+Los métodos del capítulo 2 resuelven todo, pero a veces solo interesa una parte del circuito: lo que «ve» una carga, un sensor o un amplificador conectado en dos terminales.
+
+Los teoremas de este capítulo permiten separar las fuentes (superposición), cambiar unas fuentes por otras (transformación) y reemplazar una red entera por una fuente y una resistencia (Thévenin y Norton). Cierra con el **Taller 3**: obtener el equivalente de Thévenin, comprobar que da lo mismo que la red completa y encontrar la carga que recibe la máxima potencia.
 
 > 📖 **Lee en tu libro:** Alexander y Sadiku, capítulo 4, «Teoremas de circuitos» (PDF 129–157).
 
@@ -18,7 +20,9 @@ Los métodos del capítulo 2 resuelven todo, pero a veces solo interesa una part
 
 ## Aprende construyendo
 
-### Tema 1: Linealidad y superposición · Intermedio · 45 min
+### Tema 1: Linealidad y superposición · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 4.2 y 4.3 (PDF 130–135). Estudia los **Ejemplos 4.1** (linealidad) y **4.3 a 4.5** (superposición), en PDF 131–135.
 
@@ -40,6 +44,8 @@ Los métodos del capítulo 2 resuelven todo, pero a veces solo interesa una part
 
 > **Error común:** aplicar superposición a la **potencia**. La potencia no es lineal (\(p = i^2R\)): primero suma las corrientes y después calcula la potencia.
 
+#### Ejemplos
+
 ```practica
 id: superposicion-1
 pregunta: Con una fuente sola, una corriente vale \(0{,}5\ \text{A}\). Con la otra sola, \(-0{,}2\ \text{A}\). ¿Cuánto vale con las dos?
@@ -47,6 +53,8 @@ respuesta: 0,3
 unidad: A
 pista: Superposición: suma las respuestas con su signo.
 solucion: \(0{,}5 + (-0{,}2) = 0{,}3\ \text{A}\).
+paso: \(0{,}5 + (-0{,}2) = 0{,}3\ \text{A}\).
+paso: Resultado comprobado: 0,3.
 ```
 
 ```practica
@@ -56,9 +64,20 @@ respuesta: 40
 unidad: W
 pista: Primero suma las corrientes (2 A) y después calcula \(i^2R\).
 solucion: \(2^2 \cdot 10 = 40\ \text{W}\), no \(10 + 10 = 20\ \text{W}\). La potencia no se superpone.
+paso: \(2^2 \cdot 10 = 40\ \text{W}\), no \(10 + 10 = 20\ \text{W}\). La potencia no se superpone.
+paso: Resultado comprobado: 40.
 ```
 
-### Tema 2: Transformación de fuentes · Intermedio · 30 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Linealidad y superposición»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Transformación de fuentes · Aplicación · 30 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 4.4 (PDF 136–138). Estudia los **Ejemplos 4.6 y 4.7** (PDF 137–138).
 
@@ -72,6 +91,8 @@ solucion: \(2^2 \cdot 10 = 40\ \text{W}\), no \(10 + 10 = 20\ \text{W}\). La pot
 
 La flecha de la fuente de corriente apunta hacia el terminal **+** de la fuente de tensión. Una fuente ideal sola (sin \(R\)) no se puede transformar.
 
+#### Ejemplos
+
 ```practica
 id: transformacion-1
 pregunta: Una fuente de \(12\ \text{V}\) en serie con \(4\ \Omega\) se transforma en una fuente de corriente en paralelo con \(4\ \Omega\). ¿Cuántos amperios tiene?
@@ -79,9 +100,20 @@ respuesta: 3
 unidad: A
 pista: \(i_s = v_s / R\).
 solucion: \(12/4 = 3\ \text{A}\), en paralelo con 4 Ω.
+paso: \(12/4 = 3\ \text{A}\), en paralelo con 4 Ω.
+paso: Resultado comprobado: 3.
 ```
 
-### Tema 3: Teorema de Thévenin · Intermedio · 50 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Transformación de fuentes»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Teorema de Thévenin · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 4.5 (PDF 139–143). Estudia los **Ejemplos 4.8 a 4.10** (PDF 140–143). El 4.9 tiene fuente dependiente.
 
@@ -103,6 +135,8 @@ solucion: \(12/4 = 3\ \text{A}\), en paralelo con 4 Ω.
 
 > **Error común:** calcular \(V_{Th}\) con la carga conectada. La tensión de Thévenin es siempre la de los terminales **abiertos**.
 
+#### Ejemplos
+
 ```practica
 id: thevenin-1
 pregunta: Con el equivalente de Thévenin de la figura (\(5\ \text{V}\), \(4\ \Omega\)), ¿qué corriente pasa por una carga de \(6\ \Omega\)?
@@ -110,9 +144,20 @@ respuesta: 0,5
 unidad: A
 pista: \(i = \frac{V_{Th}}{R_{Th} + R_L}\).
 solucion: \(5/(4 + 6) = 0{,}5\ \text{A}\).
+paso: \(5/(4 + 6) = 0{,}5\ \text{A}\).
+paso: Resultado comprobado: 0,5.
 ```
 
-### Tema 4: Teorema de Norton · Intermedio · 30 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Teorema de Thévenin»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 4: Teorema de Norton · Aplicación · 30 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 4.6 y 4.7 (PDF 144–147). Estudia los **Ejemplos 4.11 y 4.12** (PDF 145–146).
 
@@ -126,6 +171,8 @@ Es la transformación de fuentes aplicada al equivalente de Thévenin. Con la fi
 
 **Una regla práctica:** basta conocer dos de estos tres datos, \(V_{Th}\) (abierto), \(I_N\) (corto) y \(R_{Th}\); el tercero sale de \(V_{Th} = I_N R_{Th}\). Así se mide en el laboratorio la resistencia interna de una fuente o de un sensor.
 
+#### Ejemplos
+
 ```practica
 id: norton-1
 pregunta: En unos terminales se miden \(9\ \text{V}\) en circuito abierto y \(3\ \text{A}\) en cortocircuito. ¿Cuánto vale \(R_{Th}\)?
@@ -133,9 +180,20 @@ respuesta: 3
 unidad: Ω
 pista: \(R_{Th} = V_{Th}/I_N\).
 solucion: \(9/3 = 3\ \Omega\).
+paso: \(9/3 = 3\ \Omega\).
+paso: Resultado comprobado: 3.
 ```
 
-### Tema 5: Máxima transferencia de potencia · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Teorema de Norton»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 5: Máxima transferencia de potencia · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku 4.8 (PDF 148–149). Estudia el **Ejemplo 4.13** (PDF 149).
 
@@ -157,6 +215,8 @@ En ese punto, la mitad de la potencia se pierde en \(R_{Th}\): la eficiencia es 
 
 > **Error común:** pensar que «máxima transferencia» es lo mismo que «máxima eficiencia». Son objetivos distintos.
 
+#### Ejemplos
+
 ```practica
 id: maxpot-1
 pregunta: Para el equivalente de la figura (\(5\ \text{V}\), \(4\ \Omega\)), ¿cuál es la máxima potencia que puede recibir una carga?
@@ -165,7 +225,16 @@ unidad: W
 tolerancia: 1%
 pista: \(p_{\max} = V_{Th}^2 / (4R_{Th})\), con la carga de 4 Ω.
 solucion: \(25/16 = 1{,}5625\ \text{W}\), con \(R_L = 4\ \Omega\).
+paso: \(25/16 = 1{,}5625\ \text{W}\), con \(R_L = 4\ \Omega\).
+paso: Resultado comprobado: 1,5625.
 ```
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Máxima transferencia de potencia»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 3: El equivalente que lo resume todo
 

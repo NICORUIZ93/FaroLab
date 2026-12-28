@@ -1,6 +1,8 @@
 # Módulo 4: Corriente, resistencia y circuitos de corriente directa
 
-Hasta ahora las cargas estaban quietas. Aquí se mueven: eso es la **corriente**. Verás de dónde sale la ley de Ohm, por qué un cable se calienta, por qué una batería entrega menos tensión cuando le pides mucha corriente y cómo se analizan circuitos con las leyes de Kirchhoff. Termina con el circuito RC, puente directo a Circuitos I. Cierra con el **Taller 4**: dimensionar un cable de cobre, la batería de un carro al arrancar, un circuito de dos mallas y la descarga de un RC.
+Hasta ahora las cargas estaban quietas. Aquí se mueven: eso es la **corriente**. Verás de dónde sale la ley de Ohm, por qué un cable se calienta, por qué una batería entrega menos tensión cuando le pides mucha corriente y cómo se analizan circuitos con las leyes de Kirchhoff.
+
+Termina con el circuito RC, puente directo a Circuitos I. Cierra con el **Taller 4**: dimensionar un cable de cobre, la batería de un carro al arrancar, un circuito de dos mallas y la descarga de un RC.
 
 > 📖 **Lee en tu libro:** Serway, capítulos 5 y 6 (en el PDF, capítulos 27 y 28), páginas 120–179 del índice (**PDF 128–187**).
 
@@ -10,7 +12,9 @@ Hasta ahora las cargas estaban quietas. Aquí se mueven: eso es la **corriente**
 
 ## Aprende construyendo
 
-### Tema 1: Corriente eléctrica y velocidad de arrastre · Intermedio · 35 min
+### Tema 1: Corriente eléctrica y velocidad de arrastre · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Serway 5.1 (PDF 128–132). Estudia el **Ejemplo 27.1** (rapidez de arrastre en un alambre de cobre).
 
@@ -30,9 +34,13 @@ Por convención, la corriente va en el sentido en que se moverían cargas **posi
 
 **El dato sorprendente:** en el cobre, \(n \approx 8{,}46\times 10^{28}\ \text{m}^{-3}\), y con 10 A en un cable de 1,5 mm² los electrones avanzan a **menos de medio milímetro por segundo**. Entonces, ¿por qué la luz se enciende al instante? Porque lo que viaja rápido es el **campo** a lo largo del cable, que empuja a todos los electrones a la vez, como cuando empujas una fila de canicas: la última se mueve de inmediato aunque cada una avance poco.
 
+#### Ejemplos
+
 > **Error común:** creer que los electrones salen de la batería y llegan a la bombilla. Los electrones ya estaban en el cable; la batería los empuja a todos a la vez.
 
-**Comprueba.** Por un cable pasan 2 A durante 1 min. ¿Cuánta carga pasó? ¿Cuántos electrones?
+#### Comprueba que funciona
+
+Por un cable pasan 2 A durante 1 min. ¿Cuánta carga pasó? ¿Cuántos electrones?
 
 <details>
 <summary>Ver solución</summary>
@@ -41,7 +49,9 @@ Por convención, la corriente va en el sentido en que se moverían cargas **posi
 
 </details>
 
-### Tema 2: Resistencia, resistividad y temperatura · Intermedio · 40 min
+### Tema 2: Resistencia, resistividad y temperatura · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Serway 5.2 a 5.4 (PDF 131–140). Estudia el **Ejemplo 27.2** (resistencia de un alambre de nicromo).
 
@@ -63,9 +73,13 @@ R = R_0\,[1 + \alpha(T - T_0)], \qquad \alpha_{\text{cobre}} \approx 3{,}9\times
 
 Esa dependencia es la base de los sensores de temperatura **RTD** (Pt100) que verás en Instrumentación.
 
+#### Ejemplos
+
 > **Error común:** usar el diámetro como si fuera el área. \(A = \pi r^2\); un cable de 1,5 mm² ya da el área directamente.
 
-**Comprueba.** Si estiras un alambre al doble de largo (su volumen no cambia, así que el área se reduce a la mitad), ¿qué le pasa a su resistencia?
+#### Comprueba que funciona
+
+Si estiras un alambre al doble de largo (su volumen no cambia, así que el área se reduce a la mitad), ¿qué le pasa a su resistencia?
 
 <details>
 <summary>Ver solución</summary>
@@ -74,7 +88,9 @@ Esa dependencia es la base de los sensores de temperatura **RTD** (Pt100) que ve
 
 </details>
 
-### Tema 3: Potencia eléctrica · Básico · 25 min
+### Tema 3: Potencia eléctrica · Aplicación · 25 min
+
+#### Explicación
 
 > 📖 Serway 5.6 (PDF 140–145). Estudia los **Ejemplos 27.4** (energía en un calentador) y **27.5**.
 
@@ -86,9 +102,13 @@ Esa dependencia es la base de los sensores de temperatura **RTD** (Pt100) que ve
 
 Las tres formas son la misma combinando con Ohm. En una resistencia toda esa energía se convierte en calor (**efecto Joule**): es lo que aprovechan una ducha eléctrica o un fusible, y lo que hay que evitar en un cable.
 
+#### Ejemplos
+
 **Por qué se transmite en alta tensión:** para entregar la misma potencia con más tensión hace falta menos corriente, y las pérdidas en las líneas son \(I^2R\). Duplicar la tensión reduce las pérdidas a la cuarta parte.
 
-**Comprueba.** Una ducha de 5000 W a 120 V. ¿Qué corriente toma? ¿Qué resistencia tiene?
+#### Comprueba que funciona
+
+Una ducha de 5000 W a 120 V. ¿Qué corriente toma? ¿Qué resistencia tiene?
 
 <details>
 <summary>Ver solución</summary>
@@ -97,7 +117,9 @@ Las tres formas son la misma combinando con Ohm. En una resistencia toda esa ene
 
 </details>
 
-### Tema 4: Fuerza electromotriz, serie y paralelo, y leyes de Kirchhoff · Intermedio · 50 min
+### Tema 4: Fuerza electromotriz, serie y paralelo, y leyes de Kirchhoff · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Serway 6.1 a 6.3 (PDF 153–166). Estudia los **Ejemplos 28.1** (voltaje entre terminales), **28.4** (resistencia equivalente) y **28.7** (circuito de varias espiras).
 
@@ -116,9 +138,13 @@ Las tres formas son la misma combinando con Ohm. En una resistencia toda esa ene
 
 El sistema de ecuaciones que sale se resuelve como en el Taller 4 de Matemáticas Base o con `np.linalg.solve` (Álgebra Lineal, Capítulo 2).
 
+#### Ejemplos
+
 > **Error común:** poner signos inconsistentes en la ley de mallas. Elige un sentido de recorrido y respétalo: atravesar una resistencia a favor de la corriente es una **caída** \((-IR)\); atravesar una fuente de \(-\) a \(+\) es una **subida** \((+\varepsilon)\).
 
-**Comprueba.** Una batería de 9 V con \(r = 0{,}5\ \Omega\) alimenta una resistencia de \(4\ \Omega\). ¿Tensión en bornes?
+#### Comprueba que funciona
+
+Una batería de 9 V con \(r = 0{,}5\ \Omega\) alimenta una resistencia de \(4\ \Omega\). ¿Tensión en bornes?
 
 <details>
 <summary>Ver solución</summary>
@@ -127,7 +153,9 @@ El sistema de ecuaciones que sale se resuelve como en el Taller 4 de Matemática
 
 </details>
 
-### Tema 5: Circuitos RC · Intermedio · 40 min
+### Tema 5: Circuitos RC · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Serway 6.4 (PDF 166–172). Estudia los **Ejemplos 28.9** (carga) y **28.10** (descarga).
 
@@ -139,9 +167,13 @@ Un capacitor que se carga o descarga a través de una resistencia sigue una expo
 
 Es la EDO de primer orden de Cálculo (capítulo 7) aplicada: Kirchhoff da \(\varepsilon - iR - \frac{q}{C} = 0\) con \(i = \frac{dq}{dt}\). En \(t = \tau\) la carga llegó al 63,2 %; en \(5\tau\), al 99,3 %.
 
+#### Ejemplos
+
 **Seguridad (Serway 6.5):** un capacitor grande puede seguir cargado mucho después de apagar un equipo. Las fuentes de alta tensión llevan resistencias de descarga.
 
-**Comprueba.** \(R = 10\ \text{k}\Omega\), \(C = 100\ \mu\text{F}\). ¿Cuánto es \(\tau\)?
+#### Comprueba que funciona
+
+\(R = 10\ \text{k}\Omega\), \(C = 100\ \mu\text{F}\). ¿Cuánto es \(\tau\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -298,6 +330,8 @@ unidad: A
 tolerancia: 1%
 pista: \(I=V/R\).
 solucion: \(12/4=3\ \text{A}\).
+paso: \(12/4=3\ \text{A}\).
+paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -308,6 +342,8 @@ unidad: W
 tolerancia: 1%
 pista: \(P=I^2R\).
 solucion: \(3^2\cdot4=36\ \text{W}\).
+paso: \(3^2\cdot4=36\ \text{W}\).
+paso: Resultado comprobado: 36.
 ```
 
 ```practica
@@ -318,4 +354,6 @@ unidad: Ω
 tolerancia: 1%
 pista: \(R_{eq}=R/2\) para dos iguales en paralelo.
 solucion: \((4\cdot4)/(4+4)=2\ \Omega\).
+paso: \((4\cdot4)/(4+4)=2\ \Omega\).
+paso: Resultado comprobado: 2.
 ```

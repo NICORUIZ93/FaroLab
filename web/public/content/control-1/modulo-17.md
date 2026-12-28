@@ -26,11 +26,15 @@ Si le hablas a un micrófono frente a su propio parlante, chilla cuando el sonid
 
 ### Tema 1: Del Bode al diagrama polar
 
+#### Explicación
+
 El diagrama de Nyquist es el lugar de \(L(j\omega)\) en el plano complejo cuando \(\omega\) va de \(0\) a \(\infty\), completado con su simétrico para \(\omega<0\).
 
 - \(|L(j\omega)|\) es la distancia al origen.
 - \(\angle L(j\omega)\) es el ángulo.
 - El punto crítico es \(-1\).
+
+#### Ejemplos
 
 **Ejemplo.** \(L(s)=\dfrac{K}{(s+1)(s+2)(s+3)}\). Evaluando en \(j\omega\):
 
@@ -52,7 +56,16 @@ El cruce del eje real negativo está en \(-K/60\).
 
 ![Nyquist de \(K/((s+1)(s+2)(s+3))\) para dos ganancias](/content/figures/control-1/nyquist-tercer-orden.svg)
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Del Bode al diagrama polar»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: El criterio Z = N + P
+
+#### Explicación
 
 Sea \(P\) el número de polos de \(L(s)\) en el semiplano derecho, \(N\) el número de vueltas **horarias** alrededor de \(-1\) (las antihorarias cuentan como negativas), y \(Z\) el número de polos del lazo cerrado en el semiplano derecho. Entonces
 
@@ -72,11 +85,22 @@ N &= -P
 
 **De dónde sale.** El criterio de Cauchy aplicado a \(1+L(s)\): los ceros de \(1+L\) son los polos del lazo cerrado. Al recorrer el contorno del semiplano derecho, el número de vueltas de \(1+L\) alrededor del origen es \(Z-P\). Contar alrededor de \(-1\) en \(L\) es lo mismo que contar alrededor de \(0\) en \(1+L\).
 
+#### Ejemplos
+
 **Lectura práctica.**
 - Planta estable (\(P=0\)): no debe haber vueltas. \(N=0\).
 - Planta con un polo inestable (\(P=1\)): hace falta **una** vuelta antihoraria. \(N=-1\).
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El criterio Z = N + P»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Polos en el origen y estabilidad relativa
+
+#### Explicación
 
 Un polo en \(s=0\) no está dentro del semiplano derecho, pero el contorno lo rodea con un semicírculo de radio \(\varepsilon\). Ese rodeo se traduce en un arco de radio infinito en \(L(j\omega)\), que se recorre en sentido horario. Por eso los integradores aportan \(-90^\circ\) por cada uno y el diagrama se cierra por el infinito.
 
@@ -94,7 +118,7 @@ Para \(K<1\), \(-1\) queda fuera, \(N=0\), \(Z=1\): inestable. Cuanto más grand
 
 **Por qué los márgenes de Bode engañan aquí.** Para \(K/(s-1)\), el margen de ganancia calculado con la fórmula clásica puede ser menor que 1 y aun así el lazo ser estable. La razón: la fórmula supone \(P=0\). Con plantas inestables hay que contar vueltas, no solo medir distancias.
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ¿Cuántas vueltas y en qué sentido hacen falta si \(P=2\)?
 
@@ -106,7 +130,7 @@ Para \(K<1\), \(-1\) queda fuera, \(N=0\), \(Z=1\): inestable. Cuanto más grand
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ¿Qué representa el punto \(-1\) en el diagrama?
 
@@ -120,7 +144,7 @@ Para \(K<1\), \(-1\) queda fuera, \(N=0\), \(Z=1\): inestable. Cuanto más grand
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Para \(L=\dfrac{K}{(s+1)(s+2)(s+3)}\), ¿qué pasa en \(K=60\)?
 
@@ -132,7 +156,7 @@ Para \(L=\dfrac{K}{(s+1)(s+2)(s+3)}\), ¿qué pasa en \(K=60\)?
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 Dibuja cualitativamente el Nyquist de \(L=\dfrac{1}{s(s+1)}\) e indica si rodea \(-1\).
 
@@ -152,7 +176,7 @@ La parte real es siempre negativa y la imaginaria siempre negativa: la rama vive
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Para \(L=\dfrac{K}{s-1}\), demuestra con \(Z=N+P\) que el lazo es estable para \(K>1\) y explica por qué subir \(K\) estabiliza.
 
@@ -168,7 +192,16 @@ Subir \(K\) agranda el círculo y obliga a que \(-1\) quede dentro. Físicamente
 
 </details>
 
+#### Ejemplos
+
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 10.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Polos en el origen y estabilidad relativa»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 17: Contar vueltas con un programa
 
@@ -252,6 +285,8 @@ opciones:
 - se queda en el primer cuadrante
 pista: El punto crítico es \(-1\).
 solucion: Si el diagrama de Nyquist encierra \(-1\), hay polos de lazo cerrado inestables.
+paso: Si el diagrama de Nyquist encierra \(-1\), hay polos de lazo cerrado inestables.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -264,4 +299,6 @@ opciones:
 - requieren el plano s
 pista: Los dos parten de \(G(j\omega)\).
 solucion: Nyquist es \(G(j\omega)\) en el plano complejo; Bode, su magnitud y fase por separado.
+paso: Nyquist es \(G(j\omega)\) en el plano complejo; Bode, su magnitud y fase por separado.
+paso: Verifica unidades y consistencia del resultado.
 ```

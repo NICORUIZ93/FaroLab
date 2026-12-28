@@ -21,7 +21,9 @@ En una película, las ruedas de un carro a veces parecen girar al revés. La cá
 
 ### Tema 1: Nyquist-Shannon, Transformada Z y plano s → plano z · Integración · 40 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Un microcontrolador lee un sensor cada \(T\) segundos. ¿Qué frecuencia mínima de muestreo evita que una señal rápida se disfrace de lenta (aliasing)?
 
 Para reconstruir exactamente una señal limitada en banda a \(f_{\max}\), la frecuencia de muestreo debe superar el doble del máximo (**Nyquist-Shannon**): \(\boxed{\,f_s > 2 f_{\max}\,}\).
@@ -36,15 +38,28 @@ Como \(z = e^{(\sigma + j\omega)T} = e^{\sigma T} e^{j\omega T}\), el semiplano 
 
 ![Mapeo del plano s al plano z y círculo unitario](/content/figures/senales/plano-s-a-plano-z.svg)
 
-#### Procedimiento y ejemplo resuelto paso a paso (Nyquist-Shannon, Transformada Z y plano s → plano z)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Nyquist-Shannon, Transformada Z y plano s → plano z)**
 
 **Ejemplo.** Una señal con componente máxima de \(50\) Hz debe muestrearse a \(f_s>2(50)=100\) Hz (Nyquist). Y un polo continuo se mapea al plano \(z\) con \(z=e^{sT_s}\):
 - Con \(s=-2\) y \(T_s=0{,}1\): \(z=e^{-0{,}2}\approx 0{,}8187\) (dentro del círculo → estable).
 - El semiplano izquierdo estable del plano \(s\) se mapea al interior del círculo unitario del plano \(z\).
 
-### Tema 2: Ecuaciones en diferencias · Intermedio · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Nyquist-Shannon, Transformada Z y plano s → plano z»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Ecuaciones en diferencias · Integración · 40 min
+
+#### Explicación
 
 **Para qué sirve:** es como se programa un sistema digital: la salida actual a partir de entradas y salidas anteriores.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** \(y[n] = 0{,}5\,y[n-1] + x[n]\), en reposo, con un escalón.
 
@@ -64,7 +79,9 @@ El polo está en \(z = 0{,}5\). Como \(|z| < 1\), es estable.
 
 > **Error común:** olvidar las condiciones iniciales y obtener otra respuesta.
 
-**Comprueba.** ¿Es estable \(y[n] = 1{,}2\,y[n-1] + x[n]\)?
+#### Comprueba que funciona
+
+¿Es estable \(y[n] = 1{,}2\,y[n-1] + x[n]\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -73,7 +90,9 @@ No. El polo 1,2 está fuera del círculo unitario y la salida crece sin límite.
 
 </details>
 
-### Tema 3: Filtros digitales FIR e IIR · Avanzado · 45 min
+### Tema 3: Filtros digitales FIR e IIR · Integración · 45 min
+
+#### Explicación
 
 **Para qué sirve:** limpiar la lectura de un sensor con unas pocas líneas de código.
 
@@ -86,13 +105,17 @@ No. El polo 1,2 está fuera del círculo unitario y la salida crece sin límite.
 
 **IIR de primer orden:** \(y[n] = a\,y[n-1] + (1-a)\,x[n]\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Entrada \(3, 3, 9, 3, 3\) con media móvil, desde la tercera muestra: \(5, 5, 5\). El pico de 9 se reparte en tres muestras.
 
 **Fase.** Un FIR con coeficientes simétricos retrasa todas las frecuencias igual y no deforma la señal.
 
 > **Error común:** acercar \(a\) a 1 para filtrar más sin ver que la respuesta se vuelve muy lenta.
 
-**Comprueba.** Con \(a = 0{,}9\), salida en 0 y entrada 10, ¿cuánto vale la primera salida?
+#### Comprueba que funciona
+
+Con \(a = 0{,}9\), salida en 0 y entrada 10, ¿cuánto vale la primera salida?
 
 <details>
 <summary>Ver solución</summary>
@@ -103,6 +126,8 @@ No. El polo 1,2 está fuera del círculo unitario y la salida crece sin límite.
 
 ### Tema 4: La DFT y la FFT · Experto · 45 min
 
+#### Explicación
+
 **Para qué sirve:** ver qué frecuencias hay en una señal medida.
 
 **DFT** de \(N\) muestras:
@@ -112,6 +137,8 @@ X[k] = \sum_{n=0}^{N-1} x[n]\,e^{-j2\pi kn/N}
 \]
 
 El índice \(k\) corresponde a \(k f_s/N\) Hz.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** \(x = \{1, 0, -1, 0\}\) es un coseno de un cuarto de \(f_s\).
 
@@ -124,7 +151,9 @@ El índice \(k\) corresponde a \(k f_s/N\) Hz.
 
 > **Error común:** mirar frecuencias por encima de \(f_s/2\) como si fueran nuevas.
 
-**Comprueba.** Con \(f_s = 8\) kHz y \(N = 1024\), ¿cada cuántos Hz hay un punto?
+#### Comprueba que funciona
+
+Con \(f_s = 8\) kHz y \(N = 1024\), ¿cada cuántos Hz hay un punto?
 
 <details>
 <summary>Ver solución</summary>
@@ -223,9 +252,11 @@ Mira el precio: la curva filtrada llega tarde al salto. Un número más cercano 
 | Ganancia en continua 0,2 | Evaluaste \(z=0\) | La señal constante es \(z=1\). |
 | Polo en 1,25 | Dividiste 1 entre 0,8 | \(z - 0{,}8 = 0\) da \(z = 0{,}8\). |
 
-### Tema 5: Ejercicios propuestos · Aplicación · 60 min
+### Tema 5: Ejercicios propuestos · Experto · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Frecuencia mínima de muestreo](/content/figures/senales/senales-sistemas-m11-fig2-187.svg)
 
@@ -240,7 +271,7 @@ Una señal contiene frecuencias hasta \(f_{\max} = 4\,\text{kHz}\). ¿Cuál es s
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Transformada Z de exponencial discreta](/content/figures/senales/senales-sistemas-m11-fig3-187.svg)
 
@@ -255,7 +286,7 @@ Calcula \(X(z)\) de \(x[n] = 3(0.5)^n u[n]\) y su polo.
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Ecuación en diferencias a H(z)](/content/figures/senales/senales-sistemas-m11-fig4-187.svg)
 
@@ -270,7 +301,7 @@ Un filtro digital cumple \(y[n] = 0.8 y[n - 1] + 0.2 x[n]\). Halla \(H(z) = Y(z)
 
 </details>
 
-#### Ejercicio 4 (Nivel 3 · Examen)
+**Ejercicio 4 (Nivel 3 · Examen)**
 
 ![Mapeo s → z](/content/figures/senales/senales-sistemas-m11-fig5-187.svg)
 
@@ -283,7 +314,7 @@ Un polo continuo está en \(s = -2\) y se muestrea cada \(T = 0.1\,\text{s}\). �
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice dónde cae en el plano \(z\) un polo continuo estable \(s = -2\) tras muestrear con \(T = 0.1\,\text{s}\).
 
 <details>
@@ -293,7 +324,7 @@ Predice dónde cae en el plano \(z\) un polo continuo estable \(s = -2\) tras mu
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno muestreó una senoide de \(6\,\text{kHz}\) a \(8\,\text{kHz}\) y creyó que bastaba por ser mayor. ¿Dónde está el error?
 
@@ -302,7 +333,16 @@ Un alumno muestreó una senoide de \(6\,\text{kHz}\) a \(8\,\text{kHz}\) y crey�
 
 Hace falta **más del doble**: más de 12 kHz. A 8 kHz las muestras son idénticas a las de una senoide de \(\lvert6-8\rvert = 2\) kHz, y ningún programa puede distinguirlas después. El filtro va **antes** de muestrear.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(f_s > 2f_{\max}\); \(z = e^{sT}\); estabilidad discreta \(\iff \lvert z_k\rvert < 1\).
@@ -320,6 +360,8 @@ unidad: kHz
 tolerancia: 1%
 pista: \(f_s>2f_{max}\).
 solucion: \(2\times4=8\ \text{kHz}\).
+paso: \(2\times4=8\ \text{kHz}\).
+paso: Resultado comprobado: 8.
 ```
 
 ```practica
@@ -330,4 +372,6 @@ unidad:
 tolerancia: 0
 pista: Un retardo de una muestra.
 solucion: \(z^{-1}\Rightarrow k=1\).
+paso: \(z^{-1}\Rightarrow k=1\).
+paso: Resultado comprobado: 1.
 ```

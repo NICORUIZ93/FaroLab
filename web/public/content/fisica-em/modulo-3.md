@@ -1,6 +1,8 @@
 # Módulo 3: Capacitancia y materiales dieléctricos
 
-Un **capacitor** (o condensador) son dos conductores separados por un aislante: guarda carga y energía en el campo eléctrico que hay entre ellos. Está en todas partes: filtra la tensión de una fuente, guarda el flash de una cámara, sostiene la memoria RAM y marca el tiempo en los circuitos RC. En este capítulo aprendes a calcular su capacitancia, a combinarlos y a calcular la energía que guardan, y ves por qué un dieléctrico aumenta la capacitancia. Al final aparece la ley \(i = C\,\frac{dv}{dt}\) que usarás toda la carrera. Cierra con el **Taller 3**: diseñar un capacitor de placas y elegir su dieléctrico.
+Un **capacitor** (o condensador) son dos conductores separados por un aislante: guarda carga y energía en el campo eléctrico que hay entre ellos. Está en todas partes: filtra la tensión de una fuente, guarda el flash de una cámara, sostiene la memoria RAM y marca el tiempo en los circuitos RC.
+
+En este capítulo aprendes a calcular su capacitancia, a combinarlos y a calcular la energía que guardan, y ves por qué un dieléctrico aumenta la capacitancia. Al final aparece la ley \(i = C\,\frac{dv}{dt}\) que usarás toda la carrera. Cierra con el **Taller 3**: diseñar un capacitor de placas y elegir su dieléctrico.
 
 > 📖 **Lee en tu libro:** Serway, capítulo 4 (en el PDF, capítulo 26), secciones 4.1 a 4.7, páginas 89–119 del índice (**PDF 97–127**).
 
@@ -10,7 +12,9 @@ Un **capacitor** (o condensador) son dos conductores separados por un aislante: 
 
 ## Aprende construyendo
 
-### Tema 1: Qué es la capacitancia y cómo se calcula · Intermedio · 40 min
+### Tema 1: Qué es la capacitancia y cómo se calcula · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Serway 4.1 y 4.2 (PDF 97–102). Estudia los **Ejemplos 26.1** (capacitor cilíndrico) y **26.2** (esférico).
 
@@ -32,9 +36,13 @@ C = \frac{Q}{\Delta V} = \frac{Q}{\frac{Q}{\varepsilon_0 A}d} \;\Rightarrow\; \b
 
 Más área → más capacitancia; más separación → menos. Por eso los capacitores grandes enrollan láminas muy finas, muy juntas.
 
+#### Ejemplos
+
 > **Error común:** pensar que un capacitor descargado «no tiene capacitancia». La capacitancia es una propiedad de la forma, como el volumen de una botella vacía.
 
-**Comprueba.** Dos placas de 2 cm × 2 cm separadas 0,1 mm, en aire. ¿Capacitancia?
+#### Comprueba que funciona
+
+Dos placas de 2 cm × 2 cm separadas 0,1 mm, en aire. ¿Capacitancia?
 
 <details>
 <summary>Ver solución</summary>
@@ -43,7 +51,9 @@ Más área → más capacitancia; más separación → menos. Por eso los capaci
 
 </details>
 
-### Tema 2: Capacitores en serie y en paralelo · Intermedio · 40 min
+### Tema 2: Capacitores en serie y en paralelo · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Serway 4.3 (PDF 102–106). Estudia el **Ejemplo 26.3** (capacitancia equivalente).
 
@@ -61,13 +71,17 @@ C_{\text{eq}} = C_1 + C_2 + \cdots
 
 ¡Exactamente al revés que las resistencias! La regla «producto sobre suma» del Taller 0 de Matemáticas Base sirve aquí para capacitores **en serie**.
 
+#### Ejemplos
+
 **Ejemplo.** \(10\ \mu\text{F}\) y \(15\ \mu\text{F}\): en paralelo \(25\ \mu\text{F}\); en serie \(\frac{10\cdot 15}{25} = 6\ \mu\text{F}\) (menor que la más pequeña).
 
 **Procedimiento para circuitos mixtos:** reduce de adentro hacia afuera, como con resistencias, cuidando qué regla toca en cada paso.
 
 > **Error común:** usar las reglas de las resistencias. Para capacitores, **paralelo suma** y **serie usa inversos**.
 
-**Comprueba.** \((10\ \mu\text{F} \parallel 5\ \mu\text{F})\) en serie con \(15\ \mu\text{F}\).
+#### Comprueba que funciona
+
+\((10\ \mu\text{F} \parallel 5\ \mu\text{F})\) en serie con \(15\ \mu\text{F}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -76,7 +90,9 @@ Paralelo: \(15\ \mu\text{F}\). Dos de 15 en serie: \(7{,}5\ \mu\text{F}\).
 
 </details>
 
-### Tema 3: Energía almacenada · Intermedio · 35 min
+### Tema 3: Energía almacenada · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Serway 4.4 (PDF 106–110). Estudia los **Ejemplos 26.4** y **26.5** (energía antes y después de reconectar).
 
@@ -96,9 +112,13 @@ Paralelo: \(15\ \mu\text{F}\). Dos de 15 en serie: \(7{,}5\ \mu\text{F}\).
 
 Consecuencia práctica: la tensión de un capacitor **no puede saltar** de golpe (haría falta corriente infinita). Es lo que viste en el Taller 0 de Cálculo.
 
+#### Ejemplos
+
 > **Error común:** olvidar el \(\frac{1}{2}\). La energía guardada es la **mitad** de \(Q\Delta V\).
 
-**Comprueba.** El flash de una cámara usa \(150\ \mu\text{F}\) a 300 V. ¿Cuánta energía libera?
+#### Comprueba que funciona
+
+El flash de una cámara usa \(150\ \mu\text{F}\) a 300 V. ¿Cuánta energía libera?
 
 <details>
 <summary>Ver solución</summary>
@@ -107,7 +127,9 @@ Consecuencia práctica: la tensión de un capacitor **no puede saltar** de golpe
 
 </details>
 
-### Tema 4: Dieléctricos · Intermedio · 35 min
+### Tema 4: Dieléctricos · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Serway 4.5 a 4.7 (PDF 110–119). Mira la tabla de constantes dieléctricas y rigideces de la sección 4.5.
 
@@ -121,9 +143,13 @@ C = \kappa\,C_0 = \kappa\frac{\varepsilon_0 A}{d}
 
 **Rigidez dieléctrica:** el campo máximo antes de que el aislante se perfore y salte una chispa. Aire: ≈ \(3\times 10^{6}\ \text{V/m}\). Fija la **tensión máxima** del capacitor: \(V_{\max} = E_{\max}\,d\). Por eso un capacitor siempre trae dos valores impresos: capacitancia **y tensión**.
 
+#### Ejemplos
+
 > **Error común:** creer que el dieléctrico solo sirve para aislar. Su función principal es aumentar \(C\) y la tensión que soporta.
 
-**Comprueba.** Un capacitor de 100 pF en aire se llena de Mylar (\(\kappa = 3{,}2\)). ¿Nueva capacitancia?
+#### Comprueba que funciona
+
+Un capacitor de 100 pF en aire se llena de Mylar (\(\kappa = 3{,}2\)). ¿Nueva capacitancia?
 
 <details>
 <summary>Ver solución</summary>
@@ -257,6 +283,8 @@ unidad: µC
 tolerancia: 1%
 pista: \(Q=CV\).
 solucion: \(2\ \mu\text{F}\cdot10\ \text{V}=20\ \mu\text{C}\).
+paso: \(2\ \mu\text{F}\cdot10\ \text{V}=20\ \mu\text{C}\).
+paso: Resultado comprobado: 20.
 ```
 
 ```practica
@@ -267,4 +295,6 @@ unidad:
 tolerancia: 5%
 pista: \(E=\tfrac12 CV^2=\tfrac12(2\times10^{-6})(100)\).
 solucion: \(=1\times10^{-4}\ \text{J}\).
+paso: \(=1\times10^{-4}\ \text{J}\).
+paso: Resultado comprobado: 1.
 ```

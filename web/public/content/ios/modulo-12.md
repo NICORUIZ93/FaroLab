@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Secretos en el llavero (Keychain) · Intermedio · 40 min
+### Tema 1: Secretos en el llavero (Keychain) · Aplicación · 40 min
 
 #### Explicación
 
@@ -250,7 +250,7 @@ El mismo secreto es invisible desde otro servicio. En un iPhone, además, otra *
 
 **Si no ves eso:** si `swift run` dice que no encuentra `Llavero`, revisa que el archivo esté en `Sources/Ruta`. Si el sistema pide permiso para usar el llavero, el programa se quedará esperando: cancela con Ctrl+C y borra el elemento con la aplicación Acceso a Llaveros; un error `-34018` indica que falta un permiso propio de apps firmadas y no ocurre con este programa de terminal.
 
-### Tema 2: Seguridad en tránsito: App Transport Security y fijación de certificados · Avanzado · 45 min
+### Tema 2: Seguridad en tránsito: App Transport Security y fijación de certificados · Integración · 45 min
 
 #### Explicación
 
@@ -470,7 +470,7 @@ El archivo es válido, pero la regla local detecta que desactiva ATS por complet
 
 **Si no ves eso:** si el Ejemplo 2 dice que no se pudo conectar, el servidor no arrancó: ejecuta `curl -sk -m 5 https://127.0.0.1:8443` y revisa que Python 3 esté instalado y que otro servidor anterior no siga ocupando el puerto 8443 (`lsof -nP -iTCP:8443`). Si la huella no coincide aunque usas la correcta, regeneraste `cert.pem` después de calcularla: calcula la huella otra vez.
 
-### Tema 3: Operación: registro con `os.Logger` e informes de MetricKit · Avanzado · 45 min
+### Tema 3: Operación: registro con `os.Logger` e informes de MetricKit · Integración · 45 min
 
 #### Explicación
 
@@ -615,7 +615,7 @@ El mensaje salió por pantalla y desapareció: el registro del sistema no tiene 
 
 **Si no ves eso:** si `log show` no devuelve nada, espera un par de segundos y repite: el sistema escribe el registro con un pequeño retraso. Si ves `log: too many arguments`, estás llamando a un comando interno de `zsh`: usa la ruta completa `/usr/bin/log`.
 
-### Tema 4: Sincronización con reintentos: cola de salida, retroceso e idempotencia · Avanzado · 50 min
+### Tema 4: Sincronización con reintentos: cola de salida, retroceso e idempotencia · Integración · 50 min
 
 #### Explicación
 

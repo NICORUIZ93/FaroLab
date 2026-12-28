@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -56,7 +56,7 @@ El cliente tiene que conocer el puerto de cada servicio. Al final del capítulo 
 
 **Si no ves eso:** si falta un servicio en el directorio, no está corriendo o su `defaultZone` está mal (capítulo 4, tema 6). Si el `PUT` responde 500 con `No instances available`, espera 30 segundos a que pedidos refresque el directorio.
 
-### Tema 2: Spring Cloud Gateway · Intermedio · 25 min
+### Tema 2: Spring Cloud Gateway · Aplicación · 25 min
 
 #### Explicación
 
@@ -136,7 +136,7 @@ El puerto 8080 responde lo mismo que el 8081: el gateway reenvió la petición. 
 
 **Si no ves eso:** si el arranque dice `Port 8080 was already in use`, otro programa usa el 8080 (quizá `reparto-api`, el proyecto de partida del capítulo 0): detenlo. Si falla con `Reason: must not be empty` en `predicates`, la ruta quedó sin su lista `predicates` o con otra sangría.
 
-### Tema 3: Rutas y predicados · Intermedio · 20 min
+### Tema 3: Rutas y predicados · Aplicación · 20 min
 
 #### Explicación
 
@@ -203,7 +203,7 @@ El `GET /conductores` pasa. El `POST /conductores` no cumple `Method=GET`, ningu
 
 **Si no ves eso:** si el `GET` responde 503, el gateway no encuentra `conductores-service` en Eureka: revisa que el servicio esté registrado y espera 30 segundos. Si el `POST` crea al conductor, falta la línea `- Method=GET` o la llamaste directo al 8082.
 
-### Tema 4: Filtros · Intermedio · 25 min
+### Tema 4: Filtros · Aplicación · 25 min
 
 #### Explicación
 
@@ -319,7 +319,7 @@ La respuesta trae `X-Reparto-Gateway: reparto-ms`. En el log la ruta ya aparece 
 
 **Si no ves eso:** si `/api/pedidos/1` responde un 404 que no trae `requestId`, respondió `pedidos-service`: falta `StripPrefix=1` y la petición le llegó con `/api`. Si no sale la línea en el log, a `RegistroDePeticiones` le falta `@Component`.
 
-### Tema 5: Rate limiting con Redis (429) · Avanzado · 25 min
+### Tema 5: Rate limiting con Redis (429) · Integración · 25 min
 
 #### Explicación
 
@@ -543,7 +543,7 @@ request_rate_limiter.{pedidos.127.0.0.1}.timestamp
 
 **Si no ves eso:** si todas responden 200, el filtro `RequestRateLimiter` quedó en otra ruta o con otra sangría. Si el gateway no arranca porque no encuentra el bean `porDireccionIp`, el nombre en `key-resolver: "#{@porDireccionIp}"` no coincide con el del método `@Bean`.
 
-### Tema 6: El patrón BFF (Backend for Frontend) · Avanzado · 25 min
+### Tema 6: El patrón BFF (Backend for Frontend) · Integración · 25 min
 
 #### Explicación
 
@@ -654,7 +654,7 @@ El pedido 1 llega con el nombre del conductor; el 9, que nadie ha asignado, lleg
 
 **Si no ves eso:** si responde 500, mira el log del gateway: lo más común es que el servicio aún no esté en Eureka (espera 30 segundos) o que al `WebClient.Builder` le falte `@LoadBalanced` y no pueda resolver el nombre `pedidos-service`.
 
-### Tema 7: El error más común: la ruta no coincide (404 del gateway) · Básico · 15 min
+### Tema 7: El error más común: la ruta no coincide (404 del gateway) · Integración · 15 min
 
 #### Explicación
 

@@ -1,6 +1,8 @@
 # Módulo 2: Potencial eléctrico
 
-El campo es un vector y a veces es engorroso. El **potencial** es su versión escalar: un solo número en cada punto, medido en voltios. Es la magnitud que mide un voltímetro y la que usas en todos los circuitos. En este capítulo aprendes a calcularlo, a obtener el campo a partir de él, y a usarlo para resolver problemas de energía (cuánto se acelera una partícula) sin vectores. Cierra con el **Taller 2**: el potencial de dos cargas, el campo obtenido derivando el potencial y la velocidad que gana un electrón al acelerarlo con 1000 V.
+El campo es un vector y a veces es engorroso. El **potencial** es su versión escalar: un solo número en cada punto, medido en voltios. Es la magnitud que mide un voltímetro y la que usas en todos los circuitos.
+
+En este capítulo aprendes a calcularlo, a obtener el campo a partir de él, y a usarlo para resolver problemas de energía (cuánto se acelera una partícula) sin vectores. Cierra con el **Taller 2**: el potencial de dos cargas, el campo obtenido derivando el potencial y la velocidad que gana un electrón al acelerarlo con 1000 V.
 
 > 📖 **Lee en tu libro:** Serway, capítulo 3 (en el PDF, capítulo 25), secciones 3.1 a 3.8, páginas 58–88 del índice (**PDF 66–96**).
 
@@ -10,7 +12,9 @@ El campo es un vector y a veces es engorroso. El **potencial** es su versión es
 
 ## Aprende construyendo
 
-### Tema 1: Diferencia de potencial · Intermedio · 40 min
+### Tema 1: Diferencia de potencial · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Serway 3.1 y 3.2 (PDF 66–72). Estudia los **Ejemplos 25.1** (campo entre placas) y **25.2** (protón en campo uniforme).
 
@@ -34,9 +38,13 @@ El signo menos dice que **el potencial baja en la dirección del campo**: las l�
 
 **El electrón-voltio:** la energía que gana una carga \(e\) al atravesar 1 V: \(1\ \text{eV} = 1{,}602\times 10^{-19}\ \text{J}\). Es la unidad natural en electrónica de semiconductores (el «gap» del silicio es 1,1 eV).
 
+#### Ejemplos
+
 > **Error común:** confundir potencial con energía. 12 V no son 12 J: son 12 J **por cada culombio**. Un electrón que atraviesa 12 V gana 12 eV.
 
-**Comprueba.** Dos placas separadas 2 mm están conectadas a 12 V. ¿Cuánto vale el campo entre ellas?
+#### Comprueba que funciona
+
+Dos placas separadas 2 mm están conectadas a 12 V. ¿Cuánto vale el campo entre ellas?
 
 <details>
 <summary>Ver solución</summary>
@@ -45,7 +53,9 @@ El signo menos dice que **el potencial baja en la dirección del campo**: las l�
 
 </details>
 
-### Tema 2: Potencial de cargas puntuales y de distribuciones · Intermedio · 45 min
+### Tema 2: Potencial de cargas puntuales y de distribuciones · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Serway 3.3 y 3.5 (PDF 72–81). Estudia el **Ejemplo 25.3** (potencial debido a dos cargas puntuales).
 
@@ -63,9 +73,13 @@ Ahora **sí** se usa el signo de la carga: cerca de una carga negativa el potenc
 
 **Distribuciones continuas:** como con el campo, se integra \(dV = k_e\frac{dq}{r}\), pero ahora sin componentes. Serway resuelve así el anillo (Ejemplo 25.5) y el disco (Ejemplo 25.6).
 
+#### Ejemplos
+
 > **Error común:** escribir \(V = k_e\frac{q}{r^2}\). El potencial va como \(\frac{1}{r}\); el campo, como \(\frac{1}{r^2}\).
 
-**Comprueba.** ¿Cuánto vale el potencial en el punto medio entre \(+2\ \text{nC}\) y \(-2\ \text{nC}\) separadas 10 cm? ¿Y el campo?
+#### Comprueba que funciona
+
+¿Cuánto vale el potencial en el punto medio entre \(+2\ \text{nC}\) y \(-2\ \text{nC}\) separadas 10 cm? ¿Y el campo?
 
 <details>
 <summary>Ver solución</summary>
@@ -74,7 +88,9 @@ Ahora **sí** se usa el signo de la carga: cerca de una carga negativa el potenc
 
 </details>
 
-### Tema 3: El campo a partir del potencial · Intermedio · 35 min
+### Tema 3: El campo a partir del potencial · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Serway 3.4 (PDF 75–76).
 
@@ -86,9 +102,13 @@ Ahora **sí** se usa el signo de la carga: cerca de una carga negativa el potenc
 
 Son las **derivadas parciales** del capítulo de varias variables de Cálculo. El campo apunta hacia donde el potencial **baja más rápido**.
 
+#### Ejemplos
+
 **Superficies equipotenciales:** los puntos con el mismo potencial forman superficies, y el campo siempre las corta en ángulo recto. Mover una carga sobre una equipotencial no cuesta trabajo.
 
-**Comprueba.** Si \(V(x) = 50 - 200x\) (V, con \(x\) en metros), ¿cuánto vale \(E_x\)?
+#### Comprueba que funciona
+
+Si \(V(x) = 50 - 200x\) (V, con \(x\) en metros), ¿cuánto vale \(E_x\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -97,7 +117,9 @@ Son las **derivadas parciales** del capítulo de varias variables de Cálculo. E
 
 </details>
 
-### Tema 4: Conductores cargados y aplicaciones · Intermedio · 30 min
+### Tema 4: Conductores cargados y aplicaciones · Aplicación · 30 min
+
+#### Explicación
 
 > 📖 Serway 3.6 a 3.8 (PDF 80–86). Estudia el **Ejemplo 25.8** (dos esferas con carga conectadas).
 
@@ -105,9 +127,13 @@ Son las **derivadas parciales** del capítulo de varias variables de Cálculo. E
 
 **Por qué las puntas concentran la carga (Ejemplo 25.8):** dos esferas conectadas por un cable quedan al mismo potencial, \(k_e\frac{q_1}{r_1} = k_e\frac{q_2}{r_2}\). La pequeña tiene menos carga, pero su campo en la superficie, \(\frac{V}{r}\), es **mayor**. Una punta es una esfera de radio diminuto: campo enorme. Por eso funcionan los pararrayos y por eso las placas de circuito evitan esquinas en pistas de alta tensión.
 
+#### Ejemplos
+
 **Aplicaciones (Serway 3.8):** el generador de Van de Graaff, los precipitadores electrostáticos de chimeneas y las fotocopiadoras usan estas ideas.
 
-**Comprueba.** ¿Hay diferencia de potencial entre los dos extremos de un cable ideal de cobre sin corriente?
+#### Comprueba que funciona
+
+¿Hay diferencia de potencial entre los dos extremos de un cable ideal de cobre sin corriente?
 
 <details>
 <summary>Ver solución</summary>
@@ -247,4 +273,6 @@ unidad: V
 tolerancia: 1%
 pista: \(V=kQ/r\) (ojo: \(r\), no \(r^2\)).
 solucion: \(9\times10^9\cdot10^{-6}/1=9000\ \text{V}\).
+paso: \(9\times10^9\cdot10^{-6}/1=9000\ \text{V}\).
+paso: Resultado comprobado: 9000.
 ```

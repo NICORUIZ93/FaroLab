@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -59,7 +59,7 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 **Si no ves eso:** el log dice `Pedido 7 creado para Ana Gómez` → tu `PedidoService` quedó en el ejemplo 1 del tema 6 del capítulo 7; usa la versión con `addKeyValue`. El log sale en JSON → la variable `LOGGING_STRUCTURED_FORMAT_CONSOLE` sigue en esa terminal; abre una nueva.
 
-### Tema 2: Los proxies de Spring · Intermedio · 15 min
+### Tema 2: Los proxies de Spring · Aplicación · 15 min
 
 #### Explicación
 
@@ -199,7 +199,7 @@ Antes de entrar a `PedidoService.crear`, el proxy crea la transacción; cuando e
 
 **Si no ves eso:** no salen las líneas de `MostrarProxies` → le falta `@Component` o quedó fuera de `co.reparto.api`. No salen líneas `DEBUG` → la clave quedó mal escrita; debe ser `org.springframework.orm.jpa.JpaTransactionManager: debug` dentro de `logging.level`.
 
-### Tema 3: @Aspect y @Around · Intermedio · 20 min
+### Tema 3: @Aspect y @Around · Aplicación · 20 min
 
 #### Explicación
 
@@ -569,7 +569,7 @@ Hubo tres peticiones y dos mediciones: `listar` ya no se mide porque no tiene `@
 
 **Si no ves eso:** no sale ninguna línea `tardó` → al aspecto le falta `@Aspect` o `@Component`, o no reiniciaste después de cambiar `build.gradle.kts`. Se sigue midiendo `listar` → el `@Around` aún tiene la expresión `execution(...)`; cámbiala por `@annotation(co.reparto.api.aop.Medido)`.
 
-### Tema 4: Eventos con ApplicationEventPublisher y @EventListener · Intermedio · 20 min
+### Tema 4: Eventos con ApplicationEventPublisher y @EventListener · Aplicación · 20 min
 
 #### Explicación
 
@@ -787,7 +787,7 @@ El lote falló en la base de datos y la transacción se deshizo: Marta Díaz no 
 
 **Si no ves eso:** no sale ningún SMS → a `NotificacionListener` le falta `@Component` o su método no recibe `PedidoCreado`. Sale el SMS dos veces → `PedidoService` todavía llama al `Notificador`; quita esa llamada y deja solo `publishEvent`.
 
-### Tema 5: @TransactionalEventListener · Intermedio · 15 min
+### Tema 5: @TransactionalEventListener · Aplicación · 15 min
 
 #### Explicación
 
@@ -928,7 +928,7 @@ Primero `Committing JPA transaction` y después los dos SMS. El listener esperó
 
 **Si no ves eso:** sigue saliendo el SMS de Marta en el lote que falla → no reiniciaste, o la anotación no es `org.springframework.transaction.event.TransactionalEventListener`. No sale ningún SMS en el lote bueno → `crearVarios` perdió su `@Transactional`; sin transacción, este listener no se ejecuta.
 
-### Tema 6: Tareas programadas con @Scheduled · Básico · 15 min
+### Tema 6: Tareas programadas con @Scheduled · Aplicación · 15 min
 
 #### Explicación
 
@@ -1137,7 +1137,7 @@ Ahora revisa cada 5 segundos, y después del pedido de Luis Peña el número sub
 
 **Si no ves eso:** no sale ninguna línea → falta `@EnableScheduling` en la clase principal o `@Component` en `RevisionPedidos`. La aplicación no arranca por `${reparto.revision-cada}` → `revision-cada` quedó fuera de `reparto:` en `application.yml` o con otro nombre.
 
-### Tema 7: El error más común: la autoinvocación salta el proxy · Intermedio · 15 min
+### Tema 7: El error más común: la autoinvocación salta el proxy · Aplicación · 15 min
 
 #### Explicación
 

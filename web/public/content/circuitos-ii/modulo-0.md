@@ -13,9 +13,11 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los 
 
 **Objetivo:** saber qué cambia al pasar de continua a alterna y comprobar, con 10 preguntas, que tienes las bases para empezar.
 
-**Sigues con:** [Módulo 1: Senoides y fasores](/curso/circuitos-ii/1).
+**Siguiente paso:** [Módulo 1: Senoides y fasores](/curso/circuitos-ii/1).
 
 ### Tema 1: De la corriente continua a la alterna · Fundamentos · 15 min
+
+#### Explicación
 
 En Circuitos I las tensiones eran números fijos: 12 V. La red eléctrica de tu casa cambia de signo 120 veces por segundo, y un capacitor o una bobina responden **atrasados o adelantados** a ese vaivén. Resolverlo con derivadas en cada circuito sería agotador.
 
@@ -29,13 +31,24 @@ El truco de este curso es el **fasor**: un número complejo que guarda el tamañ
 | 5 | Resonancia y filtros | Dejar pasar unas frecuencias y otras no |
 | 6 | Taller integrador | Todo junto en un caso real |
 
+#### Ejemplos
+
 **Qué necesitas:** lápiz y una calculadora que pase de forma rectangular a polar.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «De la corriente continua a la alterna»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Prueba de entrada: 10 preguntas · Fundamentos · 40 min
 
+#### Explicación
+
 Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empieza el módulo 1. Si fallas alguna, el enlace te lleva justo al tema que te falta: repásalo y vuelve.
 
-#### Pregunta 1
+**Pregunta 1**
 ¿Cuántos radianes por segundo son 60 Hz?
 
 <details>
@@ -43,11 +56,11 @@ Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empiez
 
 \(\omega = 2\pi\cdot 60 \approx 377\ \text{rad/s}\).
 
-**Si fallaste:** [Matemáticas Base, módulo 7](/curso/matematicas-base/7).
+**Repaso #1 si fallaste:** [Matemáticas Base, módulo 7](/curso/matematicas-base/7).
 
 </details>
 
-#### Pregunta 2
+**Pregunta 2**
 Escribe \(3 + 4j\) en forma polar.
 
 <details>
@@ -55,11 +68,11 @@ Escribe \(3 + 4j\) en forma polar.
 
 Magnitud \(\sqrt{3^2+4^2} = 5\); ángulo \(\arctan\frac43 = 53{,}13^\circ\). Queda \(5\angle 53{,}13^\circ\).
 
-**Si fallaste:** [Matemáticas Base, módulo 7](/curso/matematicas-base/7).
+**Repaso #2 si fallaste:** [Matemáticas Base, módulo 7](/curso/matematicas-base/7).
 
 </details>
 
-#### Pregunta 3
+**Pregunta 3**
 Escribe \(10\angle{-30^\circ}\) en forma rectangular.
 
 <details>
@@ -67,11 +80,11 @@ Escribe \(10\angle{-30^\circ}\) en forma rectangular.
 
 \(10\cos(-30^\circ) + j\,10\operatorname{sen}(-30^\circ) = 8{,}66 - 5j\).
 
-**Si fallaste:** [Matemáticas Base, módulo 7](/curso/matematicas-base/7).
+**Repaso #3 si fallaste:** [Matemáticas Base, módulo 7](/curso/matematicas-base/7).
 
 </details>
 
-#### Pregunta 4
+**Pregunta 4**
 Calcula \(\frac{1}{j}\).
 
 <details>
@@ -79,11 +92,11 @@ Calcula \(\frac{1}{j}\).
 
 Multiplica arriba y abajo por \(-j\): \(\frac{-j}{-j^2} = \frac{-j}{1} = -j\). La usarás en cada capacitor.
 
-**Si fallaste:** [Matemáticas Base, módulo 5](/curso/matematicas-base/5).
+**Repaso #4 si fallaste:** [Matemáticas Base, módulo 5](/curso/matematicas-base/5).
 
 </details>
 
-#### Pregunta 5
+**Pregunta 5**
 Calcula \(\frac{10\angle 60^\circ}{5\angle 20^\circ}\).
 
 <details>
@@ -91,11 +104,11 @@ Calcula \(\frac{10\angle 60^\circ}{5\angle 20^\circ}\).
 
 Se dividen magnitudes y se restan ángulos: \(2\angle 40^\circ\).
 
-**Si fallaste:** [Matemáticas Base, módulo 7](/curso/matematicas-base/7).
+**Repaso #5 si fallaste:** [Matemáticas Base, módulo 7](/curso/matematicas-base/7).
 
 </details>
 
-#### Pregunta 6
+**Pregunta 6**
 Una fuente de 12 V alimenta 4 Ω en serie con 8 Ω. ¿Qué tensión hay en los 8 Ω?
 
 <details>
@@ -103,11 +116,11 @@ Una fuente de 12 V alimenta 4 Ω en serie con 8 Ω. ¿Qué tensión hay en los 8
 
 Divisor: \(12\cdot\frac{8}{12} = 8\ \text{V}\).
 
-**Si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
+**Repaso #6 si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
 
 </details>
 
-#### Pregunta 7
+**Pregunta 7**
 ¿Cuánto valen 6 Ω en paralelo con 3 Ω?
 
 <details>
@@ -115,11 +128,11 @@ Divisor: \(12\cdot\frac{8}{12} = 8\ \text{V}\).
 
 \(\frac{6\cdot3}{6+3} = 2\ \Omega\).
 
-**Si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
+**Repaso #7 si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
 
 </details>
 
-#### Pregunta 8
+**Pregunta 8**
 ¿Qué dice la ley de corrientes de Kirchhoff en un nodo?
 
 <details>
@@ -127,11 +140,11 @@ Divisor: \(12\cdot\frac{8}{12} = 8\ \text{V}\).
 
 La suma de las corrientes que entran es igual a la suma de las que salen: la carga no se acumula en el nodo.
 
-**Si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
+**Repaso #8 si fallaste:** [Circuitos I, módulo 1](/curso/circuitos-i/1).
 
 </details>
 
-#### Pregunta 9
+**Pregunta 9**
 En un capacitor, ¿qué relación hay entre corriente y tensión?
 
 <details>
@@ -139,11 +152,11 @@ En un capacitor, ¿qué relación hay entre corriente y tensión?
 
 \(i = C\frac{dv}{dt}\): hay corriente solo mientras la tensión cambia. En una bobina es al revés, \(v = L\frac{di}{dt}\).
 
-**Si fallaste:** [Circuitos I, módulo 4](/curso/circuitos-i/4).
+**Repaso #9 si fallaste:** [Circuitos I, módulo 4](/curso/circuitos-i/4).
 
 </details>
 
-#### Pregunta 10
+**Pregunta 10**
 ¿Cuál es la derivada de \(5\cos(377t)\)?
 
 <details>
@@ -151,7 +164,15 @@ En un capacitor, ¿qué relación hay entre corriente y tensión?
 
 \(-5\cdot 377\operatorname{sen}(377t) = -1885\operatorname{sen}(377t)\). La derivada de una senoide es otra senoide de la misma frecuencia: por eso funcionan los fasores.
 
-**Si fallaste:** [Cálculo, módulo 1](/curso/calculo/1).
+**Repaso #10 si fallaste:** [Cálculo, módulo 1](/curso/calculo/1).
+
+#### Ejemplos
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Prueba de entrada: 10 preguntas»:** revisa signos, unidades y cada paso algebraico.

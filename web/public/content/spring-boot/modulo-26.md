@@ -14,7 +14,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Un proyecto nuevo y por qué `check` solo no basta · Básico · 20 min
+### Tema 1: Un proyecto nuevo y por qué `check` solo no basta · Fundamentos · 20 min
 
 #### Explicación
 
@@ -82,7 +82,7 @@ check con la clase desordenada: listo, sin quejas
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Aparece una advertencia sobre `Sharing is only supported for boot loader classes` → es un aviso de la JVM del entorno, no un error de tu proyecto.
 
-### Tema 2: Spotless: un solo formato, aplicado por una máquina · Intermedio · 25 min
+### Tema 2: Spotless: un solo formato, aplicado por una máquina · Aplicación · 25 min
 
 #### Explicación
 
@@ -229,7 +229,7 @@ Es un fallo real de este entorno: las versiones viejas de Google Java Format no 
 
 **Si no ves eso:** `Plugin ... was not found` → revisa que `mavenCentral()` y el portal de plugins estén accesibles (proxy corporativo). Otra versión del JDK distinta de 25 → usa la que corresponde a tu toolchain.
 
-### Tema 3: Checkstyle: reglas de estilo y complejidad sin tolerar avisos · Intermedio · 30 min
+### Tema 3: Checkstyle: reglas de estilo y complejidad sin tolerar avisos · Aplicación · 30 min
 
 #### Explicación
 
@@ -433,7 +433,7 @@ Un método con cuatro `if` independientes tiene complejidad 5 (cuatro decisiones
 
 **Si no ves eso:** `Checkstyle configuration file not found` → la ruta debe ser exactamente `config/checkstyle/checkstyle.xml` en la raíz del proyecto. Falla por la DTD sin red → la DTD se descarga de `checkstyle.org`; en una red cerrada se usa la versión local de tu configuración.
 
-### Tema 4: SonarQube/SonarCloud y el flujo en GitHub Actions · Avanzado · 30 min
+### Tema 4: SonarQube/SonarCloud y el flujo en GitHub Actions · Integración · 30 min
 
 #### Explicación
 
@@ -600,7 +600,7 @@ La sintaxis del archivo es válida y tiene los cinco pasos, pero el flujo en sí
 
 **Si no ves eso:** `Plugin [id: 'org.sonarqube'] was not found` → revisa la versión del plugin en el portal de Gradle. `sonar.organization` pedido aunque uses SonarQube propio → con tu servidor, `sonar.host.url` apunta a él y la organización no se usa.
 
-### Tema 5: El flujo diario: de la máquina al repositorio · Avanzado · 25 min
+### Tema 5: El flujo diario: de la máquina al repositorio · Integración · 25 min
 
 #### Explicación
 

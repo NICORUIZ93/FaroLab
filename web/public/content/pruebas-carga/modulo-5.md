@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Una base de datos de verdad · Intermedio · 35 min
+### Tema 1: Una base de datos de verdad · Aplicación · 35 min
 
 #### Explicación
 
@@ -272,7 +272,7 @@ El `curl` responde `50 pedidos, total 281800` y la prueba marca el umbral de tie
 
 **Si no ves eso:** `port is already allocated` significa que otra aplicación ocupa el 8080. Si la base no arranca, mira el motivo con `docker compose logs db`. Para empezar de cero: `docker compose down -v`.
 
-### Tema 2: Encontrar la consulta culpable · Intermedio · 25 min
+### Tema 2: Encontrar la consulta culpable · Aplicación · 25 min
 
 #### Explicación
 
@@ -323,7 +323,7 @@ La consulta de `pedidos` sale la primera y el plan contiene `Seq Scan`.
 
 **Si no ves eso:** si la tabla de estadísticas sale vacía, repite la prueba de carga antes de consultarla. `relation "pg_stat_statements" does not exist` indica que falta la línea `CREATE EXTENSION`: corrígela y usa `docker compose down -v`.
 
-### Tema 3: Poner el índice · Avanzado · 20 min
+### Tema 3: Poner el índice · Integración · 20 min
 
 #### Explicación
 
@@ -362,7 +362,7 @@ El plan dice `Index Scan` y el umbral queda en verde.
 
 **Si no ves eso:** si aún aparece `Seq Scan`, el índice no se creó sobre `cliente_id`. Compruébalo con `\d pedidos` dentro de `psql`.
 
-### Tema 4: Consultas en bucle (N+1) · Avanzado · 25 min
+### Tema 4: Consultas en bucle (N+1) · Integración · 25 min
 
 #### Explicación
 
@@ -404,7 +404,7 @@ La versión lenta ejecutó 100 consultas de nombres por cada lista. Con un solo 
 
 **Si no ves eso:** ejecuta el `reset` justo antes de la prueba, para no sumar pruebas anteriores.
 
-### Tema 5: El pool de conexiones · Avanzado · 25 min
+### Tema 5: El pool de conexiones · Integración · 25 min
 
 #### Explicación
 

@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: Identidad: usuarios, ServiceAccounts y tokens · Intermedio · 40 min
+### Tema 1: Identidad: usuarios, ServiceAccounts y tokens · Aplicación · 40 min
 
 #### Explicación
 
@@ -96,7 +96,7 @@ La API **autenticó** al Pod (sabe que es `system:serviceaccount:tienda:default`
 
 ---
 
-### Tema 2: Role y RoleBinding: permisos mínimos en un namespace · Intermedio · 45 min
+### Tema 2: Role y RoleBinding: permisos mínimos en un namespace · Aplicación · 45 min
 
 #### Explicación
 

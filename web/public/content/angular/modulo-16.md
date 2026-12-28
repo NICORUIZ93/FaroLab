@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de los archivos que necesita: cópialo en 
 
 ## Aprende construyendo
 
-### Tema 1: provideHttpClient y withFetch() · Básico · 10 min
+### Tema 1: provideHttpClient y withFetch() · Fundamentos · 10 min
 
 #### Explicación
 
@@ -137,7 +137,7 @@ export const appConfig: ApplicationConfig = {
 
 **Si no ves eso:** la página queda en blanco → abre la consola (F12): si habla de un proveedor de `HttpClient`, tu proyecto es anterior a Angular 22 y necesita `provideHttpClient()` como en el ejemplo 2. La terminal marca que no encuentra `HttpClient` → se importa de `@angular/common/http`.
 
-### Tema 2: GET con HttpClient y toSignal · Básico · 20 min
+### Tema 2: GET con HttpClient y toSignal · Fundamentos · 20 min
 
 #### Explicación
 
@@ -326,7 +326,7 @@ Así se ve los dos primeros segundos: `productos()` vale `[]`, el `initialValue`
 
 **Si no ves eso:** `node` dice que no encuentra `api/servidor.mjs` → la carpeta `api` quedó dentro de `src`, o la terminal está en otra carpeta: debe estar al lado de `src`. La lista sale vacía y la terminal del servidor no muestra nada → el servidor está apagado: enciéndelo y recarga.
 
-### Tema 3: POST, PUT y DELETE · Intermedio · 20 min
+### Tema 3: POST, PUT y DELETE · Aplicación · 20 min
 
 #### Explicación
 
@@ -506,7 +506,7 @@ DELETE responde 204, sin cuerpo: por eso el mensaje se escribe a mano y no sale 
 
 **Si no ves eso:** el Roscón sale con un número mayor que 4 → ya habías creado Roscones: reinicia el servidor para volver a los tres productos. «Borrar» no muestra nada y el servidor responde 404 al DELETE → la Mantecada ya estaba borrada: reinicia el servidor.
 
-### Tema 4: httpResource() · Básico · 15 min
+### Tema 4: httpResource() · Aplicación · 15 min
 
 #### Explicación
 
@@ -641,7 +641,7 @@ Así se ve con el servidor apagado. Enciéndelo (`node api/servidor.mjs`) y toca
 
 **Si no ves eso:** la terminal de `npm start` marca un error en `value()` → la línea que lo usa debe quedar dentro de `@if (productos.hasValue())`. Nunca aparece «Cargando…» → la dirección no tiene `?espera=1500` y la respuesta llega demasiado rápido para verlo.
 
-### Tema 5: httpResource que depende de un signal · Básico · 15 min
+### Tema 5: httpResource que depende de un signal · Aplicación · 15 min
 
 #### Explicación
 
@@ -728,7 +728,7 @@ Así se ve después de tocar Siguiente tres veces. El servidor respondió `GET /
 
 **Si no ves eso:** el título no cambia al tocar → la dirección no lee el signal: debe ser `` () => `${API}/${this.id()}` ``, con los paréntesis de `id()`. Ves «Ese producto no existe» antes de tiempo → en el tema 3 borraste la Mantecada (id 3) o creaste productos: reinicia el servidor.
 
-### Tema 6: Manejo de errores: HttpErrorResponse · Intermedio · 15 min
+### Tema 6: Manejo de errores: HttpErrorResponse · Aplicación · 15 min
 
 #### Explicación
 
@@ -883,7 +883,7 @@ export class App {
 
 **Si no ves eso:** no aparece «El horno se apagó» → el servidor de práctica está apagado: enciéndelo con `node api/servidor.mjs`. La terminal de `npm start` marca un error en `e.status` → falta `HttpErrorResponse` en el `import` de `@angular/common/http`.
 
-### Tema 7: Cliente generado desde OpenAPI · Intermedio · 20 min
+### Tema 7: Cliente generado desde OpenAPI · Aplicación · 20 min
 
 #### Explicación
 
@@ -1064,7 +1064,7 @@ El error aparece antes de publicar, en la línea exacta que hay que cambiar. Con
 
 **Si no ves eso:** la lista sale vacía y la consola dice `ERR_CONNECTION_REFUSED` → el servidor de práctica está apagado; enciéndelo con `node api/servidor.mjs`. `ng-openapi-gen` dice que no encuentra el archivo → ejecútalo en la carpeta del proyecto, la que tiene `api/` y `package.json`.
 
-### Tema 8: El error más común: una dirección mal escrita · Básico · 10 min
+### Tema 8: El error más común: una dirección mal escrita · Aplicación · 10 min
 
 #### Explicación
 

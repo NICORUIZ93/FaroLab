@@ -14,7 +14,9 @@
 
 ## Aprende construyendo
 
-### Tema 1: Estrategia para un problema de varios pasos · Avanzado · 40 min
+### Tema 1: Estrategia para un problema de varios pasos · Integración · 40 min
+
+#### Explicación
 
 **Para qué sirve.** En un examen no te dicen «usa la ley de cosenos». Te dan una situación y tú decides. La diferencia entre quien aprueba y quien no suele ser el **método de ataque**, no saber más fórmulas.
 
@@ -22,21 +24,33 @@
 
 **Ejemplo encadenado.** Un triángulo tiene lados \(a=5\) y \(b=7\) con ángulo \(C=60°\) entre ellos. ¿Cuánto mide el tercer lado?
 
+#### Ejemplos
+
 Dato + incógnita ⇒ dos lados y el ángulo entre ellos ⇒ **ley de cosenos**: \(c^2 = a^2+b^2-2ab\cos C = 25+49-2(5)(7)\cos 60° = 74-35 = 39\), así que \(c=\sqrt{39}\approx 6{,}24\). Verificación de magnitud: entre 7 y 2 (la diferencia y la suma), ✓.
 
-**Comprueba.** Si el ángulo fuera \(90°\), ¿qué fórmula queda y cuánto da \(c\)? (Pista: \(\cos 90°=0\).)
+#### Comprueba que funciona
 
-### Tema 2: Números complejos y fasores: rectangular ↔ polar · Avanzado · 45 min
+Si el ángulo fuera \(90°\), ¿qué fórmula queda y cuánto da \(c\)? (Pista: \(\cos 90°=0\).)
+
+### Tema 2: Números complejos y fasores: rectangular ↔ polar · Integración · 45 min
+
+#### Explicación
 
 **Para qué sirve.** En circuitos de alterna, cada tensión o corriente es un **fasor**: un número complejo. Sumar se hace fácil en forma rectangular \((a+bj)\); multiplicar y dividir, en forma polar \((r\angle\theta)\). Saber cambiar de una a otra es la destreza central.
 
 **De rectangular a polar:** \(r=\sqrt{a^2+b^2}\), \(\theta=\arctan(b/a)\). Ejemplo: \(3+4j\) tiene \(r=\sqrt{9+16}=5\) y \(\theta=53{,}13°\), es decir \(5\angle53{,}13°\).
 
+#### Ejemplos
+
 **Suma de fasores (en rectangular).** \(10\angle0° + 10\angle90° = (10+0j)+(0+10j)=10+10j\). Pasado a polar: \(r=\sqrt{200}\approx14{,}14\), \(\theta=45°\). Dos senoides de \(10\) desfasadas \(90°\) se suman en una de \(14{,}14\), no de \(20\): ese es el error clásico que este módulo te enseña a no cometer.
 
-**Comprueba.** Convierte \(-1+2j\) a forma polar (ojo con el cuadrante).
+#### Comprueba que funciona
+
+Convierte \(-1+2j\) a forma polar (ojo con el cuadrante).
 
 ### Tema 3: Exponenciales, logaritmos y cónicas en un mismo problema · Experto · 50 min
+
+#### Explicación
 
 **Para qué sirve.** Un decibelio es un logaritmo; una descarga de capacitor es una exponencial; la antena que enfoca la señal es una parábola. Un problema real los mezcla.
 
@@ -44,11 +58,17 @@ Dato + incógnita ⇒ dos lados y el ángulo entre ellos ⇒ **ley de cosenos**:
 
 **Exponencial (descarga).** Un capacitor descarga según \(v(t)=100\,e^{-t/\tau}\) con \(\tau=2\ \text{s}\). En \(t=4\ \text{s}\): \(v=100\,e^{-2}\approx13{,}53\ \text{V}\) (quedó ~13,5 %, coherente con «tras \(2\tau\) queda poco»).
 
+#### Ejemplos
+
 **Cónica (parábola).** La antena \(y=x^2\) tiene su foco en el eje a altura \(1/4\) (de \(x^2=4py\) con \(4p=1\)): ahí va el receptor.
 
-**Comprueba.** ¿Cuántos dB son una ganancia de \(1000\)? ¿Y una atenuación a la mitad (ganancia \(0{,}5\))?
+#### Comprueba que funciona
 
-### Tema 4: Conteo: permutaciones y combinaciones · Avanzado · 45 min
+¿Cuántos dB son una ganancia de \(1000\)? ¿Y una atenuación a la mitad (ganancia \(0{,}5\))?
+
+### Tema 4: Conteo: permutaciones y combinaciones · Experto · 45 min
+
+#### Explicación
 
 **Para qué sirve:** para contar casos sin listarlos: cuántos códigos admite un bus de 8 bits o de cuántas formas elegir un equipo. Es la base de la probabilidad.
 
@@ -62,6 +82,8 @@ Dato + incógnita ⇒ dos lados y el ángulo entre ellos ⇒ **ley de cosenos**:
 
 **Por qué se divide entre \(k!\).** Cada grupo de \(k\) elementos aparece \(k!\) veces entre las permutaciones, una por cada orden posible. Dividir entre \(k!\) lo cuenta una sola vez.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Hay 10 sensores.
 
 1. Elegir 3 y asignarlos a las posiciones A, B y C: el orden importa, \(P(10,3) = 10\cdot 9\cdot 8 = 720\).
@@ -71,7 +93,9 @@ Dato + incógnita ⇒ dos lados y el ángulo entre ellos ⇒ **ley de cosenos**:
 
 > **Error común:** usar \(C(n,k)\) para una clave. En una clave 12 y 21 son diferentes.
 
-**Comprueba.** ¿Cuántas claves de 4 dígitos sin repetir hay? ¿Cuántos grupos de 2 se forman con 6 personas?
+#### Comprueba que funciona
+
+¿Cuántas claves de 4 dígitos sin repetir hay? ¿Cuántos grupos de 2 se forman con 6 personas?
 
 <details>
 <summary>Ver solución</summary>
@@ -91,6 +115,8 @@ respuesta: 6.24
 tolerancia: 2%
 pista: Ley de cosenos: \(c^2=a^2+b^2-2ab\cos C\), con \(\cos 60°=0{,}5\).
 solucion: \(c^2=25+49-35=39\Rightarrow c=\sqrt{39}=6{,}24\).
+paso: \(c^2=25+49-35=39\Rightarrow c=\sqrt{39}=6{,}24\).
+paso: Resultado comprobado: 6.24.
 ```
 
 ```practica
@@ -101,6 +127,8 @@ unidad:
 tolerancia: 2%
 pista: Suma en rectangular \((10+0j)+(0+10j)\) y luego \(\sqrt{a^2+b^2}\).
 solucion: \(10+10j\Rightarrow\sqrt{200}=14{,}14\) (no 20).
+paso: \(10+10j\Rightarrow\sqrt{200}=14{,}14\) (no 20).
+paso: Resultado comprobado: 14.14.
 ```
 
 ```practica
@@ -110,6 +138,8 @@ respuesta: 40
 unidad: dB
 pista: \(\log_{10}(100)=2\).
 solucion: \(20\cdot2=40\ \text{dB}\).
+paso: \(20\cdot2=40\ \text{dB}\).
+paso: Resultado comprobado: 40.
 ```
 
 ```practica
@@ -120,6 +150,8 @@ unidad: V
 tolerancia: 3%
 pista: \(t=4,\ \tau=2\Rightarrow e^{-2}\).
 solucion: \(100\,e^{-2}=13{,}53\ \text{V}\).
+paso: \(100\,e^{-2}=13{,}53\ \text{V}\).
+paso: Resultado comprobado: 13.53.
 ```
 
 ```practica
@@ -128,6 +160,8 @@ pregunta: ¿Para qué valor de \(x\) se cumple \(2^x = 32\)?
 respuesta: 5
 pista: \(32=2^5\), o toma \(\log_2\).
 solucion: \(x=\log_2 32 = 5\).
+paso: \(x=\log_2 32 = 5\).
+paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -137,6 +171,8 @@ respuesta: 5
 tolerancia: 1%
 pista: \(\sqrt{a^2+b^2}\).
 solucion: \(\sqrt{9+16}=5\) (ángulo \(53{,}13°\)).
+paso: \(\sqrt{9+16}=5\) (ángulo \(53{,}13°\)).
+paso: Resultado comprobado: 5.
 ```
 
 ## Taller 10: Un problema de admisión, de principio a fin
@@ -188,7 +224,7 @@ De \(x^2=4py\) con \(4p=1\): \(p=1/4\). El foco está en \((0,\ 0{,}25)\) m.
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 3 · Experto)
+**Ejercicio 1 (Nivel 3 · Experto)**
 
 Resuelve \(x^2+2x+5=0\) y exprésalo en forma rectangular.
 
@@ -199,7 +235,7 @@ Discriminante \(4-20=-16<0\): raíces complejas. \(x=\dfrac{-2\pm\sqrt{-16}}{2}=
 
 </details>
 
-#### Ejercicio 2 (Nivel 3 · Experto)
+**Ejercicio 2 (Nivel 3 · Experto)**
 
 Un triángulo tiene \(a=8\), \(c=6\) y ángulo \(B=90°\). Halla \(b\) y el ángulo \(A\).
 
@@ -210,7 +246,7 @@ Con \(B=90°\), la ley de cosenos es Pitágoras: \(b=\sqrt{8^2+6^2}=10\). \(\tan
 
 </details>
 
-#### Ejercicio 3 (Nivel 3 · Experto)
+**Ejercicio 3 (Nivel 3 · Experto)**
 
 Una señal pasa por una ganancia de \(1000\) y luego una atenuación a la mitad. ¿Ganancia total en dB?
 

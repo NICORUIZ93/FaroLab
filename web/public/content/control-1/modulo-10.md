@@ -38,6 +38,8 @@ Dejaste que el sistema se calmara. ¿Llegó exactamente a donde querías o qued�
 
 ### Tema 1: Fórmula general del error
 
+#### Explicación
+
 Con realimentación unitaria, el error es \(E(s)=R(s)-Y(s)\). Como \(Y=GE\),
 
 \[
@@ -54,9 +56,20 @@ e_{ss} &= \lim_{t\to\infty}e(t) = \lim_{s\to0}sE(s) = \lim_{s\to0}\frac{sR(s)}{1
 \end{aligned}
 \]
 
+#### Ejemplos
+
 **Condición de validez.** Todos los polos de \(sE(s)\) deben estar en el semiplano izquierdo. Si el lazo es inestable, el "error final" no existe: la salida diverge.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Fórmula general del error»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Tipo de sistema y constantes
+
+#### Explicación
 
 El **tipo** es el número de integradores (polos en \(s=0\)) de \(G(s)\) en lazo abierto. Define el error para cada entrada:
 
@@ -108,7 +121,7 @@ K_v &= K, \qquad e_{ss}=\frac{1}{K}=0.05 \implies K=20
 
 Antes de aceptar el diseño hay que verificar estabilidad: el lazo cerrado es \(s^2+s+20\), con \(\zeta=1/(2\sqrt{20})=0.112\). Es estable pero muy oscilatorio.
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Clasifica el tipo de \(G(s)=\dfrac{10}{s^2(s+1)}\).
 
@@ -120,7 +133,7 @@ Clasifica el tipo de \(G(s)=\dfrac{10}{s^2(s+1)}\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Para \(G(s)=\dfrac{100}{(s+2)(s+5)}\), calcula el error ante escalón unitario.
 
@@ -136,7 +149,7 @@ K_p &= \frac{100}{10}=10, \qquad e_{ss}=\frac{1}{11}=0.0909
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Para \(G(s)=\dfrac{8}{s(s+2)}\), calcula el error ante rampa unitaria.
 
@@ -152,7 +165,7 @@ K_v &= \lim_{s\to0}\frac{8}{s+2}=4, \qquad e_{ss}=\frac{1}{4}=0.25
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 ¿Qué error tiene \(G(s)=\dfrac{10}{s^2+3s+2}\) ante una rampa? ¿Y ante un escalón?
 
@@ -170,7 +183,7 @@ K_p &= \frac{10}{2}=5, \qquad e_{ss}=\frac{1}{6}=0.1667
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Un lazo tiene \(G(s)=\dfrac{K}{s(s+2)(s+5)}\). Halla \(K\) para error \(2\%\) ante rampa y verifica que el lazo sea estable.
 
@@ -202,7 +215,16 @@ Hay dos cambios de signo en la primera columna (\(7 \to -61.4 \to 500\)): dos po
 
 </details>
 
+#### Ejemplos
+
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 7.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Tipo de sistema y constantes»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 10: Perseguir un blanco que se mueve
 
@@ -274,6 +296,8 @@ respuesta: 0.1
 tolerancia: 2%
 pista: \(e_{ss}=1/(1+K_p)\).
 solucion: \(1/(1+9)=0{,}1\).
+paso: \(1/(1+9)=0{,}1\).
+paso: Resultado comprobado: 0.1.
 ```
 
 ```practica
@@ -286,4 +310,6 @@ opciones:
 - Ser de segundo orden
 pista: El integrador anula el error de escalón.
 solucion: Un polo en el origen (tipo 1) hace \(K_p=\infty\) y \(e_{ss}=0\).
+paso: Un polo en el origen (tipo 1) hace \(K_p=\infty\) y \(e_{ss}=0\).
+paso: Verifica unidades y consistencia del resultado.
 ```

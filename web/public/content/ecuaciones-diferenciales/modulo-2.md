@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Reglas necesarias para separar e integrar · Básico · 15 min
+### Tema 1: Reglas necesarias para separar e integrar · Fundamentos · 15 min
 
 #### Explicación
 Estas son todas las reglas que usa el capítulo. Si fallas alguna práctica de este tema, repasa la [integración directa](/curso/ecuaciones-diferenciales/1) antes de seguir.
@@ -78,7 +78,7 @@ paso: Con calculadora: \(e^{5} \approx 148{,}41\).
 
 Las integrales de \(1/y\), \(y^n\) y \(e^{ky}\) deben coincidir con la tabla. Conserva el valor absoluto en \(\ln|y|\) hasta conocer el signo de la solución.
 
-### Tema 2: Reconocer y separar variables · Básico · 30 min
+### Tema 2: Reconocer y separar variables · Fundamentos · 30 min
 
 #### Explicación
 ```video
@@ -137,7 +137,7 @@ campo-xy
 
 En cada ecuación, identifica un factor que dependa solo de \(x\) y otro solo de \(y\). Después de separar, verifica que las variables queden en lados distintos antes de integrar.
 
-### Tema 3: Construir la solución general paso a paso · Intermedio · 45 min
+### Tema 3: Construir la solución general paso a paso · Aplicación · 45 min
 
 #### Explicación
 Cada nivel agrega **una sola** cosa nueva (marcada con «Lo nuevo»). Los pasos que se repiten se escriben completos.
@@ -237,7 +237,7 @@ paso: **Cuidado:** \(\ln(e^{x} + C)\) **no** se puede separar en \(\ln e^{x} + \
 
 Al terminar cada nivel, deriva la solución obtenida y sustituye \(y\) y \(y'\) en la ecuación original. Anota por separado cualquier solución que se haya excluido al dividir.
 
-### Tema 4: Aplicar condiciones iniciales · Intermedio · 45 min
+### Tema 4: Aplicar condiciones iniciales · Aplicación · 45 min
 
 #### Explicación
 Escribe funciones así: `2e^(3x)`, `sqrt(x^3 + 4)`, `ln(e^x + 1)`, `tan(sin(x))`. Si te rindes, la solución aparece paso por paso.
@@ -415,7 +415,7 @@ paso: Multiplicar por \(-1\): \(y = -\ln\left(\dfrac{3}{2} - \dfrac{1}{2}e^{2x}\
 
 Sustituye el punto inicial en la solución particular y comprueba la ecuación diferencial. Revisa también que raíces y logaritmos estén definidos en el intervalo de la solución.
 
-### Tema 5: Revisar soluciones perdidas y reconocer el método · Intermedio · 10 min
+### Tema 5: Revisar soluciones perdidas y reconocer el método · Aplicación · 10 min
 
 #### Explicación
 
@@ -476,7 +476,7 @@ paso: Es una ecuación **lineal** de primer orden; se resuelve en el capítulo 5
 
 Para clasificar una ecuación, separa primero los factores que dependen de \(x\) y de \(y\). Si hay una división por una expresión con \(y\), sustituye aparte sus ceros en la ecuación original.
 
-### Tema 6: Practicar con ejercicios de Zill · Intermedio · 60 min
+### Tema 6: Practicar con ejercicios de Zill · Aplicación · 60 min
 
 #### Explicación
 Resuelve en tu cuaderno y compara con las respuestas de los impares, que empiezan en [PDF 403](libro:zill-edo#403) (Ejercicios 2.2).

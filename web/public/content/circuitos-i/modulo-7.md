@@ -14,7 +14,9 @@
 
 ## Aprende construyendo
 
-### Tema 1: La ecuación característica y los tres casos · Intermedio · 45 min
+### Tema 1: La ecuación característica y los tres casos · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku, secciones 8.2 (RLC serie sin fuente) y 8.3 (RLC paralelo sin fuente).
 
@@ -44,7 +46,9 @@ El signo de \(\alpha^2 - \omega_0^2\) decide **los tres casos**:
 
 > **Error común:** usar \(\alpha = R/2L\) para un circuito paralelo. En serie amortigua la \(R\) grande; en paralelo amortigua la \(R\) **pequeña** (por eso \(\alpha = 1/2RC\)).
 
-#### Ejemplo resuelto
+#### Ejemplos
+
+**Ejemplo resuelto**
 
 RLC serie con \(L = 1\ \text{H}\), \(C = 0{,}25\ \text{F}\): \(\omega_0 = 1/\sqrt{(1)(0{,}25)} = 2\ \text{rad/s}\).
 
@@ -60,6 +64,8 @@ unidad: rad/s
 tolerancia: 1%
 pista: \(\omega_0 = 1/\sqrt{LC}\).
 solucion: \(\omega_0 = 1/\sqrt{(1)(0{,}25)} = 1/\sqrt{0{,}25} = 1/0{,}5 = 2\ \text{rad/s}\).
+paso: \(\omega_0 = 1/\sqrt{(1)(0{,}25)} = 1/\sqrt{0{,}25} = 1/0{,}5 = 2\ \text{rad/s}\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -70,6 +76,8 @@ unidad: Np/s
 tolerancia: 1%
 pista: Serie: \(\alpha = R/2L\).
 solucion: \(\alpha = 2/(2\cdot 1) = 1\ \text{Np/s}\).
+paso: \(\alpha = 2/(2\cdot 1) = 1\ \text{Np/s}\).
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -80,9 +88,20 @@ unidad:
 tolerancia: 0
 pista: Compara \(\alpha\) con \(\omega_0\): si \(\alpha < \omega_0\) oscila.
 solucion: \(\alpha = 1 < \omega_0 = 2\) → subamortiguado (opción 3): raíces complejas, la respuesta oscila mientras decae.
+paso: \(\alpha = 1 < \omega_0 = 2\) → subamortiguado (opción 3): raíces complejas, la respuesta oscila mientras decae.
+paso: Resultado comprobado: 3.
 ```
 
-### Tema 2: La respuesta natural subamortiguada · Intermedio · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La ecuación característica y los tres casos»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: La respuesta natural subamortiguada · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku, sección 8.2 (caso subamortiguado).
 
@@ -102,7 +121,9 @@ La envolvente \(e^{-\alpha t}\) marca qué tan rápido se apaga la oscilación; 
 
 ![Los tres casos de amortiguamiento de un RLC: sobreamortiguado (sin oscilar), crítico (el más rápido sin oscilar) y subamortiguado (oscila mientras decae)](/content/figures/circuitos/c13-rlc-casos.svg)
 
-#### Ejemplo resuelto
+#### Ejemplos
+
+**Ejemplo resuelto**
 
 Para el RLC serie con \(R = 2\), \(L = 1\), \(C = 0{,}25\): \(\alpha = 1\), \(\omega_0 = 2\), entonces
 
@@ -120,6 +141,8 @@ unidad: rad/s
 tolerancia: 2%
 pista: \(\omega_d = \sqrt{\omega_0^2 - \alpha^2}\).
 solucion: \(\omega_d = \sqrt{4 - 1} = \sqrt{3} = 1{,}732\ \text{rad/s}\).
+paso: \(\omega_d = \sqrt{4 - 1} = \sqrt{3} = 1{,}732\ \text{rad/s}\).
+paso: Resultado comprobado: 1.732.
 ```
 
 ```practica
@@ -130,9 +153,20 @@ unidad: Ω
 tolerancia: 1%
 pista: Crítico significa \(\alpha = \omega_0\), o sea \(R/2L = 1/\sqrt{LC}\).
 solucion: \(R = 2\sqrt{L/C} = 2\sqrt{1/0{,}25} = 2\sqrt{4} = 2\cdot 2 = 4\ \Omega\).
+paso: \(R = 2\sqrt{L/C} = 2\sqrt{1/0{,}25} = 2\sqrt{4} = 2\cdot 2 = 4\ \Omega\).
+paso: Resultado comprobado: 4.
 ```
 
-### Tema 3: La respuesta al escalón · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La respuesta natural subamortiguada»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: La respuesta al escalón · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku, secciones 8.4 (RLC serie) y 8.5 (RLC paralelo).
 
@@ -154,6 +188,8 @@ x(t) = x(\infty) + e^{-\alpha t}\big(A_1\cos\omega_d t + A_2\sin\omega_d t\big).
 3. **Forma de la transitoria**: elige la fórmula de los tres casos.
 4. **Constantes** (\(A_1, A_2\) o \(A, B\)): con las condiciones iniciales \(x(0)\) y \(dx/dt\big|_{0}\) (la corriente del inductor y la tensión del capacitor no cambian de golpe).
 
+#### Ejemplos
+
 ```practica
 id: rlc-valor-final
 pregunta: En un RLC serie alimentado por una fuente de CC de 12 V, la tensión del capacitor en estado estable es la de la fuente (el inductor es un corto y no cae tensión en R sin corriente). ¿Cuánto vale \(v_C(\infty)\)?
@@ -162,13 +198,26 @@ unidad: V
 tolerancia: 1%
 pista: En CC estable no circula corriente; toda la tensión de la fuente queda en el capacitor.
 solucion: \(v_C(\infty) = 12\ \text{V}\): sin corriente no hay caída en R ni en L, así que el capacitor queda con toda la tensión de la fuente.
+paso: \(v_C(\infty) = 12\ \text{V}\): sin corriente no hay caída en R ni en L, así que el capacitor queda con toda la tensión de la fuente.
+paso: Resultado comprobado: 12.
 ```
 
-### Tema 4: Simular antes de armar: ngspice · Intermedio · 45 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La respuesta al escalón»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 4: Simular antes de armar: ngspice · Aplicación · 45 min
+
+#### Explicación
 
 **Para qué sirve:** comprobar un cálculo o probar un diseño sin quemar piezas. LTspice usa el mismo lenguaje SPICE con ventanas.
 
 **La netlist.** Cada línea es un componente: nombre, los dos nodos y el valor. El nodo `0` es tierra. La primera línea es siempre el título.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** El divisor de 12 V a 5 V. Guarda esto como `divisor.cir`:
 
@@ -198,7 +247,9 @@ Coincide con \(12\cdot 5/12 = 5\) V.
 
 > **Error común:** escribir `1M` creyendo que es un megaohmio. SPICE lo lee como un miliohmio.
 
-**Comprueba.** Cambia `R2` a `14k`. ¿Qué voltaje sale?
+#### Comprueba que funciona
+
+Cambia `R2` a `14k`. ¿Qué voltaje sale?
 
 <details>
 <summary>Ver solución</summary>
@@ -276,4 +327,3 @@ Observa el salto: cuando \(R\) baja de 4 Ω, la parte imaginaria deja de ser cer
 3. \(\omega_0 = \frac{1}{\sqrt1} = 1\) rad/s y \(\alpha\) sigue en 1: **crítico**. Deja de oscilar. En serie, subir \(C\) baja \(\omega_0\) y acerca el circuito al caso sobreamortiguado.
 
 </details>
-

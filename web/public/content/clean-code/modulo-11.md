@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -94,7 +94,7 @@ src/main/java/co/reparto/pedidos/domain/ReglaDeNegocioException.java
 
 **Si no ves eso:** si `./gradlew` no existe, falta copiar `gradlew`, `gradlew.bat` y la carpeta `gradle/` del capítulo 6. Si el build dice `package co.reparto.pedidos.domain does not exist` o similar, los archivos quedaron en `src/main/java/` sin las carpetas del paquete → crea `co/reparto/pedidos/domain/` y muévelos ahí.
 
-### Tema 2: Comandos: CrearPedidoCommand · Básico · 10 min
+### Tema 2: Comandos: CrearPedidoCommand · Fundamentos · 10 min
 
 #### Explicación
 
@@ -216,7 +216,7 @@ El comando se crea sin quejarse: solo transporta datos. Las reglas (calle obliga
 
 **Si no ves eso:** si Gradle dice `Task 'run' not found`, falta el plugin `application` en `build.gradle`. Si dice que no encuentra la clase principal, el `mainClass` de `build.gradle` no coincide con el paquete y el nombre de `RepartoConsola` → copia esa línea del ejemplo.
 
-### Tema 3: Puertos de entrada (casos de uso): CrearPedidoUseCase y PedidoService · Básico · 15 min
+### Tema 3: Puertos de entrada (casos de uso): CrearPedidoUseCase y PedidoService · Fundamentos · 15 min
 
 #### Explicación
 
@@ -362,7 +362,7 @@ El servicio no repite la regla del peso: arma el `Pedido` y el dominio la revisa
 
 **Si no ves eso:** si sale `cannot find symbol` con `CrearPedidoCommand`, falta su `import` en el servicio o en la consola → el paquete es `co.reparto.pedidos.application.port.in`. Si el pedido de 51 kg termina con una traza en vez de `Rechazado:`, falta el `catch (ReglaDeNegocioException error)` en la consola.
 
-### Tema 4: Puertos de salida: PedidoRepository y el adaptador en memoria · Básico · 15 min
+### Tema 4: Puertos de salida: PedidoRepository y el adaptador en memoria · Fundamentos · 15 min
 
 #### Explicación
 
@@ -564,7 +564,7 @@ Rechazado: El peso debe estar entre 1 y 50 kg: 51
 
 **Si no ves eso:** si sale `¿Quedó guardado? false`, el servicio crea el pedido pero no llama a `repositorio.guardar(pedido)` → revisa `crear` en `PedidoService`. Si sale `constructor PedidoService in class PedidoService cannot be applied`, la consola crea el servicio sin pasarle el repositorio.
 
-### Tema 5: Puertos de salida: el Notificador · Básico · 10 min
+### Tema 5: Puertos de salida: el Notificador · Fundamentos · 10 min
 
 #### Explicación
 
@@ -705,7 +705,7 @@ La salida no tiene ningún aviso, y es lo esperado: Reparto avisa al cliente cua
 
 **Si no ves eso:** si sale `constructor PedidoService in class PedidoService cannot be applied to given types`, la consola sigue pasando un solo parámetro → el servicio ahora recibe el repositorio y el notificador. Si aparece un `Aviso para`, llamaste a `avisar` dentro de `crear`, y en este capítulo no va ahí.
 
-### Tema 6: La primera prueba con JUnit · Intermedio · 20 min
+### Tema 6: La primera prueba con JUnit · Aplicación · 20 min
 
 #### Explicación
 
@@ -891,7 +891,7 @@ La salida dice qué prueba falló, qué esperaba (`$8.000`), qué recibió (`$9.
 
 **Si no ves eso:** si sale `package org.junit.jupiter.api does not exist`, el `build.gradle` no tiene las líneas de JUnit → cópialo completo del ejemplo 1. Si la prueba en rojo del mensaje de 51 kg dice que el mensaje no coincide, copia el texto exacto del dominio, con la misma tilde y los mismos dos puntos.
 
-### Tema 7: El error más común: un puerto sin adaptador · Básico · 10 min
+### Tema 7: El error más común: un puerto sin adaptador · Aplicación · 10 min
 
 #### Explicación
 

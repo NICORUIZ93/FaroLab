@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: Volúmenes efímeros: lo que muere con el Pod · Básico · 35 min
+### Tema 1: Volúmenes efímeros: lo que muere con el Pod · Fundamentos · 35 min
 
 #### Explicación
 
@@ -117,7 +117,7 @@ Pod nuevo, `emptyDir` nuevo y vacío. Para que los datos sobrevivan al Pod hace 
 
 ---
 
-### Tema 2: PVC y StorageClass: pedir disco y que se cree solo · Intermedio · 45 min
+### Tema 2: PVC y StorageClass: pedir disco y que se cree solo · Aplicación · 45 min
 
 #### Explicación
 

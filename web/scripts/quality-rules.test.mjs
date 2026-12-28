@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { revisarCapitulo, revisarFences, revisarPracticas } from './quality-rules.mjs';
+import { revisarCapitulo, revisarFences, revisarLinealidadTemas, revisarPracticas } from './quality-rules.mjs';
 import { extractTrackModuleTopics, normalizeTopicTitle } from './track-topic-parity.mjs';
 
 const piloto = fs.readFileSync(new URL('../public/content/ecuaciones-diferenciales/modulo-2.md', import.meta.url), 'utf8');
@@ -122,4 +122,14 @@ test('revisarPracticas valida formato compatible con practice-quiz.ts', () => {
   assert.ok(probs.some(p => p.includes('sin ninguna respuesta marcada con [x]')));
   const partida = '```practica\nid: p3\npregunta: ¿Dónde?\nopciones:\n- [x] donde \\(\n- G\n- =1\\)\n```\n';
   assert.ok(revisarPracticas(partida).some(p => p.includes('LaTeX desbalanceados')));
+});
+
+test('revisarLinealidadTemas detecta retrocesos de nivel, numeración rota y referencias adelantadas', () => {
+  const ok = '### Tema 1: A · Fundamentos · 15 min\n\n### Tema 2: B · Aplicación · 20 min\n';
+  assert.deepEqual(revisarLinealidadTemas(ok), []);
+  const roto = '### Tema 1: A · Integración · 15 min\n\nTexto (lo verás en el Tema 3).\n\n### Tema 1: B · Fundamentos · 10 min\n';
+  const probs = revisarLinealidadTemas(roto);
+  assert.ok(probs.some(p => p.includes('retroceso de nivel')));
+  assert.ok(probs.some(p => p.includes('numeración de temas discontinua')));
+  assert.ok(probs.some(p => p.includes('referencia adelantada')));
 });

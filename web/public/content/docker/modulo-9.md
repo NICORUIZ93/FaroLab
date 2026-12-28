@@ -10,7 +10,7 @@ Trabajas en `~/labs/docker/aurora`. Cada salida es la que dio Docker Engine 29.1
 
 ## Aprende construyendo
 
-### Tema 1: Límites de memoria y `OOMKilled` · Intermedio · 40 min
+### Tema 1: Límites de memoria y `OOMKilled` · Aplicación · 40 min
 
 #### Explicación
 
@@ -135,7 +135,7 @@ OOMKilled: true · Memoria máxima: 67108864 bytes
 
 ---
 
-### Tema 2: Límites de CPU y `docker stats` · Intermedio · 30 min
+### Tema 2: Límites de CPU y `docker stats` · Aplicación · 30 min
 
 #### Explicación
 
@@ -218,7 +218,7 @@ Nginx usa unos pocos MiB de sus 128: tiene margen. La columna `PIDS` cuenta los 
 
 ---
 
-### Tema 3: Registros: drivers y rotación · Intermedio · 35 min
+### Tema 3: Registros: drivers y rotación · Aplicación · 35 min
 
 #### Explicación
 
@@ -323,7 +323,7 @@ web-1  | 2026-12-15T03:21:08.612914350Z 172.19.0.1 - - [15/D
 
 ---
 
-### Tema 4: `docker events` e `inspect`: reconstruir qué pasó · Intermedio · 30 min
+### Tema 4: `docker events` e `inspect`: reconstruir qué pasó · Aplicación · 30 min
 
 #### Explicación
 

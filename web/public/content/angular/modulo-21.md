@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: form() · Básico · 15 min
+### Tema 1: form() · Fundamentos · 15 min
 
 #### Explicación
 
@@ -92,7 +92,7 @@ Nadie tocó el formulario, y aun así el campo dice Luis: el formulario siempre 
 
 **Si no ves eso:** la terminal dice que no encuentra `@angular/forms/signals` → tu proyecto es anterior a Angular 22: revisa la versión con `ng version`. El segundo párrafo sale vacío → escribe `pedido.nombre().value()`, con los dos pares de paréntesis.
 
-### Tema 2: [formField] y FormField · Básico · 15 min
+### Tema 2: [formField] y FormField · Fundamentos · 15 min
 
 #### Explicación
 
@@ -219,7 +219,7 @@ Después de escribir «Ana», poner 3 y elegir Almojábana:
 
 **Si no ves eso:** `ng build` o `npm start` muestran `NG8002: Can't bind to 'formField'` → falta `FormField` en `imports` (es el error del tema 9). Sale «Con uno más serían 31» → al input de la cantidad le falta `type="number"`.
 
-### Tema 3: Reglas: required, email, min, minLength y pattern · Básico · 20 min
+### Tema 3: Reglas: required, email, min, minLength y pattern · Fundamentos · 20 min
 
 #### Explicación
 
@@ -363,7 +363,7 @@ Después de escribir «Ana» y el correo «ana@»:
 
 **Si no ves eso:** la terminal marca que no encuentra `minLength` o `email` → agrégalos al `import { ... } from '@angular/forms/signals'`. El mensaje no aparece → el `@for` debe leer `cliente.nombre().errors()`, con paréntesis después de `nombre`.
 
-### Tema 4: schema() · Intermedio · 15 min
+### Tema 4: schema() · Aplicación · 15 min
 
 #### Explicación
 
@@ -532,7 +532,7 @@ Después de escribir «Ana» y «ana@correo.com»:
 
 **Si no ves eso:** la terminal dice que no encuentra `./reglas-cliente` → el archivo no quedó en `src/app` o tiene otro nombre. En el paso 3 la terminal marca un error en `pedido.cliente.nombre` → el modelo debe tener `cliente: { nombre: '', correo: '' }` adentro, como en el ejemplo.
 
-### Tema 5: validate() · Intermedio · 15 min
+### Tema 5: validate() · Aplicación · 15 min
 
 #### Explicación
 
@@ -651,7 +651,7 @@ Después de cambiar la cantidad a 7:
 
 **Si no ves eso:** el mensaje no sale con 7 → al input le falta `type="number"` y el valor llega como texto. En el paso 2 no sale nada → el `kind` del error (`'docena'`) y el de `porDocena()` deben ser iguales, letra por letra.
 
-### Tema 6: validateAsync() · Avanzado · 20 min
+### Tema 6: validateAsync() · Integración · 20 min
 
 #### Explicación
 
@@ -760,7 +760,7 @@ Mientras revisaba decía `false`: un campo que está esperando todavía no es v�
 
 **Si no ves eso:** la terminal marca que no encuentra `resource` → se importa de `@angular/core`, no de `@angular/forms/signals`. «ESPIGA10» sale como cupón que no existe → el código debe estar en mayúsculas, igual que en la lista `CUPONES`.
 
-### Tema 7: El estado del formulario como signal · Intermedio · 15 min
+### Tema 7: El estado del formulario como signal · Integración · 15 min
 
 #### Explicación
 
@@ -869,7 +869,7 @@ Después de escribir «ana@correo.com»:
 
 **Si no ves eso:** `touched` sigue en `false` → todavía no saliste del campo: haz clic afuera. El botón Guardar no se apaga con el campo vacío → escribe `[disabled]="cliente().invalid()"`, con corchetes y con los paréntesis de `cliente()`.
 
-### Tema 8: Enviar y limpiar · Intermedio · 20 min
+### Tema 8: Enviar y limpiar · Integración · 20 min
 
 #### Explicación
 
@@ -1052,7 +1052,7 @@ Medio segundo después, «Enviando…» desaparece, el campo queda vacío y sale
 
 **Si no ves eso:** la página se recarga al enviar → falta `FormRoot` en `imports` o el `<form>` no tiene `[formRoot]="pedido"`. El campo no se vacía en el ejemplo 2 → la línea `this.pedido().reset({ nombre: '' })` debe estar dentro de `action`, antes del `return`.
 
-### Tema 9: El error más común: olvidar FormField · Básico · 10 min
+### Tema 9: El error más común: olvidar FormField · Integración · 10 min
 
 #### Explicación
 

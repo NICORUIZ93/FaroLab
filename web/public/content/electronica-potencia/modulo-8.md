@@ -21,28 +21,47 @@ Un panel solar da continua y tu nevera necesita alterna. El inversor la fabrica 
 
 ### Tema 1: Marco teórico y ecuaciones exactas · Experto · 30 min
 
-#### 1.1 Inversor monofásico en Puente H
+#### Explicación
+
+**1.1 Inversor monofásico en Puente H**
+
 Con una fuente de bus \(V_{DC}\) y modulación SPWM en zona lineal (\(m_a \le 1\)):
 $$V_{1,\text{pico}} = m_a V_{DC}, \qquad V_{1,\text{rms}} = \frac{m_a V_{DC}}{\sqrt{2}}$$
-- **SPWM bipolar:** los 4 interruptores conmutan en pares diagonales; los armónicos de conmutación aparecen alrededor de \(f_s\).
+- **SPWM bipolar:** los 4 interruptores conmutan en pares diagonales;
+
+los armónicos de conmutación aparecen alrededor de \(f_s\).
 - **SPWM unipolar:** las dos ramas se comparan con \(+v_{\text{ref}}\) y \(-v_{\text{ref}}\); la tensión de salida conmuta entre \(0\) y \(\pm V_{DC}\), duplicando la frecuencia aparente de rizado a \(2 f_s\) y reduciendo a la mitad la corriente de rizado en el filtro.
 
-#### 1.2 Inversor trifásico: SPWM vs SVPWM
+**1.2 Inversor trifásico: SPWM vs SVPWM**
+
 - **SPWM senoidal (\(m_a \le 1\)):**
   $$V_{LL,1,\text{rms}} = \frac{\sqrt{3}}{2\sqrt{2}} m_a V_{DC} \approx 0{,}6124 \, m_a V_{DC}$$
 - **SVPWM (Modulación por Vector Espacial):** sintetiza el vector de referencia con los 6 vectores activos y 2 nulos del hexágono trifásico, aumentando el aprovechamiento del bus DC en un \(15{,}47\%\) (\(\frac{2}{\sqrt{3}}\)) respecto a SPWM:
   $$V_{LL,1,\text{rms}} = m_{sv} \frac{V_{DC}}{\sqrt{2}} \approx 0{,}7071 \, m_{sv} V_{DC} \quad (0 \le m_{sv} \le 1)$$
 
-#### 1.3 Distorsión Armónica Total (THD)
+**1.3 Distorsión Armónica Total (THD)**
+
 $$\text{THD}_V = \frac{\sqrt{\sum_{n=2}^{\infty} V_{n,\text{rms}}^2}}{V_{1,\text{rms}}} = \sqrt{\left(\frac{V_{\text{rms}}}{V_{1,\text{rms}}}\right)^2 - 1}$$
+
+#### Ejemplos
 
 ---
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Marco teórico y ecuaciones exactas»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Ejemplo resuelto · Experto · 25 min
+
+#### Explicación
 
 Un inversor trifásico alimentado desde un bus de \(V_{DC} = 600\ \text{V}\) debe alimentar un motor trifásico de \(400\ \text{V}_{LL,\text{rms}}\) a \(50\ \text{Hz}\). (a) Verifica si es posible lograr \(400\ \text{V}\) en zona lineal con SPWM y con SVPWM. (b) Calcula \(m_{sv}\) necesario en SVPWM y la corriente media del bus \(I_{DC}\) si la carga demanda \(P_o = 15\ \text{kW}\) con eficiencia \(\eta = 96\%\).
 
 **Solución paso a paso:**
+
 1. **Límite lineal con SPWM (\(m_a = 1\)):**
    $$V_{LL,1,\text{rms,SPWM}} = \frac{\sqrt{3}}{2\sqrt{2}} \times 600 \approx 367{,}42\ \text{V} < 400\ \text{V} \quad \text{(No alcanza en zona lineal)}$$
 2. **Límite lineal con SVPWM (\(m_{sv} = 1\)):**
@@ -55,7 +74,7 @@ Un inversor trifásico alimentado desde un bus de \(V_{DC} = 600\ \text{V}\) deb
 
 ---
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 
 Si un inversor trifásico opera en onda cuadrada (6 pasos) con \(V_{DC} = 600\ \text{V}\), ¿supera los \(424{,}26\ \text{V}_{LL,\text{rms}}\) de SVPWM?
 
@@ -68,13 +87,22 @@ Sí: la componente fundamental de línea en 6 pasos es \(V_{LL,1,\text{rms}} = \
 
 ---
 
-#### Detecta el error
+**Detecta el error**
 
 Un estudiante mide la tensión de salida de un inversor SPWM sin filtro con un multímetro True-RMS y obtiene \(V_{\text{rms}} = 350\ \text{V}\) cuando esperaba \(220\ \text{V}\). Cree que el inversor está sobremodulando. ¿Qué está midiendo en realidad?
 
 Un multímetro True-RMS de ancho de banda amplio mide **la fundamental más todos los armónicos de alta frecuencia** de la conmutación PWM (cuyo valor RMS total en SPWM bipolar vale siempre \(V_{DC}\)). Para leer solo la fundamental de \(50/60\ \text{Hz}\) se requiere medir después del filtro \(LC\) o usar un analizador con filtro pasa-bajos.
 
+#### Ejemplos
+
 ---
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejemplo resuelto»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 8: Fabricar 120 V con una fuente continua
 
@@ -148,7 +176,10 @@ El mismo filtro no arregla la onda cuadrada: su primera basura está en 180 Hz, 
 
 ### Tema 3: Ejercicios propuestos · Experto · 40 min
 
-#### Ejercicio 1 (Nivel 1 · Puente H monofásico SPWM)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Puente H monofásico SPWM)**
+
 Un puente H monofásico alimentado por \(V_{DC} = 350\ \text{V}\) debe entregar una componente fundamental de \(V_{1,\text{rms}} = 220\ \text{V}\) a \(50\ \text{Hz}\) en zona lineal. Calcula \(V_{1,\text{pico}}\) y el índice de modulación \(m_a\).
 
 <details>
@@ -161,7 +192,8 @@ Un puente H monofásico alimentado por \(V_{DC} = 350\ \text{V}\) debe entregar 
 
 </details>
 
-#### Ejercicio 2 (Nivel 2 · Onda cuadrada y cálculo exacto de THD)
+**Ejercicio 2 (Nivel 2 · Onda cuadrada y cálculo exacto de THD)**
+
 Un puente H en modo onda cuadrada (\(\pm V_{DC}\)) con \(V_{DC} = 48\ \text{V}\) alimenta una carga. Calcula \(V_{\text{rms}}\), \(V_{1,\text{rms}}\), los armónicos \(V_{3,\text{rms}}\) y \(V_{5,\text{rms}}\), y la \(\text{THD}_V\) total exacta.
 
 <details>
@@ -177,7 +209,8 @@ Un puente H en modo onda cuadrada (\(\pm V_{DC}\)) con \(V_{DC} = 48\ \text{V}\)
 
 </details>
 
-#### Ejercicio 3 (Nivel 3 · Puente H unipolar sobre carga R-L)
+**Ejercicio 3 (Nivel 3 · Puente H unipolar sobre carga R-L)**
+
 Un inversor puente H con SPWM unipolar (\(V_{DC} = 400\ \text{V}\), \(m_a = 0{,}80\), \(f_1 = 50\ \text{Hz}\), \(f_s = 20\ \text{kHz}\)) alimenta una carga \(R = 10\ \Omega\) en serie con \(L = 15\ \text{mH}\). Calcula: (a) la frecuencia del primer grupo armónico dominante, (b) \(V_{1,\text{rms}}\), \(I_{1,\text{rms}}\), el factor de potencia \(\cos\phi_1\) y la potencia activa \(P\).
 
 <details>
@@ -194,7 +227,16 @@ Un inversor puente H con SPWM unipolar (\(V_{DC} = 400\ \text{V}\), \(m_a = 0{,}
 
 </details>
 
+#### Ejemplos
+
 ---
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## 6. Resumen de fórmulas
 

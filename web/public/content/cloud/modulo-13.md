@@ -45,7 +45,7 @@ aws sts get-caller-identity --query Account --output text
 
 ## Aprende construyendo
 
-### Tema 1: El grupo de usuarios y el registro · Básico · 45 min
+### Tema 1: El grupo de usuarios y el registro · Fundamentos · 45 min
 
 #### Explicación
 
@@ -129,7 +129,7 @@ Ahora ana está `CONFIRMED` y podrá iniciar sesión.
 
 **Si no ves eso:** si `$u` o `$c` salen vacíos, crea de nuevo el grupo (el ejemplo 1) o recupéralos con `aws cognito-idp list-user-pools --max-results 10`; si `sign-up` falla con un error de cliente, revisa que `$c` es el identificador del cliente, no del grupo.
 
-### Tema 2: Iniciar sesión y los tokens · Intermedio · 55 min
+### Tema 2: Iniciar sesión y los tokens · Aplicación · 55 min
 
 #### Explicación
 
@@ -218,7 +218,7 @@ NotAuthorizedException
 
 **Si no ves eso:** si `base64 -d` da error, el token no tiene el relleno `=`: usa el filtro con `awk` del ejemplo; si `initiate-auth` falla con `NotAuthorizedException`, la contraseña no coincide o el cliente no permite `ALLOW_USER_PASSWORD_AUTH`.
 
-### Tema 3: Grupos, contraseñas temporales y administración · Intermedio · 55 min
+### Tema 3: Grupos, contraseñas temporales y administración · Aplicación · 55 min
 
 #### Explicación
 

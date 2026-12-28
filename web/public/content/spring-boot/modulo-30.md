@@ -146,7 +146,7 @@ La primera vez tarda unos minutos: descarga las imágenes y compila.
 
 ## Aprende construyendo
 
-### Tema 1: Qué se mide y por qué el promedio engaña · Intermedio · 25 min
+### Tema 1: Qué se mide y por qué el promedio engaña · Aplicación · 25 min
 
 #### Explicación
 
@@ -212,7 +212,7 @@ Cinco de cada cien personas esperan 6 segundos. El promedio lo esconde; el p95 l
 
 **Si no ves eso:** si `python3` no existe en Windows, usa `py percentil.py`.
 
-### Tema 2: k6: la prueba escrita como código · Intermedio · 45 min
+### Tema 2: k6: la prueba escrita como código · Aplicación · 45 min
 
 #### Explicación
 
@@ -328,7 +328,7 @@ El mismo código, la misma consulta. Nada falló con error, pero la gente espera
 
 **Si no ves eso:** si no sale ningún resumen, lee `errores-k6.txt`. Si dice que la red no existe, la API no está arriba: `docker compose up -d --wait`.
 
-### Tema 3: Postman: qué prueba y qué no · Intermedio · 35 min
+### Tema 3: Postman: qué prueba y qué no · Aplicación · 35 min
 
 #### Explicación
 
@@ -448,7 +448,7 @@ Los usuarios los simula tu propio computador. Si se queda sin procesador, medir�
 
 **Si no ves eso:** en Postman, si la petición falla con `ECONNREFUSED`, la API no está en `localhost:8080`: revisa `docker compose ps`.
 
-### Tema 4: JMeter: el estándar en muchas empresas · Avanzado · 50 min
+### Tema 4: JMeter: el estándar en muchas empresas · Integración · 50 min
 
 #### Explicación
 
@@ -571,7 +571,7 @@ Abre `informe/index.html` en el navegador: trae las gráficas de tiempo, percent
 
 **Si no ves eso:** lee `jmeter.txt`. Si dice que la carpeta del informe no está vacía, borra `informe` con el mismo usuario que la creó (en Linux puede pedir `sudo`).
 
-### Tema 5: Encontrar el cuello de botella y demostrar el arreglo · Avanzado · 45 min
+### Tema 5: Encontrar el cuello de botella y demostrar el arreglo · Integración · 45 min
 
 #### Explicación
 
@@ -656,7 +656,7 @@ En un proyecto real, ese `CREATE INDEX` va en una migración de Flyway (capítul
 
 **Si no ves eso:** si después del índice sigue lento, comprueba que se usa: el `EXPLAIN` del ejemplo 1 debe decir `Index`.
 
-### Tema 6: En la entrega continua, y el error más común · Avanzado · 35 min
+### Tema 6: En la entrega continua, y el error más común · Integración · 35 min
 
 #### Explicación
 

@@ -40,7 +40,9 @@ En el módulo 6 elegías los polos y descubrías después cuánta orden pedían.
 
 ### Tema 1: El costo cuadrático y la ecuación de Riccati · Experto · 50 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 En vez de adivinar polos a mano (módulo 6), el **LQR** elige la ganancia que minimiza un costo que equilibra dos cosas: que el estado llegue rápido a cero (penalizado por \(Q\)) y que no se gaste demasiado actuador (penalizado por \(R\)):
 
@@ -64,6 +66,8 @@ A^T P + P A - P B R^{-1} B^T P + Q = 0 .
 
 #### Ejemplos
 
+**Ejemplos**
+
 ```pasos
 titulo: LQR escalar para el integrador \(\dot{x} = u\) (A=0, B=1), con \(Q=1\)
 paso: **Riccati escalar.** \(0 + 0 - P^2/R + 1 = 0 \Rightarrow P = \sqrt{R}\).
@@ -73,7 +77,7 @@ paso: **Caso \(R=4\) (actuador caro).** \(K = 0{,}5\); lazo cerrado \(\dot{x} = 
 paso: **Conclusión.** Subir \(R\) baja \(K\): control más suave y respuesta más lenta. ✓
 ```
 
-#### Práctica guiada
+**Práctica guiada**
 
 Si aumentas \(R\) manteniendo \(Q\) fijo, ¿qué ocurre con la respuesta y la señal de control?
 
@@ -84,15 +88,35 @@ El LQR produce ganancias \(K\) menores: el actuador se mueve menos (control más
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El costo cuadrático y la ecuación de Riccati»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Robustez del LQR · Experto · 40 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 El LQR SISO tiene garantías clásicas de robustez: **margen de fase de al menos \(60^\circ\)** y **margen de ganancia infinito** hacia arriba (y hasta \(-6\,\text{dB}\) hacia abajo). Geométricamente, el Nyquist de \(K(sI-A)^{-1}B\) nunca entra en el círculo unitario centrado en \(-1\).
 
+#### Ejemplos
+
 > **Error común:** elegir \(Q\) o \(R\) no definidas positivas; la ecuación de Riccati deja de tener solución estabilizante.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Robustez del LQR»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Sistemas no lineales y estabilidad de Lyapunov · Experto · 50 min
+
+#### Explicación
 
 **Para qué sirve:** decidir si un sistema no lineal es estable sin resolver sus ecuaciones.
 
@@ -101,6 +125,8 @@ El LQR SISO tiene garantías clásicas de robustez: **margen de fase de al menos
 1. \(V(0) = 0\) y \(V(x) > 0\) en cualquier otro punto.
 2. \(\dot V \le 0\) sobre las trayectorias. Entonces es estable.
 3. Si \(\dot V < 0\) fuera del origen, además vuelve al origen.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** \(\dot x = -x^3\). Toma \(V = x^2/2\).
 
@@ -112,7 +138,9 @@ El LQR SISO tiene garantías clásicas de robustez: **margen de fase de al menos
 
 > **Error común:** concluir que es inestable porque tu \(V\) no sirvió. Puede existir otra.
 
-**Comprueba.** Analiza \(\dot x = -2x\) con \(V = x^2\).
+#### Comprueba que funciona
+
+Analiza \(\dot x = -2x\) con \(V = x^2\).
 
 <details>
 <summary>Ver solución</summary>
@@ -123,6 +151,8 @@ El LQR SISO tiene garantías clásicas de robustez: **margen de fase de al menos
 
 ### Tema 4: Control predictivo (MPC) · Experto · 45 min
 
+#### Explicación
+
 **Para qué sirve:** controlar respetando límites, como una válvula que no abre más del 100 %. Se usa mucho en procesos industriales.
 
 **Ciclo.**
@@ -131,6 +161,8 @@ El LQR SISO tiene garantías clásicas de robustez: **margen de fase de al menos
 2. Elige las acciones que minimizan el costo sin violar los límites.
 3. Aplica **solo la primera**.
 4. Mide y repite.
+
+#### Ejemplos
 
 **Ejemplo resuelto** (un paso). Modelo \(x_{k+1} = x_k + u_k\), con \(x_0 = 10\) y costo \(J = x_1^2 + u_0^2\).
 
@@ -143,7 +175,9 @@ El LQR SISO tiene garantías clásicas de robustez: **margen de fase de al menos
 
 > **Error común:** aplicar toda la secuencia calculada sin volver a medir.
 
-**Comprueba.** Repite el paso desde \(x = 4\) con el mismo límite.
+#### Comprueba que funciona
+
+Repite el paso desde \(x = 4\) con el mismo límite.
 
 <details>
 <summary>Ver solución</summary>
@@ -236,7 +270,7 @@ Compara la línea de \(R = 1\) con tu cuenta: \(K = [1\ \ 1{,}414]\) y \(J = p_1
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 2 · Aplicación)
+**Ejercicio 1 (Nivel 2 · Aplicación)**
 Para \(\dot{x}=u\), \(Q=1\), halla \(K\) con \(R=0{,}25\) e interpreta.
 
 <details>
@@ -256,6 +290,8 @@ unidad:
 tolerancia: 0
 pista: El LQR minimiza un costo cuadrático y garantiza estabilidad bajo controlabilidad.
 solucion: Siempre estable (1).
+paso: Siempre estable (1).
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -266,4 +302,6 @@ unidad:
 tolerancia: 0
 pista: Penalizar más el control lo encarece, así que el óptimo usa menos.
 solucion: Más suave (1).
+paso: Más suave (1).
+paso: Resultado comprobado: 1.
 ```

@@ -43,7 +43,7 @@ aws sts get-caller-identity --query Account --output text
 
 ## Aprende construyendo
 
-### Tema 1: Tablas, claves e ítems · Básico · 45 min
+### Tema 1: Tablas, claves e ítems · Fundamentos · 45 min
 
 #### Explicación
 
@@ -145,7 +145,7 @@ Camiseta Faro
 
 **Si no ves eso:** si `create-table` dice `ResourceInUseException`, la tabla ya existe (bórrala con `aws dynamodb delete-table --table-name Productos`); si el JSON da error de sintaxis, revisa las comillas simples exteriores y las dobles interiores.
 
-### Tema 2: Clave de ordenación: consultar con Query · Intermedio · 50 min
+### Tema 2: Clave de ordenación: consultar con Query · Aplicación · 50 min
 
 #### Explicación
 

@@ -33,6 +33,8 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los 
 
 ### Tema 1: De Control 1 a un programa que controla · Fundamentos · 15 min
 
+#### Explicación
+
 En Control 1 diseñaste controladores en papel, con la variable \(s\) y señales continuas. Un equipo real los ejecuta en un microcontrolador: mide cada cierto tiempo, calcula y deja una orden fija hasta la próxima medición. Ese detalle cambia las reglas. Un lazo estable en papel puede oscilar si se mide demasiado lento.
 
 El curso tiene dos partes y un proyecto. En casi todos los módulos usas el **mismo motor**, para que veas cómo cada herramienta resuelve algo que la anterior no podía.
@@ -44,13 +46,24 @@ El curso tiene dos partes y un proyecto. En casi todos los módulos usas el **mi
 | 8 a 10 | Control óptimo y polinomial | ¿Cuál es la mejor ganancia? ¿Y si el sensor tiene ruido? |
 | 11 | Proyecto | ¿Funciona todo junto, con ruido, carga y límites? |
 
+#### Ejemplos
+
 **Qué necesitas:** lápiz, calculadora y Python con NumPy, SciPy y Matplotlib. Los programas solo comprueban lo que ya hiciste a mano. Instálalos con `python3 -m pip install numpy scipy matplotlib`.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «De Control 1 a un programa que controla»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Prueba de entrada: 10 preguntas · Fundamentos · 40 min
 
+#### Explicación
+
 Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empieza el módulo 1. Si fallas alguna, el enlace te lleva justo al tema que te falta: repásalo y vuelve.
 
-#### Pregunta 1
+**Pregunta 1**
 Un polo está en \(s = -3+4j\). ¿El sistema es estable? ¿Cuál es su frecuencia natural?
 
 <details>
@@ -62,7 +75,7 @@ Estable: la parte real es negativa. \(\omega_n = \sqrt{3^2+4^2} = 5\ \text{rad/s
 
 </details>
 
-#### Pregunta 2
+**Pregunta 2**
 ¿Cuál es la función de transferencia de \(\dot y + 2y = u\)?
 
 <details>
@@ -74,7 +87,7 @@ Con condiciones iniciales nulas, \((s+2)Y = U\), así que \(G(s) = \frac{1}{s+2}
 
 </details>
 
-#### Pregunta 3
+**Pregunta 3**
 Una planta \(\frac{1}{s+2}\) tiene control proporcional \(K = 3\). ¿Dónde queda el polo del lazo cerrado?
 
 <details>
@@ -86,7 +99,7 @@ Una planta \(\frac{1}{s+2}\) tiene control proporcional \(K = 3\). ¿Dónde qued
 
 </details>
 
-#### Pregunta 4
+**Pregunta 4**
 Separa \(\frac{1}{s(s+2)}\) en fracciones parciales.
 
 <details>
@@ -98,7 +111,7 @@ Separa \(\frac{1}{s(s+2)}\) en fracciones parciales.
 
 </details>
 
-#### Pregunta 5
+**Pregunta 5**
 ¿Qué función del tiempo tiene transformada \(\frac{1}{s+2}\)?
 
 <details>
@@ -110,7 +123,7 @@ Separa \(\frac{1}{s(s+2)}\) en fracciones parciales.
 
 </details>
 
-#### Pregunta 6
+**Pregunta 6**
 ¿Qué hace la acción integral de un PID y qué riesgo tiene?
 
 <details>
@@ -122,7 +135,7 @@ Elimina el error que queda en reposo. A cambio, retrasa el lazo y puede acumular
 
 </details>
 
-#### Pregunta 7
+**Pregunta 7**
 Calcula \(\begin{pmatrix}0&1\\-6&-5\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}\).
 
 <details>
@@ -134,7 +147,7 @@ Calcula \(\begin{pmatrix}0&1\\-6&-5\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}
 
 </details>
 
-#### Pregunta 8
+**Pregunta 8**
 ¿Cuáles son los autovalores de \(\begin{pmatrix}0&1\\-6&-5\end{pmatrix}\)?
 
 <details>
@@ -146,7 +159,7 @@ Calcula \(\begin{pmatrix}0&1\\-6&-5\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}
 
 </details>
 
-#### Pregunta 9
+**Pregunta 9**
 ¿Cuánto mide el complejo \(0{,}6 + 0{,}8j\)? ¿Está dentro del círculo de radio 1?
 
 <details>
@@ -158,7 +171,7 @@ Calcula \(\begin{pmatrix}0&1\\-6&-5\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}
 
 </details>
 
-#### Pregunta 10
+**Pregunta 10**
 Una señal tiene 10 Hz. ¿Con cuántas muestras por segundo, como mínimo, hay que medirla?
 
 <details>
@@ -168,5 +181,13 @@ Más de 20. Con 20 o menos, se confunde con una señal más lenta.
 
 **Si fallaste:** [Señales y Sistemas, módulo 11](/curso/senales-sistemas/11).
 
+#### Ejemplos
+
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Prueba de entrada: 10 preguntas»:** revisa signos, unidades y cada paso algebraico.

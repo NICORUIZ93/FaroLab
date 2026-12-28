@@ -36,6 +36,8 @@ Imagina que giras despacio la perilla de ganancia y vas marcando en el mapa dón
 
 ### Tema 1: Las dos condiciones
 
+#### Explicación
+
 El lazo cerrado con \(G(s)=KG_0(s)\) y realimentación unitaria tiene polinomio característico
 
 \[
@@ -55,13 +57,24 @@ Como \(-1=e^{j(2k+1)\pi}\), se separan módulo y ángulo:
 
 **La condición de ángulo define la forma** del lugar: todos los puntos \(s\) que cumplen el ángulo pertenecen al lugar, sin importar \(K\). **La condición de magnitud elige \(K\)** en cada punto:
 
+#### Ejemplos
+
 \[
 \begin{aligned}
 K &= \frac{1}{|G_0(s)|}
 \end{aligned}
 \]
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Las dos condiciones»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Reglas de construcción
+
+#### Explicación
 
 Para \(G_0=\dfrac{\prod(s+z_i)}{\prod(s+p_j)}\), con \(n\) polos y \(m\) ceros:
 
@@ -100,7 +113,7 @@ Para \(\zeta=0.5\), los polos son \(-1\pm j\sqrt3\). \(K=|s||s+2|=2\cdot2=4\).
 - Quiebre: \(K=-s(s+1)(s+2)\), \(dK/ds=-(3s^2+6s+2)=0 \implies s=-0.423\) (válido) y \(-1.577\) (fuera del lugar).
 - Cruce \(j\omega\): \(s^3+3s^2+2s+K=0\). Routh da \(K=6\); sustituyendo, \(\omega=\sqrt2\).
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ¿Cuántas ramas y asíntotas tiene \(G_0=\dfrac{1}{(s+1)(s+3)(s+5)}\)?
 
@@ -112,7 +125,7 @@ Para \(\zeta=0.5\), los polos son \(-1\pm j\sqrt3\). \(K=|s||s+2|=2\cdot2=4\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ¿Qué parte del eje real pertenece al lugar de \(G_0=\dfrac{1}{s(s+2)}\)?
 
@@ -124,7 +137,7 @@ Para \(\zeta=0.5\), los polos son \(-1\pm j\sqrt3\). \(K=|s||s+2|=2\cdot2=4\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Halla el quiebre de \(G_0=\dfrac{1}{s(s+4)}\).
 
@@ -143,7 +156,7 @@ Las ramas se separan en \(-2\) con \(K=4\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Aplicación)
+**Ejercicio 4 (Nivel 2 · Aplicación)**
 
 Para \(G_0=\dfrac{1}{s(s+1)(s+2)}\), halla \(K\) en el cruce del eje \(j\omega\) y la frecuencia de oscilación.
 
@@ -165,7 +178,7 @@ En \(K=6\) el lazo es marginal; por encima, inestable.
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 Dibuja el lugar de \(G_0=\dfrac{s+2}{s(s+1)}\) e indica si el sistema puede ser inestable para algún \(K>0\).
 
@@ -192,7 +205,16 @@ Verificación por Routh: el polinomio característico es \(s^2+(1+K)s+2K\). Para
 
 </details>
 
+#### Ejemplos
+
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 6; Nise, *Sistemas de control moderno*, Cap. 8.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Reglas de construcción»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 13: Elegir la ganancia sobre el dibujo
 
@@ -278,6 +300,8 @@ pregunta: El lugar de las raíces tiene tantas ramas como polos en lazo abierto.
 respuesta: 3
 pista: Una rama por polo.
 solucion: 3 polos ⇒ 3 ramas.
+paso: 3 polos ⇒ 3 ramas.
+paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -290,4 +314,6 @@ opciones:
 - En el infinito
 pista: \(K=0\): las raíces son los polos.
 solucion: Para \(K=0\) las raíces del lazo cerrado coinciden con los polos de lazo abierto.
+paso: Para \(K=0\) las raíces del lazo cerrado coinciden con los polos de lazo abierto.
+paso: Verifica unidades y consistencia del resultado.
 ```

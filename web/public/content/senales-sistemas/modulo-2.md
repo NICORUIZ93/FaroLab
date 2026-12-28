@@ -18,9 +18,11 @@ Un sistema es una caja: entra una señal y sale otra. Antes de aplicar cualquier
 | ¿Causal? | No necesita conocer el futuro |
 | ¿Estable (BIBO)? | Si la entrada no se pasa de cierto tamaño, la salida tampoco |
 
-### Tema 1: Linealidad, invarianza temporal, causalidad y estabilidad BIBO · Básico · 45 min
+### Tema 1: Linealidad, invarianza temporal, causalidad y estabilidad BIBO · Fundamentos · 45 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 ¿Cómo sabes si puedes aplicar superposición y funciones de transferencia a un sistema físico real?
 
 Un sistema \(T\{\cdot\}\) transforma una entrada \(x(t)\) en una salida \(y(t) = T\{x(t)\}\):
@@ -31,11 +33,20 @@ Un sistema \(T\{\cdot\}\) transforma una entrada \(x(t)\) en una salida \(y(t) =
 
 ![Señales elementales de prueba](/content/figures/senales/senales-elementales.svg)
 
-#### Procedimiento y ejemplo resuelto paso a paso (Linealidad, invarianza temporal, causalidad y estabilidad BIBO)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Linealidad, invarianza temporal, causalidad y estabilidad BIBO)**
 
 **Ejemplo.** Clasifica \(y(t)=2x(t)+1\):
 - **¿Lineal?** No: con \(x=0\) da \(y=1\neq 0\); el término \(+1\) rompe la homogeneidad.
 - En cambio \(y[n]=x[n]+x[n-1]\) **sí** es lineal e invariante en el tiempo, y es **BIBO estable**: si \(|x[n]|\le M\), entonces \(|y[n]|\le 2M\) (acotada).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Linealidad, invarianza temporal, causalidad y estabilidad BIBO»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 2: Interrogar cuatro cajas
 
@@ -114,7 +125,9 @@ El programa solo puede **refutar**: un contraejemplo basta para decir «no». Pa
 
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Prueba de linealidad](/content/figures/senales/senales-sistemas-m2-fig2-44.svg)
 
@@ -129,7 +142,7 @@ Determina si \(y(t) = t\,x(t)\) es lineal e invariante en el tiempo.
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Sistema cuadrático](/content/figures/senales/senales-sistemas-m2-fig3-44.svg)
 
@@ -144,7 +157,7 @@ Determina si \(y(t) = t\,x(t)\) es lineal e invariante en el tiempo.
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Causalidad](/content/figures/senales/senales-sistemas-m2-fig4-44.svg)
 
@@ -159,7 +172,7 @@ Determina si \(y(t) = x(t + 1)\) y \(y(t) = \int_{-\infty}^{t} x(\tau)\,d\tau\) 
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Estabilidad BIBO del integrador](/content/figures/senales/senales-sistemas-m2-fig5-44.svg)
 
@@ -174,7 +187,7 @@ Determina si \(y(t) = x(t + 1)\) y \(y(t) = \int_{-\infty}^{t} x(\tau)\,d\tau\) 
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Examen)
+**Ejercicio 5 (Nivel 3 · Examen)**
 
 ![Prueba completa LTI](/content/figures/senales/senales-sistemas-m2-fig6-44.svg)
 
@@ -189,7 +202,7 @@ Analiza linealidad, invarianza, causalidad y estabilidad BIBO de \(y(t) = 3x(t -
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice si \(y(t) = 2x(t) + 3\) es lineal.
 
 <details>
@@ -199,7 +212,7 @@ No es lineal (no pasa por el origen cuando \(x = 0\)).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero dijo que \(y(t) = t\,x(t)\) es invariante en el tiempo porque es lineal. ¿Dónde está el error?
 
@@ -208,7 +221,16 @@ Un compañero dijo que \(y(t) = t\,x(t)\) es invariante en el tiempo porque es l
 
 Son propiedades distintas. Retrasa la entrada 1 s: la salida es \(t\,x(t-1)\). Retrasa la salida 1 s: \((t-1)\,x(t-1)\). No coinciden, así que **no** es invariante. Es un amplificador cuya ganancia crece con el reloj.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 Sistema **LTI** = Lineal + Invariante en el tiempo.
@@ -226,6 +248,8 @@ unidad:
 tolerancia: 1%
 pista: Multiplica la entrada por la ganancia.
 solucion: \(y=3\cdot4=12\); es lineal porque cumple superposición.
+paso: \(y=3\cdot4=12\); es lineal porque cumple superposición.
+paso: Resultado comprobado: 12.
 ```
 
 ```practica
@@ -236,4 +260,6 @@ unidad:
 tolerancia: 0
 pista: Causal: la salida solo depende del presente y pasado.
 solucion: Usa \(x(t-1)\), que es pasado: es causal (1).
+paso: Usa \(x(t-1)\), que es pasado: es causal (1).
+paso: Resultado comprobado: 1.
 ```

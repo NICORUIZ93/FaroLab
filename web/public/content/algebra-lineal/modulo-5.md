@@ -1,6 +1,8 @@
 # Módulo 5: Autovalores, autovectores y diagonalización
 
-Casi todos los vectores cambian de dirección al aplicarles una matriz. Unos pocos, los **autovectores**, solo se estiran o se encogen; el factor es su **autovalor**. Esa idea, que parece una curiosidad, es la herramienta central del Control Moderno: los autovalores de la matriz de un sistema son sus **polos**, y deciden si es estable, si oscila y qué tan rápido responde. Cierra con el **Taller 5**: encontrar los polos de un circuito RLC escrito en variables de estado y predecir su respuesta sin resolver ninguna ecuación diferencial.
+Casi todos los vectores cambian de dirección al aplicarles una matriz. Unos pocos, los **autovectores**, solo se estiran o se encogen; el factor es su **autovalor**. Esa idea, que parece una curiosidad, es la herramienta central del Control Moderno: los autovalores de la matriz de un sistema son sus **polos**, y deciden si es estable, si oscila y qué tan rápido responde.
+
+Cierra con el **Taller 5**: encontrar los polos de un circuito RLC escrito en variables de estado y predecir su respuesta sin resolver ninguna ecuación diferencial.
 
 > 📖 **Lee en tu libro:** Lay, capítulo 5, secciones 5.1 a 5.3, 5.5 y 5.7 (PDF 284–305, 313–318 y 329–336).
 
@@ -8,7 +10,9 @@ Casi todos los vectores cambian de dirección al aplicarles una matriz. Unos poc
 
 ## Aprende construyendo
 
-### Tema 1: Autovalores y autovectores · Intermedio · 50 min
+### Tema 1: Autovalores y autovectores · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Lay 5.1 y 5.2 (PDF 284–298). Estudia los **Ejemplos 5.1.1–5.1.4** (comprobar y hallar vectores propios) y **5.2.1** y **5.2.3** (ecuación característica). Lay dice «valores y vectores propios»: es lo mismo que autovalores y autovectores.
 
@@ -32,6 +36,8 @@ La matriz no cambia la dirección de \(\mathbf{v}\); solo la multiplica por \(\l
 
 Es un polinomio en \(\lambda\); sus raíces son los autovalores. Para cada uno, resuelves \((A - \lambda I)\mathbf{v} = \mathbf{0}\) y obtienes su autovector (una dirección: cualquier múltiplo sirve).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}\).
 
 1. \(\det\begin{pmatrix} 4 - \lambda & 1 \\ 2 & 3 - \lambda \end{pmatrix} = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = 0\).
@@ -44,7 +50,9 @@ Es un polinomio en \(\lambda\); sus raíces son los autovalores. Para cada uno, 
 
 > **Error común:** restar \(\lambda\) a **todos** los elementos de la matriz. Solo se resta en la **diagonal**: \(A - \lambda I\).
 
-**Comprueba.** Halla los autovalores de \(\begin{pmatrix} 2 & 0 \\ 0 & -3 \end{pmatrix}\).
+#### Comprueba que funciona
+
+Halla los autovalores de \(\begin{pmatrix} 2 & 0 \\ 0 & -3 \end{pmatrix}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -53,7 +61,9 @@ Es un polinomio en \(\lambda\); sus raíces son los autovalores. Para cada uno, 
 
 </details>
 
-### Tema 2: Diagonalización y potencias de una matriz · Intermedio · 40 min
+### Tema 2: Diagonalización y potencias de una matriz · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Lay 5.3 (PDF 299–305). Estudia los **Ejemplos 5.3.2** (potencias con \(PDP^{-1}\)) y **5.3.3–5.3.6** (diagonalizar o descubrir que no se puede). Los autovalores complejos están en 5.5 (PDF 313–318).
 
@@ -75,11 +85,15 @@ A^k = PD^kP^{-1}, \qquad D^k = \begin{pmatrix} \lambda_1^k & 0 \\ 0 & \lambda_2^
 
 Los \(P\) y \(P^{-1}\) intermedios se cancelan: \(A^2 = PDP^{-1}PDP^{-1} = PD^2P^{-1}\).
 
+#### Ejemplos
+
 **Ejemplo.** Con la matriz del Tema 1, \(P = \begin{pmatrix} -1 & 1 \\ 2 & 1 \end{pmatrix}\), \(D = \begin{pmatrix} 2 & 0 \\ 0 & 5 \end{pmatrix}\). Entonces \(A^5 = P\begin{pmatrix} 32 & 0 \\ 0 & 3125 \end{pmatrix}P^{-1} = \begin{pmatrix} 2094 & 1031 \\ 2062 & 1063 \end{pmatrix}\). Para \(k\) grande, manda el autovalor más grande (5): el sistema se alinea con su autovector \((1, 1)\).
 
 > **Error común:** poner los autovalores en \(D\) en distinto orden que los autovectores en \(P\). La columna \(i\) de \(P\) debe corresponder al \(i\)-ésimo elemento de \(D\).
 
-**Comprueba.** Si \(A\) tiene autovalores \(0{,}5\) y \(0{,}9\), ¿qué le pasa a \(A^k\mathbf{x}\) cuando \(k\) crece?
+#### Comprueba que funciona
+
+Si \(A\) tiene autovalores \(0{,}5\) y \(0{,}9\), ¿qué le pasa a \(A^k\mathbf{x}\) cuando \(k\) crece?
 
 <details>
 <summary>Ver solución</summary>
@@ -89,6 +103,8 @@ Los \(P\) y \(P^{-1}\) intermedios se cancelan: \(A^2 = PDP^{-1}PDP^{-1} = PD^2P
 </details>
 
 ### Tema 3: Sistemas ẋ = Ax: los autovalores son los polos · Experto · 50 min
+
+#### Explicación
 
 > 📖 Lay 5.7 (PDF 329–336): **aplicaciones a ecuaciones diferenciales**. Estudia los **Ejemplos 5.7.1** y **5.7.3**: son circuitos, igual que en este capítulo.
 
@@ -119,9 +135,13 @@ Los \(c_i\) salen de la condición inicial: \(\mathbf{x}(0) = c_1\mathbf{v}_1 + 
 
 Es la misma tabla de los polos de Matemáticas Base (Capítulo 5): **los autovalores de \(A\) son los polos del sistema**. Esa es la conexión entre la representación en función de transferencia y la de variables de estado.
 
+#### Ejemplos
+
 > **Error común:** concluir estabilidad mirando los elementos de \(A\) (por ejemplo, «todos son negativos»). \(\begin{pmatrix} -1 & 10 \\ 0 & 1 \end{pmatrix}\) tiene un autovalor \(+1\): inestable. Solo los autovalores deciden.
 
-**Comprueba.** ¿Es estable \(\dot{\mathbf{x}} = \begin{pmatrix} -3 & 1 \\ 0 & -2 \end{pmatrix}\mathbf{x}\)?
+#### Comprueba que funciona
+
+¿Es estable \(\dot{\mathbf{x}} = \begin{pmatrix} -3 & 1 \\ 0 & -2 \end{pmatrix}\mathbf{x}\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -130,7 +150,9 @@ Es triangular: autovalores \(-3\) y \(-2\), ambos negativos. **Estable**, y sin 
 
 </details>
 
-### Tema 4: La exponencial de una matriz · Avanzado · 45 min
+### Tema 4: La exponencial de una matriz · Experto · 45 min
+
+#### Explicación
 
 **Para qué sirve:** es la solución de \(\dot{\mathbf{x}} = A\mathbf{x}\), la ecuación de estado que usarás en control moderno.
 
@@ -143,6 +165,8 @@ e^{At} = I + At + \frac{(At)^2}{2!} + \frac{(At)^3}{3!} + \cdots
 y la solución es \(\mathbf{x}(t) = e^{At}\mathbf{x}(0)\).
 
 **Cómo calcularla.** Si \(A = PDP^{-1}\) con \(D\) diagonal, entonces \(e^{At} = P\,e^{Dt}P^{-1}\), y \(e^{Dt}\) tiene \(e^{\lambda t}\) en la diagonal.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** \(A = \begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix}\).
 
@@ -160,7 +184,9 @@ e^{At} = \begin{pmatrix} 2e^{-t} - e^{-2t} & e^{-t} - e^{-2t} \\ -2e^{-t} + 2e^{
 
 > **Error común:** aplicar la exponencial elemento por elemento. \(e^{A}\) no es la matriz de las \(e^{a_{ij}}\).
 
-**Comprueba.** Calcula \(e^{At}\) para \(A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\).
+#### Comprueba que funciona
+
+Calcula \(e^{At}\) para \(A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -170,6 +196,8 @@ e^{At} = \begin{pmatrix} 2e^{-t} - e^{-2t} & e^{-t} - e^{-2t} \\ -2e^{-t} + 2e^{
 </details>
 
 ### Tema 5: Descomposición en valores singulares (SVD) · Experto · 45 min
+
+#### Explicación
 
 **Para qué sirve:** dice cuánto estira una matriz en cada dirección. Con eso se mide si un sistema está mal condicionado y se comprimen datos. Funciona con **cualquier** matriz, también rectangular.
 
@@ -183,6 +211,8 @@ A = U\,\Sigma\,V^{T}
 
 **Cómo se calculan.** Los \(\sigma_i\) son las raíces de los autovalores de \(A^{T}A\), y las columnas de \(V\) son sus autovectores. Luego \(\mathbf{u}_i = A\mathbf{v}_i / \sigma_i\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}\).
 
 1. \(A^{T}A = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}\), con autovalores 45 y 5.
@@ -194,7 +224,9 @@ A = U\,\Sigma\,V^{T}
 
 > **Error común:** confundir valores singulares con autovalores. Los autovalores de esta \(A\) son 3 y 5, no 6,708 y 2,236.
 
-**Comprueba.** ¿Cuáles son los valores singulares de \(\begin{pmatrix} 2 & 0 \\ 0 & -7 \end{pmatrix}\)?
+#### Comprueba que funciona
+
+¿Cuáles son los valores singulares de \(\begin{pmatrix} 2 & 0 \\ 0 & -7 \end{pmatrix}\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -352,7 +384,7 @@ La simulación «a lo bruto» avanza en pasos de \(10^{-5}\ \text{s}\) aplicando
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Comprueba que \((1, 2)\) es autovector de \(\begin{pmatrix} 3 & 1 \\ 2 & 2 \end{pmatrix}\) y halla su autovalor.
 
 <details>
@@ -362,7 +394,7 @@ Comprueba que \((1, 2)\) es autovector de \(\begin{pmatrix} 3 & 1 \\ 2 & 2 \end{
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Autovalores de \(\begin{pmatrix} -1 & 7 \\ 0 & -3 \end{pmatrix}\).
 
 <details>
@@ -372,7 +404,7 @@ Triangular: los de la diagonal, **−1 y −3**.
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Halla autovalores y autovectores de \(\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}\).
 
 <details>
@@ -384,7 +416,7 @@ Halla autovalores y autovectores de \(\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatri
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 ¿Es estable \(\dot{\mathbf{x}} = \begin{pmatrix} 0 & 1 \\ -2 & -2 \end{pmatrix}\mathbf{x}\)? ¿Oscila?
 
 <details>
@@ -395,7 +427,7 @@ Halla autovalores y autovectores de \(\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatri
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Usa la diagonalización del Tema 2 para hallar \(A^{10}\mathbf{x}\) aproximado con \(A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}\) y \(\mathbf{x} = (1, 1)\).
 
 <details>
@@ -405,7 +437,7 @@ Usa la diagonalización del Tema 2 para hallar \(A^{10}\mathbf{x}\) aproximado c
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «Los autovalores de \(A + B\) son la suma de los de \(A\) y los de \(B\)».
 
 <details>
@@ -437,6 +469,8 @@ unidad:
 tolerancia: 0
 pista: En una matriz diagonal los autovalores son las entradas de la diagonal.
 solucion: Son 2 y 5; el mayor es 5.
+paso: Son 2 y 5; el mayor es 5.
+paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -447,6 +481,8 @@ unidad:
 tolerancia: 0
 pista: \(\det(A-\lambda I)=\lambda^2+5\lambda+6=0\).
 solucion: \((\lambda+2)(\lambda+3)=0\Rightarrow\lambda=-2,-3\).
+paso: \((\lambda+2)(\lambda+3)=0\Rightarrow\lambda=-2,-3\).
+paso: Resultado comprobado: -3.
 ```
 
 ```practica
@@ -457,4 +493,6 @@ unidad:
 tolerancia: 0
 pista: En una diagonal, \(A^n\) eleva cada entrada: \(2^2\).
 solucion: \(2^2=4\) (y la otra sería \(3^2=9\)).
+paso: \(2^2=4\) (y la otra sería \(3^2=9\)).
+paso: Resultado comprobado: 4.
 ```

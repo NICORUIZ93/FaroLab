@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -58,7 +58,7 @@ $ curl -s localhost:8080/pedidos/650533b8-4e56-4313-bb5e-153c788634ae
 
 **Si no ves eso:** si el GET devuelve el pedido, no reiniciaste la aplicación entre los dos pasos → apágala de verdad con Ctrl+C y vuelve a arrancar. Si responde `500` en vez de `404`, falta el `@ExceptionHandler` de `PedidoNoEncontradoException` del tema 5 del capítulo 13.
 
-### Tema 2: Spring Data JPA y la base de datos H2 · Básico · 10 min
+### Tema 2: Spring Data JPA y la base de datos H2 · Fundamentos · 10 min
 
 #### Explicación
 
@@ -159,7 +159,7 @@ Todo funciona igual porque `PedidoConfig` sigue entregando `PedidoRepositoryEnMe
 
 **Si no ves eso:** si no aparece ninguna línea de `HikariPool`, Gradle no descargó las dependencias nuevas porque `build.gradle` no se guardó → guárdalo y vuelve a ejecutar `bootRun`. Si el arranque falla con `Failed to determine a suitable driver class`, falta la línea de `runtimeOnly` de H2.
 
-### Tema 3: La entidad JPA separada del dominio: PedidoJpaEntity · Intermedio · 15 min
+### Tema 3: La entidad JPA separada del dominio: PedidoJpaEntity · Aplicación · 15 min
 
 #### Explicación
 
@@ -258,7 +258,7 @@ Hibernate leyó `PedidoJpaEntity` y creó la tabla `pedidos`: `pesoKg` se volvi�
 **Si no ves eso:** si no sale ninguna línea `Hibernate:`, falta `spring.jpa.show-sql=true` o el archivo de propiedades no quedó guardado. Si sale pero sin la tabla `pedidos`, a la clase le falta `@Entity` o `@Table(name = "pedidos")`, o quedó fuera del paquete `co.reparto.pedidos` y Spring no la ve.
 
 
-### Tema 4: El adaptador de persistencia y su mapeo · Intermedio · 20 min
+### Tema 4: El adaptador de persistencia y su mapeo · Aplicación · 20 min
 
 #### Explicación
 
@@ -431,7 +431,7 @@ Esta vez el pedido sigue ahí: se leyó del archivo. Después de probarlo, deja 
 
 **Si no ves eso:** si al arrancar sale `required a single bean, but 2 were found`, no borraste el `@Bean pedidoRepository()` de `PedidoConfig` → es justo el error del tema 5. Si `Found 0 JPA repository interface`, la interfaz no extiende `JpaRepository<PedidoJpaEntity, UUID>`.
 
-### Tema 5: El error más común: dos adaptadores para el mismo puerto · Básico · 10 min
+### Tema 5: El error más común: dos adaptadores para el mismo puerto · Aplicación · 10 min
 
 #### Explicación
 

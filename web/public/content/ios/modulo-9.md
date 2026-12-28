@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Swift Testing y XCTest: la misma regla en los dos marcos · Intermedio · 40 min
+### Tema 1: Swift Testing y XCTest: la misma regla en los dos marcos · Aplicación · 40 min
 
 #### Explicación
 
@@ -212,7 +212,7 @@ Según tu versión de Xcode, el valor puede salir dentro de la misma línea: `Ex
 
 **Si no ves eso:** si `swift test` dice `no such module 'Testing'`, usa un Xcode de la versión 16 o posterior. Si el Ejemplo 4 no falla, el archivo `Tarifa.swift` no se reemplazó: revisa que sea el de `Sources/Ruta`.
 
-### Tema 2: Pruebas parametrizadas, rasgos y código asíncrono · Intermedio · 45 min
+### Tema 2: Pruebas parametrizadas, rasgos y código asíncrono · Aplicación · 45 min
 
 #### Explicación
 
@@ -445,7 +445,7 @@ Las tres pruebas `async` aprobaron: una espera la respuesta con `await`, otra co
 
 **Si no ves eso:** si `confirmation` se queja de concurrencia, el cierre de aviso debe ser `@Sendable`, como en `notificar`. Si el Ejemplo 1 no encuentra `Caso`, falta declararlo en el mismo archivo de pruebas.
 
-### Tema 3: Dobles de prueba: stub, fake, spy, mock y una red falsa · Avanzado · 45 min
+### Tema 3: Dobles de prueba: stub, fake, spy, mock y una red falsa · Integración · 45 min
 
 #### Explicación
 
@@ -696,7 +696,7 @@ El mock falló porque el servicio **no hizo** una llamada que debía hacer. Un s
 
 **Si no ves eso:** si el compilador protesta por la variable estática de `RedDeMentira`, copia el `nonisolated(unsafe)` tal como está: los datos compartidos entre pruebas deben estar marcados así en Swift 6. Si dos pruebas se pisan, la suite del Ejemplo 3 debe llevar `.serialized`.
 
-### Tema 4: Pruebas de vistas: capturas comparadas · Avanzado · 50 min
+### Tema 4: Pruebas de vistas: capturas comparadas · Integración · 50 min
 
 #### Explicación
 

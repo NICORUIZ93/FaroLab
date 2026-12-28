@@ -22,13 +22,15 @@ Bajar una tensión con una resistencia es como frenar un carro con el freno de m
 
 ### Tema 1: Marco teórico: pérdidas de conducción y conmutación · Fundamentos · 30 min
 
+#### Explicación
+
 En electrónica de potencia los semiconductores operan como **interruptores** (corte/bloqueo y conducción), nunca en zona lineal continua salvo en arranques suaves o protecciones. La potencia disipada total determina el tamaño del disipador y la eficiencia del convertidor:
 
 $$P_{\text{total}} = P_{\text{cond}} + P_{\text{sw}} + P_{\text{drv}} + P_{\text{bloqueo}}$$
 
 donde \(P_{\text{bloqueo}} = V_{\text{off}} I_{\text{fuga}}\) suele ser despreciable (\(<0{,}1\ \text{W}\)).
 
-#### 1.1 Pérdidas de conducción
+**1.1 Pérdidas de conducción**
 - **MOSFET (Si, SiC) y HEMT (GaN):** en conducción se comportan como una resistencia \(R_{DS(\text{on})}(T_J)\) dependiente de la temperatura de unión:
   $$P_{\text{cond,MOS}} = I_{D,\text{rms}}^2 \cdot R_{DS(\text{on})}(T_J)$$
   Para una onda rectangular de amplitud constante \(I_L\) y ciclo útil \(D\), \(I_{D,\text{rms}} = I_L\sqrt{D}\), por lo que \(P_{\text{cond,MOS}} = D \cdot I_L^2 \cdot R_{DS(\text{on})}(T_J)\).
@@ -37,7 +39,7 @@ donde \(P_{\text{bloqueo}} = V_{\text{off}} I_{\text{fuga}}\) suele ser despreci
   $$P_{\text{cond,D/IGBT}} = V_{F0} \cdot I_{\text{avg}} + r_d \cdot I_{\text{rms}}^2$$
   Con corriente rectangular de amplitud \(I_L\) y duración \(D\): \(I_{\text{avg}} = D \cdot I_L\) e \(I_{\text{rms}}^2 = D \cdot I_L^2\).
 
-#### 1.2 Pérdidas de conmutación y recuperación inversa (\(Q_{rr}\))
+**1.2 Pérdidas de conmutación y recuperación inversa (\(Q_{rr}\))**
 En conmutación dura (*hard switching*) sobre carga inductiva enclavada a \(V_{DC}\):
 
 1. **Transición lineal aproximada:** durante el encendido y apagado coexisten alta tensión y alta corriente:
@@ -45,7 +47,7 @@ En conmutación dura (*hard switching*) sobre carga inductiva enclavada a \(V_{D
 2. **Recuperación inversa del diodo (\(Q_{rr}\)):** al encender el interruptor principal, el diodo complementario debe evacuar su carga almacenada \(Q_{rr}\) antes de bloquear \(V_{DC}\). La corriente pico inversa \(I_{rr}\) atraviesa el interruptor principal mientras este aún soporta \(V_{DC}\), añadiendo una pérdida:
    $$P_{rr} \approx Q_{rr} \cdot V_{DC} \cdot f_s \qquad \text{con} \qquad Q_{rr} \approx \frac{1}{2} I_{rr} t_{rr}$$
 
-#### 1.3 Comparativa Si vs SiC vs GaN y Área de Operación Segura (SOA)
+**1.3 Comparativa Si vs SiC vs GaN y Área de Operación Segura (SOA)**
 
 | Tecnología | Tensión típica | \(Q_{rr}\) | Ventaja principal | Límite físico |
 |---|---|---|---|---|
@@ -56,9 +58,20 @@ En conmutación dura (*hard switching*) sobre carga inductiva enclavada a \(V_{D
 
 El **SOA** delimita la región \((V_{DS}, I_D)\) sin destrucción por: (1) límite de \(R_{DS(\text{on})}\), (2) corriente máxima de paquete \(I_{D,\max}\), (3) disipación térmica máxima, (4) tensión de ruptura \(BV_{DSS}\) y (5) *Spirito effect* (inestabilidad térmica en pulsos largos de baja \(V_{GS}\)).
 
+#### Ejemplos
+
 ---
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Marco teórico: pérdidas de conducción y conmutación»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Ejemplo resuelto y práctica guiada · Aplicación · 25 min
+
+#### Explicación
 
 Un MOSFET de SiC opera en un convertidor con carga inductiva enclavada a \(V_{DC} = 400\ \text{V}\), corriente de inductor constante \(I_L = 20\ \text{A}\), ciclo útil \(D = 0{,}60\) y frecuencia de conmutación \(f_s = 50\ \text{kHz}\). A \(T_J = 125^\circ\text{C}\), su resistencia es \(R_{DS(\text{on})} = 45\ \text{m}\Omega\), y los tiempos efectivos de cruce tensión-corriente son \(t_{\text{on,sw}} = 25\ \text{ns}\) y \(t_{\text{off,sw}} = 35\ \text{ns}\). El diodo complementario es Schottky de SiC (\(Q_{rr} \approx 0\)). Calcula \(I_{D,\text{rms}}\), \(P_{\text{cond}}\), \(P_{\text{sw}}\) y \(P_{\text{total}}\).
 
@@ -76,7 +89,7 @@ Un MOSFET de SiC opera en un convertidor con carga inductiva enclavada a \(V_{DC
 
 ---
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 
 Si duplicas la frecuencia de conmutación de \(50\ \text{kHz}\) a \(100\ \text{kHz}\) manteniendo iguales \(V_{DC}\), \(I_L\) y \(D\), ¿qué ocurre con \(P_{\text{cond}}\) y con \(P_{\text{sw}}\)?
 
@@ -90,14 +103,23 @@ Si duplicas la frecuencia de conmutación de \(50\ \text{kHz}\) a \(100\ \text{k
 
 ---
 
-#### Detecta el error
+**Detecta el error**
 
 Un estudiante calcula las pérdidas de conducción de un MOSFET usando \(R_{DS(\text{on})}(25^\circ\text{C}) = 30\ \text{m}\Omega\) del encabezado de la hoja de datos y la corriente media \(I_{D,\text{avg}} = D \cdot I_L\) en lugar de \(I_{D,\text{rms}}\). ¿Qué dos errores físicos comete?
 
 1. **Error cuadrático (\(I_{\text{avg}}\) vs \(I_{\text{rms}}\)):** la potencia óhmica es \(I^2 R\), proporcional al valor **RMS al cuadrado** (\(D I_L^2\)), nunca al cuadrado de la media (\(D^2 I_L^2\)). Con \(D = 0{,}25\), subestimaría las pérdidas por un factor de \(4\).
 2. **Error térmico:** en silicio y SiC, \(R_{DS(\text{on})}\) crece con la temperatura (típicamente \(1{,}5\times\text{ a }2{,}0\times\) entre \(25^\circ\text{C}\) y \(125^\circ\text{C}\)). Diseñar con el valor de \(25^\circ\text{C}\) provoca embalamiento térmico.
 
+#### Ejemplos
+
 ---
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejemplo resuelto y práctica guiada»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 1: ¿MOSFET o IGBT?
 
@@ -177,7 +199,9 @@ Por eso los trenes y los variadores grandes usan IGBT a pocos kilohertz, y los c
 
 ### Tema 3: Ejercicios propuestos · Integración · 40 min
 
-#### Ejercicio 1 (Nivel 1 · Conducción en diodo de rueda libre)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Conducción en diodo de rueda libre)**
 El diodo rápido de rueda libre de un convertidor Buck conduce una corriente constante \(I_L = 16\ \text{A}\) durante un intervalo \(1 - D = 0{,}35\). Su modelo lineal a \(125^\circ\text{C}\) es \(V_{F0} = 0{,}90\ \text{V}\) y \(r_d = 15\ \text{m}\Omega\). Calcula \(I_{D,\text{avg}}\), \(I_{D,\text{rms}}\) y \(P_{\text{cond}}\).
 
 <details>
@@ -192,7 +216,7 @@ El diodo rápido de rueda libre de un convertidor Buck conduce una corriente con
 
 </details>
 
-#### Ejercicio 2 (Nivel 2 · Impacto de la recuperación inversa \(Q_{rr}\))
+**Ejercicio 2 (Nivel 2 · Impacto de la recuperación inversa \(Q_{rr}\))**
 En un convertidor Boost a \(V_{DC} = 400\ \text{V}\) y \(f_s = 80\ \text{kHz}\), un diodo ultrarrápido de silicio presenta \(Q_{rr} = 180\ \text{nC}\) y \(t_{rr} = 30\ \text{ns}\) (aproximación triangular). Calcula la corriente pico inversa \(I_{rr}\) y la potencia adicional \(P_{rr}\) disipada en el MOSFET principal al encender. Compara el resultado con un diodo Schottky de SiC (\(Q_{rr} \approx 0\)).
 
 <details>
@@ -206,7 +230,7 @@ En un convertidor Boost a \(V_{DC} = 400\ \text{V}\) y \(f_s = 80\ \text{kHz}\),
 
 </details>
 
-#### Ejercicio 3 (Nivel 3 · Selección IGBT vs MOSFET SiC y frecuencia de cruce)
+**Ejercicio 3 (Nivel 3 · Selección IGBT vs MOSFET SiC y frecuencia de cruce)**
 Para un inversor de \(V_{DC} = 600\ \text{V}\), \(I_L = 30\ \text{A}\), \(D = 0{,}50\) y \(f_s = 25\ \text{kHz}\), comparas dos dispositivos a \(T_J = 125^\circ\text{C}\):
 - **IGBT:** \(V_{CE0} = 1{,}2\ \text{V}\), \(r_{ce} = 20\ \text{m}\Omega\), \(E_{\text{on}} + E_{\text{off}} = 2{,}4\ \text{mJ}\).
 - **MOSFET SiC:** \(R_{DS(\text{on})} = 80\ \text{m}\Omega\), \(E_{\text{on}} + E_{\text{off}} = 0{,}45\ \text{mJ}\).
@@ -233,7 +257,16 @@ Calcula las pérdidas totales de ambos a \(25\ \text{kHz}\) y determina la frecu
 
 </details>
 
+#### Ejemplos
+
 ---
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## 6. Resumen de fórmulas
 

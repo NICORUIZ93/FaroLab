@@ -11,7 +11,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde viven los registros y cómo se leen · Avanzado · 45 min
+### Tema 1: Dónde viven los registros y cómo se leen · Integración · 45 min
 
 #### Explicación
 
@@ -174,7 +174,7 @@ La primera línea es una entrada correcta: dice el usuario, la IP y la huella de
 
 **Si no ves eso:** si `auth.log` no existe, `rsyslog` no arrancó antes que SSH; reinicia el servicio con `docker compose restart servidor`. Si `oficina` no entra, busca `Authentication refused` en `auth.log`: SSH ignora la llave cuando otros pueden escribir en `authorized_keys`. Por eso se le pone permiso 600.
 
-### Tema 2: Cazar en los registros con tuberías y Python · Avanzado · 50 min
+### Tema 2: Cazar en los registros con tuberías y Python · Integración · 50 min
 
 #### Explicación
 
@@ -304,7 +304,7 @@ Con una sola ventana corta este caso pasa por «normal». La ventana larga con u
 
 **Si no ves eso:** si `cazar.py` no imprime nada, tu sistema escribe la fecha en el formato antiguo (`Dec 23 22:10:01`), sin año ni zona. Ubuntu 24.04 ya usa el formato nuevo; en uno anterior hay que adaptar `fromisoformat`.
 
-### Tema 3: Copia central: que nadie borre su rastro · Avanzado · 50 min
+### Tema 3: Copia central: que nadie borre su rastro · Integración · 50 min
 
 #### Explicación
 
@@ -417,7 +417,7 @@ Primero 0, después 1: la cola guardó el mensaje y lo entregó cuando `central`
 
 **Lo que este laboratorio no cubre:** el envío va sin cifrar porque la red es privada y de prueba. En producción se usa TLS (`gtls` en rsyslog) para que nadie lea ni falsifique mensajes en el camino.
 
-### Tema 4: Windows: leer un registro de seguridad real · Avanzado · 45 min
+### Tema 4: Windows: leer un registro de seguridad real · Integración · 45 min
 
 #### Explicación
 

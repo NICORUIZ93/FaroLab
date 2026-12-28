@@ -21,7 +21,9 @@ Da una palmada en una iglesia vacía: lo que escuchas durante dos segundos es la
 
 ### Tema 1: De dónde sale la integral de convolución · Aplicación · 35 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Conoces únicamente la respuesta de un sistema a un golpe unitario \(h(t)\). ¿Cómo calculas su salida ante **cualquier** señal \(x(t)\)?
 
 Cualquier señal \(x(t)\) se puede escribir por la propiedad de muestreo del impulso ([Módulo 1](/curso/senales-sistemas/1)) como una suma continua de impulsos desplazados: \(x(t) = \int_{-\infty}^\infty x(\tau)\,\delta(t - \tau)\,d\tau\). Si la respuesta al impulso \(\delta(t)\) es \(h(t)\):
@@ -34,28 +36,41 @@ Cualquier señal \(x(t)\) se puede escribir por la propiedad de muestreo del imp
 
 ![Convolución de un pulso rectangular con exponencial causal](/content/figures/senales/s03-convolucion.svg)
 
-#### Cómo no perder los límites de integración en la convolución gráfica
+**Cómo no perder los límites de integración en la convolución gráfica**
 El error más frecuente al evaluar \(\int_{-\infty}^{\infty} x(\tau) h(t - \tau)\,d\tau\) está en los límites de \(\tau\). Regla infalible:
 1. Si \(x(\tau)\) solo vive en \([a, b]\), entonces **\(a \le \tau \le b\)**.
 2. Si \(h(u)\) solo vive en \([c, d]\), entonces para \(h(t - \tau)\) exige \(c \le t - \tau \le d \iff \mathbf{t - d \le \tau \le t - c}\).
 3. La integral solo corre sobre la **intersección** de ambos intervalos: \([\max(a, t-d),\; \min(b, t-c)]\). Si el límite inferior supera al superior, la convolución vale \(0\).
 
-#### Procedimiento y ejemplo resuelto paso a paso (De dónde sale la integral de convolución)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (De dónde sale la integral de convolución)**
 
 **Ejemplo.** Respuesta al escalón de un sistema con \(h(t)=e^{-t}u(t)\): convoluciona \(x(t)=u(t)\) con \(h\):
 - \(y(t)=\int_0^t e^{-(t-\tau)}\,d\tau\) para \(t\ge 0\).
 - \(= e^{-t}\int_0^t e^{\tau}\,d\tau = e^{-t}(e^{t}-1) = \mathbf{(1-e^{-t})\,u(t)}\).
 - Tiende a 1 cuando \(t\to\infty\): el sistema de primer orden carga hacia su valor final.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «De dónde sale la integral de convolución»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Convolución gráfica y estabilidad BIBO · Aplicación · 35 min
+
+#### Explicación
 
 **Fundamento teórico:** La integral de convolución \(y(t) = \int_{-\infty}^{\infty} x(\tau)h(t-\tau)\,d\tau\) se interpreta gráficamente en cuatro pasos: (1) refleja \(h(\tau)\) para obtener \(h(-\tau)\), (2) desplázala en \(t\) para tener \(h(t-\tau)\), (3) multiplica punto a punto con \(x(\tau)\) e (4) integra el área de traslape. Un sistema LTI es BIBO estable si y solo si su respuesta al impulso es absolutamente integrable: \(\int_{-\infty}^\infty |h(t)|\,dt < \infty\).
 
 Para evaluar \(\int x(\tau)h(t-\tau)\,d\tau\) gráficamente: (1) dibuja \(x(\tau)\) y \(h(\tau)\); (2) **voltea** \(h(-\tau)\); (3) **desplaza** a \(h(t-\tau)\); (4) **multiplica e integra** el área superpuesta según los intervalos de \(t\). Además, un sistema LTI es BIBO estable si y solo si su respuesta al impulso es absolutamente integrable: \(\boxed{\,\int_{-\infty}^\infty \lvert h(t)\rvert\,dt < \infty\,}\).
 
-#### Ejemplo resuelto paso a paso: Convolución gráfica de dos pulsos
+**Ejemplo resuelto paso a paso: Convolución gráfica de dos pulsos**
 
 Calcula \(y(t) = x(t) * h(t)\) donde \(x(t) = u(t) - u(t-2)\) (pulso rectangular de ancho 2) y \(h(t) = u(t) - u(t-1)\) (pulso de ancho 1).
+
+#### Ejemplos
 
 - **Paso 1 — Refleja y desplaza \(h(\tau) \to h(t-\tau)\):** El pulso \(h(t-\tau)\) tiene soporte en \([t-1,\, t]\) con altura \(1\).
   - \(t < 0\) o \(t > 3\): sin traslape \(\implies y(t) = 0\).
@@ -63,6 +78,13 @@ Calcula \(y(t) = x(t) * h(t)\) donde \(x(t) = u(t) - u(t-2)\) (pulso rectangular
   - \(1 \le t \le 2\): \(h(t-\tau)\) cae completo dentro de \([0,2]\), área constante \(= 1\).
   - \(2 < t \le 3\): traslape en \([t-1, 2]\), área \(= 3 - t\).
 - **Paso 3 — Resultado y chequeo BIBO:** Forma un trapecio continuo de altura \(1\) y soporte \([0,3]\). Como \(\int_{-\infty}^\infty |h(t)|\,dt = 1 < \infty\), el sistema es **BIBO estable**.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Convolución gráfica y estabilidad BIBO»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 3: Sumar ecos, primero con números y después con integrales
 
@@ -142,7 +164,9 @@ Es la curva de carga y descarga de un capacitor. No es coincidencia: un circuito
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Convolución con impulso desplazado](/content/figures/senales/senales-sistemas-m3-fig2-813.svg)
 
@@ -155,7 +179,7 @@ Calcula \(x(t) * \delta(t - 3)\) si \(x(t) = e^{-2t}u(t)\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Estabilidad BIBO desde h(t)](/content/figures/senales/senales-sistemas-m3-fig3-813.svg)
 
@@ -169,7 +193,7 @@ Calcula \(x(t) * \delta(t - 3)\) si \(x(t) = e^{-2t}u(t)\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Convolución de escalón con exponencial](/content/figures/senales/senales-sistemas-m3-fig4-813.svg)
 
@@ -182,7 +206,7 @@ Calcula \(y(t) = u(t) * e^{-2t}u(t)\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Convolución de pulso rectangular con exponencial](/content/figures/senales/senales-sistemas-m3-fig5-813.svg)
 
@@ -196,7 +220,7 @@ Calcula la convolución mostrada en la figura: \(x(t) = u(t) - u(t-1)\) y \(h(t)
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Examen)
+**Ejercicio 5 (Nivel 3 · Examen)**
 
 ![Convolución discreta](/content/figures/senales/senales-sistemas-m3-fig6-813.svg)
 
@@ -211,7 +235,7 @@ Calcula \(y[n] = x[n] * h[n]\) para \(x[n] = \{1, 2, 1\}\) y \(h[n] = \{1, -1\}\
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice \(x(t) * \delta(t - 3)\) antes de integrar.
 
 <details>
@@ -221,7 +245,7 @@ Predice \(x(t) * \delta(t - 3)\) antes de integrar.
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno hizo la convolución gráfica deslizando \(h(\tau)\) sin voltearla. ¿Dónde está el error?
 
@@ -230,7 +254,16 @@ Un alumno hizo la convolución gráfica deslizando \(h(\tau)\) sin voltearla. ¿
 
 Lo que entró en el instante \(\tau\) lleva actuando \(t-\tau\) segundos, y por eso se multiplica por \(h(t-\tau)\). Visto en el eje \(\tau\), el signo menos es el volteo. Sin él, lo más antiguo pesaría como si fuera lo más reciente.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(y(t) = \int_{-\infty}^\infty x(\tau)h(t - \tau)\,d\tau\); BIBO \(\iff \int_{-\infty}^\infty \lvert h(t)\rvert\,dt < \infty\).
@@ -248,6 +281,8 @@ unidad:
 tolerancia: 1%
 pista: El pico ocurre con solape total de los pulsos.
 solucion: El área de solape máxima es \(1\times1=1\).
+paso: El área de solape máxima es \(1\times1=1\).
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -258,4 +293,6 @@ unidad:
 tolerancia: 0
 pista: Convolucionar con el impulso no cambia la señal.
 solucion: \(x(t)*\delta(t)=x(t)\).
+paso: \(x(t)*\delta(t)=x(t)\).
+paso: Resultado comprobado: 1.
 ```

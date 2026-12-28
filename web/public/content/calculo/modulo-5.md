@@ -17,13 +17,15 @@ Las integrales con límite infinito dan origen a la transformada de Laplace; las
 
 ## Aprende construyendo
 
-### Tema 1: Límites de integración infinitos · Básico · 25 min
+### Tema 1: Límites de integración infinitos · Fundamentos · 25 min
+
+#### Explicación
 
 > 📖 Larson 8.8 (PDF 598–600). Estudia los **Ejemplos 8.8.1–8.8.4**.
 
 **Fundamento teórico:** Una integral impropia en \([a,\infty)\) no se evalúa sustituyendo el símbolo \(\infty\); se define como \(\lim_{b\to\infty}\int_a^b f(x)\,dx\). Para funciones potencia \(\int_1^\infty x^{-p}\,dx\), la integral converge únicamente si \(p > 1\) (la cola decae suficientemente rápido como para encerrar área finita).
 
-#### Problema de apertura
+**Problema de apertura**
 La integral de Laplace va de \(0\) a \(\infty\): \(\int_0^\infty e^{-st}\,dt\). ¿Para qué valores de \(s\) da un número finito y para cuáles explota?
 
 Una integral sobre \([a, \infty)\) se define reemplazando \(\infty\) por una variable \(b\) y tomando el límite:
@@ -32,21 +34,43 @@ Una integral sobre \([a, \infty)\) se define reemplazando \(\infty\) por una var
 \boxed{\,\int_a^\infty f(t)\,dt = \lim_{b \to \infty} \int_a^b f(t)\,dt\,}
 \]
 
+#### Ejemplos
+
 Si el límite es finito, la integral **converge**; si es \(\pm\infty\) o no existe, **diverge**.
 
-### Tema 2: Integrandos no acotados · Básico · 20 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Límites de integración infinitos»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Integrandos no acotados · Fundamentos · 20 min
+
+#### Explicación
 
 > 📖 Larson 8.8 (PDF 602–603). Estudia los **Ejemplos 8.8.6–8.8.8** (discontinuidad infinita).
 
 **Fundamento teórico:** Si \(f(x)\) tiene una asíntota vertical en un extremo o dentro de \([a,b]\), aplicar el TFC directamente produce resultados falsos (por ejemplo, calcular \(\int_{-1}^1 x^{-2}\,dx = -2\) para una función positiva). Debes partir la integral en la discontinuidad y evaluar límites laterales hacia el punto singular.
 
+#### Ejemplos
+
 Si \(f(t)\) tiene una asíntota vertical en un extremo (p. ej. \(t = 0\) en \(\int_0^1 \frac{dt}{\sqrt{t}}\)), se reemplaza el extremo conflictivo por \(a \to 0^+\): \(\lim_{a\to 0^+}\bigl[2\sqrt{t}\bigr]_a^1 = 2 - 0 = 2\).
 
-### Tema 3: Convergencia de ∫₀^∞ e^{-st} f(t) dt (antesala de Laplace) · Intermedio · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Integrandos no acotados»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Convergencia de ∫₀^∞ e^{-st} f(t) dt (antesala de Laplace) · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Larson 8.8, ejercicios 103–110 (PDF 608): la **transformada de Laplace** como integral impropia. Hazlos después de este tema.
 
-#### Ejemplo resuelto 3.1: La integral que define a \(\mathcal{L}\{1\}\) y \(\mathcal{L}\{t\}\)
+**Ejemplo resuelto 3.1: La integral que define a \(\mathcal{L}\{1\}\) y \(\mathcal{L}\{t\}\)**
 Calcula \(\int_0^\infty e^{-st}\,dt\) y \(\int_0^\infty t\,e^{-st}\,dt\) indicando la condición de convergencia sobre \(s \in \mathbb{R}\).
 
 **Solución paso a paso:**
@@ -72,40 +96,73 @@ Para que \(e^{-sb} \to 0\) cuando \(b \to \infty\), el exponente debe ser negati
 
 Por L'Hôpital (con \(s > 0\)), \(\lim_{b\to\infty} \frac{b}{e^{sb}} = \lim_{b\to\infty} \frac{1}{s e^{sb}} = 0\). Luego:
 
+#### Ejemplos
+
 \[
 \boxed{\,\int_0^\infty t\,e^{-st}\,dt = \frac{1}{s^2} \qquad (s > 0)\,}
 \]
 
-### Tema 4: Sucesiones, series y la serie geométrica · Básico · 25 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Convergencia de ∫₀^∞ e^{-st} f(t) dt (antesala de Laplace)»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 4: Sucesiones, series y la serie geométrica · Aplicación · 25 min
+
+#### Explicación
 
 > 📖 Larson 9.1 y 9.2 (PDF 614–631). Estudia los **Ejemplos 9.1.1–9.1.5** (sucesiones) y **9.2.1–9.2.4** (series y serie geométrica).
 
 **Fundamento teórico:** Una *sucesión* es una lista ordenada \(a_n\), mientras que una *serie* es la suma acumulada de sus términos \(S = \sum a_n\). Que \(a_n \to 0\) es necesario pero **no suficiente** para que la serie converja (ejemplo clásico: la serie armónica \(\sum 1/n\) diverge). En la serie geométrica \(\sum ar^n\), converge a \(\frac{a}{1-r}\) si y solo si \(|r| < 1\).
 
-#### Problema de apertura
+**Problema de apertura**
 ¿Cómo calcula una computadora \(\operatorname{sen}(0.1)\) o demuestra que \(e^{j\theta} = \cos\theta + j\operatorname{sen}\theta\) usando solo sumas y potencias?
 
 Una **serie geométrica** suma potencias sucesivas de una razón \(r\): \(S_n = a + ar + ar^2 + \dots + ar^{n-1}\). Multiplicando por \(r\) y restando: \(S_n - r S_n = a(1 - r^n) \implies S_n = \frac{a(1 - r^n)}{1 - r}\). Si \(\lvert r\rvert < 1\), \(r^n \to 0\) cuando \(n \to \infty\):
+
+#### Ejemplos
 
 \[
 \boxed{\,\sum_{k=0}^\infty a\,r^k = \frac{a}{1 - r} \qquad (\lvert r\rvert < 1)\,}
 \]
 
-### Tema 5: Criterio de la razón · Básico · 20 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Sucesiones, series y la serie geométrica»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 5: Criterio de la razón · Aplicación · 20 min
+
+#### Explicación
 
 > 📖 Larson 9.6 (PDF 659–661). Estudia los **Ejemplos 9.6.1–9.6.3**.
 
 **Fundamento teórico:** El criterio de la razón compara términos consecutivos mediante \(L = \lim_{n\to\infty}|a_{n+1}/a_n|\) para ver si la serie se comporta asintóticamente como una geométrica de razón \(L\). Si \(L<1\) converge absolutamente; si \(L>1\) diverge; si \(L=1\) el criterio no decide y debes usar otro método (integral o comparación).
 
+#### Ejemplos
+
 Si en una serie \(\sum a_k\) el cociente \(\lim_{k\to\infty}\left\lvert\frac{a_{k+1}}{a_k}\right\rvert = L < 1\), la serie converge absolutamente. Con este criterio todas las series de Taylor de \(e^x, \operatorname{sen} x, \cos x\) convergen para todo \(x \in \mathbb{R}\).
 
-### Tema 6: Polinomios y series de Taylor y Maclaurin deducidos · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Criterio de la razón»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 6: Polinomios y series de Taylor y Maclaurin deducidos · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Larson 9.7 (PDF 668–675). Estudia los **Ejemplos 9.7.1–9.7.5** (polinomios de Taylor y Maclaurin).
 
 **Fundamento teórico:** Para dominar **Polinomios y series de Taylor y Maclaurin deducidos**, identifica primero qué hipótesis matemáticas exige el teorema o método, qué magnitud física o geométrica representa cada símbolo y en qué casos límite pierde validez. Comprobar unidades, signos y casos extremos mentalmente antes de operar reduce la mayoría de errores en problemas avanzados.
 
-#### De dónde sale \(a_k = \dfrac{f^{(k)}(0)}{k!}\)
+**De dónde sale \(a_k = \dfrac{f^{(k)}(0)}{k!}\)**
 Queremos representar una función suave como un polinomio infinito alrededor de \(x = 0\):
 
 \[
@@ -121,9 +178,20 @@ Al evaluar en \(x = 0\), solo sobrevive \(c_0 = f(0)\). Derivamos término a té
 \boxed{\,f(x) = \sum_{k=0}^\infty \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k\,}
 \]
 
+#### Ejemplos
+
 ![Aproximación de sen(x) mediante polinomios de Taylor](/content/figures/calculo/m10-taylor-seno.svg)
 
-### Tema 7: Series de e^x, sen x, cos x y demostración de la fórmula de Euler · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Polinomios y series de Taylor y Maclaurin deducidos»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 7: Series de e^x, sen x, cos x y demostración de la fórmula de Euler · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Larson 9.10 (PDF 696–704). Estudia los **Ejemplos 9.10.1–9.10.3**, y la lista de series de potencias de funciones elementales al final de la sección. La fórmula de Euler no está en Larson: la demuestras aquí.
 
@@ -137,8 +205,10 @@ e^x &= 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \frac{x^5}{5!}
 \end{aligned}
 \]
 
-#### Demostración de la fórmula de Euler
+**Demostración de la fórmula de Euler**
 Sustituimos \(x = j\theta\) en la serie de \(e^x\), recordando que \(j^2 = -1\), \(j^3 = -j\), \(j^4 = 1\), \(j^5 = j\):
+
+#### Ejemplos
 
 \[
 \begin{aligned}
@@ -147,6 +217,13 @@ e^{j\theta} &= 1 + j\theta + \frac{(j\theta)^2}{2!} + \frac{(j\theta)^3}{3!} + \
 &= \boxed{\,\cos\theta + j\operatorname{sen}\theta\,}
 \end{aligned}
 \]
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Series de e^x, sen x, cos x y demostración de la fórmula de Euler»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 5: Transformadas de Laplace desde la definición y el ángulo pequeño
 
@@ -252,7 +329,7 @@ python3 taller5.py
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Calcula \(\int_0^\infty 6 e^{-3t}\,dt\).
 
@@ -263,7 +340,7 @@ Calcula \(\int_0^\infty 6 e^{-3t}\,dt\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Determina si \(\int_1^\infty \dfrac{1}{x^2}\,dx\) y \(\int_1^\infty \dfrac{1}{x}\,dx\) convergen o divergen.
 
@@ -275,7 +352,7 @@ Determina si \(\int_1^\infty \dfrac{1}{x^2}\,dx\) y \(\int_1^\infty \dfrac{1}{x}
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 Calcula \(\int_0^4 \dfrac{1}{\sqrt{x}}\,dx\).
 
@@ -286,7 +363,7 @@ Calcula \(\int_0^4 \dfrac{1}{\sqrt{x}}\,dx\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 Calcula \(\int_0^\infty e^{-at} e^{-st}\,dt\) indicando para qué valores de \(s\) converge.
 
@@ -297,7 +374,7 @@ Calcula \(\int_0^\infty e^{-at} e^{-st}\,dt\) indicando para qué valores de \(s
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 Calcula \(\int_{-\infty}^{\infty} \dfrac{1}{1 + x^2}\,dx\).
 
@@ -308,7 +385,7 @@ Calcula \(\int_{-\infty}^{\infty} \dfrac{1}{1 + x^2}\,dx\).
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 Calcula \(\int_0^\infty x e^{-x^2}\,dx\).
 
@@ -319,7 +396,7 @@ Calcula \(\int_0^\infty x e^{-x^2}\,dx\).
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 Usa la fórmula cíclica del capítulo 4 para calcular \(\int_0^\infty e^{-st}\cos(\omega t)\,dt\) (\(s > 0\)).
 
@@ -330,7 +407,7 @@ Usa la fórmula cíclica del capítulo 4 para calcular \(\int_0^\infty e^{-st}\c
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice qué pasa cuando \(s = -1\) en \(\int_0^b e^{-(-1)t}\,dt = \int_0^b e^t\,dt\) al crecer \(b\).
 
 <details>
@@ -340,7 +417,7 @@ Diverge a \(\infty\); requiere \(\mathbf{s > 0}\).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero evaluó \(\int_{-1}^1 \frac{1}{x^2}\,dx = [-1/x]_{-1}^1 = -2\). ¿Dónde está el error?
 
@@ -351,7 +428,7 @@ La función es siempre positiva: un resultado negativo es imposible. En \(x = 0\
 
 </details>
 
-#### Ejercicio 8 (Nivel 1 · Básico)
+**Ejercicio 8 (Nivel 1 · Básico)**
 
 Calcula la suma exacta de \(\sum_{k=0}^\infty 3\left(\frac{1}{4}\right)^k\).
 
@@ -362,7 +439,7 @@ Calcula la suma exacta de \(\sum_{k=0}^\infty 3\left(\frac{1}{4}\right)^k\).
 
 </details>
 
-#### Ejercicio 9 (Nivel 1 · Básico)
+**Ejercicio 9 (Nivel 1 · Básico)**
 
 Escribe los cuatro primeros términos de la serie de Maclaurin de \(e^{-2x}\).
 
@@ -373,7 +450,7 @@ Escribe los cuatro primeros términos de la serie de Maclaurin de \(e^{-2x}\).
 
 </details>
 
-#### Ejercicio 10 (Nivel 1 · Básico)
+**Ejercicio 10 (Nivel 1 · Básico)**
 
 Usa \(\cos x \approx 1 - x^2/2\) para aproximar \(\cos(0.1)\) y compara con el error.
 
@@ -384,7 +461,7 @@ Usa \(\cos x \approx 1 - x^2/2\) para aproximar \(\cos(0.1)\) y compara con el e
 
 </details>
 
-#### Ejercicio 11 (Nivel 2 · Intermedio)
+**Ejercicio 11 (Nivel 2 · Intermedio)**
 
 A partir de la serie geométrica \(\frac{1}{1 - u} = \sum_{k=0}^\infty u^k\), halla la serie de \(\frac{1}{1 + x^2}\).
 
@@ -395,7 +472,7 @@ A partir de la serie geométrica \(\frac{1}{1 - u} = \sum_{k=0}^\infty u^k\), ha
 
 </details>
 
-#### Ejercicio 12 (Nivel 2 · Intermedio)
+**Ejercicio 12 (Nivel 2 · Intermedio)**
 
 Halla los 3 primeros términos de Taylor de \(f(x) = \ln x\) alrededor de \(x_0 = 1\).
 
@@ -406,7 +483,7 @@ Halla los 3 primeros términos de Taylor de \(f(x) = \ln x\) alrededor de \(x_0 
 
 </details>
 
-#### Ejercicio 13 (Nivel 2 · Intermedio)
+**Ejercicio 13 (Nivel 2 · Intermedio)**
 
 Usa series de Maclaurin para calcular \(\lim_{x \to 0} \dfrac{\operatorname{sen} x - x}{x^3}\).
 
@@ -417,7 +494,7 @@ Usa series de Maclaurin para calcular \(\lim_{x \to 0} \dfrac{\operatorname{sen}
 
 </details>
 
-#### Ejercicio 14 (Nivel 3 · Examen)
+**Ejercicio 14 (Nivel 3 · Examen)**
 
 Expande \(e^{-Ts}\) hasta orden 2 y compárala con la fracción \(\frac{1 - Ts/2}{1 + Ts/2}\) hasta orden 2.
 
@@ -428,7 +505,7 @@ Expande \(e^{-Ts}\) hasta orden 2 y compárala con la fracción \(\frac{1 - Ts/2
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice el valor de la serie geométrica \(1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots\).
 
 <details>
@@ -438,7 +515,7 @@ Predice el valor de la serie geométrica \(1 + \frac{1}{2} + \frac{1}{4} + \frac
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero aplicó \(\sum_{k=0}^{\infty} r^k = \frac{1}{1-r}\) con \(r = 2\) y obtuvo \(-1\). ¿Dónde está el error?
 
@@ -487,6 +564,8 @@ unidad:
 tolerancia: 1%
 pista: Antiderivada \(-1/x\), evaluada de 1 a \(\infty\).
 solucion: \(0-(-1)=1\): converge.
+paso: \(0-(-1)=1\): converge.
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -497,4 +576,6 @@ unidad:
 tolerancia: 1%
 pista: Serie geométrica con \(r=1/2\): suma \(=1/(1-r)\).
 solucion: \(1/(1-\tfrac12)=1/\tfrac12=2\).
+paso: \(1/(1-\tfrac12)=1/\tfrac12=2\).
+paso: Resultado comprobado: 2.
 ```

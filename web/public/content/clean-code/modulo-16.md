@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -159,7 +159,7 @@ Compila sin una advertencia: en un solo módulo, Spring está al alcance del dom
 **Si no ves eso:** si el aviso del paso 1 llega a `mensajes.py` en vez del log, arrancaste con `--args` → arranca sin argumentos. Si el paso 3 falla con `cannot find symbol: variable StringUtils`, borraste el `import` pero dejaste una llamada a `StringUtils`.
 
 
-### Tema 2: Gradle multimódulo · Intermedio · 25 min
+### Tema 2: Gradle multimódulo · Aplicación · 25 min
 
 #### Explicación
 
@@ -388,7 +388,7 @@ La aplicación funciona igual que en el capítulo 15: no cambió ni una línea d
 
 **Si no ves eso:** si Gradle dice `Project 'domain' not found`, `settings.gradle` no incluye ese módulo o la carpeta tiene otro nombre → deben coincidir letra por letra. Si `./gradlew bootRun` sin prefijo no arranca, es normal: la tarea es `:adapters:bootRun`. Si queda una carpeta `src/` en la raíz, faltó mover algo.
 
-### Tema 3: El compilador vigila las fronteras · Intermedio · 15 min
+### Tema 3: El compilador vigila las fronteras · Aplicación · 15 min
 
 #### Explicación
 
@@ -520,7 +520,7 @@ BUILD FAILED in 7s
 **Si no ves eso:** si en el paso 1 compila, `domain/build.gradle` tiene Spring entre sus dependencias o hereda una del `build.gradle` de la raíz → en el ejemplo, `domain` solo trae JUnit y AssertJ. Si en el ejemplo 2 compila, `application/build.gradle` tiene `implementation project(':adapters')`, una flecha hacia afuera que no debe estar.
 
 
-### Tema 4: ArchUnit: pruebas que vigilan la arquitectura · Avanzado · 25 min
+### Tema 4: ArchUnit: pruebas que vigilan la arquitectura · Integración · 25 min
 
 #### Explicación
 
@@ -724,7 +724,7 @@ La regla `laWebSoloUsaPuertosDeEntrada` falla y lista cada lugar donde el contro
 **Si no ves eso:** si Gradle dice que ninguna prueba coincide con `*ArquitecturaTest`, la prueba no está en `adapters/src/test/java/...` o en Windows las comillas simples no funcionan → usa comillas dobles: `--tests "*ArquitecturaTest"`. Si sale `package com.tngtech.archunit... does not exist`, falta la línea de `testImplementation` de ArchUnit.
 
 
-### Tema 5: El error más común: olvidar implementation project(...) · Básico · 10 min
+### Tema 5: El error más común: olvidar implementation project(...) · Integración · 10 min
 
 #### Explicación
 

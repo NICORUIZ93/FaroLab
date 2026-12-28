@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de cada archivo: cópialo en tu aplicació
 
 ## Aprende construyendo
 
-### Tema 1: Inyección de dependencias (DI) · Básico · 15 min
+### Tema 1: Inyección de dependencias (DI) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -146,7 +146,7 @@ La vitrina usa todo lo que trae el servicio que recibió.
 
 **Si no ves eso:** la página queda en blanco → falta `imports: [Vitrina]` en `app.ts` o el HTML no dice `<app-vitrina />`. La terminal marca que no encuentra `Service` → tu proyecto no es Angular 22: usa `@Injectable({ providedIn: 'root' })`, que se ve en el capítulo siguiente.
 
-### Tema 2: inject() · Básico · 15 min
+### Tema 2: inject() · Fundamentos · 15 min
 
 #### Explicación
 
@@ -252,7 +252,7 @@ export class Vitrina {
 
 **Si no ves eso:** la consola sale vacía → recarga con F5 con la consola abierta, porque el mensaje sale una sola vez al crear el componente. La terminal marca que no encuentra `inject` en `cajero.ts` → agrégalo al `import { Service, inject } from '@angular/core'`.
 
-### Tema 3: Proveedores: useClass · Intermedio · 20 min
+### Tema 3: Proveedores: useClass · Aplicación · 20 min
 
 #### Explicación
 
@@ -350,7 +350,7 @@ La página funciona, pero la consola avisa: `DEPRECATED: DI is instantiating a t
 
 **Si no ves eso:** sigue saliendo 2500 → el proveedor `{ provide: Precios, useClass: PreciosNavidad }` no quedó dentro de la lista `providers` de `app.config.ts`, o no guardaste ese archivo. La terminal pide `override` → falta esa palabra delante de `pan()` en `PreciosNavidad`.
 
-### Tema 4: InjectionToken y useValue · Intermedio · 15 min
+### Tema 4: InjectionToken y useValue · Aplicación · 15 min
 
 #### Explicación
 
@@ -506,7 +506,7 @@ export class Encabezado {
 
 **Si no ves eso:** la página queda en blanco y la consola (F12) dice `NG0201: No provider found for` → el token no tiene su línea `{ provide: ..., useValue: ... }` en `app.config.ts` (es el error del tema 8). Sale el título pero no el pedido mínimo → no guardaste `encabezado.ts` o le falta `PEDIDO_MINIMO` en su `import`.
 
-### Tema 5: useFactory · Intermedio · 15 min
+### Tema 5: useFactory · Aplicación · 15 min
 
 #### Explicación
 
@@ -651,7 +651,7 @@ export const appConfig: ApplicationConfig = {
 
 **Si no ves eso:** la terminal marca que no encuentra `inject` en `app.config.ts` → agrégalo al `import` de `@angular/core` de ese archivo. En el ejemplo 2, si la terminal dice `TS2305: Module '"./tokens"' has no exported member 'SALUDO'`, `app.config.ts` todavía importa `SALUDO`: cámbialo por el del ejemplo 2.
 
-### Tema 6: Jerarquía de inyectores · Intermedio · 20 min
+### Tema 6: Jerarquía de inyectores · Aplicación · 20 min
 
 #### Explicación
 
@@ -826,7 +826,7 @@ El encabezado recibe el nombre de la raíz. La sucursal encuentra `NOMBRE_TIENDA
 
 **Si no ves eso:** en el paso 2 las dos siguen igual → no guardaste `caja.ts` o pusiste `providers` en `app.ts` en vez de en `Caja`. En el paso 3 la página queda en blanco → `app.config.ts` debe tener el `NOMBRE_TIENDA` del ejemplo 1 del tema 4.
 
-### Tema 7: Inyección por constructor · Básico · 10 min
+### Tema 7: Inyección por constructor · Aplicación · 10 min
 
 #### Explicación
 
@@ -970,7 +970,7 @@ La página es idéntica. Se borró el constructor y se agregó `inject` al `impo
 
 **Si no ves eso:** la terminal dice que `precios` no existe en la plantilla → te faltó `private` o `protected` delante del parámetro: sin esa palabra no se crea el campo. En el ejemplo 3, si sale un error con `contador`, quedó el constructor viejo junto a los campos nuevos: bórralo.
 
-### Tema 8: El error más común: NG0203 · Básico · 10 min
+### Tema 8: El error más común: NG0203 · Aplicación · 10 min
 
 #### Explicación
 

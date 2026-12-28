@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Anatomía del workspace · Básico · 15 min
+### Tema 1: Anatomía del workspace · Fundamentos · 15 min
 
 #### Explicación
 
@@ -107,7 +107,7 @@ Las letras de `main-…js` cambian cuando cambia el código. Ojo: todo lo que po
 
 **Si no ves eso:** `ls` dice que `src` no existe → la terminal está en otra carpeta; entra con `cd mi-primera-app`. La dirección `/horario.txt` dice `Cannot GET` → el archivo no está dentro de `public/` o el nombre no es exactamente `horario.txt`.
 
-### Tema 2: index.html, main.ts y bootstrapApplication · Básico · 15 min
+### Tema 2: index.html, main.ts y bootstrapApplication · Fundamentos · 15 min
 
 #### Explicación
 
@@ -272,7 +272,7 @@ ERROR RuntimeError: NG05104: The selector "app-tienda" did not match any element
 
 **Si no ves eso:** la pestaña no cambia en el ejemplo 2 → el navegador guardó la página vieja; recarga con F5. En el paso 1 la página sigue normal → no guardaste `app.ts` (la pestaña de VS Code muestra un punto blanco); guarda con Ctrl + S.
 
-### Tema 3: app.config.ts y los providers · Básico · 10 min
+### Tema 3: app.config.ts y los providers · Fundamentos · 10 min
 
 #### Explicación
 
@@ -415,7 +415,7 @@ ERROR RuntimeError: NG0701: Missing locale data for the locale "es-CO".
 
 **Si no ves eso:** el precio no cambia de formato en el ejemplo 2 → `app.config.ts` no se guardó o el provider quedó fuera de los corchetes de `providers`; revisa la coma antes de `{ provide: LOCALE_ID, … }`. La terminal marca un error en `'@angular/common/locales/es-CO'` → hay un error de escritura en esa ruta; cópiala tal cual.
 
-### Tema 4: ng generate · Básico · 15 min
+### Tema 4: ng generate · Fundamentos · 15 min
 
 #### Explicación
 
@@ -494,7 +494,7 @@ La CLI no crea nada. Escribe `ng g c inicio` (o `ng g component inicio`). `ng g 
 
 **Si no ves eso:** la CLI responde que el comando debe ejecutarse dentro de un workspace de Angular → estás fuera del proyecto; entra con `cd mi-primera-app`. La carpeta `paginas` sí aparece en el paso 2 → olvidaste `--dry-run`; bórrala a mano si no la quieres.
 
-### Tema 5: Standalone, sin NgModules · Básico · 10 min
+### Tema 5: Standalone, sin NgModules · Fundamentos · 10 min
 
 #### Explicación
 

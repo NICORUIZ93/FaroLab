@@ -18,22 +18,35 @@ La integral es la operación inversa de la derivada y, a la vez, una suma infini
 
 ## Aprende construyendo
 
-### Tema 1: Antiderivada como operación inversa de la derivada · Básico · 25 min
+### Tema 1: Antiderivada como operación inversa de la derivada · Fundamentos · 25 min
+
+#### Explicación
 
 > 📖 Larson 4.1 (PDF 266–270). Estudia los **Ejemplos 4.1.1–4.1.6** (antiderivadas y reescribir antes de integrar).
 
 **Fundamento teórico:** Si derivar responde «¿cuál es la tasa de cambio de esta función?», antiderivar responde el problema inverso: «conocida la velocidad o tasa \(f(x)\), ¿qué función \(F(x)\) la produjo?». Como la derivada de cualquier constante \(C\) es cero, existen infinitas antiderivadas paralelas verticalmente \(F(x)+C\), llamadas integral indefinida.
 
-#### Problema de apertura
+**Problema de apertura**
 Conoces la corriente \(i(t)\) que entra a un capacitor y su voltaje inicial \(v_C(0) = 3\,\text{V}\). ¿Cómo reconstruyes \(v_C(t)\) en cualquier instante?
 
 Una función \(F(x)\) es una **antiderivada** de \(f(x)\) si \(F'(x) = f(x)\). Como la derivada de cualquier constante \(C\) es cero, todas las antiderivadas difieren en una constante arbitraria \(+ C\):
+
+#### Ejemplos
 
 \[
 \boxed{\,\int f(x)\,dx = F(x) + C \iff F'(x) = f(x)\,}
 \]
 
-### Tema 2: Tabla de integrales básicas deducida de la tabla de derivadas · Básico · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Antiderivada como operación inversa de la derivada»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Tabla de integrales básicas deducida de la tabla de derivadas · Fundamentos · 35 min
+
+#### Explicación
 
 > 📖 Larson 4.1 (PDF 268–269): tabla de reglas básicas de integración, obtenida de la de derivación.
 
@@ -47,7 +60,7 @@ Cada regla se justifica derivando el lado derecho:
 | \(\int \operatorname{sen}(kx)\,dx\) | \(-\dfrac{1}{k}\cos(kx) + C\) | \(\frac{d}{dx}(-\frac{1}{k}\cos kx) = \operatorname{sen} kx\) |
 | \(\int \cos(kx)\,dx\) | \(\dfrac{1}{k}\operatorname{sen}(kx) + C\) | \(\frac{d}{dx}(\frac{1}{k}\operatorname{sen} kx) = \cos kx\) |
 
-#### Ejemplo resuelto 2.1: Granville pág. 239, problema 59
+**Ejemplo resuelto 2.1: Granville pág. 239, problema 59**
 Calcula la integral indefinida siguiente:
 
 ![Integrando y antiderivada (Granville #59)](/content/figures/calculo/m05-integral-granville.svg)
@@ -64,18 +77,31 @@ Calcula la integral indefinida siguiente:
 \end{aligned}
 \]
 
+#### Ejemplos
+
 **Comprobación:** Derivando: \(\frac{2\sqrt{5}}{15}\cdot\frac{3}{2} x^{1/2} + 2\sqrt{5}\cdot\frac{1}{2}x^{-1/2} = \frac{\sqrt{5x}}{5} + \frac{5}{\sqrt{5x}}\). Verificación exacta.
 
-### Tema 3: Condiciones iniciales: de la aceleración a la posición, de i(t) a q(t) · Intermedio · 30 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Tabla de integrales básicas deducida de la tabla de derivadas»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Condiciones iniciales: de la aceleración a la posición, de i(t) a q(t) · Aplicación · 30 min
+
+#### Explicación
 
 > 📖 Larson 4.1 (PDF 271–272). Estudia los **Ejemplos 4.1.7** (solución particular) y **4.1.8** (movimiento vertical).
 
 **Fundamento teórico:** La familia \(F(x)+C\) describe infinitas trayectorias posibles con la misma dinámica; para seleccionar la única trayectoria física real necesitas una **condición inicial** (como posición inicial \(x(0)\) o carga inicial \(q(0)\) en un condensador). Al integrar la corriente \(i(t)\) desde \(t_0\) hasta \(t\), obtienes \(q(t) = q(t_0) + \int_{t_0}^t i(\tau)\,d\tau\).
 
-#### Ejemplo resuelto 3.1: Voltaje en un capacitor a partir de la corriente
+**Ejemplo resuelto 3.1: Voltaje en un capacitor a partir de la corriente**
 Un capacitor de \(C = 2\,\text{mF}\) tiene voltaje inicial \(v_C(0) = 3\,\text{V}\) y recibe \(i(t) = 6 e^{-10t}\,\text{mA}\). Halla \(v_C(t)\) usando \(v_C(t) = \frac{1}{C}\int i(t)\,dt\).
 
 **Solución paso a paso:**
+
+#### Ejemplos
 
 \[
 \begin{aligned}
@@ -84,43 +110,74 @@ v_C(0) &= -0.3(1) + K = 3 \implies K = 3.3\,\text{V} \implies \mathbf{v_C(t) = 3
 \end{aligned}
 \]
 
-### Tema 4: Área bajo la curva y sumas de Riemann · Básico · 25 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Condiciones iniciales: de la aceleración a la posición, de i(t) a q(t)»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 4: Área bajo la curva y sumas de Riemann · Aplicación · 25 min
+
+#### Explicación
 
 > 📖 Larson 4.2 y 4.3 (PDF 277–295). Estudia los **Ejemplos 4.2.3–4.2.6** (aproximar y hallar el área por límite) y **4.3.2–4.3.4** (integral definida).
 
 **Fundamento teórico:** Cuando la tasa de cambio no es constante, no puedes multiplicar «base por altura» una sola vez. Divides el intervalo \([a,b]\) en \(n\) subintervalos de ancho \(\Delta x\), aproximas el área de cada franja por un rectángulo \(f(x_i^*)\Delta x\) y sumas. La integral definida \(\int_a^b f(x)\,dx\) es el límite exacto de estas sumas de Riemann cuando \(n\to\infty\) y \(\Delta x\to 0\).
 
-#### Problema de apertura
+**Problema de apertura**
 Una onda senoidal \(V_m\operatorname{sen}(\omega t)\) tiene promedio cero en un ciclo, pero aun así calienta una resistencia. ¿Cómo calculas su valor DC equivalente (RMS)?
 
 Dividimos \([a, b]\) en \(n\) subintervalos de ancho \(\Delta x = \frac{b-a}{n}\) y sumamos rectángulos de área \(f(x_k)\Delta x\). Al hacer \(n \to \infty\), el error desaparece y obtenemos la **integral definida**:
 
 ![Sumas de Riemann](/content/figures/calculo/m06-riemann.svg)
 
+#### Ejemplos
+
 \[
 \boxed{\,\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{k=1}^n f(x_k)\,\Delta x\,}
 \]
 
-### Tema 5: Teorema Fundamental del Cálculo (justificado) · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Área bajo la curva y sumas de Riemann»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 5: Teorema Fundamental del Cálculo (justificado) · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Larson 4.4 (PDF 300–310). Estudia los **Ejemplos 4.4.1–4.4.3** (primer teorema fundamental) y **4.4.7** (segundo teorema fundamental).
 
 **Fundamento teórico:** El Teorema Fundamental del Cálculo (TFC) unifica las dos ramas del cálculo: (1) la tasa a la que crece el área acumulada \(A(x) = \int_a^x f(t)\,dt\) es exactamente la altura actual \(f(x)\); (2) la acumulación neta \(\int_a^b f(x)\,dx\) equivale al cambio neto de cualquier antiderivada \(F(b)-F(a)\), evitando calcular límites de sumas infinitas.
 
-#### De dónde sale \(\int_a^b f(x)\,dx = F(b) - F(a)\)
+**De dónde sale \(\int_a^b f(x)\,dx = F(b) - F(a)\)**
 Define la función área acumulada \(A(x) = \int_a^x f(t)\,dt\). Cuando \(x\) aumenta un paso pequeño \(h\), el área extra \(A(x+h) - A(x)\) es un rectángulo delgado de ancho \(h\) y altura aproximada \(f(x)\), es decir, \(\frac{A(x+h)-A(x)}{h} \approx f(x)\). Tomando \(h \to 0\), **la derivada del área acumulada es la propia función**: \(A'(x) = f(x)\). Como \(A\) y cualquier antiderivada \(F\) difieren en una constante (\(A(x) = F(x) + C\)) y \(A(a) = 0\), entonces \(C = -F(a)\), y evaluando en \(x = b\):
+
+#### Ejemplos
 
 \[
 \boxed{\,\int_a^b f(x)\,dx = F(b) - F(a)\,}
 \]
 
-### Tema 6: Área entre curvas, valor medio y valor eficaz (RMS) deducidos · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Teorema Fundamental del Cálculo (justificado)»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 6: Área entre curvas, valor medio y valor eficaz (RMS) deducidos · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Larson 7.1 (PDF 466–471) y 4.4 (PDF 304). Estudia los **Ejemplos 7.1.1–7.1.3** (área entre curvas) y **4.4.4** (valor medio de una función). El valor eficaz no está en Larson: lo deduces aquí.
 
 **Fundamento teórico:** El valor promedio de una función en \([a,b]\) es la altura constante que produciría la misma área: \(\bar{f} = \frac{1}{b-a}\int_a^b f(x)\,dx\). En señales alternas (como corriente sinusoidal), el promedio en un ciclo es cero aunque disipen calor en una resistencia; por eso se define el **valor eficaz (RMS)** como la raíz del promedio del cuadrado: \(X_{\text{RMS}} = \sqrt{\frac{1}{T}\int_0^T x^2(t)\,dt}\).
 
-#### De dónde sale \(V_{\text{rms}} = \dfrac{V_m}{\sqrt{2}}\)
+**De dónde sale \(V_{\text{rms}} = \dfrac{V_m}{\sqrt{2}}\)**
 El **valor eficaz (RMS)** de una señal periódica \(v(t)\) de periodo \(T\) es el voltaje continuo que disiparía la **misma potencia media** en una resistencia \(R\): \(\frac{V_{\text{rms}}^2}{R} = \frac{1}{T}\int_0^T \frac{v^2(t)}{R}\,dt\). Para \(v(t) = V_m \operatorname{sen}(\omega t)\) con \(\omega T = 2\pi\), usando \(\operatorname{sen}^2(\omega t) = \frac{1 - \cos(2\omega t)}{2}\):
 
 \[
@@ -132,11 +189,22 @@ V_{\text{rms}}^2 &= \frac{1}{T} \int_0^T V_m^2 \left(\frac{1 - \cos(2\omega t)}{
 
 Sacando raíz cuadrada a ambos lados:
 
+#### Ejemplos
+
 \[
 \boxed{\,V_{\text{rms}} = \frac{V_m}{\sqrt{2}} \approx 0.707\,V_m\,}
 \]
 
-### Tema 6: Integración numérica: trapecios y Simpson · Intermedio · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Área entre curvas, valor medio y valor eficaz (RMS) deducidos»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 7: Integración numérica: trapecios y Simpson · Aplicación · 40 min
+
+#### Explicación
 
 **Para qué sirve:** cuando solo tienes muestras de un sensor, o la función no tiene antiderivada, el área se calcula sumando.
 
@@ -152,6 +220,8 @@ Sacando raíz cuadrada a ambos lados:
 \int_a^b f\,dx \approx \frac{h}{3}\left(f_0 + 4f_1 + 2f_2 + 4f_3 + \cdots + 4f_{n-1} + f_n\right)
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(\int_0^1 x^2\,dx = \tfrac13\) con \(n = 2\), \(h = 0{,}5\) y valores \(0;\ 0{,}25;\ 1\).
 
 1. Trapecios: \(0{,}5\,(0 + 0{,}25 + 0{,}5) = 0{,}375\). Error: 0,042.
@@ -161,7 +231,9 @@ Sacando raíz cuadrada a ambos lados:
 
 > **Error común:** usar Simpson con un número impar de intervalos.
 
-**Comprueba.** Corriente medida cada segundo: 0, 2, 4, 4, 2 A. ¿Cuánta carga pasó, por trapecios?
+#### Comprueba que funciona
+
+Corriente medida cada segundo: 0, 2, 4, 4, 2 A. ¿Cuánta carga pasó, por trapecios?
 
 <details>
 <summary>Ver solución</summary>
@@ -266,7 +338,7 @@ Dos lecturas interesantes:
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Calcula \(\int \left(\frac{3}{x^2} + 4\sqrt{x}\right)\,dx\).
 
@@ -277,7 +349,7 @@ Calcula \(\int \left(\frac{3}{x^2} + 4\sqrt{x}\right)\,dx\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Calcula \(\int (5e^{-2t} + 3\cos(4t))\,dt\).
 
@@ -288,7 +360,7 @@ Calcula \(\int (5e^{-2t} + 3\cos(4t))\,dt\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 Calcula \(\int \dfrac{x^3 - 2x + 5}{x}\,dx\).
 
@@ -299,7 +371,7 @@ Calcula \(\int \dfrac{x^3 - 2x + 5}{x}\,dx\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 Una partícula tiene aceleración \(a(t) = 6t - 2\,\text{m/s}^2\), con \(v(0) = 4\,\text{m/s}\) y \(s(0) = 1\,\text{m}\). Halla \(s(t)\).
 
@@ -310,7 +382,7 @@ Una partícula tiene aceleración \(a(t) = 6t - 2\,\text{m/s}^2\), con \(v(0) = 
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 Calcula \(\int (2x + 1)(x - 3)\,dx\).
 
@@ -321,7 +393,7 @@ Calcula \(\int (2x + 1)(x - 3)\,dx\).
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Examen)
+**Ejercicio 6 (Nivel 3 · Examen)**
 
 Halla \(f(x)\) sabiendo que \(f'(x) = \dfrac{4}{x} - 3e^x\) (\(x>0\)) y \(f(1) = 2\).
 
@@ -332,7 +404,7 @@ Halla \(f(x)\) sabiendo que \(f'(x) = \dfrac{4}{x} - 3e^x\) (\(x>0\)) y \(f(1) =
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 Un inductor de \(L = 0.25\,\text{H}\) con \(i_L(0) = 2\,\text{A}\) recibe \(v_L(t) = 5\cos(10t)\,\text{V}\). Halla \(i_L(t) = \frac{1}{L}\int v_L\,dt\).
 
@@ -343,7 +415,7 @@ Un inductor de \(L = 0.25\,\text{H}\) con \(i_L(0) = 2\,\text{A}\) recibe \(v_L(
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice la antiderivada de \(x^{-1/2}\) pensando qué potencia al derivar baja a \(-1/2\).
 
 <details>
@@ -353,7 +425,7 @@ Predice la antiderivada de \(x^{-1/2}\) pensando qué potencia al derivar baja a
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno integró \(\int \frac{1}{x^2}\,dx = \ln(x^2) + C\). ¿Dónde está el error?
 
@@ -364,7 +436,7 @@ El logaritmo solo aparece con \(\frac1x\). Aquí se usa la potencia: \(\int x^{-
 
 </details>
 
-#### Ejercicio 8 (Nivel 1 · Básico)
+**Ejercicio 8 (Nivel 1 · Básico)**
 
 Calcula \(\int_1^3 (3x^2 - 2x + 1)\,dx\).
 
@@ -375,7 +447,7 @@ Calcula \(\int_1^3 (3x^2 - 2x + 1)\,dx\).
 
 </details>
 
-#### Ejercicio 9 (Nivel 1 · Básico)
+**Ejercicio 9 (Nivel 1 · Básico)**
 
 Calcula \(\int_0^2 4e^{-0.5 t}\,dt\).
 
@@ -386,7 +458,7 @@ Calcula \(\int_0^2 4e^{-0.5 t}\,dt\).
 
 </details>
 
-#### Ejercicio 10 (Nivel 1 · Básico)
+**Ejercicio 10 (Nivel 1 · Básico)**
 
 Halla el valor medio de \(f(x) = x^2\) en \([0, 3]\).
 
@@ -397,7 +469,7 @@ Halla el valor medio de \(f(x) = x^2\) en \([0, 3]\).
 
 </details>
 
-#### Ejercicio 11 (Nivel 2 · Intermedio)
+**Ejercicio 11 (Nivel 2 · Intermedio)**
 
 Calcula el área encerrada entre \(y = x\) e \(y = x^2\).
 
@@ -408,7 +480,7 @@ Calcula el área encerrada entre \(y = x\) e \(y = x^2\).
 
 </details>
 
-#### Ejercicio 12 (Nivel 2 · Intermedio)
+**Ejercicio 12 (Nivel 2 · Intermedio)**
 
 Si la potencia instantánea es \(p(t) = 10\operatorname{sen}(\pi t)\,\text{W}\) para \(t \in [0, 1]\,\text{s}\), calcula la energía total \(E = \int_0^1 p(t)\,dt\).
 
@@ -419,7 +491,7 @@ Si la potencia instantánea es \(p(t) = 10\operatorname{sen}(\pi t)\,\text{W}\) 
 
 </details>
 
-#### Ejercicio 13 (Nivel 2 · Intermedio)
+**Ejercicio 13 (Nivel 2 · Intermedio)**
 
 Calcula \(\dfrac{d}{dx}\int_2^x \sqrt{t^3 + 1}\,dt\).
 
@@ -430,7 +502,7 @@ Calcula \(\dfrac{d}{dx}\int_2^x \sqrt{t^3 + 1}\,dt\).
 
 </details>
 
-#### Ejercicio 14 (Nivel 3 · Examen)
+**Ejercicio 14 (Nivel 3 · Examen)**
 
 Calcula el valor RMS de una señal que vale \(10\,\text{V}\) durante \(0 \le t < 2\,\text{ms}\) y \(0\,\text{V}\) durante \(2 \le t < 8\,\text{ms}\) (periodo \(T = 8\,\text{ms}\)).
 
@@ -441,7 +513,7 @@ Calcula el valor RMS de una señal que vale \(10\,\text{V}\) durante \(0 \le t <
 
 </details>
 
-#### Ejercicio 15 (Nivel 3 · Examen)
+**Ejercicio 15 (Nivel 3 · Examen)**
 
 Calcula el área total (no el valor neto) limitada por \(y = \operatorname{sen} x\) y el eje \(x\) en \([0, 2\pi]\).
 
@@ -454,7 +526,7 @@ Como en \([\pi, 2\pi]\) es negativa, \(A = \int_0^\pi \operatorname{sen} x\,dx +
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice si \(V_{\text{rms}}\) de una senoide de pico \(10\,\text{V}\) es \(5\,\text{V}\) o mayor que \(5\,\text{V}\).
 
 <details>
@@ -464,7 +536,7 @@ Es mayor: \(10/\sqrt{2} \approx \mathbf{7.07\,\text{V}}\).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero calculó \(\int_0^{2\pi} \operatorname{sen} x\,dx = 0\) y concluyó que el área entre la curva y el eje es cero. ¿Dónde está el error?
 
@@ -512,6 +584,8 @@ unidad:
 tolerancia: 1%
 pista: Antiderivada \(x^3/3\), evaluada de 0 a 2.
 solucion: \(\frac{2^3}{3}-0=\frac{8}{3}=2{,}667\).
+paso: \(\frac{2^3}{3}-0=\frac{8}{3}=2{,}667\).
+paso: Resultado comprobado: 2.667.
 ```
 
 ```practica
@@ -522,6 +596,8 @@ unidad:
 tolerancia: 1%
 pista: Antiderivada \(-\cos x\).
 solucion: \(-\cos\pi-(-\cos 0)=1+1=2\).
+paso: \(-\cos\pi-(-\cos 0)=1+1=2\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -532,4 +608,6 @@ unidad:
 tolerancia: 1%
 pista: \(\text{RMS}=\sqrt{\frac{1}{2\pi}\int_0^{2\pi}\sin^2 t\,dt}\).
 solucion: El promedio de \(\sin^2\) es \(1/2\), así que RMS \(=1/\sqrt2=0{,}707\).
+paso: El promedio de \(\sin^2\) es \(1/2\), así que RMS \(=1/\sqrt2=0{,}707\).
+paso: Resultado comprobado: 0.707.
 ```

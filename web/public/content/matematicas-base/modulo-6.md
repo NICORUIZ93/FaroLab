@@ -10,7 +10,9 @@ Una función es una máquina que convierte una entrada en una salida: tiempo en 
 
 ## Aprende construyendo
 
-### Tema 1: Qué es una función y cómo se lee su gráfica · Básico · 30 min
+### Tema 1: Qué es una función y cómo se lee su gráfica · Fundamentos · 30 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 5.1 (PDF 216–223). Estudia los **Ejemplos 5.1.1–5.1.5** (dominio y rango) y **5.1.7** (intersecciones).
 
@@ -33,9 +35,13 @@ Una función es una máquina que convierte una entrada en una salida: tiempo en 
 | \(a\,f(x)\) | se estira verticalmente \(a\) veces |
 | \(-f(x)\) | se refleja respecto al eje horizontal |
 
+#### Ejemplos
+
 > **Error común:** pensar que \(f(x - 2)\) corre la gráfica a la izquierda. Pregúntate: ¿qué \(x\) hace que el paréntesis valga 0? \(x = 2\). Lo que antes pasaba en 0 ahora pasa en 2: se movió a la derecha.
 
-**Comprueba.** Si \(f(t) = t^2\), calcula \(f(3)\), \(f(-3)\) y \(f(t + 1)\).
+#### Comprueba que funciona
+
+Si \(f(t) = t^2\), calcula \(f(3)\), \(f(-3)\) y \(f(t + 1)\).
 
 <details>
 <summary>Ver solución</summary>
@@ -44,7 +50,9 @@ Una función es una máquina que convierte una entrada en una salida: tiempo en 
 
 </details>
 
-### Tema 2: La recta: pendiente y ecuación punto-pendiente · Básico · 40 min
+### Tema 2: La recta: pendiente y ecuación punto-pendiente · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 4.3 (PDF 199–205). Estudia los **Ejemplos 4.3.1–4.3.3** (pendiente y punto-pendiente) y **4.3.8–4.3.9** (paralelas y perpendiculares).
 
@@ -68,6 +76,8 @@ Si \(m = 0{,}01\ \text{V/°C}\), cada grado añade 10 mV. Pendiente positiva: su
 
 ![Recta a partir de dos puntos](/content/figures/matematicas-base/m06-ex-recta.svg)
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Recta que pasa por \((1, 3)\) y \((4, 9)\).
 
 1. \(m = \frac{9 - 3}{4 - 1} = \frac{6}{3} = 2\).
@@ -76,7 +86,9 @@ Si \(m = 0{,}01\ \text{V/°C}\), cada grado añade 10 mV. Pendiente positiva: su
 
 > **Error común:** restar en distinto orden arriba y abajo: \(\frac{9 - 3}{1 - 4} = -2\). Si arriba restas «segundo menos primero», abajo también.
 
-**Comprueba.** Halla la recta que pasa por \((0, 4)\) y \((2, 0)\).
+#### Comprueba que funciona
+
+Halla la recta que pasa por \((0, 4)\) y \((2, 0)\).
 
 <details>
 <summary>Ver solución</summary>
@@ -85,7 +97,9 @@ Si \(m = 0{,}01\ \text{V/°C}\), cada grado añade 10 mV. Pendiente positiva: su
 
 </details>
 
-### Tema 3: La función exponencial y el número e · Intermedio · 45 min
+### Tema 3: La función exponencial y el número e · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 7.1 (PDF 334–340). Estudia los **Ejemplos 7.1.2–7.1.5** (gráficas y desplazamientos) y, en 7.4, **7.4.2** (desintegración) y **7.4.5** (enfriamiento).
 
@@ -93,7 +107,9 @@ Si \(m = 0{,}01\ \text{V/°C}\), cada grado añade 10 mV. Pendiente positiva: su
 
 **Qué es.** En \(f(x) = a^x\) la variable está **en el exponente**. Cada vez que \(x\) aumenta 1, la salida se **multiplica** por \(a\) (no se le suma algo, como en la recta). Con \(a > 1\) crece cada vez más rápido; con \(0 < a < 1\) decae.
 
-**El número \(e \approx 2{,}71828\).** Aparece al crecer «de forma continua». Si un capital crece 100 % al año pero el interés se reparte en \(n\) pagos, al final tienes \(\left(1 + \frac{1}{n}\right)^n\). Con \(n = 1000\) ya da \(2{,}7169\); cuanto más grande \(n\), más se acerca a \(e\). La exponencial \(e^x\) es especial porque **su ritmo de crecimiento es igual a su propio valor**; por eso describe procesos donde la velocidad de cambio depende de lo que hay (la corriente de carga depende de cuánto falta por cargar).
+**El número \(e \approx 2{,}71828\).** Aparece al crecer «de forma continua». Si un capital crece 100 % al año pero el interés se reparte en \(n\) pagos, al final tienes \(\left(1 + \frac{1}{n}\right)^n\). Con \(n = 1000\) ya da \(2{,}7169\); cuanto más grande \(n\), más se acerca a \(e\).
+
+La exponencial \(e^x\) es especial porque **su ritmo de crecimiento es igual a su propio valor**; por eso describe procesos donde la velocidad de cambio depende de lo que hay (la corriente de carga depende de cuánto falta por cargar).
 
 ![Exponencial, logaritmo y decibeles](/content/figures/matematicas-base/m07-exp-log-db.svg)
 
@@ -111,9 +127,13 @@ f(t) = e^{-t/\tau}
 
 Regla de oficio: tras \(5\tau\) se considera que el proceso terminó.
 
+#### Ejemplos
+
 > **Error común:** confundir \(e^{-t}\) con \(-e^{t}\). La primera es positiva y decae hacia cero; la segunda es negativa y se va a \(-\infty\).
 
-**Comprueba.** Con \(\tau = 2\ \text{s}\), ¿qué fracción queda de \(e^{-t/\tau}\) en \(t = 4\ \text{s}\)?
+#### Comprueba que funciona
+
+Con \(\tau = 2\ \text{s}\), ¿qué fracción queda de \(e^{-t/\tau}\) en \(t = 4\ \text{s}\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -122,7 +142,9 @@ Regla de oficio: tras \(5\tau\) se considera que el proceso terminó.
 
 </details>
 
-### Tema 4: Logaritmos y decibeles · Intermedio · 45 min
+### Tema 4: Logaritmos y decibeles · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 7.2 y 7.3 (PDF 340–353). Estudia los **Ejemplos 7.2.2–7.2.4** (leyes de los logaritmos), **7.3.6** (solución extraña) y **7.3.9** (cambio de base). Los decibeles aparecen en el problema 52 de la sección 7.4.
 
@@ -166,9 +188,13 @@ Para potencias se usa \(10\log_{10}\) (la potencia va con el **cuadrado** de la 
 
 **Por qué se usan:** dos amplificadores en cadena multiplican sus ganancias; en dB, **se suman**. Además, comprimen rangos enormes (de 0,001 a 1 000 000) en números manejables (de −60 a 120 dB).
 
+#### Ejemplos
+
 > **Error común:** \(\log(a + b) = \log a + \log b\). El logaritmo convierte **productos** en sumas, no sumas en sumas.
 
-**Comprueba.** ¿Cuántos dB son una ganancia de 1000? ¿Y una atenuación a la mitad?
+#### Comprueba que funciona
+
+¿Cuántos dB son una ganancia de 1000? ¿Y una atenuación a la mitad?
 
 <details>
 <summary>Ver solución</summary>
@@ -277,7 +303,7 @@ En potencia, ese factor es \(0{,}707^2 = 0{,}5\): la **mitad** de la potencia. P
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Halla la pendiente y la ecuación de la recta por \((2, 1)\) y \((6, 9)\).
 
 <details>
@@ -288,7 +314,7 @@ Halla la pendiente y la ecuación de la recta por \((2, 1)\) y \((6, 9)\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Calcula \(\log_2 32\), \(\log_{10} 10\,000\) y \(\ln 1\).
 
 <details>
@@ -300,7 +326,7 @@ Calcula \(\log_2 32\), \(\log_{10} 10\,000\) y \(\ln 1\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Resuelve \(e^{0{,}5t} = 20\).
 
 <details>
@@ -311,7 +337,7 @@ Resuelve \(e^{0{,}5t} = 20\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Expresa en dB una ganancia de tensión de 2 y una de potencia de 2. ¿Por qué no coinciden?
 
 <details>
@@ -323,7 +349,7 @@ Expresa en dB una ganancia de tensión de 2 y una de potencia de 2. ¿Por qué n
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Un capital de 1000 crece 5 % anual compuesto. ¿Cuánto hay a los 10 años y cuánto tarda en duplicarse?
 
 <details>
@@ -334,7 +360,7 @@ Un capital de 1000 crece 5 % anual compuesto. ¿Cuánto hay a los 10 años y cu�
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «\(\log(100 + 100) = \log 100 + \log 100 = 4\)».
 
 <details>
@@ -368,6 +394,8 @@ unidad:
 tolerancia: 0
 pista: ¿A qué potencia elevas 10 para obtener 1000?
 solucion: \(10^3=1000\Rightarrow 3\).
+paso: \(10^3=1000\Rightarrow 3\).
+paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -378,6 +406,8 @@ unidad:
 tolerancia: 1%
 pista: \(m=\Delta y/\Delta x\).
 solucion: \((5-1)/(2-0)=4/2=2\).
+paso: \((5-1)/(2-0)=4/2=2\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -388,4 +418,6 @@ unidad:
 tolerancia: 1%
 pista: \(20\log_{10}(10)=20\cdot1\).
 solucion: \(=20\ \text{dB}\).
+paso: \(=20\ \text{dB}\).
+paso: Resultado comprobado: 20.
 ```

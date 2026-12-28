@@ -47,7 +47,7 @@ listo
 
 ## Aprende construyendo
 
-### Tema 1: Grupos de recursos y políticas · Avanzado · 35 min
+### Tema 1: Grupos de recursos y políticas · Integración · 35 min
 
 #### Explicación
 

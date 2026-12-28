@@ -19,7 +19,9 @@ Un carro con su suspensión, un motor y un circuito RLC parecen no tener nada en
 
 ### Tema 1: Sistemas mecánicos, motor DC y lazo cerrado deducido · Experto · 45 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Estás a un paso de Ogata: modela un sistema mecánico y deduce la fórmula universal de realimentación negativa \(Y/R = G/(1 + GH)\).
 
 1. **Sistema masa-resorte-amortiguador:** por la segunda ley de Newton (\(\sum F = m\ddot{x}\)), la fuerza externa \(f(t)\) vence la inercia, la fricción viscosa \(b\dot{x}\) y el resorte \(kx\): \(m\ddot{x} + b\dot{x} + kx = f(t)\). Con Laplace (reposo inicial):
@@ -39,15 +41,26 @@ Y(s)\bigl[1 + G(s)H(s)\bigr] &= G(s)R(s) \implies \boxed{\,\frac{Y(s)}{R(s)} = \
 
 ![Lazo cerrado canónico con realimentación negativa](/content/figures/senales/s12-lazo-cerrado.svg)
 
-#### Procedimiento y ejemplo resuelto paso a paso (Sistemas mecánicos, motor DC y lazo cerrado deducido)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Sistemas mecánicos, motor DC y lazo cerrado deducido)**
 
 **Ejemplo.** Sistema masa-resorte-amortiguador \(m\ddot{x}+b\dot{x}+kx=F(t)\). En el dominio \(s\) (condiciones iniciales nulas):
 - \((ms^2+bs+k)X(s)=F(s)\Rightarrow H(s)=\dfrac{X(s)}{F(s)}=\dfrac{1}{ms^2+bs+k}\).
 - Es un sistema de segundo orden; sus polos (raíces de \(ms^2+bs+k\)) fijan la frecuencia natural \(\omega_n=\sqrt{k/m}\) y el amortiguamiento. Este \(H(s)\) es la puerta de entrada a Control 1 (Ogata).
 
-### Tema 2: Simulacro integrador y paso a Control 1 (Ogata) · Aplicación · 60 min
+#### Comprueba que funciona
 
-#### Ejercicio 1 (Examen · Mecánica)
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Sistemas mecánicos, motor DC y lazo cerrado deducido»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Simulacro integrador y paso a Control 1 (Ogata) · Experto · 60 min
+
+#### Explicación
+
+**Ejercicio 1 (Examen · Mecánica)**
 
 ![Masa-resorte-amortiguador](/content/figures/senales/senales-sistemas-m12-fig2-611.svg)
 
@@ -60,7 +73,7 @@ Un sistema tiene \(m = 2\,\text{kg}, b = 6\,\text{N}\cdot\text{s/m}, k = 8\,\tex
 
 </details>
 
-#### Ejercicio 2 (Examen · Bloques)
+**Ejercicio 2 (Examen · Bloques)**
 
 ![Reducción de lazo cerrado](/content/figures/senales/senales-sistemas-m12-fig3-611.svg)
 
@@ -73,7 +86,7 @@ En el lazo cerrado de la figura, \(G(s) = \dfrac{10}{s(s+2)}\) y \(H(s) = 1\) (r
 
 </details>
 
-#### Ejercicio 3 (Examen · Motor DC)
+**Ejercicio 3 (Examen · Motor DC)**
 
 ![Modelo eléctrico-mecánico](/content/figures/senales/senales-sistemas-m12-fig4-611.svg)
 
@@ -88,7 +101,7 @@ Un motor DC tiene \(V_a = I_a R_a + K_e\omega\) y par \(\tau = K_t I_a = J\dot{\
 
 </details>
 
-#### Ejercicio 4 (Examen · Analogías)
+**Ejercicio 4 (Examen · Analogías)**
 
 ![Analogía fuerza-voltaje](/content/figures/senales/senales-sistemas-m12-fig5-611.svg)
 
@@ -101,7 +114,7 @@ En la analogía fuerza-voltaje entre sistema mecánico y circuito RLC serie, ¿a
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice el efecto sobre la salida si la ganancia del lazo abierto \(GH \gg 1\).
 
 <details>
@@ -111,7 +124,7 @@ Predice el efecto sobre la salida si la ganancia del lazo abierto \(GH \gg 1\).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero usó \(\frac{G}{1 - GH}\) para un lazo con realimentación negativa. ¿Dónde está el error?
 
@@ -120,7 +133,16 @@ Un compañero usó \(\frac{G}{1 - GH}\) para un lazo con realimentación negativ
 
 Sigue las señales: \(E = R-HY\) y \(Y = GE\). Entonces \(Y = GR-GHY\), \(Y(1+GH) = GR\) y \(\frac YR = \frac{G}{1+GH}\). El menos del sumador se vuelve más al pasar al otro lado.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Simulacro integrador y paso a Control 1 (Ogata)»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 12: Del amortiguador al lazo cerrado
 
@@ -203,7 +225,7 @@ Ya tienes toda la base matemática, física, de circuitos y de transformadas. Co
 ## Bibliografía
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Caps. 2–3.
 
-#### Procedimiento y ejemplo resuelto paso a paso (Simulacro integrador y paso a Control 1 (Ogata))
+**Procedimiento y ejemplo resuelto paso a paso (Simulacro integrador y paso a Control 1 (Ogata))**
 
 **Ejemplo integrador.** Dado \(H(s)=\dfrac{1}{s^2+3s+2}\): factoriza el denominador \((s+1)(s+2)\), identifica **polos** en \(-1\) y \(-2\) (ambos con parte real negativa → **estable**), y antitransforma la respuesta al impulso \(h(t)=(e^{-t}-e^{-2t})u(t)\). Con esto pasas a Control 1: el mismo \(H(s)\) se analiza con lugar de raíces y Bode (Ogata).
 
@@ -217,4 +239,6 @@ unidad:
 tolerancia: 1%
 pista: En cascada se multiplican.
 solucion: \(H=H_1 H_2=2\cdot3=6\).
+paso: \(H=H_1 H_2=2\cdot3=6\).
+paso: Resultado comprobado: 6.
 ```

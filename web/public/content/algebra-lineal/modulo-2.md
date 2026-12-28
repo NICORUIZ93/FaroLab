@@ -10,7 +10,9 @@ En Matemáticas Base resolviste sistemas 2×2 y 3×3 eliminando a mano. Aquí co
 
 ## Aprende construyendo
 
-### Tema 1: Matriz aumentada y operaciones elementales · Básico · 35 min
+### Tema 1: Matriz aumentada y operaciones elementales · Fundamentos · 35 min
+
+#### Explicación
 
 > 📖 Lay 1.1 (PDF 20–29): sistemas, matriz aumentada y operaciones elementales de fila. Estudia el **Ejemplo 1.1.1**.
 
@@ -32,9 +34,13 @@ En Matemáticas Base resolviste sistemas 2×2 y 3×3 eliminando a mano. Aquí co
 
 Se anotan así: \(F_2 \leftarrow F_2 - 2F_1\) significa «a la fila 2 réstale dos veces la fila 1».
 
+#### Ejemplos
+
 > **Error común:** operar solo sobre la parte de \(A\) y olvidar la última columna. La operación se aplica a la **fila completa**, incluido el término independiente.
 
-**Comprueba.** Aplica \(F_2 \leftarrow F_2 - 2F_1\) a la matriz de arriba.
+#### Comprueba que funciona
+
+Aplica \(F_2 \leftarrow F_2 - 2F_1\) a la matriz de arriba.
 
 <details>
 <summary>Ver solución</summary>
@@ -43,7 +49,9 @@ Se anotan así: \(F_2 \leftarrow F_2 - 2F_1\) significa «a la fila 2 réstale d
 
 </details>
 
-### Tema 2: Eliminación de Gauss y sustitución hacia atrás · Intermedio · 50 min
+### Tema 2: Eliminación de Gauss y sustitución hacia atrás · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Lay 1.2 (PDF 30–39): reducción por filas y formas escalonadas. Estudia los **Ejemplos 1.2.1–1.2.4**; el 1.2.3 es el algoritmo completo, paso a paso.
 
@@ -62,6 +70,8 @@ La última fila tiene una sola incógnita; la despejas y subes («sustitución h
 1. Elige el **pivote**: el primer elemento distinto de cero de la columna (si es cero, intercambia filas).
 2. Haz ceros debajo del pivote con \(F_i \leftarrow F_i - \frac{a_{i1}}{a_{11}}F_1\).
 3. Pasa a la siguiente columna e ignora las filas ya usadas.
+
+#### Ejemplos
 
 **Ejemplo resuelto** (el sistema del Tema 1):
 
@@ -85,7 +95,9 @@ La última fila tiene una sola incógnita; la despejas y subes («sustitución h
 
 > **Error común:** usar como pivote un número muy pequeño (por ejemplo \(0{,}0001\)). En la computadora eso amplifica los errores de redondeo; los programas intercambian filas para usar el pivote más grande (pivoteo parcial).
 
-**Comprueba.** ¿Por qué en el paso 2 se usó \(3F_3 + F_2\) y no \(F_3 + \frac{1}{3}F_2\)?
+#### Comprueba que funciona
+
+¿Por qué en el paso 2 se usó \(3F_3 + F_2\) y no \(F_3 + \frac{1}{3}F_2\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -94,7 +106,9 @@ Ambas anulan el 1 de la columna 2 (la segunda da \(1 - 1 = 0\)), pero la primera
 
 </details>
 
-### Tema 3: Cuántas soluciones: única, ninguna o infinitas · Intermedio · 40 min
+### Tema 3: Cuántas soluciones: única, ninguna o infinitas · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Lay 1.1 y 1.2 (PDF 25–26 y 38): existencia y unicidad. Estudia los **Ejemplos 1.1.2–1.1.3** y **1.2.5**; en 1.5 (PDF 61–66) ves la forma de las soluciones infinitas (forma paramétrica).
 
@@ -118,9 +132,13 @@ Ambas anulan el 1 de la columna 2 (la segunda da \(1 - 1 = 0\)), pero la primera
 
 La fila 2 es el doble de la 1: al eliminar, queda una fila de ceros. Terminando la eliminación sale \(x = 1 - \frac{z}{3}\), \(y = 1 + \frac{2z}{3}\), con \(z\) **libre**: cada valor de \(z\) da una solución distinta. En un circuito, esto indicaría que te falta una ecuación independiente (por ejemplo, olvidaste fijar la tierra).
 
+#### Ejemplos
+
 > **Error común:** concluir «no hay solución» al ver una fila de ceros completa \([0\ 0\ 0 \mid 0]\). Esa fila es \(0 = 0\), siempre verdadera: indica infinitas soluciones, no ninguna.
 
-**Comprueba.** ¿Cuántas soluciones tiene un sistema cuya forma escalonada es \(\left[\begin{array}{cc|c} 1 & 3 & 2 \\ 0 & 0 & 5 \end{array}\right]\)?
+#### Comprueba que funciona
+
+¿Cuántas soluciones tiene un sistema cuya forma escalonada es \(\left[\begin{array}{cc|c} 1 & 3 & 2 \\ 0 & 0 & 5 \end{array}\right]\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -255,7 +273,7 @@ Físicamente tiene sentido: sin una referencia de tierra, las tensiones solo est
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Escribe la matriz aumentada de \(2x - y = 1\), \(x + 3y = 11\) y resuélvelo por Gauss.
 
 <details>
@@ -267,7 +285,7 @@ Escribe la matriz aumentada de \(2x - y = 1\), \(x + 3y = 11\) y resuélvelo por
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 ¿Qué operación elemental deja la matriz \(\begin{pmatrix} 0 & 2 \\ 3 & 1 \end{pmatrix}\) lista para eliminar?
 
 <details>
@@ -277,7 +295,7 @@ El primer pivote es 0: **intercambia las filas**, \(F_1 \leftrightarrow F_2\), y
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Resuelve por Gauss: \(x + y - z = 0\), \(2x - y + z = 3\), \(x + 2y + z = 6\).
 
 <details>
@@ -290,7 +308,7 @@ Resuelve por Gauss: \(x + y - z = 0\), \(2x - y + z = 3\), \(x + 2y + z = 6\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Clasifica: \(x + 2y = 3\), \(3x + 6y = 9\).
 
 <details>
@@ -300,7 +318,7 @@ Clasifica: \(x + 2y = 3\), \(3x + 6y = 9\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 ¿Para qué \(k\) el sistema \(x + y = 2\), \(x + ky = 3\) no tiene solución?
 
 <details>
@@ -311,7 +329,7 @@ Clasifica: \(x + 2y = 3\), \(3x + 6y = 9\).
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «En la matriz aumentada hice \(F_2 \leftarrow F_2 - 2F_1\) solo en las columnas de \(A\)».
 
 <details>
@@ -341,6 +359,8 @@ unidad:
 tolerancia: 1%
 pista: Suma las dos ecuaciones: \(2x=6\).
 solucion: \(x=3\) y entonces \(y=2\).
+paso: \(x=3\) y entonces \(y=2\).
+paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -351,4 +371,6 @@ unidad:
 tolerancia: 0
 pista: Rectas paralelas distintas no se cruzan.
 solucion: No hay solución (sistema incompatible).
+paso: No hay solución (sistema incompatible).
+paso: Resultado comprobado: 0.
 ```

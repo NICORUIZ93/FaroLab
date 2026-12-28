@@ -18,7 +18,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Qué es una ecuación exacta y la prueba de exactitud · Intermedio · 25 min
+### Tema 1: Qué es una ecuación exacta y la prueba de exactitud · Aplicación · 25 min
 
 #### Explicación
 
@@ -52,7 +52,7 @@ paso: Para \(y\,dx + 2x\,dy = 0\): \(M_y = 1\), \(N_x = 2\). Distintos → no ex
 
 Para \((2xy+3)\,dx + (x^{2}-1)\,dy = 0\): calcula \(\partial M/\partial y = 2x\) y \(\partial N/\partial x = 2x\). Son iguales, así que es exacta.
 
-### Tema 2: Construir la función potencial paso a paso · Intermedio · 45 min
+### Tema 2: Construir la función potencial paso a paso · Aplicación · 45 min
 
 #### Explicación
 
@@ -77,7 +77,7 @@ paso: **Comprobar.** \(F_x = 2xy+3 = M\) y \(F_y = x^{2}-1 = N\). ✓
 
 Resuelve \((3x^{2}y+2)\,dx + (x^{3}+4y)\,dy = 0\). Debes verificar \(M_y = N_x = 3x^{2}\), integrar \(M\) para obtener \(F = x^{3}y + 2x + g(y)\), y ajustar con \(N\) hasta \(g(y) = 2y^{2}\). Solución: \(x^{3}y + 2x + 2y^{2} = C\).
 
-### Tema 3: Problemas con valor inicial exactos · Intermedio · 30 min
+### Tema 3: Problemas con valor inicial exactos · Aplicación · 30 min
 
 #### Explicación
 
@@ -98,7 +98,7 @@ paso: **Comprobar la condición.** En \((0,1)\): \(0 + 0 + 2 = 2\). ✓
 
 Con \(x^{2}y + 3x - y = C\) (ecuación del Tema 2) y la condición \(y(1)=0\): sustituye \((1,0)\) para obtener \(0 + 3 - 0 = 3\), así que \(C = 3\) y la solución es \(x^{2}y + 3x - y = 3\).
 
-### Tema 4: Reconocer cuándo NO es exacta · Intermedio · 20 min
+### Tema 4: Reconocer cuándo NO es exacta · Aplicación · 20 min
 
 #### Explicación
 

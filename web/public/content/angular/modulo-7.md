@@ -12,7 +12,7 @@ Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `
 
 ## Aprende construyendo
 
-### Tema 1: @if y @else · Básico · 15 min
+### Tema 1: @if y @else · Fundamentos · 15 min
 
 #### Explicación
 
@@ -135,7 +135,7 @@ export class App {
 
 **Si no ves eso:** la terminal marca un error en `} @else {` → el `@else` debe ir pegado a la llave que cierra el `@if`, en la misma línea. En el ejemplo 2 la terminal dice que `update` no existe → escribiste `cantidad().update`; va sin paréntesis: `cantidad.update(n => n + 1)`.
 
-### Tema 2: @else if · Básico · 15 min
+### Tema 2: @else if · Fundamentos · 15 min
 
 #### Explicación
 
@@ -227,7 +227,7 @@ Dice «Quedan pocas», no «Agotado»: 0 también es menor que 5 y ese caso va p
 
 **Si no ves eso:** en el ejemplo 2 sale «Agotado» → no guardaste el `app.html` nuevo, o los casos siguen en el orden del ejemplo 1. Salen dos mensajes a la vez → escribiste dos `@if` separados en vez de `} @else if (…) {`.
 
-### Tema 3: @for con track · Básico · 20 min
+### Tema 3: @for con track · Fundamentos · 20 min
 
 #### Explicación
 
@@ -332,7 +332,7 @@ export class App {
 
 **Si no ves eso:** la terminal dice que no encuentra `Producto` → falta la `interface Producto` arriba de `@Component`; cópiala completa. La terminal muestra `NG5002` → falta el `; track …` dentro del paréntesis del `@for` (tema 7).
 
-### Tema 4: $index, $first, $last, $even, $odd y $count · Básico · 15 min
+### Tema 4: $index, $first, $last, $even, $odd y $count · Fundamentos · 15 min
 
 #### Explicación
 
@@ -444,7 +444,7 @@ Cada fila dice si su posición es par y cuántos hay en total.
 
 **Si no ves eso:** la numeración empieza en 0 en el ejemplo 1 → falta el `+ 1` en `{{ $index + 1 }}`. En el ejemplo 3 la terminal dice que `i` no existe → `let i = $index` debe ir dentro del paréntesis del `@for`, después de `track pan` y separado por punto y coma.
 
-### Tema 5: @empty · Básico · 10 min
+### Tema 5: @empty · Fundamentos · 10 min
 
 #### Explicación
 
@@ -530,7 +530,7 @@ Así se ve después de tocar «Agregar» dos veces. Con el primer pan, la lista 
 
 **Si no ves eso:** el aviso sigue al lado de los panes → quedó fuera del `@empty`; va dentro de `} @empty { … }`, pegado al cierre del `@for`. La terminal marca un error en el botón → escribiste `carrito().update`; va sin paréntesis: `carrito.update(…)`.
 
-### Tema 6: @switch, @case y @default · Básico · 15 min
+### Tema 6: @switch, @case y @default · Fundamentos · 15 min
 
 #### Explicación
 
@@ -650,7 +650,7 @@ El valor de cada `@case` va entre paréntesis y, si es texto, entre comillas: `@
 
 **Si no ves eso:** siempre sale «Estado desconocido» → el texto del `@case` no coincide letra por letra con el del signal (por ejemplo, `'Horneando'` con mayúscula). En el ejemplo 2 la terminal muestra el mismo `NG5002` del ejemplo 3 → pusiste los botones dentro del `@switch`; van después de su llave de cierre.
 
-### Tema 7: El error más común · Básico · 10 min
+### Tema 7: El error más común · Fundamentos · 10 min
 
 #### Explicación
 

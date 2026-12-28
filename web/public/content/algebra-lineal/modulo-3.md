@@ -10,7 +10,9 @@ El determinante es un solo número que resume una matriz cuadrada: cuánto agran
 
 ## Aprende construyendo
 
-### Tema 1: El determinante y lo que significa · Intermedio · 45 min
+### Tema 1: El determinante y lo que significa · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Lay 3.1 y 3.2 (PDF 182–194). Estudia los **Ejemplos 3.1.1–3.1.3** (cofactores) y **3.2.1–3.2.3** (por reducción de filas); en 3.3 (PDF 199–201) el **Ejemplo 3.3.4** muestra el determinante como área.
 
@@ -45,9 +47,13 @@ El determinante es un solo número que resume una matriz cuadrada: cuánto agran
 - En una matriz triangular, el determinante es el producto de la diagonal. Por eso, tras la eliminación de Gauss, el determinante sale casi gratis.
 - \(\det(AB) = \det A\cdot\det B\): aplicar dos transformaciones multiplica sus factores de área.
 
+#### Ejemplos
+
 > **Error común:** olvidar el signo menos del segundo término del desarrollo por cofactores. El patrón de signos es \(+\ -\ +\) en la primera fila.
 
-**Comprueba.** Calcula \(\det\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}\) e interpreta.
+#### Comprueba que funciona
+
+Calcula \(\det\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}\) e interpreta.
 
 <details>
 <summary>Ver solución</summary>
@@ -56,7 +62,9 @@ El determinante es un solo número que resume una matriz cuadrada: cuánto agran
 
 </details>
 
-### Tema 2: La matriz inversa · Intermedio · 45 min
+### Tema 2: La matriz inversa · Aplicación · 45 min
+
+#### Explicación
 
 > 📖 Lay 2.2 (PDF 120–128). Estudia los **Ejemplos 2.2.1–2.2.2** (inversa de 2×2) y **2.2.7** (algoritmo con \([A \mid I]\)). En 3.3, el **Ejemplo 3.3.1** es la regla de Cramer.
 
@@ -69,6 +77,8 @@ El determinante es un solo número que resume una matriz cuadrada: cuánto agran
 \[
 \boxed{\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}}
 \]
+
+#### Ejemplos
 
 **Ejemplo.** \(A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}\), \(\det A = 5\):
 
@@ -84,7 +94,9 @@ A^{-1} = \frac{1}{5}\begin{pmatrix} 3 & -1 \\ -1 & 2 \end{pmatrix} = \begin{pmat
 
 > **Error común:** resolver sistemas grandes calculando \(A^{-1}\) y luego \(A^{-1}\mathbf{b}\). Es más lento y menos preciso que la eliminación de Gauss. La inversa es útil para razonar y para fórmulas; para calcular, `solve`.
 
-**Comprueba.** Halla la inversa de \(\begin{pmatrix} 3 & 1 \\ 2 & 1 \end{pmatrix}\).
+#### Comprueba que funciona
+
+Halla la inversa de \(\begin{pmatrix} 3 & 1 \\ 2 & 1 \end{pmatrix}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -93,7 +105,9 @@ A^{-1} = \frac{1}{5}\begin{pmatrix} 3 & -1 \\ -1 & 2 \end{pmatrix} = \begin{pmat
 
 </details>
 
-### Tema 3: Sistemas mal condicionados · Intermedio · 30 min
+### Tema 3: Sistemas mal condicionados · Aplicación · 30 min
+
+#### Explicación
 
 > 📖 Lay 2.3, final de la sección (PDF 132): *número de condición*. Practica con los ejercicios 41–45 de 2.3, marcados [M] (con computadora).
 
@@ -103,9 +117,13 @@ A^{-1} = \frac{1}{5}\begin{pmatrix} 3 & -1 \\ -1 & 2 \end{pmatrix} = \begin{pmat
 
 **El número de condición** \(\kappa(A)\) mide esa sensibilidad: un error relativo en \(\mathbf{b}\) puede amplificarse hasta \(\kappa\) veces en \(\mathbf{x}\). Con \(\kappa \approx 10\) estás tranquilo; con \(\kappa \approx 10^4\) pierdes unas 4 cifras de precisión.
 
+#### Ejemplos
+
 > **Error común:** creer que «determinante pequeño» siempre significa «mal condicionado». \(\det(0{,}001\,I) = 10^{-6}\), pero esa matriz solo escala y está perfectamente condicionada (\(\kappa = 1\)). La medida correcta es el número de condición.
 
-**Comprueba.** ¿Qué pasa geométricamente con las rectas \(x + y = 2\) y \(x + 1{,}0001y = 2{,}0001\)?
+#### Comprueba que funciona
+
+¿Qué pasa geométricamente con las rectas \(x + y = 2\) y \(x + 1{,}0001y = 2{,}0001\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -241,7 +259,7 @@ A la izquierda las dos rectas van prácticamente encimadas: moverlas un pelo des
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Calcula \(\det\begin{pmatrix} 4 & -2 \\ 3 & 1 \end{pmatrix}\).
 
 <details>
@@ -251,7 +269,7 @@ Calcula \(\det\begin{pmatrix} 4 & -2 \\ 3 & 1 \end{pmatrix}\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 ¿Tiene inversa \(\begin{pmatrix} 2 & 6 \\ 1 & 3 \end{pmatrix}\)?
 
 <details>
@@ -261,7 +279,7 @@ Calcula \(\det\begin{pmatrix} 4 & -2 \\ 3 & 1 \end{pmatrix}\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Resuelve \(\begin{pmatrix} 6 & -4 \\ -4 & 8 \end{pmatrix}\mathbf{x} = \begin{pmatrix} 10 \\ -4 \end{pmatrix}\) usando la inversa.
 
 <details>
@@ -272,7 +290,7 @@ Resuelve \(\begin{pmatrix} 6 & -4 \\ -4 & 8 \end{pmatrix}\mathbf{x} = \begin{pma
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Calcula por cofactores \(\det\begin{pmatrix} 1 & 0 & 2 \\ 3 & 1 & 0 \\ 0 & 2 & 1 \end{pmatrix}\).
 
 <details>
@@ -282,7 +300,7 @@ Calcula por cofactores \(\det\begin{pmatrix} 1 & 0 & 2 \\ 3 & 1 & 0 \\ 0 & 2 & 1
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Si \(\det A = 3\) y \(\det B = -2\) (ambas 3×3), calcula \(\det(AB)\), \(\det(A^{-1})\) y \(\det(2A)\).
 
 <details>
@@ -294,7 +312,7 @@ Si \(\det A = 3\) y \(\det B = -2\) (ambas 3×3), calcula \(\det(AB)\), \(\det(A
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «\(\det(A + B) = \det A + \det B\)».
 
 <details>
@@ -326,6 +344,8 @@ unidad:
 tolerancia: 1%
 pista: \(ad-bc\).
 solucion: \(2\cdot3-1\cdot1=6-1=5\).
+paso: \(2\cdot3-1\cdot1=6-1=5\).
+paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -336,6 +356,8 @@ unidad:
 tolerancia: 1%
 pista: \(ad-bc\).
 solucion: \(1\cdot4-2\cdot3=4-6=-2\).
+paso: \(1\cdot4-2\cdot3=4-6=-2\).
+paso: Resultado comprobado: -2.
 ```
 
 ```practica
@@ -346,4 +368,6 @@ unidad:
 tolerancia: 0
 pista: Una matriz con determinante no nulo es invertible.
 solucion: Tiene exactamente 1 inversa; si \(\det=0\) no tendría.
+paso: Tiene exactamente 1 inversa; si \(\det=0\) no tendría.
+paso: Resultado comprobado: 1.
 ```

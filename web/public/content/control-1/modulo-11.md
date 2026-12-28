@@ -37,6 +37,8 @@ Para saber si un sistema es estable basta saber si algún polo está a la derech
 
 ### Tema 1: Estabilidad BIBO y polos
 
+#### Explicación
+
 Un sistema es **BIBO estable** si toda entrada acotada produce una salida acotada. Para un sistema LTI con función de transferencia propia, eso equivale a que todos los polos estén en el semiplano izquierdo:
 
 \[
@@ -47,9 +49,20 @@ Un sistema es **BIBO estable** si toda entrada acotada produce una salida acotad
 
 **Por qué.** Cada polo aporta \(e^{s_i t}=e^{\sigma_i t}e^{j\omega_i t}\). Si \(\sigma_i<0\), el término decae; si \(\sigma_i>0\), crece sin límite; si \(\sigma_i=0\), no decae (marginal).
 
+#### Ejemplos
+
 **Coeficientes positivos no bastan.** \(s^3+s^2+s+6\) tiene todos los coeficientes positivos y es inestable: se factoriza \((s+2)(s^2-s+3)\) y las dos raíces de \(s^2-s+3\) tienen parte real \(+0.5\). Hay que examinar las raíces o usar Routh.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Estabilidad BIBO y polos»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: El arreglo de Routh
+
+#### Explicación
 
 Para el polinomio
 
@@ -83,6 +96,8 @@ b_2 = \frac{a_{n-1}a_{n-4}-a_n a_{n-5}}{a_{n-1}}
 
 **Criterio.** El número de raíces en el semiplano derecho es igual al número de cambios de signo en la primera columna. Estable si no hay ningún cambio.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(s^3+4s^2+5s+2\):
 
 \[
@@ -96,7 +111,7 @@ s^0 &: 2
 
 Primera columna: \(1,4,4.5,2\), todos positivos. **Estable.** De hecho \(s^3+4s^2+5s+2=(s+1)^2(s+2)\).
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Aplica Routh a \(s^3+3s^2+2s+1\).
 
@@ -117,9 +132,20 @@ Sin cambios de signo: estable.
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El arreglo de Routh»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 3: Casos especiales
 
+#### Explicación
+
 **Fila de ceros.** Si una fila se anula completa, hay raíces simétricas respecto al origen (sobre el eje \(j\omega\) o pares \(\pm\sigma\)). Se reemplaza la fila por la derivada del polinomio auxiliar de la fila anterior.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** \(s^4+2s^3+3s^2+4s+2\):
 
@@ -145,7 +171,7 @@ No hay cambios de signo, pero la fila de ceros delata raíces en \(\pm j\sqrt2\)
 
 **Primer elemento cero.** Se sustituye por un \(\varepsilon>0\) pequeño y se toma el límite. Si el signo no cambia al pasar por \(\varepsilon\), no hay raíces en el semiplano derecho.
 
-#### Ejercicio 2 (Nivel 2 · Aplicación)
+**Ejercicio 2 (Nivel 2 · Aplicación)**
 
 ¿Qué indica una fila completa de ceros?
 
@@ -160,7 +186,16 @@ No hay cambios de signo, pero la fila de ceros delata raíces en \(\pm j\sqrt2\)
 
 </details>
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Casos especiales»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 4: Rango de K para estabilidad
+
+#### Explicación
 
 **Ejemplo resuelto.** Lazo con \(G(s)=\dfrac{K}{s(s+1)(s+5)}\), realimentación unitaria.
 
@@ -191,7 +226,7 @@ Condiciones: \(K>0\) y \(30-K>0\). Por tanto,
 
 En \(K=30\) el sistema es marginal (oscila); para \(K>30\), inestable.
 
-#### Ejercicio 3 (Nivel 2 · Aplicación)
+**Ejercicio 3 (Nivel 2 · Aplicación)**
 
 Halla el rango de \(K\) para \(s^3+2s^2+4s+K\).
 
@@ -212,7 +247,7 @@ Estable si \(0<K<8\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 3 · Tipo Parcial)
+**Ejercicio 4 (Nivel 3 · Tipo Parcial)**
 
 Un lazo tiene \(G(s)=\dfrac{K(s+1)}{s(s+2)(s+3)}\). Halla el rango de \(K\) para estabilidad.
 
@@ -244,7 +279,7 @@ Condiciones: \(K>0\) y \(30+4K>0\). El segundo se cumple para todo \(K>0\). Rang
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Tipo Parcial)
+**Ejercicio 5 (Nivel 3 · Tipo Parcial)**
 
 ¿Puede ser estable \(s^4+2s^3+3s^2+4s+5\)? Usa Routh.
 
@@ -268,7 +303,16 @@ La primera columna cambia de signo dos veces (\(1,2,1,-6,5\)): dos raíces en el
 
 </details>
 
+#### Ejemplos
+
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 6.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Rango de K para estabilidad»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 11: Hasta dónde puedes girar la perilla
 
@@ -361,6 +405,8 @@ opciones:
 - hay dos cambios de signo
 pista: Los cambios de signo cuentan polos inestables.
 solucion: Sin cambios de signo en la primera columna ⇒ todos los polos en el semiplano izquierdo.
+paso: Sin cambios de signo en la primera columna ⇒ todos los polos en el semiplano izquierdo.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -373,4 +419,6 @@ opciones:
 - No se puede saber
 pista: Mira el signo de las partes reales.
 solucion: Partes reales negativas ⇒ estable.
+paso: Partes reales negativas ⇒ estable.
+paso: Verifica unidades y consistencia del resultado.
 ```

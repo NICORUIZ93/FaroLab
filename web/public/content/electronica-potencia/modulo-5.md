@@ -21,29 +21,42 @@
 
 ### Tema 1: Marco teórico y ecuaciones exactas · Integración · 30 min
 
-#### 1.1 Convertidor Elevador (Boost) en CCM
+#### Explicación
+
+**1.1 Convertidor Elevador (Boost) en CCM**
 Cuando el interruptor está en ON (\(D T_s\)), el inductor se carga con \(V_i\); cuando está en OFF (\((1-D)T_s\)), el inductor se descarga en serie con \(V_i\) hacia la salida (\(V_o - V_i\)). Del balance volt-segundo:
 $$V_i D T_s + (V_i - V_o)(1 - D) T_s = 0 \implies V_o = \frac{V_i}{1 - D}$$
 
 Por conservación de potencia ideal (\(V_i I_L = V_o I_o\)):
 $$I_L = I_i = \frac{I_o}{1 - D}, \qquad \Delta I_L = \frac{V_i D}{L f_s}, \qquad \Delta V_o = \frac{I_o D}{C f_s}$$
 
-#### 1.2 Límite de ganancia por resistencia parásita \(R_L\)
+**1.2 Límite de ganancia por resistencia parásita \(R_L\)**
 A diferencia del Buck, en el Boost la corriente \(I_L = I_o/(1-D)\) crece rápidamente cuando \(D \to 1\), haciendo que las pérdidas \(I_L^2 R_L\) colapsen la tensión de salida:
 $$\frac{V_o}{V_i} = \frac{1}{1 - D} \cdot \frac{1}{1 + \dfrac{R_L}{R (1 - D)^2}}, \qquad \eta = \frac{1}{1 + \dfrac{R_L}{R (1 - D)^2}}$$
 
-#### 1.3 Cero en el semiplano derecho (RHPZ)
+**1.3 Cero en el semiplano derecho (RHPZ)**
 Al aumentar \(D\) para elevar \(V_o\), el tiempo de descarga \((1-D)T_s\) se acorta y \(V_o\) cae inicialmente antes de que la corriente del inductor logre subir. Esta respuesta de **fase no mínima** aparece como un cero en el semiplano derecho:
 $$\omega_{z,\text{RHP}} = \frac{R (1 - D)^2}{L} \implies f_{z,\text{RHP}} = \frac{R (1 - D)^2}{2\pi L}$$
 El ancho de banda del lazo de control de tensión debe limitarse a \(f_c \lesssim f_{z,\text{RHP}} / 4\).
 
-#### 1.4 Convertidor Buck-Boost (inversor de polaridad)
+**1.4 Convertidor Buck-Boost (inversor de polaridad)**
 Almacena energía en el inductor durante ON (\(V_i\)) y la entrega invertida a la carga durante OFF (\(-V_o\)):
 $$V_o = -V_i \frac{D}{1 - D}, \qquad I_L = \frac{I_o}{1 - D}, \qquad \Delta I_L = \frac{V_i D}{L f_s}$$
 
+#### Ejemplos
+
 ---
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Marco teórico y ecuaciones exactas»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Ejemplo resuelto · Integración · 25 min
+
+#### Explicación
 
 Diseña un convertidor Boost en CCM para elevar \(V_i = 12\ \text{V}\) a \(V_o = 36\ \text{V}\) con \(P_o = 72\ \text{W}\) (\(I_o = 2{,}0\ \text{A}\), \(R = 18\ \Omega\)) a \(f_s = 100\ \text{kHz}\). Especifica \(\Delta I_L = 25\%\) de \(I_L\) y \(\Delta V_o \le 0{,}10\ \text{V}\). Calcula \(D\), \(I_L\), \(L\), \(C\) y la frecuencia del RHPZ.
 
@@ -54,14 +67,16 @@ Diseña un convertidor Boost en CCM para elevar \(V_i = 12\ \text{V}\) a \(V_o =
 2. **Inductancia y capacitancia:**
    $$\Delta I_L = 0{,}25 \times 6{,}0 = 1{,}50\ \text{A} \implies L = \frac{V_i D}{\Delta I_L f_s} = \frac{12 \times (2/3)}{1{,}50 \times 100\times 10^3} \approx 53{,}33\ \mu\text{H}$$
    $$C \ge \frac{I_o D}{\Delta V_o f_s} = \frac{2{,}0 \times (2/3)}{0{,}10 \times 100\times 10^3} \approx 133{,}33\ \mu\text{F}$$
-3. **Frecuencia del cero en el semiplano derecho (usando \(L = 53{,}33\ \mu\text{H}\)):**
+3.
+
+**Frecuencia del cero en el semiplano derecho (usando \(L = 53{,}33\ \mu\text{H}\)):**
    $$f_{z,\text{RHP}} = \frac{R (1 - D)^2}{2\pi L} = \frac{18 \times (1/3)^2}{2\pi \times 53{,}33\times 10^{-6}} = \frac{2{,}0}{3{,}351\times 10^{-4}} \approx 5968\ \text{Hz} \approx 5{,}97\ \text{kHz}$$
 
 **Comprobación física:** La potencia de entrada \(12\ \text{V} \times 6{,}0\ \text{A} = 72\ \text{W}\) iguala a \(P_o\). El lazo de control no debe superar \(f_{z,\text{RHP}}/4 \approx 1{,}49\ \text{kHz}\) de ancho de banda para mantener margen de fase positivo.
 
 ---
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 
 En el Boost del ejemplo anterior, si conectas un capacitor con \(\text{ESR} = 50\ \text{m}\Omega\), ¿el rizado por ESR sigue siendo \(\Delta I_L \cdot \text{ESR}\) como en el Buck?
 
@@ -74,15 +89,26 @@ En el Boost del ejemplo anterior, si conectas un capacitor con \(\text{ESR} = 50
 
 ---
 
-#### Detecta el error
+**Detecta el error**
 
 Un estudiante necesita elevar \(5\ \text{V}\) a \(60\ \text{V}\) (ganancia \(12\times\)) con un Boost simple y calcula \(D = 1 - 5/60 = 0{,}917\). En la práctica, el convertidor apenas llega a \(25\ \text{V}\) y el inductor se calienta excesivamente. ¿Qué pasó?
 
 Con \(D = 0{,}917\), \((1-D)^2 = 0{,}00694\), lo que amplifica el término de pérdidas \(R_L / [R(1-D)^2]\) por un factor de \(144\). Incluso una resistencia parásita pequeña destruye la ganancia y la eficiencia. Para relaciones de elevación mayores a \(4\times\text{–}5\times\) se utilizan topologías aisladas (Flyback/Forward) o Boost con inductor acoplado.
 
+#### Ejemplos
+
 ---
 
-### Tema 3: Seguimiento del punto de máxima potencia (MPPT) · Avanzado · 45 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejemplo resuelto»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Seguimiento del punto de máxima potencia (MPPT) · Integración · 45 min
+
+#### Explicación
 
 **Para qué sirve:** sacar de un panel solar toda la energía que puede dar en cada momento.
 
@@ -93,6 +119,8 @@ Con \(D = 0{,}917\), \((1-D)^2 = 0{,}00694\), lo que amplifica el término de p�
 1. Cambia un poco el voltaje de trabajo.
 2. Mide la potencia.
 3. Si subió, sigue en el mismo sentido; si bajó, invierte.
+
+#### Ejemplos
 
 **Ejemplo resuelto.** Panel a una batería con un boost: en el punto máximo da 18 V y la salida es de 24 V. El ciclo útil ideal es \(D = 1 - 18/24 = 0{,}25\).
 
@@ -107,7 +135,9 @@ Con \(D = 0{,}917\), \((1-D)^2 = 0{,}00694\), lo que amplifica el término de p�
 
 > **Error común:** un paso muy grande oscila y pierde energía; uno muy pequeño reacciona tarde.
 
-**Comprueba.** Si al bajar el voltaje la potencia sube, ¿qué haces después?
+#### Comprueba que funciona
+
+Si al bajar el voltaje la potencia sube, ¿qué haces después?
 
 <details>
 <summary>Ver solución</summary>
@@ -186,7 +216,9 @@ Un control que ve la salida baja y sube \(D\) sin límite puede pasar al otro la
 
 ### Tema 4: Ejercicios propuestos · Integración · 40 min
 
-#### Ejercicio 1 (Nivel 1 · Convertidor Buck-Boost)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Convertidor Buck-Boost)**
 Un convertidor Buck-Boost ideal opera con \(V_i = 15\ \text{V}\), \(V_o = -24\ \text{V}\), carga \(R = 12\ \Omega\) y \(f_s = 50\ \text{kHz}\). Calcula el ciclo útil \(D\), la corriente media del inductor \(I_L\) y la inductancia \(L\) para un rizado \(\Delta I_L = 1{,}20\ \text{A}\).
 
 <details>
@@ -202,7 +234,7 @@ Un convertidor Buck-Boost ideal opera con \(V_i = 15\ \text{V}\), \(V_o = -24\ \
 
 </details>
 
-#### Ejercicio 2 (Nivel 2 · Boost con pérdidas parásitas)
+**Ejercicio 2 (Nivel 2 · Boost con pérdidas parásitas)**
 Un Boost con \(V_i = 12\ \text{V}\), \(R = 20\ \Omega\) y resistencia de devanado \(R_L = 0{,}50\ \Omega\) opera primero a \(D = 0{,}75\) y luego se sube a \(D = 0{,}90\). Calcula \(V_o\) y la eficiencia \(\eta\) en ambos puntos.
 
 <details>
@@ -218,7 +250,7 @@ Un Boost con \(V_i = 12\ \text{V}\), \(R = 20\ \Omega\) y resistencia de devanad
 
 </details>
 
-#### Ejercicio 3 (Nivel 3 · Frontera CCM/DCM y esfuerzos en Boost)
+**Ejercicio 3 (Nivel 3 · Frontera CCM/DCM y esfuerzos en Boost)**
 Un Boost con \(V_i = 24\ \text{V}\), \(V_o = 48\ \text{V}\), \(f_s = 100\ \text{kHz}\) y \(L = 40\ \mu\text{H}\) alimenta una carga \(I_o = 1{,}0\ \text{A}\). Calcula la corriente crítica \(I_{o,\text{crit}}\), verifica el modo de operación y determina la corriente pico \(I_{L,\text{pico}}\) y la tensión de bloqueo en MOSFET y diodo.
 
 <details>
@@ -236,7 +268,16 @@ Un Boost con \(V_i = 24\ \text{V}\), \(V_o = 48\ \text{V}\), \(f_s = 100\ \text{
 
 </details>
 
+#### Ejemplos
+
 ---
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## 6. Resumen de fórmulas
 

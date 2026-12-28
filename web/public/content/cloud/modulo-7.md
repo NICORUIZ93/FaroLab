@@ -60,7 +60,7 @@ El rol existe y puedes seguir.
 
 ## Aprende construyendo
 
-### Tema 1: Tu primera función · Básico · 50 min
+### Tema 1: Tu primera función · Fundamentos · 50 min
 
 #### Explicación
 
@@ -154,7 +154,7 @@ Con un evento vacío, el código usa el valor por defecto `mundo`.
 
 **Si no ves eso:** si `create-function` dice `InvalidParameterValueException` sobre el rol, el rol `rol-lambda` no existe (créalo con el «Punto de partida»); si la primera invocación parece colgada, espera: Floci está descargando la imagen de Python y puede tardar un minuto la primera vez; si `invoke` dice `ResourceNotFoundException`, el nombre de la función está mal escrito.
 
-### Tema 2: Configuración, errores y registros · Intermedio · 50 min
+### Tema 2: Configuración, errores y registros · Aplicación · 50 min
 
 #### Explicación
 

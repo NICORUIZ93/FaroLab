@@ -22,7 +22,9 @@ Un capacitor es como un balde para carga eléctrica. La tensión es el nivel del
 
 ### Tema 1: De dónde sale C = εA/d e i = C dv/dt · Aplicación · 35 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 En un circuito DC estable de \(10\,\text{V}\), conectas un capacitor de \(100\,\mu\text{F}\). ¿Por qué al inicio circula corriente pero después cae a cero?
 
 Un **capacitor** consta de dos placas conductoras paralelas de área \(A\) separadas por un aislante (dieléctrico) de espesor \(d\) y permitividad \(\varepsilon\). Al aplicar un voltaje \(v\), se acumula carga \(+q\) en una placa y \(-q\) en la otra, creando un campo eléctrico \(E = v/d\). Por la ley de Gauss, \(q = \varepsilon A E = \underbrace{\left(\frac{\varepsilon A}{d}\right)}_{C} v\):
@@ -37,11 +39,22 @@ Derivando ambos lados respecto al tiempo \(t\) (como \(C\) es constante y \(i = 
 \boxed{\,i_C(t) = C\,\frac{dv_C(t)}{dt}, \qquad v_C(t) = \frac{1}{C}\int_{t_0}^t i_C(\tau)\,d\tau + v_C(t_0)\,}
 \]
 
+#### Ejemplos
+
 ![Circuito RC en corriente continua](/content/figures/circuitos/c10-capacitor.svg)
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «De dónde sale C = εA/d e i = C dv/dt»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Energía w = ½Cv² deducida y continuidad de v_C · Aplicación · 30 min
 
-#### De dónde sale \(w_C = \frac{1}{2}C v^2\)
+#### Explicación
+
+**De dónde sale \(w_C = \frac{1}{2}C v^2\)**
 La energía almacenada es la integral de la potencia \(p(t) = v\,i = v\left(C\frac{dv}{dt}\right)\):
 
 \[
@@ -50,14 +63,36 @@ w_C(t) &= \int_{-\infty}^t v(\tau)\,C\frac{dv(\tau)}{d\tau}\,d\tau = C \int_0^{v
 \end{aligned}
 \]
 
+#### Ejemplos
+
 **Consecuencias físicas directas de \(i_C = C\,dv_C/dt\):**
 1. **En DC estable:** si \(v_C\) es constante, \(dv_C/dt = 0 \implies i_C = 0\): el capacitor se comporta como un **circuito abierto**.
 2. **Continuidad del voltaje:** si \(v_C\) diera un salto instantáneo, \(dv_C/dt\) sería infinito y exigiría una corriente infinita (imposible en circuitos reales); por tanto \(\boxed{\,v_C(0^+) = v_C(0^-)\,}\).
 
-### Tema 3: Capacitores en serie y en paralelo · Básico · 20 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Energía w = ½Cv² deducida y continuidad de v_C»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Capacitores en serie y en paralelo · Aplicación · 20 min
+
+#### Explicación
 
 - **En paralelo** comparten voltaje \(v\): \(i = \sum C_k \frac{dv}{dt} \implies \boxed{\,C_{\text{eq}} = C_1 + C_2 + \dots\,}\) (suman, al revés que resistencias).
 - **En serie** comparten corriente \(i\): \(v = \sum \frac{1}{C_k}\int i\,dt \implies \boxed{\,\frac{1}{C_{\text{eq}}} = \frac{1}{C_1} + \frac{1}{C_2} + \dots\,}\).
+
+#### Ejemplos
+
+Aplica **Capacitores en serie y en paralelo** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Capacitores en serie y en paralelo»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 2: Que no se reinicie cuando parpadea la luz
 
@@ -130,7 +165,9 @@ python3 taller2.py
 
 ### Tema 4: Ejercicios propuestos · Aplicación · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Corriente en un capacitor](/content/figures/circuitos/electronica-i-m2-fig2-727.svg)
 
@@ -143,7 +180,7 @@ El voltaje en un capacitor de \(C = 10\,\mu\text{F}\) sube linealmente de \(0\,\
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Energía almacenada](/content/figures/circuitos/electronica-i-m2-fig3-727.svg)
 
@@ -156,7 +193,7 @@ Un capacitor de \(C = 220\,\mu\text{F}\) se carga a \(V = 10\,\text{V}\). Calcul
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Capacitores en paralelo y en serie](/content/figures/circuitos/ex10-3.svg)
 
@@ -170,7 +207,7 @@ Calcula \(C_{\text{eq}}\) de \(6\,\mu\text{F}\) en serie con \((4\,\mu\text{F} \
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Capacitor en DC estable](/content/figures/circuitos/electronica-i-m2-fig4-727.svg)
 
@@ -183,7 +220,7 @@ En el circuito DC de la figura en estado estable, halla \(v_C\) y la corriente \
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Voltaje desde corriente exponencial](/content/figures/circuitos/ex10-5.svg)
 
@@ -196,7 +233,7 @@ Un capacitor de \(C = 2\,\text{mF}\) descargado (\(v(0)=0\)) recibe \(i(t) = 10 
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 ![Capacitancia geométrica](/content/figures/circuitos/electronica-i-m2-fig5-727.svg)
 
@@ -211,7 +248,7 @@ Dos placas paralelas de área \(A = 0.02\,\text{m}^2\) separadas \(d = 0.5\,\tex
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![Divisor capacitivo en DC](/content/figures/circuitos/ex10-7.svg)
 
@@ -226,7 +263,7 @@ En serie comparten la misma carga \(q = C_{\text{eq}} V = (2\,\mu\text{F})(18\,\
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 ![Potencia instantánea en capacitor](/content/figures/circuitos/electronica-i-m2-fig6-727.svg)
 
@@ -240,7 +277,7 @@ Si \(v_C(t) = 10\operatorname{sen}(100t)\,\text{V}\) en \(C = 50\,\mu\text{F}\),
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice si el voltaje de un capacitor puede saltar instantáneamente de \(0\,\text{V}\) a \(10\,\text{V}\).
 
 <details>
@@ -250,7 +287,7 @@ No: exigiría \(i_C = C\,dv/dt \to \infty\).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero conectó en serie \(3\,\mu\text{F}\) y \(6\,\mu\text{F}\) y los sumó como \(9\,\mu\text{F}\). ¿Dónde está el error?
 
@@ -259,7 +296,16 @@ Un compañero conectó en serie \(3\,\mu\text{F}\) y \(6\,\mu\text{F}\) y los su
 
 Los capacitores van al revés que las resistencias: en serie se usa \(\frac{3\cdot6}{3+6} = 2\,\mu\text{F}\), menor que el más pequeño. Los \(9\,\mu\text{F}\) serían en paralelo, donde las placas se suman.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 
@@ -280,6 +326,8 @@ respuesta: 2
 unidad: mA
 pista: \(i=C\,dv/dt\).
 solucion: \(2\times10^{-6}\cdot1000=2\ \text{mA}\).
+paso: \(2\times10^{-6}\cdot1000=2\ \text{mA}\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -289,4 +337,6 @@ respuesta: 2
 unidad: µF
 pista: En serie: producto sobre suma.
 solucion: \(6\cdot3/(6+3)=2\ \mu\text{F}\).
+paso: \(6\cdot3/(6+3)=2\ \mu\text{F}\).
+paso: Resultado comprobado: 2.
 ```

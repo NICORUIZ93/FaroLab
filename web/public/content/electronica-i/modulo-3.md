@@ -22,7 +22,9 @@ Una bobina es como un volante pesado. Cuesta ponerlo a girar y, una vez girando,
 
 ### Tema 1: Campo magnético de una corriente: ley de Biot-Savart · Aplicación · 30 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 ¿De dónde sale la fórmula \(v_L = L\frac{di_L}{dt}\) y por qué una bobina se comporta como un cable (cortocircuito) en DC estable?
 
 Toda carga en movimiento (corriente \(i\)) crea a su alrededor un campo magnético \(\mathbf{B}\) (medido en teslas, \(\text{T}\)). La ley experimental de **Biot-Savart** establece que un segmento infinitesimal de corriente \(i\,d\mathbf{l}\) produce a una distancia \(r\) (en dirección unitaria \(\hat{\mathbf{r}}\)) una contribución:
@@ -37,7 +39,7 @@ Para una **espira circular** de radio \(r\), todos los elementos \(d\mathbf{l}\)
 B_{\text{espira}} = \frac{\mu_0 i}{4\pi r^2} (2\pi r) = \boxed{\,\frac{\mu_0 i}{2r}\,}
 \]
 
-#### Ejemplo resuelto 1.1: Problema de examen — Ley de Biot-Savart en alambre semicircular
+**Ejemplo resuelto 1.1: Problema de examen — Ley de Biot-Savart en alambre semicircular**
 Calcula la magnitud del campo magnético \(B\) en el punto rojo (centro del semicírculo) para \(i = 12\,\text{A}\) y \(r = 2\,\text{cm} = 0.02\,\text{m}\):
 
 ![Conductor con lazo semicircular](/content/figures/circuitos/c11-biot-savart-semi.svg)
@@ -46,13 +48,24 @@ Calcula la magnitud del campo magnético \(B\) en el punto rojo (centro del semi
 1. En los dos tramos rectos horizontales, \(d\mathbf{l}\) apunta sobre la misma línea que pasa por el centro, así que \(d\mathbf{l} \times \hat{\mathbf{r}} = 0\): **los tramos rectos aportan \(0\,\text{T}\)**.
 2. El semicírculo es exactamente la mitad (\(\frac{1}{2}\)) de una espira completa:
 
+#### Ejemplos
+
 \[
 B = \frac{1}{2}\left(\frac{\mu_0 i}{2 r}\right) = \frac{\mu_0 i}{4 r} = \frac{(4\pi\times 10^{-7})(12)}{4(0.02)} = 6\pi\times 10^{-5}\,\text{T} \approx \mathbf{188.5\,\mu\text{T}}
 \]
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Campo magnético de una corriente: ley de Biot-Savart»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Ley de Faraday, Lenz y deducción de v = L di/dt · Aplicación · 35 min
 
-#### De dónde sale \(v_L = L\,\dfrac{di_L}{dt}\)
+#### Explicación
+
+**De dónde sale \(v_L = L\,\dfrac{di_L}{dt}\)**
 Michael Faraday descubrió que **un flujo magnético \(\Phi\) que cambia en el tiempo induce un voltaje** proporcional al número de espiras \(N\) (ley de Faraday-Lenz: \(v = \frac{d\lambda}{dt}\), donde \(\lambda = N\Phi\) es el flujo total enlazado).
 
 En una bobina lineal con núcleo no saturable, el flujo \(\Phi\) es proporcional a la corriente \(i\) que lo crea (\(\Phi = k\,i\)), por lo que \(\lambda = N k\,i\). Aplicando la ley de Faraday:
@@ -73,20 +86,40 @@ Definimos la **inductancia** \(L = \frac{\lambda}{i}\) (en henrios, \(1\,\text{H
 
 Para un **solenoide** largo de longitud \(\ell\), área \(A\), \(N\) espiras y permeabilidad \(\mu\), el campo interior es \(B = \mu \frac{N i}{\ell}\), el flujo es \(\Phi = B A = \frac{N\mu A}{\ell}i\), y por tanto su inductancia es \(\boxed{\,L = \frac{N^2 \mu A}{\ell}\,}\).
 
+#### Ejemplos
+
 ![Circuito RL con inductor](/content/figures/circuitos/c11-inductor.svg)
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ley de Faraday, Lenz y deducción de v = L di/dt»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Energía w = ½Li², continuidad y DC estable · Aplicación · 25 min
 
-#### De dónde sale \(w_L = \frac{1}{2} L i^2\)
+#### Explicación
+
+**De dónde sale \(w_L = \frac{1}{2} L i^2\)**
 Integramos la potencia instantánea \(p(t) = v_L\,i_L = \left(L\frac{di_L}{dt}\right) i_L\):
 
 \[
 w_L(t) = \int_{-\infty}^t \left(L\frac{di_L}{d\tau}\right)i_L\,d\tau = L\int_0^{i_L(t)} i\,di = \boxed{\,\frac{1}{2}L\,i_L^2(t)\,}
 \]
 
+#### Ejemplos
+
 **Consecuencias que se leen directamente de \(v_L = L\,di_L/dt\):**
 1. **En DC estable:** \(i_L\) es constante \(\implies di_L/dt = 0 \implies v_L = 0\): el inductor se comporta como un **cortocircuito**.
 2. **Continuidad de la corriente:** un salto brusco en \(i_L\) haría \(di_L/dt \to \infty\), exigiendo un voltaje infinito; por eso \(\boxed{\,i_L(0^+) = i_L(0^-)\,}\).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Energía w = ½Li², continuidad y DC estable»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 3: Por qué un relé quema transistores
 
@@ -157,7 +190,9 @@ sin protección, cortando en 1 µs: 36000 V en teoría
 
 ### Tema 4: Ejercicios propuestos · Aplicación · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Voltaje inducido en bobina](/content/figures/circuitos/electronica-i-m3-fig2-959.svg)
 
@@ -170,7 +205,7 @@ Por el inductor de \(L = 20\,\text{mH}\) la corriente crece linealmente de \(0\)
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Energía magnética y comportamiento en DC](/content/figures/circuitos/electronica-i-m3-fig3-959.svg)
 
@@ -184,7 +219,7 @@ En el circuito de la figura en DC estable (\(12\,\text{V}, 4\,\Omega, 20\,\text{
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Inductores en serie y paralelo](/content/figures/circuitos/ex11-3.svg)
 
@@ -197,7 +232,7 @@ Calcula \(L_{\text{eq}}\) de \(10\,\text{mH}\) en serie con \((20\,\text{mH} \pa
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Ley de Faraday y enlace de flujo](/content/figures/circuitos/electronica-i-m3-fig4-959.svg)
 
@@ -212,7 +247,7 @@ Una bobina de \(N = 200\) espiras experimenta un cambio de flujo magnético de \
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Inductancia de un solenoide](/content/figures/circuitos/electronica-i-m3-fig5-959.svg)
 
@@ -227,7 +262,7 @@ Un solenoide de \(N = 500\) espiras, longitud \(\ell = 0.25\,\text{m}\) y área 
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 ![Corriente desde voltaje senoidal](/content/figures/circuitos/ex11-6.svg)
 
@@ -240,7 +275,7 @@ Si \(v_L(t) = 10\cos(50t)\,\text{V}\) se aplica a \(L = 0.4\,\text{H}\) con \(i_
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![Arco circular de 90 grados](/content/figures/circuitos/c11-biot-savart-cuarto.svg)
 
@@ -255,7 +290,7 @@ Una espira completa da \(\frac{\mu_0 i}{2r}\); un cuarto da la cuarta parte: \(B
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 ![Chispa al abrir un inductor](/content/figures/circuitos/c22-mosfet-flyback.svg)
 
@@ -271,7 +306,7 @@ Un relé de \(L = 0.5\,\text{H}\) conduce \(2\,\text{A}\) y se abre abruptamente
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice el voltaje \(v_L\) si por \(L = 20\,\text{mH}\) circula una corriente constante de \(3\,\text{A}\).
 
 <details>
@@ -281,7 +316,7 @@ Como \(di/dt = 0\), entonces \(v_L = \mathbf{0\,\text{V}}\) (cortocircuito).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno abrió de golpe el circuito de un relé y supuso que \(i_L\) pasa a cero en ese instante. ¿Dónde está el error?
 
@@ -290,7 +325,16 @@ Un alumno abrió de golpe el circuito de un relé y supuso que \(i_L\) pasa a ce
 
 La corriente de una bobina no puede saltar, porque \(v = L\frac{di}{dt}\) sería infinita. Con 0.1 H y 100 mA cortados en 10 µs, \(v = 0.1\cdot\frac{0.1}{10^{-5}} = 1000\) V: salta una chispa o se rompe el transistor. En el primer instante \(i_L(0^+) = i_L(0^-)\).
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 
@@ -313,6 +357,8 @@ respuesta: 2
 unidad: V
 pista: \(v=L\,di/dt\).
 solucion: \(0{,}5\cdot4=2\ \text{V}\).
+paso: \(0{,}5\cdot4=2\ \text{V}\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -325,4 +371,6 @@ opciones:
 - la carga almacenada
 pista: Faraday ⇒ cambio de flujo.
 solucion: \(v=-d\Phi/dt\): solo el flujo cambiante induce tensión.
+paso: \(v=-d\Phi/dt\): solo el flujo cambiante induce tensión.
+paso: Verifica unidades y consistencia del resultado.
 ```

@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: ReplicaSet y Deployment: quién mantiene vivas las réplicas · Básico · 40 min
+### Tema 1: ReplicaSet y Deployment: quién mantiene vivas las réplicas · Fundamentos · 40 min
 
 #### Explicación
 
@@ -124,7 +124,7 @@ Esta técnica sirve para **depurar** un Pod problemático: lo sacas del Deployme
 
 ---
 
-### Tema 2: Actualizaciones graduales (*rolling update*) · Intermedio · 45 min
+### Tema 2: Actualizaciones graduales (*rolling update*) · Aplicación · 45 min
 
 #### Explicación
 
@@ -252,7 +252,7 @@ Sube uno en el nuevo, baja uno en el viejo, y así hasta completar: nunca hubo m
 
 ---
 
-### Tema 3: Una versión rota y la vuelta atrás (*rollback*) · Intermedio · 40 min
+### Tema 3: Una versión rota y la vuelta atrás (*rollback*) · Aplicación · 40 min
 
 #### Explicación
 

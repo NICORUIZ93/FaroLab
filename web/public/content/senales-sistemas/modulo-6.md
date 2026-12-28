@@ -21,7 +21,9 @@ Con la tabla del módulo 5 transformas señales sueltas. Las **propiedades** te 
 
 ### Tema 1: Propiedades demostradas (derivada, integral, desplazamiento y valor final) · Aplicación · 45 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Al transformar una derivada \(f'(t)\) al dominio \(s\), ¿de dónde aparece exactamente el término \(-f(0^-)\)?
 
 1. **Desplazamiento en \(s\):** \(\int_0^\infty e^{-at}f(t)e^{-st}\,dt = \int_0^\infty f(t)e^{-(s+a)t}\,dt = \boxed{\,F(s + a)\,}\).
@@ -42,11 +44,20 @@ Aplicándolo dos veces: \(\boxed{\,\mathcal{L}\{f''(t)\} = s^2 F(s) - s f(0^-) -
 \boxed{\,f(0^+) = \lim_{s\to\infty} s F(s), \qquad f(\infty) = \lim_{s\to 0} s F(s) \quad (\text{si los polos de } sF(s) \text{ tienen Re} < 0)\,}
 \]
 
-#### Procedimiento y ejemplo resuelto paso a paso (Propiedades demostradas (derivada, integral, desplazamiento y valor final))
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Propiedades demostradas (derivada, integral, desplazamiento y valor final))**
 
 **Ejemplo.** Usa la propiedad de la derivada \(\mathcal{L}\{f'\}=sF(s)-f(0)\) y el teorema del valor final \(\lim_{t\to\infty}f(t)=\lim_{s\to 0}sF(s)\):
 - Para \(F(s)=\dfrac{1}{s(s+2)}\): \(sF(s)=\dfrac{1}{s+2}\), y en \(s\to 0\) da \(\tfrac{1}{2}\).
 - Así \(f(\infty)=\tfrac{1}{2}\) sin invertir la transformada (coincide con \(f(t)=\tfrac12(1-e^{-2t})\)).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Propiedades demostradas (derivada, integral, desplazamiento y valor final)»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 6: Una ecuación diferencial resuelta con álgebra
 
@@ -123,7 +134,9 @@ simulada: [1.     1.6321 2.    ]   fórmula: [1.0, 1.6321, 2.0]
 
 ### Tema 2: Ejercicios propuestos · Aplicación · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Desplazamiento en s](/content/figures/senales/s07-plano-s.svg)
 
@@ -137,7 +150,7 @@ Calcula \(\mathcal{L}\{e^{-3t}\cos(4t)\}\) y \(\mathcal{L}\{t^2 e^{-2t}\}\) usan
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Retardo en el tiempo](/content/figures/senales/senales-sistemas-m6-fig2-704.svg)
 
@@ -150,7 +163,7 @@ Calcula \(\mathcal{L}\{5(t - 3)u(t - 3)\}\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Teorema del valor final](/content/figures/senales/senales-sistemas-m6-fig3-704.svg)
 
@@ -166,7 +179,7 @@ Halla \(y(\infty)\) y \(y(0^+)\) para \(Y(s) = \dfrac{10(s + 2)}{s(s + 1)(s + 5)
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Peligro del teorema del valor final](/content/figures/senales/senales-sistemas-m6-fig4-704.svg)
 
@@ -179,7 +192,7 @@ Halla \(y(\infty)\) y \(y(0^+)\) para \(Y(s) = \dfrac{10(s + 2)}{s(s + 1)(s + 5)
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Examen)
+**Ejercicio 5 (Nivel 3 · Examen)**
 
 ![Derivada de f(t) en s](/content/figures/senales/senales-sistemas-m6-fig5-704.svg)
 
@@ -192,7 +205,7 @@ Transforma la EDO \(y'' + 5y' + 6y = 12u(t)\) con \(y(0^-) = 1, y'(0^-) = 2\) al
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice si puedes usar el Teorema del Valor Final en \(F(s) = \frac{1}{s^2 + 4}\).
 
 <details>
@@ -202,7 +215,7 @@ No: tiene polos sobre el eje imaginario (\(\pm j2\)), oscila sin límite.
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero aplicó el teorema del valor final a \(X(s) = \frac{1}{s(s-1)}\) y obtuvo \(-1\). ¿Dónde está el error?
 
@@ -211,7 +224,16 @@ Un compañero aplicó el teorema del valor final a \(X(s) = \frac{1}{s(s-1)}\) y
 
 La cuenta da \(-1\), pero \(x(t) = e^t-1\) crece sin límite. El teorema solo vale si todos los polos de \(sX(s)\) tienen parte real negativa, y aquí hay uno en \(+1\). Revisa los polos **antes** de usarlo.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(\mathcal{L}\{f'(t)\} = sF(s) - f(0^-)\), \(\mathcal{L}\{e^{-at}f(t)\} = F(s+a)\), \(f(\infty) = \lim_{s\to 0} sF(s)\).
@@ -229,6 +251,8 @@ unidad:
 tolerancia: 0
 pista: Es \(f(0)\).
 solucion: Resta \(f(0)=3\).
+paso: Resta \(f(0)=3\).
+paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -239,4 +263,6 @@ unidad:
 tolerancia: 1%
 pista: Calcula \(\lim_{s\to0}s\cdot\frac{2}{s(s+1)}\).
 solucion: \(\lim_{s\to0}\frac{2}{s+1}=2\).
+paso: \(\lim_{s\to0}\frac{2}{s+1}=2\).
+paso: Resultado comprobado: 2.
 ```

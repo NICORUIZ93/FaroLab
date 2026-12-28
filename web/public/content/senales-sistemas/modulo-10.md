@@ -21,9 +21,11 @@ La serie de Fourier es para señales que se repiten. Pero un chasquido ocurre un
 
 ### Tema 1: Del tiempo al espectro y relación s = jω · Integración · 35 min
 
+#### Explicación
+
 **Fundamento teórico:** La Transformada de Fourier \(X(j\omega) = \int_{-\infty}^\infty x(t)e^{-j\omega t}\,dt\) extiende la serie de Fourier a señales no periódicas haciendo tender el periodo \(T_0\to\infty\), de modo que el espectro discreto se vuelve continuo. Coincide exactamente con la Transformada de Laplace bilateral evaluada sobre el eje imaginario \(s = j\omega\), siempre que dicho eje pertenezca a la ROC de \(X(s)\).
 
-#### Problema de apertura
+**Problema de apertura**
 ¿Cómo analizas el espectro de frecuencias de un pulso único que nunca se repite?
 
 Cuando el periodo \(T \to \infty\), las líneas discretas del espectro se juntan en un espectro continuo \(X(j\omega)\):
@@ -36,13 +38,24 @@ Si \(x(t)\) es causal y estable, evaluando su Transformada de Laplace \(X(s)\) s
 
 ![Convolución y respuesta en frecuencia](/content/figures/senales/s03-convolucion.svg)
 
-#### Procedimiento y ejemplo resuelto paso a paso (Del tiempo al espectro y relación s = jω)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Del tiempo al espectro y relación s = jω)**
 
 **Ejemplo.** Transformada de Fourier de un pulso rectangular de amplitud 1 y ancho 1 (de \(-\tfrac12\) a \(\tfrac12\)):
 - \(X(\omega)=\int_{-1/2}^{1/2} e^{-j\omega t}\,dt=\dfrac{e^{j\omega/2}-e^{-j\omega/2}}{j\omega}=\dfrac{2\sin(\omega/2)}{\omega}\).
 - Es \(\operatorname{sinc}(\omega/2)\). La relación con Laplace: \(X(\omega)=X(s)\big|_{s=j\omega}\), evaluar en el eje imaginario.
 
-### Tema 2: Filtros analógicos y el filtro Butterworth · Avanzado · 45 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Del tiempo al espectro y relación s = jω»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Filtros analógicos y el filtro Butterworth · Integración · 45 min
+
+#### Explicación
 
 **Para qué sirve:** dejar pasar unas frecuencias y rechazar otras.
 
@@ -56,6 +69,8 @@ Si \(x(t)\) es causal y estable, evaluando su Transformada de Laplace \(X(s)\) s
 
 Es lo más plano posible en la banda de paso y cae \(20n\) dB por década.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(\omega = 10\,\omega_c\).
 
 1. \(n = 1\): \(-20{,}04\) dB.
@@ -68,7 +83,9 @@ En \(\omega_c\) todos están en \(-3\) dB.
 
 > **Error común:** creer que subir el orden mueve la frecuencia de corte. Solo cambia la pendiente.
 
-**Comprueba.** ¿Qué orden necesitas para al menos 60 dB a \(10\,\omega_c\)?
+#### Comprueba que funciona
+
+¿Qué orden necesitas para al menos 60 dB a \(10\,\omega_c\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -77,7 +94,9 @@ En \(\omega_c\) todos están en \(-3\) dB.
 
 </details>
 
-### Tema 3: Modulación de amplitud · Intermedio · 35 min
+### Tema 3: Modulación de amplitud · Integración · 35 min
+
+#### Explicación
 
 **Para qué sirve:** subir un mensaje a una frecuencia alta para transmitirlo por radio y compartir el aire entre muchos.
 
@@ -86,6 +105,8 @@ En \(\omega_c\) todos están en \(-3\) dB.
 \[
 x(t)\cos\omega_c t \;\leftrightarrow\; \tfrac12 X(\omega - \omega_c) + \tfrac12 X(\omega + \omega_c)
 \]
+
+#### Ejemplos
 
 **Ejemplo resuelto.** Un tono de 1 kHz multiplicado por una portadora de 100 kHz produce dos componentes: 99 kHz y 101 kHz, porque
 
@@ -97,7 +118,9 @@ x(t)\cos\omega_c t \;\leftrightarrow\; \tfrac12 X(\omega - \omega_c) + \tfrac12 
 
 > **Error común:** olvidar que la banda ocupada es el doble de la del mensaje.
 
-**Comprueba.** Con audio de hasta 5 kHz, ¿cuánto ocupa la señal de AM?
+#### Comprueba que funciona
+
+Con audio de hasta 5 kHz, ¿cuánto ocupa la señal de AM?
 
 <details>
 <summary>Ver solución</summary>
@@ -106,7 +129,9 @@ x(t)\cos\omega_c t \;\leftrightarrow\; \tfrac12 X(\omega - \omega_c) + \tfrac12 
 
 </details>
 
-### Tema 4: Ventanas: mirar solo un trozo de la señal · Avanzado · 35 min
+### Tema 4: Ventanas: mirar solo un trozo de la señal · Integración · 35 min
+
+#### Explicación
 
 **Para qué sirve:** un computador solo guarda un tramo de la señal. Cortarlo de golpe deforma el espectro.
 
@@ -124,11 +149,15 @@ w[n] = 0{,}5 - 0{,}5\cos\frac{2\pi n}{N-1}
 | Hann | más ancho | bajos (−31 dB) |
 | Hamming | más ancho | primero muy bajo (−41 dB) |
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Con \(N = 5\), la ventana de Hann es \(0;\ 0{,}5;\ 1;\ 0{,}5;\ 0\).
 
 > **Error común:** usar ventana rectangular para buscar una señal débil junto a una fuerte.
 
-**Comprueba.** ¿Por qué la ventana llega a cero en los extremos?
+#### Comprueba que funciona
+
+¿Por qué la ventana llega a cero en los extremos?
 
 <details>
 <summary>Ver solución</summary>
@@ -210,9 +239,11 @@ Por eso una conexión rápida necesita más ancho de banda: mandar más datos po
 | Queda una \(j\) en el resultado | No la cancelaste | \(\frac{2j\operatorname{sen}}{j\omega}\): la \(j\) se va. |
 | Primer cero en \(\frac{\pi}{a}\) | Igualaste \(\omega a = \pi\) | El argumento es \(\omega a/2\): el cero está en \(\frac{2\pi}{a}\). |
 
-### Tema 5: Ejercicios propuestos · Aplicación · 60 min
+### Tema 5: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Fourier de exponencial causal](/content/figures/senales/senales-sistemas-m10-fig2-813.svg)
 
@@ -225,7 +256,7 @@ Calcula la Transformada de Fourier de \(x(t) = e^{-3t}u(t)\) y su magnitud en \(
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Fourier del pulso rectangular](/content/figures/senales/senales-sistemas-m10-fig3-813.svg)
 
@@ -238,7 +269,7 @@ Calcula \(X(j\omega)\) para el pulso \(x(t) = 1\) en \([-1, 1]\) y \(0\) fuera.
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Teorema de Parseval (energía espectral)](/content/figures/senales/senales-sistemas-m10-fig4-813.svg)
 
@@ -253,7 +284,7 @@ Calcula la energía de \(x(t) = e^{-2t}u(t)\) en el tiempo y confirma que coinci
 
 </details>
 
-#### Ejercicio 4 (Nivel 3 · Examen)
+**Ejercicio 4 (Nivel 3 · Examen)**
 
 ![Filtrado ideal en frecuencia](/content/figures/senales/senales-sistemas-m10-fig5-813.svg)
 
@@ -266,7 +297,7 @@ Una señal \(x(t) = 4 + 6\cos(10t) + 2\cos(500t)\) pasa por un filtro pasa-bajas
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice qué ancho de espectro requiere un pulso temporal cada vez más estrecho.
 
 <details>
@@ -276,7 +307,7 @@ Cada vez más ancho (dualidad tiempo-frecuencia).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero evaluó \(X(s) = \frac{1}{s-2}\) en \(s = j\omega\) y dijo que esa es la transformada de Fourier de \(e^{2t}u(t)\). ¿Dónde está el error?
 
@@ -285,7 +316,16 @@ Un compañero evaluó \(X(s) = \frac{1}{s-2}\) en \(s = j\omega\) y dijo que esa
 
 La señal crece sin límite y la integral de Fourier no converge: no existe. Laplace sí funciona, porque multiplica por \(e^{-\sigma t}\), pero solo con \(\sigma>2\). El cambio \(s = j\omega\) (\(\sigma = 0\)) vale únicamente si el eje imaginario está dentro de la región de convergencia.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(X(j\omega) = \int_{-\infty}^\infty x(t)e^{-j\omega t}dt\); \(Y(j\omega) = H(j\omega)X(j\omega)\).
@@ -303,4 +343,6 @@ unidad:
 tolerancia: 0
 pista: El impulso contiene todas las frecuencias por igual.
 solucion: \(\mathcal{F}\{\delta(t)\}=1\).
+paso: \(\mathcal{F}\{\delta(t)\}=1\).
+paso: Resultado comprobado: 1.
 ```

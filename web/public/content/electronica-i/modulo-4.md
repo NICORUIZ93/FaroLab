@@ -5,6 +5,7 @@
 **Sigues con:** [Módulo 5: Circuitos de segundo orden RLC](/curso/electronica-i/5).
 **Necesitas:** EDO de primer orden ([Cálculo, capítulo 7](/curso/calculo/7)) y Thévenin ([capítulo 3](/curso/circuitos-i/3)).
 **Al terminar podrás:**
+
 - Plantear la EDO de un circuito RC o RL desde Kirchhoff y deducir \(\tau = R_{\text{th}} C\) y \(\tau = L / R_{\text{th}}\).
 - Deducir la respuesta completa \(x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}\).
 - Resolver problemas reales de parciales con interruptores en \(t = 0\).
@@ -21,10 +22,14 @@ Un balde que se llena por una manguera delgada: al principio sube rápido y cerc
 
 ### Tema 1: Respuesta natural y de escalón deducidas (RC y RL) · Aplicación · 40 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
+
 Un interruptor cambia el circuito en \(t = 0\). ¿Cómo encuentras el voltaje o corriente en cualquier instante \(t > 0\) deduciendo todo desde Kirchhoff?
 
-#### De dónde salen \(\tau = R_{\text{th}} C\) y \(\tau = L / R_{\text{th}}\)
+**De dónde salen \(\tau = R_{\text{th}} C\) y \(\tau = L / R_{\text{th}}\)**
+
 Considera el equivalente de Thévenin visto por un **capacitor** \(C\) para \(t > 0\): una fuente \(V_{\text{th}}\) en serie con \(R_{\text{th}}\) y \(C\). Aplicando LKV:
 
 \[
@@ -45,22 +50,36 @@ V_{\text{th}} = R_{\text{th}} i_L + L \frac{di_L}{dt} \iff \left(\frac{L}{R_{\te
 
 ![Circuito RC con interruptor en t = 0](/content/figures/circuitos/c12-rc-escalon.svg)
 
-#### Guía de supervivencia para transitorios con interruptores (sin memorizar)
+#### Ejemplos
+
+**Guía de supervivencia para transitorios con interruptores (sin memorizar)**
+
 - **¿Por qué analizamos tres instantes (\(0^-, 0^+, \infty\))?** Porque en \(t = 0^-\) el circuito ya lleva mucho tiempo quieto (DC estable: \(C\) abierto, \(L\) en corto), en \(t = 0^+\) la energía almacenada no puede cambiar de golpe (\(v_C(0^+) = v_C(0^-)\) e \(i_L(0^+) = i_L(0^-)\)), y en \(t \to \infty\) el nuevo circuito vuelve a estabilizarse en DC.
 - **¿Qué \(R_{\text{th}}\) entra en \(\tau\)?** Siempre la resistencia de Thévenin vista desde los terminales del **capacitor o inductor** en la configuración **después** de que el interruptor se movió (\(t > 0\)), con las fuentes independientes apagadas.
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Respuesta natural y de escalón deducidas (RC y RL)»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Circuitos con interruptores: x(0⁻), x(0⁺) y x(∞) · Aplicación · 45 min
+
+#### Explicación
 
 1. **En \(t = 0^-\)** (justo antes de conmutar): supone estado DC estable (\(C\) abierto, \(L\) corto) y halla \(v_C(0^-)\) o \(i_L(0^-)\).
 2. **En \(t = 0^+\)** (justo después): por continuidad, \(v_C(0^+) = v_C(0^-)\) e \(i_L(0^+) = i_L(0^-)\).
 3. **Para \(t > 0\)**: halla \(R_{\text{th}}\) visto por \(C\) o \(L\) y el nuevo estado final \(x(\infty)\) en DC estable; sustituye en la fórmula universal.
 
-#### Ejemplo resuelto 2.1: Problema de examen — Transitorio RL con dos bobinas (Enginerdmath #1995)
+**Ejemplo resuelto 2.1: Problema de examen — Transitorio RL con dos bobinas (Enginerdmath #1995)**
+
 En el circuito mostrado, el interruptor lleva mucho tiempo abierto y se cierra en \(t = 0\). Halla \(v_o(t)\) para \(t > 0\):
 
 ![Problema real: Transitorio RL #1995](/content/figures/circuitos/c12-rl-transitorio-1995.svg)
 
 **Solución paso a paso:**
+
 1. **En \(t = 0^-\)** (interruptor abierto, DC estable): los inductores \(45\,\text{mH}\) y \(15\,\text{mH}\) están en serie (\(L_{\text{eq}} = 60\,\text{mH}\)) y actúan como cortocircuito:
 
 \[
@@ -89,7 +108,16 @@ i_L(t) = 50 + (40 - 50)e^{-20\,000 t} = 50 - 10 e^{-20\,000 t}\,\text{mA} \quad 
 v_o(t) = (45\times 10^{-3})\frac{di_L}{dt} = (45\times 10^{-3})(-10\times 10^{-3})(-20\,000)e^{-20\,000 t} = \mathbf{9\,e^{-20\,000 t}\,\text{V}} \quad (t > 0)
 \]
 
+#### Ejemplos
+
 **Comprobación en \(t = 0^+\):** en \(t = 0^+\), \(L_{\text{eq}}\) soporta \(V_o^{\text{tot}}(0^+) = (i_L(\infty) - i_L(0^+))R_{\text{th}} = (10\,\text{mA})(1.2\,\text{k}\Omega) = 12\,\text{V}\); por divisor inductivo sobre \(45\,\text{mH}\) de \(60\,\text{mH}\): \(v_o(0^+) = \frac{45}{60}(12\,\text{V}) = \mathbf{9\,\text{V}}\).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Circuitos con interruptores: x(0⁻), x(0⁺) y x(∞)»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 4: Un botón que no rebota
 
@@ -180,7 +208,9 @@ con 2,2 µF: el programa cuenta 1 pulsaciones
 
 ### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Constante de tiempo RC](/content/figures/circuitos/electronica-i-m4-fig2-700.svg)
 
@@ -194,7 +224,7 @@ El capacitor de \(C = 50\,\mu\text{F}\) parte descargado (\(v_C(0)=0\)) y en \(t
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Descarga natural RL](/content/figures/circuitos/ex12-2.svg)
 
@@ -208,7 +238,7 @@ Un inductor \(L = 0.2\,\text{H}\) con corriente inicial \(i_L(0) = 5\,\text{A}\)
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Tiempo para alcanzar 95 % en RC](/content/figures/circuitos/electronica-i-m4-fig3-700.svg)
 
@@ -221,7 +251,7 @@ En el circuito del ejercicio 1 (\(\tau = 0.5\,\text{s}\)), ¿cuánto tarda \(v_C
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Thévenin visto por el capacitor](/content/figures/circuitos/ex12-4.svg)
 
@@ -238,7 +268,7 @@ Fuente de \(18\,\text{V}\) en serie con \(6\,\text{k}\Omega\), nodo \(v_C\) con 
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Interruptor que cambia estado en RL](/content/figures/circuitos/ex12-5.svg)
 
@@ -253,7 +283,7 @@ En \(t < 0\), \(V_s = 20\,\text{V}\) en serie con \(5\,\Omega\) alimenta \(L = 0
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 ![Corriente por el capacitor](/content/figures/circuitos/ex12-6.svg)
 
@@ -266,7 +296,7 @@ Para el ejercicio 4 (\(v_C(t) = 6(1 - e^{-5t})\,\text{V}\), \(C = 100\,\mu\text{
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![RC con condición inicial no nula](/content/figures/circuitos/ex12-7.svg)
 
@@ -279,7 +309,7 @@ Un capacitor tiene \(v_C(0^-) = 10\,\text{V}\). En \(t = 0\) se conecta a \(V_{\
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 ![Energía disipada en descarga RC](/content/figures/circuitos/ex12-8.svg)
 
@@ -292,7 +322,8 @@ Un capacitor de \(10\,\mu\text{F}\) cargado a \(100\,\text{V}\) se descarga tota
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
+
 Predice cuál es el valor de \(v_C(0^+)\) justo tras cerrar el interruptor si antes valía \(4\,\text{V}\).
 
 <details>
@@ -302,7 +333,7 @@ Predice cuál es el valor de \(v_C(0^+)\) justo tras cerrar el interruptor si an
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno calculó \(\tau = R_1C\) en un circuito donde el capacitor está en paralelo con \(R_2\). ¿Dónde está el error?
 
@@ -311,7 +342,16 @@ Un alumno calculó \(\tau = R_1C\) en un circuito donde el capacitor está en pa
 
 El capacitor se carga a través de todo lo que ve desde sus terminales. Apaga la fuente (un cable) y mira: \(R_1\) y \(R_2\) quedan en paralelo. \(R_{th} = \frac{R_1R_2}{R_1+R_2}\) y \(\tau = R_{th}C\). Con dos de 10 kΩ, \(\tau\) es la mitad de lo que calculó.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 
@@ -332,6 +372,8 @@ respuesta: 1
 unidad: ms
 pista: \(\tau=RC\).
 solucion: \(1000\cdot10^{-6}=10^{-3}\ \text{s}=1\ \text{ms}\).
+paso: \(1000\cdot10^{-6}=10^{-3}\ \text{s}=1\ \text{ms}\).
+paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -344,4 +386,6 @@ opciones:
 - no cambia
 pista: \(e^{-1}=0{,}368\).
 solucion: Tras \(1\tau\) queda \(e^{-1}=36{,}8\%\).
+paso: Tras \(1\tau\) queda \(e^{-1}=36{,}8\%\).
+paso: Verifica unidades y consistencia del resultado.
 ```

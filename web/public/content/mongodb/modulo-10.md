@@ -383,7 +383,7 @@ apagado
 
 **Si no ves eso:** ejecuta `tienda.js` antes de comprar para empezar limpio.
 
-### Tema 4: MongoDB Atlas · Integración · 40 min
+### Tema 4: MongoDB Atlas · Experto · 40 min
 
 #### Explicación
 

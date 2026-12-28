@@ -21,23 +21,38 @@ Todo lo que aprendiste en Circuitos I sigue valiendo. Nodos, mallas, divisores y
 
 ### Tema 1: Nodos, mallas y Thévenin con fasores · Integración · 35 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Tienes un circuito AC con resistores, bobinas, capacitores y fuentes dependientes a \(60\,\text{Hz}\). ¿Cómo aplicas nodos y mallas sin volver a las EDO?
 
 Todas las leyes de Kirchhoff y teoremas de red que aprendiste en DC (nodos, mallas, superposición, Thévenin, op-amp ideal) son **100 % válidos en AC**: solo reemplaza cada resistencia \(R\) por su impedancia compleja \(Z(j\omega)\) y opera con aritmética compleja ([Matemáticas Base, capítulo 5](/curso/matematicas-base/5)).
 
 **Regla crucial para superposición multifrecuencia:** si dos fuentes oscilan a frecuencias distintas (p. ej. \(\omega_1 = 0\,\text{rad/s}\) DC y \(\omega_2 = 100\,\text{rad/s}\) AC), **no puedes sumar sus fasores**; calcula la respuesta temporal \(v_1(t)\) y \(v_2(t)\) por separado (recalculando \(Z(j\omega)\) para cada frecuencia) y suma en el tiempo: \(v(t) = v_1(t) + v_2(t)\).
 
+#### Ejemplos
+
 ![Circuito AC para análisis nodal y de mallas](/content/figures/circuitos/c14-fasor-rlc.svg)
 
-### Tema 2: Impedancia equivalente y divisores con fasores · Aplicación · 30 min
+#### Comprueba que funciona
 
-#### Idea clave
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Nodos, mallas y Thévenin con fasores»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Impedancia equivalente y divisores con fasores · Integración · 30 min
+
+#### Explicación
+
+**Idea clave**
 Antes de aplicar nodos o mallas conviene **simplificar la red**: combinar impedancias en serie y en paralelo, igual que resistencias en DC, pero con aritmética compleja. En serie se suman, \(Z_{eq}=Z_1+Z_2+\dots\); en paralelo se suma el inverso, \(1/Z_{eq}=\sum 1/Z_k\), o para dos ramas \(Z_{eq}=Z_1 Z_2/(Z_1+Z_2)\).
 
 Con la red reducida, los **divisores** dan una tensión o una corriente sin resolver todo el sistema. Divisor de tensión: \(\mathbf{V}_k=\mathbf{V}\,Z_k/\sum Z\). Divisor de corriente de dos ramas: \(\mathbf{I}_1=\mathbf{I}\,Z_2/(Z_1+Z_2)\); la corriente se va más por la rama de **menor** impedancia.
 
-#### Ejemplo resuelto
+#### Ejemplos
+
+**Ejemplo resuelto**
 Reduce \(Z_1=4+j3\,\Omega\) en serie con el paralelo de \(6\,\Omega\) y \(-j8\,\Omega\); luego reparte una corriente de \(5\angle 0^\circ\,\text{A}\) que entra a ese paralelo.
 
 <details>
@@ -62,6 +77,8 @@ unidad: Ω
 tolerancia: 2%
 pista: En serie se suman: \(Z_{eq}=(4+2)+j(3-7)=6-j4\). Luego \(|Z_{eq}|=\sqrt{6^2+4^2}\).
 solucion: \(Z_{eq}=6-j4\Rightarrow|Z_{eq}|=\sqrt{52}=7.21\ \Omega\).
+paso: \(Z_{eq}=6-j4\Rightarrow|Z_{eq}|=\sqrt{52}=7.21\ \Omega\).
+paso: Resultado comprobado: 7.211.
 ```
 
 ```practica
@@ -72,7 +89,16 @@ unidad: Ω
 tolerancia: 2%
 pista: Dos ramas: \(Z_{eq}=\dfrac{Z_1 Z_2}{Z_1+Z_2}=\dfrac{10\cdot(-j10)}{10-j10}\).
 solucion: \(Z_{eq}=5-j5\ \Omega\Rightarrow|Z_{eq}|=\sqrt{50}=7.07\ \Omega\).
+paso: \(Z_{eq}=5-j5\ \Omega\Rightarrow|Z_{eq}|=\sqrt{50}=7.07\ \Omega\).
+paso: Resultado comprobado: 7.071.
 ```
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Impedancia equivalente y divisores con fasores»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 2: Un circuito de dos nodos, con comprobación
 
@@ -144,9 +170,11 @@ El balance de potencia es la mejor revisión en cualquier circuito: lo que entre
 | \(V_2 = 5-5j\) | No conjugaste al dividir | Multiplica arriba y abajo por \(2+2j\). |
 | La potencia no cuadra | Algún nodo tiene un término de menos | Cuenta los elementos que tocan cada nodo: ese es el número de términos. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Análisis nodal en AC](/content/figures/circuitos/circuitos-ii-m2-fig2-510.svg)
 
@@ -161,7 +189,7 @@ Al nodo \(\mathbf{V}_1\) entra \(2\angle 0^\circ\,\text{A}\) y se conectan a tie
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Malla única AC](/content/figures/circuitos/circuitos-ii-m2-fig3-510.svg)
 
@@ -176,7 +204,7 @@ Halla \(\mathbf{I}\) si \(\mathbf{V}_s = 24\angle 30^\circ\,\text{V}\) alimenta 
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Thévenin en AC](/content/figures/circuitos/c08-thevenin.svg)
 
@@ -191,7 +219,7 @@ Una fuente \(10\angle 0^\circ\,\text{V}\) en serie con \(j5\,\Omega\) y \(5\,\Om
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Superposición DC + AC](/content/figures/circuitos/c10-capacitor.svg)
 
@@ -208,7 +236,7 @@ Una fuente \(v_s(t) = 10 + 10\cos(100t)\,\text{V}\) alimenta \(R = 10\,\Omega\) 
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Op-amp integrador/filtro en AC](/content/figures/circuitos/c09-opamp-inversor.svg)
 
@@ -224,7 +252,7 @@ Un op-amp inversor tiene \(R_1 = 10\,\text{k}\Omega\) y en la realimentación \(
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 ![Dos mallas AC](/content/figures/circuitos/c06-mallas.svg)
 
@@ -240,7 +268,7 @@ Malla 1: \(10\angle 0^\circ\,\text{V}\), \(4\,\Omega\) y \(j4\,\Omega\) comparti
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![Fuente dependiente en AC](/content/figures/circuitos/c05-nodal.svg)
 
@@ -253,7 +281,7 @@ LKC: \(\frac{10 - \mathbf{V}_o}{5} + 0.1\mathbf{V}_o = \frac{\mathbf{V}_o}{5} + 
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 ![Puente de impedancias equilibrado](/content/figures/circuitos/circuitos-ii-m2-fig4-510.svg)
 
@@ -268,7 +296,7 @@ Un puente de Wheatstone AC tiene en sus 4 brazos \(Z_1 = 10\,\Omega\), \(Z_2 = 2
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice si puedes sumar directamente los fasores de una fuente DC y una fuente AC de \(60\,\text{Hz}\).
 
 <details>
@@ -278,7 +306,7 @@ No: en superposición multifrecuencia se resuelve cada frecuencia aparte y se su
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero calculó la admitancia de un capacitor con \(X_C = 20\ \Omega\) y escribió \(Y_C = -j0.05\) S. ¿Dónde está el error?
 
@@ -287,7 +315,16 @@ Un compañero calculó la admitancia de un capacitor con \(X_C = 20\ \Omega\) y 
 
 Falta invertir también la \(j\). \(\frac{1}{-j20} = \frac{j}{20} = +j0.05\) S, porque \(\frac{1}{-j} = \frac{j}{-j\cdot j} = \frac{j}{1} = j\). Regla rápida: la impedancia del capacitor es negativa y su admitancia, positiva.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 En régimen senoidal permanente a una sola frecuencia \(\omega\), toda ecuación DC se mantiene reemplazando \(R \to Z(j\omega)\).
@@ -305,6 +342,8 @@ unidad: Ω
 tolerancia: 1%
 pista: \(|Z|=\sqrt{R^2+X^2}\).
 solucion: \(\sqrt{9+16}=5\ \Omega\).
+paso: \(\sqrt{9+16}=5\ \Omega\).
+paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -315,6 +354,8 @@ unidad: A
 tolerancia: 1%
 pista: Ley de Ohm fasorial: \(|I|=|V|/|Z|\).
 solucion: \(10/5=2\ \text{A}\).
+paso: \(10/5=2\ \text{A}\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -325,6 +366,8 @@ unidad: V
 tolerancia: 2%
 pista: \(\mathbf{V}_{Z_2}=\mathbf{V}_s\,Z_2/(Z_1+Z_2)\); usa magnitudes: \(8/10\times 20\).
 solucion: \(|\mathbf{V}_{Z_2}|=20\cdot\dfrac{8}{\sqrt{6^2+8^2}}=20\cdot 0.8=16\ \text{V}\).
+paso: \(|\mathbf{V}_{Z_2}|=20\cdot\dfrac{8}{\sqrt{6^2+8^2}}=20\cdot 0.8=16\ \text{V}\).
+paso: Resultado comprobado: 16.
 ```
 
 ```practica
@@ -335,4 +378,6 @@ unidad: A
 tolerancia: 2%
 pista: \(\mathbf{I}_8=\mathbf{I}\,\dfrac{Z_C}{Z_8+Z_C}\); en magnitud \(6/\sqrt{8^2+6^2}\times 10\).
 solucion: \(|\mathbf{I}_8|=10\cdot\dfrac{6}{\sqrt{8^2+6^2}}=10\cdot 0.6=6\ \text{A}\).
+paso: \(|\mathbf{I}_8|=10\cdot\dfrac{6}{\sqrt{8^2+6^2}}=10\cdot 0.6=6\ \text{A}\).
+paso: Resultado comprobado: 6.
 ```

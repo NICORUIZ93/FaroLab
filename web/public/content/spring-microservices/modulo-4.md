@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -99,7 +99,7 @@ Todo funciona, pero solo mientras conductores viva exactamente en `localhost:808
 
 **Si no ves eso:** si no llega el aviso, Kafka no está arriba (`docker compose ps`) o notificaciones no tiene su `spring.json.type.mapping`. Si el arranque de pedidos falla con `Connection to localhost:5433 refused`, faltó `docker compose up -d`.
 
-### Tema 2: Service Discovery (Eureka Server y cliente) · Intermedio · 30 min
+### Tema 2: Service Discovery (Eureka Server y cliente) · Aplicación · 30 min
 
 #### Explicación
 
@@ -355,7 +355,7 @@ Cada servicio aparece con su nombre, su dirección y `UP`. El identificador empi
 
 **Si no ves eso:** si el servicio repite `registration failed Cannot execute request on any known server`, Eureka no está arriba o el `defaultZone` está mal escrito (tema 6). Si Gradle no encuentra `spring-cloud-starter-netflix-eureka-client`, falta el bloque `dependencyManagement` con el BOM.
 
-### Tema 3: Balanceo con @LoadBalanced · Intermedio · 25 min
+### Tema 3: Balanceo con @LoadBalanced · Aplicación · 25 min
 
 #### Explicación
 
@@ -581,7 +581,7 @@ Dos llamadas para cada copia: el balanceador las reparte por turnos (round robin
 
 **Si no ves eso:** si pedidos responde 503 con `conductores-service no responde`, quedó `http://conductores-service` sin balanceo: usa `lb://` o el builder con `@LoadBalanced`. Si todas las llamadas van a una sola copia, pedidos aún no refrescó el directorio: espera y repite.
 
-### Tema 4: Spring Cloud Config Server · Intermedio · 30 min
+### Tema 4: Spring Cloud Config Server · Aplicación · 30 min
 
 #### Explicación
 
@@ -827,7 +827,7 @@ Ningún `application.yml` de los servicios dice `info.entorno` ni expone `/actua
 
 **Si no ves eso:** si el paso 1 devuelve `"propertySources":[]`, arrancaste `config-server` desde otra carpeta y `file:./config` no encontró los archivos: arráncalo desde la raíz. Si `/actuator/info` responde 404, el servicio arrancó antes que el Config Server: reinícialo.
 
-### Tema 5: Perfiles por entorno · Intermedio · 20 min
+### Tema 5: Perfiles por entorno · Aplicación · 20 min
 
 #### Explicación
 
@@ -890,7 +890,7 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1
 
 **Si no ves eso:** si sigue saliendo `desarrollo`, el archivo no se llama exactamente `pedidos-service-prod.yml` o arrancaste sin `--spring.profiles.active=prod`. Vuelve a arrancar pedidos sin el perfil antes de seguir con el tema 6.
 
-### Tema 6: El error más común: el servicio no aparece registrado · Intermedio · 15 min
+### Tema 6: El error más común: el servicio no aparece registrado · Aplicación · 15 min
 
 #### Explicación
 
@@ -1033,7 +1033,7 @@ En el laboratorio, pedidos tardó unos 30 segundos en volver a ver a conductores
 
 **Si no ves eso:** si después del arreglo pedidos sigue respondiendo 500, espera 30 segundos y repite: su copia del directorio se refresca sola. Si en el paso 2 conductores sigue apareciendo, Eureka todavía no venció el registro viejo: tarda cerca de un minuto y medio.
 
-### Tema 7: Elegir a qué copia llamar: salud y pesos · Avanzado · 40 min
+### Tema 7: Elegir a qué copia llamar: salud y pesos · Integración · 40 min
 
 #### Explicación
 

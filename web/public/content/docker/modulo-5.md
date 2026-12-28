@@ -194,7 +194,7 @@ aurora-web 172.18.0.2/16
 
 ---
 
-### Tema 3: Aislamiento: redes frontend, backend e internas · Intermedio · 40 min
+### Tema 3: Aislamiento: redes frontend, backend e internas · Aplicación · 40 min
 
 #### Explicación
 
@@ -305,7 +305,7 @@ La base no puede salir (red `--internal`); el proxy sí. El puerto del proxy que
 
 ---
 
-### Tema 4: Diagnosticar problemas de red · Intermedio · 35 min
+### Tema 4: Diagnosticar problemas de red · Aplicación · 35 min
 
 #### Explicación
 

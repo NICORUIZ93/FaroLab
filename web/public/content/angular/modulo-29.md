@@ -12,7 +12,7 @@ En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta
 
 ## Aprende construyendo
 
-### Tema 1: ng new --ssr y ng add @angular/ssr · Básico · 15 min
+### Tema 1: ng new --ssr y ng add @angular/ssr · Fundamentos · 15 min
 
 #### Explicación
 
@@ -54,7 +54,7 @@ UPDATE src/app/app.config.ts (406 bytes)
 
 **Si no ves eso:** `ng add` falla al instalar → no hay internet o ya tenías una versión distinta de `@angular/ssr`; revisa el mensaje y vuelve a correrlo con conexión. Solo salen líneas `UPDATE` → el proyecto ya tenía SSR; mira si `src/server.ts` ya existe.
 
-### Tema 2: Construir y servir con SSR · Básico · 15 min
+### Tema 2: Construir y servir con SSR · Fundamentos · 15 min
 
 #### Explicación
 
@@ -163,7 +163,7 @@ El HTML ya trae el título y el párrafo: lo armó el servidor. `ssg` quiere dec
 
 **Si no ves eso:** sigue el 400 en el paso 2 → no reconstruiste después de cambiar `angular.json`, o no detuviste (Ctrl+C) y volviste a encender el servidor viejo. En Windows PowerShell, el paso 2 es `$env:PORT=4629; node dist/mi-primera-app/server/server.mjs`.
 
-### Tema 3: provideClientHydration · Intermedio · 15 min
+### Tema 3: provideClientHydration · Aplicación · 15 min
 
 #### Explicación
 
@@ -256,7 +256,7 @@ Se aprovechó 1 componente con sus 7 nodos (etiquetas y textos) y ninguno se tuv
 
 **Si no ves eso:** el botón no suma → falta `provideClientHydration()` en `app.config.ts` o estás abriendo una página vieja; reinicia el servidor después de cada `ng build`. No sale el mensaje del paso 2 → construiste en producción; ese mensaje solo aparece con `--configuration development`.
 
-### Tema 4: @defer (hydrate on ...) · Intermedio · 15 min
+### Tema 4: @defer (hydrate on ...) · Aplicación · 15 min
 
 #### Explicación
 
@@ -388,7 +388,7 @@ Al bajar no se descargó nada. El código de opiniones se pidió al tocar «Me g
 
 **Si no ves eso:** las opiniones no salen en el `curl` → falta la palabra `hydrate`: un `@defer (on viewport)` normal no lo arma el servidor (y sin `@placeholder` ni siquiera construye: `NG8019`). El chunk llega al abrir y no al bajar → la ventana es tan alta que el bloque ya se ve; deja el `div` de `1500px`.
 
-### Tema 5: Caché de transferencia de HttpClient · Intermedio · 15 min
+### Tema 5: Caché de transferencia de HttpClient · Aplicación · 15 min
 
 #### Explicación
 
@@ -500,7 +500,7 @@ La página se ve igual, pero el `ng-state` ya no trae los productos, y en F12 �
 
 **Si no ves eso:** la lista sale vacía en el `curl` → `productos.json` no está en `public/`, al lado de `src`. En Windows, `grep` no existe → abre `http://localhost:4629/`, haz clic derecho, «Ver código fuente» y busca `ng-state`.
 
-### Tema 6: TransferState · Avanzado · 15 min
+### Tema 6: TransferState · Integración · 15 min
 
 #### Explicación
 
@@ -648,7 +648,7 @@ El servidor guardó la hora con `estado.set`; el navegador la leyó con `estado.
 
 **Si no ves eso:** en el paso 3 el navegador sigue con «sin dato» → el nombre de `makeStateKey` no es el mismo al guardar y al leer, o falta `this.estado.set(HORNEADO, this.horneado)`. La hora es la misma en cada visita → es normal: la página se prerenderiza al construir, y la hora es la de ese momento.
 
-### Tema 7: Modos de render por ruta: RenderMode · Intermedio · 20 min
+### Tema 7: Modos de render por ruta: RenderMode · Integración · 20 min
 
 #### Explicación
 
@@ -855,7 +855,7 @@ Cuatro rutas: inicio y los productos 1, 2 y 3, cada uno en su `browser/producto/
 
 **Si no ves eso:** `/producto/7` responde sin «Producto 7» → falta `withComponentInputBinding()` en `app.config.ts`. `/pedido` llega armado → no reconstruiste después de cambiar `app.routes.server.ts`; cada cambio pide `ng build` y reiniciar el servidor.
 
-### Tema 8: El error más común: localStorage y window en el servidor · Intermedio · 15 min
+### Tema 8: El error más común: localStorage y window en el servidor · Integración · 15 min
 
 #### Explicación
 

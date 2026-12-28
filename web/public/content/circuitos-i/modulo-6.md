@@ -16,7 +16,9 @@
 
 ## Aprende construyendo
 
-### Tema 1: El op-amp ideal y sus dos reglas · Básico · 35 min
+### Tema 1: El op-amp ideal y sus dos reglas · Fundamentos · 35 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku, secciones 5.2 a 5.4.
 
@@ -35,6 +37,8 @@ La regla (1) viene de la impedancia de entrada infinita; la (2) (el «cortocircu
 
 > **Error común:** aplicar \(v_+ = v_-\) sin realimentación negativa. Las reglas valen solo cuando hay realimentación del salida a la entrada \(-\) (en lazo abierto, el op-amp se satura).
 
+#### Ejemplos
+
 ```practica
 id: opamp-reglas
 pregunta: En un op-amp ideal con realimentación negativa, ¿cuánta corriente entra por la entrada inversora?
@@ -43,9 +47,20 @@ unidad: A
 tolerancia: 1%
 pista: Regla (1): impedancia de entrada infinita.
 solucion: \(i_- = 0\): no entra corriente por las entradas del op-amp ideal.
+paso: \(i_- = 0\): no entra corriente por las entradas del op-amp ideal.
+paso: Resultado comprobado: 0.
 ```
 
-### Tema 2: Amplificador inversor · Básico · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «El op-amp ideal y sus dos reglas»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Amplificador inversor · Fundamentos · 35 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku, sección 5.5.
 
@@ -59,6 +74,8 @@ El signo menos **invierte** la señal; la ganancia la fijan solo las dos resiste
 
 ![Amplificador inversor: Rin de la señal al nodo −, Rf de realimentación, entrada + a tierra; la ganancia es −Rf/Rin](/content/figures/circuitos/c09-opamp-inversor.svg)
 
+#### Ejemplos
+
 ```practica
 id: opamp-inversor
 pregunta: Inversor con \(R_f = 100\ \text{k}\Omega\), \(R_{in} = 10\ \text{k}\Omega\) y \(V_{in} = 0{,}5\ \text{V}\). ¿Cuál es \(V_{out}\)?
@@ -67,9 +84,20 @@ unidad: V
 tolerancia: 1%
 pista: \(V_{out} = -(R_f/R_{in})V_{in}\).
 solucion: Ganancia \(-100/10 = -10\); \(V_{out} = -10 \times 0{,}5 = -5\ \text{V}\).
+paso: Ganancia \(-100/10 = -10\); \(V_{out} = -10 \times 0{,}5 = -5\ \text{V}\).
+paso: Resultado comprobado: -5.
 ```
 
-### Tema 3: Amplificador no inversor y seguidor · Básico · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Amplificador inversor»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Amplificador no inversor y seguidor · Fundamentos · 35 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku, sección 5.6.
 
@@ -83,6 +111,8 @@ siempre positiva y nunca menor que 1. Caso especial: si \(R_f = 0\) (o \(R_{in}=
 
 ![Amplificador no inversor: la señal entra por la terminal +, con Rf y Rin formando el divisor de realimentación; la ganancia es 1 + Rf/Rin](/content/figures/circuitos/c09-ej2-no-inversor.svg)
 
+#### Ejemplos
+
 ```practica
 id: opamp-noinv
 pregunta: No inversor con \(R_f = 100\ \text{k}\Omega\), \(R_{in} = 10\ \text{k}\Omega\), \(V_{in} = 0{,}5\ \text{V}\). ¿\(V_{out}\)?
@@ -91,6 +121,8 @@ unidad: V
 tolerancia: 1%
 pista: \(V_{out} = (1 + R_f/R_{in})V_{in}\).
 solucion: Ganancia \(1 + 100/10 = 11\); \(V_{out} = 11 \times 0{,}5 = 5{,}5\ \text{V}\).
+paso: Ganancia \(1 + 100/10 = 11\); \(V_{out} = 11 \times 0{,}5 = 5{,}5\ \text{V}\).
+paso: Resultado comprobado: 5.5.
 ```
 
 ```practica
@@ -101,9 +133,20 @@ unidad: V
 tolerancia: 1%
 pista: La ganancia del seguidor es 1.
 solucion: \(V_{out} = V_{in} = 2{,}5\ \text{V}\); sirve para aislar, no para amplificar.
+paso: \(V_{out} = V_{in} = 2{,}5\ \text{V}\); sirve para aislar, no para amplificar.
+paso: Resultado comprobado: 2.5.
 ```
 
-### Tema 4: Sumador y amplificador de diferencia · Intermedio · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Amplificador no inversor y seguidor»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 4: Sumador y amplificador de diferencia · Aplicación · 40 min
+
+#### Explicación
 
 > 📖 Alexander y Sadiku, secciones 5.7 y 5.8.
 
@@ -121,6 +164,8 @@ V_{out} = \frac{R_2}{R_1}\,(V_2 - V_1),
 
 base de los amplificadores de instrumentación para sensores.
 
+#### Ejemplos
+
 ```practica
 id: opamp-sumador
 pregunta: Sumador con \(R_f = R_1 = R_2 = 10\ \text{k}\Omega\), \(V_1 = 1\ \text{V}\), \(V_2 = 2\ \text{V}\). ¿\(V_{out}\)?
@@ -129,6 +174,8 @@ unidad: V
 tolerancia: 1%
 pista: Con todas iguales, \(V_{out} = -(V_1 + V_2)\).
 solucion: \(V_{out} = -(1 + 2) = -3\ \text{V}\).
+paso: \(V_{out} = -(1 + 2) = -3\ \text{V}\).
+paso: Resultado comprobado: -3.
 ```
 
 ```practica
@@ -139,7 +186,16 @@ unidad: V
 tolerancia: 1%
 pista: \(V_{out} = (R_2/R_1)(V_2 - V_1)\).
 solucion: \(V_{out} = 2\,(3 - 1) = 4\ \text{V}\).
+paso: \(V_{out} = 2\,(3 - 1) = 4\ \text{V}\).
+paso: Resultado comprobado: 4.
 ```
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Sumador y amplificador de diferencia»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 6: Las cuatro configuraciones básicas
 
@@ -204,4 +260,3 @@ Las cuatro salen de aplicar las mismas dos reglas (no entra corriente, \(v_+ = v
 3. Pon un potenciómetro antes de cada entrada, como divisor, seguido de su resistencia fija \(R_i\). La entrada inversora es una tierra virtual, así que mover un canal no altera los otros. Un control común de volumen va en \(R_f\).
 
 </details>
-

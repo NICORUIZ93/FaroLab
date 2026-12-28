@@ -22,7 +22,9 @@ Pides una cerveza: el líquido es lo que quieres y la espuma ocupa espacio en el
 
 ### Tema 1: Potencia instantánea, media y triángulo de potencias deducidos · Integración · 40 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Una carga inductiva toma \(1000\,\text{VA}\) de la red pero solo produce \(600\,\text{W}\) útiles. ¿A dónde va el resto y cómo lo corriges?
 
 Si \(v(t) = V_m\cos(\omega t + \theta_v)\) e \(i(t) = I_m\cos(\omega t + \theta_i)\), multiplicando y aplicando \(\cos A \cos B = \frac{1}{2}[\cos(A-B) + \cos(A+B)]\):
@@ -39,7 +41,7 @@ El segundo término oscila al doble de la frecuencia con promedio cero. Como \(V
 
 ![Triángulo de potencias en AC](/content/figures/circuitos/c16-triangulo-potencia.svg)
 
-#### Ejemplo resuelto 1.1: Problema de examen — Potencia en \(10\,\Omega\) con una fuente dependiente
+**Ejemplo resuelto 1.1: Problema de examen — Potencia en \(10\,\Omega\) con una fuente dependiente**
 Encuentra \(V_o\) y la potencia media absorbida por el resistor de \(10\,\Omega\) en el circuito mostrado:
 
 ![Problema real: Potencia AC con fuentes dependientes #1973](/content/figures/circuitos/c16-ac-potencia-1973.svg)
@@ -87,12 +89,34 @@ V_o = \frac{40\angle 20^\circ}{14{,}40\angle 69{,}68^\circ} = \mathbf{2{,}78\ang
 P_{10\Omega} = \frac{2{,}778^2}{2(10)} = \mathbf{0{,}386\ \text{W}}
 \]
 
+#### Ejemplos
+
 **Comprobación:** con \(V_o = 2{,}78\angle -49{,}7^\circ\), la ecuación (2) da \(V_1 = 10{,}11\angle 24{,}4^\circ\ \text{V}\). En (1), \(5V_1 - j4V_o\) devuelve \(40\angle 20^\circ\). \(\checkmark\) Si la fuente viniera en valor eficaz, la potencia sería el doble: no habría que dividir entre 2.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Potencia instantánea, media y triángulo de potencias deducidos»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Corrección del factor de potencia y máxima transferencia AC · Integración · 25 min
 
+#### Explicación
+
 - Para elevar el factor de potencia de \(\theta_1\) a \(\theta_2\) manteniendo \(P\) constante, conectamos un capacitor en paralelo que aporte \(Q_C = P(\tan\theta_1 - \tan\theta_2)\), donde \(C = \frac{Q_C}{\omega V_{\text{rms}}^2}\).
 - **Máxima transferencia en AC:** se logra cuando la carga es el **conjugado** de la impedancia de Thévenin: \(\boxed{\,Z_L = Z_{\text{th}}^*\,}\) (así las partes reactivas se cancelan y queda \(R_L = R_{\text{th}}\)).
+
+#### Ejemplos
+
+Aplica **Corrección del factor de potencia y máxima transferencia AC** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Corrección del factor de potencia y máxima transferencia AC»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 3: Medir la potencia de un motor pequeño
 
@@ -166,9 +190,11 @@ Las zonas naranja son la reactiva vista de cerca: energía que el motor pide pre
 | \(P = 191\) W | Dividiste entre 2 con valores eficaces | El \(\frac12\) solo va con valores **pico**. |
 | El motor deja de recibir su tensión | Pusiste el capacitor en serie | La corrección va en paralelo. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Potencia activa, reactiva y aparente](/content/figures/circuitos/circuitos-ii-m3-fig2-786.svg)
 
@@ -183,7 +209,7 @@ Una carga absorbe \(\mathbf{V}_{\text{rms}} = 120\angle 0^\circ\,\text{V}\) y \(
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Potencia media desde amplitud pico](/content/figures/circuitos/circuitos-ii-m3-fig3-786.svg)
 
@@ -198,7 +224,7 @@ Calcula la potencia media disipada en \(R = 8\,\Omega\) si por ella circula \(i(
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Máxima transferencia de potencia AC](/content/figures/circuitos/circuitos-ii-m3-fig4-786.svg)
 
@@ -213,7 +239,7 @@ Un circuito tiene \(\mathbf{V}_{\text{th,rms}} = 20\angle 0^\circ\,\text{V}\) y 
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Corrección del factor de potencia](/content/figures/circuitos/circuitos-ii-m3-fig5-786.svg)
 
@@ -229,7 +255,7 @@ Una carga industrial de \(480\,\text{W}\) a \(120\,\text{V}_{\text{rms}}\), \(60
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Suma de potencias de dos cargas](/content/figures/circuitos/circuitos-ii-m3-fig6-786.svg)
 
@@ -245,7 +271,7 @@ Dos cargas en paralelo consumen: Carga 1 (\(P_1 = 4\,\text{kW}, \text{fp}=0.8\te
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Examen)
+**Ejercicio 6 (Nivel 3 · Examen)**
 
 ![Valor RMS de señal con dos armónicos](/content/figures/circuitos/circuitos-ii-m3-fig8-786.svg)
 
@@ -260,7 +286,7 @@ Una corriente vale \(i(t) = 3 + 4\cos(100t)\,\text{A}\). Calcula \(I_{\text{rms}
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![Corrección unitaria](/content/figures/circuitos/circuitos-ii-m3-fig9-786.svg)
 
@@ -275,7 +301,7 @@ Una corriente vale \(i(t) = 3 + 4\cos(100t)\,\text{A}\). Calcula \(I_{\text{rms}
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice qué signo tiene la potencia reactiva \(Q\) de un capacitor frente a un inductor.
 
 <details>
@@ -285,7 +311,7 @@ Capacitor: \(Q < 0\) (compensa el \(Q > 0\) del inductor).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero calculó la potencia media en una resistencia con \(P = \frac{V_m^2}{R}\), usando el valor pico. ¿Dónde está el error?
 
@@ -294,7 +320,16 @@ Un compañero calculó la potencia media en una resistencia con \(P = \frac{V_m^
 
 La potencia sube y baja entre \(0\) y \(\frac{V_m^2}{R}\), y su promedio es la mitad: \(P = \frac{V_m^2}{2R} = \frac{V_{rms}^2}{R}\). Con 170 V de pico y 100 Ω son 144.5 W, no 289 W.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 
@@ -316,6 +351,8 @@ unidad: W
 tolerancia: 1%
 pista: \(P=V_{rms}I_{rms}\cos\theta\).
 solucion: \(120\cdot5\cdot0{,}8=480\ \text{W}\).
+paso: \(120\cdot5\cdot0{,}8=480\ \text{W}\).
+paso: Resultado comprobado: 480.
 ```
 
 ```practica
@@ -326,6 +363,8 @@ unidad: VA
 tolerancia: 1%
 pista: \(S=V_{rms}I_{rms}\).
 solucion: \(120\cdot5=600\ \text{VA}\).
+paso: \(120\cdot5=600\ \text{VA}\).
+paso: Resultado comprobado: 600.
 ```
 
 ```practica
@@ -336,4 +375,6 @@ unidad: VAR
 tolerancia: 1%
 pista: \(Q=\sqrt{S^2-P^2}\).
 solucion: \(\sqrt{600^2-480^2}=360\ \text{VAR}\).
+paso: \(\sqrt{600^2-480^2}=360\ \text{VAR}\).
+paso: Resultado comprobado: 360.
 ```

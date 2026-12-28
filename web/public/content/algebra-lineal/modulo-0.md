@@ -30,7 +30,9 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 ## Aprende construyendo
 
-### Tema 1: Qué es un vector y cómo se opera · Básico · 35 min
+### Tema 1: Qué es un vector y cómo se opera · Fundamentos · 35 min
+
+#### Explicación
 
 > 📖 Lay 1.3 (PDF 42–49): vectores en \(\mathbb{R}^2\) y \(\mathbb{R}^n\), suma, escalar y combinaciones lineales. Estudia los **Ejemplos 1.3.1–1.3.4**.
 
@@ -56,9 +58,13 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 **Vector unitario:** un vector dividido entre su norma, \(\hat{\mathbf{u}} = \frac{\mathbf{u}}{\|\mathbf{u}\|}\). Tiene tamaño 1 y solo guarda la **dirección**: \(\frac{(3, 4)}{5} = (0{,}6;\ 0{,}8)\).
 
+#### Ejemplos
+
 > **Error común:** calcular la norma sumando sin elevar al cuadrado: \(\|(3, 4)\| = 3 + 4 = 7\). Es \(\sqrt{9 + 16} = 5\).
 
-**Comprueba.** Con \(\mathbf{a} = (2, -1, 2)\), calcula \(3\mathbf{a}\), \(\|\mathbf{a}\|\) y el unitario \(\hat{\mathbf{a}}\).
+#### Comprueba que funciona
+
+Con \(\mathbf{a} = (2, -1, 2)\), calcula \(3\mathbf{a}\), \(\|\mathbf{a}\|\) y el unitario \(\hat{\mathbf{a}}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -67,7 +73,9 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 </details>
 
-### Tema 2: Producto punto, ángulo y perpendicularidad · Básico · 40 min
+### Tema 2: Producto punto, ángulo y perpendicularidad · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Lay 6.1 (PDF 348–355): producto interior, longitud, distancia y ortogonalidad. Estudia los **Ejemplos 6.1.1–6.1.4**; el ángulo entre vectores está al final de la sección (PDF 353).
 
@@ -95,6 +103,8 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 | \(= 0\) | recto (90°) | **perpendiculares** (ortogonales) |
 | \(< 0\) | obtuso (> 90°) | apuntan en sentidos opuestos |
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Ángulo entre \(\mathbf{a} = (2, 1)\) y \(\mathbf{b} = (1, 3)\).
 
 1. \(\mathbf{a}\cdot\mathbf{b} = 2 + 3 = 5\).
@@ -105,7 +115,9 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 > **Error común:** esperar un vector como resultado del producto punto. \((2, 1)\cdot(1, 3) = 5\), un número.
 
-**Comprueba.** ¿Son perpendiculares \((3, 4)\) y \((4, -3)\)?
+#### Comprueba que funciona
+
+¿Son perpendiculares \((3, 4)\) y \((4, -3)\)?
 
 <details>
 <summary>Ver solución</summary>
@@ -114,7 +126,9 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 </details>
 
-### Tema 3: Proyección de un vector sobre otro · Intermedio · 35 min
+### Tema 3: Proyección de un vector sobre otro · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Lay 6.2 (PDF 358–360): proyección ortogonal sobre una recta. Estudia los **Ejemplos 6.2.3** y **6.2.4** (distancia de un punto a una recta).
 
@@ -127,13 +141,17 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 \text{proy}_{\mathbf{b}}\,\mathbf{a} = \frac{\mathbf{a}\cdot\mathbf{b}}{\mathbf{b}\cdot\mathbf{b}}\,\mathbf{b} \quad(\text{un vector})
 \]
 
+#### Ejemplos
+
 **Ejemplo.** \(\text{proy}_{(1,3)}(2, 1) = \frac{5}{10}(1, 3) = (0{,}5;\ 1{,}5)\).
 
 **Comprobación de que es la sombra correcta:** lo que sobra, \(\mathbf{a} - \text{proy} = (1{,}5;\ -0{,}5)\), debe ser perpendicular a \(\mathbf{b}\): \((1{,}5)(1) + (-0{,}5)(3) = 0\). ✓
 
 > **Error común:** dividir entre \(\|\mathbf{b}\|\) en vez de \(\mathbf{b}\cdot\mathbf{b} = \|\mathbf{b}\|^2\) en el vector proyección. Con un \(\mathbf{b}\) unitario son lo mismo; con cualquier otro, no.
 
-**Comprueba.** Proyecta \((4, 2)\) sobre \((1, 0)\).
+#### Comprueba que funciona
+
+Proyecta \((4, 2)\) sobre \((1, 0)\).
 
 <details>
 <summary>Ver solución</summary>
@@ -261,7 +279,7 @@ componente de F a lo largo de la rampa = 11.0 N
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Con \(\mathbf{u} = (1, -2, 3)\) y \(\mathbf{v} = (4, 0, -1)\), calcula \(\mathbf{u} + \mathbf{v}\), \(2\mathbf{u} - \mathbf{v}\) y \(\mathbf{u}\cdot\mathbf{v}\).
 
 <details>
@@ -273,7 +291,7 @@ Con \(\mathbf{u} = (1, -2, 3)\) y \(\mathbf{v} = (4, 0, -1)\), calcula \(\mathbf
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Halla el unitario de \((6, -8)\).
 
 <details>
@@ -284,7 +302,7 @@ Halla el unitario de \((6, -8)\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Halla \(k\) para que \((2, k, 1)\) y \((3, -1, 4)\) sean perpendiculares.
 
 <details>
@@ -295,7 +313,7 @@ Halla \(k\) para que \((2, k, 1)\) y \((3, -1, 4)\) sean perpendiculares.
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Calcula el ángulo entre \((1, 1, 0)\) y \((0, 1, 1)\).
 
 <details>
@@ -306,7 +324,7 @@ Calcula el ángulo entre \((1, 1, 0)\) y \((0, 1, 1)\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Una fuerza de \((6, 8)\ \text{N}\) actúa sobre un carro que solo puede moverse por un riel en la dirección \((1, 0)\). ¿Qué parte de la fuerza mueve el carro y qué parte presiona el riel?
 
 <details>
@@ -317,7 +335,7 @@ Una fuerza de \((6, 8)\ \text{N}\) actúa sobre un carro que solo puede moverse 
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «\((1, 2)\cdot(3, 4) = (3, 8)\)».
 
 <details>
@@ -348,6 +366,8 @@ unidad:
 tolerancia: 1%
 pista: \(\|\vec v\|=\sqrt{v_x^2+v_y^2}\).
 solucion: \(\sqrt{3^2+4^2}=\sqrt{25}=5\).
+paso: \(\sqrt{3^2+4^2}=\sqrt{25}=5\).
+paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -358,6 +378,8 @@ unidad:
 tolerancia: 1%
 pista: Multiplica componente a componente y suma.
 solucion: \(1\cdot3+2\cdot4=3+8=11\).
+paso: \(1\cdot3+2\cdot4=3+8=11\).
+paso: Resultado comprobado: 11.
 ```
 
 ```practica
@@ -368,4 +390,6 @@ unidad:
 tolerancia: 1%
 pista: Producto punto; si es 0 el ángulo es 90°.
 solucion: \(1\cdot2+2\cdot(-1)=2-2=0\): son perpendiculares.
+paso: \(1\cdot2+2\cdot(-1)=2-2=0\): son perpendiculares.
+paso: Resultado comprobado: 0.
 ```

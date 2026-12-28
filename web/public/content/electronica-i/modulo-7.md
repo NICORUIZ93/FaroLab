@@ -22,7 +22,9 @@ Un BJT es una llave de agua que se gira con un hilito de agua: una corriente peq
 
 ### Tema 1: Cómo funciona el BJT, recta de carga y punto Q · Integración · 35 min
 
-#### Problema de apertura
+#### Explicación
+
+**Problema de apertura**
 Un transistor BJT amplifica corriente (\(I_C = \beta I_B\)), pero no puede superar la alimentación \(V_{CC}\). ¿Cómo garantizas el punto Q en región activa?
 
 En un transistor bipolar NPN en **región activa**, la unión base-emisor está polarizada en directa (\(V_{BE} \approx 0.7\,\text{V}\)), y una pequeña corriente de base \(I_B\) controla una corriente mucho mayor de colector \(I_C = \beta I_B\), cumpliéndose por LKC:
@@ -35,14 +37,27 @@ Si \(\beta I_B\) supera el límite de saturación \(I_{C,\text{sat}} \approx \fr
 
 ![Polarización BJT por divisor de voltaje](/content/figures/circuitos/c20-bjt-divisor.svg)
 
-#### Método seguro para resolver cualquier circuito BJT en DC (3 pasos)
+#### Ejemplos
+
+**Método seguro para resolver cualquier circuito BJT en DC (3 pasos)**
 1. **Supón región activa:** \(V_{BE} = 0.7\,\text{V}\) e \(I_C = \beta I_B\) (si hay divisor de voltaje en la base, reduce primero \(R_1, R_2\) con **Thévenin** para obtener \(V_{\text{th}}\) y \(R_{\text{th}}\)).
 2. **Aplica LKV en la malla base-emisor** para despejar \(I_B\) (recuerda que por \(R_E\) baja \(I_E = (\beta + 1)I_B\)).
-3. **Comprueba la hipótesis en la malla colector-emisor:** calcula \(V_{CE} = V_{CC} - I_C R_C - I_E R_E\). Si \(V_{CE} > 0.2\,\text{V}\), la suposición activa es correcta; si sale \(\le 0.2\,\text{V}\) (o negativo), el BJT está **saturado**, fija \(V_{CE,\text{sat}} = 0.2\,\text{V}\) y recalcula \(I_{C,\text{sat}}\).
+3.
+
+**Comprueba la hipótesis en la malla colector-emisor:** calcula \(V_{CE} = V_{CC} - I_C R_C - I_E R_E\). Si \(V_{CE} > 0.2\,\text{V}\), la suposición activa es correcta; si sale \(\le 0.2\,\text{V}\) (o negativo), el BJT está **saturado**, fija \(V_{CE,\text{sat}} = 0.2\,\text{V}\) y recalcula \(I_{C,\text{sat}}\).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Cómo funciona el BJT, recta de carga y punto Q»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Problemas de polarización resueltos paso a paso · Integración · 50 min
 
-#### Ejemplo resuelto 2.1: Problema #1 — Realimentación de colector con \(R_E\) (hallar \(V_{CEQ}\))
+#### Explicación
+
+**Ejemplo resuelto 2.1: Problema #1 — Realimentación de colector con \(R_E\) (hallar \(V_{CEQ}\))**
 Determina \(V_{CEQ}\) para \(V_{CC} = 10\,\text{V}, R_C = 4.7\,\text{k}\Omega, R_B = 250\,\text{k}\Omega, R_E = 1.2\,\text{k}\Omega, \beta = 90, V_{BE} = 0.7\,\text{V}\):
 
 ![Problema real #1: BJT realimentación de colector con RE](/content/figures/circuitos/c20-bjt-realim-re.svg)
@@ -60,7 +75,7 @@ V_{CEQ} &= 10 - (1.076\,\text{mA})(4.7\,\text{k} + 1.2\,\text{k}) = \mathbf{3.65
 
 (Coincide exactamente con la **Opción B: \(3.65\,\text{V}\)**.)
 
-#### Ejemplo resuelto 2.2: Problema #2 — Realimentación de colector simple (hallar \(I_C\))
+**Ejemplo resuelto 2.2: Problema #2 — Realimentación de colector simple (hallar \(I_C\))**
 Calcula \(I_C\) para \(V_{CC} = 10\,\text{V}, R_C = 2.2\,\text{k}\Omega, R_B = 330\,\text{k}\Omega, \beta = 100, V_{BE} = 0.7\,\text{V}\):
 
 ![Problema real #2: BJT realimentación de colector](/content/figures/circuitos/c20-bjt-realim-simple.svg)
@@ -71,7 +86,7 @@ I_B &= \frac{10 - 0.7}{330\,\text{k} + 101(2.2\,\text{k})} = \frac{9.3}{552.2\,\
 \end{aligned}
 \]
 
-#### Ejemplo resuelto 2.3: Problema #3 — Punto Q y recta de carga DC
+**Ejemplo resuelto 2.3: Problema #3 — Punto Q y recta de carga DC**
 Determina el punto \(Q\) para \(V_{BB} = 10\,\text{V}, R_B = 47\,\text{k}\Omega, V_{CC} = 20\,\text{V}, R_C = 330\,\Omega, \beta = 200, V_{BE} = 0.7\,\text{V}\):
 
 ![Problema real #3: Recta de carga DC](/content/figures/circuitos/c20-bjt-recta-carga.svg)
@@ -83,7 +98,7 @@ V_{CEQ} &= 20 - (39.6\,\text{mA})(330\,\Omega) = \mathbf{6.93\,\text{V}}, \qquad
 \end{aligned}
 \]
 
-#### Ejemplo resuelto 2.4: Problema #4 — Par compuesto Sziklai/Darlington (hallar \(I_{C2}\))
+**Ejemplo resuelto 2.4: Problema #4 — Par compuesto Sziklai/Darlington (hallar \(I_{C2}\))**
 Calcula \(I_{C2}\) en el par compuesto con \(V_{CC} = 18\,\text{V}, R_C = 75\,\Omega, R_B = 2\,\text{M}\Omega, \beta_1 = 140, \beta_2 = 180\):
 
 ![Problema real #4: Par Darlington/Sziklai](/content/figures/circuitos/c20-bjt-darlington.svg)
@@ -95,7 +110,16 @@ I_{C2} &= 25\,200(4.447\,\mu\text{A}) = \mathbf{112.1\,\text{mA}}
 \end{aligned}
 \]
 
+#### Ejemplos
+
 (Coincide exactamente con la **Opción B: \(112.1\,\text{mA}\)**.)
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Problemas de polarización resueltos paso a paso»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 7: Por qué no se diseña con β
 
@@ -167,9 +191,11 @@ con divisor y RE, β = 250: Ic = 1.96 mA   Vce = 6.34 V
 | \(I_B = 158\ \mu\text{A}\) en el segundo | Olvidaste el \((\beta+1)\) | \(R_E\) se ve desde la base multiplicada por \(\beta+1\). |
 | \(V_B = 2.1\) V medidos no coinciden | El divisor es muy débil | \(R_{th}\) debe ser bastante menor que \((\beta+1)R_E\). |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Polarización fija](/content/figures/circuitos/electronica-i-m7-fig2-594.svg)
 
@@ -184,7 +210,7 @@ Con \(V_{CC} = 12\,\text{V}, R_B = 240\,\text{k}\Omega, R_C = 2.2\,\text{k}\Omeg
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Polarización estabilizada por emisor](/content/figures/circuitos/electronica-i-m7-fig3-594.svg)
 
@@ -199,7 +225,7 @@ Con \(V_{CC} = 15\,\text{V}, R_B = 330\,\text{k}\Omega, R_C = 2\,\text{k}\Omega,
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 ![Recta de carga DC](/content/figures/circuitos/electronica-i-m7-fig4-594.svg)
 
@@ -215,7 +241,7 @@ Para el ejercicio 1 (\(V_{CC} = 12\,\text{V}, R_C = 2.2\,\text{k}\Omega, R_E = 0
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Divisor de voltaje exacto (Thévenin en base)](/content/figures/circuitos/electronica-i-m7-fig5-594.svg)
 
@@ -231,7 +257,7 @@ En la figura (\(V_{CC} = 18\,\text{V}, R_1 = 39\,\text{k}\Omega, R_2 = 8.2\,\tex
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 ![Verificación de saturación](/content/figures/circuitos/electronica-i-m7-fig6-594.svg)
 
@@ -246,7 +272,7 @@ Si en polarización fija (\(V_{CC} = 10\,\text{V}, R_C = 2\,\text{k}\Omega, \bet
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 ![Realimentación de colector](/content/figures/circuitos/electronica-i-m7-fig7-594.svg)
 
@@ -261,7 +287,7 @@ Calcula \(I_C\) y \(V_{CE}\) si \(V_{CC} = 12\,\text{V}, R_C = 3\,\text{k}\Omega
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 ![Diseño de punto Q centrado](/content/figures/circuitos/electronica-i-m7-fig8-594.svg)
 
@@ -276,7 +302,7 @@ En polarización por emisor sin \(R_E\) (polarización fija con \(V_{CC}=16\,\te
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 ![Par Darlington NPN con emisor a tierra](/content/figures/circuitos/ex20-8.svg)
 
@@ -291,7 +317,7 @@ Dos NPN idénticos en Darlington (\(\beta_1 = \beta_2 = 100\), \(V_{BE,\text{tot
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice qué pasa si \(\beta I_B\) calculada supera \(V_{CC}/R_C\).
 
 <details>
@@ -301,7 +327,7 @@ El BJT entra en saturación (\(V_{CE} \approx 0.2\,\text{V}\)) y la relación \(
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero calculó \(I_C = \beta I_B\) y obtuvo \(V_{CE} = -5\,\text{V}\). ¿Dónde está el error?
 
@@ -310,7 +336,16 @@ Un compañero calculó \(I_C = \beta I_B\) y obtuvo \(V_{CE} = -5\,\text{V}\). �
 
 Con una sola fuente positiva, \(V_{CE}\) no puede ser negativa. El resultado avisa que el transistor está **saturado**: \(V_{CE}\approx0.2\) V, y la corriente la fija la resistencia, \(I_C = \frac{V_{CC}-0.2}{R_C}\), no \(\beta\).
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 
@@ -330,6 +365,8 @@ respuesta: 2
 unidad: mA
 pista: \(I_C=\beta I_B\).
 solucion: \(100\cdot20\ \mu\text{A}=2\ \text{mA}\).
+paso: \(100\cdot20\ \mu\text{A}=2\ \text{mA}\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -342,4 +379,6 @@ opciones:
 - sin corriente de base
 pista: Activa = BE directa, BC inversa.
 solucion: BE en directa (~0,7 V) y BC en inversa amplifica.
+paso: BE en directa (~0,7 V) y BC en inversa amplifica.
+paso: Verifica unidades y consistencia del resultado.
 ```

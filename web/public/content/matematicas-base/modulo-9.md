@@ -10,7 +10,9 @@ La geometría analítica describe formas con ecuaciones: una circunferencia es \
 
 ## Aprende construyendo
 
-### Tema 1: Distancia, punto medio y rectas paralelas y perpendiculares · Básico · 40 min
+### Tema 1: Distancia, punto medio y rectas paralelas y perpendiculares · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 4.1 y 4.3 (PDF 184–189 y 199–205). Estudia los **Ejemplos 4.1.4–4.1.6** (distancia y punto medio) y **4.3.8–4.3.9** (paralelas y perpendiculares).
 
@@ -23,6 +25,8 @@ La geometría analítica describe formas con ecuaciones: una circunferencia es \
 \]
 
 **Punto medio:** el promedio de las coordenadas, \(M = \left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)\).
+
+#### Ejemplos
 
 **Ejemplo.** De \(A = (1, 2)\) a \(B = (7, 10)\): \(d = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\); punto medio \(M = (4, 6)\).
 
@@ -38,7 +42,9 @@ m_1 = m_2 \;(\text{paralelas}), \qquad m_1\cdot m_2 = -1 \;(\text{perpendiculare
 
 > **Error común:** para la perpendicular, cambiar solo el signo de la pendiente (\(2 \to -2\)). Hay que invertirla **y** cambiar el signo: \(2 \to -\frac{1}{2}\).
 
-**Comprueba.** Halla la recta perpendicular a \(y = 2x + 1\) que pasa por \((4, 6)\).
+#### Comprueba que funciona
+
+Halla la recta perpendicular a \(y = 2x + 1\) que pasa por \((4, 6)\).
 
 <details>
 <summary>Ver solución</summary>
@@ -47,7 +53,9 @@ m_1 = m_2 \;(\text{paralelas}), \qquad m_1\cdot m_2 = -1 \;(\text{perpendiculare
 
 </details>
 
-### Tema 2: La circunferencia · Básico · 40 min
+### Tema 2: La circunferencia · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 4.2 (PDF 190–198). Estudia los **Ejemplos 4.2.1–4.2.4** (centro, radio y completar el cuadrado).
 
@@ -63,6 +71,8 @@ m_1 = m_2 \;(\text{paralelas}), \qquad m_1\cdot m_2 = -1 \;(\text{perpendiculare
 
 **Ecuación «desordenada»: completa el cuadrado** (Capítulo 5), una vez para \(x\) y otra para \(y\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** ¿Qué figura es \(x^2 + y^2 - 6x + 4y - 12 = 0\)?
 
 1. Agrupa: \((x^2 - 6x) + (y^2 + 4y) = 12\).
@@ -73,7 +83,9 @@ m_1 = m_2 \;(\text{paralelas}), \qquad m_1\cdot m_2 = -1 \;(\text{perpendiculare
 
 > **Error común:** sumar el término de completar el cuadrado solo a un lado de la ecuación.
 
-**Comprueba.** ¿El punto \((6, 2)\) está dentro, sobre o fuera de la circunferencia anterior?
+#### Comprueba que funciona
+
+¿El punto \((6, 2)\) está dentro, sobre o fuera de la circunferencia anterior?
 
 <details>
 <summary>Ver solución</summary>
@@ -82,7 +94,9 @@ m_1 = m_2 \;(\text{paralelas}), \qquad m_1\cdot m_2 = -1 \;(\text{perpendiculare
 
 </details>
 
-### Tema 3: Parábola, elipse e hipérbola · Intermedio · 50 min
+### Tema 3: Parábola, elipse e hipérbola · Aplicación · 50 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 11.1 a 11.3 (PDF 498–519). Estudia los **Ejemplos 11.1.2–11.1.4** (parábola), **11.2.1–11.2.3** (elipse) y **11.3.1–11.3.3** (hipérbola).
 
@@ -115,9 +129,13 @@ La suma de distancias de cualquier punto a los dos focos es constante (\(2a\)). 
 | de signo contrario | hipérbola |
 | solo una de las dos variables al cuadrado | parábola |
 
+#### Ejemplos
+
 > **Error común:** creer que \(\frac{x^2}{9} + \frac{y^2}{4} = 1\) tiene «radio 9». Los semiejes son las **raíces** de los denominadores: 3 y 2.
 
-**Comprueba.** Clasifica \(x^2 - 4y^2 = 16\) y \(y = 3x^2\).
+#### Comprueba que funciona
+
+Clasifica \(x^2 - 4y^2 = 16\) y \(y = 3x^2\).
 
 <details>
 <summary>Ver solución</summary>
@@ -206,7 +224,7 @@ El receptor va a 22,5 cm del fondo, sobre el eje. Si lo colocas a 10 cm (en el b
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Calcula la distancia y el punto medio entre \((-2, 1)\) y \((4, 9)\).
 
 <details>
@@ -217,7 +235,7 @@ Calcula la distancia y el punto medio entre \((-2, 1)\) y \((4, 9)\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Escribe la ecuación de la circunferencia de centro \((-1, 4)\) y radio 3.
 
 <details>
@@ -227,7 +245,7 @@ Escribe la ecuación de la circunferencia de centro \((-1, 4)\) y radio 3.
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 ¿Son perpendiculares \(2x - 3y = 6\) y \(3x + 2y = 4\)?
 
 <details>
@@ -238,7 +256,7 @@ Escribe la ecuación de la circunferencia de centro \((-1, 4)\) y radio 3.
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Halla centro y radio de \(x^2 + y^2 + 8x - 2y + 8 = 0\).
 
 <details>
@@ -249,7 +267,7 @@ Halla centro y radio de \(x^2 + y^2 + 8x - 2y + 8 = 0\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Para la elipse \(4x^2 + 9y^2 = 36\), halla semiejes y focos.
 
 <details>
@@ -261,7 +279,7 @@ Para la elipse \(4x^2 + 9y^2 = 36\), halla semiejes y focos.
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: «La perpendicular a \(y = 3x\) por el origen es \(y = -3x\)».
 
 <details>
@@ -295,6 +313,8 @@ unidad:
 tolerancia: 1%
 pista: \(\sqrt{(\Delta x)^2+(\Delta y)^2}\).
 solucion: \(\sqrt{9+16}=5\).
+paso: \(\sqrt{9+16}=5\).
+paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -305,4 +325,6 @@ unidad:
 tolerancia: 1%
 pista: \(x^2+y^2=r^2\).
 solucion: \(r=\sqrt{25}=5\).
+paso: \(r=\sqrt{25}=5\).
+paso: Resultado comprobado: 5.
 ```

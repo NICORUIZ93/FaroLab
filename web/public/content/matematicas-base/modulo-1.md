@@ -10,7 +10,9 @@ En ingeniería los números son o muy grandes (frecuencias de GHz) o muy pequeñ
 
 ## Aprende construyendo
 
-### Tema 1: Potencias enteras y leyes de exponentes · Básico · 40 min
+### Tema 1: Potencias enteras y leyes de exponentes · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 2.3 (PDF 80–86). Estudia los **Ejemplos 2.3.1–2.3.4** (leyes de los exponentes).
 
@@ -31,6 +33,8 @@ En ingeniería los números son o muy grandes (frecuencias de GHz) o muy pequeñ
 
 **¿Por qué \(a^{-n} = \dfrac{1}{a^n}\)?** Con la misma ley: \(\dfrac{a^2}{a^5} = a^{2-5} = a^{-3}\). Contando factores, \(\dfrac{a\cdot a}{a\cdot a\cdot a\cdot a\cdot a} = \dfrac{1}{a^3}\). Así que \(2^{-3} = \dfrac{1}{8} = 0{,}125\). Un exponente negativo **no hace negativo al número**: lo pasa al denominador.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Simplifica \(\dfrac{(x^2)^3 \cdot x^{-1}}{x^4}\).
 
 1. \((x^2)^3 = x^6\).
@@ -39,7 +43,9 @@ En ingeniería los números son o muy grandes (frecuencias de GHz) o muy pequeñ
 
 > **Error común:** \(2^3\cdot 2^4 = 4^7\) o \(= 2^{12}\). Al multiplicar potencias de **igual base**, la base se mantiene y los exponentes se **suman**.
 
-**Comprueba.** Simplifica \(\dfrac{10^{-2}\cdot 10^{5}}{10^{-4}}\).
+#### Comprueba que funciona
+
+Simplifica \(\dfrac{10^{-2}\cdot 10^{5}}{10^{-4}}\).
 
 <details>
 <summary>Ver solución</summary>
@@ -48,7 +54,9 @@ Numerador: \(10^{-2+5} = 10^{3}\). Cociente: \(10^{3-(-4)} = 10^{7}\). Restar un
 
 </details>
 
-### Tema 2: Raíces como exponentes fraccionarios · Básico · 40 min
+### Tema 2: Raíces como exponentes fraccionarios · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 2.4 y 2.5 (PDF 87–98). Estudia los **Ejemplos 2.4.2–2.4.6** (simplificar y racionalizar) y **2.5.1–2.5.6** (exponentes racionales).
 
@@ -63,6 +71,8 @@ Numerador: \(10^{-2+5} = 10^{3}\). Cociente: \(10^{3-(-4)} = 10^{7}\). Restar un
 \]
 
 Esto convierte **toda** raíz en una potencia, y entonces sirven las mismas leyes del Tema 1.
+
+#### Ejemplos
 
 **Ejemplos.**
 
@@ -84,7 +94,9 @@ Ese \(0{,}707\) aparecerá muchísimo: es el factor entre el pico y el valor efi
 
 > **Error común:** \(\sqrt{a + b} = \sqrt{a} + \sqrt{b}\). Falso: \(\sqrt{9 + 16} = \sqrt{25} = 5\), pero \(\sqrt{9} + \sqrt{16} = 7\). La raíz se reparte en **productos**, no en sumas.
 
-**Comprueba.** Calcula \(4^{3/2}\) y \(\sqrt{72}\) simplificada.
+#### Comprueba que funciona
+
+Calcula \(4^{3/2}\) y \(\sqrt{72}\) simplificada.
 
 <details>
 <summary>Ver solución</summary>
@@ -93,7 +105,9 @@ Ese \(0{,}707\) aparecerá muchísimo: es el factor entre el pico y el valor efi
 
 </details>
 
-### Tema 3: Notación científica y prefijos SI · Básico · 40 min
+### Tema 3: Notación científica y prefijos SI · Fundamentos · 40 min
+
+#### Explicación
 
 > 📖 Zill & Dewar 2.3 (PDF 84–85). Estudia los **Ejemplos 2.3.5** (notación científica) y **2.3.6** (un año luz). Los prefijos SI no están en el libro: apréndelos aquí.
 
@@ -127,9 +141,13 @@ Van de 1000 en 1000: cada salto entre filas multiplica o divide por \(10^3\).
 
 **Raíz de una potencia de 10:** busca que el exponente sea par. \(\sqrt{9\times 10^{-8}} = \sqrt{9}\times 10^{-4} = 3\times 10^{-4}\).
 
+#### Ejemplos
+
 > **Error común:** confundir \(\text{m}\) (mili, \(10^{-3}\)) con \(\text{M}\) (mega, \(10^{6}\)): son nueve órdenes de magnitud. Y escribir \(47\ \mu\text{F} = 47\times 10^{-3}\ \text{F}\): micro es \(10^{-6}\).
 
-**Comprueba.** Expresa \(0{,}0000022\ \text{F}\) con el prefijo adecuado, y calcula \((4\times 10^{-6})^2\).
+#### Comprueba que funciona
+
+Expresa \(0{,}0000022\ \text{F}\) con el prefijo adecuado, y calcula \((4\times 10^{-6})^2\).
 
 <details>
 <summary>Ver solución</summary>
@@ -239,7 +257,7 @@ Antes de confiar en la calculadora, estima el orden de magnitud: \(\sqrt{10^{-9}
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 Simplifica \(\dfrac{a^7\cdot a^{-2}}{a^3}\).
 
 <details>
@@ -250,7 +268,7 @@ Simplifica \(\dfrac{a^7\cdot a^{-2}}{a^3}\).
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 Calcula \(25^{3/2}\) y \(32^{-1/5}\).
 
 <details>
@@ -261,7 +279,7 @@ Calcula \(25^{3/2}\) y \(32^{-1/5}\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 Calcula \(\dfrac{(2\times 10^{3})^2 \cdot 3\times 10^{-5}}{6\times 10^{-2}}\).
 
 <details>
@@ -273,7 +291,7 @@ Calcula \(\dfrac{(2\times 10^{3})^2 \cdot 3\times 10^{-5}}{6\times 10^{-2}}\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 Racionaliza \(\dfrac{6}{\sqrt{3}}\).
 
 <details>
@@ -284,7 +302,7 @@ Racionaliza \(\dfrac{6}{\sqrt{3}}\).
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Avanzado)
+**Ejercicio 5 (Nivel 3 · Avanzado)**
 Una señal tiene pico \(V_p = 170\ \text{V}\). Su valor eficaz es \(V_{\text{rms}} = \dfrac{V_p}{\sqrt{2}}\). Calcúlalo racionalizando primero.
 
 <details>
@@ -295,7 +313,7 @@ Una señal tiene pico \(V_p = 170\ \text{V}\). Su valor eficaz es \(V_{\text{rms
 
 </details>
 
-#### Ejercicio 6 (Nivel 3 · Avanzado)
+**Ejercicio 6 (Nivel 3 · Avanzado)**
 Detecta el error: \(\sqrt{x^2 + 9} = x + 3\).
 
 <details>
@@ -326,6 +344,8 @@ unidad:
 tolerancia: 0
 pista: Misma base: se suman exponentes \(2^{3+4}\).
 solucion: \(2^7=128\).
+paso: \(2^7=128\).
+paso: Resultado comprobado: 128.
 ```
 
 ```practica
@@ -336,6 +356,8 @@ unidad:
 tolerancia: 0
 pista: \(8=2^3\).
 solucion: \(8^{1/3}=2\).
+paso: \(8^{1/3}=2\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -346,4 +368,6 @@ unidad:
 tolerancia: 0
 pista: Suma exponentes: \(2+3\).
 solucion: \(6\times10^5=600\,000\).
+paso: \(6\times10^5=600\,000\).
+paso: Resultado comprobado: 5.
 ```

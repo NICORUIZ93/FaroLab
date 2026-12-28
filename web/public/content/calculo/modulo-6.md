@@ -15,19 +15,32 @@ Los sistemas reales dependen de varias variables a la vez: el caudal depende del
 
 ## Aprende construyendo
 
-### Tema 1: Funciones de dos variables y derivadas parciales · Básico · 30 min
+### Tema 1: Funciones de dos variables y derivadas parciales · Fundamentos · 30 min
+
+#### Explicación
 
 > 📖 Larson 13.3 (PDF 232–237). Estudia los **Ejemplos 13.3.1–13.3.5** (derivadas parciales, pendientes y razones de cambio).
 
 **Fundamento teórico:** En funciones de varias variables \(z = f(x,y)\), una derivada parcial \(\partial f/\partial x\) congela todas las demás variables (tratando a \(y\) como constante) para medir la pendiente de la superficie en la dirección exclusiva del eje \(x\). El vector gradiente \(\nabla f = (\partial f/\partial x, \partial f/\partial y)\) apunta en la dirección de máximo crecimiento de la superficie.
 
-#### Problema de apertura
+**Problema de apertura**
 El flujo por una válvula depende de dos variables: \(q(h, u) = K u\sqrt{h}\). ¿Cómo obtienes un modelo lineal para Ogata alrededor de \((h_0, u_0)\)?
 
-#### Idea intuitiva
+#### Ejemplos
+
+**Idea intuitiva**
 Si la altura de un terreno depende de la longitud \(x\) y la latitud \(y\), \(z = f(x, y)\), podemos preguntar: *¿qué pendiente hay si camino solo hacia el este (manteniendo \(y\) fija)?* Esa pendiente es la **derivada parcial** respecto a \(x\), denotada \(\frac{\partial f}{\partial x}\): simplemente derivas respecto a \(x\) tratando a \(y\) como una constante cualquiera.
 
-### Tema 2: Regla de la cadena multivariable y diferencial total · Intermedio · 25 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Funciones de dos variables y derivadas parciales»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Regla de la cadena multivariable y diferencial total · Aplicación · 25 min
+
+#### Explicación
 
 > 📖 Larson 13.4 y 13.5 (PDF 242–254). Estudia los **Ejemplos 13.4.1** y **13.4.3–13.4.4** (diferencial total y análisis de errores) y **13.5.1–13.5.4** (regla de la cadena).
 
@@ -35,22 +48,33 @@ Si la altura de un terreno depende de la longitud \(x\) y la latitud \(y\), \(z 
 
 Si \(z = f(x, y)\) cambia ligeramente en \(\Delta x\) y \(\Delta y\), el cambio total \(\Delta z\) se suma linealmente en primer orden:
 
+#### Ejemplos
+
 \[
 \boxed{\,dz = \frac{\partial f}{\partial x}\,dx + \frac{\partial f}{\partial y}\,dy\,}
 \]
 
-### Tema 3: Linealización de funciones de varias variables (puente a Ogata) · Intermedio · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Regla de la cadena multivariable y diferencial total»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Linealización de funciones de varias variables (puente a Ogata) · Aplicación · 35 min
+
+#### Explicación
 
 > 📖 Larson 13.4 (PDF 243–245) y 13.7 (PDF 271–272). Estudia los **Ejemplos 13.4.3** (diferencial como aproximación) y **13.7.2–13.7.3** (plano tangente: la linealización en dos variables).
 
-#### De dónde sale la linealización en sistemas no lineales
+**De dónde sale la linealización en sistemas no lineales**
 Alrededor de un punto de equilibrio \((x_0, u_0)\), usando el primer orden del desarrollo de Taylor en varias variables definimos las variables incrementales \(\Delta x = x - x_0\), \(\Delta u = u - u_0\):
 
 \[
 \boxed{\,f(x, u) \approx f(x_0, u_0) + \left.\frac{\partial f}{\partial x}\right|_{(x_0, u_0)} (x - x_0) + \left.\frac{\partial f}{\partial u}\right|_{(x_0, u_0)} (u - u_0)\,}
 \]
 
-#### Ejemplo resuelto 3.1: Válvula de drenaje en un tanque (flujo \(q = c\sqrt{h}\))
+**Ejemplo resuelto 3.1: Válvula de drenaje en un tanque (flujo \(q = c\sqrt{h}\))**
 Un tanque tiene flujo de salida \(q(h, u) = K\,u\sqrt{h}\), donde \(h\) es el nivel y \(u\) es la apertura de la válvula. Linealiza \(q\) alrededor de \((h_0, u_0) = (4\,\text{m}, 0.5)\) con \(K = 2\).
 
 **Solución paso a paso:**
@@ -66,11 +90,22 @@ Un tanque tiene flujo de salida \(q(h, u) = K\,u\sqrt{h}\), donde \(h\) es el ni
 
 3. Modelo lineal incremental (\(\Delta q = q - q_0\)):
 
+#### Ejemplos
+
 \[
 \mathbf{\Delta q \approx 0.25\,\Delta h + 4\,\Delta u}
 \]
 
-### Tema 4: Gradiente y derivada direccional · Avanzado · 40 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Linealización de funciones de varias variables (puente a Ogata)»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 4: Gradiente y derivada direccional · Integración · 40 min
+
+#### Explicación
 
 **Para qué sirve:** indica hacia dónde sube más rápido una cantidad. El campo eléctrico es menos el gradiente del potencial.
 
@@ -82,6 +117,8 @@ Un tanque tiene flujo de salida \(q(h, u) = K\,u\sqrt{h}\), donde \(h\) es el ni
 
 La razón de cambio en la dirección de un vector **unitario** \(\mathbf{u}\) es \(D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u}\).
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(f = x^2 + 3y\) en \((2, 1)\).
 
 1. \(\nabla f = (2x, 3) = (4, 3)\).
@@ -92,7 +129,9 @@ La razón de cambio en la dirección de un vector **unitario** \(\mathbf{u}\) es
 
 > **Error común:** usar un vector de dirección sin normalizar.
 
-**Comprueba.** Halla \(\nabla f\) para \(f = xy\) en \((3, 2)\).
+#### Comprueba que funciona
+
+Halla \(\nabla f\) para \(f = xy\) en \((3, 2)\).
 
 <details>
 <summary>Ver solución</summary>
@@ -102,6 +141,8 @@ La razón de cambio en la dirección de un vector **unitario** \(\mathbf{u}\) es
 </details>
 
 ### Tema 5: Multiplicadores de Lagrange · Experto · 45 min
+
+#### Explicación
 
 **Para qué sirve:** optimizar cuando hay una condición que cumplir: el área máxima con un perímetro fijo o repartir potencia con un presupuesto.
 
@@ -113,6 +154,8 @@ La razón de cambio en la dirección de un vector **unitario** \(\mathbf{u}\) es
 
 **Por qué.** En el óptimo, moverse sobre la restricción ya no mejora \(f\). Eso ocurre cuando los dos gradientes son paralelos.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Máximo de \(f = xy\) con \(x + y = 10\).
 
 1. \(\nabla f = (y, x)\) y \(\nabla g = (1, 1)\).
@@ -122,7 +165,9 @@ La razón de cambio en la dirección de un vector **unitario** \(\mathbf{u}\) es
 
 > **Error común:** olvidar la ecuación de la restricción y quedarse con infinitas soluciones.
 
-**Comprueba.** Halla el mínimo de \(x^2 + y^2\) con \(x + y = 4\).
+#### Comprueba que funciona
+
+Halla el mínimo de \(x^2 + y^2\) con \(x + y = 4\).
 
 <details>
 <summary>Ver solución</summary>
@@ -131,7 +176,9 @@ La razón de cambio en la dirección de un vector **unitario** \(\mathbf{u}\) es
 
 </details>
 
-### Tema 6: Integrales dobles y triples · Avanzado · 45 min
+### Tema 6: Integrales dobles y triples · Experto · 45 min
+
+#### Explicación
 
 **Para qué sirve:** suman una densidad sobre un área o un volumen: la carga de una placa o la masa de un sólido.
 
@@ -150,9 +197,13 @@ La razón de cambio en la dirección de un vector **unitario** \(\mathbf{u}\) es
 
 **Triples.** Igual, con una integral más: \(\int_0^1\!\int_0^2\!\int_0^3 dz\,dy\,dx = 6\), el volumen de esa caja.
 
+#### Ejemplos
+
 > **Error común:** dejar en la integral de fuera un límite que depende de la variable de dentro.
 
-**Comprueba.** Calcula \(\int_0^1\!\int_0^1 (x + y)\,dy\,dx\).
+#### Comprueba que funciona
+
+Calcula \(\int_0^1\!\int_0^1 (x + y)\,dy\,dx\).
 
 <details>
 <summary>Ver solución</summary>
@@ -161,7 +212,9 @@ Dentro queda \(x + \tfrac12\). Fuera: \(\tfrac12 + \tfrac12 = 1\).
 
 </details>
 
-### Tema 7: Coordenadas polares, cilíndricas y esféricas · Avanzado · 40 min
+### Tema 7: Coordenadas polares, cilíndricas y esféricas · Experto · 40 min
+
+#### Explicación
 
 **Para qué sirve:** un cable tiene simetría cilíndrica y una carga puntual, esférica. En las coordenadas adecuadas la integral se vuelve sencilla.
 
@@ -173,6 +226,8 @@ Dentro queda \(x + \tfrac12\). Fuera: \(\tfrac12 + \tfrac12 = 1\).
 
 **Por qué aparece la \(r\).** Un trozo de anillo de ángulo \(d\theta\) mide \(r\,d\theta\) de largo: cuanto más lejos del centro, más grande.
 
+#### Ejemplos
+
 **Ejemplo resuelto.** Área de un círculo de radio \(R\):
 
 \[
@@ -181,7 +236,9 @@ Dentro queda \(x + \tfrac12\). Fuera: \(\tfrac12 + \tfrac12 = 1\).
 
 > **Error común:** olvidar la \(r\). Daría \(2\pi R\), que es una longitud y no un área.
 
-**Comprueba.** Pasa el punto \((r, \theta) = (2, 90^\circ)\) a cartesianas.
+#### Comprueba que funciona
+
+Pasa el punto \((r, \theta) = (2, 90^\circ)\) a cartesianas.
 
 <details>
 <summary>Ver solución</summary>
@@ -191,6 +248,8 @@ Dentro queda \(x + \tfrac12\). Fuera: \(\tfrac12 + \tfrac12 = 1\).
 </details>
 
 ### Tema 8: Divergencia, rotacional y los teoremas de Green, Stokes y Gauss · Experto · 50 min
+
+#### Explicación
 
 **Para qué sirve:** son el idioma de las ecuaciones de Maxwell.
 
@@ -206,6 +265,8 @@ Sea el campo \(\mathbf{F} = (P, Q, R)\).
 | Stokes | la circulación por el borde es el flujo del rotacional |
 | Divergencia (Gauss) | el flujo por una superficie cerrada es la integral de la divergencia dentro |
 
+#### Ejemplos
+
 **Ejemplo resuelto.** \(\mathbf{F} = (-y, x, 0)\), que gira alrededor del eje \(z\).
 
 1. Divergencia: \(0 + 0 + 0 = 0\). No sale nada de ningún punto.
@@ -215,7 +276,9 @@ Sea el campo \(\mathbf{F} = (P, Q, R)\).
 
 > **Error común:** confundir los resultados. La divergencia es un número; el rotacional, un vector.
 
-**Comprueba.** Halla la divergencia de \(\mathbf{F} = (x, y, z)\) y el flujo por una esfera de radio 1.
+#### Comprueba que funciona
+
+Halla la divergencia de \(\mathbf{F} = (x, y, z)\) y el flujo por una esfera de radio 1.
 
 <details>
 <summary>Ver solución</summary>
@@ -336,7 +399,7 @@ El modelo linealizado es una herramienta, no la realidad: vale mientras las desv
 
 ## Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 Para \(f(x, y) = 3x^2 y - 2y^3 + 5x\), calcula \(\frac{\partial f}{\partial x}\) y \(\frac{\partial f}{\partial y}\).
 
@@ -347,7 +410,7 @@ Para \(f(x, y) = 3x^2 y - 2y^3 + 5x\), calcula \(\frac{\partial f}{\partial x}\)
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 Halla las dos derivadas parciales de \(g(x, t) = e^{-2t}\operatorname{sen}(3x)\).
 
@@ -358,7 +421,7 @@ Halla las dos derivadas parciales de \(g(x, t) = e^{-2t}\operatorname{sen}(3x)\)
 
 </details>
 
-#### Ejercicio 3 (Nivel 1 · Básico)
+**Ejercicio 3 (Nivel 1 · Básico)**
 
 Calcula \(dz\) para \(z = x^2 y + 3y\).
 
@@ -369,7 +432,7 @@ Calcula \(dz\) para \(z = x^2 y + 3y\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 La potencia es \(P(V, R) = \frac{V^2}{R}\). Si \(V = 10\,\text{V}\) (error \(\pm 0.1\,\text{V}\)) y \(R = 5\,\Omega\) (error \(\pm 0.1\,\Omega\)), estima el error máximo \(\Delta P\).
 
@@ -381,7 +444,7 @@ La potencia es \(P(V, R) = \frac{V^2}{R}\). Si \(V = 10\,\text{V}\) (error \(\pm
 
 </details>
 
-#### Ejercicio 5 (Nivel 2 · Intermedio)
+**Ejercicio 5 (Nivel 2 · Intermedio)**
 
 Si \(z = x^2 + y^2\) con \(x = \cos t\) e \(y = \operatorname{sen} t\), halla \(\frac{dz}{dt}\) por regla de la cadena.
 
@@ -392,7 +455,7 @@ Si \(z = x^2 + y^2\) con \(x = \cos t\) e \(y = \operatorname{sen} t\), halla \(
 
 </details>
 
-#### Ejercicio 6 (Nivel 2 · Intermedio)
+**Ejercicio 6 (Nivel 2 · Intermedio)**
 
 Linealiza \(f(x, u) = x^2 u\) alrededor de \((x_0, u_0) = (2, 3)\).
 
@@ -404,7 +467,7 @@ Linealiza \(f(x, u) = x^2 u\) alrededor de \((x_0, u_0) = (2, 3)\).
 
 </details>
 
-#### Ejercicio 7 (Nivel 3 · Examen)
+**Ejercicio 7 (Nivel 3 · Examen)**
 
 Verifica que \(\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{\partial y \partial x}\) para \(f(x, y) = x e^{xy}\).
 
@@ -416,7 +479,7 @@ Verifica que \(\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{
 
 </details>
 
-#### Ejercicio 8 (Nivel 3 · Examen)
+**Ejercicio 8 (Nivel 3 · Examen)**
 
 En levitación magnética, la fuerza es \(F(i, x) = K\dfrac{i^2}{x^2}\). Obtén \(\Delta F\) alrededor de \((i_0, x_0)\).
 
@@ -427,7 +490,7 @@ En levitación magnética, la fuerza es \(F(i, x) = K\dfrac{i^2}{x^2}\). Obtén 
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice qué pasa con \(\frac{\partial q}{\partial h}\) si tratas \(u\) como constante.
 
 <details>
@@ -437,7 +500,7 @@ Predice qué pasa con \(\frac{\partial q}{\partial h}\) si tratas \(u\) como con
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno derivó \(f(x, y) = x^2 y\) respecto a \(x\) y escribió \(2x + x^2\). ¿Dónde está el error?
 
@@ -482,6 +545,8 @@ unidad:
 tolerancia: 1%
 pista: Deriva respecto a \(x\) tratando \(y\) como constante: \(2xy\).
 solucion: \(2(2)(3)=12\).
+paso: \(2(2)(3)=12\).
+paso: Resultado comprobado: 12.
 ```
 
 ```practica
@@ -492,4 +557,6 @@ unidad:
 tolerancia: 1%
 pista: Deriva respecto a \(y\) tratando \(x\) como constante: \(x^2\).
 solucion: \(2^2=4\).
+paso: \(2^2=4\).
+paso: Resultado comprobado: 4.
 ```

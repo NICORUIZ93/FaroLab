@@ -23,18 +23,22 @@ Una señal es algo que cambia y que quieres medir: la voz en un micrófono, la t
 | \(\int\) | Suma continua: el área bajo la curva |
 | \(\lvert x\rvert^2\) | Tamaño al cuadrado; en 1 Ω, es la potencia en vatios |
 
-### Tema 1: Qué es una señal: continua, discreta, analógica y digital · Básico · 25 min
+### Tema 1: Qué es una señal: continua, discreta, analógica y digital · Fundamentos · 25 min
+
+#### Explicación
 
 **Fundamento teórico:** Una **señal** es una función que transporta información física sobre un fenómeno (voltaje, presión sonora, posición). Si la variable independiente \(t\) pertenece a un continuo real hablamos de tiempo continuo \(x(t)\); si solo se define en instantes enteros \(n\), de tiempo discreto \(x[n]\). Por su parte, *analógico vs digital* se refiere a si la **amplitud** es continua o cuantizada en niveles finitos.
 
-#### Problema de apertura
+**Problema de apertura**
 ¿Cómo mides el tamaño de una señal que se extingue con el tiempo frente a una señal periódica que dura para siempre?
 
 Una **señal** es una función que transporta información sobre un fenómeno físico: en tiempo continuo \(x(t)\) está definida para todo \(t \in \mathbb{R}\); en tiempo discreto \(x[n]\) solo existe en instantes enteros \(n \in \mathbb{Z}\).
 
 ![Señal continua y señal discreta](/content/figures/senales/s00-continua-discreta.svg)
 
-#### Procedimiento y ejemplo resuelto paso a paso (Qué es una señal: continua, discreta, analógica y digital)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Qué es una señal: continua, discreta, analógica y digital)**
 
 **Ejemplo.** Clasifica tres señales:
 - \(x(t)=\cos(2\pi\cdot 50\,t)\): **continua** (definida para todo \(t\)) y **analógica** (amplitud en un rango continuo).
@@ -43,7 +47,16 @@ Una **señal** es una función que transporta información sobre un fenómeno f�
 
 La regla: *continua/discreta* se refiere al **tiempo**; *analógica/digital* se refiere a la **amplitud**.
 
-### Tema 2: Señales periódicas, pares e impares · Básico · 20 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Qué es una señal: continua, discreta, analógica y digital»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: Señales periódicas, pares e impares · Fundamentos · 20 min
+
+#### Explicación
 
 **Fundamento teórico:** Una señal es periódica si existe \(T>0\) tal que \(x(t+T)=x(t)\) para todo \(t\); el menor \(T>0\) es su periodo fundamental \(T_0\). Además, toda señal admite una descomposición única en parte par (simétrica: \(x_p(t)=\frac{1}{2}[x(t)+x(-t)]\)) y parte impar (antisimétrica: \(x_i(t)=\frac{1}{2}[x(t)-x(-t)]\)), propiedad clave para simplificar integrales y series de Fourier.
 
@@ -53,7 +66,9 @@ Una señal es **periódica** de periodo fundamental \(T > 0\) si \(x(t + T) = x(
 \boxed{\,x_p(t) = \frac{x(t) + x(-t)}{2}, \qquad x_i(t) = \frac{x(t) - x(-t)}{2}\,}
 \]
 
-#### Procedimiento y ejemplo resuelto paso a paso (Señales periódicas, pares e impares)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Señales periódicas, pares e impares)**
 
 **Ejemplo.** Para \(x(t) = t + t^{2}\), separa su parte par e impar con \(x_e=\tfrac{x(t)+x(-t)}{2}\), \(x_o=\tfrac{x(t)-x(-t)}{2}\):
 - \(x(-t) = -t + t^{2}\).
@@ -62,7 +77,16 @@ Una señal es **periódica** de periodo fundamental \(T > 0\) si \(x(t + T) = x(
 
 Y el periodo de \(\cos(3t)\) es \(T = 2\pi/3\), porque \(T=2\pi/\omega\) con \(\omega=3\).
 
-### Tema 3: Energía y potencia de una señal · Básico · 30 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Señales periódicas, pares e impares»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Energía y potencia de una señal · Fundamentos · 30 min
+
+#### Explicación
 
 **Fundamento teórico:** Por convención normalizada sobre una carga de \(1\,\Omega\), la potencia instantánea es \(|x(t)|^2\). Si la integral total \(E = \int_{-\infty}^{\infty} |x(t)|^2\,dt\) es finita (típico de pulsos y transitorios que se apagan), la señal es de **energía** (y su potencia promedio es 0). Si \(E=\infty\) pero el promedio temporal \(P = \lim_{T\to\infty}\frac{1}{2T}\int_{-T}^T |x(t)|^2\,dt\) es finito y positivo (típico de señales periódicas), es de **potencia**.
 
@@ -72,12 +96,21 @@ Tomando una resistencia unitaria \(R = 1\,\Omega\), la potencia instantánea es 
 \boxed{\,E = \int_{-\infty}^\infty \lvert x(t)\rvert^2\,dt, \qquad P = \lim_{T\to\infty}\frac{1}{T}\int_{-T/2}^{T/2} \lvert x(t)\rvert^2\,dt\,}
 \]
 
-#### Procedimiento y ejemplo resuelto paso a paso (Energía y potencia de una señal)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Energía y potencia de una señal)**
 
 **Ejemplo.** Clasifica \(x(t) = e^{-2t}u(t)\) por energía/potencia:
 - **Energía:** \(E=\int_0^\infty (e^{-2t})^2\,dt = \int_0^\infty e^{-4t}\,dt = \tfrac{1}{4}\) (finita).
 - Como \(0 < E < \infty\), es una **señal de energía** y su potencia media es \(0\).
 - En cambio, \(\cos(\omega t)\) tiene energía infinita pero potencia \(P=\tfrac{A^2}{2}\): es **señal de potencia**.
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Energía y potencia de una señal»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 0: ¿Golpe o zumbido? Mide el tamaño de dos señales
 
@@ -144,7 +177,9 @@ Lee las columnas hacia abajo. La energía del golpe se detiene en 4 y su potenci
 
 ### Tema 4: Ejercicios propuestos · Aplicación · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Energía de exponencial causal](/content/figures/senales/senales-sistemas-m0-fig2-68.svg)
 
@@ -159,7 +194,7 @@ Calcula la energía total de \(x(t) = 4 e^{-2t} u(t)\) (donde \(u(t)=1\) para \(
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Potencia media de senoide](/content/figures/senales/senales-sistemas-m0-fig3-68.svg)
 
@@ -174,7 +209,7 @@ Calcula la potencia media de \(x(t) = 10\cos(50t + 30^\circ)\).
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Descomposición par/impar](/content/figures/senales/senales-sistemas-m0-fig4-68.svg)
 
@@ -189,7 +224,7 @@ Halla la parte par e impar de \(x(t) = e^{-t} u(t)\) para \(t \neq 0\).
 
 </details>
 
-#### Ejercicio 4 (Nivel 2 · Intermedio)
+**Ejercicio 4 (Nivel 2 · Intermedio)**
 
 ![Periodo fundamental de suma de senoides](/content/figures/senales/senales-sistemas-m0-fig5-68.svg)
 
@@ -204,7 +239,7 @@ Halla el periodo fundamental de \(x(t) = \cos(2\pi t) + \operatorname{sen}(3\pi 
 
 </details>
 
-#### Ejercicio 5 (Nivel 3 · Examen)
+**Ejercicio 5 (Nivel 3 · Examen)**
 
 ![Energía de señal discreta](/content/figures/senales/senales-sistemas-m0-fig6-68.svg)
 
@@ -219,7 +254,7 @@ Calcula la energía de \(x[n] = (0.5)^n u[n]\).
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice si una senoide infinita tiene energía finita o infinita.
 
 <details>
@@ -229,7 +264,7 @@ Energía infinita, pero potencia media finita (\(A^2/2\)).
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un compañero calculó la energía del escalón \(u(t)\) integrando de \(0\) a \(1\), y dijo que vale 1 J. ¿Dónde está el error?
 
@@ -238,7 +273,16 @@ Un compañero calculó la energía del escalón \(u(t)\) integrando de \(0\) a \
 
 El escalón no se apaga en \(t = 1\). La energía hasta \(T\) es \(T\), que crece sin límite. Lo que sí es finito es su potencia media: \(\frac{1}{2T}\int_{-T}^{T}u^2\,dt = \frac12\). Es una señal de **potencia**.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Cómo empezar aquí
 
@@ -262,6 +306,8 @@ unidad: J
 tolerancia: 1%
 pista: \(E=\int |x|^2 dt\).
 solucion: \(\int_0^2 1\,dt=2\).
+paso: \(\int_0^2 1\,dt=2\).
+paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -272,4 +318,6 @@ unidad: W
 tolerancia: 1%
 pista: Para una senoide, \(P=A^2/2\).
 solucion: \(2^2/2=2\).
+paso: \(2^2/2=2\).
+paso: Resultado comprobado: 2.
 ```

@@ -121,7 +121,7 @@ Untagged: aurora/web:latest
 
 ---
 
-### Tema 2: Un registro propio: `push` y `pull` · Intermedio · 40 min
+### Tema 2: Un registro propio: `push` y `pull` · Aplicación · 40 min
 
 #### Explicación
 
@@ -205,7 +205,7 @@ La imagen volvió desde el registro con tu página adentro. Así es como un serv
 
 ---
 
-### Tema 3: Digests: la huella inmutable de una imagen · Intermedio · 35 min
+### Tema 3: Digests: la huella inmutable de una imagen · Aplicación · 35 min
 
 #### Explicación
 
@@ -296,7 +296,7 @@ Por digest, el registro entrega el contenido original aunque la etiqueta ya apun
 
 ---
 
-### Tema 4: Registros con autenticación: `docker login`, Docker Hub y GHCR · Intermedio · 40 min
+### Tema 4: Registros con autenticación: `docker login`, Docker Hub y GHCR · Aplicación · 40 min
 
 #### Explicación
 

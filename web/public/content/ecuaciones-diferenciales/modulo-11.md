@@ -16,7 +16,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: El método de Euler · Intermedio · 40 min
+### Tema 1: El método de Euler · Aplicación · 40 min
 
 #### Explicación
 
@@ -53,7 +53,7 @@ paso: Avanza: \(y_1=1+0{,}1\cdot(-2)=0{,}8\).
 
 Para \(y'=y\) con \(h=0{,}1\), Euler da \(y_1=1{,}1\) frente al exacto \(1{,}10517\). El error viene de seguir la tangente en vez de la curva; con un paso más pequeño, el error baja.
 
-### Tema 2: El método de Euler mejorado · Avanzado · 40 min
+### Tema 2: El método de Euler mejorado · Integración · 40 min
 
 #### Explicación
 
@@ -91,7 +91,7 @@ paso: Suma al valor inicial: \(y_1=1+0{,}105=1{,}105\).
 
 Euler dio \(1{,}1\) y Euler mejorado da \(1{,}105\), frente al exacto \(1{,}10517\). Promediar dos pendientes acercó la estimación casi al valor real con el mismo paso.
 
-### Tema 3: Runge-Kutta de cuarto orden · Avanzado · 45 min
+### Tema 3: Runge-Kutta de cuarto orden · Integración · 45 min
 
 #### Explicación
 

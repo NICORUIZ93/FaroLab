@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: El view model @Observable, probado sin vista · Intermedio · 45 min
+### Tema 1: El view model @Observable, probado sin vista · Aplicación · 45 min
 
 #### Explicación
 
@@ -306,7 +306,7 @@ tras marcar un envío, avisos a esa vista: 1
 
 **Si no ves eso:** si el compilador dice `no such module 'Synchronization'`, el paquete no declara `platforms: [.macOS(.v15)]`. Si `cargar()` deja el estado en `cargando`, falta el `await` al llamarlo.
 
-### Tema 2: Dominio: casos de uso y repositorios · Avanzado · 45 min
+### Tema 2: Dominio: casos de uso y repositorios · Integración · 45 min
 
 #### Explicación
 
@@ -627,7 +627,7 @@ El repositorio detectó que la guía no estaba en el archivo, lanzó `noEncontra
 
 **Si no ves eso:** si el compilador dice `cannot find 'RepositorioEnviosJSON'`, falta declarar `RepositorioEnviosJSON.swift` en `Sources/`. Si el Ejemplo 3 empieza con menos de 3 envíos, el archivo `envios.json` quedó de una ejecución anterior: vuelve a escribirlo como arriba.
 
-### Tema 3: Capas como módulos y una prueba de arquitectura · Avanzado · 45 min
+### Tema 3: Capas como módulos y una prueba de arquitectura · Integración · 45 min
 
 #### Explicación
 
@@ -1037,7 +1037,7 @@ rm Sources/Dominio/Color.swift
 
 **Si no ves eso:** si el Ejemplo 1 no compila por `cannot find type ... in scope`, falta un `public` en lo que otra capa usa. Si el Ejemplo 2 no muestra el error, falta el `rm -rf .build` (una compilación anterior deja el módulo a la vista). Si la prueba de `import` no encuentra ninguna violación en el Ejemplo 4, revisa que `Color.swift` esté en `Sources/Dominio`.
 
-### Tema 4: Composición y vistas: cada estado de la pantalla · Intermedio · 40 min
+### Tema 4: Composición y vistas: cada estado de la pantalla · Integración · 40 min
 
 #### Explicación
 

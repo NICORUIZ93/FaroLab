@@ -10,7 +10,7 @@ Trabajas en `~/labs/docker/aurora/proxy` con una API pequeña que creas aquí mi
 
 ## Aprende construyendo
 
-### Tema 1: El proxy inverso: una sola puerta de entrada · Intermedio · 40 min
+### Tema 1: El proxy inverso: una sola puerta de entrada · Aplicación · 40 min
 
 #### Explicación
 

@@ -12,7 +12,7 @@ Cada ejemplo trae completos los archivos que cambian. El resultado muestra el co
 
 ## Aprende construyendo
 
-### Tema 1: Modelo de caja (box model) · Básico · 20 min
+### Tema 1: Modelo de caja (box model) · Fundamentos · 20 min
 
 #### Explicación
 
@@ -124,7 +124,7 @@ Entre las dos cajas quedan 24 px, no 48: cuando una caja va encima de otra, sus 
 
 **Si no ves eso:** la caja ocupa todo el ancho de la página → el CSS no se aplica: revisa que `app.ts` tenga `styleUrl: './app.css'` y que la clase en el HTML diga `caja`, igual que en el CSS. En el ejemplo 2 sigue en 240 → la línea quedó fuera de las llaves de `.caja`.
 
-### Tema 2: Flexbox: display: flex y flex-direction · Básico · 20 min
+### Tema 2: Flexbox: display: flex y flex-direction · Fundamentos · 20 min
 
 #### Explicación
 
@@ -247,7 +247,7 @@ Dos productos quedan arriba y la Mantecada baja a una segunda fila; los tres con
 
 **Si no ves eso:** los tres salen uno debajo del otro en el ejemplo 1 → `display: flex` quedó en `.producto` y no en `.vitrina`; va en el contenedor. En el ejemplo 3 los tres siguen en una fila → falta `flex-wrap: wrap` o la ventana es más ancha que 400 px.
 
-### Tema 3: Flexbox: justify-content y align-items · Básico · 20 min
+### Tema 3: Flexbox: justify-content y align-items · Fundamentos · 20 min
 
 #### Explicación
 
@@ -338,7 +338,7 @@ El nombre queda pegado a la izquierda y el menú pegado a la derecha. `space-bet
 
 **Si no ves eso:** en el ejemplo 1 el título queda centrado a lo ancho pero pegado arriba → falta `height: 200px` (sin altura extra no hay dónde centrar) o `align-items: center`. En el ejemplo 2 el menú sale debajo del nombre → la clase del `<header>` no coincide con `.encabezado`.
 
-### Tema 4: CSS Grid · Básico · 20 min
+### Tema 4: CSS Grid · Fundamentos · 20 min
 
 #### Explicación
 
@@ -433,7 +433,7 @@ Solo cambia la línea de columnas. `app.html` queda igual que en el ejemplo 1.
 
 **Si no ves eso:** salen los cuatro uno debajo del otro → falta `display: grid` en `.catalogo` o la clase del `div` está mal escrita. En el ejemplo 2 nada cambia → escribiste `auto-fill` o `minmax` con un error; cópialos tal cual, con la coma dentro de `minmax(150px, 1fr)`.
 
-### Tema 5: Unidades: px, %, rem y vw · Básico · 15 min
+### Tema 5: Unidades: px, %, rem y vw · Fundamentos · 15 min
 
 #### Explicación
 
@@ -525,7 +525,7 @@ La de `50%` mide 200 px, la mitad de la columna. La de `50vw` mide 500 px, la mi
 
 **Si no ves eso:** el aviso ocupa todo el ancho → el `%` quedó pegado a otra cosa o falta; debe ser `width: 50%;`. En el ejemplo 2 las dos cajas miden igual → la segunda dice `50%` en vez de `50vw`.
 
-### Tema 6: Media queries (diseño responsive) · Intermedio · 20 min
+### Tema 6: Media queries (diseño responsive) · Aplicación · 20 min
 
 #### Explicación
 
@@ -636,7 +636,7 @@ Se ve igual que el ejemplo 1: tres columnas a 601 px o más, una a 600 px o meno
 
 **Si no ves eso:** a 400 px siguen las tres columnas → la media query quedó con un error (falta una llave de cierre o el paréntesis de `(max-width: 600px)`); revisa que cada `{` tenga su `}`. Sigue igual → el modo celular no está activo: el ícono debe verse azul.
 
-### Tema 7: Variables CSS (custom properties) · Intermedio · 15 min
+### Tema 7: Variables CSS (custom properties) · Aplicación · 15 min
 
 #### Explicación
 
@@ -781,7 +781,7 @@ El primer «Pan de bono» sale café y el segundo verde. La regla `.verde` es de
 
 **Si no ves eso:** el título sale negro en el ejemplo 1 → el nombre de la variable no coincide; deben ser dos guiones y el mismo nombre en `:root` y en `var()`. En el ejemplo 3 los dos salen verdes → olvidaste quitar la variable de `styles.css` o pusiste la clase `verde` en las dos etiquetas.
 
-### Tema 8: El error más común · Básico · 15 min
+### Tema 8: El error más común · Aplicación · 15 min
 
 #### Explicación
 

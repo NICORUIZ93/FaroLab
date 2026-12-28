@@ -12,7 +12,7 @@ En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta
 
 ## Aprende construyendo
 
-### Tema 1: Virtualización con CdkVirtualScrollViewport · Intermedio · 20 min
+### Tema 1: Virtualización con CdkVirtualScrollViewport · Aplicación · 20 min
 
 #### Explicación
 
@@ -153,7 +153,7 @@ Se ve igual, con 15 filas en vez de 10 000. Al bajar 50 000 píxeles hay 18, aho
 
 **Si no ves eso:** el build dice que `cdk-virtual-scroll-viewport` no es un elemento conocido → falta `ScrollingModule` en el `imports` de `app.ts`. La lista sale vacía → falta `app.css` o `styleUrl: './app.css'`, y el viewport quedó sin alto (es el ejemplo 3 del tema 7).
 
-### Tema 2: NgOptimizedImage · Básico · 15 min
+### Tema 2: NgOptimizedImage · Aplicación · 15 min
 
 #### Explicación
 
@@ -247,7 +247,7 @@ Con `priority` la foto se pide de inmediato y con prioridad alta. Úsalo solo en
 
 **Si no ves eso:** la foto no aparece con el ejemplo 2 → el archivo no está en `public/` o el nombre no coincide letra por letra con `ngSrc`. El build dice que `ngSrc` no es una propiedad conocida → falta `NgOptimizedImage` en el `imports` de `app.ts`.
 
-### Tema 3: @defer · Básico · 10 min
+### Tema 3: @defer · Aplicación · 10 min
 
 #### Explicación
 
@@ -397,7 +397,7 @@ Construye sin error. Aquí el catálogo llega enseguida porque el placeholder ya
 
 **Si no ves eso:** no aparece `catalogo-completo` en `Lazy chunk files` → otro archivo, además de `app.ts`, usa `CatalogoCompleto` fuera del `@defer`. La lista no aparece → falta el bloque `styles` con `.lista { height: 400px; }` en `catalogo-completo.ts`.
 
-### Tema 4: track en @for · Básico · 15 min
+### Tema 4: track en @for · Aplicación · 15 min
 
 #### Explicación
 
@@ -511,7 +511,7 @@ Las 3 filas sobrevivieron y no hubo aviso. `track $index` (la posición) sirve s
 
 **Si no ves eso:** en el ejemplo 1 no sale `NG0956` → estás viendo una versión construida para producción; el aviso solo sale con `ng serve`. En el ejemplo 2 sigue en `0` → no recargaste la página después de guardar, y las marcas quedaron sobre la versión vieja.
 
-### Tema 5: Medir en el navegador con Playwright · Intermedio · 15 min
+### Tema 5: Medir en el navegador con Playwright · Aplicación · 15 min
 
 #### Explicación
 
@@ -579,7 +579,7 @@ De 30 040 elementos a 77, y el tiempo de calcular posiciones (layout) bajó de 8
 
 **Si no ves eso:** el script dice que no encuentra `playwright` → no está instalado en esa carpeta; corre la instalación desde la raíz del proyecto. Falla al abrir `http://localhost:4200/` → `ng serve` no está encendido en otra terminal. Los milisegundos no son iguales a los del ejemplo → es normal: varían en cada corrida; compara los elementos.
 
-### Tema 6: Medir con ng build · Básico · 10 min
+### Tema 6: Medir con ng build · Aplicación · 10 min
 
 #### Explicación
 
@@ -667,7 +667,7 @@ Con `@for`, el mismo script daba 91,86 kB de `@angular/core`, 15,73 kB de `rxjs`
 
 **Si no ves eso:** `pesos.mjs` dice que no encuentra `browser-stats.json` → construiste sin `--stats-json`, o tu proyecto no se llama `mi-primera-app`; cambia ese nombre en la ruta del script. Los totales son distintos → tienes otros proveedores en `app.config.ts`; lo que importa es la diferencia entre las dos versiones.
 
-### Tema 7: El error más común: itemSize sin CdkFixedSizeVirtualScroll · Intermedio · 10 min
+### Tema 7: El error más común: itemSize sin CdkFixedSizeVirtualScroll · Aplicación · 10 min
 
 #### Explicación
 

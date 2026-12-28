@@ -10,7 +10,7 @@ Necesitas un clúster local y `kubectl` (capítulo 0). Trabajas en `~/labs/kuber
 
 ## Aprende construyendo
 
-### Tema 1: Readiness: recibir tráfico solo cuando está listo · Intermedio · 40 min
+### Tema 1: Readiness: recibir tráfico solo cuando está listo · Aplicación · 40 min
 
 #### Explicación
 
@@ -127,7 +127,7 @@ Este es el comportamiento que quieres cuando tu API pierde la conexión con su b
 
 ---
 
-### Tema 2: Liveness: reiniciar lo que está colgado · Intermedio · 40 min
+### Tema 2: Liveness: reiniciar lo que está colgado · Aplicación · 40 min
 
 #### Explicación
 

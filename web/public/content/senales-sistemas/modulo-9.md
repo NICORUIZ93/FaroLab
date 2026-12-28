@@ -22,9 +22,11 @@ Una nota de guitarra y la misma nota en un piano tienen la misma altura, pero su
 
 ### Tema 1: Ortogonalidad y deducción de los coeficientes de Fourier · Integración · 40 min
 
+#### Explicación
+
 **Fundamento teórico:** Las funciones armónicas \(e^{jk\omega_0 t}\) son **mutuamente ortogonales** sobre un periodo completo \(T_0\): el producto interno entre dos armónicos distintos vale exactamente cero. Gracias a esta ortogonalidad, al multiplicar \(x(t)\) por \(e^{-jn\omega_0 t}\) e integrar en un periodo desaparecen todos los términos salvo el \(n\)-ésimo coeficiente \(c_n\).
 
-#### Problema de apertura
+**Problema de apertura**
 ¿Cómo descompones una onda cuadrada periódica en suma de senoides puras para saber cómo responde un filtro ante ella?
 
 Toda señal periódica \(x(t)\) de periodo \(T\) (\(\omega_0 = 2\pi/T\)) se expresa como suma de armónicos:
@@ -41,12 +43,21 @@ x(t) = a_0 + \sum_{n=1}^{\infty} \bigl(a_n\cos(n\omega_0 t) + b_n\operatorname{s
 
 ![Aproximación de onda cuadrada por Serie de Fourier](/content/figures/senales/s09-fourier-cuadrada.svg)
 
-#### Procedimiento y ejemplo resuelto paso a paso (Ortogonalidad y deducción de los coeficientes de Fourier)
+#### Ejemplos
+
+**Procedimiento y ejemplo resuelto paso a paso (Ortogonalidad y deducción de los coeficientes de Fourier)**
 
 **Ejemplo.** Serie de Fourier de una onda cuadrada impar de amplitud 1 y periodo \(2\pi\):
 - Por ser impar, solo hay senos; usando la ortogonalidad, \(b_n=\dfrac{2}{\pi}\int_0^\pi \sin(nt)\,dt=\dfrac{2(1-(-1)^n)}{\pi n}\).
 - Para \(n\) impar da \(b_n=\dfrac{4}{\pi n}\); para \(n\) par, \(0\).
 - Así \(x(t)=\dfrac{4}{\pi}\left(\sin t+\tfrac{1}{3}\sin 3t+\tfrac{1}{5}\sin 5t+\dots\right)\).
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ortogonalidad y deducción de los coeficientes de Fourier»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 9: Armar una onda cuadrada y pasarla por un filtro
 
@@ -135,9 +146,11 @@ Los picos junto a cada salto no desaparecen por más armónicos que sumes; solo 
 | \(b_2 \ne 0\) | \(\cos 2\pi\) mal evaluado | \(\cos 2\pi = 1\), entonces \(1-1=0\). |
 | \(b_1 = 6{,}366\) | Integraste −5 en la otra mitad | Esta señal baja a 0, no a −5. |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 2: Ejercicios propuestos · Integración · 60 min
 
-#### Ejercicio 1 (Nivel 1 · Básico)
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Componente DC (a₀)](/content/figures/senales/senales-sistemas-m9-fig2-742.svg)
 
@@ -150,7 +163,7 @@ Calcula \(a_0\) para un tren de pulsos de periodo \(T = 4\,\text{ms}\) que vale 
 
 </details>
 
-#### Ejercicio 2 (Nivel 1 · Básico)
+**Ejercicio 2 (Nivel 1 · Básico)**
 
 ![Simetría par e impar](/content/figures/senales/senales-sistemas-m9-fig3-742.svg)
 
@@ -163,7 +176,7 @@ La onda cuadrada impar de la figura vale \(+1\) en \((0, \pi)\) y \(-1\) en \((-
 
 </details>
 
-#### Ejercicio 3 (Nivel 2 · Intermedio)
+**Ejercicio 3 (Nivel 2 · Intermedio)**
 
 ![Coeficientes b_n de la onda cuadrada](/content/figures/senales/senales-sistemas-m9-fig4-742.svg)
 
@@ -176,7 +189,7 @@ Calcula \(b_n = \frac{2}{\pi}\int_0^\pi (1)\operatorname{sen}(nt)\,dt\) para la 
 
 </details>
 
-#### Ejercicio 4 (Nivel 3 · Examen)
+**Ejercicio 4 (Nivel 3 · Examen)**
 
 ![Respuesta de un filtro RC a señal periódica](/content/figures/senales/senales-sistemas-m9-fig5-742.svg)
 
@@ -191,7 +204,7 @@ La onda cuadrada anterior (\(\omega_0 = 100\,\text{rad/s}\)) entra a un filtro p
 
 </details>
 
-#### Práctica guiada (predice antes de desplegar)
+**Práctica guiada (predice antes de desplegar)**
 Predice si una onda cuadrada impar tiene términos coseno \(a_n\).
 
 <details>
@@ -201,7 +214,7 @@ No: todos los \(a_n = 0\) por simetría impar.
 
 </details>
 
-#### Detecta el error
+**Detecta el error**
 
 Un alumno escribió que el término constante de Fourier es cero para un tren de pulsos que vale 5 V medio periodo y 0 V el otro medio. ¿Dónde está el error?
 
@@ -210,7 +223,16 @@ Un alumno escribió que el término constante de Fourier es cero para un tren de
 
 El término constante es el promedio: \(\frac{5\cdot\frac T2+0}{T} = 2{,}5\) V. Solo es cero si la onda pasa tanto por encima como por debajo del eje, por ejemplo entre \(-2{,}5\) y \(+2{,}5\) V.
 
+#### Ejemplos
+
 </details>
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(a_0 = \frac{1}{T}\int_0^T x(t)dt\), \(a_n = \frac{2}{T}\int_0^T x(t)\cos(n\omega_0 t)dt\), \(b_n = \frac{2}{T}\int_0^T x(t)\operatorname{sen}(n\omega_0 t)dt\).
@@ -228,6 +250,8 @@ unidad:
 tolerancia: 1%
 pista: \(4/\pi\).
 solucion: \(\approx1{,}273\).
+paso: \(\approx1{,}273\).
+paso: Resultado comprobado: 1.273.
 ```
 
 ```practica
@@ -238,4 +262,6 @@ unidad:
 tolerancia: 0
 pista: El promedio sobre un periodo.
 solucion: Sube y baja lo mismo: DC \(=0\).
+paso: Sube y baja lo mismo: DC \(=0\).
+paso: Resultado comprobado: 0.
 ```

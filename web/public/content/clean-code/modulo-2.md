@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Funciones pequeñas · Básico · 15 min
+### Tema 1: Funciones pequeñas · Fundamentos · 15 min
 
 #### Explicación
 
@@ -101,7 +101,7 @@ Misma salida. Ahora `main` se lee de corrido: calcular la tarifa e imprimir el r
 
 **Si no ves eso:** si sale `cannot find symbol` con `calcularTarifa` o `imprimirRecibo`, copiaste el `main` pero no el método que llama → copia la clase completa. Si la tarifa cambia, se alteró un número al mover el cálculo → vuelve a pegar el ejemplo entero.
 
-### Tema 2: Hacer una sola cosa · Básico · 15 min
+### Tema 2: Hacer una sola cosa · Fundamentos · 15 min
 
 #### Explicación
 
@@ -243,7 +243,7 @@ Despachados: [P-104, INT-7]
 **Si no ves eso:** si en el paso 3 aparece un SMS para `INT-7`, llamaste a `despachar` en vez de `marcarComoDespachado` en la línea nueva del `main` → cambia esa llamada. Si sale `cannot find symbol: variable despachados`, falta la lista declarada arriba en la clase.
 
 
-### Tema 3: Un nivel de abstracción por función · Intermedio · 15 min
+### Tema 3: Un nivel de abstracción por función · Aplicación · 15 min
 
 #### Explicación
 
@@ -332,7 +332,7 @@ Misma salida. Quien lee `imprimirGuia` entiende el qué; quien necesita el cómo
 
 **Si no ves eso:** si sale `# ` en vez de `No. `, falta el `replace` dentro del método que arma la guía → cópialo del ejemplo. Si el código sale en minúsculas, se perdió el `toUpperCase()` al mover el detalle a su método.
 
-### Tema 4: Pocos parámetros: objeto parámetro con record · Intermedio · 20 min
+### Tema 4: Pocos parámetros: objeto parámetro con record · Aplicación · 20 min
 
 #### Explicación
 
@@ -442,7 +442,7 @@ Misma salida que el ejemplo 1. `destino.direccion()` es el método de acceso que
 **Si no ves eso:** si el paso 3 dice `cannot find symbol` con `direccion`, escribiste `destino.direccion` sin paréntesis → en un record se lee con `destino.direccion()`. Si dice que no encuentra `Destino`, falta la línea `record Destino(...)` arriba del archivo.
 
 
-### Tema 5: Sin efectos secundarios ocultos · Intermedio · 15 min
+### Tema 5: Sin efectos secundarios ocultos · Aplicación · 15 min
 
 #### Explicación
 
@@ -537,7 +537,7 @@ Ahora sale 1, el número correcto. Aquí la salida sí cambia a propósito: se c
 **Si no ves eso:** si en el paso 2 sigue saliendo `2`, quedó el `cobrosRegistrados++` dentro de `calcularTarifa` → debe estar solo en `registrarCobro`. Si sale `0`, en el `main` la línea del cobro llama a `calcularTarifa` en vez de a `registrarCobro`.
 
 
-### Tema 6: Separar comandos de consultas (CQS) · Intermedio · 15 min
+### Tema 6: Separar comandos de consultas (CQS) · Aplicación · 15 min
 
 #### Explicación
 
@@ -640,7 +640,7 @@ Preguntar ya no cambia nada: la lista sigue con solo `P-104`.
 **Si no ves eso:** si en el paso 2 la última línea sigue mostrando `P-105`, el `main` todavía llama a `asignar("P-105")` dentro del `println` → esa línea debe llamar a `puedeRecibirOtraEntrega()`. Si dice `'void' type not allowed here`, metiste el comando `asignar` dentro de un `println`.
 
 
-### Tema 7: Extraer método (Extract Method) · Básico · 15 min
+### Tema 7: Extraer método (Extract Method) · Aplicación · 15 min
 
 #### Explicación
 
@@ -755,7 +755,7 @@ Otra vez la misma salida. Si mañana el separador cambia, se cambia en una sola 
 
 **Si no ves eso:** si el editor no ofrece «Extract to method», el archivo no está abierto dentro de una carpeta con la extensión de Java activa → abre la carpeta `reparto` con File → Open Folder. Si sale `Tarifa: 50003600`, faltan los paréntesis alrededor de la cuenta y Java pegó los números como texto.
 
-### Tema 8: El error más común: cambiar un parámetro dentro del método · Intermedio · 10 min
+### Tema 8: El error más común: cambiar un parámetro dentro del método · Aplicación · 10 min
 
 #### Explicación
 

@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -130,7 +130,7 @@ El servidor ya no es Tomcat sino **Netty**, un servidor que no bloquea hilos. Re
 
 **Si no ves eso:** el log dice `Tomcat started` → estás en el proyecto del capítulo 12 o pediste `web` en vez de `webflux`; genera otra vez. Sale «Port 8080 was already in use» → el proyecto viejo sigue corriendo en otra terminal; detenlo con `Ctrl+C`.
 
-### Tema 2: Mono y Flux · Intermedio · 20 min
+### Tema 2: Mono y Flux · Aplicación · 20 min
 
 #### Explicación
 
@@ -292,7 +292,7 @@ La segunda prueba muestra que un error también es una señal: después de `5000
 
 **Si no ves eso:** no se imprime ninguna línea → falta `testLogging` en `build.gradle.kts`, como dice el Ejemplo 1 del tema 1. Gradle dice que no encontró pruebas → el archivo no está en `src/test/java/co/reparto/api` o su línea `package` no es `co.reparto.api`.
 
-### Tema 3: Controladores reactivos · Intermedio · 20 min
+### Tema 3: Controladores reactivos · Aplicación · 20 min
 
 #### Explicación
 
@@ -496,7 +496,7 @@ Los tres eventos llegaron uno por segundo por la misma conexión (cada uno empie
 
 **Si no ves eso:** los tres eventos llegan juntos al final → olvidaste `-N` en `curl` o el método no tiene `produces = MediaType.TEXT_EVENT_STREAM_VALUE`. Sigue el `200` vacío → no reiniciaste o falta el `switchIfEmpty` en `buscar`.
 
-### Tema 4: WebClient · Intermedio · 25 min
+### Tema 4: WebClient · Aplicación · 25 min
 
 #### Explicación
 
@@ -739,7 +739,7 @@ Igual tarda 1 segundo, pero ahora la respuesta es un mensaje claro en vez de un 
 
 **Si no ves eso:** la aplicación no arranca porque no hay un `WebClient.Builder` → falta la dependencia `spring-webclient` en `build.gradle.kts`. El `pesoKg=30` tarda 3 segundos y responde la tarifa → el `timeout` no quedó encadenado en `TarifaCliente`; revisa el Ejemplo 2.
 
-### Tema 5: R2DBC · Avanzado · 25 min
+### Tema 5: R2DBC · Integración · 25 min
 
 #### Explicación
 
@@ -953,7 +953,7 @@ El JSON no trae `id`, así que `save` hace un `insert` y la base le pone el 3 (`
 
 **Si no ves eso:** `pesoKg` sale en `0` → la columna se llama distinto; en `schema.sql` debe ser `peso_kg`. El `POST` falla al guardar → el JSON trae un `id`, y `save` intenta actualizar en vez de insertar; quítalo del JSON.
 
-### Tema 6: El error más común: bloquear dentro del flujo reactivo · Intermedio · 15 min
+### Tema 6: El error más común: bloquear dentro del flujo reactivo · Integración · 15 min
 
 #### Explicación
 

@@ -10,7 +10,7 @@ Trabajas en `~/labs/docker/aurora/tienda`, la carpeta del capítulo 6. Aquí tie
 
 ## Aprende construyendo
 
-### Tema 1: El healthcheck de tu propia API y el reinicio automático · Intermedio · 45 min
+### Tema 1: El healthcheck de tu propia API y el reinicio automático · Aplicación · 45 min
 
 #### Explicación
 
@@ -260,7 +260,7 @@ En cuanto la base volvió, `/salud` respondió bien y la API pasó a `healthy` s
 
 ---
 
-### Tema 2: Secretos en Compose · Intermedio · 40 min
+### Tema 2: Secretos en Compose · Aplicación · 40 min
 
 #### Explicación
 
@@ -408,7 +408,7 @@ A  .gitignore
 
 ---
 
-### Tema 3: Perfiles y tareas de un solo uso · Intermedio · 35 min
+### Tema 3: Perfiles y tareas de un solo uso · Aplicación · 35 min
 
 #### Explicación
 
@@ -573,7 +573,7 @@ db
 
 ---
 
-### Tema 4: Compose Watch: el código llega solo al contenedor · Intermedio · 40 min
+### Tema 4: Compose Watch: el código llega solo al contenedor · Aplicación · 40 min
 
 #### Explicación
 

@@ -12,7 +12,7 @@ Cada ejemplo trae los archivos completos: cópialos en tu aplicación (carpeta `
 
 ## Aprende construyendo
 
-### Tema 1: Vitest, el runner por defecto · Básico · 10 min
+### Tema 1: Vitest, el runner por defecto · Fundamentos · 10 min
 
 #### Explicación
 
@@ -90,7 +90,7 @@ Cada `✓` es una prueba que pasó: archivo, grupo y nombre. En el resto del cap
 
 **Si no ves eso:** `should render title` falla → ya cambiaste `app.html` en capítulos anteriores y el título «Hello, …» no existe: haz la prueba en un proyecto nuevo, o cambia el texto de `toContain` por el de tu `<h1>`. La terminal se queda esperando sin volver → olvidaste `--watch=false`: sal con Ctrl + C.
 
-### Tema 2: describe, it y expect · Básico · 15 min
+### Tema 2: describe, it y expect · Fundamentos · 15 min
 
 #### Explicación
 
@@ -241,7 +241,7 @@ Compared values have no visual difference.
 
 **Si no ves eso:** la cuenta de `Test Files` incluye otros archivos → no usaste `--include` y corrieron todas las pruebas del proyecto. La terminal marca que no conoce `describe` o `expect` → el archivo no termina en `.spec.ts`; renómbralo.
 
-### Tema 3: TestBed y TestBed.inject · Básico · 15 min
+### Tema 3: TestBed y TestBed.inject · Fundamentos · 15 min
 
 #### Explicación
 
@@ -354,7 +354,7 @@ La segunda prueba pasa porque TestBed se reinicia entre pruebas y `beforeEach` p
 
 **Si no ves eso:** la terminal dice que no encuentra `./carrito` → `carrito.ts` no quedó en `src/app`, junto al `.spec.ts`. La segunda prueba falla con un pan de bono en la lista → pediste el carrito una sola vez fuera de `beforeEach`; debe pedirse dentro de `beforeEach`.
 
-### Tema 4: ComponentFixture y whenStable · Básico · 20 min
+### Tema 4: ComponentFixture y whenStable · Fundamentos · 20 min
 
 #### Explicación
 
@@ -494,7 +494,7 @@ $ ng test --watch=false --reporters=verbose --include src/app/app.spec.ts
 
 **Si no ves eso:** en el paso 2 la prueba falla con `Received: "Agregar pan de bonoProductos: 0Total: 0"` → falta el segundo `await fixture.whenStable()` después del clic (es el error del tema 9). En el paso 3 falla → `querySelectorAll('p')[1]` cuenta desde 0: el párrafo del total es el `[1]`, no el `[2]`.
 
-### Tema 5: Angular Testing Library · Intermedio · 20 min
+### Tema 5: Angular Testing Library · Aplicación · 20 min
 
 #### Explicación
 
@@ -653,7 +653,7 @@ Debajo del error, la librería lista lo que sí encontró: `button: Name "Agrega
 
 **Si no ves eso:** la terminal dice que no encuentra `@testing-library/angular` → no está instalado en tu proyecto: instálalo con `npm install -D @testing-library/angular`. En el paso 2 falla con `getByRole` → el nombre debe ser el texto completo del botón, con la misma mayúscula.
 
-### Tema 6: Pruebas de signals y computed · Básico · 15 min
+### Tema 6: Pruebas de signals y computed · Aplicación · 15 min
 
 #### Explicación
 
@@ -736,7 +736,7 @@ $ ng test --watch=false --reporters=verbose --include src/app/carrito.spec.ts
 
 **Si no ves eso:** la terminal dice que no encuentra `computed` o `signal` → se importan de `@angular/core`, en la primera línea del archivo. La terminal dice que `total` no existe → tu `carrito.ts` no es el del tema 3: le falta la línea del `computed`.
 
-### Tema 7: Pruebas de HTTP: provideHttpClientTesting y HttpTestingController · Intermedio · 20 min
+### Tema 7: Pruebas de HTTP: provideHttpClientTesting y HttpTestingController · Aplicación · 20 min
 
 #### Explicación
 
@@ -876,7 +876,7 @@ La primera prueba pasa. La segunda falla en `verify()`: quedó un `GET /api/prod
 
 **Si no ves eso:** falla con `Expected one matching request` → la dirección de `expectOne` debe ser idéntica a la del servicio, `'/api/productos'`. La terminal dice que no encuentra `provideHttpClientTesting` → se importa de `@angular/common/http/testing`, no de `@angular/common/http`.
 
-### Tema 8: Pruebas de HTTP con httpResource · Intermedio · 15 min
+### Tema 8: Pruebas de HTTP con httpResource · Aplicación · 15 min
 
 #### Explicación
 
@@ -1003,7 +1003,7 @@ Error: Expected one matching request for criteria "Match URL: /api/productos", f
 
 **Si no ves eso:** en el paso 1 falla en el `toEqual` → falta el `await` antes de `TestBed.inject(ApplicationRef).whenStable()`. La terminal dice que no encuentra `ApplicationRef` → se importa de `@angular/core`.
 
-### Tema 9: El error más común: revisar antes de whenStable · Básico · 10 min
+### Tema 9: El error más común: revisar antes de whenStable · Aplicación · 10 min
 
 #### Explicación
 

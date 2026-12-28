@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Clases pequeñas y cohesivas · Intermedio · 15 min
+### Tema 1: Clases pequeñas y cohesivas · Aplicación · 15 min
 
 #### Explicación
 
@@ -137,7 +137,7 @@ Misma salida. Ahora cada método de cada clase usa todos los campos de su clase.
 **Si no ves eso:** si sale `cannot find symbol` con `describirConductor`, el `main` del paso 2 todavía llama al método viejo → debe ser `pedido.conductor.describir()`. Si sale `NullPointerException`, el `Pedido` se creó sin pasarle el `Conductor`.
 
 
-### Tema 2: Records y objetos de valor inmutables · Intermedio · 20 min
+### Tema 2: Records y objetos de valor inmutables · Aplicación · 20 min
 
 #### Explicación
 
@@ -274,7 +274,7 @@ El primero se crea y se imprime con el `toString` que Java le hace al record. El
 **Si no ves eso:** si en el paso 2 sale `cannot find symbol: variable pesos`, escribiste `base.pesos` sin paréntesis → en un record se lee `base.pesos()`. Si en el paso 3 no sale la excepción, el `if` del constructor compacto compara al revés (debe ser `pesos < 0`).
 
 
-### Tema 3: Principio de responsabilidad única (SRP) · Intermedio · 20 min
+### Tema 3: Principio de responsabilidad única (SRP) · Aplicación · 20 min
 
 #### Explicación
 
@@ -393,7 +393,7 @@ Misma salida. Si comercial sube el kilo, solo se toca `CalculadoraDeTarifa`; la 
 
 **Si no ves eso:** si la guía sale con `$0` o sin tarifa, en el `main` no se calculó la tarifa antes de pasarla a `ImpresoraDeGuias` → copia el `main` del ejemplo 2. Si sale `envio.codigo` como error, en el record se lee `envio.codigo()` con paréntesis.
 
-### Tema 4: Principio abierto/cerrado (OCP) · Intermedio · 20 min
+### Tema 4: Principio abierto/cerrado (OCP) · Aplicación · 20 min
 
 #### Explicación
 
@@ -548,7 +548,7 @@ Las dos primeras líneas no cambiaron; la nueva modalidad da 8600 + 9000 = 17600
 **Si no ves eso:** si en el paso 3 el compilador dice que `MismoDia` no es abstracta y no sobrescribe un método, el nombre del método no coincide con el de la interfaz → cópialo igual que en `Express`. Si sale `17600` pero cambió otra línea, editaste `calcularTarifa` y no hacía falta.
 
 
-### Tema 5: Principio de sustitución de Liskov (LSP) · Avanzado · 20 min
+### Tema 5: Principio de sustitución de Liskov (LSP) · Integración · 20 min
 
 #### Explicación
 
@@ -679,7 +679,7 @@ Cualquier `Vehiculo` funciona en `despachar` y el programa termina sin excepcion
 **Si no ves eso:** si en el paso 2 el compilador dice que `Bicicleta` no implementa un método, al record le falta `capacidadEnKilos()` o `nombre()` → copia los dos métodos. Si la bicicleta acepta los 40 kg, el `if` de `despachar` compara al revés: debe rechazar cuando `kilos` es mayor que la capacidad.
 
 
-### Tema 6: Principio de segregación de interfaces (ISP) · Intermedio · 15 min
+### Tema 6: Principio de segregación de interfaces (ISP) · Integración · 15 min
 
 #### Explicación
 
@@ -817,7 +817,7 @@ Ya no hay métodos falsos: solo se tanquea lo que sí es motorizado.
 
 **Si no ves eso:** si el compilador dice que `Bicicleta` debe implementar `tanquear()`, sigue escrito `implements Transporte, Motorizado` en la bicicleta → déjale solo `Transporte`. Si dice que no encuentra `tanquear` en un `Transporte`, en el `main` se llama `tanquear` sobre una variable de tipo `Transporte`: declárala como `Moto` o `Motorizado`.
 
-### Tema 7: Principio de inversión de dependencias (DIP) · Avanzado · 20 min
+### Tema 7: Principio de inversión de dependencias (DIP) · Integración · 20 min
 
 #### Explicación
 
@@ -981,7 +981,7 @@ No salió ningún «SMS:»; el mensaje quedó guardado para revisarlo. Así se p
 **Si no ves eso:** si en el paso 3 aparece `SMS:`, en el `main` le pasaste al servicio un `NotificadorSms` en vez del falso → crea el servicio con `falso`. Si la lista sale vacía (`[]`), el `main` no llamó a `entregar` antes de imprimir.
 
 
-### Tema 8: Composición sobre herencia · Intermedio · 20 min
+### Tema 8: Composición sobre herencia · Integración · 20 min
 
 #### Explicación
 

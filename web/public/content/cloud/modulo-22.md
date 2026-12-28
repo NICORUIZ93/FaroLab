@@ -48,7 +48,7 @@ Las variables `export` viven solo en esa terminal. Si abres otra, repítelas.
 
 ## Aprende construyendo
 
-### Tema 1: CloudFront: una sola puerta para el sitio y la API · Avanzado · 40 min
+### Tema 1: CloudFront: una sola puerta para el sitio y la API · Integración · 40 min
 
 #### Explicación
 
@@ -135,7 +135,7 @@ En AWS abres `https://` seguido del dominio. Floci atiende todo en `localhost:45
 
 **Si no ves eso:** si aparece `[000]`, el contenedor no está arriba; revisa con `docker ps`.
 
-### Tema 2: Rutas de una aplicación de una sola página · Avanzado · 30 min
+### Tema 2: Rutas de una aplicación de una sola página · Integración · 30 min
 
 #### Explicación
 

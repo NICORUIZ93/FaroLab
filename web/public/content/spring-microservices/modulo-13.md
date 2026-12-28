@@ -13,7 +13,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -60,7 +60,7 @@ Son ocho archivos, pero `config-server` ya no lo usa ningún servicio, así que 
 
 **Si no ves eso:** si `ls` no encuentra archivos, no estás en la carpeta raíz `reparto-ms` o la compilación falló: lee el primer error. Si `./gradlew` dice `Permission denied`, ejecuta `chmod +x gradlew`.
 
-### Tema 2: Una imagen por servicio: el Dockerfile por capas · Básico · 20 min
+### Tema 2: Una imagen por servicio: el Dockerfile por capas · Fundamentos · 20 min
 
 #### Explicación
 
@@ -166,7 +166,7 @@ Los tamaños no se suman: la base `eclipse-temurin:25-jre-alpine` se guarda una 
 
 **Si no ves eso:** si falla el `COPY build/libs/*-SNAPSHOT.jar`, falta el `.jar`: ejecuta `./gradlew bootJar`. Si `docker build` no logra conectarse, Docker está apagado.
 
-### Tema 3: Docker Compose con todo el sistema · Intermedio · 30 min
+### Tema 3: Docker Compose con todo el sistema · Aplicación · 30 min
 
 #### Explicación
 
@@ -362,7 +362,7 @@ El pedido cruzó el gateway, se cobró en la pasarela y los avisos llegaron por 
 
 **Si no ves eso:** si dice que un puerto está ocupado, quedó un servicio abierto en otra terminal. Si `token` muestra un error de Python o ves `000`, el sistema aún está arrancando: espera. Si el gateway responde `503`, el servicio todavía no aparece en Eureka. Si un contenedor dice `Exited`, mira `docker compose logs <servicio>`.
 
-### Tema 4: Variables de entorno por servicio · Intermedio · 25 min
+### Tema 4: Variables de entorno por servicio · Aplicación · 25 min
 
 #### Explicación
 
@@ -450,7 +450,7 @@ Buscó la base dentro de su propio contenedor y se cerró. Devuelve la línea.
 
 **Si no ves eso:** si `exec` dice que el servicio no está corriendo, mira sus logs. Si una variable no aparece, quedó mal sangrada: va debajo de `environment:`, con dos espacios más.
 
-### Tema 5: Healthchecks y depends_on · Intermedio · 25 min
+### Tema 5: Healthchecks y depends_on · Aplicación · 25 min
 
 #### Explicación
 
@@ -784,7 +784,7 @@ $ pide localhost:8080/api/pedidos
 
 **Si no ves eso:** si `--wait` falla, el mensaje nombra el contenedor: mira sus logs. Si uno queda `unhealthy`, revisa que el puerto de su `healthcheck` sea el del servicio. Si tu computador es lento, sube `retries`.
 
-### Tema 6: El error más común: el servicio arranca antes que su base de datos · Intermedio · 15 min
+### Tema 6: El error más común: el servicio arranca antes que su base de datos · Aplicación · 15 min
 
 #### Explicación
 

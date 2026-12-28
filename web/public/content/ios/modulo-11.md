@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Versiones, número de compilación y entornos · Intermedio · 45 min
+### Tema 1: Versiones, número de compilación y entornos · Aplicación · 45 min
 
 #### Explicación
 
@@ -234,7 +234,7 @@ versión 1.0-beta: formato inválido (la tienda pide enteros separados por punto
 
 **Si no ves eso:** si `xcodebuild` dice que no encuentra el esquema, comprueba el nombre con `xcodebuild -list`. Si `plutil` no encuentra el archivo, el compilado quedó en otra carpeta: busca `RutaTienda.app` dentro de `build`.
 
-### Tema 2: Ícono y pantalla de inicio · Básico · 30 min
+### Tema 2: Ícono y pantalla de inicio · Aplicación · 30 min
 
 #### Explicación
 
@@ -393,7 +393,7 @@ La imagen se ve igual de azul, pero lleva canal alfa: es el tipo de detalle que 
 
 **Si no ves eso:** si no aparece `Assets.car`, revisa que el catálogo esté dentro de la carpeta `App` y que `ASSETCATALOG_COMPILER_APPICON_NAME` valga `AppIcon`. Si `sips` no está, estás fuera de macOS.
 
-### Tema 3: Firma, perfiles y archivo · Intermedio · 45 min
+### Tema 3: Firma, perfiles y archivo · Aplicación · 45 min
 
 #### Explicación
 
@@ -508,7 +508,7 @@ La exportación para la tienda se detiene con `No Team Found in Archive`: el arc
 
 **Si no ves eso:** si el archivo falla por falta de equipo de desarrollo, mantén `CODE_SIGNING_ALLOWED=NO`. Si `find-identity` imprime una cifra distinta, es la de tu llavero: es normal.
 
-### Tema 4: Manifiesto de privacidad, TestFlight y revisión · Intermedio · 45 min
+### Tema 4: Manifiesto de privacidad, TestFlight y revisión · Aplicación · 45 min
 
 #### Explicación
 

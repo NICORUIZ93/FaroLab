@@ -14,7 +14,7 @@ Este curso usa **Java**. Escribes el código en VS Code o **IntelliJ IDEA**, en 
 
 ## Aprende construyendo
 
-### Tema 1: Código limpio (clean code) · Básico · 15 min
+### Tema 1: Código limpio (clean code) · Fundamentos · 15 min
 
 #### Explicación
 
@@ -105,7 +105,7 @@ La salida es idéntica a la del ejemplo 1: limpiar no cambió lo que hace el pro
 
 **Si no ves eso:** la terminal no está parada en la carpeta `reparto` → entra con `cd` hasta la carpeta donde guardaste `Reparto.java` y repite. Si salen los números del intento anterior, el archivo no quedó guardado → guarda con Ctrl+S antes de ejecutar.
 
-### Tema 2: El costo de leer frente a escribir · Básico · 10 min
+### Tema 2: El costo de leer frente a escribir · Fundamentos · 10 min
 
 #### Explicación
 
@@ -192,7 +192,7 @@ Sale 11400 = 7400 + 4000. Con `esExpress` ya no hay número que adivinar: `true`
 **Si no ves eso:** si en el paso 2 sigue saliendo `7400`, el archivo todavía tiene el código del ejemplo 1 → pega el ejemplo 2 completo y guarda. Si sale `7400` en los dos pasos, en el ejemplo 2 quedó `false` en vez de `true` → la llamada debe ser `calcularTarifa(2, true)`.
 
 
-### Tema 3: Deuda técnica · Básico · 15 min
+### Tema 3: Deuda técnica · Fundamentos · 15 min
 
 #### Explicación
 
@@ -293,7 +293,7 @@ La diferencia es 0. El próximo cambio de tarifa se hace en una sola línea (`TA
 **Si no ves eso:** si en el paso 2 la diferencia sigue en 500, quedó una fórmula copiada dentro de `tarifaDevolucion` → ese método debe tener solo `return tarifaPorPeso(kilos);`. Si las tildes de «Envío» y «Devolución» salen como símbolos raros, es la codificación de la consola de Windows → los números siguen siendo válidos para comparar.
 
 
-### Tema 4: La regla del boy scout · Básico · 10 min
+### Tema 4: La regla del boy scout · Fundamentos · 10 min
 
 #### Explicación
 
@@ -406,7 +406,7 @@ El envío de 3 kilos sigue en 12600. El de 35 kilos paga 5000 + 42000 + 8000 = 5
 **Si no ves eso:** si en el paso 3 la segunda línea es `47000`, falta la línea del `if (kilos > PESO_MAXIMO_SIN_RECARGO)` → cópiala de nuevo. Si el paso 2 da otro número, cambiaste algo más que los nombres → vuelve a copiar el ejemplo 2 tal cual.
 
 
-### Tema 5: Preparar el entorno: JDK 25 y el editor · Básico · 20 min
+### Tema 5: Preparar el entorno: JDK 25 y el editor · Fundamentos · 20 min
 
 #### Explicación
 
@@ -474,7 +474,7 @@ Reparto listo para despachar
 
 **Si no ves eso:** si la terminal dice que no reconoce `java`, la abriste antes de instalar → ciérrala y abre una nueva; en Windows, si sigue igual, reinstala marcando la opción que agrega Java al PATH. Si la versión dice 17 o 21, hay un JDK viejo primero en el PATH → desinstálalo o pon el 25 antes.
 
-### Tema 6: El error más común: ejecutar el archivo equivocado · Básico · 10 min
+### Tema 6: El error más común: ejecutar el archivo equivocado · Fundamentos · 10 min
 
 #### Explicación
 

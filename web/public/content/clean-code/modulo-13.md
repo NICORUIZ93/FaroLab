@@ -12,7 +12,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 5 min
+### Tema 1: Dónde estamos · Fundamentos · 5 min
 
 #### Explicación
 
@@ -95,7 +95,7 @@ La aplicación crea sus beans (`PedidoService`, los adaptadores), dice `Started`
 
 **Si no ves eso:** si sale `APPLICATION FAILED TO START` con `required a bean of type ... PedidoRepository`, quedó sin hacer el arreglo del tema 6 del capítulo 12 → devuelve el `@Bean` `pedidoRepository()` a `PedidoConfig`. Si aparecen líneas de `Pedido ... tarifa`, no borraste `PedidosDeEjemplo.java`.
 
-### Tema 2: Spring Web: el servidor que escucha HTTP · Básico · 10 min
+### Tema 2: Spring Web: el servidor que escucha HTTP · Fundamentos · 10 min
 
 #### Explicación
 
@@ -188,7 +188,7 @@ Date: Wed, 09 Dec 2026 03:24:46 GMT
 
 **Si no ves eso:** si la aplicación sigue apagándose sola, Gradle no recargó las dependencias porque el archivo no se guardó → guarda `build.gradle` y vuelve a ejecutar. Si dice `Port 8080 was already in use`, quedó otra aplicación encendida → ciérrala con Ctrl+C en su terminal.
 
-### Tema 3: @RestController y @PostMapping · Básico · 15 min
+### Tema 3: @RestController y @PostMapping · Fundamentos · 15 min
 
 #### Explicación
 
@@ -312,7 +312,7 @@ La primera línea ahora dice `201`. El cuerpo sigue mostrando el dominio por den
 
 **Si no ves eso:** si sigues recibiendo `404`, no reiniciaste `bootRun` después de guardar → Ctrl+C y vuelve a arrancar. Si el `curl` responde `415`, falta `-H 'Content-Type: application/json'`. En Windows, si el JSON da error de comillas, ejecuta el `curl` desde Git Bash.
 
-### Tema 4: DTOs de request y response y su mapeo · Básico · 20 min
+### Tema 4: DTOs de request y response y su mapeo · Fundamentos · 20 min
 
 #### Explicación
 
@@ -569,7 +569,7 @@ El primer `curl` crea el pedido; el segundo usa su id (el tuyo será otro). `Ped
 
 **Si no ves eso:** si el GET responde `404` o `500`, usaste un id de antes de reiniciar → el repositorio está en memoria y se vacía en cada arranque; crea el pedido otra vez y usa ese id. Si `PedidoService` no compila, le falta `implements ConsultarPedidoUseCase` o su método `consultar`.
 
-### Tema 5: Errores del dominio a HTTP con ProblemDetail · Intermedio · 20 min
+### Tema 5: Errores del dominio a HTTP con ProblemDetail · Aplicación · 20 min
 
 #### Explicación
 
@@ -717,7 +717,7 @@ Cada excepción del dominio tiene su código HTTP en un solo lugar del adaptador
 
 **Si no ves eso:** si después de agregar `ErroresWeb` sigue el `500`, a la clase le falta `@RestControllerAdvice` o quedó fuera del paquete `co.reparto.pedidos` → revisa la anotación y la ruta. Si el `Content-Type` no dice `application/problem+json`, el método no devuelve un `ProblemDetail`.
 
-### Tema 6: El error más común: el JSON no coincide con el request · Básico · 10 min
+### Tema 6: El error más común: el JSON no coincide con el request · Aplicación · 10 min
 
 #### Explicación
 

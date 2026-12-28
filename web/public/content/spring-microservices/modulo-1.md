@@ -10,7 +10,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Dónde estamos · Básico · 10 min
+### Tema 1: Dónde estamos · Fundamentos · 10 min
 
 #### Explicación
 
@@ -57,7 +57,7 @@ La lista vacía es el problema que resuelve este capítulo.
 
 **Si no ves eso:** si `curl` dice `Connection refused`, el servicio todavía está arrancando o se detuvo: espera la línea `Started PedidosServiceApplication`. Si después de reiniciar ves el pedido, no reiniciaste ese servicio (revisa la terminal correcta).
 
-### Tema 2: El patrón Database per Service · Básico · 15 min
+### Tema 2: El patrón Database per Service · Fundamentos · 15 min
 
 #### Explicación
 
@@ -162,7 +162,7 @@ Las dos puertas están cerradas: en el contenedor de pedidos no existe la base `
 
 **Si no ves eso:** si sale `Cannot connect to the Docker daemon`, Docker no está encendido: ábrelo y repite. Si sale `port is already allocated`, otro PostgreSQL usa el 5433 o el 5434: detenlo o cambia el número de la izquierda en `compose.yaml`.
 
-### Tema 3: PostgreSQL por servicio con Docker Compose · Intermedio · 20 min
+### Tema 3: PostgreSQL por servicio con Docker Compose · Aplicación · 20 min
 
 #### Explicación
 
@@ -297,7 +297,7 @@ $ curl -s localhost:8082/actuator/health/db
 
 **Si no ves eso:** si el arranque dice `Connection to localhost:5433 refused`, los contenedores no están arriba: corre `docker compose up -d`. Si dice `FATAL: password authentication failed for user "pedidos"`, el usuario o la clave del `application.yml` no son los del `compose.yaml`.
 
-### Tema 4: Flyway en cada servicio · Intermedio · 25 min
+### Tema 4: Flyway en cada servicio · Aplicación · 25 min
 
 #### Explicación
 
@@ -754,7 +754,7 @@ El pedido sigue ahí: ya no vive en memoria.
 
 **Si no ves eso:** si el arranque dice `Schema validation: missing table [pedidos]`, Flyway no corrió: falta `spring-boot-starter-flyway` o el archivo no está en `src/main/resources/db/migration`. Si dice `Unsupported Database: PostgreSQL 17.12`, falta `flyway-database-postgresql`.
 
-### Tema 5: Referencias entre servicios por id · Intermedio · 20 min
+### Tema 5: Referencias entre servicios por id · Aplicación · 20 min
 
 #### Explicación
 
@@ -1060,7 +1060,7 @@ La tabla `conductores` está en otra base: no hay forma de enlazarlas. Borra ese
 
 **Si no ves eso:** si el `PUT` responde `404` con `"path":"/pedidos/1/conductor/1"`, no existe el pedido 1 en tu base: créalo primero. Si el arranque falla con `relation "conductores" does not exist`, quedó el archivo `V3__fk_conductor.sql`: bórralo.
 
-### Tema 6: El error más común: un servicio lee la tabla de otro · Básico · 15 min
+### Tema 6: El error más común: un servicio lee la tabla de otro · Aplicación · 15 min
 
 #### Explicación
 

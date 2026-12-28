@@ -42,7 +42,9 @@ En el módulo 6 colocaste los polos midiendo todos los estados. Aquí los coloca
 
 ### Tema 1: La ecuación diofántica · Experto · 45 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 Para una planta \(G(s) = B(s)/A(s)\) y un controlador \(C(s)=B_c(s)/A_c(s)\) en realimentación, el denominador de lazo cerrado es \(A(s)A_c(s) + B(s)B_c(s)\). Para colocar **todos** los polos donde se quiera, se iguala a un polinomio deseado \(A_{\text{des}}(s)\):
 
@@ -54,6 +56,8 @@ Esta **ecuación diofántica** (o de Bézout) tiene solución siempre que \(A(s)
 
 #### Ejemplos
 
+**Ejemplos**
+
 ```pasos
 titulo: Diseñar un controlador PI para \(G(s) = 1/(s+2)\) con polos deseados en \(-2 \pm 2j\)
 paso: **Planta.** \(A(s) = s+2\), \(B(s) = 1\).
@@ -64,13 +68,22 @@ paso: **Igualar coeficientes.** \(2 + k_p = 4 \Rightarrow k_p = 2\); \(k_i = 8\)
 paso: **Controlador.** \(C(s) = \dfrac{2s + 8}{s}\). ✓
 ```
 
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La ecuación diofántica»:** revisa signos, unidades y cada paso algebraico.
+
 ### Tema 2: Coprimalidad y estabilidad interna · Experto · 40 min
 
-#### Marco teórico
+#### Explicación
+
+**Marco teórico**
 
 La solución existe solo si el numerador \(B(s)\) y el denominador \(A(s)\) de la planta no comparten factores. Y hay una trampa: **nunca** cancelar un polo inestable de la planta con un cero del controlador. Aunque la transferencia entrada-salida \(Y/R\) parezca estable, el modo inestable queda **oculto** y diverge ante cualquier perturbación o ruido (inestabilidad interna).
 
-#### Práctica guiada
+**Práctica guiada**
 
 ¿Qué pasa si intentas cancelar un polo inestable de la planta con un cero del controlador?
 
@@ -79,9 +92,20 @@ La solución existe solo si el numerador \(B(s)\) y el denominador \(A(s)\) de l
 
 El modo inestable desaparece de \(Y/R\) pero sigue vivo en las transferencias internas (desde perturbaciones o ruido hacia \(U\)): el sistema es **internamente inestable** y diverge ante cualquier perturbación.
 
+#### Ejemplos
+
 </details>
 
-### Tema 3: Control difuso · Avanzado · 45 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Coprimalidad y estabilidad interna»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: Control difuso · Experto · 45 min
+
+#### Explicación
 
 **Para qué sirve:** convertir la experiencia de un operario («si está muy caliente, baja bastante») en un controlador, sin modelo matemático.
 
@@ -90,6 +114,8 @@ El modo inestable desaparece de \(Y/R\) pero sigue vivo en las transferencias in
 1. **Difuminar:** cuánto pertenece la medida a cada etiqueta, de 0 a 1.
 2. **Reglas:** «si el error es pequeño, potencia baja».
 3. **Concretar:** promediar las salidas según esos pesos.
+
+#### Ejemplos
 
 **Ejemplo resuelto** (tipo Sugeno). El error es 3 °C. «Pequeño» baja de 1 en 0 °C a 0 en 10 °C, y «grande» sube de 0 a 1.
 
@@ -101,7 +127,9 @@ El modo inestable desaparece de \(Y/R\) pero sigue vivo en las transferencias in
 
 > **Error común:** crear demasiadas reglas que nadie puede revisar.
 
-**Comprueba.** Con un error de 5 °C, ¿qué salida da?
+#### Comprueba que funciona
+
+Con un error de 5 °C, ¿qué salida da?
 
 <details>
 <summary>Ver solución</summary>
@@ -192,7 +220,7 @@ con prefiltro: valor final = 0.999   sobrepico = 2.7 %
 
 ### Ejercicios propuestos (con solución paso a paso)
 
-#### Ejercicio 1 (Nivel 3 · Integración)
+**Ejercicio 1 (Nivel 3 · Integración)**
 Diseña un PI para \(G(s)=1/(s+1)\) con polos deseados en \(-3\pm j\).
 
 <details>
@@ -214,4 +242,6 @@ unidad:
 tolerancia: 0
 pista: El lazo cerrado es A(s)Ac(s) + B(s)Bc(s): suma el grado de la planta y el grado del controlador.
 solucion: Grado 2 + grado 1 = grado 3 (tres polos y tres coeficientes libres que fijan el controlador).
+paso: Grado 2 + grado 1 = grado 3 (tres polos y tres coeficientes libres que fijan el controlador).
+paso: Resultado comprobado: 3.
 ```

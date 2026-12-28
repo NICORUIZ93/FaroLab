@@ -12,7 +12,7 @@ Cada ejemplo trae el código completo de los archivos que necesita: cópialo en 
 
 ## Aprende construyendo
 
-### Tema 1: provideRouter y Routes · Básico · 15 min
+### Tema 1: provideRouter y Routes · Fundamentos · 15 min
 
 #### Explicación
 
@@ -145,7 +145,7 @@ En `localhost:4200/productos` la pestaña dice «Productos | La Espiga». Si una
 
 **Si no ves eso:** la página sale en blanco y la consola (F12) muestra un error de configuración de ruta → en `app.routes.ts` el path quedó con barra (`'/productos'`): se escribe sin barra, `'productos'`. Sale en blanco sin error → `app.html` no tiene `<router-outlet />`.
 
-### Tema 2: RouterOutlet · Básico · 10 min
+### Tema 2: RouterOutlet · Fundamentos · 10 min
 
 #### Explicación
 
@@ -218,7 +218,7 @@ Lo de arriba y lo de abajo del hueco se queda en todas las páginas; solo cambia
 
 **Si no ves eso:** la terminal dice que `router-outlet` no es un elemento conocido → falta `RouterOutlet` en los `imports` de `app.ts`. Lo de la página sale encima del encabezado → el `<router-outlet />` quedó antes del `<header>`.
 
-### Tema 3: routerLink y routerLinkActive · Básico · 15 min
+### Tema 3: routerLink y routerLinkActive · Fundamentos · 15 min
 
 #### Explicación
 
@@ -338,7 +338,7 @@ Ahora en `localhost:4200/productos` solo Productos está en negrita. Este menú 
 
 **Si no ves eso:** el enlace se dibuja pero no hace nada al tocarlo → falta `RouterLink` en los `imports` de `app.ts`. Ningún enlace queda en negrita → falta `RouterLinkActive` en los `imports` o la regla `.activo` no está en `app.css`.
 
-### Tema 4: Parámetros de ruta: :id con withComponentInputBinding · Intermedio · 20 min
+### Tema 4: Parámetros de ruta: :id con withComponentInputBinding · Aplicación · 20 min
 
 #### Explicación
 
@@ -494,7 +494,7 @@ Así se ve en `localhost:4200/productos/2`. Sin `Number`, `===` compara el texto
 
 **Si no ves eso:** sale «Producto » sin número → falta `withComponentInputBinding()` en `app.config.ts`, o el input no se llama `id` como en `productos/:id`. En el ejemplo 3 la página queda vacía → falta `Number()` al comparar: el id llega como texto.
 
-### Tema 5: Parámetros de query (?q=pan) · Intermedio · 15 min
+### Tema 5: Parámetros de query (?q=pan) · Aplicación · 15 min
 
 #### Explicación
 
@@ -590,7 +590,7 @@ Así se ve en `localhost:4200/productos?q=pan`. Escribe en la barra `localhost:4
 
 **Si no ves eso:** dice «Buscas: todo» aunque la dirección tiene `?q=pan` → falta `withComponentInputBinding()` en `app.config.ts` o el input no se llama `q`. La lista sale vacía con `?q=pan` → falta `toLowerCase()` en uno de los dos lados de la comparación.
 
-### Tema 6: Navegar desde código: Router.navigate y navigateByUrl · Intermedio · 15 min
+### Tema 6: Navegar desde código: Router.navigate y navigateByUrl · Aplicación · 15 min
 
 #### Explicación
 
@@ -698,7 +698,7 @@ Así se ve después de entrar a `localhost:4200/productos/1` y tocar «Ver panes
 
 **Si no ves eso:** la dirección pasa a un número equivocado → falta `Number()` alrededor de `this.id()`: sin él, `'1' + 1` pega los textos en vez de sumar. «Ver panes» muestra toda la lista → `productos.ts` no es el del ejemplo 2 del tema 5, que filtra con `q`.
 
-### Tema 7: Rutas hijas (children) · Intermedio · 20 min
+### Tema 7: Rutas hijas (children) · Aplicación · 20 min
 
 #### Explicación
 
@@ -844,7 +844,7 @@ Así se ve al abrir `localhost:4200/cuenta`: la barra cambia sola a `/cuenta/ped
 
 **Si no ves eso:** «Mi cuenta» sale pero la hija no → `cuenta.ts` no tiene su propio `<router-outlet />` o le falta `RouterOutlet` en `imports`. «Mis datos» lleva a una dirección rara → el `routerLink` empieza con `/`: para que sea relativo se escribe `routerLink="datos"`.
 
-### Tema 8: Redirecciones: redirectTo y pathMatch: 'full' · Básico · 15 min
+### Tema 8: Redirecciones: redirectTo y pathMatch: 'full' · Aplicación · 15 min
 
 #### Explicación
 
@@ -944,7 +944,7 @@ Abre `localhost:4200/`: la barra cambia sola a `/inicio`. Con `'full'`, la redir
 
 **Si no ves eso:** en el paso 1 se ve «Esa página no existe» o nada → la ruta `tienda` debe decir `redirectTo: 'productos'`, con el mismo nombre que la ruta de productos. En el paso 3 sigue en blanco → no guardaste `app.routes.ts` o escribiste `pathmatch` con minúscula.
 
-### Tema 9: El error más común: una ruta que no existe ('**' y NG04002) · Básico · 10 min
+### Tema 9: El error más común: una ruta que no existe ('**' y NG04002) · Aplicación · 10 min
 
 #### Explicación
 

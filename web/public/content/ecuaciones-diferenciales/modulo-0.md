@@ -4,7 +4,7 @@ Una ecuación diferencial es una ecuación en la que la incógnita no es un núm
 
 > 📖 **Lee en tu libro** (los enlaces abren el PDF en esa página, en tu red de casa): Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), secciones 1.1 «Definiciones y terminología» ([PDF 18–25](libro:zill-edo#18)) y 1.2 «Problemas con valores iniciales» ([PDF 29–32](libro:zill-edo#29)).
 
-> 🎥 **Míralo en video:** [introducción a las ecuaciones diferenciales](https://www.youtube.com/watch?v=4I4pGVSMZ3w&t=0s).
+**Para ir más allá:** [introducción a las ecuaciones diferenciales](https://www.youtube.com/watch?v=4I4pGVSMZ3w&t=0s).
 
 **Necesitas:** derivar potencias, exponenciales, seno y coseno ([Cálculo](/curso/calculo/0)).
 
@@ -23,9 +23,13 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los 
 
 ## Aprende construyendo
 
-### Tema 1: Para arrancar · Básico · 5 min
+### Tema 1: Para arrancar · Fundamentos · 5 min
+
+#### Explicación
 
 Empieza por algo que ya sabes hacer: derivar.
+
+#### Ejemplos
 
 ```practica
 id: edo0-gancho
@@ -35,9 +39,20 @@ pregunta: Si \(y = x^2\), ¿cuánto vale \(y'\)?
 expresion: 2x
 pista: Baja el exponente y réstale uno.
 solucion: \(y' = 2x\). Ya está: la igualdad \(y' = 2x\) es una ecuación diferencial, y \(y = x^2\) es una de sus soluciones.
+paso: \(y' = 2x\). Ya está: la igualdad \(y' = 2x\) es una ecuación diferencial, y \(y = x^2\) es una de sus soluciones.
+paso: Resultado comprobado: 2x.
 ```
 
-### Tema 2: La idea en pocas palabras · Básico · 10 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Para arrancar»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 2: La idea en pocas palabras · Fundamentos · 10 min
+
+#### Explicación
 
 **Qué es.** Una ecuación con una función desconocida \(y(x)\) y sus derivadas, por ejemplo \(y' = 2y\).
 
@@ -49,9 +64,20 @@ solucion: \(y' = 2x\). Ya está: la igualdad \(y' = 2x\) es una ecuación difere
 
 **Constantes y condición inicial:** una ecuación tiene una familia de soluciones, como \(y = Ce^{2x}\). Un dato como \(y(0) = 3\) fija la constante.
 
+#### Ejemplos
+
 ![Familia de soluciones de y′ = −y y la que pasa por (0, 4)](/content/figures/ecuaciones-diferenciales/familia-soluciones.svg)
 
-### Tema 3: La escalera resuelta · Básico · 25 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La idea en pocas palabras»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 3: La escalera resuelta · Fundamentos · 25 min
+
+#### Explicación
 
 Lee cada escalón y tapa la respuesta antes de mirarla. Cada uno añade una sola cosa nueva.
 
@@ -87,11 +113,24 @@ La derivada más alta es \(y''\). **Orden 2.**
 
 \(y(0) = C_1 + C_2 = 1\) y \(y'(0) = C_1 - C_2 = 3\). Sumando: \(C_1 = 2\), y \(C_2 = -1\). **\(y = 2e^{x} - e^{-x}\).** Orden 2 → dos constantes → hacen falta dos condiciones.
 
+#### Ejemplos
+
 > **Error común:** comprobar la solución en un solo punto. Que coincida en \(x = 0\) no basta: tiene que coincidir para todo \(x\) del intervalo.
 
-### Tema 4: Tu escalera · Básico · 35 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «La escalera resuelta»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 4: Tu escalera · Fundamentos · 35 min
+
+#### Explicación
 
 Ahora tú. Empiezan fáciles y suben de a un escalón. Puedes escribir las funciones así: `x^3`, `e^(2x)`, `3sen(x)`, `ln(x)`.
+
+#### Ejemplos
 
 ```practica
 id: edo0-e1
@@ -103,6 +142,8 @@ opciones:
 - No
 pista: Deriva \(x^4\) y compara.
 solucion: \(y' = 4x^3\): coincide, así que sí.
+paso: \(y' = 4x^3\): coincide, así que sí.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -114,6 +155,8 @@ respuesta: 3
 tolerancia: 0
 pista: Busca la derivada con más primas.
 solucion: Aparece \(y'''\): orden 3.
+paso: Aparece \(y'''\): orden 3.
+paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -128,6 +171,8 @@ opciones:
 - \(y = e^{x/3}\)
 pista: Deriva cada una y mira si te da el triple de la función.
 solucion: \(y = e^{3x}\) da \(y' = 3e^{3x} = 3y\). Las demás no: por ejemplo \(3e^x\) da \(y' = 3e^x = y\), no \(3y\).
+paso: \(y = e^{3x}\) da \(y' = 3e^{3x} = 3y\). Las demás no: por ejemplo \(3e^x\) da \(y' = 3e^x = y\), no \(3y\).
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -140,6 +185,8 @@ opciones:
 - [x] No
 pista: Mira la potencia a la que aparece \(y\).
 solucion: No: aparece \(y^2\). En una lineal, \(y\) y sus derivadas van solo a la primera potencia.
+paso: No: aparece \(y^2\). En una lineal, \(y\) y sus derivadas van solo a la primera potencia.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -151,6 +198,8 @@ respuesta: -4
 tolerancia: 0
 pista: Sustituye: \(re^{rx} + 4e^{rx} = 0\).
 solucion: \(e^{rx}(r + 4) = 0\), y como \(e^{rx} \neq 0\), \(r = -4\).
+paso: \(e^{rx}(r + 4) = 0\), y como \(e^{rx} \neq 0\), \(r = -4\).
+paso: Resultado comprobado: -4.
 ```
 
 ```practica
@@ -161,6 +210,8 @@ pregunta: La familia \(y = Ce^{3x}\) resuelve \(y' = 3y\). Escribe la solución 
 expresion: 5e^(3x)
 pista: Evalúa la familia en \(x = 0\): queda \(C\).
 solucion: \(y(0) = C = 5\), así que \(y = 5e^{3x}\).
+paso: \(y(0) = C = 5\), así que \(y = 5e^{3x}\).
+paso: Resultado comprobado: 5e^(3x).
 ```
 
 ```practica
@@ -172,6 +223,8 @@ respuesta: 3
 tolerancia: 0
 pista: Sustituye y llegas a \(r^2 - r - 6 = 0\). Factoriza.
 solucion: \(r^2 - r - 6 = (r - 3)(r + 2) = 0\): \(r = 3\) o \(r = -2\).
+paso: \(r^2 - r - 6 = (r - 3)(r + 2) = 0\): \(r = 3\) o \(r = -2\).
+paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -182,6 +235,8 @@ pregunta: \(y = C_1e^{x} + C_2e^{-x}\) resuelve \(y'' - y = 0\). Escribe la solu
 expresion: e^x - e^(-x)
 pista: Plantea \(C_1 + C_2 = 0\) y \(C_1 - C_2 = 2\).
 solucion: \(C_1 = 1\), \(C_2 = -1\): \(y = e^{x} - e^{-x}\) (que también se escribe \(2\sinh x\)).
+paso: \(C_1 = 1\), \(C_2 = -1\): \(y = e^{x} - e^{-x}\) (que también se escribe \(2\sinh x\)).
+paso: Resultado comprobado: e^x - e^(-x).
 ```
 
 ```practica
@@ -193,11 +248,24 @@ expresion: 1/(2 - x)
 intervalo: -1..1.5
 pista: \(y(0) = 1/C\). ¿Qué \(C\) da \(\tfrac12\)?
 solucion: \(1/C = 1/2\), así que \(C = 2\) y \(y = \dfrac{1}{2 - x}\). Solo vale para \(x < 2\): en \(x = 2\) la solución se dispara.
+paso: \(1/C = 1/2\), así que \(C = 2\) y \(y = \dfrac{1}{2 - x}\). Solo vale para \(x < 2\): en \(x = 2\) la solución se dispara.
+paso: Resultado comprobado: 1/(2 - x).
 ```
 
-### Tema 5: ¿Es solución o no? Y una aplicación real · Intermedio · 20 min
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «Tu escalera»:** revisa signos, unidades y cada paso algebraico.
+
+### Tema 5: ¿Es solución o no? Y una aplicación real · Aplicación · 20 min
+
+#### Explicación
 
 **Mezcla.** Aquí ya no te dicen qué hacer: decide tú.
+
+#### Ejemplos
 
 ```practica
 id: edo0-mix1
@@ -211,6 +279,8 @@ opciones:
 - [x] \(y = \cos x\)
 pista: Para \(\cos(kx)\), la segunda derivada es \(-k^2\cos(kx)\). ¿Qué \(k\) cancela el \(4y\)?
 solucion: Con \(y = \cos x\): \(y'' + 4y = -\cos x + 4\cos x = 3\cos x \neq 0\). Las otras tres tienen \(k = 2\) y se cancelan.
+paso: Con \(y = \cos x\): \(y'' + 4y = -\cos x + 4\cos x = 3\cos x \neq 0\). Las otras tres tienen \(k = 2\) y se cancelan.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 ```practica
@@ -223,6 +293,8 @@ opciones:
 - No
 pista: \(y' = e^{x}(1 + x)\) y \(y'' = e^{x}(2 + x)\).
 solucion: \(e^{x}\big[(2 + x) - 2(1 + x) + x\big] = e^{x}\cdot 0 = 0\). Sí lo es.
+paso: \(e^{x}\big[(2 + x) - 2(1 + x) + x\big] = e^{x}\cdot 0 = 0\). Sí lo es.
+paso: Verifica unidades y consistencia del resultado.
 ```
 
 **Aplicación: el café que se enfría.** La ley de enfriamiento de Newton dice que un objeto se enfría más rápido cuanto más caliente está respecto al ambiente: \(T' = -k\,(T - T_a)\). Para un café a \(90\,^\circ\text{C}\) en una sala a \(20\,^\circ\text{C}\), con \(k = 0{,}1\) por minuto, la solución es \(T(t) = 20 + 70e^{-0{,}1t}\). Compruébalo: \(T' = -7e^{-0{,}1t}\) y \(-0{,}1(T - 20) = -0{,}1\cdot 70e^{-0{,}1t} = -7e^{-0{,}1t}\). Coinciden. Zill lo plantea en la sección 1.3 ([PDF 37](libro:zill-edo#37)).
@@ -236,7 +308,16 @@ respuesta: 45.75
 tolerancia: 1%
 pista: \(e^{-1} \approx 0{,}368\).
 solucion: \(T(10) = 20 + 70e^{-1} \approx 20 + 25{,}75 = 45{,}75\,^\circ\text{C}\).
+paso: \(T(10) = 20 + 70e^{-1} \approx 20 + 25{,}75 = 45{,}75\,^\circ\text{C}\).
+paso: Resultado comprobado: 45.75.
 ```
+
+#### Comprueba que funciona
+
+1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
+2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
+
+**Si no ves eso en «¿Es solución o no? Y una aplicación real»:** revisa signos, unidades y cada paso algebraico.
 
 ## Problemas de tu libro
 
