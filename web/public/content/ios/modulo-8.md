@@ -210,10 +210,12 @@ final class ListaEnviosViewModel {
 `ruta-mvvm/Sources/main.swift`
 
 ```swift
+// Se inyecta un repositorio en memoria para verificar el flujo del ViewModel sin depender de disco ni red.
 let modelo = ListaEnviosViewModel(repositorio: RepositorioFalso(muestra))
 print("al crear:", modelo.estado, "·", modelo.titulo)
 await modelo.cargar()
 print("tras cargar:", modelo.estado, "·", modelo.titulo)
+// Cambiar el filtro recalcula `visibles` en el acto sin volver a llamar al repositorio.
 modelo.filtro = "luis"
 print("filtro «luis»:", modelo.visibles.map(\.guia))
 ```
@@ -239,11 +241,13 @@ let repo = RepositorioFalso(muestra)
 let modelo = ListaEnviosViewModel(repositorio: repo)
 await modelo.cargar()
 
+// El envío frágil debe fallar sin firma y dejar intacto el estado observable del ViewModel.
 await modelo.marcar(muestra[0])
 print("sin firma  → aviso:", modelo.aviso ?? "ninguno", "· quedan", modelo.envios.count)
 
 await modelo.marcar(muestra[0], firma: "Marta Rey")
 print("con firma  → aviso:", modelo.aviso ?? "ninguno", "· quedan", modelo.envios.count)
+// Inspeccionar el doble confirma qué llegó a persistirse tras cumplir la regla.
 print("guardado en el doble:", await repo.guardados)
 ```
 
@@ -270,6 +274,7 @@ import Synchronization
 let modelo = ListaEnviosViewModel(repositorio: RepositorioFalso(muestra))
 await modelo.cargar()
 
+// Se usa Mutex porque el cierre onChange de Observation puede ejecutarse fuera del hilo principal.
 let avisos = Mutex(0)
 withObservationTracking {
     _ = modelo.titulo
@@ -277,6 +282,7 @@ withObservationTracking {
     avisos.withLock { $0 += 1 }
 }
 
+// Si la vista solo lee `titulo`, cambiar `filtro` no debe disparar una actualización innecesaria.
 modelo.filtro = "luis"
 print("tras cambiar el filtro, avisos a una vista que solo muestra el título:", avisos.withLock { $0 })
 await modelo.marcar(muestra[1])
@@ -357,6 +363,7 @@ extension ErrorEnvios {
     }
 }
 
+// @MainActor garantiza que todo cambio de estado observable ocurra en el hilo principal de la UI.
 @MainActor
 @Observable
 final class ListaEnviosViewModel {
@@ -394,6 +401,7 @@ final class ListaEnviosViewModel {
 
     func cargar() async {
         estado = .cargando
+        // Los errores tipados (throws(ErrorEnvios)) impiden dejar casos sin traducir a un mensaje legible.
         do throws(ErrorEnvios) {
             envios = try await repositorio.pendientes()
             estado = envios.isEmpty ? .vacia : .lista
@@ -422,9 +430,11 @@ let repo = RepositorioFalso(muestra)
 let modelo = ListaEnviosViewModel(repositorio: repo)
 await modelo.cargar()
 
+// Primero se verifica el rechazo sin firma para confirmar que `envios` no se muta antes de guardar.
 await modelo.marcar(muestra[0])
 print("sin firma  → aviso:", modelo.aviso ?? "ninguno", "· quedan", modelo.envios.count)
 
+// Con firma válida, el ViewModel limpia `aviso` y persiste la entrega a través del repositorio inyectado.
 await modelo.marcar(muestra[0], firma: "Marta Rey")
 print("con firma  → aviso:", modelo.aviso ?? "ninguno", "· quedan", modelo.envios.count)
 print("guardado en el doble:", await repo.guardados)
@@ -450,6 +460,7 @@ El comportamiento es idéntico al del Tema 1: la regla se movió y nada de lo qu
 let repo = RepositorioFalso(muestra)
 let caso = MarcarEntregado(repositorio: repo)
 
+// Se prueban firma nil y espacios en blanco porque ambos deben tratarse como firma vacía en envíos frágiles.
 for (envio, firma) in [(muestra[0], nil), (muestra[0], "   "), (muestra[1], nil), (muestra[0], "Marta Rey")] as [(Envio, String?)] {
     do throws(ErrorEnvios) {
         let hecho = try await caso.ejecutar(envio, firma: firma)
@@ -555,6 +566,7 @@ print("cargado desde el archivo:", modelo.titulo)
 await modelo.marcar(muestra[1])
 print("tras marcar EN-4472:", modelo.titulo)
 
+// Crear un segundo ViewModel confirma que el cambio sobrevivió en disco y no solo en memoria.
 let otraVez = ListaEnviosViewModel(repositorio: RepositorioEnviosJSON(archivo: URL(fileURLWithPath: "envios.json")))
 await otraVez.cargar()
 print("un view model nuevo lee del archivo:", otraVez.envios.map(\.guia))
@@ -593,6 +605,7 @@ import Foundation
 
 let modelo = ListaEnviosViewModel(repositorio: RepositorioEnviosJSON(archivo: URL(fileURLWithPath: "envios.json")))
 await modelo.cargar()
+// Forzar una guía inexistente verifica que el ViewModel informe el error del repositorio sin alterar la lista.
 let fantasma = Envio(guia: "EN-9999", destinatario: "Nadie", fragil: false)
 await modelo.marcar(fantasma)
 print("aviso:", modelo.aviso ?? "ninguno", "· quedan", modelo.envios.count)
@@ -703,6 +716,7 @@ public enum ErrorEnvios: Error, Equatable, Sendable {
     case almacenamiento(String)
 }
 
+// Sendable permite cruzar el límite entre el ViewModel (@MainActor) y actores de datos con concurrencia estricta.
 public protocol RepositorioEnvios: Sendable {
     func pendientes() async throws(ErrorEnvios) -> [Envio]
     func guardar(_ envio: Envio) async throws(ErrorEnvios)
@@ -716,6 +730,7 @@ public struct MarcarEntregado: Sendable {
     }
 
     public func ejecutar(_ envio: Envio, firma: String?) async throws(ErrorEnvios) -> Envio {
+        // Se recorta el espacio en blanco para que una firma vacía no burle la validación de paquetes frágiles.
         let nombre = (firma ?? "").trimmingCharacters(in: .whitespaces)
         if envio.fragil && nombre.isEmpty { throw .requiereFirma(guia: envio.guia) }
         var hecho = envio
@@ -733,6 +748,7 @@ public struct MarcarEntregado: Sendable {
 import Dominio
 import Foundation
 
+// El DTO desacopla el formato JSON del modelo de dominio para poder cambiar el esquema sin romper la UI.
 struct EnvioDTO: Codable {
     let guia: String
     let destinatario: String
@@ -746,6 +762,7 @@ struct EnvioDTO: Codable {
     }
 }
 
+// Ser un actor serializa las lecturas y escrituras sobre el archivo y evita carreras entre tareas concurrentes.
 public actor RepositorioEnviosJSON: RepositorioEnvios {
     private let archivo: URL
 
@@ -800,6 +817,7 @@ extension ErrorEnvios {
     }
 }
 
+// El módulo se aísla en @MainActor y solo expone `public` lo necesario para blindar la frontera con la vista.
 @MainActor
 @Observable
 public final class ListaEnviosViewModel {
@@ -847,6 +865,7 @@ public final class ListaEnviosViewModel {
 
     public func marcar(_ envio: Envio, firma: String? = nil) async {
         do throws(ErrorEnvios) {
+            // La lista local se actualiza solo después de confirmar el guardado para evitar estados optimistas inconsistentes.
             _ = try await marcarEntregado.ejecutar(envio, firma: firma)
             envios.removeAll { $0.guia == envio.guia }
             aviso = nil
@@ -863,6 +882,7 @@ public final class ListaEnviosViewModel {
 ```swift
 import Dominio
 
+// El doble de pruebas es un actor para cumplir Sendable y registrar `guardados` de forma segura bajo concurrencia.
 actor RepositorioFalso: RepositorioEnvios {
     private let envios: [Envio]
     private let falla: ErrorEnvios?
@@ -897,6 +917,7 @@ let muestra = [
 import Dominio
 import Presentacion
 
+// El módulo App actúa como raíz de composición: conecta Presentacion con un repositorio concreto sin acoplarlos.
 let repo = RepositorioFalso(muestra)
 let modelo = ListaEnviosViewModel(repositorio: repo)
 await modelo.cargar()
@@ -922,6 +943,7 @@ Las cuatro capas compilan por separado y el comportamiento es el mismo. Lo que c
 `ruta-mvvm/Sources/Presentacion/Atajo.swift`
 
 ```swift
+// Violación intencionada: Presentacion no declara dependencia sobre Datos para impedir saltarse el protocolo.
 import Datos
 
 func atajo() {
@@ -981,6 +1003,7 @@ Cada comprobación imprime una línea de aprobado cuando no queda ningún `impor
 `ruta-mvvm/Sources/Dominio/Color.swift`
 
 ```swift
+// Violación intencionada: el compilador permite SwiftUI aquí porque es un framework del sistema, aunque rompa la capa.
 import SwiftUI
 
 public let colorDeAlerta = 0
@@ -1072,6 +1095,7 @@ func crearModelo(_ entorno: Entorno) -> ListaEnviosViewModel {
 `ruta-mvvm/Sources/App/main.swift`
 
 ```swift
+// La misma fábrica `crearModelo` intercambia disco y dobles de prueba sin cambiar una línea del ViewModel.
 for entorno in [Entorno.real(archivo: "envios.json"), .prueba(falla: false), .prueba(falla: true)] {
     let modelo = crearModelo(entorno)
     await modelo.cargar()
@@ -1106,6 +1130,7 @@ struct PantallaEnvios: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(modelo.titulo).font(.headline)
+            // El switch exhaustivo sobre `Estado` obliga a cubrir carga, vacío, error y lista sin estados imposibles.
             switch modelo.estado {
             case .cargando:
                 Text("Cargando…")
@@ -1119,6 +1144,7 @@ struct PantallaEnvios: View {
                     Text("\(envio.guia) · \(envio.destinatario)")
                 }
             }
+            // `aviso` se muestra aparte de `estado` para conservar la lista visible cuando falla una acción puntual.
             if let aviso = modelo.aviso {
                 Text(aviso).foregroundStyle(.orange)
             }
@@ -1147,6 +1173,7 @@ func alto<V: View>(_ vista: V) -> Int {
 
 ```swift
 let modelo = crearModelo(.prueba(falla: false))
+// Se compara la altura renderizada porque en pruebas de paquete no hay simulación táctil de UIKit.
 let sinCargar = alto(PantallaEnvios(modelo: modelo))
 await modelo.cargar()
 let tres = alto(PantallaEnvios(modelo: modelo))
@@ -1178,6 +1205,7 @@ let mal = crearModelo(.prueba(falla: true))
 await mal.cargar()
 
 print("error:", mal.estado)
+// Comprobar el orden de alturas confirma que el estado de error renderiza el mensaje y el aviso de reintento.
 print("el error dibuja más líneas que la carga:", alto(PantallaEnvios(modelo: mal)) > alto(PantallaEnvios(modelo: crearModelo(.prueba(falla: false)))))
 print("la lista de tres sigue siendo más alta que el error:", alto(PantallaEnvios(modelo: bien)) > alto(PantallaEnvios(modelo: mal)))
 ```

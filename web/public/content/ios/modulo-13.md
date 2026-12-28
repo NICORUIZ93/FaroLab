@@ -66,6 +66,7 @@ let package = Package(
 `ruta-avanzado/Sources/Ruta/Base.swift`
 
 ```swift
+// Símbolo mínimo para que SwiftPM reconozca el módulo `Ruta` antes de añadir el código de las lecciones.
 public let nombreDelModulo = "Ruta"
 ```
 
@@ -99,6 +100,7 @@ import XCTest
 final class ResorteTests: XCTestCase {
     func testValoresDelResorte() {
         Registro.reiniciar()
+        // Muestrear `Spring` permite verificar la curva física numéricamente sin abrir una animación en pantalla.
         let resorte = Spring(duration: 0.5, bounce: 0.4)
         for t in [0.0, 0.1, 0.2, 0.3, 0.5, 1.0] {
             let valor = resorte.value(target: 1.0, time: t)
@@ -143,6 +145,7 @@ final class ResorteTests: XCTestCase {
 
     func testRebotes() {
         Registro.reiniciar()
+        // Comparar el pico máximo frente a 1.0 cuantifica cuánto sobrepasa el objetivo cada valor de rebote.
         for rebote in [0.0, 0.2, 0.4, 0.8] {
             let resorte = Spring(duration: 0.5, bounce: rebote)
             Registro.anotar("rebote \(rebote): máximo \(String(format: "%.3f", maximo(resorte)))")
@@ -183,6 +186,7 @@ struct Pulso {
 final class ResorteTests: XCTestCase {
     func testLineaDeTiempo() {
         Registro.reiniciar()
+        // KeyframeTimeline evalúa varias pistas independientes en el mismo instante sin necesitar un render real.
         let linea = KeyframeTimeline(initialValue: Pulso()) {
             KeyframeTrack(\.escala) {
                 LinearKeyframe(1.3, duration: 0.2)
@@ -247,6 +251,7 @@ import XCTest
 final class ResorteTests: XCTestCase {
     func testElAjusteDeAccesibilidadManda() {
         Registro.reiniciar()
+        // Con Reducir movimiento activo, devolver nil respeta la accesibilidad vestibular y evita mareos.
         Registro.anotar("reducir movimiento activo → \(animacionDeEntrada(reducirMovimiento: true) == nil ? "sin animación" : "anima")")
         Registro.anotar("reducir movimiento apagado → \(animacionDeEntrada(reducirMovimiento: false) == nil ? "sin animación" : "anima")")
         Registro.anotar("versión con error, ajuste activo → \(animacionIgnorandoElAjuste(reducirMovimiento: true) == nil ? "sin animación" : "anima")")
@@ -312,6 +317,7 @@ public struct FilasDeEtiquetas: Layout {
     }
 
     public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        // Reutilizar `colocar` garantiza que la medida reportada coincida exactamente con la ubicación final.
         colocar(ancho: proposal.width ?? .infinity, subviews: subviews).tamano
     }
 
@@ -332,6 +338,7 @@ public struct FilasDeEtiquetas: Layout {
         var posiciones: [CGPoint] = []
         for subvista in subviews {
             let tamano = subvista.sizeThatFits(.unspecified)
+            // `x > 0` impide abrir una fila vacía en blanco si una sola etiqueta es más ancha que el contenedor.
             if x > 0 && x + tamano.width > ancho {
                 x = 0
                 y += altoFila + espacio
@@ -374,6 +381,7 @@ import SwiftUI
 @MainActor
 func alto<V: View>(_ vista: V) -> Int {
     let renderizador = ImageRenderer(content: vista)
+    // scale = 1 devuelve dimensiones en puntos lógicos para comparar alturas sin factor Retina.
     renderizador.scale = 1
     return Int(renderizador.uiImage?.size.height ?? 0)
 }
@@ -392,6 +400,7 @@ final class EtiquetasTests: XCTestCase {
 
     func testAltoSegunElAncho() {
         Registro.reiniciar()
+        // Reducir el ancho disponible debe incrementar la altura al saltar de fila las etiquetas.
         for ancho in [900.0, 260.0, 160.0] {
             let vista = Etiquetas(textos).frame(width: ancho, alignment: .leading)
             Registro.anotar("ancho \(Int(ancho)): alto \(alto(vista))")
@@ -458,6 +467,7 @@ final class EtiquetasTests: XCTestCase {
     func testContraUnHStack() {
         Registro.reiniciar()
         for ancho in [900.0, 160.0] {
+            // El contraste con HStack evidencia que el Layout propio envuelve el contenido en vez de comprimirlo en una línea.
             let propia = alto(Etiquetas(textos).frame(width: ancho, alignment: .leading))
             let fila = alto(EtiquetasEnUnaFila(textos).frame(width: ancho, alignment: .leading))
             Registro.anotar("ancho \(Int(ancho)): Layout propio \(propia), HStack \(fila)")
@@ -493,6 +503,7 @@ import XCTest
 final class EtiquetasTests: XCTestCase {
     func testUnaEtiquetaDemasiadoAncha() {
         Registro.reiniciar()
+        // Se ejercitan una etiqueta más ancha que el contenedor y una lista vacía para blindar ambos bordes.
         let textos = ["Una etiqueta muy larga que no cabe", "Corta"]
         Registro.anotar("ancho 120: alto \(alto(Etiquetas(textos).frame(width: 120, alignment: .leading)))")
         Registro.anotar("sin etiquetas: alto \(alto(Etiquetas([]).frame(width: 120, alignment: .leading)))")
@@ -601,6 +612,7 @@ final class EtiquetasTests: XCTestCase {
         Registro.anotar("ancho 500: alto \(ancho)")
         Registro.anotar("ancho 160: alto \(estrecho)")
         Registro.guardar("rompe-layout")
+        // Esta aserción atrapa la regresión si `colocar` olvida hacer el salto de línea cuando falta ancho.
         XCTAssertGreaterThan(estrecho, ancho, "con poco ancho debe haber más filas")
     }
 }
@@ -674,6 +686,7 @@ public struct CampoNotas: UIViewRepresentable {
     }
 
     public func updateUIView(_ vista: UITextView, context: Context) {
+        // Comprobar igualdad evita reasignar `vista.text` en bucle y no pierde la posición del cursor.
         if vista.text != texto {
             vista.text = texto
         }
@@ -687,6 +700,7 @@ public struct CampoNotas: UIViewRepresentable {
             self.texto = texto
         }
 
+        // El coordinador traduce eventos del delegado UIKit al Binding de SwiftUI en el hilo principal.
         public func textViewDidChange(_ vista: UITextView) {
             texto.wrappedValue = vista.text
         }
@@ -711,6 +725,7 @@ public final class ModeloNotas {
 }
 
 public struct PantallaNotas: View {
+    // @Bindable proyecta `$modelo.texto` hacia UIViewRepresentable manteniendo la única fuente de verdad en el modelo.
     @Bindable var modelo: ModeloNotas
 
     public init(modelo: ModeloNotas) {
@@ -773,9 +788,11 @@ final class CampoNotasTests: XCTestCase {
         Registro.anotar("UITextView encontrado: \(campo != nil)")
         Registro.anotar("texto inicial en la vista: \(campo?.text ?? "nada")")
 
+        // Avanzar el RunLoop deja que SwiftUI procese la invalidación de Observation y llame a updateUIView.
         modelo.texto = "adiós"
         girarElBucle()
         Registro.anotar("tras cambiar el modelo: \(campo?.text ?? "nada")")
+        // Retiene la ventana viva hasta terminar el test para evitar que UIKit desmonte la jerarquía antes de tiempo.
         _ = ventana
         Registro.guardar("campo-1")
     }
@@ -817,6 +834,7 @@ final class CampoNotasTests: XCTestCase {
             return
         }
         campo.text = "Entregar en portería"
+        // Asignar `text` por código no dispara el delegado automáticamente; se invoca para simular la escritura del usuario.
         campo.delegate?.textViewDidChange?(campo)
         Registro.anotar("el modelo recibió: \(modelo.texto)")
         _ = ventana
@@ -902,6 +920,7 @@ final class CampoNotasTests: XCTestCase {
         Registro.anotar("modelo: \(modelo.texto), vista: \(campo?.text ?? "nada")")
         Registro.guardar("campo-3")
         _ = ventana
+        // La aserción detecta si updateUIView deja de propagar los cambios externos del modelo hacia UITextView.
         XCTAssertEqual(campo?.text, "adiós", "la vista debe mostrar el cambio del modelo")
     }
 }
@@ -968,6 +987,7 @@ public final class PantallaClasica: UIViewController {
     public override func viewDidLoad() {
         super.viewDidLoad()
         let hijo = UIHostingController(rootView: Resumen())
+        // addChild y didMove(toParent:) mantienen intacto el ciclo de vida (aparición, rotación, entorno) del UIHostingController.
         addChild(hijo)
         hijo.view.frame = view.bounds
         hijo.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -997,6 +1017,7 @@ final class PuenteTests: XCTestCase {
         girarElBucle()
 
         let hijo = pantalla.contenido
+        // Verificar `children` y `parent` asegura que no solo se pegó la vista suelta rompiendo la contención de UIKit.
         Registro.anotar("hijos de la pantalla: \(pantalla.children.count)")
         Registro.anotar("el padre del anfitrión es la pantalla: \(hijo?.parent === pantalla)")
         Registro.anotar("la vista del anfitrión está en la pantalla: \(hijo?.view.superview === pantalla.view)")
@@ -1034,6 +1055,7 @@ public final class ControlDeReparto: UIViewController {
     public override func viewDidLoad() {
         super.viewDidLoad()
         boton.setTitle("Marcar entregado", for: .normal)
+        // `[weak self]` rompe el posible ciclo de retención entre el botón, la acción y el controlador.
         boton.addAction(UIAction { [weak self] _ in self?.alTocar() }, for: .touchUpInside)
         boton.frame = CGRect(x: 20, y: 20, width: 200, height: 44)
         view.addSubview(boton)
@@ -1054,6 +1076,7 @@ public struct ControlDeRepartoSwiftUI: UIViewControllerRepresentable {
     }
 
     public func updateUIViewController(_ controlador: ControlDeReparto, context: Context) {
+        // Actualizar el cierre en updateUIViewController evita ejecutar un handler obsoleto tras recrear la vista SwiftUI.
         controlador.alTocar = alTocar
     }
 }
@@ -1084,6 +1107,7 @@ final class PuenteTests: XCTestCase {
         let boton = buscarBoton(en: anfitrion.view)
         Registro.anotar("botón de UIKit dentro de SwiftUI: \(boton != nil)")
         Registro.anotar("título: \(boton?.title(for: .normal) ?? "ninguno")")
+        // Disparar `.touchUpInside` ejercita el puente real de UIAction hasta la clausura recibida desde SwiftUI.
         boton?.sendActions(for: .touchUpInside)
         boton?.sendActions(for: .touchUpInside)
         Registro.anotar("toques recibidos en SwiftUI: \(toques)")
@@ -1158,6 +1182,7 @@ final class PuenteTests: XCTestCase {
         Registro.anotar("hijos de la pantalla: \(pantalla.children.count)")
         Registro.anotar("la vista está dentro: \(pantalla.contenido?.view.superview === pantalla.view)")
         Registro.guardar("puente-3")
+        // Falla si se omite addChild/didMove, aunque la subvista siga siendo visible en pantalla.
         XCTAssertEqual(pantalla.children.count, 1, "el anfitrión debe ser hijo de la pantalla")
     }
 }

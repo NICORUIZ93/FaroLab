@@ -17,6 +17,7 @@ Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la ba
 `m01/tienda.sql`
 
 ```sql
+-- Precios en centavos enteros para evitar errores de punto flotante; CHECK impide valores negativos
 CREATE TABLE productos (
   id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
   precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
@@ -35,6 +36,7 @@ CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERE
 INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
   (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
 
+-- Precio unitario congelado en la venta; PK compuesta impide duplicar el mismo producto en un pedido
 CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
   producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
   precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
@@ -77,9 +79,11 @@ sqlx01-parentesis
 `m01/filtros.sql`
 
 ```sql
+-- Sin paréntesis, AND une más fuerte que OR y deja pasar 'Periféricos' sin filtrar stock ni precio
 SELECT group_concat(nombre, ', ') AS sin_parentesis FROM productos
 WHERE categoria = 'Periféricos' OR categoria = 'Accesorios' AND stock > 0 AND precio_centavos < 5000;
 
+-- Los paréntesis agrupan el OR para aplicar el filtro de stock y precio a ambas categorías
 SELECT group_concat(nombre, ', ') AS con_parentesis FROM productos
 WHERE (categoria = 'Periféricos' OR categoria = 'Accesorios') AND stock > 0 AND precio_centavos < 5000;
 
@@ -127,6 +131,7 @@ sqlite3 -box aurora.db < filtros.sql
 
 1. Ejecuta el ejemplo y explica por qué el Teclado (9000) sale sin paréntesis y no con ellos.
 2. Busca los productos sin stock o de más de 50.000 centavos.
+3. **Rompe y comprueba · 2 min:** cambia `AND stock > 0` por `OR stock = 0` en la consulta con paréntesis de `filtros.sql`. Como `AND` tiene mayor precedencia que `OR`, vuelven a colarse `Teclado` y `Cable HDMI` aunque superen 5000 centavos o estén agotados.
 
 **Si no ves eso:** comprueba las comillas simples alrededor de los textos.
 

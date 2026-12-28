@@ -56,9 +56,11 @@ docker compose exec -T mongo mongosh --quiet --eval "db.version().slice(0, 3)"
 `m05/semilla.js`
 
 ```js
+// 50.000 documentos en un solo lote hacen medible la diferencia entre COLLSCAN e IXSCAN
 db.pedidos.drop();
 const lote = [];
 for (let i = 1; i <= 50000; i++) {
+  // solo 10% queda en "CREADO" para mostrar luego el beneficio de un índice parcial
   lote.push({ _id: i, cliente: "c" + (i % 500), estado: i % 10 === 0 ? "CREADO" : "PAGADO",
               total: (i * 37) % 100000, fecha: new Date(Date.UTC(2026, 0, 1) + i * 60000) });
 }
@@ -114,6 +116,7 @@ mdb05-indice
 
 ```js
 load("/lab/plan.js");
+// dropIndexes asegura que la línea base mida un escaneo completo antes de crear el índice
 db.pedidos.dropIndexes();
 const consulta = () => db.pedidos.find({ cliente: "c7" });
 plan("sin índice", consulta());
@@ -164,8 +167,10 @@ db.pedidos.dropIndexes();
 db.pedidos.createIndex({ cliente: 1, total: 1, fecha: 1 });
 plan("E-R-S", consulta());
 db.pedidos.dropIndexes();
+// regla ESR (Equality, Sort, Range): fecha antes que total evita ordenar en memoria
 db.pedidos.createIndex({ cliente: 1, fecha: 1, total: 1 });
 plan("E-S-R", consulta());
+// no usa el índice porque total no es el prefijo izquierdo (cliente)
 plan("solo total", db.pedidos.find({ total: 111 }));
 ```
 
@@ -211,6 +216,7 @@ mdb05-reglas
 ```js
 load("/lab/plan.js");
 db.usuarios.drop();
+// el índice único impone la unicidad como invariante directamente en el servidor
 db.usuarios.createIndex({ correo: 1 }, { unique: true });
 db.usuarios.insertOne({ correo: "ana@x.co" });
 try { db.usuarios.insertOne({ correo: "ana@x.co" }); }
@@ -224,6 +230,7 @@ db.sesiones.createIndex({ creada: 1 }, { expireAfterSeconds: 3600 });
 console.log("TTL en segundos:", db.sesiones.getIndexes()[1].expireAfterSeconds);
 
 db.pedidos.createIndex({ cliente: 1 });
+// excluir _id permite responder solo desde el índice sin leer documentos (consulta cubierta)
 plan("cubierta", db.pedidos.find({ cliente: "c7" }, { _id: 0, cliente: 1 }));
 ```
 

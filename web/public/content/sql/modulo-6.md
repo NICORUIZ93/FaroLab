@@ -17,6 +17,7 @@ Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la ba
 `m06/tienda.sql`
 
 ```sql
+-- Precios en centavos enteros para evitar errores de punto flotante; CHECK impide valores negativos
 CREATE TABLE productos (
   id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
   precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
@@ -35,6 +36,7 @@ CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERE
 INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
   (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
 
+-- Precio unitario congelado en la venta; PK compuesta impide duplicar el mismo producto en un pedido
 CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
   producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
   precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
@@ -112,6 +114,7 @@ sqlite3 -box aurora.db < exists.sql
 
 1. Ejecuta el ejemplo: Mateo no tiene ciudad, y ese `NULL` rompe `NOT IN`.
 2. Lista con `EXISTS` los clientes que tienen un pedido pagado.
+3. **Rompe y comprueba · 2 min:** añade `WHERE ciudad IS NOT NULL` dentro de la subconsulta de `NOT IN` en `exists.sql`. Al excluir el `NULL` de Mateo, `con_not_in` pasa de `0` a `1` y coincide con `con_not_exists`, demostrando que el único fallo era el valor desconocido.
 
 **Si no ves eso:** dentro de `EXISTS` la subconsulta usa columnas de la consulta de fuera.
 
@@ -134,12 +137,14 @@ sqlx06-cte
 `m06/cte.sql`
 
 ```sql
+-- Preagrega por pedido antes de unir con pedidos para evitar fan-out al sumar por cliente
 WITH por_pedido AS (
   SELECT pedido_id, SUM(cantidad * precio_unitario_centavos) AS total
   FROM items_pedido GROUP BY pedido_id
 ), por_cliente AS (
   SELECT p.cliente_id, SUM(t.total) AS gastado
   FROM pedidos p JOIN por_pedido t ON t.pedido_id = p.id
+  -- Excluye pedidos pendientes o cancelados antes de acumular ingresos
   WHERE p.estado = 'PAGADO'
   GROUP BY p.cliente_id
 )

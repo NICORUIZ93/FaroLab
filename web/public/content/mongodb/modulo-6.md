@@ -78,6 +78,8 @@ db.inventario.drop();
 db.inventario.insertOne({ _id: "A1", stock: 3 });
 let vendidas = 0;
 for (let comprador = 1; comprador <= 10; comprador++) {
+  // incluir stock > 0 en el filtro vuelve atómica la verificación y el descuento en un solo paso
+  // bajo concurrencia real evita sobreventa sin bloqueos; modifiedCount indica si la venta procedió
   const r = db.inventario.updateOne({ _id: "A1", stock: { $gt: 0 } }, { $inc: { stock: -1 } });
   vendidas += r.modifiedCount;
 }
@@ -194,9 +196,11 @@ const abrir = () => { const s = db.getMongo().startSession(); s.startTransaction
 const [uno, c1] = abrir();
 const [dos, c2] = abrir();
 
+// aislamiento de instantánea: el cambio no es visible fuera de uno hasta commitTransaction
 c1.updateOne({ _id: "ana" }, { $set: { saldo: 50 } });
 console.log("dentro:", c1.findOne().saldo, "| fuera:", db.cuentas.findOne().saldo);
 try {
+  // dos toca el mismo documento ya bloqueado por uno y falla con WriteConflict
   c2.updateOne({ _id: "ana" }, { $set: { saldo: 80 } });
 } catch (e) {
   console.log("conflicto:", e.codeName);

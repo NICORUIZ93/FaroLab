@@ -78,12 +78,14 @@ mdb01-leer
 `m01/crear.js`
 
 ```js
+// drop evita colisiones de _id al reejecutar el laboratorio
 db.pedidos.drop();
 const r = db.pedidos.insertMany([
   { _id: "P-001", cliente: "Ana",  total: 45000,  estado: "PAGADO" },
   { _id: "P-002", cliente: "Luis", total: 8000,   estado: "CREADO" },
   { _id: "P-003", cliente: "Ana",  total: 120000, estado: "PAGADO" }
 ]);
+// insertedIds es un mapa índice→_id; por eso se cuenta con Object.keys
 console.log("guardados:", Object.keys(r.insertedIds).length);
 ```
 
@@ -102,7 +104,9 @@ guardados: 3
 ```js
 db.pedidos.find({ estado: "PAGADO" }).forEach(p => console.log(p._id, p.total));
 console.log("de Ana y pagados:", db.pedidos.countDocuments({ cliente: "Ana", estado: "PAGADO" }));
+// _id se incluye por defecto: hay que excluirlo explícitamente con _id: 0
 console.log(JSON.stringify(db.pedidos.findOne({ _id: "P-002" }, { _id: 0, cliente: 1, total: 1 })));
+// findOne devuelve null si no hay coincidencia, en lugar de lanzar un error
 console.log("no existe:", db.pedidos.findOne({ _id: "P-999" }));
 ```
 
@@ -148,6 +152,7 @@ mdb01-actualizar
 `m01/actualizar.js`
 
 ```js
+// la segunda llamada es idempotente: matchedCount es 1 pero modifiedCount es 0 porque el valor no cambia
 const pagar = () => db.pedidos.updateOne({ _id: "P-002" }, { $set: { estado: "PAGADO" } });
 for (const vez of ["1ª", "2ª"]) {
   const r = pagar();
@@ -156,6 +161,7 @@ for (const vez of ["1ª", "2ª"]) {
 db.pedidos.updateOne({ _id: "P-002" }, { $inc: { total: 500 }, $push: { notas: "envío" } });
 console.log(JSON.stringify(db.pedidos.findOne({ _id: "P-002" })));
 
+// $setOnInsert solo aplica al insertar, protegiendo el estado inicial si el documento ya existe
 const u = db.pedidos.updateOne({ _id: "P-004" },
   { $set: { cliente: "Eva", total: 3000 }, $setOnInsert: { estado: "CREADO" } },
   { upsert: true });
@@ -201,8 +207,10 @@ mdb01-borrar
 `m01/borrar.js`
 
 ```js
+// reutilizar el mismo filtro permite auditar el alcance exacto antes de un borrado masivo
 const filtro = { estado: "CREADO" };
 console.log("van a borrarse:", db.pedidos.countDocuments(filtro));
+// deleteMany solo confirma el total en deletedCount; un filtro vacío {} borraría toda la colección
 console.log("borrados:", db.pedidos.deleteMany(filtro).deletedCount);
 console.log("quedan:", db.pedidos.countDocuments({}));
 ```

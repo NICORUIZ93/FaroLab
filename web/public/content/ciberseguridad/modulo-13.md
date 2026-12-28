@@ -247,6 +247,7 @@ inicio = datetime(2026, 12, 23, 22, 0, tzinfo=timezone.utc)
 linea = lambda s, texto: print(f"{(inicio + timedelta(seconds=s)).isoformat()} servidor sshd[{100 + s}]: {texto}")
 for i in range(9):
     linea(i, f"Invalid user cuenta{i} from 10.77.13.66 port {41000 + i}")
+# Un acceso exitoso tras fallos consecutivos permite probar correlación de posible compromiso
 linea(12, "Accepted publickey for devops from 10.77.13.66 port 42000 ssh2: ED25519 SHA256:ejemplo")
 ```
 
@@ -390,6 +391,7 @@ La misma detección en tres idiomas. En un SIEM de verdad se añade un `pipeline
 import re, sqlite3, subprocess, sys
 
 LINEA = re.compile(r'^(\S+) \S+ \S+ \[([^\]]+)\] "(\S+) (\S+) [^"]*" (\d{3})')
+# SQLite en memoria y carga parametrizada evitan inyección SQL al procesar logs no confiables
 base = sqlite3.connect(":memory:")
 base.execute("CREATE TABLE logs (ip TEXT, fecha TEXT, metodo TEXT, uri TEXT, estado INTEGER)")
 filas = [m.groups() for linea in open(sys.argv[1]) if (m := LINEA.match(linea))]

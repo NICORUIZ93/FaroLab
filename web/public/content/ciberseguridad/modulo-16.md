@@ -45,6 +45,7 @@ class Facturas(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
+        # Mostrar os.getuid() evidencia si corre como root (UID 0), ampliando el impacto de una intrusión
         self.wfile.write(f"facturas en marcha, usuario {os.getuid()}\n".encode())
 
     def log_message(self, *args): pass

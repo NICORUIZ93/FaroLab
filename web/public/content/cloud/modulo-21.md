@@ -276,6 +276,7 @@ El pipe deja los pedidos grandes en una cola. Una función la escucha y envía e
 `auto/avisar.py`
 
 ```python
+# Usa plantilla de SES para desacoplar el texto del correo del código y editarlo sin redesplegar.
 import json
 import boto3
 

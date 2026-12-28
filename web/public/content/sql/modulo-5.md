@@ -17,6 +17,7 @@ Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la ba
 `m05/tienda.sql`
 
 ```sql
+-- Precios en centavos enteros para evitar errores de punto flotante; CHECK impide valores negativos
 CREATE TABLE productos (
   id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
   precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
@@ -35,6 +36,7 @@ CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERE
 INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
   (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
 
+-- Precio unitario congelado en la venta; PK compuesta impide duplicar el mismo producto en un pedido
 CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
   producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
   precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
@@ -134,8 +136,10 @@ sqlx05-left
 `m05/left.sql`
 
 ```sql
+-- Anti-join: la columna derecha solo es NULL cuando no existe pareja en pedidos
 SELECT c.nombre AS sin_pedidos FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id WHERE p.id IS NULL;
 
+-- Filtrar la tabla derecha en WHERE descarta los NULL y degrada el LEFT JOIN a INNER JOIN
 SELECT 'con_where' AS forma, COUNT(DISTINCT c.id) AS clientes
 FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id WHERE p.estado = 'PAGADO'
 UNION ALL
@@ -190,9 +194,11 @@ sqlx05-fanout
 CREATE TABLE envios (pedido_id INTEGER, envio INTEGER);
 INSERT INTO envios VALUES (1, 1000);
 
+-- Unir 1:N antes de sumar multiplica e.envio por cada ítem del pedido (fan-out)
 SELECT 'inflado' AS forma, SUM(e.envio) AS envio
 FROM envios e JOIN items_pedido i ON i.pedido_id = e.pedido_id
 UNION ALL
+-- Preagregar items_pedido a una fila por pedido conserva el grano de envios
 SELECT 'correcto', SUM(e.envio)
 FROM envios e
 JOIN (SELECT pedido_id, SUM(cantidad) AS unidades FROM items_pedido GROUP BY pedido_id) t
@@ -228,6 +234,7 @@ sqlite3 -box aurora.db < fanout.sql
 
 1. Ejecuta el ejemplo: el pedido 1 tiene dos ítems y por eso el envío salía doble.
 2. Muestra solo quienes dependen de Marta.
+3. **Rompe y comprueba · 2 min:** añade otro ítem al pedido 1 en una copia de prueba y vuelve a ejecutar `fanout.sql`. La consulta `inflado` sube a `3000` (un envío extra por cada ítem), mientras que `correcto` permanece en `1000` porque preagrega antes de unir.
 
 **Si no ves eso:** borra `aurora.db` y repite el punto de partida.
 

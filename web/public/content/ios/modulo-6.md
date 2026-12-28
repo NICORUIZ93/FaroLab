@@ -64,6 +64,7 @@ let package = Package(
 ```swift
 import SwiftData
 
+// @Model exige una clase final para que SwiftData pueda seguir cambios y persistir la identidad
 @Model
 final class Envio {
     var guia: String
@@ -92,6 +93,7 @@ import SwiftData
 
 let contenedor = try ModelContainer(
     for: Envio.self,
+    // En memoria aísla la ejecución y evita crear archivos en disco durante pruebas o ejemplos
     configurations: ModelConfiguration(isStoredInMemoryOnly: true)
 )
 let contexto = contenedor.mainContext
@@ -100,6 +102,7 @@ contexto.insert(Envio(guia: "EN-4472", destinatario: "Luis Pardo", pesoGramos: 8
 contexto.insert(Envio(guia: "EN-4473", destinatario: "Marta Rey", pesoGramos: 1250))
 contexto.insert(Envio(guia: "EN-4474", destinatario: "Sara Paz", pesoGramos: 300))
 print("¿hay cambios sin guardar?", contexto.hasChanges)
+// Los insert quedan pendientes en el contexto hasta confirmar la transacción con save()
 try contexto.save()
 print("¿hay cambios sin guardar?", contexto.hasChanges)
 
@@ -132,6 +135,7 @@ import Foundation
 import SwiftData
 
 let archivo = URL(fileURLWithPath: "almacen.store")
+// SQLite en modo WAL crea archivos auxiliares -shm y -wal; hay que borrar los tres para empezar limpio
 for sufijo in ["", "-shm", "-wal"] {
     try? FileManager.default.removeItem(atPath: archivo.path + sufijo)
 }
@@ -178,6 +182,7 @@ for sufijo in ["", "-shm", "-wal"] {
 do {
     let contenedor = try ModelContainer(for: Envio.self, configurations: ModelConfiguration(url: archivo))
     contenedor.mainContext.insert(Envio(guia: "EN-4472", destinatario: "Luis Pardo", pesoGramos: 800))
+    // Al salir del bloque sin save(), los cambios en memoria se pierden al reabrir el almacén
     print("insertado, sin llamar a save()")
 }
 
@@ -238,11 +243,13 @@ for (guia, nombre, peso) in datos {
 try contexto.save()
 
 var pesados = FetchDescriptor<Envio>(
+    // #Predicate se traduce a consulta SQL en disco en vez de cargar toda la tabla en memoria
     predicate: #Predicate { $0.pesoGramos > 1000 },
     sortBy: [SortDescriptor(\.pesoGramos, order: .reverse)]
 )
 print("pesados:", try contexto.fetch(pesados).map(\.guia))
 
+// Limita las filas devueltas desde el almacén para evitar leer registros innecesarios
 pesados.fetchLimit = 2
 print("los 2 más pesados:", try contexto.fetch(pesados).map(\.guia))
 
@@ -280,6 +287,7 @@ try contexto.save()
 
 let texto = "luis"
 let busqueda = FetchDescriptor<Envio>(
+    // Búsqueda insensible a mayúsculas y tildes compatible con la traducción de SwiftData
     predicate: #Predicate { $0.destinatario.localizedStandardContains(texto) },
     sortBy: [SortDescriptor(\.destinatario)]
 )
@@ -305,6 +313,7 @@ import SwiftUI
 import SwiftData
 
 struct ListaPesados: View {
+    // @Query observa el ModelContext del entorno y refresca la vista cuando cambian los datos
     @Query(filter: #Predicate<Envio> { $0.pesoGramos > 1000 }, sort: \Envio.guia)
     private var pesados: [Envio]
 
@@ -322,6 +331,7 @@ import SwiftUI
 import SwiftData
 
 let contenedor = try ModelContainer(for: Envio.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+// Inyecta el contenedor en la raíz para que @Query pueda resolverlo desde el entorno
 let ventana = montar(ListaPesados().modelContainer(contenedor))
 esperar()
 let contexto = contenedor.mainContext
@@ -402,6 +412,7 @@ import SwiftData
 
 func esPesado(_ peso: Int) -> Bool { peso > 1000 }
 
+// Error esperado: #Predicate solo acepta expresiones que puedan traducirse a SQL, no funciones Swift arbitrarias
 let consulta = FetchDescriptor<Envio>(predicate: #Predicate { esPesado($0.pesoGramos) })
 print(consulta.predicate != nil)
 ```
@@ -450,6 +461,7 @@ import SwiftData
 @Model
 final class Ruta {
     var nombre: String
+    // .cascade borra los envíos hijos al eliminar la ruta; inverse mantiene ambos lados sincronizados
     @Relationship(deleteRule: .cascade, inverse: \Envio.ruta)
     var envios: [Envio] = []
 
@@ -486,6 +498,7 @@ let contexto = contenedor.mainContext
 let norte = Ruta(nombre: "Norte")
 contexto.insert(norte)
 let envio = Envio(guia: "EN-4472", destinatario: "Luis Pardo", pesoGramos: 800)
+// Gracias a inverse:, añadir al padre asigna automáticamente envio.ruta sin hacerlo a mano
 norte.envios.append(envio)
 try contexto.save()
 
@@ -522,6 +535,7 @@ for n in 1...3 {
 try contexto.save()
 print("antes: rutas =", try contexto.fetchCount(FetchDescriptor<Ruta>()), "· envíos =", try contexto.fetchCount(FetchDescriptor<Envio>()))
 
+// Con .cascade, eliminar el padre arrastra también todos los envíos vinculados
 contexto.delete(norte)
 try contexto.save()
 print("después: rutas =", try contexto.fetchCount(FetchDescriptor<Ruta>()), "· envíos =", try contexto.fetchCount(FetchDescriptor<Envio>()))
@@ -548,6 +562,7 @@ import SwiftData
 @Model
 final class Ruta {
     var nombre: String
+    // .nullify conserva los envíos y solo pone su referencia ruta en nil al borrar el padre
     @Relationship(deleteRule: .nullify, inverse: \Envio.ruta)
     var envios: [Envio] = []
 
@@ -605,6 +620,7 @@ final class Ruta {
 @Model
 final class Envio {
     var guia: String
+    // Opcional para representar envíos huérfanos o aún sin asignar a una ruta
     var ruta: Ruta?
 
     init(guia: String) {
@@ -616,6 +632,7 @@ final class Envio {
 `ruta-datos/Sources/Vistas.swift`
 
 ```swift
+// Sin vistas en este paso; el ejemplo solo ejercita la relación en memoria
 import SwiftUI
 ```
 
@@ -626,6 +643,7 @@ import SwiftData
 
 let contenedor = try ModelContainer(for: Ruta.self, Envio.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
 let contexto = contenedor.mainContext
+// Confirma que el extremo opcional permite persistir un envío sin asignarle ruta
 let suelto = Envio(guia: "EN-4472")
 contexto.insert(suelto)
 try contexto.save()
@@ -675,6 +693,7 @@ Los modelos de los temas anteriores se quitan: ahora cada versión del esquema l
 `ruta-datos/Sources/Modelo.swift`
 
 ```swift
+// Se vacía porque cada VersionedSchema declara su propia copia del modelo
 import SwiftData
 ```
 
@@ -683,6 +702,7 @@ import SwiftData
 ```swift
 import SwiftData
 
+// VersionedSchema congela la forma exacta de los modelos en esta versión para futuras migraciones
 enum EsquemaV1: VersionedSchema {
     static let versionIdentifier = Schema.Version(1, 0, 0)
     static var models: [any PersistentModel.Type] { [Envio.self] }
@@ -712,6 +732,7 @@ for sufijo in ["", "-shm", "-wal"] {
 }
 
 let contenedor = try ModelContainer(
+    // Vincula el almacén al esquema v1 para que una futura v2 detecte la versión exacta
     for: Schema(versionedSchema: EsquemaV1.self),
     configurations: ModelConfiguration(url: archivo)
 )
@@ -763,6 +784,7 @@ enum EsquemaV2: VersionedSchema {
     final class Envio {
         var guia: String
         var destinatario: String
+        // El valor por defecto permite que .lightweight rellene las filas existentes sin código extra
         var prioridad: Int = 0
 
         init(guia: String, destinatario: String, prioridad: Int = 0) {
@@ -776,6 +798,7 @@ enum EsquemaV2: VersionedSchema {
 enum PlanDeMigracion: SchemaMigrationPlan {
     static var schemas: [any VersionedSchema.Type] { [EsquemaV1.self, EsquemaV2.self] }
     static var stages: [MigrationStage] {
+        // Describe el salto ordenado desde v1; SwiftData lo ejecuta automáticamente al abrir el almacén
         [.lightweight(fromVersion: EsquemaV1.self, toVersion: EsquemaV2.self)]
     }
 }
@@ -790,6 +813,7 @@ import SwiftData
 let archivo = URL(fileURLWithPath: "migracion.store")
 let contenedor = try ModelContainer(
     for: Schema(versionedSchema: EsquemaV2.self),
+    // Sin el plan de migración, SwiftData no sabría cómo transformar el almacén v1 en disco
     migrationPlan: PlanDeMigracion.self,
     configurations: ModelConfiguration(url: archivo)
 )
@@ -848,6 +872,7 @@ enum EsquemaV2: VersionedSchema {
     final class Envio {
         var guia: String
         var destinatario: String
+        // Sin valor por defecto ni etapa .custom, los registros v1 no pueden migrar de forma ligera
         var prioridad: Int
 
         init(guia: String, destinatario: String, prioridad: Int) {
@@ -884,6 +909,7 @@ do {
 do {
     let v2 = try ModelContainer(
         for: Schema(versionedSchema: EsquemaV2.self),
+        // Falla en ejecución porque .lightweight no tiene valor para rellenar la columna obligatoria prioridad
         migrationPlan: PlanDeMigracion.self,
         configurations: ModelConfiguration(url: archivo)
     )

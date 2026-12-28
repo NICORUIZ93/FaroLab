@@ -18,6 +18,8 @@ Ahora hay **tres** servidores con una copia cada uno. Necesitas unos 2 GB de mem
 
 ```yaml
 name: aurora-mongo
+# tres nodos permiten quórum de mayoría (2 de 3) para tolerar la caída de un miembro
+# wiredTigerCacheSizeGB acota la memoria de cada instancia en el laboratorio local
 services:
   m1:
     image: mongo:7.0
@@ -91,13 +93,16 @@ mdb10-caida
 `m10/estado.js`
 
 ```js
+// ordenar stateStr verifica rápido que la elección dejó un solo PRIMARY junto a los SECONDARY
 console.log(rs.status().members.map(m => m.stateStr).sort().join(", "));
 ```
 
 `m10/escribir.js`
 
 ```js
+// w: "majority" exige confirmación de la mayoría para que la escritura sobreviva a un failover o rollback
 db.avisos.insertOne({ n: db.avisos.countDocuments() + 1 }, { writeConcern: { w: "majority" } });
+// compara db.hello().primary para confirmar el cambio de primario tras la caída de m1
 console.log("nuevo primario distinto de m1:", db.hello().primary !== "m1:27017");
 console.log("guardados:", db.avisos.countDocuments());
 ```
@@ -189,12 +194,14 @@ services:
 ```js
 sh.addShard("s1/s1:27017");
 sh.addShard("s2/s2:27017");
+// la clave hashed sobre guia reparte las escrituras de forma uniforme entre ambos shards
 sh.shardCollection("tienda.envios", { guia: "hashed" });
 db = db.getSiblingDB("tienda");
 db.envios.insertMany(Array.from({ length: 1000 }, (_, i) => ({ guia: `G-${i}`, ciudad: i % 2 ? "Cali" : "Bogotá" })));
 console.log("total por mongos:", db.envios.countDocuments());
 const cuantos = filtro => db.envios.find(filtro).explain().queryPlanner.winningPlan.shards.length;
 console.log("por guia:", cuantos({ guia: "G-7" }), "shard");
+// sin la shard key en el filtro, mongos debe consultar todos los shards (scatter-gather)
 console.log("por ciudad:", cuantos({ ciudad: "Cali" }), "shards");
 ```
 
@@ -266,10 +273,12 @@ mdb10-proyecto
 db.productos.drop();
 db.pedidos.drop();
 db.productos.insertMany([{ _id: "A1", precio: 30, stock: 5 }, { _id: "A2", precio: 100, stock: 1 }]);
+// el validador bloquea cantidades nulas/negativas y totales negativos en el servidor
 db.createCollection("pedidos", { validator: { $jsonSchema: {
   required: ["referencia", "cliente", "sku", "unidades", "total"],
   properties: { unidades: { bsonType: "int", minimum: 1 }, total: { bsonType: "int", minimum: 0 } },
 } } });
+// el índice único sobre referencia impone idempotencia ante reintentos de la misma compra
 db.pedidos.createIndex({ referencia: 1 }, { unique: true });
 console.log("tienda creada");
 ```
@@ -310,6 +319,7 @@ comprar("r1", "Ana", "A1", 2);     // el navegador reenvió la misma compra
 db.pedidos.aggregate([{ $group: { _id: "$cliente", total: { $sum: "$total" } } }, { $sort: { _id: 1 } }])
   .forEach(f => console.log("ventas", f._id, f.total));
 
+// estas aserciones validan los invariantes: sin stock negativo, conservación de unidades e idempotencia
 const revisar = (nombre, ok) => console.log(ok ? "OK" : "FALLA", nombre);
 const vendidas = sku => db.pedidos.find({ sku }).toArray().reduce((s, p) => s + p.unidades, 0);
 revisar("stock sin negativos", db.productos.countDocuments({ stock: { $lt: 0 } }) === 0);

@@ -49,6 +49,7 @@ Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas par
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Activa soporte de JSX y recarga rápida de React en Vite.
 export default defineConfig({ plugins: [react()] });
 ```
 
@@ -80,6 +81,7 @@ export default defineConfig({ plugins: [react()] });
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
+// Monta App en #root para que React controle la navegación y los formularios.
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
@@ -130,6 +132,7 @@ import { Routes, Route, Link } from 'react-router';
 const Inicio = () => <h1>Inicio</h1>;
 const Productos = () => <h1>Catálogo</h1>;
 
+// Link actualiza el historial sin recargar la página para conservar el estado de la SPA.
 export function Rutas() {
   return (
     <>
@@ -137,6 +140,7 @@ export function Rutas() {
       <Routes>
         <Route path="/" element={<Inicio />} />
         <Route path="/productos" element={<Productos />} />
+        {/* La ruta comodín captura URLs desconocidas y evita una pantalla en blanco */}
         <Route path="*" element={<h1>No existe</h1>} />
       </Routes>
     </>
@@ -155,9 +159,11 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { Rutas } from '../src/Rutas.jsx';
 
+// MemoryRouter evita depender de window.location y permite probar cualquier URL inicial en jsdom.
 const abrir = url => render(<MemoryRouter initialEntries={[url]}><Rutas /></MemoryRouter>);
 const titulo = () => screen.getByRole('heading').textContent;
 
+// cleanup limpia el DOM entre URLs para que getByRole('heading') evalúe solo la pantalla actual.
 for (const url of ['/', '/productos', '/nada']) { abrir(url); console.log(url, '->', titulo()); cleanup(); }
 abrir('/');
 await userEvent.setup().click(screen.getByRole('link', { name: 'Productos' }));
@@ -208,6 +214,7 @@ import { useParams } from 'react-router';
 const PRODUCTOS = { 42: 'Teclado', 43: 'Mouse' };
 
 export function Detalle() {
+  // useParams entrega siempre texto; el guard evita mostrar una vista rota si el id no existe.
   const { id } = useParams();
   const nombre = PRODUCTOS[id];
   if (!nombre) return <p>No existe el producto {id}</p>;
@@ -226,6 +233,7 @@ import { Detalle } from '../src/Detalle.jsx';
 for (const url of ['/productos/42', '/productos/99']) {
   const { container } = render(
     <MemoryRouter initialEntries={[url]}>
+      {/* Route declara el patrón :id para que useParams extraiga el segmento dinámico */}
       <Routes><Route path="/productos/:id" element={<Detalle />} /></Routes>
     </MemoryRouter>);
   console.log(url, '->', container.textContent);
@@ -284,12 +292,14 @@ function validar({ nombre, unidades }) {
 export function Pedido({ alEnviar }) {
   const [valores, setValores] = useState({ nombre: '', unidades: '0' });
   const [intentado, setIntentado] = useState(false);
+  // Los errores se derivan de valores en cada render para no desincronizar dos estados.
   const errores = validar(valores);
   const campo = (nombre, etiqueta, tipo = 'text') => (
     <label>
       {etiqueta}
       <input type={tipo} value={valores[nombre]} aria-describedby={`error-${nombre}`}
              onChange={e => setValores(v => ({ ...v, [nombre]: e.target.value }))} />
+      {/* Enlazado con aria-describedby para que el lector de pantalla anuncie el error tras intentar enviar */}
       <span id={`error-${nombre}`} className="error">{intentado && errores[nombre]}</span>
     </label>
   );
@@ -315,6 +325,7 @@ import { BrowserRouter } from 'react-router';
 import { Rutas } from './Rutas.jsx';
 import { Pedido } from './Pedido.jsx';
 
+// BrowserRouter debe envolver la UI que usa Route o Link para compartir el contexto de navegación.
 export default function App() {
   return (
     <BrowserRouter>
@@ -335,9 +346,11 @@ import { Pedido } from '../src/Pedido.jsx';
 
 const { container } = render(<Pedido alEnviar={p => console.log('enviado:', JSON.stringify(p))} />);
 const usuario = userEvent.setup();
+// Simula primero un envío vacío para comprobar que los errores aparecen solo tras intentar enviar.
 await usuario.click(screen.getByRole('button'));
 console.log('vacío:', [...container.querySelectorAll('.error')].map(e => e.textContent).join(' | '));
 await usuario.type(screen.getByRole('textbox'), 'Ana');
+// type="number" tiene rol accesible spinbutton y se convierte a Number al entregar el pedido.
 await usuario.clear(screen.getByRole('spinbutton'));
 await usuario.type(screen.getByRole('spinbutton'), '3');
 await usuario.click(screen.getByRole('button'));

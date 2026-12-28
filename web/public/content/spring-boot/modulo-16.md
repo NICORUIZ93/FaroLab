@@ -551,6 +551,170 @@ grep -c 'setAllowedOriginPatterns("http://localhost:\*")' src/main/java/co/repar
 
 **Para ir más allá:** [WebSocket en la documentación de Spring](https://docs.spring.io/spring-framework/reference/web/websocket.html) · [El protocolo STOMP](https://stomp.github.io/stomp-specification-1.2.html) · [Seguridad de WebSocket y el origen (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#websocket-implementation-hints)
 
+### Tema 7: Varias copias y broker externo con enableStompBrokerRelay · Avanzado · 25 min
+
+#### Explicación
+
+`enableSimpleBroker("/topic")` guarda las suscripciones en la RAM de **una sola** instancia de `reparto-api`. Cuando despliegas dos o más copias detrás de un balanceador, un conductor conectado a la copia B envía una posición que el observador conectado a la copia A nunca recibe.
+
+**Para qué sirve:** permitir escalar horizontalmente el servidor WebSocket sin perder mensajes entre réplicas.
+
+**Cómo se hace:** se reemplaza el broker en memoria por un **broker STOMP externo** (por ejemplo RabbitMQ con el plugin `rabbitmq_stomp` en el puerto `61613`) usando `enableStompBrokerRelay("/topic")`. Todas las copias se conectan al mismo broker mediante TCP (`io.projectreactor.netty:reactor-netty`).
+
+**Por qué importa el balanceador:** el WebSocket vive sobre una conexión TCP larga, pero si además habilitas fallbacks HTTP/SockJS debes activar *sticky sessions* durante el handshake.
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e0f2fe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#0284c7', 'lineColor': '#334155', 'secondaryColor': '#fef3c7', 'tertiaryColor': '#dcfce7'}}}%%
+flowchart LR
+    LB["Balanceador (sticky handshake)"] --> A["Copia A (:18081)"]
+    LB --> B["Copia B (:18082)"]
+    A <-->|"STOMP relay :61613"| RMQ["RabbitMQ STOMP (externo)"]
+    B <-->|"STOMP relay :61613"| RMQ
+    OBS["Observador (pedido 7)"] --- A
+    COND["Conductor (pedido 7)"] --- B
+```
+
+#### Ejemplos
+
+```animacion
+sb16-ws-broker
+```
+
+**Ejemplo 1 · Reproducir el fallo con dos copias en vivo**
+
+Si pasas el puerto como tercer argumento (`const puerto = process.argv[3] || 8080`) en `observador.mjs` y `conductor.mjs` y levantas dos copias del mismo `jar` en `:18081` y `:18082`, el observador conectado a la copia A no recibe lo enviado a la copia B:
+
+```bash
+java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18081 &
+java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18082 &
+node clientes/observador.mjs 7 18081 > obs-18081.txt 2>&1 &
+sleep 1
+node clientes/conductor.mjs 7 18082
+cat obs-18081.txt
+grep -c recibido obs-18081.txt
+```
+
+```salida
+posición enviada al pedido 7 en :18082
+suscrito al pedido 7 en :18081
+0
+```
+
+![Captura real (OpenJDK 25.0.5.1 + Spring Boot 4.2.0): dos copias aisladas con enableSimpleBroker (0 mensajes recibidos)](./figures/m16-tema7-dos-copias.png)
+
+**Ejemplo 2 · Activar `enableStompBrokerRelay` con Reactor Netty**
+
+Spring necesita un cliente TCP para hablar con el broker externo. En `build.gradle.kts` se añade `reactor-netty`:
+
+`reparto-api/build.gradle.kts`
+
+```kotlin
+dependencies {
+	implementation("org.springframework.boot:spring-boot-starter-webmvc")
+	implementation("org.springframework.boot:spring-boot-starter-websocket")
+	// Cliente TCP requerido por enableStompBrokerRelay para conectarse al broker STOMP
+	implementation("io.projectreactor.netty:reactor-netty")
+	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-websocket-test")
+	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+```
+
+`reparto-api/src/main/java/co/reparto/api/WebSocketConfig.java`
+
+```java
+package co.reparto.api;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.messaging.simp.config.MessageBrokerRegistry;
+import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
+import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
+import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
+
+@Configuration
+@EnableWebSocketMessageBroker
+public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
+
+	// Conserva el broker en memoria en pruebas locales y activa el relay solo cuando hay broker externo.
+	@Value("${reparto.ws.broker:simple}")
+	private String tipoBroker;
+
+	@Value("${reparto.ws.relay-host:localhost}")
+	private String relayHost;
+
+	@Value("${reparto.ws.relay-port:61613}")
+	private int relayPort;
+
+	@Value("${reparto.ws.relay-user:guest}")
+	private String relayUser;
+
+	@Value("${reparto.ws.relay-pass:guest}")
+	private String relayPass;
+
+	@Override
+	public void registerStompEndpoints(StompEndpointRegistry registry) {
+		// Solo se aceptan orígenes explícitos; nunca "*".
+		registry.addEndpoint("/ws-reparto").setAllowedOriginPatterns("http://localhost:*");
+	}
+
+	@Override
+	public void configureMessageBroker(MessageBrokerRegistry registry) {
+		registry.setApplicationDestinationPrefixes("/app");
+		if ("relay".equalsIgnoreCase(tipoBroker)) {
+			// Todas las copias reenvían suscripciones y publicaciones al mismo broker STOMP externo.
+			registry.enableStompBrokerRelay("/topic")
+					.setRelayHost(relayHost)
+					.setRelayPort(relayPort)
+					.setClientLogin(relayUser)
+					.setClientPasscode(relayPass)
+					.setSystemLogin(relayUser)
+					.setSystemPasscode(relayPass);
+		} else {
+			registry.enableSimpleBroker("/topic");
+		}
+	}
+}
+```
+
+La compilación y las pruebas existentes con `reparto.ws.broker=simple` se verificaron en verde con `./gradlew test` (`BUILD SUCCESSFUL`).
+
+**Ejemplo 3 · Broker RabbitMQ con STOMP (requiere Docker)**
+
+Este paso **no se ejecutó** en el entorno de verificación (sin Docker/RabbitMQ instalados). En tu máquina con Docker, guarda `compose.yaml` y activa `rabbitmq_stomp` para probar ambas copias con `--reparto.ws.broker=relay`:
+
+`reparto-api/compose.yaml`
+
+```yaml
+services:
+  rabbitmq:
+    # Imagen oficial con panel web en :15672; habilita STOMP en :61613 al arrancar
+    image: rabbitmq:4-management
+    ports:
+      - "61613:61613"
+      - "15672:15672"
+    # Activa el plugin STOMP antes de lanzar el servidor de mensajería
+    command: sh -c "rabbitmq-plugins enable --offline rabbitmq_stomp && exec rabbitmq-server"
+```
+
+```bash
+docker compose up -d
+java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18081 --reparto.ws.broker=relay &
+java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18082 --reparto.ws.broker=relay &
+```
+
+*(En producción, reemplaza `guest`/`guest` por credenciales dedicadas leídas desde variables de entorno y cifra el canal interno con TLS.)*
+
+#### Comprueba que funciona
+
+1. Con `enableSimpleBroker` y dos copias en `:18081` y `:18082`, repite la prueba del Ejemplo 1: `grep -c recibido obs-18081.txt` devuelve `0`.
+2. Añade `reactor-netty`, actualiza `WebSocketConfig.java` y ejecuta `./gradlew test`. Debes ver: `BUILD SUCCESSFUL`.
+3. **Rompe y comprueba · 2 min:** arranca una copia con `--reparto.ws.broker=relay --reparto.ws.relay-port=61699` (sin ningún broker escuchando en ese puerto). Verás en el log los errores de conexión TCP del `StompBrokerRelayMessageHandler` porque no existe el broker externo.
+
+**Si no ves eso:** `NoClassDefFoundError` de Netty al usar `enableStompBrokerRelay` → falta `implementation("io.projectreactor.netty:reactor-netty")` en `build.gradle.kts`. Si en Docker RabbitMQ rechaza la conexión desde `localhost`, confirma que `rabbitmq_stomp` quedó habilitado y que el puerto `61613` está publicado.
+
+**Para ir más allá:** [Broker relay externo en Spring WebSocket](https://docs.spring.io/spring-framework/reference/web/websocket/stomp/handle-broker-relay.html) · [Plugin STOMP de RabbitMQ](https://www.rabbitmq.com/docs/stomp)
+
 ## Autoevaluación del capítulo
 
 ```practica
@@ -577,4 +741,17 @@ opciones:
 pista: Da estructura de "temas" al canal crudo.
 paso: Un WebSocket crudo solo pasa bytes.
 paso: STOMP añade destinos y suscripciones, como una mensajería.
+```
+
+```practica
+id: sb16-broker-externo
+pregunta: Si despliegas dos copias de reparto-api con WebSockets STOMP, ¿por qué enableSimpleBroker falla?
+opciones:
+- Porque no soporta JSON
+- [x] Porque cada copia guarda sus suscripciones en su propia RAM y los mensajes no cruzan entre copias
+- Porque bloquea el puerto 8080
+- Porque STOMP no permite más de un usuario
+pista: Piensa dónde viven los suscriptores cuando hay dos procesos distintos.
+paso: Cada copia tiene su propia memoria aislada.
+paso: Un broker STOMP externo (enableStompBrokerRelay) centraliza suscripciones y entregas entre todas las copias.
 ```

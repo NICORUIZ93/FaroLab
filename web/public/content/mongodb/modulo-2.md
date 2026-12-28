@@ -126,6 +126,7 @@ mdb02-referencia
 `m02/referencia.js`
 
 ```js
+// al referenciar por clienteId, el cambio de nombre se refleja al instante sin reescribir pedidos
 db.clientes.insertOne({ _id: "C1", nombre: "Ana" });
 db.pedidos.updateOne({ _id: "P-001" }, { $set: { clienteId: "C1" } });
 db.clientes.updateOne({ _id: "C1" }, { $set: { nombre: "Ana María" } });
@@ -135,6 +136,7 @@ const unir = () => db.pedidos.aggregate([
 ]).next();
 console.log("P-001 lo pidió", unir().cliente[0].nombre);
 
+// MongoDB no impone integridad referencial: al borrar C1, $lookup devuelve un arreglo vacío
 db.clientes.deleteOne({ _id: "C1" });
 console.log("tras borrar el cliente:", unir().cliente.length);
 ```
@@ -176,6 +178,7 @@ mdb02-limite
 `m02/limite.js`
 
 ```js
+// ningún documento BSON puede superar 16 MB; el servidor rechaza la escritura completa
 try {
   db.log.insertOne({ datos: "x".repeat(17 * 1024 * 1024) });
 } catch (e) {
@@ -183,6 +186,7 @@ try {
 }
 db.sensores.drop();
 for (let i = 1; i <= 5; i++) {
+  // $slice: -3 acota el arreglo a los últimos 3 valores y evita crecimiento ilimitado
   db.sensores.updateOne({ _id: "s1" },
     { $push: { ultimos: { $each: [i], $slice: -3 } }, $inc: { total: 1 } },
     { upsert: true });

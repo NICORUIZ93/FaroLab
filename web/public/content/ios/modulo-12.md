@@ -76,6 +76,7 @@ struct Llavero {
     func guardar(_ valor: String, cuenta: String) throws {
         let datos = Data(valor.utf8)
         let cambio = [kSecValueData as String: datos]
+        // Se intenta actualizar primero porque SecItemAdd falla con errSecDuplicateItem si la cuenta ya existe.
         let estado = SecItemUpdate(consulta(cuenta) as CFDictionary, cambio as CFDictionary)
         if estado == errSecItemNotFound {
             var alta = consulta(cuenta)
@@ -102,6 +103,7 @@ struct Llavero {
 
     func borrar(cuenta: String) throws {
         let estado = SecItemDelete(consulta(cuenta) as CFDictionary)
+        // Tratar errSecItemNotFound como éxito hace que borrar sea idempotente al cerrar sesión.
         guard estado == errSecSuccess || estado == errSecItemNotFound else {
             throw ErrorLlavero.estado(estado)
         }
@@ -113,6 +115,7 @@ struct Llavero {
 
 ```swift
 let llavero = Llavero(servicio: "com.farolab.ruta")
+// Limpieza previa para que ejecuciones repetidas partan siempre de un Llavero sin residuos.
 try llavero.borrar(cuenta: "token")
 
 try llavero.guardar("secreto-abc", cuenta: "token")
@@ -142,11 +145,13 @@ El secreto se guardó, se leyó igual y se borró. Se empezó con un `borrar` po
 let llavero = Llavero(servicio: "com.farolab.ruta")
 try llavero.borrar(cuenta: "token")
 
+// Sobrescribir la misma cuenta valida el camino de SecItemUpdate y la lectura posterior del valor nuevo.
 try llavero.guardar("versión-1", cuenta: "token")
 try llavero.guardar("versión-2", cuenta: "token")
 print("tras cambiar:", try llavero.leer(cuenta: "token"))
 try llavero.borrar(cuenta: "token")
 
+// Leer tras borrar confirma que no quedan copias obsoletas y que se lanza ErrorLlavero.noEncontrado.
 do {
     _ = try llavero.leer(cuenta: "token")
 } catch {
@@ -180,6 +185,7 @@ if CommandLine.arguments.count > 1 && CommandLine.arguments[1] == "limpiar" {
     ajustes.removeObject(forKey: "token")
     print("limpio")
 } else {
+    // Se guarda el mismo token en Llavero y UserDefaults para contrastar el almacenamiento cifrado frente al texto plano.
     try llavero.guardar("secreto-abc", cuenta: "token")
     ajustes.set("secreto-abc", forKey: "token")
     ajustes.synchronize()
@@ -213,6 +219,7 @@ El valor aparece en claro en el archivo de ajustes y **no** aparece al consultar
 
 ```swift
 let bueno = Llavero(servicio: "com.farolab.ruta.pruebas")
+// Cambiar `servicio` aísla entradas del Llavero; una app o módulo distinto no debe recuperar el mismo secreto.
 let otro = Llavero(servicio: "com.otra.app")
 
 try bueno.borrar(cuenta: "token")
@@ -322,6 +329,7 @@ import Foundation
 
 let url = URL(string: "https://127.0.0.1:8443")!
 do {
+    // Sin delegado de fijación ni CA confiable, URLSession rechaza el certificado autofirmado por defecto.
     _ = try await URLSession.shared.data(from: url)
     print("respuesta recibida")
 } catch {
@@ -358,6 +366,7 @@ final class Fijador: NSObject, URLSessionDelegate, Sendable {
         _ session: URLSession,
         didReceive challenge: URLAuthenticationChallenge
     ) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
+        // Cualquier desafío distinto de serverTrust o sin cadena válida se cancela en lugar de aceptar a ciegas.
         guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
               let confianza = challenge.protectionSpace.serverTrust,
               let cadena = SecTrustCopyCertificateChain(confianza) as? [SecCertificate],
@@ -366,6 +375,7 @@ final class Fijador: NSObject, URLSessionDelegate, Sendable {
             return (.cancelAuthenticationChallenge, nil)
         }
         let datos = SecCertificateCopyData(certificado) as Data
+        // Se compara la huella SHA-256 del certificado hoja para detectar intermediarios aunque el sistema confíe en su CA.
         let huella = SHA256.hash(data: datos).map { String(format: "%02x", $0) }.joined()
         if huella == huellaEsperada {
             return (.useCredential, URLCredential(trust: confianza))
@@ -382,6 +392,7 @@ import Foundation
 
 let huella = CommandLine.arguments[1]
 let sesion = URLSession(
+    // .ephemeral evita persistir caché o cookies en disco mientras se verifica la conexión fijada.
     configuration: .ephemeral,
     delegate: Fijador(huellaEsperada: huella),
     delegateQueue: nil)
@@ -424,6 +435,7 @@ Con otra huella la conexión se **cancela** antes de enviar nada. Eso es exactam
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- NSAllowsArbitraryLoads desactiva ATS de forma global; solo se justifica temporalmente y dispara revisión en App Store. -->
 <plist version="1.0">
 <dict>
     <key>NSAppTransportSecurity</key>
@@ -487,8 +499,10 @@ import Foundation
 import os
 
 let registro = Logger(subsystem: "com.farolab.ruta", category: "red")
+// En os.Logger los valores interpolados se censuran por defecto salvo que se marquen explícitamente como .public.
 registro.notice("marca-uno: reintento \(2, privacy: .public) de \(5, privacy: .public)")
 registro.error("marca-dos: la sincronización falló")
+// La pausa permite que el demonio de registro unificado vacíe los mensajes antes de terminar el proceso CLI.
 Thread.sleep(forTimeInterval: 1)
 print("escrito")
 ```
@@ -516,6 +530,7 @@ import os
 
 let registro = Logger(subsystem: "com.farolab.ruta", category: "sesion")
 let correo = "marta@ejemplo.com"
+// Omitir `privacy:` tiene el mismo efecto que .private en el sistema: protege datos personales frente a fugas en logs.
 registro.notice("marca-tres: entró \(correo, privacy: .private) con \(3, privacy: .public) permisos")
 registro.notice("marca-tresb: entró \(correo) sin marcar")
 Thread.sleep(forTimeInterval: 1)
@@ -553,6 +568,7 @@ final class Suscriptor: NSObject, MXMetricManagerSubscriber {
 }
 
 let suscriptor = Suscriptor()
+// MXMetricManager entrega informes de energía y fallos en lotes del sistema; en macOS/CLI solo se valida la suscripción.
 MXMetricManager.shared.add(suscriptor)
 print("suscrito")
 print("informes ya entregados:", MXMetricManager.shared.pastPayloads.count)
@@ -577,6 +593,7 @@ El código compila y se suscribe, pero no hay informes: el sistema los entrega p
 `ruta-seguridad/Sources/Ruta/main.swift`
 
 ```swift
+// `print` escribe en stdout y no entra al registro unificado de Apple, por lo que no se puede consultar con `log show`.
 print("marca-cuatro: esto va solo a la salida estándar")
 ```
 
@@ -670,6 +687,7 @@ import Testing
 @testable import Sincronizacion
 
 @Test func laEsperaSeDuplicaYTieneTope() {
+    // Verifica backoff exponencial y límite superior para evitar esperas infinitas
     let retroceso = Retroceso(base: .seconds(1), tope: .seconds(30))
     #expect(retroceso.espera(intento: 0) == .seconds(1))
     #expect(retroceso.espera(intento: 1) == .seconds(2))
@@ -823,6 +841,7 @@ import Testing
 @testable import Sincronizacion
 
 @Test func reintentaConEsperasCrecientesHastaQueFunciona() async {
+    // Inyecta un reloj falso para probar reintentos sin dormir segundos reales
     let esperas = Esperas()
     let cola = Cola(dormir: { await esperas.anotar($0) })
     let servidor = ServidorFalso(fallosAntes: 2)
@@ -869,6 +888,7 @@ import Testing
 @testable import Sincronizacion
 
 @Test func unaRespuestaPerdidaNoDuplicaElEfecto() async {
+    // Comprueba idempotencia cuando el servidor procesa pero la respuesta se pierde
     let cola = Cola(dormir: { _ in })
     let servidor = ServidorFalso(respuestasPerdidas: 1)
     let operacion = Operacion(carga: "cobro-9")
@@ -903,6 +923,7 @@ import Testing
 @testable import Sincronizacion
 
 actor ServidorIngenuo: Servidor {
+    // Simula un servidor sin clave de idempotencia para evidenciar el doble cobro
     private(set) var cobros: [String] = []
     private var respuestasPerdidas = 1
 

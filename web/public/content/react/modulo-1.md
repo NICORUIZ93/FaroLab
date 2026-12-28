@@ -48,6 +48,7 @@ Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas par
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Habilita la transformación de JSX y Fast Refresh al servir o empaquetar con Vite.
 export default defineConfig({ plugins: [react()] });
 ```
 
@@ -79,6 +80,7 @@ export default defineConfig({ plugins: [react()] });
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
+// Monta la raíz de React en #root para que App controle todo lo que se dibuja en la página.
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
@@ -141,11 +143,13 @@ export function Encabezado() {
 `m01/probar/jsx.jsx`
 
 ```jsx
+// El entorno jsdom debe registrarse antes de render para simular el DOM en Node.
 import './entorno.js';
 import { render } from '@testing-library/react';
 import { Encabezado } from '../src/Encabezado.jsx';
 
 const { container } = render(<Encabezado />);
+// Recorre cada nodo hermano del fragmento para comprobar el escape XSS del <script>.
 for (const nodo of container.children) console.log(nodo.outerHTML);
 ```
 
@@ -189,9 +193,11 @@ rx01-props
 `m01/src/TarjetaProducto.jsx`
 
 ```jsx
+// Valor por defecto al desestructurar para que agotado sea opcional sin mutar props.
 export function TarjetaProducto({ nombre, precio, agotado = false }) {
   return (
     <article>
+      {/* && evita añadir texto cuando agotado es false, manteniendo la salida limpia */}
       {nombre} · ${precio}{agotado && ' · agotado'}
     </article>
   );
@@ -205,6 +211,7 @@ import './entorno.js';
 import { render } from '@testing-library/react';
 import { TarjetaProducto } from '../src/TarjetaProducto.jsx';
 
+// Pasar agotado sin valor equivale a true; el fragmento evita un contenedor HTML extra.
 const { container } = render(
   <>
     <TarjetaProducto nombre="Teclado" precio={30} />
@@ -250,6 +257,7 @@ rx01-componer
 `m01/src/Panel.jsx`
 
 ```jsx
+// children permite reutilizar el contenedor con cualquier contenido sin acoplarlo a TarjetaProducto.
 export function Panel({ titulo, children }) {
   return (
     <section>
@@ -266,6 +274,7 @@ export function Panel({ titulo, children }) {
 import { Panel } from './Panel.jsx';
 import { TarjetaProducto } from './TarjetaProducto.jsx';
 
+// Compone la pantalla pasando las tarjetas como children para separar estructura y contenido.
 export default function App() {
   return (
     <Panel titulo="Catálogo">
@@ -279,6 +288,7 @@ export default function App() {
 `m01/probar/componer.jsx`
 
 ```jsx
+// Inicializa jsdom y renderiza App para inspeccionar el árbol HTML resultante de la composición.
 import './entorno.js';
 import { render } from '@testing-library/react';
 import App from '../src/App.jsx';

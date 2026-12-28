@@ -53,6 +53,7 @@ Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas par
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Activa el plugin oficial de React para transformar JSX y soportar recarga rápida.
 export default defineConfig({ plugins: [react()] });
 ```
 
@@ -84,6 +85,7 @@ export default defineConfig({ plugins: [react()] });
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
+// Crea la raíz de React sobre #root y renderiza la tienda completa.
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
@@ -139,12 +141,14 @@ const FilaMemo = memo(Fila);
 
 export function Panel({ modo }) {
   const [clics, setClics] = useState(0);
+  // Mantiene la referencia de la función entre renders para que memo pueda omitir el repintado.
   const estable = useCallback(() => {}, []);
   return (
     <>
       <button onClick={() => setClics(c => c + 1)}>{clics}</button>
       <ul>
         {modo === 'sin memo' && <Fila alElegir={estable} />}
+        {/* Una función literal nueva en cada render cambia la prop y anula el efecto de memo */}
         {modo === 'memo con función nueva' && <FilaMemo alElegir={() => {}} />}
         {modo === 'memo + useCallback' && <FilaMemo alElegir={estable} />}
       </ul>
@@ -162,6 +166,7 @@ import userEvent from '@testing-library/user-event';
 import { Panel, cuenta } from '../src/Renders.jsx';
 
 const usuario = userEvent.setup();
+// Reinicia el contador y desmonta cada modo con cleanup para comparar renders en igualdad de condiciones.
 for (const modo of ['sin memo', 'memo con función nueva', 'memo + useCallback']) {
   cuenta.n = 0;
   render(<Panel modo={modo} />);
@@ -225,6 +230,7 @@ export function Contador() {
   const [n, setN] = useState(0);
   return (
     <>
+      {/* <output> expone el rol status para verificar el valor visible sin depender del estado interno */}
       <output>{n}</output>
       <button onClick={() => setN(n + 1)}>Sumar</button>
     </>
@@ -239,6 +245,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Contador } from '../src/Contador.jsx';
 
+// Comprueba el contrato visible por rol y nombre accesible para sobrevivir a refactorizaciones internas.
 test('empieza en cero', () => {
   render(<Contador />);
   expect(screen.getByRole('status').textContent).toBe('0');
@@ -296,6 +303,7 @@ rx09-proyecto
 ```js
 export async function pedir(ruta, opciones) {
   const r = await fetch(ruta, opciones);
+  // Convierte respuestas HTTP de error en excepciones para activar la rama error de React Query.
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
@@ -310,11 +318,13 @@ const carrito = createSlice({
   name: 'carrito',
   initialState: [],
   reducers: {
+    // createSlice usa Immer internamente: permite escribir cambios directos que producen una copia inmutable.
     agregado(estado, { payload }) {
       const linea = estado.find(i => i.id === payload.id);
       if (linea) linea.unidades += 1;
       else estado.push({ ...payload, unidades: 1 });
     },
+    // Devuelve un arreglo nuevo vacío para reemplazar el estado sin mutar la referencia previa.
     vaciado: () => [],
   },
 });
@@ -350,9 +360,11 @@ function Catalogo() {
 function Carrito() {
   const items = useSelector(s => s.carrito);
   const dispatch = useDispatch();
+  // Deriva el total del carrito para no desincronizar un valor duplicado en el store.
   const total = items.reduce((t, i) => t + i.precio * i.unidades, 0);
   const pedido = useMutation({
     mutationFn: () => pedir('/pedidos', { method: 'POST', body: JSON.stringify(items) }),
+    // Solo vacía en onSuccess: si el servidor falla, el usuario conserva su carrito.
     onSuccess: () => dispatch(vaciado()),
   });
   return (
@@ -387,6 +399,7 @@ import { BrowserRouter } from 'react-router';
 import { crearStore } from './carrito.js';
 import { Tienda } from './Tienda.jsx';
 
+// Se crean fuera de App para conservar el carrito y la caché de consultas entre renders.
 const store = crearStore();
 const consultas = new QueryClient();
 
@@ -425,11 +438,13 @@ import { Tienda } from '../src/Tienda.jsx';
 const PRODUCTOS = [{ id: 'p1', nombre: 'Teclado', precio: 30 }, { id: 'p2', nombre: 'Mouse', precio: 20 }];
 
 function abrir(estadoPedido) {
+  // Simular fetch permite probar éxito y error 500 sin depender de un backend real.
   globalThis.fetch = vi.fn(async ruta => ruta === '/pedidos'
     ? new Response('{}', { status: estadoPedido })
     : new Response(JSON.stringify(PRODUCTOS)));
   render(
     <Provider store={crearStore()}>
+      {/* retry: false evita demoras por reintentos al verificar errores HTTP en la prueba */}
       <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
         <MemoryRouter><Tienda /></MemoryRouter>
       </QueryClientProvider>

@@ -56,6 +56,7 @@ let package = Package(
 `ruta-final/Sources/Dominio/Envio.swift`
 
 ```swift
+// Codable, Sendable y Equatable en el dominio permiten decodificar, cruzar actores y probar estados sin envoltorios.
 public enum EstadoEnvio: String, Codable, Sendable, Equatable {
     case pendiente
     case enRuta
@@ -133,6 +134,7 @@ enum Registro {
 ```swift
 @testable import Dominio
 
+// Datos desordenados adrede (entregado primero, frágil después) para que las pruebas detecten si falla el ordenamiento.
 let muestra = [
     Envio(id: "EN-4473", destinatario: "Sara Paz", barrio: "Chapinero", estado: .entregado, fragil: false),
     Envio(id: "EN-4472", destinatario: "Luis Pardo", barrio: "Usaquén", estado: .enRuta, fragil: false),
@@ -150,6 +152,7 @@ import XCTest
 final class OrdenTests: XCTestCase {
     func testOrdenDeLaRuta() {
         Registro.reiniciar()
+        // Se registra el orden completo para verificar visualmente la prioridad de frágiles, barrio y estado.
         for envio in ordenarRuta(muestra) {
             Registro.anotar("\(envio.id) \(envio.barrio) \(envio.fragil ? "frágil" : "normal") \(envio.estado.rawValue)")
         }
@@ -186,6 +189,7 @@ final class ResumenTests: XCTestCase {
         Registro.reiniciar()
         let hoy = resumen(muestra)
         Registro.anotar("por entregar \(hoy.porEntregar), entregados \(hoy.entregados), frágiles por entregar \(hoy.fragilesPorEntregar)")
+        // Probar la lista vacía asegura que los contadores arranquen en cero y no fallen por índice.
         let vacio = resumen([])
         Registro.anotar("lista vacía: \(vacio.porEntregar), \(vacio.entregados), \(vacio.fragilesPorEntregar)")
         Registro.guardar("resumen")
@@ -221,6 +225,7 @@ final class CodificacionTests: XCTestCase {
         let envio = try JSONDecoder().decode(Envio.self, from: bueno)
         Registro.anotar("leído: \(envio.id) en estado \(envio.estado.rawValue)")
 
+        // Un estado desconocido debe fallar al decodificar en vez de inventar un caso y corromper silenciosamente la ruta.
         let raro = Data(#"{"id":"EN-2","destinatario":"Ana","barrio":"Suba","estado":"perdido","fragil":false}"#.utf8)
         do {
             _ = try JSONDecoder().decode(Envio.self, from: raro)
@@ -292,6 +297,7 @@ final class RompeOrdenTests: XCTestCase {
         let ordenados = ordenarRuta(muestra)
         Registro.anotar("orden: \(ordenados.map(\.id).joined(separator: ", "))")
         Registro.guardar("rompe-orden")
+        // Si una regresión ignora el estado al ordenar, el envío ya entregado dejará de quedar al final.
         XCTAssertEqual(ordenados.last?.id, "EN-4473", "lo entregado debe quedar al final")
     }
 }
@@ -421,9 +427,11 @@ public struct ClienteHTTP: ClienteEnvios {
         } catch {
             throw ErrorDeRed.sinConexion
         }
+        // URLSession no lanza error para respuestas 4xx/5xx; se valida el código HTTP para no intentar decodificar un error.
         if let http = respuesta as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
             throw ErrorDeRed.servidor(http.statusCode)
         }
+        // Separar fallo de red y fallo de JSON permite mostrar mensajes distintos y decidir cuándo reintentar.
         do {
             return try JSONDecoder().decode([Envio].self, from: datos)
         } catch {
@@ -447,10 +455,12 @@ public struct CopiaLocal: Sendable {
     }
 
     public func guardar(_ envios: [Envio]) throws {
+        // .atomic escribe primero a un archivo temporal y lo reemplaza al final para evitar caché corrupta a mitad de escritura.
         try JSONEncoder().encode(envios).write(to: archivo, options: .atomic)
     }
 
     public func leer() -> [Envio]? {
+        // Un archivo ausente o ilegible se trata como caché fría (nil) para no ocultar el error real de red.
         guard let datos = try? Data(contentsOf: archivo) else { return nil }
         return try? JSONDecoder().decode([Envio].self, from: datos)
     }
@@ -488,9 +498,11 @@ public struct Repositorio: RepositorioDeEnvios {
     public func cargar() async throws -> Resultado {
         do {
             let envios = try await cliente.cargar()
+            // Si falla guardar la copia no se descarta la respuesta válida que ya se obtuvo del servidor.
             try? copia.guardar(envios)
             return Resultado(envios: envios, desdeCopia: false)
         } catch {
+            // Solo se devuelve caché si existe; de lo contrario se propaga el error original para avisar al usuario.
             if let guardados = copia.leer() {
                 return Resultado(envios: guardados, desdeCopia: true)
             }
@@ -553,6 +565,7 @@ final class ClienteTests: XCTestCase {
 
     func testCargaCorrecta() async throws {
         Registro.reiniciar()
+        // La sesión interceptada con URLProtocol permite probar el cliente real sin depender de red externa ni latencia.
         Falso.respuesta = { (200, jsonDeEnvios) }
         let envios = try await ClienteHTTP(sesion: sesionFalsa(), url: url).cargar()
         Registro.anotar("recibidos: \(envios.count)")
@@ -598,6 +611,7 @@ final class ClienteTests: XCTestCase {
 
     func testLosTresFallos() async {
         Registro.reiniciar()
+        // Se cubren los tres modos de fallo (HTTP 500, sin red y JSON inválido) para garantizar errores de dominio distintos.
         Falso.respuesta = { (500, Data()) }
         Registro.anotar("servidor responde 500 → \(await resultado())")
         Falso.respuesta = { throw URLError(.notConnectedToInternet) }
@@ -645,10 +659,12 @@ final class RepositorioTests: XCTestCase {
         let enLinea = try await repositorio.cargar()
         Registro.anotar("con red: \(enLinea.envios.count) envíos, desde copia: \(enLinea.desdeCopia)")
 
+        // Tras una carga exitosa, simular pérdida de red verifica el respaldo automático y la bandera `desdeCopia`.
         Falso.respuesta = { throw URLError(.notConnectedToInternet) }
         let sinRed = try await repositorio.cargar()
         Registro.anotar("sin red: \(sinRed.envios.count) envíos, desde copia: \(sinRed.desdeCopia)")
 
+        // Usar un archivo temporal nuevo confirma que sin caché previa el error sí llega al llamador.
         let vacio = Repositorio(
             cliente: ClienteHTTP(sesion: sesionFalsa(), url: url),
             copia: CopiaLocal(archivo: archivoTemporal()))
@@ -738,6 +754,7 @@ final class RepositorioTests: XCTestCase {
             copia: CopiaLocal(archivo: archivoTemporal()))
         Falso.respuesta = { (200, jsonDeEnvios) }
         _ = try? await repositorio.cargar()
+        // Hacer caer la red tras la primera carga atrapa el error silencioso de olvidar persistir la copia local.
         Falso.respuesta = { throw URLError(.notConnectedToInternet) }
         do {
             let resultado = try await repositorio.cargar()
@@ -794,9 +811,11 @@ public struct Repositorio: RepositorioDeEnvios {
     public func cargar() async throws -> Resultado {
         do {
             let envios = try await cliente.cargar()
+            // Versión restaurada: persistir tras cada carga correcta habilita el modo sin conexión en llamadas posteriores.
             try? copia.guardar(envios)
             return Resultado(envios: envios, desdeCopia: false)
         } catch {
+            // La copia solo actúa como respaldo; sin datos locales se relanza el error para no mostrar una lista vacía falsa.
             if let guardados = copia.leer() {
                 return Resultado(envios: guardados, desdeCopia: true)
             }
@@ -866,6 +885,7 @@ import Datos
 import Dominio
 import Observation
 
+// @MainActor garantiza que `estado` solo mute en el hilo principal y @Observable limita el redibujo a lo leído.
 @MainActor
 @Observable
 public final class PantallaRutaModelo {
@@ -894,6 +914,7 @@ public final class PantallaRutaModelo {
             }
         } catch let error as ErrorDeRed {
             estado = .error(Self.mensaje(error))
+        // Capturar errores ajenos a ErrorDeRed evita exponer detalles técnicos crudos en la interfaz.
         } catch {
             estado = .error("Algo salió mal. Inténtalo de nuevo.")
         }
@@ -924,6 +945,7 @@ struct RepoFalso: RepositorioDeEnvios {
     }
 }
 
+// Actor para poder mutar la cola de respuestas de forma segura bajo concurrencia al simular reintentos.
 actor RepoEnSecuencia: RepositorioDeEnvios {
     private var respuestas: [Result<Resultado, any Error>]
 
@@ -959,6 +981,7 @@ import XCTest
 final class ModeloTests: XCTestCase {
     func testCargaCorrecta() async {
         Registro.reiniciar()
+        // Inyectar RepoFalso aísla la transición inicial .cargando -> .lista de la red y del disco.
         let modelo = PantallaRutaModelo(repositorio: RepoFalso(resultado: .success(Resultado(envios: muestra, desdeCopia: false))))
         Registro.anotar("al crear: \(describir(modelo.estado))")
         await modelo.cargar()
@@ -999,6 +1022,7 @@ final class ModeloTests: XCTestCase {
         return describir(modelo.estado)
     }
 
+    // Se ejercitan vacío, copia local, errores conocidos y error ajeno para cubrir todas las ramas del switch.
     func testLosCincoEstados() async {
         Registro.reiniciar()
         Registro.anotar("sin envíos → \(await estado(para: .success(Resultado(envios: [], desdeCopia: false))))")
@@ -1041,6 +1065,7 @@ import XCTest
 final class ModeloTests: XCTestCase {
     func testReintentarDespuesDeUnError() async {
         Registro.reiniciar()
+        // RepoEnSecuencia comprueba que el modelo se recupera limpiamente al reintentar tras un fallo transitorio.
         let repositorio = RepoEnSecuencia([
             .failure(ErrorDeRed.sinConexion),
             .success(Resultado(envios: muestra, desdeCopia: false)),
@@ -1138,6 +1163,7 @@ final class RompeModeloTests: XCTestCase {
         Registro.anotar(describir(modelo.estado))
         Registro.guardar("rompe-modelo")
         guard case .lista(let envios, _) = modelo.estado else { return XCTFail("debía haber una lista") }
+        // Garantiza que el modelo aplique `ordenarRuta` y no entregue el arreglo crudo tal como llegó del repositorio.
         XCTAssertEqual(envios.first?.id, "EN-4471", "la ruta debe empezar por lo frágil")
     }
 }
@@ -1187,10 +1213,12 @@ public final class PantallaRutaModelo {
             if resultado.envios.isEmpty {
                 estado = .vacio
             } else {
+                // Restaurar `ordenarRuta` mantiene la regla de negocio en Presentacion/Dominio y no en cada vista SwiftUI.
                 estado = .lista(ordenarRuta(resultado.envios), desdeCopia: resultado.desdeCopia)
             }
         } catch let error as ErrorDeRed {
             estado = .error(Self.mensaje(error))
+        // El catch genérico resguarda la UI con un mensaje estable si aparece un error inesperado.
         } catch {
             estado = .error("Algo salió mal. Inténtalo de nuevo.")
         }
@@ -1276,6 +1304,7 @@ import Dominio
 import Presentacion
 import SwiftUI
 
+// Extraer estas funciones puras permite validar el aviso de copia y la etiqueta VoiceOver sin instanciar la vista.
 public func avisoDeCopia(_ estado: PantallaRutaModelo.Estado) -> String? {
     if case .lista(_, desdeCopia: true) = estado { return "Sin conexión: datos guardados" }
     return nil
@@ -1315,6 +1344,7 @@ public struct PantallaRuta: View {
                 Text("\(hoy.porEntregar) por entregar · \(hoy.entregados) entregados").font(.headline)
                 ForEach(envios) { envio in
                     Text("\(envio.id) · \(envio.destinatario)")
+                        // La etiqueta accesible reúne estado y fragilidad para que VoiceOver no dependa solo del formato visual.
                         .accessibilityLabel(etiquetaAccesible(envio))
                 }
             }
@@ -1333,6 +1363,7 @@ import SwiftUI
 @MainActor
 func alto<V: View>(_ vista: V) -> Int {
     let renderizador = ImageRenderer(content: vista)
+    // scale = 1 normaliza la altura en puntos lógicos para comparar estados de forma independiente del dispositivo.
     renderizador.scale = 1
     return Int(renderizador.uiImage?.size.height ?? 0)
 }
@@ -1352,6 +1383,7 @@ import XCTest
 final class InterfazTests: XCTestCase {
     func testCadaEstadoSeDibuja() {
         Registro.reiniciar()
+        // Se renderizan los cinco estados posibles para confirmar que ninguno colapsa a altura cero en el simulador.
         let estados: [(String, PantallaRutaModelo.Estado)] = [
             ("cargando", .cargando),
             ("vacío", .vacio),
@@ -1403,6 +1435,7 @@ import XCTest
 final class InterfazTests: XCTestCase {
     func testDeLaRedALaPantalla() async {
         Registro.reiniciar()
+        // Prueba de integración vertical: conecta ClienteHTTP simulado, Repositorio, Modelo y Vista SwiftUI.
         Falso.respuesta = { (200, jsonDeEnvios) }
         let repositorio = Repositorio(
             cliente: ClienteHTTP(sesion: sesionFalsa(), url: URL(string: "https://ejemplo.invalid/envios")!),
@@ -1462,6 +1495,7 @@ final class InterfazTests: XCTestCase {
         await modelo.cargar()
         Registro.anotar("al reintentar: \(describir(modelo.estado))")
 
+        // Simula el ciclo completo sin red -> recuperación -> nueva caída para comprobar la transición a caché local.
         Falso.respuesta = { throw URLError(.notConnectedToInternet) }
         await modelo.cargar()
         Registro.anotar("otra vez sin red: \(describir(modelo.estado))")
@@ -1560,6 +1594,7 @@ final class RompeInterfazTests: XCTestCase {
         let aviso = avisoDeCopia(.lista(muestra, desdeCopia: true))
         Registro.anotar("aviso: \(aviso ?? "ninguno")")
         Registro.guardar("rompe-interfaz")
+        // Sin el aviso de copia, el usuario podría tomar decisiones con datos viejos creyendo que están al día.
         XCTAssertNotNil(aviso, "con datos de la copia debe avisarse")
     }
 }

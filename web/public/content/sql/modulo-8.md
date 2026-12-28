@@ -17,6 +17,7 @@ Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la ba
 `m08/tienda.sql`
 
 ```sql
+-- Precios en centavos enteros para evitar errores de punto flotante; CHECK impide valores negativos
 CREATE TABLE productos (
   id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
   precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
@@ -35,6 +36,7 @@ CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERE
 INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
   (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
 
+-- Precio unitario congelado en la venta; PK compuesta impide duplicar el mismo producto en un pedido
 CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
   producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
   precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
@@ -82,6 +84,7 @@ Este capítulo añade 50.000 eventos para que el plan importe.
 
 ```sql
 CREATE TABLE eventos (id INTEGER PRIMARY KEY, cliente_id INTEGER, tipo TEXT, fecha TEXT, monto INTEGER);
+-- Genera 50.000 filas deterministas para que el optimizador prefiera índices frente a SCAN
 WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 50000)
 INSERT INTO eventos
 SELECT i, i % 1000, CASE i % 5 WHEN 0 THEN 'compra' ELSE 'visita' END,
@@ -98,11 +101,13 @@ No imprime nada: las 50.000 filas quedaron guardadas.
 `m08/plan.sql`
 
 ```sql
+-- Sin índice sobre cliente_id, SQLite recorre toda la tabla (SCAN)
 EXPLAIN QUERY PLAN
 SELECT COUNT(*) FROM eventos WHERE cliente_id = 42;
 
 CREATE INDEX ix_eventos_cliente ON eventos (cliente_id);
 
+-- COUNT(*) filtrado solo por la columna indexada se resuelve sin tocar la tabla (COVERING)
 EXPLAIN QUERY PLAN
 SELECT COUNT(*) FROM eventos WHERE cliente_id = 42;
 SELECT COUNT(*) AS del_cliente_42 FROM eventos WHERE cliente_id = 42;
@@ -151,12 +156,14 @@ sqlx08-compuesto
 
 ```sql
 DROP INDEX IF EXISTS ix_eventos_cliente;
+-- Regla del prefijo izquierdo: columna de igualdad primero y rango después
 CREATE INDEX ix_cliente_fecha ON eventos (cliente_id, fecha);
 
 EXPLAIN QUERY PLAN
 SELECT * FROM eventos WHERE cliente_id = 42 AND fecha >= '2026-06-01';
 EXPLAIN QUERY PLAN
 SELECT * FROM eventos WHERE fecha = '2026-06-01';
+-- Envolver la columna en una función impide aprovechar el orden del B-Tree (no sargable)
 EXPLAIN QUERY PLAN
 SELECT * FROM eventos WHERE substr(fecha, 1, 7) = '2026-06';
 CREATE INDEX ix_fecha ON eventos (fecha);
@@ -207,6 +214,7 @@ sqlx08-covering
 ```sql
 EXPLAIN QUERY PLAN
 SELECT fecha, monto FROM eventos WHERE cliente_id = 42;
+-- Incluir todas las columnas del SELECT y WHERE evita saltar del índice a la tabla
 CREATE INDEX ix_cubre ON eventos (cliente_id, fecha, monto);
 EXPLAIN QUERY PLAN
 SELECT fecha, monto FROM eventos WHERE cliente_id = 42;

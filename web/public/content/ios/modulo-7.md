@@ -81,6 +81,7 @@ Combine reparte sus eventos con el reloj del programa; `esperar` lo deja avanzar
 import Combine
 
 let pesos = [800, 1250, 300].publisher
+// Guardar la suscripción en una constante evita que se cancele al salir de esta expresión
 let suscripcion = pesos.sink(
     receiveCompletion: { print("terminó:", $0) },
     receiveValue: { print("llegó un peso:", $0) }
@@ -109,6 +110,7 @@ Un arreglo se vuelve publicador con `.publisher`: entrega sus tres valores y lue
 ```swift
 import Combine
 
+// PassthroughSubject no guarda el último valor; solo reenvía eventos a suscriptores activos
 let texto = PassthroughSubject<String, Never>()
 var guardados = Set<AnyCancellable>()
 
@@ -118,6 +120,7 @@ texto.send("l")
 texto.send("lu")
 texto.send("lui")
 
+// CurrentValueSubject recuerda el estado actual y lo entrega de inmediato al suscribirse
 let estado = CurrentValueSubject<String, Never>("en ruta")
 estado.sink { print("estado actual:", $0) }.store(in: &guardados)
 estado.send("entregado")
@@ -149,6 +152,7 @@ import Combine
 let texto = PassthroughSubject<String, Never>()
 
 @MainActor func suscribir() {
+    // Al no guardar el AnyCancellable, la suscripción se cancela en cuanto termina suscribir()
     texto.sink { print("recibió:", $0) }
 }
 suscribir()
@@ -202,6 +206,7 @@ let teclas = PassthroughSubject<String, Never>()
 var guardados = Set<AnyCancellable>()
 
 teclas
+    // Espera 200 ms de silencio antes de emitir para no disparar una consulta por cada tecla
     .debounce(for: .milliseconds(200), scheduler: RunLoop.main)
     .sink { print("consulto:", $0) }
     .store(in: &guardados)
@@ -238,7 +243,9 @@ let soloPesados = CurrentValueSubject<Bool, Never>(false)
 var guardados = Set<AnyCancellable>()
 
 texto
+    // Evita trabajo redundante cuando llega el mismo texto consecutivo
     .removeDuplicates()
+    // Emite el filtro completo cada vez que cambia cualquiera de las dos fuentes
     .combineLatest(soloPesados.removeDuplicates())
     .sink { print("filtro → texto:«\($0)» pesados:\($1)") }
     .store(in: &guardados)
@@ -322,6 +329,7 @@ let teclas = PassthroughSubject<String, Never>()
 var guardados = Set<AnyCancellable>()
 
 teclas
+    // flatMap mantiene vivas búsquedas previas: una respuesta lenta vieja puede llegar después de la nueva
     .flatMap(buscar)
     .sink { print($0) }
     .store(in: &guardados)
@@ -382,6 +390,7 @@ final class Buscador: ObservableObject {
     init() {
         $texto
             .map { $0.lowercased() }
+            // assign(to:) evita ciclos de retención y cancela automáticamente al liberarse Buscador
             .assign(to: &$consulta)
     }
 
@@ -390,6 +399,7 @@ final class Buscador: ObservableObject {
             .dropFirst()
             .sink { [weak self] nuevo in
                 guard let self else { return }
+                // @Published emite en willSet: aquí self.texto aún conserva el valor anterior
                 print("sink recibe «\(nuevo)» mientras la propiedad vale «\(self.texto)»")
             }
             .store(in: &guardados)
@@ -402,6 +412,7 @@ final class Buscador: ObservableObject {
 ```swift
 let buscador = Buscador()
 buscador.observar()
+// Dispara el pipeline reactivo antes de actualizar el almacenamiento real de texto
 buscador.texto = "LUIS"
 print("después del cambio, texto = «\(buscador.texto)» y consulta = «\(buscador.consulta)»")
 ```
@@ -432,6 +443,7 @@ final class Pantalla {
     init(id: String) {
         self.id = id
         eventos
+            // Captura fuerte a self mientras guardados retiene la suscripción: ciclo que impide deinit
             .sink { evento in
                 print("\(self.id) recibió \(evento)")
             }
@@ -447,6 +459,7 @@ final class Pantalla {
 `ruta-combine/Sources/main.swift`
 
 ```swift
+// Al cerrar el bloque debería llamarse deinit; si no aparece, la instancia quedó retenida
 do {
     let pantalla = Pantalla(id: "pantalla-A")
     pantalla.eventos.send("hola")
@@ -480,6 +493,7 @@ final class Pantalla {
     init(id: String) {
         self.id = id
         eventos
+            // [weak self] rompe el ciclo para que Pantalla pueda liberarse al salir de alcance
             .sink { [weak self] evento in
                 guard let self else { return }
                 print("\(self.id) recibió \(evento)")
@@ -518,6 +532,7 @@ final class Pantalla {
 
     init(fuente: PassthroughSubject<String, Never>) {
         fuente
+            // assign(to:on:) retiene fuerte a self y reproduce el mismo ciclo si se guarda en self
             .assign(to: \.titulo, on: self)
             .store(in: &guardados)
     }
@@ -533,6 +548,7 @@ final class Pantalla {
 ```swift
 import Combine
 
+// Al salir del bloque, Pantalla sigue viva por la referencia fuerte dentro de assign(to:on:)
 do {
     let fuente = PassthroughSubject<String, Never>()
     let pantalla = Pantalla(fuente: fuente)
@@ -589,6 +605,7 @@ import Combine
 let estados = PassthroughSubject<String, Never>()
 
 Task {
+    // Convierte un Publisher de Combine en AsyncSequence para consumirlo desde Swift Concurrency
     for await estado in estados.values {
         print("recibido con for await:", estado)
     }
@@ -631,6 +648,7 @@ func consultarEstado(_ guia: String) async -> String {
 
 func estadoPublicado(_ guia: String) -> Future<String, Never> {
     Future { promesa in
+        // Promete a Swift 6 que promesa solo se invocará una vez desde la tarea asíncrona
         nonisolated(unsafe) let promesa = promesa
         Task {
             promesa(.success(await consultarEstado(guia)))
@@ -647,6 +665,7 @@ import Foundation
 
 var guardados = Set<AnyCancellable>()
 estadoPublicado("EN-4472")
+    // Asegura entregar el resultado en el hilo principal antes de actualizar estado de interfaz
     .receive(on: DispatchQueue.main)
     .sink { print("el Future entregó:", $0) }
     .store(in: &guardados)
@@ -721,6 +740,7 @@ let lector = Task {
 try await Task.sleep(for: .milliseconds(100))
 estados.send("recogido")
 try await Task.sleep(for: .milliseconds(200))
+// Sin enviar .finished, el for await sobre .values nunca termina por sí solo
 print("sin completion, el lector sigue esperando")
 lector.cancel()
 await lector.value

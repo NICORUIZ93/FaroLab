@@ -87,6 +87,7 @@ import Testing
 @testable import Ruta
 
 @Suite("Tarifa de envíos")
+// Agrupa casos de frontera para detectar regresiones en el cálculo base
 struct TarifaTests {
     @Test("Un paquete ligero paga la tarifa base")
     func ligero() {
@@ -141,6 +142,7 @@ final class TarifaXCTests: XCTestCase {
         XCTAssertEqual(costoEnvio(gramos: 300, fragil: false), 4000)
     }
 
+    // Se prueban 500 y 501 g porque los errores de borde suelen aparecer al cruzar de bloque tarifario.
     func testLimiteDelPrimerBloque() {
         XCTAssertEqual(costoEnvio(gramos: 500, fragil: false), 4000)
         XCTAssertEqual(costoEnvio(gramos: 501, fragil: false), 5500)
@@ -151,6 +153,7 @@ final class TarifaXCTests: XCTestCase {
     }
 
     func testPesoEscrito() throws {
+        // XCTUnwrap detiene el test con contexto claro si la entrada válida devuelve nil inesperadamente.
         let gramos = try XCTUnwrap(gramosValidos("800"))
         XCTAssertEqual(costoEnvio(gramos: gramos, fragil: false), 5500)
         XCTAssertNil(gramosValidos("abc"))
@@ -233,11 +236,13 @@ ios09-parametrizadas
 
 ```swift
 public func costoEnvio(gramos: Int, fragil: Bool) -> Int {
+    // Restar 1 evita cobrar un bloque extra justo en múltiplos exactos de 500 g.
     let bloquesExtra = max(0, (gramos - 1) / 500)
     return 4000 + bloquesExtra * 1500 + (fragil ? 2000 : 0)
 }
 
 public func gramosValidos(_ texto: String) -> Int? {
+    // Rechazar cero o negativos impide calcular tarifas absurdas cuando la entrada viene del usuario.
     guard let gramos = Int(texto), gramos > 0 else { return nil }
     return gramos
 }
@@ -257,6 +262,7 @@ struct Caso: Sendable, CustomTestStringConvertible {
 }
 
 let casos = [
+    // Tabla parametrizada: evita duplicar una función de prueba por cada peso
     Caso(gramos: 300, fragil: false, esperado: 4000),
     Caso(gramos: 500, fragil: false, esperado: 4000),
     Caso(gramos: 501, fragil: false, esperado: 5500),
@@ -297,6 +303,7 @@ struct Caso: Sendable, CustomTestStringConvertible {
 }
 
 let casos = [
+    // Tabla parametrizada: evita duplicar una función de prueba por cada peso
     Caso(gramos: 300, fragil: false, esperado: 4000),
     Caso(gramos: 500, fragil: false, esperado: 4000),
     Caso(gramos: 501, fragil: false, esperado: 5000),
@@ -337,6 +344,7 @@ import Testing
 @testable import Ruta
 
 @Test("Aún no existe el contrato de la ruta norte", .disabled("falta el contrato de la ruta norte"))
+// Documenta el motivo para no perder la prueba pendiente en el reporte
 func rutaNorte() {
     #expect(costoEnvio(gramos: 300, fragil: false) == 3000)
 }
@@ -402,6 +410,7 @@ import Testing
 @testable import Ruta
 
 @Test func estadoDeUnaGuiaValida() async throws {
+    // Swift Testing soporta async/await de forma nativa sin expectations manuales
     let estado = try await estadoDe("EN-4472")
     #expect(estado == "en ruta")
 }
@@ -501,6 +510,7 @@ import Testing
 @testable import Ruta
 
 struct RedStub: Red {
+    // Sustituye la red real para que la prueba sea determinista y sin latencia
     let respuesta: String
     func descargar(_ url: URL) async throws -> Data { Data(respuesta.utf8) }
 }
@@ -733,6 +743,7 @@ public struct TarjetaEnvio: View {
             }
         }
         .padding()
+        // Fijar el ancho asegura capturas de referencia reproducibles sin depender del contenedor.
         .frame(width: 220, alignment: .leading)
         .background(Color.gray.opacity(0.15))
     }
@@ -839,6 +850,7 @@ public struct TarjetaEnvio: View {
             Text(guia).font(.headline)
             Text(destinatario)
             if fragil {
+                // Cambio visual deliberado (.red -> .orange) para comprobar que la prueba de captura detecta regresiones.
                 Text("FRÁGIL").font(.caption).foregroundStyle(.orange)
             }
         }
@@ -893,6 +905,7 @@ func tamano<V: View>(_ vista: V) -> CGFloat {
 }
 
 @Test func sinElActorPrincipal() {
+    // Ejemplo intencional sin @MainActor para comprobar el aviso de concurrencia
     #expect(tamano(TarjetaEnvio(guia: "EN-4471", destinatario: "Marta Rey", fragil: true)) > 0)
 }
 ```

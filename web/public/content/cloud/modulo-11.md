@@ -17,6 +17,8 @@ Crea la carpeta de trabajo, Floci, las cuatro variables de la AWS CLI y **dos ro
 `flujos/docker-compose.yml`
 
 ```yaml
+# Fija la versión de Floci para evitar cambios entre sesiones y unifica la API en 4566.
+# docker.sock deja que Floci lance contenedores reales (ej. Lambda); evitar en producción por privilegios de host.
 services:
   floci:
     image: floci/floci:2.7.0
@@ -324,6 +326,7 @@ fl11-lambda-reintentos
 `flujos/doble.py`
 
 ```python
+# Falla controlada por bandera de entrada para ejercitar políticas Retry y Catch en Step Functions.
 def handler(event, context):
     if event.get("falla"):
         raise ValueError("boom")

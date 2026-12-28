@@ -15,6 +15,8 @@ Necesitas Docker, la AWS CLI v2, `jq` y `curl` (módulo 0). El «Punto de partid
 `contenedores/docker-compose.yml`
 
 ```yaml
+# Expone 8080 para alcanzar el ALB real desde el host y 4566 para el plano de control de AWS.
+# docker.sock habilita contenedores ECS y del balanceador; evitar montarlo en producción.
 name: aurora-contenedores
 services:
   floci:

@@ -47,6 +47,7 @@ contador ALL=(ALL) /usr/bin/systemctl
 ```python
 import sys
 
+# Binarios con escape a shell bajo NOPASSWD permiten escalar a root sin permiso ALL
 ESCALABLES = {"find", "less", "vim", "vi", "awk", "nmap", "python3"}
 
 def audita(ruta):
@@ -97,6 +98,7 @@ REGLAS = [
 ]
 
 def remedia(reglas):
+    # Mínimo privilegio: restringir comandos y pedir contraseña evita escaladas silenciosas
     for usuario, permiso in reglas:
         if permiso == "ALL":
             print(f"{usuario}: quita NOPASSWD ALL; da solo los comandos concretos y con contraseña")
@@ -185,9 +187,11 @@ def audita(raiz):
         for nombre in sorted(archivos):
             ruta = os.path.join(base, nombre)
             modo = os.stat(ruta).st_mode
+            # Un SUID no esperado ejecuta con privilegios del dueño (a menudo root)
             if modo & stat.S_ISUID and nombre not in ESPERADOS_SUID:
                 print(f"[SUID] {ruta} -> SUID inesperado, posible escalada")
                 riesgos += 1
+            # S_IWOTH permite que cualquier usuario local modifique el archivo
             if modo & stat.S_IWOTH:
                 print(f"[ESCRIBIBLE] {ruta} -> lo puede modificar cualquiera")
                 riesgos += 1
@@ -240,6 +244,7 @@ def audita(ruta):
         if len(campos) < 7 or campos[5] != "root":
             continue
         script = campos[6]
+        # Si root ejecuta por cron un script editable por todos, cualquiera inyecta comandos como root
         if escribible(script):
             print(f"[CRON] root ejecuta {script}, editable por cualquiera -> escalada")
             riesgos += 1
@@ -313,6 +318,7 @@ HALLAZGOS = [
     {"frente": "perms", "detalle": "config.env legible por todos", "severidad": "MEDIO"},
 ]
 
+# Orden explícito para evitar el orden alfabético y priorizar rutas directas a root
 ORDEN = {"CRITICO": 0, "ALTO": 1, "MEDIO": 2, "BAJO": 3}
 
 def informe(hallazgos):

@@ -56,6 +56,7 @@ Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas par
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Activa el plugin oficial de React para transformar JSX y habilitar recarga rápida en desarrollo.
 export default defineConfig({ plugins: [react()] });
 ```
 
@@ -87,6 +88,7 @@ export default defineConfig({ plugins: [react()] });
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
+// Crea la raíz de React sobre #root y delega el pintado inicial al componente App.
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
@@ -132,6 +134,7 @@ rx00-arranque
 `m00/src/App.jsx`
 
 ```jsx
+// Exportación por defecto que espera main.jsx; describe la vista inicial sin manipular el DOM.
 export default function App() {
   return <h1>Tienda Aurora</h1>;
 }
@@ -140,6 +143,7 @@ export default function App() {
 `m00/probar/inicio.jsx`
 
 ```jsx
+// Carga primero el entorno jsdom para que exista document antes de llamar a render.
 import './entorno.js';
 import { render } from '@testing-library/react';
 import App from '../src/App.jsx';
@@ -188,6 +192,7 @@ rx00-datos
 `m00/src/Carrito.jsx`
 
 ```jsx
+// La vista se deriva directamente de la prop cantidad: al cambiar el dato, React actualiza el párrafo.
 export function Carrito({ cantidad }) {
   return <p>Carrito: {cantidad} productos</p>;
 }
@@ -202,6 +207,7 @@ import { Carrito } from '../src/Carrito.jsx';
 
 const { container, rerender } = render(<Carrito cantidad={0} />);
 console.log(container.innerHTML);
+// rerender actualiza el mismo montaje con props nuevas para comprobar que React recalcula la vista.
 rerender(<Carrito cantidad={3} />);
 console.log(container.innerHTML);
 ```

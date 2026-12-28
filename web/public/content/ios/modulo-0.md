@@ -77,10 +77,12 @@ let package = Package(
 struct Envio {
     let guia: String
     let destinatario: String
+    // Opcional para distinguir «sin teléfono» de una cadena vacía o inventada
     let telefono: String?
     let pesoGramos: Int
 }
 
+// Equatable permite comparar casos de error directamente en pruebas y validaciones
 enum ErrorDeLinea: Error, Equatable {
     case camposInsuficientes(Int)
     case guiaInvalida(String)
@@ -94,12 +96,14 @@ enum ErrorDeLinea: Error, Equatable {
 
 ```swift
 func leer(_ linea: String) throws(ErrorDeLinea) -> Envio {
+    // Conserva campos vacíos para no desplazar los índices cuando falta el teléfono
     let campos = linea.split(separator: ";", omittingEmptySubsequences: false).map(String.init)
     guard campos.count >= 4 else { throw .camposInsuficientes(campos.count) }
     guard campos[0].hasPrefix("EN-"), Int(campos[0].dropFirst(3)) != nil else {
         throw .guiaInvalida(campos[0])
     }
     guard let peso = Int(campos[3]), peso > 0 else { throw .pesoInvalido(campos[3]) }
+    // Normaliza cadena vacía a nil para mantener el contrato opcional de Envio
     let telefono = campos[2].isEmpty ? nil : campos[2]
     return Envio(guia: campos[0], destinatario: campos[1], telefono: telefono, pesoGramos: peso)
 }
@@ -119,7 +123,9 @@ let lineas = [
 for linea in lineas {
     do {
         let envio = try leer(linea)
+        // Resuelve la ausencia de valor de forma segura antes de formatear la salida
         let telefono = envio.telefono ?? "sin teléfono"
+        // Encadenamiento opcional evita desempaquetar nil cuando no hay teléfono
         let digitos = envio.telefono?.count ?? 0
         print("\(envio.guia) · \(envio.destinatario) · \(telefono) (\(digitos) dígitos) · \(envio.pesoGramos) g")
     } catch {
@@ -150,6 +156,7 @@ línea rechazada: camposInsuficientes(2)
 
 ```swift
 let envio = try leer("EN-4472;Luis Pardo;;800;")
+// Desempaquetado forzado falla en ejecución porque el campo teléfono es nil
 print("teléfono: \(envio.telefono!)")
 ```
 
@@ -192,11 +199,13 @@ ios00-struct-class
 `ruta-bodega/Sources/Tipos.swift`
 
 ```swift
+// Tipo por valor: cada asignación genera una copia independiente
 struct Direccion {
     var calle: String
     var ciudad: String
 }
 
+// Tipo por referencia: varias variables pueden compartir y mutar la misma instancia
 final class Camion {
     let placa: String
     var cargaKg: Int
@@ -213,11 +222,13 @@ final class Camion {
 ```swift
 var original = Direccion(calle: "Cra 7 #12-30", ciudad: "Bogotá")
 var copia = original
+// Mutar la copia no altera original porque Direccion es un struct
 copia.ciudad = "Cali"
 print("struct: original=\(original.ciudad), copia=\(copia.ciudad)")
 
 let camion = Camion(placa: "ABC123", cargaKg: 0)
 let otroNombre = camion
+// Ambos apuntan al mismo objeto en memoria; === confirma la identidad compartida
 otroNombre.cargaKg = 40
 print("class: camion=\(camion.cargaKg), otroNombre=\(otroNombre.cargaKg), mismo objeto=\(camion === otroNombre)")
 ```
@@ -239,9 +250,11 @@ class: camion=40, otroNombre=40, mismo objeto=true
 
 ```swift
 let fija = Direccion(calle: "Cra 7 #12-30", ciudad: "Bogotá")
+// Error esperado: let vuelve inmutables todas las propiedades de un struct
 fija.ciudad = "Cali"
 
 let camion = Camion(placa: "ABC123", cargaKg: 0)
+// Válido porque let solo fija la referencia, no el estado interno de la clase
 camion.cargaKg = 40
 print(camion.cargaKg)
 ```
@@ -286,6 +299,7 @@ ios00-enum-protocolo
 `ruta-bodega/Sources/Estado.swift`
 
 ```swift
+// Valores asociados aseguran que cada estado lleve solo los datos que le corresponden
 enum EstadoEnvio {
     case recibido
     case enRuta(conductor: String)
@@ -299,6 +313,7 @@ protocol Describible {
 
 extension EstadoEnvio: Describible {
     var resumen: String {
+        // switch exhaustivo garantiza cubrir todos los casos del enum al compilar
         switch self {
         case .recibido:
             return "recibido en bodega"
@@ -327,6 +342,7 @@ let estados: [EstadoEnvio] = [
     .entregado(firma: "L. Pardo"),
     .fallido(motivo: "nadie en casa", intentos: 2),
 ]
+// any Describible permite mezclar tipos distintos bajo un mismo contrato
 let todo: [any Describible] = [envio] + estados
 for elemento in todo {
     print(elemento.resumen)
@@ -398,6 +414,7 @@ ios00-closures-genericos
 `ruta-bodega/Sources/Genericos.swift`
 
 ```swift
+// Devuelve opcional porque una lista vacía no tiene elemento mayor
 func mayorPor<T, K: Comparable>(_ elementos: [T], clave: (T) -> K) -> T? {
     var mejor: T?
     for elemento in elementos {
@@ -421,12 +438,14 @@ let envios = [
     try leer("EN-4477;Elena Sol;;450;"),
 ]
 
+// Key path \.guia expresa la proyección sin escribir un cierre redundante
 let pesados = envios.filter { $0.pesoGramos > 1000 }.map(\.guia)
 print("más de un kilo:", pesados)
 
 let totalKg = Double(envios.map(\.pesoGramos).reduce(0, +)) / 1000
 print("total: \(totalKg) kg")
 
+// Agrupa por presencia de teléfono sin desempaquetar el opcional
 let porTelefono = Dictionary(grouping: envios) { $0.telefono == nil ? "sin teléfono" : "con teléfono" }
 for grupo in porTelefono.keys.sorted() {
     print("\(grupo): \(porTelefono[grupo]!.count)")
@@ -499,14 +518,17 @@ ios00-ownership
 `ruta-bodega/Sources/Sello.swift`
 
 ```swift
+// ~Copyable impide duplicar el recurso y garantiza un solo uso válido
 struct Sello: ~Copyable {
     let codigo: String
 
+    // consuming transfiere y agota el sello tras esta llamada
     consuming func usar() -> String {
         "entrega sellada con \(codigo)"
     }
 }
 
+// borrowing permite leer el sello sin consumirlo
 func inspeccionar(_ sello: borrowing Sello) -> Int {
     sello.codigo.count
 }
@@ -517,8 +539,10 @@ func inspeccionar(_ sello: borrowing Sello) -> Int {
 ```swift
 func demo() {
     let sello = Sello(codigo: "S-0042")
+    // Dos préstamos seguidos son válidos porque ninguno consume el valor
     print("largo del código:", inspeccionar(sello))
     print("largo otra vez:", inspeccionar(sello))
+    // A partir de aquí el compilador impide volver a usar sello
     print(sello.usar())
 }
 demo()

@@ -94,6 +94,7 @@ import Testing
 let datos = (0..<6000).map { "EN-\($0 % 4000)" }
 
 @Test func lasDosVersionesDanLoMismo() {
+    // Garantiza equivalencia funcional antes de comparar rendimiento
     #expect(guiasRepetidasLento(datos) == guiasRepetidasRapido(datos))
     #expect(guiasRepetidasRapido(datos) == 2000)
 }
@@ -120,6 +121,7 @@ import Testing
 let datos = (0..<6000).map { "EN-\($0 % 4000)" }
 
 @Test func lasDosVersionesDanLoMismo() {
+    // Garantiza equivalencia funcional antes de comparar rendimiento
     #expect(guiasRepetidasLento(datos) == guiasRepetidasRapido(datos))
     #expect(guiasRepetidasRapido(datos) == 2000)
 }
@@ -152,12 +154,14 @@ import XCTest
 
 final class RendimientoTests: XCTestCase {
     func testMedirElTiempo() {
+        // measure repite el bloque y calcula línea base para detectar regresiones de rendimiento entre cambios.
         measure {
             _ = guiasRepetidasLento(datos)
         }
     }
 
     func testMedirTiempoCpuYMemoria() {
+        // Separar reloj, CPU y memoria evita confundir una mejora de velocidad con un pico de consumo.
         measure(metrics: [XCTClockMetric(), XCTCPUMetric(), XCTMemoryMetric()]) {
             _ = guiasRepetidasLento(datos)
         }
@@ -317,6 +321,7 @@ import XCTest
 final class EtiquetasTests: XCTestCase {
     func testDescripciones() {
         Registro.reiniciar()
+        // Se ejercitan las combinaciones de frágil y entregado porque cada bandera altera lo que lee VoiceOver.
         Registro.anotar(descripcionAccesible(guia: "EN-4471", destinatario: "Marta Rey", fragil: true, entregado: false))
         Registro.anotar(descripcionAccesible(guia: "EN-4472", destinatario: "Luis Pardo", fragil: false, entregado: false))
         Registro.anotar(descripcionAccesible(guia: "EN-4473", destinatario: "Sara Paz", fragil: false, entregado: true))
@@ -366,6 +371,7 @@ public struct FilaEnvio: View {
     public var body: some View {
         HStack {
             Image(systemName: entregado ? "checkmark.circle.fill" : "circle")
+                // Los íconos decorativos se ocultan para que VoiceOver no repita símbolos junto a la etiqueta unificada.
                 .accessibilityHidden(true)
             VStack(alignment: .leading) {
                 Text(guia).font(.headline)
@@ -377,6 +383,7 @@ public struct FilaEnvio: View {
                     .accessibilityHidden(true)
             }
         }
+        // Agrupar la fila evita que el usuario deslice por cada Text por separado y anuncia una sola acción clara.
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(descripcionAccesible(guia: guia, destinatario: destinatario, fragil: fragil, entregado: entregado))
         .accessibilityAddTraits(.isButton)
@@ -398,6 +405,7 @@ final class ArbolTests: XCTestCase {
         let anfitrion = UIHostingController(rootView: FilaEnvio(guia: "EN-4471", destinatario: "Marta Rey", fragil: true, entregado: false))
         let ventana = UIWindow(frame: CGRect(x: 0, y: 0, width: 400, height: 200))
         ventana.rootViewController = anfitrion
+        // Montar en UIWindow y avanzar el RunLoop fuerza el render real; aun así el árbol de accesibilidad queda fuera en unit tests.
         ventana.makeKeyAndVisible()
         anfitrion.view.layoutIfNeeded()
         RunLoop.main.run(until: Date().addingTimeInterval(0.5))
@@ -445,6 +453,7 @@ import XCTest
 
 final class EtiquetasTests: XCTestCase {
     func testUnFragilLoDice() {
+        // Probar la función pura protege la redacción de VoiceOver sin depender de pruebas de interfaz lentas.
         XCTAssertEqual(
             descripcionAccesible(guia: "EN-4471", destinatario: "Marta Rey", fragil: true, entregado: false),
             "Envío EN-4471, para Marta Rey, frágil, pendiente"
@@ -513,6 +522,7 @@ import SwiftUI
 @MainActor
 func alto<V: View>(_ vista: V) -> Int {
     let renderizador = ImageRenderer(content: vista)
+    // scale = 1 devuelve píxeles equivalentes a puntos lógicos, independiente de la densidad de la pantalla.
     renderizador.scale = 1
     return Int(renderizador.uiImage?.size.height ?? 0)
 }
@@ -529,6 +539,7 @@ import XCTest
 final class DinamicoTests: XCTestCase {
     func testElTextoCrece() {
         Registro.reiniciar()
+        // Se recorren extremos de Dynamic Type para confirmar que la vista realmente responde al ajuste de accesibilidad.
         for tamano in [DynamicTypeSize.xSmall, .large, .xxxLarge, .accessibility3] {
             Registro.anotar("\(tamano): alto \(alto(Direccion().environment(\.dynamicTypeSize, tamano)))")
         }
@@ -592,6 +603,7 @@ final class DinamicoTests: XCTestCase {
     func testLaAlturaFijaRecorta() {
         Registro.reiniciar()
         let grande = DynamicTypeSize.accessibility3
+        // Comparar contra la versión sin altura fija evidencia el recorte que ocurre en tamaños de accesibilidad.
         let necesario = alto(Direccion().environment(\.dynamicTypeSize, grande))
         let fija = alto(DireccionRecortada().environment(\.dynamicTypeSize, grande))
         Registro.anotar("alto que necesita el texto en \(grande): \(necesario)")
@@ -666,6 +678,7 @@ import XCTest
 final class DinamicoTests: XCTestCase {
     func testTopeYEscala() {
         Registro.reiniciar()
+        // Verificar xxxLarge frente a accessibility3 comprueba que el tope frene el desbordamiento sin congelar tamaños normales.
         let tope = alto(DireccionConTope().environment(\.dynamicTypeSize, .xxxLarge))
         let masGrande = alto(DireccionConTope().environment(\.dynamicTypeSize, .accessibility3))
         Registro.anotar("con tope, en xxxLarge y en accessibility3 el alto es el mismo: \(tope == masGrande)")
@@ -733,6 +746,7 @@ final class DinamicoTests: XCTestCase {
     func testLaDisposicionSeAdapta() {
         Registro.reiniciar()
         let grande = DynamicTypeSize.accessibility3
+        // En tamaños grandes, apilar verticalmente evita columnas estrechas que multiplican los saltos de línea.
         let lado = alto(FilaAdaptable(apilarEnTamanosGrandes: false).environment(\.dynamicTypeSize, grande))
         let apilada = alto(FilaAdaptable(apilarEnTamanosGrandes: true).environment(\.dynamicTypeSize, grande))
         Registro.anotar("en \(grande), icono y texto lado a lado: \(lado) puntos de alto")
@@ -828,6 +842,7 @@ final class ContrasteTests: XCTestCase {
         let blanco = RGB(1, 1, 1)
         let casos: [(String, RGB)] = [
             ("negro", RGB(0, 0, 0)),
+            // #767676 y #777777 flanquean el umbral WCAG 4,5:1 sobre blanco para validar que la fórmula no tenga errores de redondeo.
             ("gris #767676", RGB(118 / 255, 118 / 255, 118 / 255)),
             ("gris #777777", RGB(119 / 255, 119 / 255, 119 / 255)),
             ("gris #AAAAAA", RGB(170 / 255, 170 / 255, 170 / 255)),
@@ -921,6 +936,7 @@ final class ContrasteTests: XCTestCase {
     func testSemanticoEnLosDosModos() {
         Registro.reiniciar()
         for modo in [ColorScheme.light, .dark] {
+            // Un color semántico cambia entre claro y oscuro; se miden ambos modos porque puede pasar en uno y fallar en otro.
             let v = vista(.secondary).environment(\.colorScheme, modo)
             guard let (fondo, texto) = coloresDe(v) else { continue }
             let razon = contraste(texto, fondo)
@@ -968,6 +984,7 @@ final class ContrasteTests: XCTestCase {
 
     func testColorFijo() {
         Registro.reiniciar()
+        // Un RGB fijo no se invierte en modo oscuro, por eso la prueba detecta la pérdida de legibilidad al cambiar de tema.
         let gris = Color(red: 0.35, green: 0.35, blue: 0.35)
         for modo in [ColorScheme.light, .dark] {
             let v = vista(gris).environment(\.colorScheme, modo)
@@ -1015,6 +1032,7 @@ final class ContrasteTests: XCTestCase {
         Registro.reiniciar()
         let boton = Button { } label: { Image(systemName: "shippingbox") }
         Registro.anotar("botón con solo el ícono: \(medida(boton))")
+        // Apple HIG exige al menos 44×44 pt de área táctil para evitar pulsaciones fallidas en íconos pequeños.
         Registro.anotar("con frame mínimo de 44: \(medida(boton.frame(minWidth: 44, minHeight: 44)))")
         Registro.guardar("area-tactil")
     }

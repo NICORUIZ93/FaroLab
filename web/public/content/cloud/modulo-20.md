@@ -137,6 +137,7 @@ cl20-codebuild
 `entrega/test_tarifa.py`
 
 ```python
+# Prueba de contrato del precio esperado para frenar el pipeline antes de desplegar una regresión.
 import unittest
 import tarifa
 

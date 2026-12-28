@@ -17,6 +17,8 @@ Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variable
 `plantillas/docker-compose.yml`
 
 ```yaml
+# Fija la versión del emulador para reproducibilidad y expone el gateway único en 4566.
+# docker.sock habilita contenedores auxiliares cuando el laboratorio lo requiere; no usar en producción.
 services:
   floci:
     image: floci/floci:2.7.0
@@ -69,6 +71,8 @@ fl10-primera-pila
 `plantillas/tienda.yaml`
 
 ```yaml
+# PAY_PER_REQUEST evita provisionar capacidad fija y cobra solo por uso ante cargas impredecibles.
+# Outputs con !Ref y !GetAtt exponen nombres y ARNs generados sin codificarlos en otras pilas.
 Resources:
   Bucket:
     Type: AWS::S3::Bucket
@@ -183,6 +187,8 @@ fl10-parametros
 `plantillas/pedidos.yaml`
 
 ```yaml
+# Parametrizar Entorno evita duplicar plantillas entre dev y prod y previene colisiones de nombres.
+# Exportar con ${AWS::StackName} define un contrato estable entre pilas sin acoplar nombres físicos.
 Parameters:
   Entorno:
     Type: String
@@ -241,6 +247,7 @@ Cada pila exportó su cola con un nombre propio (`web-dev-cola`, `web-prod-cola`
 `plantillas/consumidor.yaml`
 
 ```yaml
+# !ImportValue crea una dependencia explícita: CloudFormation impide borrar el export mientras esté en uso.
 Resources:
   Consumidor:
     Type: AWS::SQS::Queue
@@ -296,6 +303,8 @@ Usamos las pilas del tema 2. La versión 2 cambia el nombre de la cola, **quita*
 `plantillas/pedidos-v2.yaml`
 
 ```yaml
+# Mantiene el Export con el mismo nombre para no romper pilas consumidoras al aplicar el change set.
+# Renombrar la cola implica reemplazo; por eso conviene previsualizar el impacto antes de desplegar.
 Parameters:
   Entorno:
     Type: String
@@ -398,6 +407,8 @@ fl10-condiciones
 `plantillas/entornos.yaml`
 
 ```yaml
+# Mappings y Conditions evitan mantener plantillas distintas por entorno y limitan recursos extra a prod.
+# Mayor retención en prod protege mensajes ante fallos; en dev se acorta para pruebas rápidas.
 Parameters:
   Entorno:
     Type: String
@@ -460,6 +471,7 @@ Con `Entorno=prod` la condición es verdadera: aparece `extra-prod`, y la cola p
 `plantillas/mala.yaml`
 
 ```yaml
+# Retención inválida intencional (SQS exige mínimo 60 s) para forzar y observar el rollback atómico.
 Resources:
   Cola:
     Type: AWS::SQS::Queue

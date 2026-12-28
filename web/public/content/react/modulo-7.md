@@ -48,6 +48,7 @@ Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas par
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Habilita la compilación de JSX y Fast Refresh en Vite.
 export default defineConfig({ plugins: [react()] });
 ```
 
@@ -79,6 +80,7 @@ export default defineConfig({ plugins: [react()] });
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
+// Conecta el árbol principal de React al elemento #root.
 createRoot(document.getElementById('root')).render(<App />);
 ```
 

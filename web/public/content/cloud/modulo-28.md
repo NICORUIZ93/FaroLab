@@ -26,6 +26,7 @@ mkdir -p ~/labs/cloud/aurora/azure && cd ~/labs/cloud/aurora/azure
 `azure/docker-compose.yml`
 
 ```yaml
+# Usa el puerto 4577 para evitar colisiones con el emulador AWS (4566) en entornos multi-nube.
 name: aurora-azure
 services:
   floci-az:

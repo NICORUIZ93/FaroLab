@@ -106,6 +106,7 @@ Cada vista llamará a `registrar` desde su `body`. Una línea nueva en el regist
 import SwiftUI
 
 struct ContadorEntregas: View {
+    // @State delega el almacenamiento a SwiftUI para que sobreviva a las recreaciones del struct
     @State private var entregados = 0
 
     var body: some View {
@@ -121,6 +122,7 @@ struct ContadorEntregas: View {
 ```swift
 import SwiftUI
 
+// Mantiene viva la ventana mientras se ejecuta el ciclo de aparición y reevaluación
 let ventana = montar(ContadorEntregas())
 esperar()
 mostrarRegistro()
@@ -161,6 +163,7 @@ struct PantallaRuta: View {
         let _ = registrar("padre recargas=\(recargas)")
         VStack {
             Text("Recargas: \(recargas)")
+            // Al conservar su posición en el árbol, SwiftUI preserva el @State del hijo tras recargar el padre
             ContadorEntregas()
         }
         .task {
@@ -177,6 +180,7 @@ struct PantallaRuta: View {
 import SwiftUI
 
 let ventana = montar(PantallaRuta())
+// Da margen a que corra .task, mute el padre y se reevalúe el árbol
 esperar(1.0)
 mostrarRegistro()
 ```
@@ -208,6 +212,7 @@ import SwiftUI
 
 struct ContadorEntregas: View {
     let inicio: Int
+    // Error esperado: @State se inicializa antes de que self y sus propiedades estén listos
     @State private var entregados = inicio
 
     var body: some View {
@@ -258,6 +263,7 @@ ios02-binding
 import SwiftUI
 
 struct InterruptorRuta: View {
+    // @Binding no duplica el dato: lee y escribe directamente el @State del padre
     @Binding var activa: Bool
 
     var body: some View {
@@ -282,6 +288,7 @@ struct PanelRuta: View {
 ```swift
 import SwiftUI
 
+// Permite observar que la mutación en onAppear del hijo invalida también el body del padre
 let ventana = montar(PanelRuta())
 esperar()
 mostrarRegistro()
@@ -313,6 +320,7 @@ struct InterruptorCopia: View {
     @State private var activa: Bool
 
     init(activa: Bool) {
+        // Fija solo el valor inicial: crea un estado independiente y rompe la sincronía con el padre
         _activa = State(initialValue: activa)
     }
 
@@ -357,10 +365,12 @@ final class Caja {
 }
 
 let caja = Caja()
+// Conecta get/set a una fuente externa cuando no existe un @State subyacente
 let manual = Binding(get: { caja.valor }, set: { caja.valor = $0 })
 manual.wrappedValue = 9
 print("la caja ahora vale:", caja.valor)
 
+// Útil en vistas previas o pruebas: ignora escrituras sin mutar ningún estado real
 let fijo = Binding.constant(3)
 fijo.wrappedValue = 8
 print("el Binding constante sigue en:", fijo.wrappedValue)
@@ -385,6 +395,7 @@ Un `Binding` es solo «una forma de leer» y «una forma de escribir». `Binding
 import SwiftUI
 
 struct InterruptorRuta: View {
+    // Al no tener valor por defecto, el compilador exige un dueño externo al instanciar la vista
     @Binding var activa: Bool
 
     var body: some View {
@@ -398,6 +409,7 @@ struct InterruptorRuta: View {
 ```swift
 import SwiftUI
 
+// Error esperado: un @Binding no puede crearse sin recibir la proyección desde un propietario
 let sinDueno = InterruptorRuta()
 ```
 
@@ -442,6 +454,7 @@ ios02-observable
 ```swift
 import Observation
 
+// Registra acceso por propiedad para reevaluar solo las vistas que leen el campo modificado
 @Observable
 @MainActor
 final class Ruta {
@@ -459,6 +472,7 @@ struct VistaEntregados: View {
     let ruta: Ruta
 
     var body: some View {
+        // Leer ruta.entregados suscribe automáticamente esta vista a cambios de esa propiedad
         let _ = registrar("body entregados=\(ruta.entregados)")
         Text("\(ruta.entregados)")
     }
@@ -473,6 +487,7 @@ import SwiftUI
 let ruta = Ruta()
 let ventana = montar(VistaEntregados(ruta: ruta))
 esperar()
+// Solo dispara reevaluación porque VistaEntregados leyó exactamente esa propiedad
 ruta.entregados = 3
 esperar()
 mostrarRegistro()
@@ -510,6 +525,7 @@ struct VistaConductor: View {
 
     var body: some View {
         let _ = registrar("conductor evaluó body")
+        // No se invalida si solo cambia entregados gracias al seguimiento fino de @Observable
         Text(ruta.conductor)
     }
 }
@@ -566,6 +582,7 @@ Si el modelo es una clase normal, los cambios ocurren pero SwiftUI no se entera:
 
 ```swift
 @MainActor
+// Sin @Observable, SwiftUI no rastrea mutaciones y la vista nunca vuelve a evaluar body
 final class Ruta {
     var entregados = 0
     var conductor = "Camila"
@@ -580,6 +597,7 @@ import SwiftUI
 let ruta = Ruta()
 let ventana = montar(VistaEntregados(ruta: ruta))
 esperar()
+// El objeto cambia en memoria, pero el árbol visual permanece desactualizado
 ruta.entregados = 3
 esperar()
 print("el modelo vale:", ruta.entregados)
@@ -604,6 +622,7 @@ El dato cambió (vale 3) pero `body` se evaluó **una sola vez**: la pantalla se
 ```swift
 import Observation
 
+// Permite derivar Binding bidireccionales mediante Bindable sin usar ObservableObject
 @Observable
 @MainActor
 final class Ruta {
@@ -618,6 +637,7 @@ final class Ruta {
 import SwiftUI
 
 let ruta = Ruta()
+// Genera un Binding directo a una propiedad mutable de un modelo @Observable
 let enlace = Bindable(ruta).conductor
 enlace.wrappedValue = "Pedro"
 print("el modelo ahora tiene:", ruta.conductor)
@@ -665,6 +685,7 @@ ios02-environment
 import SwiftUI
 
 extension EnvironmentValues {
+    // Valor por defecto usado cuando ningún ancestro sobreescribe el entorno
     @Entry var zona = "Bogotá"
 }
 ```
@@ -675,6 +696,7 @@ extension EnvironmentValues {
 import SwiftUI
 
 struct EtiquetaZona: View {
+    // Evita pasar zona manualmente por cada nivel intermedio de la jerarquía
     @Environment(\.zona) private var zona
 
     var body: some View {
@@ -689,6 +711,7 @@ struct EtiquetaZona: View {
 ```swift
 import SwiftUI
 
+// Comprueba que, sin inyección explícita, la vista lee el valor por defecto del Environment
 let ventana = montar(EtiquetaZona())
 esperar()
 mostrarRegistro()
@@ -713,6 +736,7 @@ import SwiftUI
 
 let arbol = VStack {
     EtiquetaZona()
+    // El cambio solo alcanza a este subárbol; la vista hermana conserva el valor heredado
     EtiquetaZona().environment(\.zona, "Cali")
 }
 let ventana = montar(arbol)
@@ -743,6 +767,7 @@ extension EnvironmentValues {
     @Entry var zona = "Bogotá"
 }
 
+// Habilita inyección por tipo con .environment(ruta) y lectura con @Environment(Ruta.self)
 @Observable
 @MainActor
 final class Ruta {
@@ -756,6 +781,7 @@ final class Ruta {
 import SwiftUI
 
 struct ResumenRuta: View {
+    // Exige que un ancestro inyecte una instancia de Ruta; si falta, falla en ejecución
     @Environment(Ruta.self) private var ruta
 
     var body: some View {
@@ -771,6 +797,7 @@ struct ResumenRuta: View {
 import SwiftUI
 
 let ruta = Ruta()
+// Suministra la dependencia desde la raíz para que el descendiente pueda leerla
 let ventana = montar(ResumenRuta().environment(ruta))
 esperar()
 ruta.entregados = 7
@@ -796,6 +823,7 @@ La vista pide `Ruta.self` al entorno y se actualiza al cambiar `entregados`, com
 ```swift
 import SwiftUI
 
+// Provoca fallo en ejecución porque no existe ningún ancestro con Ruta en el entorno
 let ventana = montar(ResumenRuta())
 esperar()
 mostrarRegistro()

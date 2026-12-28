@@ -48,6 +48,7 @@ Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas par
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Configura Vite con el plugin de React para compilar JSX y recargar módulos sin perder estado.
 export default defineConfig({ plugins: [react()] });
 ```
 
@@ -79,6 +80,7 @@ export default defineConfig({ plugins: [react()] });
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
+// Vincula el árbol de React al contenedor #root del HTML inicial.
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
@@ -124,9 +126,11 @@ rx03-condicional
 `m03/src/Aviso.jsx`
 
 ```jsx
+// Comparar cantidad > 0 produce un booleano; así se evita que React pinte el número 0 en pantalla.
 export const Mal = ({ cantidad }) => <div>{cantidad && <b>hay productos</b>}</div>;
 export const Bien = ({ cantidad }) => <div>{cantidad > 0 && <b>hay productos</b>}</div>;
 
+// El retorno temprano con if simplifica el caso vacío antes de elegir singular o plural.
 export function Estado({ cantidad }) {
   if (cantidad === 0) return <p>Carrito vacío</p>;
   return <p>{cantidad === 1 ? '1 producto' : `${cantidad} productos`}</p>;
@@ -140,6 +144,7 @@ import './entorno.js';
 import { render } from '@testing-library/react';
 import { Mal, Bien, Estado } from '../src/Aviso.jsx';
 
+// Cada render crea su propio contenedor para comparar el HTML real de cada patrón condicional.
 const html = nodo => render(nodo).container.innerHTML;
 console.log('mal:', html(<Mal cantidad={0} />));
 console.log('bien:', html(<Bien cantidad={0} />));
@@ -209,6 +214,7 @@ export function Catalogo({ filtro = '' }) {
 ```jsx
 import { Catalogo } from './Catalogo.jsx';
 
+// Punto de entrada para npm run dev: renderiza Catalogo con su filtro por defecto.
 export default function App() {
   return <Catalogo />;
 }
@@ -221,6 +227,7 @@ import './entorno.js';
 import { render } from '@testing-library/react';
 import { Catalogo } from '../src/Catalogo.jsx';
 
+// Prueba vacío, coincidencia parcial y sin resultados para verificar el filtrado derivado sin estado extra.
 for (const filtro of ['', 'mo', 'xyz']) {
   const { container } = render(<Catalogo filtro={filtro} />);
   const nombres = [...container.querySelectorAll('li')].map(li => li.textContent).join(', ');
@@ -271,11 +278,13 @@ rx03-key
 ```jsx
 import { useState } from 'react';
 
+// Permite alternar entre índice e id en key para observar cómo React asocia el input del DOM a cada fila.
 export function Notas({ porIndice }) {
   const [items, setItems] = useState([{ id: 'p1', nombre: 'Teclado' }]);
   return (
     <>
       <button onClick={() => setItems(a => [{ id: 'p2', nombre: 'Mouse' }, ...a])}>Agregar arriba</button>
+      {/* Con key={i}, insertar al principio desplaza los datos y deja el texto en el producto equivocado */}
       {items.map((p, i) => (
         <label key={porIndice ? i : p.id}>
           {p.nombre} <input aria-label={p.nombre} />
@@ -299,8 +308,10 @@ for (const porIndice of [true, false]) {
   render(<Notas porIndice={porIndice} />);
   await usuario.type(screen.getByLabelText('Teclado'), 'frágil');
   await usuario.click(screen.getByRole('button'));
+  // Busca el input que conserva el texto escrito para demostrar qué fila reutilizó React.
   const conNota = screen.getAllByRole('textbox').find(i => i.value);
   console.log(`${porIndice ? 'con índice' : 'con id'}: ${conNota.parentElement.textContent.trim()} = "${conNota.value}"`);
+  // Desmonta el árbol antes de la siguiente iteración para que las consultas no se mezclen.
   cleanup();
 }
 ```

@@ -79,6 +79,7 @@ La función es `async` porque espera. Quien la use tendrá que escribir `await`.
 let reloj = ContinuousClock()
 
 let inicioSecuencial = reloj.now
+// Cada await secuencial espera a que termine la consulta anterior antes de lanzar la siguiente
 let a = await consultarEstado(de: "EN-4472")
 let b = await consultarEstado(de: "EN-4473")
 let c = await consultarEstado(de: "EN-4474")
@@ -87,6 +88,7 @@ print(a, b, c, separator: " | ")
 print("secuencial tardó al menos 0.6 s:", secuencial >= .milliseconds(600))
 
 let inicioParalelo = reloj.now
+// async let arranca las tres tareas de inmediato y solo espera al leer sus resultados
 async let x = consultarEstado(de: "EN-4472")
 async let y = consultarEstado(de: "EN-4473")
 async let z = consultarEstado(de: "EN-4474")
@@ -115,6 +117,7 @@ Las tres consultas con `async let` esperaron **al mismo tiempo**: el total se pa
 
 ```swift
 func iniciarConsulta() {
+    // Crea una tarea no estructurada: iniciarConsulta regresa antes de que termine el trabajo
     Task {
         let estado = await consultarEstado(de: "EN-4475")
         print("dentro de la tarea:", estado)
@@ -144,6 +147,7 @@ fin
 `ruta-concurrencia/Sources/main.swift`
 
 ```swift
+// Error esperado: una función async debe marcarse con await para indicar el punto de suspensión
 let estado = consultarEstado(de: "EN-4472")
 print(estado)
 ```
@@ -205,6 +209,7 @@ func consultarCancelable(de guia: String) async throws -> String {
 ```swift
 let guias = (4470...4479).map { "EN-\($0)" }
 
+// TaskGroup escala a N tareas dinámicas y garantiza esperar a todas antes de retornar
 let estados = await withTaskGroup(of: String.self) { grupo in
     for guia in guias {
         grupo.addTask { await consultarEstado(de: guia) }
@@ -244,6 +249,7 @@ let tarea = Task {
     }
 }
 try await Task.sleep(for: .milliseconds(200))
+// Marca la tarea como cancelada; detenerse depende de que el trabajo coopere comprobándolo
 tarea.cancel()
 await tarea.value
 print("fin")
@@ -265,6 +271,7 @@ La consulta tardaba 5 s, pero al cancelarla `Task.sleep` lanzó `CancellationErr
 `ruta-concurrencia/Sources/main.swift`
 
 ```swift
+// Sendable garantiza que el cierre y el resultado puedan cruzar límites de concurrencia sin carreras
 func conLimite<T: Sendable>(_ limite: Duration, _ trabajo: @escaping @Sendable () async throws -> T) async -> T? {
     await withTaskGroup(of: T?.self) { grupo in
         grupo.addTask { try? await trabajo() }
@@ -273,6 +280,7 @@ func conLimite<T: Sendable>(_ limite: Duration, _ trabajo: @escaping @Sendable (
             return nil
         }
         let primero = await grupo.next() ?? nil
+        // Cancela la rama perdedora para no dejar trabajo ni temporizadores colgados
         grupo.cancelAll()
         return primero
     }
@@ -304,6 +312,7 @@ La primera tarea en terminar gana; `cancelAll()` detiene a la otra. La consulta 
 let terca = Task {
     var vueltas = 0
     for _ in 0..<5 {
+        // try? traga CancellationError y permite que el bucle siga corriendo pese a cancel()
         try? await Task.sleep(for: .milliseconds(100))
         vueltas += 1
     }
@@ -353,6 +362,7 @@ ios04-actores
 `ruta-concurrencia/Sources/Contadores.swift`
 
 ```swift
+// Un actor serializa el acceso a su estado mutable para evitar carreras de datos
 actor ContadorSeguro {
     private(set) var total = 0
 
@@ -368,6 +378,7 @@ actor ContadorSeguro {
 let contador = ContadorSeguro()
 await withTaskGroup(of: Void.self) { grupo in
     for _ in 0..<1000 {
+        // await marca el salto al aislamiento del actor antes de mutar total
         grupo.addTask { await contador.sumar() }
     }
 }
@@ -396,6 +407,7 @@ final class ContadorLibre {
 let libre = ContadorLibre()
 await withTaskGroup(of: Void.self) { grupo in
     for _ in 0..<1000 {
+        // Sin aislamiento, múltiples tareas leen y escriben total a la vez provocando pérdida de incrementos
         grupo.addTask { libre.total += 1 }
     }
 }
@@ -423,6 +435,7 @@ actor Caja {
 
     func retirar(_ monto: Int, quien: String) async -> Bool {
         guard saldo >= monto else { return false }
+        // Los actores son reentrantes: este await libera el turno antes de descontar saldo
         try? await Task.sleep(for: .milliseconds(100))
         saldo -= monto
         print(quien, "retiró", monto, "→ saldo", saldo)
@@ -435,6 +448,7 @@ actor Caja {
 
 ```swift
 let caja = Caja()
+// Lanza ambos retiros en paralelo para exponer la ventana de reentrancia del actor
 async let uno = caja.retirar(80, quien: "uno")
 async let dos = caja.retirar(80, quien: "dos")
 _ = await (uno, dos)
@@ -463,6 +477,7 @@ actor Caja {
 
     func retirar(_ monto: Int, quien: String) async -> Bool {
         guard saldo >= monto else { return false }
+        // Muta el estado antes del await para que una llamada reentrante no lea un saldo desactualizado
         saldo -= monto
         try? await Task.sleep(for: .milliseconds(100))
         print(quien, "retiró", monto, "→ saldo", saldo)
@@ -511,6 +526,7 @@ ios04-sendable
 `ruta-concurrencia/Sources/Modelo.swift`
 
 ```swift
+// Al ser un struct inmutable de tipos Sendable, cruzar entre tareas es seguro sin bloqueos
 struct Envio: Sendable {
     let guia: String
     let peso: Int
@@ -521,6 +537,7 @@ struct Envio: Sendable {
 
 ```swift
 let envio = Envio(guia: "EN-4472", peso: 800)
+// Task.detached no hereda el actor actual; exige que envio sea Sendable
 let tarea = Task.detached {
     "la tarea recibió \(envio.guia) de \(envio.peso) g"
 }
@@ -542,6 +559,7 @@ Una `struct` con solo valores inmutables es `Sendable`: se copia y cada tarea ti
 `ruta-concurrencia/Sources/Modelo.swift`
 
 ```swift
+// Una clase con estado mutable no es Sendable porque compartirla expone carreras de datos
 final class EnvioMutable {
     var estado = "en ruta"
 }
@@ -551,6 +569,7 @@ final class EnvioMutable {
 
 ```swift
 let envio = EnvioMutable()
+// Error esperado: Swift 6 impide capturar una clase mutable no Sendable en otra tarea
 let tarea = Task.detached {
     envio.estado = "entregado"
 }
@@ -573,6 +592,7 @@ El compilador lo rechaza con dos quejas: la variable vive en el hilo principal y
 `ruta-concurrencia/Sources/Modelo.swift`
 
 ```swift
+// Vincula todo el estado y los métodos al hilo principal donde vive la interfaz
 @MainActor
 final class PantallaRuta {
     var titulo = "Ruta"
@@ -588,6 +608,7 @@ final class PantallaRuta {
 ```swift
 let pantalla = PantallaRuta()
 let tarea = Task.detached {
+    // await serializa la llamada de vuelta al hilo principal del @MainActor
     await pantalla.actualizar("Ruta del lunes")
 }
 await tarea.value
@@ -611,6 +632,7 @@ Desde otra tarea hay que escribir `await`: el compilador sabe que la clase vive 
 ```swift
 func intentar(_ pantalla: PantallaRuta) {
     Task.detached {
+        // Error esperado: llamar a un método @MainActor desde Task.detached exige await
         pantalla.actualizar("directo")
     }
 }
@@ -662,6 +684,7 @@ Task {
         try? await Task.sleep(for: .milliseconds(50))
         continuacion.yield(estado)
     }
+    // Sin finish(), el bucle for await del consumidor quedaría suspendido para siempre
     continuacion.finish()
 }
 
@@ -699,6 +722,7 @@ Task {
     continuacion.finish()
 }
 
+// Transforma los elementos de forma perezosa a medida que llegan al flujo asíncrono
 let pesados = estados.filter { $0 > 1000 }.map { "\($0) g" }
 for await texto in pesados {
     print("pesado:", texto)
@@ -736,6 +760,7 @@ for await n in estados {
     print("valor", n)
     if n == 3 { break }
 }
+// Salir con break no detiene automáticamente al productor; hay que cancelarlo explícitamente
 productor.cancel()
 await productor.value
 print("fin")
@@ -760,6 +785,7 @@ Al salir del bucle con `break`, el lector dejó de leer, pero el productor no se
 
 ```swift
 let (estados, continuacion) = AsyncStream.makeStream(of: String.self)
+// Como nunca se llama a finish(), el lector permanece esperando indefinidamente tras el primer valor
 continuacion.yield("recogido")
 
 let lector = Task {

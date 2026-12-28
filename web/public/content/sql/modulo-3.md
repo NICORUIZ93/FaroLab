@@ -17,6 +17,7 @@ Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la ba
 `m03/tienda.sql`
 
 ```sql
+-- Precios en centavos enteros para evitar errores de punto flotante; CHECK impide valores negativos
 CREATE TABLE productos (
   id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
   precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
@@ -35,6 +36,7 @@ CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERE
 INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
   (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
 
+-- Precio unitario congelado en la venta; PK compuesta impide duplicar el mismo producto en un pedido
 CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
   producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
   precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
@@ -79,11 +81,13 @@ sqlx03-conteo
 `m03/agregados.sql`
 
 ```sql
+-- COUNT(col) y AVG(col) ignoran NULL; COALESCE(col, 0) hace explícito si ausencia significa 0
 SELECT COUNT(*) AS filas, COUNT(descuento_pct) AS con_descuento FROM productos;
 SELECT AVG(descuento_pct) AS promedio_de_los_que_tienen,
        AVG(COALESCE(descuento_pct, 0)) AS promedio_de_todos FROM productos;
 SELECT MIN(precio_centavos) AS menor, MAX(precio_centavos) AS mayor,
        SUM(precio_centavos * stock) / 100.0 AS valor_inventario FROM productos;
+-- Sobre cero filas, SUM devuelve NULL y no 0; COALESCE preserva el contrato numérico
 SELECT SUM(stock) AS suma, COALESCE(SUM(stock), 0) AS suma_segura FROM productos WHERE categoria = 'Nada';
 ```
 
@@ -118,6 +122,7 @@ sqlite3 -box aurora.db < agregados.sql
 
 1. Ejecuta el ejemplo y compara los dos promedios.
 2. Cuenta cuántos clientes tienen ciudad.
+3. **Rompe y comprueba · 2 min:** quita `COALESCE(..., 0)` en `AVG(COALESCE(descuento_pct, 0))` y en `COALESCE(SUM(stock), 0)` de `agregados.sql`. El promedio sube de `2.5` a `5.0` al ignorar los 3 productos sin descuento, y la suma sobre `'Nada'` vuelve a salir vacía (`NULL`) en vez de `0`.
 
 **Si no ves eso:** una celda vacía es `NULL`.
 
@@ -140,9 +145,11 @@ sqlx03-grupos
 `m03/grupos.sql`
 
 ```sql
+-- Segundo criterio por categoria desempata grupos con las mismas unidades de forma determinista
 SELECT categoria, COUNT(*) AS productos, SUM(stock) AS unidades
 FROM productos GROUP BY categoria ORDER BY unidades DESC, categoria;
 
+-- WHERE filtra pedidos no pagados antes de agrupar para reducir trabajo y evitar grupos vacíos
 SELECT strftime('%Y-%m', fecha) AS mes, COUNT(*) AS pedidos
 FROM pedidos WHERE estado = 'PAGADO' GROUP BY mes ORDER BY mes;
 ```

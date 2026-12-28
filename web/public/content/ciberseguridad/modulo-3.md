@@ -190,6 +190,7 @@ if __name__ == "__main__":
 from http.server import BaseHTTPRequestHandler, HTTPServer
 CABECERAS = {
     "/": {},
+    # max-age corto y 'unsafe-inline' debilitan HSTS y CSP y permiten scripts inyectados
     "/debil": {"Strict-Transport-Security": "max-age=60", "X-Content-Type-Options": "nosniff",
                "Content-Security-Policy": "script-src 'self' 'unsafe-inline'"},
     "/bien": {"Strict-Transport-Security": "max-age=31536000; includeSubDomains", "X-Content-Type-Options": "nosniff",
@@ -203,6 +204,7 @@ class Sitio(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b"hola")
     def log_message(self, *args): pass
+# Enlazar solo a 127.0.0.1 evita exponer el laboratorio fuera del equipo local
 HTTPServer(("127.0.0.1", 8141), Sitio).serve_forever()
 ```
 
@@ -317,9 +319,11 @@ import hashlib, json, pathlib, stat, sys
 def foto(carpeta):
     estado = {}
     for p in sorted(pathlib.Path(carpeta).rglob("*")):
+        # Se ignoran enlaces simbólicos para no salir de la carpeta ni alterar el hash base
         if p.is_file() and not p.is_symlink():
             estado[str(p.relative_to(carpeta))] = {
                 "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+                # Guardar permisos detecta escaladas de acceso aunque el contenido no varíe
                 "permisos": stat.filemode(p.stat().st_mode),
             }
     return estado

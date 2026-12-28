@@ -49,6 +49,7 @@ Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas par
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Configura Vite con el plugin de React para compilar JSX en desarrollo y producción.
 export default defineConfig({ plugins: [react()] });
 ```
 
@@ -80,6 +81,7 @@ export default defineConfig({ plugins: [react()] });
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
+// Monta App sobre #root como punto de arranque de la aplicación.
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
@@ -138,7 +140,9 @@ createServer((req, res) => {
                             'Access-Control-Allow-Headers': 'Content-Type' });
     res.end(JSON.stringify(cuerpo));
   };
+  // Responde al preflight CORS para que el navegador permita POST con Content-Type JSON desde Vite.
   if (req.method === 'OPTIONS') return responder(204);
+  // Expone el contador para comprobar que React Query deduplica consultas con la misma queryKey.
   if (req.url === '/contador') return responder(200, { gets });
   if (req.method === 'GET') { gets++; return responder(200, pedidos); }
   let texto = '';
@@ -159,6 +163,7 @@ export const API = 'http://localhost:4000';
 
 export async function pedir(ruta, opciones) {
   const r = await fetch(API + ruta, opciones);
+  // fetch no rechaza en errores HTTP 4xx/5xx; lanzar aquí activa el estado de error de React Query.
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
@@ -170,6 +175,7 @@ export async function pedir(ruta, opciones) {
 import { useQuery } from '@tanstack/react-query';
 import { pedir } from './datos.js';
 
+// Compartir queryKey hace que Lista y Resumen reutilicen caché y disparen una sola petición GET.
 const usePedidos = () => useQuery({ queryKey: ['pedidos'], queryFn: () => pedir('/pedidos') });
 
 export function Lista() {
@@ -181,6 +187,7 @@ export function Lista() {
 
 export function Resumen() {
   const { data } = usePedidos();
+  // data-testid fija un selector estable para comprobar el conteo en la prueba.
   return <p data-testid="resumen">{data ? `${data.length} pedidos` : ''}</p>;
 }
 ```
@@ -194,6 +201,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Lista, Resumen } from '../src/Pedidos.jsx';
 import { pedir } from '../src/datos.js';
 
+// QueryClient aislado en la prueba para medir las peticiones GET reales contra la API.
 const cliente = new QueryClient();
 const { container } = render(<QueryClientProvider client={cliente}><Lista /><Resumen /></QueryClientProvider>);
 console.log('antes:', container.querySelector('p').textContent);
@@ -255,10 +263,12 @@ export function Nuevo({ nombre }) {
     mutationFn: () => pedir('/pedidos', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cliente: nombre }),
     }),
+    // Invalida ['pedidos'] al tener éxito para marcar la caché como vieja y volver a pedir la lista.
     onSuccess: () => cliente.invalidateQueries({ queryKey: ['pedidos'] }),
   });
   return (
     <>
+      {/* Deshabilita el botón durante la mutación para evitar envíos duplicados */}
       <button disabled={crear.isPending} onClick={() => crear.mutate()}>Crear {nombre}</button>
       {crear.error && <p role="alert">{crear.error.message}</p>}
     </>
@@ -273,6 +283,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Lista } from './Pedidos.jsx';
 import { Nuevo } from './Nuevo.jsx';
 
+// QueryClient se instancia fuera de App para que la caché no se reinicie en cada render.
 const cliente = new QueryClient();
 
 export default function App() {
@@ -302,8 +313,10 @@ const nombres = () => screen.getAllByRole('listitem').map(li => li.textContent).
 await screen.findByRole('list');
 console.log('al abrir:', nombres());
 await usuario.click(screen.getByRole('button', { name: 'Crear Eva' }));
+// waitFor espera la revalidación automática disparada por invalidateQueries tras el POST.
 await waitFor(() => { if (!nombres().includes('Eva')) throw new Error('aún no'); });
 console.log('tras crear:', nombres());
+// El nombre vacío fuerza un 400 para comprobar que el error se expone con rol accesible alert.
 await usuario.click(screen.getByRole('button', { name: 'Crear' }));
 console.log('sin cliente:', (await screen.findByRole('alert')).textContent);
 process.exit(0);

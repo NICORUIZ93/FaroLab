@@ -15,6 +15,8 @@ Crea la carpeta de trabajo, Floci y las variables.
 `final/docker-compose.yml`
 
 ```yaml
+# Fija la versión de Floci para evitar cambios entre sesiones y unifica la API en 4566.
+# docker.sock deja que Floci lance contenedores reales (ej. Lambda); evitar en producción por privilegios de host.
 services:
   floci:
     image: floci/floci:2.7.0
@@ -68,6 +70,8 @@ fl14-diseno
 `final/base.yaml`
 
 ```yaml
+# PAY_PER_REQUEST evita pagar capacidad ociosa y absorbe picos sin predimensionar DynamoDB.
+# RedrivePolicy con maxReceiveCount: 3 aísla mensajes fallidos en la DLQ y evita reintentos infinitos.
 Resources:
   Tabla:
     Type: AWS::DynamoDB::Table
@@ -179,6 +183,8 @@ fl14-funciones
 `final/pedidos.py`
 
 ```python
+# Crea los clientes boto3 fuera del handler para reutilizar conexiones entre invocaciones calientes.
+# Exige identidad verificada en Cognito antes de operar y emite logs JSON estructurados para observabilidad.
 import json
 import os
 import uuid
@@ -234,6 +240,7 @@ def handler(event, context):
 `final/procesar.py`
 
 ```python
+# Actualización idempotente (SET estado = :e) porque SQS garantiza entrega al menos una vez.
 import os
 
 import boto3

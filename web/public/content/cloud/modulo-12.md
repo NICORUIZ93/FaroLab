@@ -17,6 +17,8 @@ Crea la carpeta de trabajo, el archivo de Compose de Floci con los puertos y las
 `bases/docker-compose.yml`
 
 ```yaml
+# Publica rangos para los contenedores reales de ElastiCache/Valkey (6379+) y RDS PostgreSQL (7001+).
+# docker.sock permite a Floci instanciar esos motores aparte; solo apropiado para laboratorio local.
 services:
   floci:
     image: floci/floci:2.7.0

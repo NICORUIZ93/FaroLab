@@ -48,6 +48,7 @@ Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas par
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Permite a Vite transformar JSX y servir el proyecto con recarga rápida.
 export default defineConfig({ plugins: [react()] });
 ```
 
@@ -79,6 +80,7 @@ export default defineConfig({ plugins: [react()] });
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
+// Arranca React en el nodo #root definido en index.html.
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
@@ -130,8 +132,10 @@ import { useEffect } from 'react';
 
 export function Sala({ sala }) {
   console.log('pintando', sala);
+  // Sincroniza una conexión externa tras pintar y se repite solo cuando cambia sala.
   useEffect(() => {
     console.log('conectar', sala);
+    // La limpieza cierra la sala previa antes de reconectar y al desmontar el componente.
     return () => console.log('desconectar', sala);
   }, [sala]);
   return <h2>{sala}</h2>;
@@ -145,6 +149,7 @@ import './entorno.js';
 import { render } from '@testing-library/react';
 import { Sala } from '../src/Sala.jsx';
 
+// rerender y unmount permiten comprobar el orden: primero pinta, luego limpia el efecto previo y conecta.
 const { rerender, unmount } = render(<Sala sala="ventas" />);
 console.log('--- cambia la sala');
 rerender(<Sala sala="soporte" />);
@@ -220,9 +225,11 @@ export const API = 'http://localhost:4000';
 
 export function Pedidos() {
   const [pedidos, setPedidos] = useState(null);
+  // Dependencias [] para lanzar fetch una sola vez al montar y evitar un bucle en cada render.
   useEffect(() => {
     fetch(`${API}/pedidos`).then(r => r.json()).then(setPedidos);
   }, []);
+  // null distingue «aún cargando» de una lista vacía devuelta por el servidor.
   if (!pedidos) return <p>Cargando…</p>;
   return <ul>{pedidos.map(p => <li key={p.id}>{p.cliente} {p.total}</li>)}</ul>;
 }

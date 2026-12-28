@@ -50,6 +50,7 @@ Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas par
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Integra el plugin de React en Vite para procesar JSX durante desarrollo y compilación.
 export default defineConfig({ plugins: [react()] });
 ```
 
@@ -81,6 +82,7 @@ export default defineConfig({ plugins: [react()] });
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
+// Inicializa la raíz de React sobre #root para renderizar la tienda.
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
@@ -151,6 +153,7 @@ export const crearStore = () => configureStore({ reducer: { carrito: carrito.red
 ```jsx
 import { crearStore } from '../src/carrito.js';
 
+// Instancia el store sin montar UI para confirmar la forma inicial del slice carrito.
 console.log('inicio:', JSON.stringify(crearStore().getState()));
 ```
 
@@ -193,6 +196,7 @@ rx05-acciones
 import { crearStore, agregado, vaciado, total } from '../src/carrito.js';
 
 const teclado = { id: 'p1', nombre: 'Teclado', precio: 30 };
+// Crea un store nuevo para probar reducers y selectores de forma aislada y determinista.
 const store = crearStore();
 console.log(agregado(teclado).type);
 store.dispatch(agregado(teclado));
@@ -200,6 +204,7 @@ const antes = store.getState();
 store.dispatch(agregado(teclado));
 console.log('unidades:', store.getState().carrito.items[0].unidades, '| total:', total(store.getState()));
 console.log('antes sigue con', antes.carrito.items[0].unidades, '| es otro objeto:', antes !== store.getState());
+// Comprueba que Immer congela el estado fuera del reducer para impedir mutaciones accidentales.
 try {
   antes.carrito.items.push(teclado);
 } catch (e) {
@@ -252,6 +257,7 @@ rx05-componentes
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { agregado, vaciado, total, crearStore } from './carrito.js';
 
+// El store vive fuera de App para conservar el estado entre renders en lugar de recrearlo.
 const store = crearStore();
 
 function Producto() {
@@ -265,6 +271,7 @@ function Resumen() {
   return <><p>Total ${valor}</p><button onClick={() => dispatch(vaciado())}>Vaciar</button></>;
 }
 
+// Provider expone el store a todo el árbol para que Producto y Resumen se comuniquen sin props.
 export default function App() {
   return <Provider store={store}><Producto /><Resumen /></Provider>;
 }
@@ -278,6 +285,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../src/App.jsx';
 
+// Verifica el flujo completo desde el DOM: agregar en Producto debe actualizar Resumen vía store.
 const { container } = render(<App />);
 const usuario = userEvent.setup();
 const resumen = () => container.querySelector('p').textContent;

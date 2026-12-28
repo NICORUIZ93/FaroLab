@@ -17,6 +17,7 @@ Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la ba
 `m11/tienda.sql`
 
 ```sql
+-- Precios en centavos enteros para evitar errores de punto flotante; CHECK impide valores negativos
 CREATE TABLE productos (
   id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
   precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
@@ -35,6 +36,7 @@ CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERE
 INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
   (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
 
+-- Precio unitario congelado en la venta; PK compuesta impide duplicar el mismo producto en un pedido
 CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
   producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
   precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
@@ -77,6 +79,7 @@ sqlx11-json
 `m11/json.sql`
 
 ```sql
+-- CHECK (json_valid(datos)) impide guardar JSON corrupto antes de consultar o indexar
 CREATE TABLE fichas (producto TEXT, datos TEXT CHECK (json_valid(datos)));
 INSERT INTO fichas VALUES
   ('Teclado', '{"switch":"rojo","inalambrico":false}'),
@@ -88,6 +91,7 @@ FROM fichas;
 UPDATE fichas SET datos = json_set(datos, '$.pulgadas', 32) WHERE producto = 'Monitor';
 SELECT json_extract(datos, '$.pulgadas') AS nuevas FROM fichas WHERE producto = 'Monitor';
 
+-- El índice de expresión debe repetir exactamente json_extract(...) para que el planificador lo use
 CREATE INDEX ix_switch ON fichas (json_extract(datos, '$.switch'));
 EXPLAIN QUERY PLAN SELECT producto FROM fichas WHERE json_extract(datos, '$.switch') = 'rojo';
 ```
@@ -116,6 +120,7 @@ QUERY PLAN
 
 1. Ejecuta el ejemplo: las claves que faltan salen vacías (`NULL`).
 2. Inserta `'{mal'`. La restricción `json_valid` lo rechaza.
+3. **Rompe y comprueba · 2 min:** cambia la consulta final de `json.sql` a `json_extract(datos, '$.SWITCH') = 'rojo'` (en mayúsculas) y ejecuta `EXPLAIN QUERY PLAN`. El plan pierde `SEARCH fichas USING INDEX ix_switch` y vuelve a `SCAN fichas`, porque la ruta JSON distingue mayúsculas y no coincide con la expresión indexada.
 
 **Si no ves eso:** las funciones JSON vienen incluidas desde SQLite 3.38.
 
@@ -138,6 +143,7 @@ sqlx11-fts
 `m11/buscar.sql`
 
 ```sql
+-- remove_diacritics 2 normaliza tildes al indexar y buscar para igualar 'raton' y 'ratón'
 CREATE VIRTUAL TABLE docs USING fts5(titulo, cuerpo, tokenize = 'unicode61 remove_diacritics 2');
 INSERT INTO docs VALUES
   ('Ratón inalámbrico', 'Sensor óptico y batería recargable'),
@@ -145,6 +151,7 @@ INSERT INTO docs VALUES
   ('Base para portátil', 'Aluminio');
 
 SELECT titulo FROM docs WHERE docs MATCH 'raton';
+-- bm25 devuelve puntajes negativos; menor valor indica mayor relevancia, con peso 10x al título
 SELECT titulo FROM docs WHERE docs MATCH 'inalamb*' ORDER BY bm25(docs, 10.0, 1.0);
 SELECT titulo FROM docs WHERE docs MATCH 'inalambrico NOT cable';
 ```
@@ -217,8 +224,10 @@ CREATE TABLE ventas_2026 PARTITION OF ventas FOR VALUES FROM ('2026-01-01') TO (
 INSERT INTO ventas VALUES ('2025-03-01', 100), ('2026-03-01', 200), ('2026-04-01', 300);
 
 SELECT tableoid::regclass AS particion, count(*) FROM ventas GROUP BY 1 ORDER BY 1;
+-- Filtrar por la clave de partición habilita la poda y evita escanear ventas_2025
 EXPLAIN (COSTS OFF) SELECT * FROM ventas WHERE fecha >= '2026-01-01';
 
+-- Desacoplar la partición archiva el año como operación de metadatos, sin DELETE masivo
 ALTER TABLE ventas DETACH PARTITION ventas_2025;
 SELECT count(*) AS quedan FROM ventas;
 SELECT count(*) AS archivadas FROM ventas_2025;

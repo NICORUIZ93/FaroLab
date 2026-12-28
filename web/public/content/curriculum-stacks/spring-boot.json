@@ -1421,7 +1421,7 @@
    "id": "16",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 7,
    "topics": [
     {
      "title": "Dónde estamos: un proyecto nuevo",
@@ -1485,6 +1485,17 @@
       "module": "16",
       "order": 6,
       "fragment": "tema-6-el-error-mas-comun-aceptar-cualquier-origen"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Varias copias y broker externo con enableStompBrokerRelay",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 7,
+      "fragment": "tema-7-varias-copias-y-broker-externo-con-enablestompbrokerrelay"
      },
      "sources": [],
      "courseSources": []

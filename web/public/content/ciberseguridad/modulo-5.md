@@ -54,6 +54,7 @@ services:
     ports:
       - "127.0.0.1:8085:3000"
     restart: "no"
+    # Vincular a 127.0.0.1 impide exponer la app vulnerable fuera del equipo local
 ```
 
 ```bash
@@ -101,6 +102,7 @@ services:
     ports:
       - "0.0.0.0:8085:3000"
     restart: "no"
+    # 0.0.0.0 escucha en todas las interfaces y expone el laboratorio a la red local
 ```
 
 ```bash
@@ -247,6 +249,7 @@ def autorizados(ruta):
         return {linea.strip() for linea in f if linea.strip() and not linea.startswith("#")}
 
 def en_alcance(objetivo, permitidos):
+    # Coincidencia exacta para no autorizar objetivos parciales ni subdominios ajenos
     return objetivo in permitidos
 
 if __name__ == "__main__":
@@ -257,6 +260,7 @@ if __name__ == "__main__":
         sys.exit(0)
     else:
         print(f"FUERA de alcance: {objetivo} — detente")
+        # Código 1 permite abortar scripts encadenados antes de probar fuera de alcance
         sys.exit(1)
 ```
 

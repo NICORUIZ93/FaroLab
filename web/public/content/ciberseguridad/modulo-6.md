@@ -37,6 +37,7 @@ ciber6-huella
 import http.server, socketserver, threading, urllib.request
 
 class Fuga(http.server.BaseHTTPRequestHandler):
+    # Exponer versiones exactas facilita correlacionar CVEs conocidos en el reconocimiento
     server_version = "DemoHTTP/1.4.2"
     sys_version = ""
     def do_GET(self):
@@ -85,6 +86,7 @@ def auditar(cabeceras):
     fugas = 0
     for nombre in SOSPECHOSAS:
         valor = cabeceras.get(nombre)
+        # Buscar dígitos detecta números de versión que revelan la pila tecnológica
         if valor and any(c.isdigit() for c in valor):
             print(f"[FUGA] {nombre}: {valor} -> oculta la versión")
             fugas += 1
@@ -119,6 +121,7 @@ import http.server, urllib.request
 from servidor import arrancar
 
 class Discreto(http.server.BaseHTTPRequestHandler):
+    # Ocultar versiones reduce fugas en reconocimiento, pero no sustituye actualizar
     server_version = ""
     sys_version = ""
     def version_string(self): return "servidor"
@@ -206,6 +209,7 @@ def resumen(registros):
 def correo(registros):
     txt = [v for n, t, v in registros if t == "TXT"]
     spf = any(v.startswith("v=spf1") for v in txt)
+    # Sin DMARC válido, terceros pueden suplantar el dominio por correo sin política de rechazo
     dmarc = any(n == "_dmarc" and v.startswith("v=DMARC1") for n, t, v in registros)
     print("SPF:", "presente" if spf else "ausente")
     if dmarc:
@@ -313,6 +317,7 @@ def probar(puerto, ruta):
     try:
         return urllib.request.urlopen(f"http://127.0.0.1:{puerto}{ruta}").status
     except urllib.error.HTTPError as e:
+        # Conservar 403/404 revela si una ruta existe aunque deniegue el acceso
         return e.code
 
 if __name__ == "__main__":
@@ -350,6 +355,7 @@ SENSIBLES = {"/backup", "/admin", "/.git", "/config"}
 def inventario(puerto):
     hallazgos = 0
     for ruta in LISTA:
+        # Solo se alertan rutas sensibles con 200 porque implican exposición sin autenticación
         if probar(puerto, ruta) == 200:
             marca = "  <- SENSIBLE EXPUESTA" if ruta in SENSIBLES else ""
             if marca:
@@ -384,6 +390,7 @@ El inventario lista solo las rutas que responden y marca `/backup` como ruta sen
 ```python
 import http.server, socketserver, threading, urllib.request
 
+# 403 cierra el acceso directo a /backup, aunque lo ideal es sacarlo de la raíz web
 RUTAS = {"/": 200, "/login": 200, "/api/estado": 200, "/backup": 403, "/admin": 403}
 LISTA = ["/", "/login", "/api/estado", "/backup", "/admin", "/secreto"]
 

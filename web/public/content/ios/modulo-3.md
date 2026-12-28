@@ -101,6 +101,7 @@ func mostrarRegistro() {
 ```swift
 import Observation
 
+// Hashable lo exige NavigationStack; Codable permite serializar y restaurar la pila
 enum Destino: Hashable, Codable {
     case detalle(String)
     case mapa(String)
@@ -138,6 +139,7 @@ struct Inicio: View {
     @Bindable var nav: Navegador
 
     var body: some View {
+        // Al enlazar path al modelo, la navegación pasa a ser estado controlable desde código
         NavigationStack(path: $nav.camino) {
             Text("Ruta del día")
                 .navigationDestination(for: Destino.self) { Pantalla(destino: $0) }
@@ -154,6 +156,7 @@ import SwiftUI
 let nav = Navegador()
 let ventana = montar(Inicio(nav: nav))
 esperar()
+// Cada mutación del arreglo apila o desapila pantallas sin acoplar la lógica a la vista
 nav.camino = [.detalle("EN-4472")]
 esperar()
 nav.camino.append(.mapa("EN-4472"))
@@ -192,6 +195,7 @@ import SwiftUI
 let nav = Navegador()
 let ventana = montar(Inicio(nav: nav))
 esperar()
+// Reconstruye la pila completa en un solo paso, preservando el botón de volver
 nav.camino = [.detalle("EN-4480"), .mapa("EN-4480")]
 esperar()
 registrar("profundidad \(nav.camino.count)")
@@ -217,6 +221,7 @@ Un solo cambio puso al usuario dos niveles adentro. Así funcionan los enlaces p
 ```swift
 import Observation
 
+// Sin conformar Hashable, SwiftUI no puede identificar destinos en NavigationStack
 struct Parada {
     let guia: String
 }
@@ -231,6 +236,7 @@ final class Navegador {
 `ruta-navegacion/Sources/Vistas.swift`
 
 ```swift
+// Se deja vacío para compilar solo el caso donde Parada no es Hashable
 import SwiftUI
 ```
 
@@ -241,6 +247,7 @@ import SwiftUI
 
 struct Casilla: View {
     var body: some View {
+        // Error esperado: navigationDestination(for:) exige que el tipo sea Hashable
         Text("x").navigationDestination(for: Parada.self) { Text($0.guia) }
     }
 }
@@ -291,6 +298,7 @@ enum Destino: Hashable, Codable, Identifiable {
     case detalle(String)
     case mapa(String)
 
+    // Identifiable permite usar sheet(item:) y enlazar la presentación a un opcional
     var id: Destino { self }
 }
 
@@ -298,6 +306,7 @@ enum Destino: Hashable, Codable, Identifiable {
 @MainActor
 final class Navegador {
     var camino: [Destino] = []
+    // nil significa hoja cerrada; un valor concreto abre el modal con ese destino
     var hoja: Destino?
     var alerta = false
     var dialogo = false
@@ -325,6 +334,7 @@ struct PantallaConHoja: View {
 
     var body: some View {
         Text("Ruta del día")
+            // Evita estados imposibles (booleano en true sin dato que mostrar)
             .sheet(item: $nav.hoja) { Hoja(destino: $0) }
     }
 }
@@ -340,6 +350,7 @@ let ventana = montar(PantallaConHoja(nav: nav))
 esperar()
 nav.hoja = .detalle("EN-4472")
 esperar(0.8)
+// Descarta la hoja declarativamente limpiando el estado que la gobierna
 nav.hoja = nil
 esperar(0.8)
 mostrarRegistro()
@@ -368,6 +379,7 @@ struct PantallaConAvisos: View {
 
     var body: some View {
         Text("Ruta del día")
+            // El ciclo de vida del aviso sigue al booleano; el sistema lo reinicia al cerrar
             .alert("¿Marcar como fallido?", isPresented: $nav.alerta) {
                 Button("Cancelar", role: .cancel) {}
                 Button("Fallido", role: .destructive) {}
@@ -427,6 +439,7 @@ El `Bool` es la única fuente de verdad: lo pones en `true` y el aviso se presen
 ```swift
 import Observation
 
+// Sin Identifiable, Destino no puede gobernar sheet(item:)
 enum Destino: Hashable, Codable {
     case detalle(String)
     case mapa(String)
@@ -460,6 +473,7 @@ struct PantallaConHoja: View {
 
     var body: some View {
         Text("Ruta del día")
+            // Error esperado: sheet(item:) requiere Identifiable para distinguir cambios de ítem
             .sheet(item: $nav.hoja) { Hoja(destino: $0) }
     }
 }
@@ -468,6 +482,7 @@ struct PantallaConHoja: View {
 `ruta-navegacion/Sources/main.swift`
 
 ```swift
+// No hace falta ejecutar: el error de Identifiable ocurre al compilar
 import SwiftUI
 ```
 
@@ -521,6 +536,7 @@ enum Destino: Hashable, Codable {
 @MainActor
 final class Navegador {
     var pestana = "ruta"
+    // Cada pestaña mantiene su propia pila para no perder el historial al cambiar
     var caminoRuta: [Destino] = []
     var caminoMapa: [Destino] = []
 }
@@ -547,6 +563,7 @@ struct Raiz: View {
         TabView(selection: $nav.pestana) {
             Tab("Ruta", systemImage: "list.bullet", value: "ruta") {
                 let _ = registrar("contenido de Ruta")
+                // Aislar un NavigationStack por pestaña evita mezclar rutas entre flujos
                 NavigationStack(path: $nav.caminoRuta) {
                     Text("Ruta del día")
                         .navigationDestination(for: Destino.self) { Pantalla(destino: $0) }
@@ -615,6 +632,7 @@ nav.pestana = "mapa"
 esperar()
 nav.caminoMapa = [.mapa("EN-4473")]
 esperar()
+// Al volver, la pila de Ruta conserva exactamente las pantallas abiertas antes
 nav.pestana = "ruta"
 esperar()
 registrar("camino de Ruta: \(nav.caminoRuta)")
@@ -659,6 +677,7 @@ enum Destino: Hashable, Codable {
     case mapa(String)
 }
 
+// Usar un enum en lugar de String convierte nombres inválidos en errores de compilación
 enum Pestana: Hashable {
     case ruta
     case mapa
@@ -677,6 +696,7 @@ final class Navegador {
 
 ```swift
 let nav = Navegador()
+// Error esperado: el compilador rechaza pestañas que no existen en el enum
 nav.pestana = .ajustes
 ```
 
@@ -734,7 +754,9 @@ final class Navegador {
 }
 
 func destinos(desde url: URL) -> [Destino]? {
+    // Filtra enlaces externos para ignorar esquemas o dominios no soportados
     guard url.scheme == "ruta", url.host == "envio" else { return nil }
+    // Descarta la barra inicial "/" que pathComponents siempre incluye
     let partes = url.pathComponents.dropFirst()
     guard let guia = partes.first, guia.hasPrefix("EN-") else { return nil }
     var camino: [Destino] = [.detalle(guia)]
@@ -766,6 +788,7 @@ struct Inicio: View {
                 .navigationDestination(for: Destino.self) { Pantalla(destino: $0) }
         }
         .onOpenURL { url in
+            // Un enlace inválido no debe alterar ni vaciar la navegación actual
             guard let nuevo = destinos(desde: url) else { return }
             nav.camino = nuevo
         }
@@ -786,6 +809,7 @@ let enlaces = [
 ]
 for texto in enlaces {
     let url = URL(string: texto)!
+    // Verifica que las rutas mal formadas degraden a nil sin lanzar excepciones
     print(texto, "→", destinos(desde: url).map { "\($0)" } ?? "ignorado")
 }
 ```
@@ -812,6 +836,7 @@ import Foundation
 
 let camino: [Destino] = [.detalle("EN-4472"), .mapa("EN-4472")]
 let codificador = JSONEncoder()
+// Ordenar claves hace determinista la salida para poder compararla o persistirla
 codificador.outputFormatting = [.sortedKeys]
 let datos = try codificador.encode(camino)
 print(String(decoding: datos, as: UTF8.self))
@@ -841,6 +866,7 @@ let nav = Navegador()
 let ventana = montar(Inicio(nav: nav))
 esperar()
 for texto in ["ruta://envio/EN-4472/mapa", "ruta://envio/XX-1"] {
+    // Ignora el segundo enlace inválido y deja intacto el estado de navegación previo
     if let nuevo = destinos(desde: URL(string: texto)!) { nav.camino = nuevo }
     esperar()
     registrar("tras \(texto): profundidad \(nav.camino.count)")
@@ -868,6 +894,7 @@ El primer enlace puso al usuario dos pantallas adentro; el segundo, inválido, n
 ```swift
 import Foundation
 
+// Casos borde sin guía o con host distinto: ninguno debe generar un destino parcial
 for texto in ["ruta://envio/", "ruta://envio", "ruta://otro/EN-1"] {
     print(texto, "→", destinos(desde: URL(string: texto)!).map { "\($0)" } ?? "ignorado")
 }

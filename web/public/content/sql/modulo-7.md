@@ -17,6 +17,7 @@ Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la ba
 `m07/tienda.sql`
 
 ```sql
+-- Precios en centavos enteros para evitar errores de punto flotante; CHECK impide valores negativos
 CREATE TABLE productos (
   id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
   precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
@@ -35,6 +36,7 @@ CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERE
 INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
   (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
 
+-- Precio unitario congelado en la venta; PK compuesta impide duplicar el mismo producto en un pedido
 CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
   producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
   precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
@@ -77,8 +79,10 @@ sqlx07-over
 `m07/ventana.sql`
 
 ```sql
+-- OVER calcula sobre la partición sin colapsar filas; 100.0 evita truncar el porcentaje entero
 SELECT nombre, categoria, stock,
        SUM(stock) OVER (PARTITION BY categoria)          AS de_su_categoria,
+       -- OVER () vacío abarca todo el conjunto tras aplicar WHERE/GROUP BY
        ROUND(100.0 * stock / SUM(stock) OVER (), 1)      AS pct_total
 FROM productos
 ORDER BY categoria, nombre;
@@ -130,12 +134,14 @@ sqlx07-rank
 CREATE TEMP TABLE ventas (vendedor TEXT, equipo TEXT, monto INTEGER);
 INSERT INTO ventas VALUES ('Ana','norte',90), ('Beto','norte',90), ('Caro','sur',80), ('Dani','norte',70);
 
+-- Segundo criterio (vendedor) en ROW_NUMBER fija un desempate determinista entre ejecuciones
 SELECT vendedor, monto,
        ROW_NUMBER() OVER (ORDER BY monto DESC, vendedor) AS row_number,
        RANK()       OVER (ORDER BY monto DESC)           AS rank,
        DENSE_RANK() OVER (ORDER BY monto DESC)           AS dense_rank
 FROM ventas;
 
+-- Las funciones de ventana no pueden usarse en WHERE; la CTE permite filtrar puesto = 1 fuera
 WITH numeradas AS (
   SELECT *, ROW_NUMBER() OVER (PARTITION BY equipo ORDER BY monto DESC, vendedor) AS puesto FROM ventas
 )
@@ -167,6 +173,7 @@ sqlite3 -box aurora.db < ranking.sql
 
 1. Ejecuta el ejemplo y mira la fila de Caro: 3, 3 y 2.
 2. Cambia a Top 2 por equipo.
+3. **Rompe y comprueba · 2 min:** en la CTE `numeradas` de `ranking.sql`, cambia `ROW_NUMBER()` por `RANK()` y quita `, vendedor` del `ORDER BY`. Como Ana y Beto empatan con `90` en `norte`, ahora salen 3 filas en lugar de 2; decide siempre si un empate debe incluir a todos.
 
 **Si no ves eso:** `TEMP` borra la tabla al cerrar, por eso puedes repetirlo.
 
@@ -189,6 +196,7 @@ sqlx07-lag
 `m07/acumulado.sql`
 
 ```sql
+-- Preagrega por mes para garantizar una clave única antes de calcular acumulados y LAG
 WITH mensual AS (
   SELECT strftime('%Y-%m', p.fecha) AS mes, SUM(i.cantidad * i.precio_unitario_centavos) AS total
   FROM pedidos p JOIN items_pedido i ON i.pedido_id = p.id
@@ -196,6 +204,7 @@ WITH mensual AS (
   GROUP BY mes
 )
 SELECT mes, total,
+       -- ROWS UNBOUNDED PRECEDING acumula fila a fila en vez de agrupar empates del marco RANGE
        SUM(total) OVER (ORDER BY mes ROWS UNBOUNDED PRECEDING) AS acumulado,
        total - LAG(total) OVER (ORDER BY mes)                  AS variacion
 FROM mensual;

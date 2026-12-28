@@ -48,6 +48,7 @@ Cada capítulo es un proyecto pequeño y completo. Las versiones van fijadas par
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Registra el plugin de React para compilar JSX y conservar estado durante la recarga en caliente.
 export default defineConfig({ plugins: [react()] });
 ```
 
@@ -79,6 +80,7 @@ export default defineConfig({ plugins: [react()] });
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 
+// Crea el punto de montaje de React sobre #root y renderiza la aplicación raíz.
 createRoot(document.getElementById('root')).render(<App />);
 ```
 
@@ -152,7 +154,9 @@ import userEvent from '@testing-library/user-event';
 import { Contador } from '../src/Contador.jsx';
 
 render(<Contador />);
+// userEvent simula interacciones reales del usuario en vez de eventos sintéticos aislados.
 const usuario = userEvent.setup();
+// <output> expone el rol accesible status, evitando acoplar la prueba a etiquetas internas.
 const valor = () => screen.getByRole('status').textContent;
 const pulsar = nombre => usuario.click(screen.getByRole('button', { name: nombre }));
 
@@ -236,6 +240,7 @@ import userEvent from '@testing-library/user-event';
 import { Buscador } from '../src/Buscador.jsx';
 
 const { container } = render(<Buscador />);
+// Selecciona por etiqueta accesible y envía {Enter} para verificar que preventDefault evita recargar.
 await userEvent.setup().type(screen.getByLabelText('Buscar'), 'tecla{Enter}');
 for (const p of container.querySelectorAll('p')) console.log(p.textContent);
 ```
@@ -301,6 +306,7 @@ export function Carrito() {
 ```jsx
 import { Carrito } from './Carrito.jsx';
 
+// Punto de entrada para Vite: aísla Carrito como vista principal del capítulo.
 export default function App() {
   return <Carrito />;
 }
@@ -319,8 +325,10 @@ const usuario = userEvent.setup();
 const pulsar = nombre => usuario.click(screen.getByRole('button', { name: nombre }));
 const cuenta = () => container.querySelector('p').textContent;
 
+// Demuestra por qué mutar el mismo arreglo no dispara un nuevo render en React.
 await pulsar('Mal');
 console.log('con push:', cuenta());
+// La copia crea otra referencia, repinta y revela el elemento fantasma acumulado.
 await pulsar('Mouse');
 console.log('con copia:', cuenta());
 await pulsar('Quitar mouse');

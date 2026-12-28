@@ -297,7 +297,9 @@ galleta = cab["Set-Cookie"]
 llave = galleta.split(";")[0]
 casos = {
     "no acepta una cookie escrita a mano": pedir("/perfil", galleta="usuario=luis")[0] == 401,
+    # HttpOnly, Secure y SameSite mitigan robo por XSS, envío en claro y CSRF
     "la cookie lleva HttpOnly, Secure y SameSite": all(b in galleta for b in ("HttpOnly", "Secure", "SameSite")),
+    # Un precio manipulado desde el cliente verifica que el servidor lo recalcula en origen
     "cobra el precio de la base de datos": pedir("/pedidos", {"producto": 2, "precio": 1}, llave)[1].get("total") == 950000,
     "rechaza productos inexistentes": pedir("/pedidos", {"producto": 99}, llave)[0] == 400,
 }

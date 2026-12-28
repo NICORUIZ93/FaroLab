@@ -68,6 +68,7 @@ enum EstadoEnvio: String {
     case fallido = "Fallido"
 }
 
+// Identifiable da a SwiftUI una identidad estable para diffing en listas
 struct Envio: Identifiable {
     let id: String
     let destinatario: String
@@ -127,6 +128,7 @@ struct InsigniaEstado: View {
     let estado: EstadoEnvio
 
     var body: some View {
+        // body aplica @ViewBuilder de forma implícita y unifica ambas ramas en _ConditionalContent
         if estado == .entregado {
             Label(estado.rawValue, systemImage: "checkmark.circle.fill")
         } else {
@@ -141,6 +143,7 @@ struct InsigniaEstado: View {
 ```swift
 import SwiftUI
 
+// Expone el tipo concreto (_ConditionalContent) que el compilador oculta tras some View
 print(type(of: InsigniaEstado(estado: .entregado).body))
 ```
 
@@ -176,6 +179,7 @@ struct InsigniaEstado: View {
 struct TarjetaEnvio: View {
     let envio: Envio
 
+    // some View permite devolver una jerarquía concreta sin exponer su tipo ni perder rendimiento
     var body: some View {
         VStack(alignment: .leading) {
             Text(envio.id).font(.headline)
@@ -193,6 +197,7 @@ import SwiftUI
 
 let envio = Envio(id: "EN-4472", destinatario: "Luis Pardo", barrio: "Chapinero", pesoGramos: 800, estado: .enRuta)
 let tarjeta = TarjetaEnvio(envio: envio)
+// Mide y renderiza sin ventana para comprobar el layout real en consola
 print("tarjeta:", tamano(tarjeta))
 guardarPNG(tarjeta, en: "tarjeta.png")
 ```
@@ -216,6 +221,7 @@ Una función normal debe devolver **un** tipo. Con un `if` de ramas distintas, n
 ```swift
 import SwiftUI
 
+// Error esperado: sin @ViewBuilder, un tipo opaco exige el mismo tipo concreto en cada return
 func insignia(entregado: Bool) -> some View {
     if entregado {
         return Text("Entregado")
@@ -241,6 +247,7 @@ La corrección es marcar la función con `@ViewBuilder` y quitar los `return`: e
 ```swift
 import SwiftUI
 
+// @ViewBuilder envuelve ambas ramas en un único _ConditionalContent válido para some View
 @ViewBuilder
 func insignia(entregado: Bool) -> some View {
     if entregado {
@@ -291,6 +298,7 @@ ios01-orden-modificadores
 ```swift
 import SwiftUI
 
+// Cada modificador envuelve a la vista previa: aquí el fondo pinta también el margen
 let a = Text("Hola").padding(20).background(Color.red)
 let b = Text("Hola").background(Color.red).padding(20)
 print("padding y luego fondo:", tamano(a), "· color en la esquina:", hayColorEn(a, x: 2, y: 2))
@@ -315,6 +323,7 @@ Los dos miden lo mismo: lo que cambia es **dónde está el color**. En la primer
 ```swift
 import SwiftUI
 
+// El orden decide si el color cubre todo el marco o solo el área del texto
 let a = Text("Hola").frame(width: 120, height: 60).background(Color.red)
 let b = Text("Hola").background(Color.red).frame(width: 120, height: 60)
 print("marco y luego fondo:", tamano(a), "· color en (5,5):", hayColorEn(a, x: 5, y: 5))
@@ -340,6 +349,7 @@ fondo y luego marco: 120x60 · color en (5,5): false
 import SwiftUI
 
 let forma = RoundedRectangle(cornerRadius: 20)
+// clipShape solo recorta lo ya dibujado; un background posterior se sale del recorte
 let a = Text("Hola").padding(30).background(Color.red).clipShape(forma)
 let b = Text("Hola").padding(30).clipShape(forma).background(Color.red)
 print("fondo y luego recorte:", "esquina con color:", hayColorEn(a, x: 0, y: 0))
@@ -368,6 +378,7 @@ Recortar **después** del fondo redondea el color; recortar **antes** deja el fo
 import SwiftUI
 
 let v = Text("Hola").padding(20).background(Color.red)
+// Confirma que los modificadores anidan tipos ModifiedContent en lugar de mutar la vista
 print(type(of: v))
 ```
 
@@ -412,6 +423,7 @@ ios01-pilas-spacer-frame
 ```swift
 import SwiftUI
 
+// Spacer absorbe todo el espacio libre; sin él, HStack se ajusta solo al contenido
 let sin = HStack { Text("EN-4472"); Text("800 g") }.frame(width: 240)
 let con = HStack { Text("EN-4472"); Spacer(); Text("800 g") }.frame(width: 240)
 print("sin Spacer:", tamano(sin))
@@ -441,6 +453,7 @@ import SwiftUI
 let nombre = "María Fernanda Rodríguez de la Torre"
 print("partido en líneas:", tamano(Text(nombre).frame(width: 120)))
 print("una sola línea:", tamano(Text(nombre).lineLimit(1).frame(width: 120)))
+// fixedSize ignora el límite propuesto y pide el tamaño ideal sin truncar ni partir
 print("ancho ideal:", tamano(Text(nombre).fixedSize()))
 ```
 
@@ -469,8 +482,10 @@ struct FilaEnvio: View {
     var body: some View {
         HStack {
             Text(envio.id).font(.headline)
+            // Permite truncar el nombre largo sin romper la altura de la fila
             Text(envio.destinatario).lineLimit(1)
             Spacer()
+            // Evita que el peso se comprima o se parta en dos líneas
             Text("\(envio.pesoGramos) g").fixedSize()
         }
         .padding(.horizontal, 12)
@@ -487,6 +502,7 @@ import SwiftUI
 
 let corto = Envio(id: "EN-4472", destinatario: "Ana", barrio: "Suba", pesoGramos: 800, estado: .enRuta)
 let largo = Envio(id: "EN-4473", destinatario: "María Fernanda Rodríguez de la Torre", barrio: "Suba", pesoGramos: 1250, estado: .enRuta)
+// Verifica que el alto no crezca cuando el destinatario es mucho más largo
 print("fila corta:", tamano(FilaEnvio(envio: corto)))
 print("fila larga:", tamano(FilaEnvio(envio: largo)))
 ```
@@ -515,6 +531,7 @@ struct FilaEnvio: View {
     var body: some View {
         HStack {
             Text(envio.id).font(.headline)
+            // Sin lineLimit(1) ni fixedSize(), un nombre largo altera la geometría de la fila
             Text(envio.destinatario)
             Spacer()
             Text("\(envio.pesoGramos) g")
@@ -568,6 +585,7 @@ ios01-lazy-grid
 ```swift
 import SwiftUI
 
+// Aísla el contador al hilo principal, que es donde SwiftUI evalúa body
 @MainActor
 enum Registro {
     static var cuenta = 0
@@ -577,6 +595,7 @@ struct FilaContada: View {
     let numero: Int
 
     var body: some View {
+        // Mide cuántas vistas se materializan realmente dentro del contenedor
         let _ = Registro.cuenta += 1
         Text("Envío \(numero)").frame(height: 30)
     }
@@ -592,6 +611,7 @@ import SwiftUI
 func medirFilas<V: View>(_ nombre: String, _ vista: V) {
     Registro.cuenta = 0
     let r = ImageRenderer(content: vista.frame(width: 200, height: 300))
+    // Fuerza la pasada de render para disparar la evaluación de body en las filas visibles
     _ = r.cgImage
     print("\(nombre): \(Registro.cuenta) filas creadas")
 }
@@ -620,6 +640,7 @@ La pila normal evalúa las 200 filas; la perezosa, solo las que caben en la vent
 ```swift
 import SwiftUI
 
+// flexible reparte el ancho disponible en dos columnas iguales
 let columnas = [GridItem(.flexible()), GridItem(.flexible())]
 let rejilla = LazyVGrid(columns: columnas, spacing: 8) {
     ForEach(0..<6, id: \.self) { n in
@@ -648,6 +669,7 @@ Seis celdas en dos columnas son tres filas: 3 × 50 de alto más 2 separaciones 
 import SwiftUI
 
 func rejilla(ancho: CGFloat) -> some View {
+    // adaptive calcula cuántas columnas de al menos 80 pt caben según el ancho propuesto
     LazyVGrid(columns: [GridItem(.adaptive(minimum: 80))], spacing: 8) {
         ForEach(0..<6, id: \.self) { _ in Color.blue.frame(height: 50) }
     }
@@ -684,6 +706,7 @@ struct TarjetaMini: View {
 }
 
 #Preview("Tarjeta corta") {
+    // Vista previa aislada en Xcode sin arrancar toda la app
     TarjetaMini(titulo: "EN-4472")
 }
 ```

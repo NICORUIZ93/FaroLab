@@ -404,6 +404,7 @@ def pedir(ruta, **parametros):
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode()
 
+# Cada comprobación valida una mitigación OWASP: control de acceso, errores, SQLi, XSS y fallo cerrado (503)
 casos = {
     "A01 no muestra facturas ajenas": pedir("/facturas/2")[0] == 404,
     "A02 no revela detalles internos": "Traceback" not in pedir("/buscar", q="'")[1],

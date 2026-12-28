@@ -79,6 +79,7 @@ mdb09-usuarios
 `m09/anonimo.js`
 
 ```js
+// con la autenticación activa, toda lectura sin credenciales se rechaza con Unauthorized
 try {
   db.pedidos.find().toArray();
 } catch (e) {
@@ -101,6 +102,7 @@ anónimo: Unauthorized
 ```js
 db.pedidos.drop();
 db.pedidos.insertMany([{ cliente: "Ana", total: 90 }, { cliente: "Luis", total: 40 }]);
+// mínimo privilegio: readWrite acotado únicamente a tienda impide acceder a otras bases
 db.getSiblingDB("admin").createUser({ user: "app", pwd: "solo-lab", roles: [{ role: "readWrite", db: "tienda" }] });
 console.log("usuario app creado");
 ```
@@ -110,6 +112,7 @@ console.log("usuario app creado");
 ```js
 console.log("app lee", db.pedidos.countDocuments(), "pedidos");
 try {
+  // la autorización se evalúa por base: aunque app está autenticado, no tiene rol en nomina
   db.getSiblingDB("nomina").sueldos.find().toArray();
 } catch (e) {
   console.log("otra base:", e.codeName);
@@ -155,6 +158,7 @@ mdb09-rol
 `m09/rol.js`
 
 ```js
+// la vista oculta _id y cliente; el rol solo permite find sobre ella sin exponer la colección base
 db.createView("pedidos_publicos", "pedidos", [{ $project: { _id: 0, total: 1 } }]);
 const admin = db.getSiblingDB("admin");
 admin.createRole({
@@ -178,6 +182,7 @@ function probar(nombre, accion) {
     console.log(`${nombre}: ${e.codeName}`);
   }
 }
+// confirma que el rol bloquea tanto escrituras como lecturas directas sobre pedidos
 probar("escribir", () => db.pedidos.insertOne({ total: 1 }));
 probar("colección original", () => db.pedidos.findOne());
 ```
@@ -224,6 +229,7 @@ mdb09-rotar
 `m09/rotar.js`
 
 ```js
+// updateUser rota la contraseña en admin sin recrear el usuario ni perder sus roles
 db.getSiblingDB("admin").updateUser("app", { pwd: "nueva-lab" });
 console.log("clave cambiada");
 ```

@@ -60,6 +60,7 @@ docker compose exec -T mongo mongosh --quiet --eval "db.version().slice(0, 3)"
 ```js
 db.pedidos.drop(); db.clientes.drop();
 db.clientes.insertMany([{ _id: "ana", ciudad: "Bogotá" }, { _id: "luis", ciudad: "Cali" }, { _id: "eva", ciudad: "Bogotá" }]);
+// ISODate guarda fechas BSON reales (necesarias para $dateTrunc) y el pedido 4 cubre multilínea
 db.pedidos.insertMany([
   { _id: 1, cliente: "ana",  estado: "PAGADO", fecha: ISODate("2026-01-10"), lineas: [{ sku: "cafe", precio: 2000, cant: 3 }] },
   { _id: 2, cliente: "luis", estado: "PAGADO", fecha: ISODate("2026-01-22"), lineas: [{ sku: "pan",  precio: 500,  cant: 4 }] },
@@ -102,7 +103,9 @@ mdb04-grupo
 
 ```js
 db.pedidos.aggregate([
+  // $match al inicio filtra antes de calcular totales y agrupar
   { $match: { estado: "PAGADO" } },
+  // $map + $sum evitan expandir el arreglo con $unwind para obtener el total por pedido
   { $set: { total: { $sum: { $map: { input: "$lineas", as: "l",
                      in: { $multiply: ["$$l.precio", "$$l.cant"] } } } } } },
   { $group: { _id: "$cliente", gasto: { $sum: "$total" }, pedidos: { $sum: 1 } } },
@@ -150,6 +153,7 @@ mdb04-unwind
 ```js
 db.pedidos.aggregate([
   { $match: { estado: "PAGADO" } },
+  // $unwind desanida lineas para poder sumar unidades por cada sku
   { $unwind: "$lineas" },
   { $group: { _id: "$lineas.sku", unidades: { $sum: "$lineas.cant" } } },
   { $sort: { unidades: -1 } }
@@ -158,6 +162,7 @@ db.pedidos.aggregate([
 db.pedidos.aggregate([
   { $match: { estado: "PAGADO" } },
   { $lookup: { from: "clientes", localField: "cliente", foreignField: "_id", as: "c" } },
+  // $lookup devuelve un arreglo; $unwind lo aplana y descarta pedidos sin cliente coincidente
   { $unwind: "$c" },
   { $group: { _id: "$c.ciudad", pedidos: { $sum: 1 } } },
   { $sort: { _id: 1 } }
@@ -209,6 +214,7 @@ const total = { $sum: { $map: { input: "$lineas", as: "l", in: { $multiply: ["$$
 const r = db.pedidos.aggregate([
   { $match: { estado: "PAGADO" } },
   { $set: { total } },
+  // $facet ejecuta ambas sub-tuberías en un solo recorrido sobre los documentos filtrados
   { $facet: {
       porMes: [{ $group: { _id: { $dateTrunc: { date: "$fecha", unit: "month" } }, pedidos: { $sum: 1 } } },
                { $sort: { _id: 1 } }],
@@ -218,6 +224,7 @@ const r = db.pedidos.aggregate([
 r.porMes.forEach(m => console.log(m._id.toISOString().slice(0, 7), m.pedidos));
 console.log("mayor pedido:", r.mayor[0]._id, r.mayor[0].total);
 
+// $merge actualiza resumen de forma incremental sin reemplazar documentos no presentes en el lote
 db.pedidos.aggregate([
   { $group: { _id: "$cliente", pedidos: { $sum: 1 } } },
   { $merge: { into: "resumen", whenMatched: "replace" } }

@@ -13,6 +13,8 @@ Con el proyecto integrador terminaste la primera parte del curso. Aquí empieza 
 `datos/docker-compose.yml`
 
 ```yaml
+# Fija la versión de Floci para evitar cambios entre sesiones y unifica la API en 4566.
+# docker.sock deja que Floci lance contenedores reales (ej. Lambda); evitar en producción por privilegios de host.
 name: aurora-datos
 services:
   floci:
@@ -89,6 +91,7 @@ aws athena get-query-results --query-execution-id "$id" --query 'ResultSet.Rows[
 `datos/ventas.sql`
 
 ```sql
+-- Tabla EXTERNAL para conservar los CSV en S3 al borrarla; skip.header evita cargar el encabezado como fila.
 CREATE EXTERNAL TABLE ventas (id int, ciudad string, valor int)
 ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
 LOCATION 's3://aurora-lago/ventas/'
@@ -186,6 +189,7 @@ for dia in ("2026-12-01", "2026-12-02", "2026-12-03"):
 `datos/pedidos.sql`
 
 ```sql
+-- Particionar por dia permite podar carpetas en S3, reduciendo datos escaneados, latencia y costo en Athena.
 CREATE EXTERNAL TABLE pedidos (id string, ciudad string, valor int)
 PARTITIONED BY (dia string)
 ROW FORMAT SERDE 'org.openx.data.jsonserde.JsonSerDe'

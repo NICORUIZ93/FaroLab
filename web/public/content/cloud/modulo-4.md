@@ -15,6 +15,8 @@ Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variable
 `eventos/docker-compose.yml`
 
 ```yaml
+# Fija la versión del emulador para reproducibilidad y expone el gateway único en 4566.
+# docker.sock habilita contenedores auxiliares cuando el laboratorio lo requiere; no usar en producción.
 services:
   floci:
     image: floci/floci:2.7.0

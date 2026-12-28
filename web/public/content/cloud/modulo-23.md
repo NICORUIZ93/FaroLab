@@ -15,6 +15,8 @@ mkdir -p ~/labs/cloud/aurora/auditoria && cd ~/labs/cloud/aurora/auditoria
 `auditoria/docker-compose.yml`
 
 ```yaml
+# Usa bridge para aislar la red del laboratorio y expone solo el endpoint 4566.
+# docker.sock permite crear contenedores auxiliares de servicios; no exponer este socket en producción.
 name: aurora-auditoria
 services:
   floci:

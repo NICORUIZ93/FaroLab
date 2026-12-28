@@ -167,6 +167,7 @@ for letra in "SSH":
     n = ord(letra)
     print(f"{letra} -> {n:3d} -> {n:08b} -> 0x{n:02X}")
 
+# La máscara de bits (r=4, w=2, x=1) muestra por qué 777 expone archivos a cualquiera
 for modo in ("600", "640", "755", "777"):
     texto = ["".join(l if int(d) & v else "-" for l, v in (("r", 4), ("w", 2), ("x", 1))) for d in modo]
     print(f"{modo} -> dueño {texto[0]} · grupo {texto[1]} · otros {texto[2]}")
@@ -285,9 +286,11 @@ ciber0-aislado
 import ipaddress, json, sys
 
 reglas = json.load(open("docs/alcance.json", encoding="utf-8"))
+# Validar con ipaddress evita comparar texto, que confundiría IPs como .1 y .10
 ip = ipaddress.ip_address(sys.argv[1])
 dentro = any(ip in ipaddress.ip_network(red) for red in reglas["permitido"])
 print(f"{ip}: {'AUTORIZADA' if dentro else 'FUERA DE ALCANCE, no continúes'}")
+# Código no nulo permite detener scripts si el objetivo está fuera de alcance
 sys.exit(not dentro)
 ```
 
@@ -311,6 +314,7 @@ Los equipos profesionales hacen lo mismo: el alcance es un archivo que las herra
 """Intenta abrir una conexión hacia internet y dice si pudo."""
 import socket
 try:
+    # timeout evita quedar colgado cuando el cortafuegos descarta paquetes en silencio
     socket.create_connection(("1.1.1.1", 443), timeout=3).close()
     print("hacia internet: SALE")
 except OSError as error:

@@ -17,6 +17,8 @@ Crea la carpeta de trabajo, el archivo de Compose de Floci y las cuatro variable
 `funciones/docker-compose.yml`
 
 ```yaml
+# Fija la versión de Floci para evitar cambios entre sesiones y unifica la API en 4566.
+# docker.sock deja que Floci lance contenedores reales (ej. Lambda); evitar en producción por privilegios de host.
 services:
   floci:
     image: floci/floci:2.7.0
@@ -88,6 +90,8 @@ Un archivo Python con una función que recibe un `evento`, saluda al `nombre` qu
 `funciones/handler.py`
 
 ```python
+# Usa .get con valor por defecto para tolerar eventos sin nombre sin lanzar KeyError.
+# Obtiene function_name del contexto para mantener el código portable entre distintos nombres.
 def lambda_handler(event, context):
     nombre = event.get("nombre", "mundo")
     return {"mensaje": f"Hola, {nombre}", "funcion": context.function_name}
@@ -179,6 +183,7 @@ El código lee la variable `ENTORNO` y la memoria asignada:
 `funciones/conf.py`
 
 ```python
+# Lee la configuración desde variables de entorno para promover el mismo paquete entre dev y prod.
 import os
 
 def lambda_handler(event, context):
@@ -219,6 +224,7 @@ El código divide por cero:
 `funciones/roto.py`
 
 ```python
+# Error no capturado intencional para comprobar cómo Lambda reporta FunctionError y el payload de fallo.
 def lambda_handler(event, context):
     return 1 / 0
 ```
@@ -245,6 +251,7 @@ ZeroDivisionError	division by zero
 `funciones/registro.py`
 
 ```python
+# Escribe a stdout porque Lambda envía la salida estándar a CloudWatch Logs para diagnóstico sin disco local.
 def lambda_handler(event, context):
     print("procesando", event)
     return "ok"
@@ -437,6 +444,7 @@ La respuesta de una URL de función debe tener `statusCode`, `headers` y `body`:
 `funciones/web.py`
 
 ```python
+# Respeta el contrato HTTP de Function URL (statusCode, headers, body JSON) y normaliza queryStringParameters nulo.
 import json
 
 def lambda_handler(event, context):

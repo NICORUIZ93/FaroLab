@@ -15,6 +15,8 @@ mkdir -p ~/labs/cloud/aurora/borde && cd ~/labs/cloud/aurora/borde
 `borde/docker-compose.yml`
 
 ```yaml
+# Fija la versión de Floci y usa bridge para aislar la red exponiendo solo el puerto 4566.
+# Omite docker.sock porque este laboratorio no lanza contenedores auxiliares, reduciendo privilegios.
 name: aurora-borde
 services:
   floci:

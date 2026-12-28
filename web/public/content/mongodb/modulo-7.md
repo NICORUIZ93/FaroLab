@@ -76,6 +76,7 @@ mdb07-validador
 `m07/reglas.js`
 
 ```js
+// el esquema impone las invariantes en el servidor sin depender del cliente que escribe
 var reglas = {
   $jsonSchema: {
     bsonType: "object",
@@ -87,6 +88,7 @@ var reglas = {
     },
   },
 };
+// capturar la excepción evita que un rechazo corte el resto de la batería de pruebas
 function intentar(nombre, doc) {
   try {
     db.pedidos.insertOne(doc);
@@ -103,6 +105,7 @@ function intentar(nombre, doc) {
 load("/lab/reglas.js");
 db.pedidos.drop();
 db.createCollection("pedidos", { validator: reglas });
+// Int32 explicita el tipo BSON int requerido por el validador frente a los números JS (double)
 intentar("pedido correcto", { cliente: "Ana", total: Int32(90), estado: "nuevo" });
 intentar("sin cliente", { total: Int32(90), estado: "nuevo" });
 intentar("total negativo", { cliente: "Ana", total: Int32(-1), estado: "nuevo" });
@@ -152,6 +155,7 @@ mdb07-detalle
 `m07/detalle.js`
 
 ```js
+// errInfo.details desglosa qué campos y operadores fallaron en el documento rechazado
 function motivos(error) {
   for (const regla of error.errInfo.details.schemaRulesNotSatisfied) {
     for (const p of regla.propertiesNotSatisfied ?? []) {
@@ -166,6 +170,7 @@ try {
   motivos(e);
 }
 try {
+  // la validación también aplica a actualizaciones y deja intacto el valor anterior si falla
   db.pedidos.updateOne({ cliente: "Ana" }, { $set: { total: Int32(-5) } });
 } catch (e) {
   console.log("actualizar: rechazado", e.code, "| total sigue en", db.pedidos.findOne({ cliente: "Ana" }).total);
@@ -218,11 +223,13 @@ db.clientes.drop();
 db.clientes.insertMany([{ nombre: "Ana", correo: "ana@example.com" }, { nombre: "Luis" }, { nombre: "Eva" }]);
 const regla = { $jsonSchema: { required: ["correo"], properties: { correo: { bsonType: "string", pattern: "@" } } } };
 
+// "moderate" solo valida documentos nuevos o ya conformes, permitiendo editar legados durante la migración
 db.runCommand({ collMod: "clientes", validator: regla, validationLevel: "moderate" });
 console.log("no cumplen:", db.clientes.countDocuments({ $nor: [regla] }));
 const r = db.clientes.updateOne({ nombre: "Luis" }, { $set: { ciudad: "Cali" } });
 console.log("moderate deja tocar a Luis:", r.modifiedCount === 1);
 
+// $nor reutiliza el mismo esquema para encontrar y sanear incumplimientos antes de pasar a "strict"
 db.clientes.find({ $nor: [regla] }).forEach(c =>
   db.clientes.updateOne({ _id: c._id }, { $set: { correo: `${c.nombre.toLowerCase()}@pendiente.example.com` } }));
 console.log("no cumplen tras migrar:", db.clientes.countDocuments({ $nor: [regla] }));

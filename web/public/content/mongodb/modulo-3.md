@@ -58,6 +58,7 @@ Carga 30 pedidos de ejemplo. Son siempre los mismos, así que tus resultados ser
 `m03/semilla.js`
 
 ```js
+// datos deterministas derivados de i garantizan los mismos conteos en cada ejecución
 db.pedidos.drop();
 const ciudades = ["Bogotá", "Cali", "Medellín"];
 db.pedidos.insertMany(Array.from({ length: 30 }, (_, i) => ({
@@ -65,6 +66,7 @@ db.pedidos.insertMany(Array.from({ length: 30 }, (_, i) => ({
   cliente: ["ana", "luis", "eva", "juan", "sara"][i % 5],
   ciudad: ciudades[i % 3],
   total: (i + 1) * 1000,
+  // incluir arreglos vacíos y multilínea cubre los casos borde de filtros sobre arrays
   etiquetas: i % 10 === 0 ? ["urgente", "regalo"] : i % 2 ? ["regalo"] : [],
   lineas: [{ sku: "A" + (i % 4), cant: 1 + (i % 3) }, { sku: "B1", cant: 1 }]
 })));
@@ -103,10 +105,12 @@ mdb03-operadores
 
 ```js
 const c = f => db.pedidos.countDocuments(f);
+// las claves del mismo objeto forman un AND implícito; $gte y $lte acotan un mismo rango
 console.log("caros en Cali:", c({ total: { $gte: 25000 }, ciudad: "Cali" }));
 console.log("Cali o Medellín:", c({ ciudad: { $in: ["Cali", "Medellín"] } }));
 console.log("de ana o sobre 28000:", c({ $or: [{ cliente: "ana" }, { total: { $gt: 28000 } }] }));
 console.log("entre 5000 y 9000:", c({ total: { $gte: 5000, $lte: 9000 } }));
+// $exists: true distingue campos presentes (incluso null) de campos omitidos
 console.log("con descuento:", c({ descuento: { $exists: true } }));
 ```
 
@@ -153,7 +157,9 @@ mdb03-listas
 const c = f => db.pedidos.countDocuments(f);
 console.log("regalo:", c({ etiquetas: "regalo" }));
 console.log("urgente y regalo:", c({ etiquetas: { $all: ["urgente", "regalo"] } }));
+// la notación por punto puede coincidir usando elementos distintos del arreglo
 console.log("B1 y cant 3 en cualquier línea:", c({ "lineas.sku": "B1", "lineas.cant": 3 }));
+// $elemMatch exige que todas las condiciones se cumplan en el mismo subdocumento
 console.log("B1 con cant 3 en la misma línea:", c({ lineas: { $elemMatch: { sku: "B1", cant: 3 } } }));
 ```
 
@@ -202,7 +208,9 @@ const ids = cur => cur.toArray().map(p => p._id).join(",");
 const orden = () => db.pedidos.find().sort({ _id: -1 }).limit(3);
 console.log("página 1:", ids(orden()));
 console.log("página 2 con skip:", ids(orden().skip(3)));
+// paginar por clave (_id < último) mantiene costo constante; skip recorre y descarta claves previas
 console.log("página 2 por clave:", ids(db.pedidos.find({ _id: { $lt: 28 } }).sort({ _id: -1 }).limit(3)));
+// totalKeysExamined evidencia el trabajo desperdiciado al crecer el offset con skip
 const plan = db.pedidos.find().sort({ _id: -1 }).skip(20).limit(3).explain("executionStats");
 console.log("claves recorridas con skip 20:", plan.executionStats.totalKeysExamined);
 ```

@@ -17,6 +17,8 @@ mkdir -p ~/labs/cloud/aurora/bases && cd ~/labs/cloud/aurora/bases
 `bases/docker-compose.yml`
 
 ```yaml
+# Publica 7100 (almacén tipo Redshift) y 8182 (grafo Gremlin/Neptune) además del endpoint AWS 4566.
+# Red bridge para aislar el entorno; docker.sock habilita los motores reales en contenedores aparte.
 name: aurora-bases
 services:
   floci:
@@ -294,6 +296,7 @@ cl24-reporte
 `bases/reporte.sql`
 
 ```sql
+-- COPY con IAM_ROLE evita incrustar credenciales estáticas en el SQL y restringe el acceso al bucket por rol.
 CREATE TABLE ventas (fecha date, producto varchar(60), unidades int, precio int);
 COPY ventas FROM 's3://aurora-ventas/ventas.csv'
   IAM_ROLE 'arn:aws:iam::000000000000:role/lector-ventas' FORMAT AS CSV;

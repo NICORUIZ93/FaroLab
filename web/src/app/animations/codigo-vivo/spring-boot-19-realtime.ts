@@ -277,3 +277,41 @@ export const SB17_SSE_VIVO: LiveCodeConfig = {
     },
   ],
 };
+
+export const SB16_WS_BROKER: LiveCodeConfig = {
+  title: 'WebSockets STOMP con varias copias: broker en memoria vs broker externo',
+  steps: [
+    {
+      caption: 'Error típico: escalar a dos copias (:8081 y :8082) manteniendo enableSimpleBroker("/topic"). Cada copia tiene su propia memoria.',
+      files: [{
+        name: 'WebSocketConfig.java',
+        code: '// Cada instancia mantiene sus propias suscripciones en RAM.\nregistry.enableSimpleBroker("/topic");',
+      }],
+      active: 'WebSocketConfig.java',
+      output: {
+        cmd: 'observador :8081 + conductor :8082',
+        lines: [
+          'posición enviada al pedido 7 en :8082',
+          'suscrito al pedido 7 en :8081',
+          'recibido: 0  (el mensaje nunca cruzó de copia)',
+        ],
+      },
+    },
+    {
+      caption: 'Solución: conectar todas las copias al mismo broker STOMP externo (por ejemplo RabbitMQ STOMP en :61613) con enableStompBrokerRelay.',
+      files: [{
+        name: 'WebSocketConfig.java',
+        code: '// Todas las copias reenvían suscripciones y publicaciones al mismo broker STOMP.\nregistry.enableStompBrokerRelay("/topic")\n  .setRelayHost(relayHost)\n  .setRelayPort(61613)\n  .setClientLogin(user)\n  .setClientPasscode(pass)\n  .setSystemLogin(user)\n  .setSystemPasscode(pass);',
+      }],
+      active: 'WebSocketConfig.java',
+      output: {
+        cmd: 'copia A :8081 + copia B :8082 -> rabbitmq-stomp :61613',
+        lines: [
+          'conductor envía a /app/gps/7 en :8082 -> relay STOMP :61613',
+          'broker replica /topic/pedidos/7 hacia la copia :8081',
+          'observador en :8081 recibe {"pedidoId":7,"lat":4.711,"lng":-74.0721}',
+        ],
+      },
+    },
+  ],
+};

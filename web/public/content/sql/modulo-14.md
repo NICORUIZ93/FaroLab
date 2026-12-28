@@ -172,6 +172,7 @@ exec postgres
 
 ```yaml
 name: aurora-lecturas
+# Ancla compartida para mantener la misma versión y PGDATA en primario y réplicas
 x-pg: &pg
   image: postgres:18-alpine
   environment: { POSTGRES_PASSWORD: laboratorio, PGDATA: /var/lib/postgresql/datos }
@@ -183,6 +184,7 @@ services:
     <<: *pg
     user: postgres
     command: bash /replica.sh
+    # Sobrescribe el entrypoint oficial para clonar con pg_basebackup antes de iniciar
     entrypoint: []
     volumes: ["./replica.sh:/replica.sh:ro"]
     depends_on: [primario]

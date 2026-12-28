@@ -127,11 +127,13 @@ def base():
     con.execute("INSERT INTO usuarios VALUES ('admin', 'S3cr3t0-f4ro')")
     return con
 
+# Interpolar datos en SQL permite alterar la consulta y saltar la autenticación
 def login_vulnerable(con, usuario, clave):
     sql = f"SELECT usuario FROM usuarios WHERE usuario='{usuario}' AND clave='{clave}'"
     fila = con.execute(sql).fetchone()
     return fila[0] if fila else None
 
+# Los marcadores ? separan código y datos para impedir inyección SQL
 def login_seguro(con, usuario, clave):
     sql = "SELECT usuario FROM usuarios WHERE usuario=? AND clave=?"
     fila = con.execute(sql, (usuario, clave)).fetchone()
@@ -213,6 +215,7 @@ def adivinar(clave_real, diccionario):
     return None, None
 
 class Login:
+    # Bloquear tras N fallos frena ataques de diccionario; en producción exige expiración temporal
     def __init__(self, clave, max_intentos=5):
         self.clave = clave
         self.max_intentos = max_intentos

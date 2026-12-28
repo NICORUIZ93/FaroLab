@@ -17,6 +17,8 @@ Crea la carpeta de trabajo, el archivo de Compose de Floci y las variables.
 `usuarios/docker-compose.yml`
 
 ```yaml
+# Fija la versión de Floci para evitar cambios entre sesiones y unifica la API en 4566.
+# docker.sock deja que Floci lance contenedores reales (ej. Lambda); evitar en producción por privilegios de host.
 services:
   floci:
     image: floci/floci:2.7.0
@@ -332,6 +334,8 @@ fl13-api-protegida
 `usuarios/quien.py`
 
 ```python
+# Valida el prefijo Bearer y delega la verificación del token en Cognito antes de leer atributos.
+# Devuelve 401 genérico ante cualquier error para no filtrar detalles internos de autenticación.
 import json
 import boto3
 

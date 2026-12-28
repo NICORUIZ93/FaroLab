@@ -271,6 +271,7 @@ El detector también guarda un caso peor: una IP que falla muchas veces y luego 
 from datetime import datetime, timedelta, timezone
 inicio = datetime(2026, 12, 23, 1, 0, tzinfo=timezone.utc)
 for i in range(12):
+    # Espaciar 10 minutos simula fuerza bruta lenta que evade umbrales por minuto
     hora = (inicio + timedelta(minutes=10 * i)).isoformat()
     print(f"{hora} servidor sshd[{900 + i}]: Invalid user cuenta{i} from 10.77.12.99 port {40000 + i}")
 ```

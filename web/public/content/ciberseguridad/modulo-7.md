@@ -103,9 +103,11 @@ import socketserver, sys
 
 class Banner(socketserver.BaseRequestHandler):
     def handle(self):
+        # El saludo inicial filtra producto y versión, facilitando buscar fallos conocidos
         self.request.sendall(b"220 AuroraFTP 2.3.4 listo\r\n")
 
 class Servidor(socketserver.TCPServer):
+    # allow_reuse_address evita errores de bind al reiniciar sobre el mismo puerto
     allow_reuse_address = True
 
 if __name__ == "__main__":
@@ -209,6 +211,7 @@ def matriz(ruta):
             puertos = linea.split("Ports:")[1]
             for p in puertos.split(","):
                 campos = p.strip().split("/")
+                # Solo se listan puertos 'open' para priorizar la superficie realmente alcanzable
                 if campos[1] == "open":
                     servicio = campos[4] or "desconocido"
                     print(f"{host}:{campos[0]} abierto -> servicio {servicio}")

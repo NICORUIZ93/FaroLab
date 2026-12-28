@@ -44,6 +44,7 @@ PR_C = {"N": 0.85, "L": 0.68, "H": 0.5}
 CIA = {"H": 0.56, "L": 0.22, "N": 0.0}
 
 def redondea(x):
+    # CVSS redondea hacia arriba al decimal para no subestimar la severidad calculada
     entero = int(round(x * 100000))
     if entero % 10000 == 0:
         return entero / 100000.0
@@ -51,6 +52,7 @@ def redondea(x):
 
 def base(vector):
     m = dict(par.split(":") for par in vector.split("/"))
+    # Si cambia el alcance (S=C), el impacto cruza límites de confianza y sube el peso de PR
     cambia = m["S"] == "C"
     pr = (PR_C if cambia else PR_U)[m["PR"]]
     explot = 8.22 * AV[m["AV"]] * AC[m["AC"]] * pr * UI[m["UI"]]
@@ -148,6 +150,7 @@ def nivel(score):
     return "BAJA"
 
 def triaje(hallazgos):
+    # Priorizar exposición antes que CVSS atiende primero lo explotable desde internet
     for h in sorted(hallazgos, key=lambda x: (x["expuesto"], x["cvss"]), reverse=True):
         zona = "INTERNET" if h["expuesto"] else "INTERNO"
         print(f"{h['id']} | {nivel(h['cvss']):7s} {h['cvss']:4} | {zona:8s} | {h['titulo']}")
@@ -216,6 +219,7 @@ def tupla(v):
     return tuple(int(n) for n in numeros) + (letras[0] if letras else "",)
 
 def afecta(version, desde, hasta):
+    # Rango semiabierto [desde, hasta) excluye la versión ya corregida
     return tupla(desde) <= tupla(version) < tupla(hasta)
 
 def cruzar(producto, version, base):

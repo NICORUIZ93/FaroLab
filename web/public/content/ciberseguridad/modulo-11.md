@@ -48,6 +48,7 @@ H1 = {
 
 H2 = {"id": "H-02", "titulo": "Cookie de sesión sin flag Secure", "activo": "app-web", "cvss": 5.3}
 
+# Exigir pasos, evidencia y remediación garantiza hallazgos reproducibles antes de publicar
 def faltantes(h):
     return [c for c in CAMPOS if not h.get(c)]
 
@@ -155,6 +156,7 @@ HALLAZGOS = [
     {"id": "H-05", "cvss": 3.1},
 ]
 
+# Agrupar por franja CVSS traduce métricas técnicas en plazos de remediación para gestión
 def franja(cvss):
     if cvss >= 9.0: return "critica"
     if cvss >= 7.0: return "alta"
@@ -234,6 +236,7 @@ ciber11-retest
 def tasa_cierre(hallazgos):
     cerrados = sum(1 for h in hallazgos if h["estado"] == "cerrado")
     total = len(hallazgos)
+    # El resguardo evita división por cero cuando un retest no contiene hallazgos
     pct = round(100 * cerrados / total) if total else 0
     for h in hallazgos:
         print(f"{h['id']}: {h['estado']}")

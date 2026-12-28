@@ -78,6 +78,7 @@ La aplicación es una web mínima que responde quién la atendió:
 `contenedores/Dockerfile`
 
 ```dockerfile
+# Fija el tag exacto de la imagen base para builds reproducibles; ARG inyecta la versión sin editar el archivo.
 FROM traefik/whoami:v1.12.0
 ARG VERSION=desarrollo
 ENV WHOAMI_NAME=tienda-$VERSION

@@ -17,6 +17,7 @@ Todos los capítulos parten de la misma tienda. Guarda `tienda.sql` y crea la ba
 `m10/tienda.sql`
 
 ```sql
+-- Precios en centavos enteros para evitar errores de punto flotante; CHECK impide valores negativos
 CREATE TABLE productos (
   id INTEGER PRIMARY KEY, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, categoria TEXT NOT NULL,
   precio_centavos INTEGER NOT NULL CHECK (precio_centavos >= 0), stock INTEGER NOT NULL, descuento_pct INTEGER
@@ -35,6 +36,7 @@ CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERE
 INSERT INTO pedidos VALUES (1,1,'2026-01-15','PAGADO'), (2,2,'2026-01-20','PENDIENTE'),
   (3,1,'2026-02-03','PAGADO'), (4,3,'2026-02-10','PAGADO'), (5,1,'2026-03-01','CANCELADO');
 
+-- Precio unitario congelado en la venta; PK compuesta impide duplicar el mismo producto en un pedido
 CREATE TABLE items_pedido (pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
   producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL,
   precio_unitario_centavos INTEGER NOT NULL, PRIMARY KEY (pedido_id, producto_id));
@@ -77,6 +79,7 @@ sqlx10-vista
 `m10/vista.sql`
 
 ```sql
+-- La vista no duplica datos ni expone columnas internas; se evalúa de nuevo en cada lectura
 CREATE VIEW catalogo AS
 SELECT sku, nombre, precio_centavos / 100.0 AS precio,
        CASE WHEN stock > 0 THEN 'disponible' ELSE 'agotado' END AS estado
@@ -84,6 +87,7 @@ FROM productos;
 
 SELECT * FROM catalogo ORDER BY sku;
 UPDATE productos SET stock = 0 WHERE sku = 'TEC-01';
+-- Confirma que la lectura sobre la vista refleja al instante el cambio en la tabla base
 SELECT sku, estado FROM catalogo WHERE sku = 'TEC-01';
 ```
 
@@ -204,9 +208,11 @@ docker exec pg psql -U postgres -tAc "SHOW server_version_num" | cut -c1-2
 CREATE TABLE inventario (id int PRIMARY KEY, stock int NOT NULL);
 INSERT INTO inventario VALUES (1, 12);
 
+-- IMMUTABLE garantiza mismo resultado para la misma entrada sin leer tablas
 CREATE FUNCTION con_iva(centavos int) RETURNS int
 LANGUAGE sql IMMUTABLE AS $$ SELECT round(centavos * 1.19)::int $$;
 
+-- La guarda stock >= p_cantidad descuenta de forma atómica y evita saldos negativos sin bloqueo extra
 CREATE PROCEDURE vender(p_id int, p_cantidad int) LANGUAGE plpgsql AS $$
 BEGIN
   UPDATE inventario SET stock = stock - p_cantidad WHERE id = p_id AND stock >= p_cantidad;

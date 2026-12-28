@@ -26,6 +26,8 @@ mkdir -p ~/labs/cloud/aurora/google && cd ~/labs/cloud/aurora/google
 `google/docker-compose.yml`
 
 ```yaml
+# Puerto 4588 aislado de otros emuladores; inicia sin enforcement IAM para probar recursos primero.
+# Al definir PERMISOS=enforce se obliga al emulador a validar permisos reales en cada llamada.
 name: aurora-google
 services:
   floci-gcp:

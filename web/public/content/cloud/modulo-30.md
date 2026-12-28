@@ -26,6 +26,8 @@ mkdir -p ~/labs/cloud/aurora/oracle && cd ~/labs/cloud/aurora/oracle
 `oracle/docker-compose.yml`
 
 ```yaml
+# Puerto 4599 separado de otros emuladores para evitar conflictos en prácticas multi-nube.
+# Fuerza la evaluación de políticas IAM desde el arranque para fallar cerrado ante accesos no autorizados.
 name: aurora-oracle
 services:
   floci-oci:

@@ -95,6 +95,7 @@ function siguiente(flujo) {
 load("/lab/espera.js");
 db.pedidos.drop();
 db.createCollection("pedidos");
+// watch() se abre antes de escribir porque un change stream solo emite eventos posteriores
 const flujo = db.pedidos.watch();
 
 db.pedidos.insertOne({ _id: 1, cliente: "Ana", total: 90, estado: "nuevo" });
@@ -106,6 +107,7 @@ console.log(e.operationType, "|", e.fullDocument.cliente, "|", e.fullDocument.to
 e = siguiente(flujo);
 console.log(e.operationType, "|", JSON.stringify(e.updateDescription.updatedFields));
 e = siguiente(flujo);
+// delete no incluye fullDocument por defecto porque el documento ya no existe al emitirse
 console.log(e.operationType, "|", e.fullDocument ?? "sin documento");
 flujo.close();
 ```

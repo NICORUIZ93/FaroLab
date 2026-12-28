@@ -130,6 +130,7 @@ PRODUCT_BUNDLE_IDENTIFIER = com.farolab.rutatienda.staging
 ```swift
 import SwiftUI
 
+// Punto de entrada mínimo para que el archivado de App Store valide firma, esquema y ciclo de vida SwiftUI.
 @main
 struct RutaTiendaApp: App {
     var body: some Scene {
@@ -481,6 +482,7 @@ Muestra solo el recuento de identidades de firma válidas que hay en el llavero 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- El método app-store-connect genera el IPA con perfil de distribución y metadatos listos para la tienda. -->
 <plist version="1.0">
 <dict>
     <key>method</key>
@@ -536,6 +538,7 @@ ios11-privacidad
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- App Store exige declarar el motivo de cada API de razón requerida; CA92.1 autoriza UserDefaults propio de la app. -->
 <plist version="1.0">
 <dict>
     <key>NSPrivacyTracking</key>
@@ -594,6 +597,7 @@ import Foundation
 
 enum Ajustes {
     static func guardarRuta(_ ruta: String) {
+        // Usar UserDefaults obliga a declarar NSPrivacyAccessedAPICategoryUserDefaults en PrivacyInfo.xcprivacy.
         UserDefaults.standard.set(ruta, forKey: "ruta")
     }
 }
@@ -615,6 +619,7 @@ La app usa `UserDefaults` y el manifiesto lo declara. La comprobación es una re
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- XML inválido a propósito (falta cerrar <false>) para comprobar que plutil -lint detecta el manifiesto antes de subir. -->
 <plist version="1.0">
 <dict>
     <key>NSPrivacyTracking</key>

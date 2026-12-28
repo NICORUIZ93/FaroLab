@@ -64,6 +64,7 @@ let package = Package(
 ```python
 import json
 import time
+# ThreadingHTTPServer atiende peticiones en paralelo para simular rutas lentas sin bloquear el resto
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ENVIOS = [
@@ -99,6 +100,7 @@ class Manejador(BaseHTTPRequestHandler):
         elif self.path == "/reiniciar":
             fallos["n"] = 0
             self.responder(200, {"ok": True})
+        # Falla las dos primeras veces con 503 para poder probar la lógica de reintentos
         elif self.path == "/inestable":
             fallos["n"] += 1
             if fallos["n"] <= 2:
@@ -131,8 +133,10 @@ El servidor responde una lista de tres envíos y simula las fallas que se necesi
 ```swift
 import Foundation
 
+// Sendable permite devolver los modelos decodificados desde funciones async sin copias inseguras
 struct Envio: Codable, Sendable, Equatable {
     enum Estado: String, Codable, Sendable {
+        // Mapea el nombre snake_case del servidor a la convención camelCase de Swift
         case enRuta = "en_ruta"
         case entregado
         case fallido
@@ -153,6 +157,7 @@ let servidor = URL(string: "http://127.0.0.1:8765")!
 import Foundation
 
 let (datos, respuesta) = try await URLSession.shared.data(from: servidor.appending(path: "envios"))
+// El cast forzado sirve solo en este ejemplo mínimo; en producción se valida con guard let
 let http = respuesta as! HTTPURLResponse
 print("código:", http.statusCode, "· bytes:", datos.count > 0)
 
@@ -185,6 +190,7 @@ import Foundation
 let (datos, _) = try await URLSession.shared.data(from: servidor.appending(path: "envios-incompletos"))
 do {
     _ = try JSONDecoder().decode([Envio].self, from: datos)
+// Identifica exactamente qué campo obligatorio del contrato omitió el JSON
 } catch DecodingError.keyNotFound(let clave, _) {
     print("falta el campo:", clave.stringValue)
 }
@@ -210,6 +216,7 @@ import Foundation
 do {
     let (datos, respuesta) = try await URLSession.shared.data(from: servidor.appending(path: "no-existe"))
     print("código:", (respuesta as! HTTPURLResponse).statusCode)
+    // URLSession no lanza error en 404: el fallo real surge al intentar decodificar el cuerpo de error
     _ = try JSONDecoder().decode([Envio].self, from: datos)
 } catch {
     print("error de tipo:", type(of: error))
@@ -256,6 +263,7 @@ ios05-errores
 `ruta-red/Sources/Errores.swift`
 
 ```swift
+// Traduce fallos técnicos heterogéneos a un contrato cerrado que la UI puede manejar
 enum ErrorDeRed: Error, Equatable {
     case sinConexion
     case tiempoAgotado
@@ -283,6 +291,7 @@ func pedir<T: Decodable & Sendable>(
     let respuesta: URLResponse
     do {
         (datos, respuesta) = try await URLSession.shared.data(for: peticion)
+    // Normaliza errores de red y cancelación antes de exponerlos con throws(ErrorDeRed)
     } catch let error as URLError {
         switch error.code {
         case .timedOut: throw .tiempoAgotado
@@ -296,6 +305,7 @@ func pedir<T: Decodable & Sendable>(
     }
 
     guard let http = respuesta as? HTTPURLResponse else { throw .formatoInvalido("sin respuesta HTTP") }
+    // Verifica el código HTTP explícitamente porque URLSession trata 4xx/5xx como respuesta válida
     guard (200..<300).contains(http.statusCode) else { throw .http(http.statusCode) }
 
     do {
@@ -326,6 +336,7 @@ await probar("envios")
 await probar("no-existe")
 await probar("falla")
 await probar("envios-incompletos")
+// Usa un puerto cerrado (9) para forzar .sinConexion sin depender de internet
 await probar("envios", base: URL(string: "http://127.0.0.1:9")!)
 ```
 
@@ -350,6 +361,7 @@ Cada situación tiene su caso: 404 y 500 son `http(...)` con su código; el camp
 ```swift
 extension ErrorDeRed {
     var mensaje: String {
+        // Centraliza la traducción a mensajes legibles para evitar texto técnico en la interfaz
         switch self {
         case .sinConexion: "No hay conexión con el servidor."
         case .tiempoAgotado: "El servidor tardó demasiado."
@@ -369,6 +381,7 @@ extension ErrorDeRed {
 import Foundation
 
 for ruta in ["no-existe", "falla", "envios-incompletos"] {
+    // El catch recibe ErrorDeRed directamente sin castear porque pedir() usa typed throws
     do throws(ErrorDeRed) {
         let _: [Envio] = try await pedir(ruta)
     } catch {
@@ -400,6 +413,7 @@ enum ErrorDeRed: Error, Equatable {
     case cancelado
     case http(Int)
     case formatoInvalido(String)
+    // Añadir un caso obliga al compilador a señalar cualquier switch incompleto en la app
     case sesionExpirada
 }
 ```
@@ -407,6 +421,7 @@ enum ErrorDeRed: Error, Equatable {
 `ruta-red/Sources/main.swift`
 
 ```swift
+// Al compilar, falla porque Mensajes.swift aún no contempla el nuevo caso sesionExpirada
 print(ErrorDeRed.sinConexion.mensaje)
 ```
 
@@ -423,6 +438,7 @@ El nuevo caso `sesionExpirada` dejó sin tratar el `switch` de `Mensajes.swift` 
 `ruta-red/Sources/Errores.swift`
 
 ```swift
+// Restaura el contrato sin sesionExpirada para continuar con los ejemplos de timeouts y reintentos
 enum ErrorDeRed: Error, Equatable {
     case sinConexion
     case tiempoAgotado
@@ -466,6 +482,7 @@ import Foundation
 let reloj = ContinuousClock()
 let inicio = reloj.now
 do {
+    // Un timeout corto evita bloquear la pantalla cuando el servidor tarda más de lo tolerable
     let _: [Envio] = try await pedir("lento", espera: 0.5)
 } catch {
     print("resultado:", error)
@@ -529,6 +546,7 @@ func conReintentos<T: Sendable>(
 ```swift
 import Foundation
 
+// Reintenta errores transitorios (503), pero corta de inmediato ante errores definitivos como 404
 let envios: [Envio] = try await conReintentos { () async throws(ErrorDeRed) -> [Envio] in
     try await pedir("inestable")
 }
@@ -575,6 +593,7 @@ let tarea = Task { () async -> String in
     }
 }
 try await Task.sleep(for: .milliseconds(300))
+// URLSession propaga la cancelación al socket en vuelo para no seguir esperando los 3 s
 tarea.cancel()
 print(await tarea.value)
 print("no esperó los 3 s:", inicio.duration(to: reloj.now) < .seconds(2))
@@ -599,6 +618,7 @@ La consulta de 3 s se cortó a los 300 ms con `cancelado`. En una pantalla real,
 import Foundation
 
 do {
+    // Limitar el número de intentos evita bucles infinitos ante una caída prolongada
     let _: Int = try await conReintentos(maximo: 3, pausa: .milliseconds(10)) { () async throws(ErrorDeRed) -> Int in
         throw .http(503)
     }
@@ -687,6 +707,7 @@ func mostrarRegistro() {
 import SwiftUI
 import Observation
 
+// Modelar la pantalla como enum impide estados contradictorios (p. ej. cargando y error a la vez)
 enum EstadoPantalla {
     case cargando
     case datos([Envio])
@@ -694,6 +715,7 @@ enum EstadoPantalla {
 }
 
 @Observable
+// Asegura que toda transición de estado ocurra en el hilo principal que observa SwiftUI
 @MainActor
 final class ModeloRuta {
     var estado: EstadoPantalla = .cargando
@@ -736,6 +758,7 @@ import SwiftUI
 let modelo = ModeloRuta()
 let ventana = montar(PantallaRuta(modelo: modelo))
 esperar()
+// Comprueba la secuencia cargando → datos → error sobre la misma instancia observable
 await modelo.cargar("envios")
 esperar()
 await modelo.cargar("falla")
@@ -802,6 +825,7 @@ enum EstadoPantalla {
     case cargando
     case datos([Envio])
     case error(ErrorDeRed)
+    // Error esperado: agregar un estado obliga a actualizar la vista antes de poder compilar
     case vacio
 }
 
@@ -830,6 +854,7 @@ struct PantallaRuta: View {
 `ruta-red/Sources/main.swift`
 
 ```swift
+// No hace falta ejecutar: el fallo de switch exhaustivo se detecta al compilar
 import SwiftUI
 ```
 

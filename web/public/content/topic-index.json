@@ -7775,6 +7775,10 @@
       {
         "title": "El error más común: aceptar cualquier origen (*)",
         "fragment": "tema-6-el-error-mas-comun-aceptar-cualquier-origen"
+      },
+      {
+        "title": "Varias copias y broker externo con enableStompBrokerRelay",
+        "fragment": "tema-7-varias-copias-y-broker-externo-con-enablestompbrokerrelay"
       }
     ],
     "17": [
