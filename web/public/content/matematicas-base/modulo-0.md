@@ -203,6 +203,44 @@ Numerador: \(\frac{3}{6} + \frac{2}{6} = \frac{5}{6}\). Denominador: \(\frac{3}{
 
 </details>
 
+### Tema 5: Porcentajes y regla de tres · Básico · 40 min
+
+**Para qué sirve:** la tolerancia de una resistencia, la eficiencia de una fuente y la lectura de un sensor de 4 a 20 mA se calculan con porcentajes y proporciones.
+
+**Qué es un porcentaje.** «Por ciento» significa «de cada cien». \(15\% = \dfrac{15}{100} = 0{,}15\). Para hallar el 15 % de una cantidad, multiplica por \(0{,}15\).
+
+**Aumentar y disminuir.** Subir un 19 % es multiplicar por \(1{,}19\). Bajar un 19 % es multiplicar por \(0{,}81\). Subir y luego bajar el mismo porcentaje **no** devuelve el valor inicial.
+
+**Regla de tres directa.** Si al duplicar una cantidad se duplica la otra, son proporcionales: \(\dfrac{a}{b} = \dfrac{c}{x} \Rightarrow x = \dfrac{b\,c}{a}\).
+
+**Regla de tres inversa.** Si al duplicar una se reduce la otra a la mitad, lo que se conserva es el **producto**: \(a\,b = c\,x \Rightarrow x = \dfrac{a\,b}{c}\).
+
+**Por qué funciona.** En una proporción directa el cociente es constante, y en una inversa el producto es constante. La regla de tres solo despeja esa constante.
+
+**Ejemplo resuelto 1 (tolerancia).** Una resistencia de \(470\ \Omega\) tiene \(\pm 5\%\).
+
+1. El 5 % de 470 es \(470 \cdot 0{,}05 = 23{,}5\).
+2. Mínimo: \(470 - 23{,}5 = 446{,}5\ \Omega\). Máximo: \(470 + 23{,}5 = 493{,}5\ \Omega\).
+
+**Ejemplo resuelto 2 (sensor de 4 a 20 mA).** El sensor mide de 0 a 10 bar y entrega 12 mA.
+
+1. La escala útil es \(20 - 4 = 16\) mA, porque el cero está en 4 mA.
+2. Lo recorrido es \(12 - 4 = 8\) mA, o sea \(\dfrac{8}{16} = 50\%\).
+3. Presión: \(0{,}50 \cdot 10 = 5\) bar.
+
+**Ejemplo resuelto 3 (inversa).** Tres bombas llenan un tanque en 40 minutos. Cinco bombas iguales tardan \(x = \dfrac{3\cdot 40}{5} = 24\) minutos.
+
+> **Error común:** tomar 12 mA como \(12/20 = 60\%\). Antes de sacar el porcentaje hay que restar el cero de la escala.
+
+**Comprueba.** Una fuente toma 50 W y entrega 42 W. ¿Cuál es su eficiencia?
+
+<details>
+<summary>Ver solución</summary>
+
+Eficiencia \(= \dfrac{42}{50} = 0{,}84 = \mathbf{84\%}\). Los otros 8 W se pierden como calor.
+
+</details>
+
 ## Taller 0: Tensiones de una malla y resistencias en paralelo
 
 > **Qué vas a resolver:** cinco cálculos reales de circuitos que solo necesitan lo de este capítulo: números con signo y fracciones. No hace falta saber circuitos: cada paso te dice qué regla física se usa; tú haces la aritmética.

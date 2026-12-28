@@ -68,6 +68,22 @@
       {
         "title": "Bases y coordenadas",
         "fragment": "tema-3-bases-y-coordenadas"
+      },
+      {
+        "title": "Espacios vectoriales y subespacios",
+        "fragment": "tema-4-espacios-vectoriales-y-subespacios"
+      },
+      {
+        "title": "Transformaciones lineales",
+        "fragment": "tema-5-transformaciones-lineales"
+      },
+      {
+        "title": "Ortogonalización de Gram-Schmidt",
+        "fragment": "tema-6-ortogonalizacion-de-gram-schmidt"
+      },
+      {
+        "title": "Mínimos cuadrados: ajustar una recta a las medidas",
+        "fragment": "tema-7-minimos-cuadrados-ajustar-una-recta-a-las-medidas"
       }
     ],
     "5": [
@@ -82,6 +98,14 @@
       {
         "title": "Sistemas ẋ = Ax: los autovalores son los polos",
         "fragment": "tema-3-sistemas-x-ax-los-autovalores-son-los-polos"
+      },
+      {
+        "title": "La exponencial de una matriz",
+        "fragment": "tema-4-la-exponencial-de-una-matriz"
+      },
+      {
+        "title": "Descomposición en valores singulares (SVD)",
+        "fragment": "tema-5-descomposicion-en-valores-singulares-svd"
       }
     ]
   },
@@ -1378,6 +1402,10 @@
       {
         "title": "Área entre curvas, valor medio y valor eficaz (RMS) deducidos",
         "fragment": "tema-6-area-entre-curvas-valor-medio-y-valor-eficaz-rms-deducidos"
+      },
+      {
+        "title": "Integración numérica: trapecios y Simpson",
+        "fragment": "tema-6-integracion-numerica-trapecios-y-simpson"
       }
     ],
     "4": [
@@ -1452,6 +1480,26 @@
       {
         "title": "Linealización de funciones de varias variables (puente a Ogata)",
         "fragment": "tema-3-linealizacion-de-funciones-de-varias-variables-puente-a-ogata"
+      },
+      {
+        "title": "Gradiente y derivada direccional",
+        "fragment": "tema-4-gradiente-y-derivada-direccional"
+      },
+      {
+        "title": "Multiplicadores de Lagrange",
+        "fragment": "tema-5-multiplicadores-de-lagrange"
+      },
+      {
+        "title": "Integrales dobles y triples",
+        "fragment": "tema-6-integrales-dobles-y-triples"
+      },
+      {
+        "title": "Coordenadas polares, cilíndricas y esféricas",
+        "fragment": "tema-7-coordenadas-polares-cilindricas-y-esfericas"
+      },
+      {
+        "title": "Divergencia, rotacional y los teoremas de Green, Stokes y Gauss",
+        "fragment": "tema-8-divergencia-rotacional-y-los-teoremas-de-green-stokes-y-gauss"
       }
     ],
     "7": [
@@ -6483,6 +6531,10 @@
       {
         "title": "Producto, división y fracciones compuestas",
         "fragment": "tema-4-producto-division-y-fracciones-compuestas"
+      },
+      {
+        "title": "Porcentajes y regla de tres",
+        "fragment": "tema-5-porcentajes-y-regla-de-tres"
       }
     ],
     "1": [
@@ -6511,6 +6563,10 @@
       {
         "title": "Factorización",
         "fragment": "tema-3-factorizacion"
+      },
+      {
+        "title": "División de polinomios y división sintética",
+        "fragment": "tema-4-division-de-polinomios-y-division-sintetica"
       }
     ],
     "3": [
@@ -6525,6 +6581,14 @@
       {
         "title": "Ecuaciones con raíces y soluciones falsas",
         "fragment": "tema-3-ecuaciones-con-raices-y-soluciones-falsas"
+      },
+      {
+        "title": "Desigualdades: cuando la respuesta es un intervalo",
+        "fragment": "tema-4-desigualdades-cuando-la-respuesta-es-un-intervalo"
+      },
+      {
+        "title": "Valor absoluto: distancia y tolerancia",
+        "fragment": "tema-5-valor-absoluto-distancia-y-tolerancia"
       }
     ],
     "4": [
@@ -6635,6 +6699,10 @@
       {
         "title": "Exponenciales, logaritmos y cónicas en un mismo problema",
         "fragment": "tema-3-exponenciales-logaritmos-y-conicas-en-un-mismo-problema"
+      },
+      {
+        "title": "Conteo: permutaciones y combinaciones",
+        "fragment": "tema-4-conteo-permutaciones-y-combinaciones"
       }
     ]
   },

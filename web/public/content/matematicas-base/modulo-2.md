@@ -136,6 +136,44 @@ En \((2x - 5)^2\): \(a = 2x\), así que \(a^2 = 4x^2\) (el 2 también se eleva) 
 
 </details>
 
+### Tema 4: División de polinomios y división sintética · Intermedio · 40 min
+
+**Para qué sirve:** para factorizar polinomios de grado 3 o más y para preparar las fracciones parciales que usarás con la transformada de Laplace.
+
+**La idea.** Es la división larga de los números: \(\text{dividendo} = \text{divisor} \cdot \text{cociente} + \text{residuo}\).
+
+**Método (división sintética, para divisores \(x - a\)).**
+
+1. Escribe los coeficientes del dividendo, con un 0 por cada potencia que falte.
+2. Baja el primero.
+3. Multiplícalo por \(a\) y súmalo al siguiente. Repite hasta el final.
+4. El último número es el residuo; los anteriores son el cociente.
+
+**Ejemplo resuelto.** Divide \(x^3 + 6x^2 + 11x + 6\) entre \(x + 1\). Aquí \(a = -1\).
+
+| Paso | \(x^3\) | \(x^2\) | \(x\) | término libre |
+|---|---|---|---|---|
+| Coeficientes | 1 | 6 | 11 | 6 |
+| Se suma \(a \cdot\) anterior | | \(-1\) | \(-5\) | \(-6\) |
+| Resultado | 1 | 5 | 6 | **0** |
+
+El cociente es \(x^2 + 5x + 6 = (x+2)(x+3)\). Por tanto \(x^3 + 6x^2 + 11x + 6 = (x+1)(x+2)(x+3)\).
+
+**Por qué funciona.** El **teorema del residuo** dice que al dividir \(P(x)\) entre \(x - a\) sobra \(P(a)\). Si \(P(a) = 0\), entonces \(x - a\) es un factor. Los candidatos enteros para \(a\) son los divisores del término libre.
+
+**Cuando el numerador tiene grado mayor o igual.** \(\dfrac{x^2 + 3x + 5}{x + 1} = x + 2 + \dfrac{3}{x+1}\). Comprueba: \((x+1)(x+2) + 3 = x^2 + 3x + 5\). ✓
+
+> **Error común:** olvidar el 0 de una potencia que falta. En \(x^3 - 8\) los coeficientes son \(1, 0, 0, -8\).
+
+**Comprueba.** Divide \(x^3 - 8\) entre \(x - 2\).
+
+<details>
+<summary>Ver solución</summary>
+
+Coeficientes \(1, 0, 0, -8\) con \(a = 2\): resultan \(1, 2, 4\) y residuo \(0\). Entonces \(x^3 - 8 = (x-2)(x^2+2x+4)\).
+
+</details>
+
 ## Taller 2: Simplificar circuitos y tu primera función de transferencia
 
 > **Qué vas a resolver:** cinco expresiones reales de circuitos y control escritas con letras. Al final habrás encontrado los polos de un sistema, que es la pregunta central de toda la asignatura de Control.

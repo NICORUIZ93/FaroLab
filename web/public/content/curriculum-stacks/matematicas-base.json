@@ -6,7 +6,7 @@
    "id": "0",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Números negativos y la recta real",
@@ -48,6 +48,17 @@
       "module": "0",
       "order": 4,
       "fragment": "tema-4-producto-division-y-fracciones-compuestas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Porcentajes y regla de tres",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 5,
+      "fragment": "tema-5-porcentajes-y-regla-de-tres"
      },
      "sources": [],
      "courseSources": []
@@ -99,7 +110,7 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Variables, términos semejantes y propiedad distributiva",
@@ -133,6 +144,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "División de polinomios y división sintética",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 4,
+      "fragment": "tema-4-division-de-polinomios-y-division-sintetica"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -140,7 +162,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "La ecuación lineal y las operaciones que la conservan",
@@ -171,6 +193,28 @@
       "module": "3",
       "order": 3,
       "fragment": "tema-3-ecuaciones-con-raices-y-soluciones-falsas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Desigualdades: cuando la respuesta es un intervalo",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 4,
+      "fragment": "tema-4-desigualdades-cuando-la-respuesta-es-un-intervalo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Valor absoluto: distancia y tolerancia",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 5,
+      "fragment": "tema-5-valor-absoluto-distancia-y-tolerancia"
      },
      "sources": [],
      "courseSources": []
@@ -460,7 +504,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Estrategia para un problema de varios pasos",
@@ -491,6 +535,17 @@
       "module": "10",
       "order": 3,
       "fragment": "tema-3-exponenciales-logaritmos-y-conicas-en-un-mismo-problema"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Conteo: permutaciones y combinaciones",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 4,
+      "fragment": "tema-4-conteo-permutaciones-y-combinaciones"
      },
      "sources": [],
      "courseSources": []

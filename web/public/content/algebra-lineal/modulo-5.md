@@ -130,6 +130,79 @@ Es triangular: autovalores \(-3\) y \(-2\), ambos negativos. **Estable**, y sin 
 
 </details>
 
+### Tema 4: La exponencial de una matriz · Avanzado · 45 min
+
+**Para qué sirve:** es la solución de \(\dot{\mathbf{x}} = A\mathbf{x}\), la ecuación de estado que usarás en control moderno.
+
+**Definición.** La misma serie de \(e^{x}\), con matrices:
+
+\[
+e^{At} = I + At + \frac{(At)^2}{2!} + \frac{(At)^3}{3!} + \cdots
+\]
+
+y la solución es \(\mathbf{x}(t) = e^{At}\mathbf{x}(0)\).
+
+**Cómo calcularla.** Si \(A = PDP^{-1}\) con \(D\) diagonal, entonces \(e^{At} = P\,e^{Dt}P^{-1}\), y \(e^{Dt}\) tiene \(e^{\lambda t}\) en la diagonal.
+
+**Ejemplo resuelto.** \(A = \begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix}\).
+
+1. Autovalores: \(\lambda^2 + 3\lambda + 2 = 0\), o sea \(-1\) y \(-2\).
+2. Autovectores: \((1,-1)\) y \((1,-2)\).
+3. Al multiplicar \(P\,e^{Dt}P^{-1}\):
+
+\[
+e^{At} = \begin{pmatrix} 2e^{-t} - e^{-2t} & e^{-t} - e^{-2t} \\ -2e^{-t} + 2e^{-2t} & -e^{-t} + 2e^{-2t} \end{pmatrix}
+\]
+
+4. Comprueba en \(t = 0\): sale la identidad. ✓
+
+**Por qué funciona.** \((PDP^{-1})^n = PD^nP^{-1}\) porque los \(P^{-1}P\) intermedios se cancelan, así que la serie entera queda entre \(P\) y \(P^{-1}\).
+
+> **Error común:** aplicar la exponencial elemento por elemento. \(e^{A}\) no es la matriz de las \(e^{a_{ij}}\).
+
+**Comprueba.** Calcula \(e^{At}\) para \(A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(A^2 = 0\), así que la serie se corta: \(e^{At} = I + At = \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix}\). Es la posición de algo que se mueve a velocidad constante.
+
+</details>
+
+### Tema 5: Descomposición en valores singulares (SVD) · Experto · 45 min
+
+**Para qué sirve:** dice cuánto estira una matriz en cada dirección. Con eso se mide si un sistema está mal condicionado y se comprimen datos. Funciona con **cualquier** matriz, también rectangular.
+
+**La idea.** Toda matriz se escribe como girar, estirar y volver a girar:
+
+\[
+A = U\,\Sigma\,V^{T}
+\]
+
+\(U\) y \(V\) tienen columnas perpendiculares de longitud 1, y \(\Sigma\) es diagonal con los **valores singulares** \(\sigma_i \ge 0\).
+
+**Cómo se calculan.** Los \(\sigma_i\) son las raíces de los autovalores de \(A^{T}A\), y las columnas de \(V\) son sus autovectores. Luego \(\mathbf{u}_i = A\mathbf{v}_i / \sigma_i\).
+
+**Ejemplo resuelto.** \(A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}\).
+
+1. \(A^{T}A = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}\), con autovalores 45 y 5.
+2. \(\sigma_1 = \sqrt{45} \approx 6{,}708\) y \(\sigma_2 = \sqrt{5} \approx 2{,}236\).
+3. \(\mathbf{v}_1 = \tfrac{1}{\sqrt2}(1,1)\) y \(\mathbf{v}_2 = \tfrac{1}{\sqrt2}(1,-1)\).
+4. Comprueba: \(\sigma_1\sigma_2 = 15 = |\det A|\). ✓
+
+**Número de condición.** \(\kappa = \sigma_1/\sigma_2 = 3\). Cerca de 1 es un sistema sano; muy grande indica que un error pequeño en los datos se amplifica.
+
+> **Error común:** confundir valores singulares con autovalores. Los autovalores de esta \(A\) son 3 y 5, no 6,708 y 2,236.
+
+**Comprueba.** ¿Cuáles son los valores singulares de \(\begin{pmatrix} 2 & 0 \\ 0 & -7 \end{pmatrix}\)?
+
+<details>
+<summary>Ver solución</summary>
+
+\(A^{T}A\) es diagonal con 4 y 49, así que \(\sigma_1 = 7\) y \(\sigma_2 = 2\). Nunca son negativos.
+
+</details>
+
 ## Taller 5: Los polos de un RLC en variables de estado
 
 > **Qué vas a resolver:** el circuito RLC del Taller 5 de Matemáticas Base, ahora escrito como \(\dot{\mathbf{x}} = A\mathbf{x}\). Calcularás sus autovalores para cuatro resistencias, comprobarás que coinciden con las raíces de \(s^2 + Rs + 4\), diagonalizarás la matriz y predecirás el estado en \(t = 1\ \text{s}\) sin resolver la ecuación diferencial. Después NumPy lo comprobará simulando paso a paso.

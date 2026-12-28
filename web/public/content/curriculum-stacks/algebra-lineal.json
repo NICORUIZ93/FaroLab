@@ -170,7 +170,7 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 7,
    "topics": [
     {
      "title": "Combinaciones lineales e independencia",
@@ -204,6 +204,50 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Espacios vectoriales y subespacios",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 4,
+      "fragment": "tema-4-espacios-vectoriales-y-subespacios"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Transformaciones lineales",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 5,
+      "fragment": "tema-5-transformaciones-lineales"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ortogonalización de Gram-Schmidt",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 6,
+      "fragment": "tema-6-ortogonalizacion-de-gram-schmidt"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Mínimos cuadrados: ajustar una recta a las medidas",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 7,
+      "fragment": "tema-7-minimos-cuadrados-ajustar-una-recta-a-las-medidas"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -211,7 +255,7 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Autovalores y autovectores",
@@ -242,6 +286,28 @@
       "module": "5",
       "order": 3,
       "fragment": "tema-3-sistemas-x-ax-los-autovalores-son-los-polos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La exponencial de una matriz",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 4,
+      "fragment": "tema-4-la-exponencial-de-una-matriz"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Descomposición en valores singulares (SVD)",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 5,
+      "fragment": "tema-5-descomposicion-en-valores-singulares-svd"
      },
      "sources": [],
      "courseSources": []

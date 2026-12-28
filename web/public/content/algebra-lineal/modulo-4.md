@@ -99,6 +99,136 @@ Como columnas forman una matriz triangular con diagonal \((1, 1, 1)\): \(\det = 
 
 </details>
 
+### Tema 4: Espacios vectoriales y subespacios · Intermedio · 40 min
+
+**Para qué sirve:** las señales, los polinomios y las soluciones de una ecuación diferencial se suman y se escalan igual que las flechas. Al verlos como vectores, todo lo aprendido sirve también para ellos.
+
+**Espacio vectorial.** Es un conjunto donde puedes **sumar** dos elementos y **multiplicar** uno por un número, y el resultado sigue dentro del conjunto. Además se cumplen las reglas usuales: el orden de la suma no importa, existe el cero y cada elemento tiene su opuesto.
+
+**Subespacio.** Es una parte del espacio que ya es un espacio por sí sola. Se comprueban tres cosas:
+
+1. Contiene el vector cero.
+2. La suma de dos de sus elementos sigue dentro.
+3. Un múltiplo de un elemento sigue dentro.
+
+**Ejemplo resuelto 1.** La recta \(y = 2x\) en el plano **sí** es subespacio: contiene \((0,0)\); \((1,2) + (3,6) = (4,8)\) cumple \(y = 2x\); y \(5\cdot(1,2) = (5,10)\) también.
+
+**Ejemplo resuelto 2.** La recta \(y = 2x + 1\) **no** lo es: el punto \((0,0)\) no está.
+
+**Ejemplo resuelto 3.** Los polinomios de grado 2 o menor forman un espacio de **dimensión 3**, con base \(\{1, x, x^2\}\): tres números describen cada polinomio.
+
+**Por qué importa el cero.** Si multiplicas cualquier elemento por 0 obtienes el vector cero, así que un conjunto cerrado al escalar tiene que contenerlo.
+
+> **Error común:** creer que toda recta es un subespacio. Solo las que pasan por el origen.
+
+**Comprueba.** ¿Es subespacio el conjunto de vectores \((x, y)\) con \(x \ge 0\)?
+
+<details>
+<summary>Ver solución</summary>
+
+No. \((1,0)\) está dentro, pero \(-1\cdot(1,0) = (-1,0)\) queda fuera: no es cerrado al multiplicar por números negativos.
+
+</details>
+
+### Tema 5: Transformaciones lineales · Intermedio · 40 min
+
+**Para qué sirve:** un sistema es lineal cuando la respuesta a una suma de entradas es la suma de las respuestas. Es la condición que permite usar matrices y función de transferencia.
+
+**Definición.** \(T\) es lineal si para todos los vectores \(\mathbf{u}, \mathbf{v}\) y todo número \(c\):
+
+\[
+T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v}), \qquad T(c\,\mathbf{u}) = c\,T(\mathbf{u})
+\]
+
+**Ejemplo resuelto.** La derivada es lineal: \((f+g)' = f' + g'\) y \((cf)' = c f'\). Sobre los polinomios \(a + bx + cx^2\) produce \(b + 2cx\). En la base \(\{1, x, x^2\}\) es la matriz
+
+\[
+D = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}
+\]
+
+Para \(p = 3 + 5x + 4x^2\), los coeficientes son \((3,5,4)\) y \(D\,p = (5, 8, 0)\), es decir \(5 + 8x\). ✓
+
+**Cómo se arma la matriz.** Cada columna es lo que la transformación le hace a un vector de la base.
+
+**Contraejemplo.** \(T(x) = 2x + 1\) no es lineal aunque su gráfica sea recta: \(T(0) = 1\), y toda transformación lineal envía el cero al cero.
+
+> **Error común:** llamar lineal a \(y = mx + b\) con \(b \neq 0\). En álgebra lineal eso es una función **afín**.
+
+**Comprueba.** ¿Es lineal \(T(x, y) = (x + y,\; 3x)\)? Escribe su matriz.
+
+<details>
+<summary>Ver solución</summary>
+
+Sí: cada salida es una combinación de \(x\) e \(y\) sin constantes ni potencias. Su matriz es \(\begin{pmatrix} 1 & 1 \\ 3 & 0 \end{pmatrix}\).
+
+</details>
+
+### Tema 6: Ortogonalización de Gram-Schmidt · Avanzado · 40 min
+
+**Para qué sirve:** convierte una base cualquiera en una con vectores perpendiculares, donde cada coordenada se calcula por separado con un producto punto.
+
+**Idea.** Al segundo vector se le quita la parte que apunta como el primero. Esa parte es su **proyección**.
+
+**Método.**
+
+1. \(\mathbf{u}_1 = \mathbf{v}_1\).
+2. \(\mathbf{u}_2 = \mathbf{v}_2 - \dfrac{\mathbf{v}_2\cdot\mathbf{u}_1}{\mathbf{u}_1\cdot\mathbf{u}_1}\,\mathbf{u}_1\).
+3. Para cada vector siguiente, resta sus proyecciones sobre **todos** los \(\mathbf{u}\) anteriores.
+4. Si quieres longitud 1, divide cada \(\mathbf{u}\) entre su norma.
+
+**Ejemplo resuelto.** \(\mathbf{v}_1 = (3, 4)\), \(\mathbf{v}_2 = (2, 1)\).
+
+1. \(\mathbf{u}_1 = (3,4)\), con \(\mathbf{u}_1\cdot\mathbf{u}_1 = 25\).
+2. \(\mathbf{v}_2\cdot\mathbf{u}_1 = 6 + 4 = 10\).
+3. \(\mathbf{u}_2 = (2,1) - \dfrac{10}{25}(3,4) = (0{,}8,\; -0{,}6)\).
+4. Comprueba: \(3\cdot 0{,}8 + 4\cdot(-0{,}6) = 0\). ✓
+5. Normalizados: \(\mathbf{e}_1 = (0{,}6, 0{,}8)\) y \(\mathbf{e}_2 = (0{,}8, -0{,}6)\).
+
+**Por qué funciona.** Al restar la proyección, lo que queda no tiene componente en la dirección de \(\mathbf{u}_1\), o sea que es perpendicular.
+
+> **Error común:** restar la proyección sobre los \(\mathbf{v}\) originales en vez de sobre los \(\mathbf{u}\) ya corregidos.
+
+**Comprueba.** Ortogonaliza \(\mathbf{v}_1 = (1,1)\), \(\mathbf{v}_2 = (2,0)\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(\mathbf{u}_1 = (1,1)\). La proyección de \((2,0)\) es \(\frac{2}{2}(1,1) = (1,1)\), así que \(\mathbf{u}_2 = (1,-1)\). Producto punto: \(1 - 1 = 0\). ✓
+
+</details>
+
+### Tema 7: Mínimos cuadrados: ajustar una recta a las medidas · Avanzado · 45 min
+
+**Para qué sirve:** para calibrar un sensor. Tienes más medidas que incógnitas, con ruido, y ninguna recta pasa por todas.
+
+**El problema.** \(A\mathbf{x} = \mathbf{b}\) no tiene solución. Se busca el \(\mathbf{x}\) que hace más pequeña la suma de los errores al cuadrado, \(\|A\mathbf{x} - \mathbf{b}\|^2\).
+
+**Ecuaciones normales.**
+
+\[
+\boxed{A^{T}A\,\mathbf{x} = A^{T}\mathbf{b}}
+\]
+
+**Por qué.** El mejor \(A\mathbf{x}\) es la proyección de \(\mathbf{b}\) sobre el espacio columna. Entonces el error \(\mathbf{b} - A\mathbf{x}\) es perpendicular a todas las columnas: \(A^{T}(\mathbf{b} - A\mathbf{x}) = 0\).
+
+**Ejemplo resuelto.** Ajusta \(y = m t + c\) a los puntos \((0,1)\), \((1,3)\), \((2,4)\).
+
+1. \(A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \\ 2 & 1 \end{pmatrix}\), \(\mathbf{b} = (1,3,4)\).
+2. \(A^{T}A = \begin{pmatrix} 5 & 3 \\ 3 & 3 \end{pmatrix}\), \(A^{T}\mathbf{b} = (11, 8)\).
+3. Resta las ecuaciones: \(2m = 3\), así que \(m = 1{,}5\) y \(c = \dfrac{8 - 3(1{,}5)}{3} = \dfrac{7}{6} \approx 1{,}167\).
+4. Los errores son \(-\tfrac16, \tfrac13, -\tfrac16\): suman cero, como debe ser cuando hay término independiente.
+
+> **Error común:** olvidar la columna de unos. Sin ella obligas a la recta a pasar por el origen.
+
+**Comprueba.** Ajusta una constante \(y = c\) a las medidas 4,9; 5,1; 5,3.
+
+<details>
+<summary>Ver solución</summary>
+
+\(A\) es una columna de unos: \(3c = 15{,}3\), así que \(c = 5{,}1\). Mínimos cuadrados con una constante es el promedio.
+
+</details>
+
 ## Taller 4: ¿Es controlable este sistema?
 
 > **Qué vas a resolver:** un sistema en variables de estado \(\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}\) es **controlable** si con la entrada \(\mathbf{u}\) puedes llevar el estado a cualquier valor. Ogata da una prueba que es puro álgebra lineal: calcular el rango de una matriz. La vas a aplicar a tres sistemas, a mano y con NumPy.

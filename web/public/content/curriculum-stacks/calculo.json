@@ -261,7 +261,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 7,
    "topics": [
     {
      "title": "Antiderivada como operación inversa de la derivada",
@@ -325,6 +325,17 @@
       "module": "3",
       "order": 6,
       "fragment": "tema-6-area-entre-curvas-valor-medio-y-valor-eficaz-rms-deducidos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Integración numérica: trapecios y Simpson",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 7,
+      "fragment": "tema-6-integracion-numerica-trapecios-y-simpson"
      },
      "sources": [],
      "courseSources": []
@@ -505,7 +516,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 8,
    "topics": [
     {
      "title": "Funciones de dos variables y derivadas parciales",
@@ -536,6 +547,61 @@
       "module": "6",
       "order": 3,
       "fragment": "tema-3-linealizacion-de-funciones-de-varias-variables-puente-a-ogata"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Gradiente y derivada direccional",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-gradiente-y-derivada-direccional"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Multiplicadores de Lagrange",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 5,
+      "fragment": "tema-5-multiplicadores-de-lagrange"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Integrales dobles y triples",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 6,
+      "fragment": "tema-6-integrales-dobles-y-triples"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Coordenadas polares, cilíndricas y esféricas",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 7,
+      "fragment": "tema-7-coordenadas-polares-cilindricas-y-esfericas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Divergencia, rotacional y los teoremas de Green, Stokes y Gauss",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 8,
+      "fragment": "tema-8-divergencia-rotacional-y-los-teoremas-de-green-stokes-y-gauss"
      },
      "sources": [],
      "courseSources": []

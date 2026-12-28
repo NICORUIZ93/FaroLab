@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 2034,
+  "currentTopics": 2051,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 2034,
+  "provisionalTopics": 2051,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -14,11 +14,11 @@
    "id": "algebra-lineal",
    "asset": "content/curriculum-stacks/algebra-lineal.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 18,
+   "currentTopicCount": 24,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 18,
+   "topicCount": 24,
    "moduleCount": 6,
    "bookCount": 0,
    "courseCount": 0,
@@ -52,13 +52,13 @@
      "id": "4",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 7
     },
     {
      "id": "5",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 5
     }
    ]
   },
@@ -298,11 +298,11 @@
    "id": "calculo",
    "asset": "content/curriculum-stacks/calculo.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 52,
+   "currentTopicCount": 58,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 52,
+   "topicCount": 58,
    "moduleCount": 9,
    "bookCount": 0,
    "courseCount": 0,
@@ -330,7 +330,7 @@
      "id": "3",
      "kind": "current",
      "title": null,
-     "topicCount": 6
+     "topicCount": 7
     },
     {
      "id": "4",
@@ -348,7 +348,7 @@
      "id": "6",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 8
     },
     {
      "id": "7",
@@ -2336,11 +2336,11 @@
    "id": "matematicas-base",
    "asset": "content/curriculum-stacks/matematicas-base.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 37,
+   "currentTopicCount": 42,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 37,
+   "topicCount": 42,
    "moduleCount": 11,
    "bookCount": 0,
    "courseCount": 0,
@@ -2350,7 +2350,7 @@
      "id": "0",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "1",
@@ -2362,13 +2362,13 @@
      "id": "2",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 4
     },
     {
      "id": "3",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 5
     },
     {
      "id": "4",
@@ -2410,7 +2410,7 @@
      "id": "10",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 4
     }
    ]
   },

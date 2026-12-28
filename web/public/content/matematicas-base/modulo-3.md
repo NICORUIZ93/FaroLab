@@ -114,6 +114,78 @@ Aísla: \(\sqrt{x + 5} = x - 1\). Eleva: \(x + 5 = x^2 - 2x + 1 \Rightarrow x^2 
 
 </details>
 
+### Tema 4: Desigualdades: cuando la respuesta es un intervalo · Intermedio · 40 min
+
+**Para qué sirve:** en diseño casi nunca buscas un valor exacto, sino un rango: la corriente que no queme el LED o la temperatura segura de un motor.
+
+**Los signos.** \(<\) menor que, \(>\) mayor que, \(\le\) menor o igual, \(\ge\) mayor o igual.
+
+**Método.** Se despeja igual que una ecuación, con **una regla nueva**: al multiplicar o dividir por un número negativo, el signo de la desigualdad **se invierte**.
+
+**Por qué se invierte.** \(2 < 5\) es verdad. Al multiplicar por \(-1\) quedan \(-2\) y \(-5\), y en la recta \(-2\) está a la derecha: \(-2 > -5\).
+
+**Ejemplo resuelto 1.** \(7 - 3x \le 19\).
+
+1. Resta 7: \(-3x \le 12\).
+2. Divide entre \(-3\) e invierte: \(x \ge -4\). En intervalo: \([-4, \infty)\).
+3. Comprueba con un valor de dentro, \(x = 0\): \(7 \le 19\) ✓. Con uno de fuera, \(x = -5\): \(22 \le 19\) es falso ✓.
+
+**Ejemplo resuelto 2 (diseño).** Un LED de \(2\ \text{V}\) con una fuente de \(5\ \text{V}\) no puede pasar de \(20\ \text{mA}\). ¿Qué resistencias sirven?
+
+1. \(\dfrac{3}{R} \le 0{,}020\).
+2. Como \(R > 0\), multiplicar por \(R\) no invierte: \(3 \le 0{,}020\,R\).
+3. \(R \ge 150\ \Omega\).
+
+**Intervalos.** El corchete \([\,]\) incluye el extremo y el paréntesis \((\,)\) no lo incluye. El infinito siempre lleva paréntesis.
+
+> **Error común:** multiplicar por una incógnita sin saber su signo. Si puede ser negativa, hay que separar los dos casos.
+
+**Comprueba.** Resuelve \(-2 < 2x + 4 \le 10\).
+
+<details>
+<summary>Ver solución</summary>
+
+Resta 4 en las tres partes: \(-6 < 2x \le 6\). Divide entre 2: \(-3 < x \le 3\), o sea \((-3, 3]\).
+
+</details>
+
+### Tema 5: Valor absoluto: distancia y tolerancia · Intermedio · 35 min
+
+**Para qué sirve:** para escribir tolerancias y errores de medida: «5 V con un error de 0,25 V como máximo».
+
+**Qué es.** \(|x|\) es la distancia de \(x\) al cero, así que nunca es negativo: \(|3| = 3\) y \(|-3| = 3\). La distancia entre \(x\) y \(a\) es \(|x - a|\).
+
+**Método.** Con \(k > 0\):
+
+| Forma | Se convierte en |
+|---|---|
+| \(\lvert u \rvert = k\) | \(u = k\) o \(u = -k\) |
+| \(\lvert u \rvert \le k\) | \(-k \le u \le k\) |
+| \(\lvert u \rvert > k\) | \(u > k\) o \(u < -k\) |
+
+**Por qué.** Estar a distancia \(k\) o menos del cero es quedar entre \(-k\) y \(k\). Estar más lejos es salir por uno de los dos lados.
+
+**Ejemplo resuelto 1.** \(|2x - 3| = 7\).
+
+1. \(2x - 3 = 7 \Rightarrow x = 5\).
+2. \(2x - 3 = -7 \Rightarrow x = -2\).
+
+**Ejemplo resuelto 2 (tolerancia).** \(|V - 5| \le 0{,}25\).
+
+1. \(-0{,}25 \le V - 5 \le 0{,}25\).
+2. Suma 5: \(4{,}75 \le V \le 5{,}25\).
+
+> **Error común:** resolver solo el caso positivo y perder la mitad de las soluciones. Y \(|u| = -2\) no tiene solución.
+
+**Comprueba.** Resuelve \(|x + 1| > 4\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(x + 1 > 4\) o \(x + 1 < -4\): \(\;x > 3\) o \(x < -5\).
+
+</details>
+
 ## Taller 3: Diseña un circuito despejando fórmulas
 
 > **Qué vas a resolver:** en lugar de calcular qué hace un circuito, vas a **diseñarlo**: elegir los componentes para que haga lo que quieres. Cada paso es despejar una letra.

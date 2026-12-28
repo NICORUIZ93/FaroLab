@@ -70,6 +70,160 @@ Un tanque tiene flujo de salida \(q(h, u) = K\,u\sqrt{h}\), donde \(h\) es el ni
 \mathbf{\Delta q \approx 0.25\,\Delta h + 4\,\Delta u}
 \]
 
+### Tema 4: Gradiente y derivada direccional · Avanzado · 40 min
+
+**Para qué sirve:** indica hacia dónde sube más rápido una cantidad. El campo eléctrico es menos el gradiente del potencial.
+
+**Definición.** El gradiente junta las derivadas parciales en un vector:
+
+\[
+\nabla f = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right)
+\]
+
+La razón de cambio en la dirección de un vector **unitario** \(\mathbf{u}\) es \(D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u}\).
+
+**Ejemplo resuelto.** \(f = x^2 + 3y\) en \((2, 1)\).
+
+1. \(\nabla f = (2x, 3) = (4, 3)\).
+2. En la dirección \((1,0)\): 4.
+3. La subida máxima es \(\|\nabla f\| = \sqrt{16+9} = 5\), en la dirección \((0{,}8; 0{,}6)\).
+
+**Por qué.** \(\nabla f\cdot\mathbf{u} = \|\nabla f\|\cos\theta\), que es máximo cuando \(\theta = 0\). Con \(\theta = 90^\circ\) no cambia: el gradiente es perpendicular a las curvas de nivel.
+
+> **Error común:** usar un vector de dirección sin normalizar.
+
+**Comprueba.** Halla \(\nabla f\) para \(f = xy\) en \((3, 2)\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(\nabla f = (y, x) = (2, 3)\).
+
+</details>
+
+### Tema 5: Multiplicadores de Lagrange · Experto · 45 min
+
+**Para qué sirve:** optimizar cuando hay una condición que cumplir: el área máxima con un perímetro fijo o repartir potencia con un presupuesto.
+
+**Método.** Para optimizar \(f(x,y)\) sujeto a \(g(x,y) = 0\), resuelve:
+
+\[
+\nabla f = \lambda\,\nabla g, \qquad g(x,y) = 0
+\]
+
+**Por qué.** En el óptimo, moverse sobre la restricción ya no mejora \(f\). Eso ocurre cuando los dos gradientes son paralelos.
+
+**Ejemplo resuelto.** Máximo de \(f = xy\) con \(x + y = 10\).
+
+1. \(\nabla f = (y, x)\) y \(\nabla g = (1, 1)\).
+2. \(y = \lambda\), \(x = \lambda\), así que \(x = y\).
+3. Con la restricción: \(x = y = 5\) y \(f = 25\).
+4. Comprueba un vecino: \(4\cdot 6 = 24 < 25\). ✓
+
+> **Error común:** olvidar la ecuación de la restricción y quedarse con infinitas soluciones.
+
+**Comprueba.** Halla el mínimo de \(x^2 + y^2\) con \(x + y = 4\).
+
+<details>
+<summary>Ver solución</summary>
+
+\(2x = \lambda = 2y\), así que \(x = y = 2\) y el mínimo es \(8\).
+
+</details>
+
+### Tema 6: Integrales dobles y triples · Avanzado · 45 min
+
+**Para qué sirve:** suman una densidad sobre un área o un volumen: la carga de una placa o la masa de un sólido.
+
+**Idea.** Se integra una variable cada vez, dejando las otras como constantes.
+
+**Ejemplo resuelto 1.** \(\int_0^2\!\int_0^3 xy\,dy\,dx\).
+
+1. Dentro, respecto a \(y\): \(x\,\dfrac{y^2}{2}\Big|_0^3 = \dfrac{9x}{2}\).
+2. Fuera: \(\dfrac{9x^2}{4}\Big|_0^2 = 9\).
+
+**Ejemplo resuelto 2 (límites variables).** Área del triángulo bajo \(y = x\) entre 0 y 1:
+
+\[
+\int_0^1\!\int_0^{x} dy\,dx = \int_0^1 x\,dx = \tfrac12
+\]
+
+**Triples.** Igual, con una integral más: \(\int_0^1\!\int_0^2\!\int_0^3 dz\,dy\,dx = 6\), el volumen de esa caja.
+
+> **Error común:** dejar en la integral de fuera un límite que depende de la variable de dentro.
+
+**Comprueba.** Calcula \(\int_0^1\!\int_0^1 (x + y)\,dy\,dx\).
+
+<details>
+<summary>Ver solución</summary>
+
+Dentro queda \(x + \tfrac12\). Fuera: \(\tfrac12 + \tfrac12 = 1\).
+
+</details>
+
+### Tema 7: Coordenadas polares, cilíndricas y esféricas · Avanzado · 40 min
+
+**Para qué sirve:** un cable tiene simetría cilíndrica y una carga puntual, esférica. En las coordenadas adecuadas la integral se vuelve sencilla.
+
+| Sistema | Cambio | Elemento |
+|---|---|---|
+| Polares | \(x = r\cos\theta,\ y = r\sin\theta\) | \(dA = r\,dr\,d\theta\) |
+| Cilíndricas | polares y \(z\) | \(dV = r\,dr\,d\theta\,dz\) |
+| Esféricas | \(\rho,\ \theta,\ \phi\) (\(\phi\) desde el eje \(z\)) | \(dV = \rho^2 \sin\phi\,d\rho\,d\phi\,d\theta\) |
+
+**Por qué aparece la \(r\).** Un trozo de anillo de ángulo \(d\theta\) mide \(r\,d\theta\) de largo: cuanto más lejos del centro, más grande.
+
+**Ejemplo resuelto.** Área de un círculo de radio \(R\):
+
+\[
+\int_0^{2\pi}\!\int_0^{R} r\,dr\,d\theta = 2\pi\cdot\frac{R^2}{2} = \pi R^2
+\]
+
+> **Error común:** olvidar la \(r\). Daría \(2\pi R\), que es una longitud y no un área.
+
+**Comprueba.** Pasa el punto \((r, \theta) = (2, 90^\circ)\) a cartesianas.
+
+<details>
+<summary>Ver solución</summary>
+
+\(x = 2\cos 90^\circ = 0\), \(y = 2\sin 90^\circ = 2\).
+
+</details>
+
+### Tema 8: Divergencia, rotacional y los teoremas de Green, Stokes y Gauss · Experto · 50 min
+
+**Para qué sirve:** son el idioma de las ecuaciones de Maxwell.
+
+Sea el campo \(\mathbf{F} = (P, Q, R)\).
+
+**Divergencia** (cuánto sale de un punto): \(\nabla\cdot\mathbf{F} = P_x + Q_y + R_z\).
+
+**Rotacional** (cuánto gira): \(\nabla\times\mathbf{F} = (R_y - Q_z,\; P_z - R_x,\; Q_x - P_y)\).
+
+| Teorema | Dice que |
+|---|---|
+| Green | la circulación por una curva plana es \(\iint (Q_x - P_y)\,dA\) |
+| Stokes | la circulación por el borde es el flujo del rotacional |
+| Divergencia (Gauss) | el flujo por una superficie cerrada es la integral de la divergencia dentro |
+
+**Ejemplo resuelto.** \(\mathbf{F} = (-y, x, 0)\), que gira alrededor del eje \(z\).
+
+1. Divergencia: \(0 + 0 + 0 = 0\). No sale nada de ningún punto.
+2. Rotacional: \((0, 0, 1 - (-1)) = (0,0,2)\).
+3. Green en el círculo de radio 1: \(\iint 2\,dA = 2\pi\).
+4. Directo: con \(x = \cos t\), \(y = \sin t\), la integral es \(\int_0^{2\pi}(\sin^2 t + \cos^2 t)\,dt = 2\pi\). ✓
+
+> **Error común:** confundir los resultados. La divergencia es un número; el rotacional, un vector.
+
+**Comprueba.** Halla la divergencia de \(\mathbf{F} = (x, y, z)\) y el flujo por una esfera de radio 1.
+
+<details>
+<summary>Ver solución</summary>
+
+La divergencia es \(3\). El flujo es \(3\) por el volumen: \(3\cdot\tfrac43\pi = 4\pi\).
+
+</details>
+
 ## Taller 6: Linealizar un tanque y ver dónde falla el modelo lineal
 
 > **Qué vas a resolver:** un tanque con salida por gravedad es **no lineal** (el caudal de salida depende de \(\sqrt{h}\)). Vas a linealizarlo alrededor de su punto de operación con derivadas parciales, a obtener su constante de tiempo y a comparar el modelo lineal con el real simulando ambos.

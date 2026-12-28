@@ -136,6 +136,40 @@ Sacando raíz cuadrada a ambos lados:
 \boxed{\,V_{\text{rms}} = \frac{V_m}{\sqrt{2}} \approx 0.707\,V_m\,}
 \]
 
+### Tema 6: Integración numérica: trapecios y Simpson · Intermedio · 40 min
+
+**Para qué sirve:** cuando solo tienes muestras de un sensor, o la función no tiene antiderivada, el área se calcula sumando.
+
+**Trapecios.** Divide \([a,b]\) en \(n\) partes de ancho \(h = (b-a)/n\):
+
+\[
+\int_a^b f\,dx \approx h\left(\tfrac12 f_0 + f_1 + \cdots + f_{n-1} + \tfrac12 f_n\right)
+\]
+
+**Simpson** (con \(n\) par) une los puntos de tres en tres con parábolas:
+
+\[
+\int_a^b f\,dx \approx \frac{h}{3}\left(f_0 + 4f_1 + 2f_2 + 4f_3 + \cdots + 4f_{n-1} + f_n\right)
+\]
+
+**Ejemplo resuelto.** \(\int_0^1 x^2\,dx = \tfrac13\) con \(n = 2\), \(h = 0{,}5\) y valores \(0;\ 0{,}25;\ 1\).
+
+1. Trapecios: \(0{,}5\,(0 + 0{,}25 + 0{,}5) = 0{,}375\). Error: 0,042.
+2. Simpson: \(\dfrac{0{,}5}{3}(0 + 1 + 1) = 0{,}3333\). Exacto.
+
+**Por qué.** Trapecios aproxima con rectas, así que en una curva convexa sobra área. Simpson usa parábolas y es exacto hasta polinomios de grado 3.
+
+> **Error común:** usar Simpson con un número impar de intervalos.
+
+**Comprueba.** Corriente medida cada segundo: 0, 2, 4, 4, 2 A. ¿Cuánta carga pasó, por trapecios?
+
+<details>
+<summary>Ver solución</summary>
+
+\(h = 1\): \(q = 0 + 2 + 4 + 4 + 1 = 11\) C.
+
+</details>
+
 ## Taller 3: Carga acumulada y valor eficaz sumando rectángulos
 
 > **Qué vas a resolver:** cuánta carga entrega una corriente que decae (integral definida) y el valor eficaz y el valor medio rectificado de la red de 120 V, calculados sumando rectángulos (sumas de Riemann) y comparados con el resultado exacto.

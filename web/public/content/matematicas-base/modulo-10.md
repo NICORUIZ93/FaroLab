@@ -48,6 +48,38 @@ Dato + incógnita ⇒ dos lados y el ángulo entre ellos ⇒ **ley de cosenos**:
 
 **Comprueba.** ¿Cuántos dB son una ganancia de \(1000\)? ¿Y una atenuación a la mitad (ganancia \(0{,}5\))?
 
+### Tema 4: Conteo: permutaciones y combinaciones · Avanzado · 45 min
+
+**Para qué sirve:** para contar casos sin listarlos: cuántos códigos admite un bus de 8 bits o de cuántas formas elegir un equipo. Es la base de la probabilidad.
+
+**Principio de multiplicación.** Si una decisión tiene \(m\) opciones y otra independiente tiene \(n\), juntas dan \(m \cdot n\). Con 8 bits de 2 opciones cada uno: \(2^8 = 256\) códigos.
+
+**Factorial.** \(n! = n\cdot(n-1)\cdots 2\cdot 1\), y por convenio \(0! = 1\). Ordenar \(n\) objetos distintos se puede de \(n!\) formas.
+
+**Permutación (el orden importa):** \(P(n,k) = \dfrac{n!}{(n-k)!}\).
+
+**Combinación (el orden no importa):** \(C(n,k) = \dfrac{n!}{k!\,(n-k)!}\).
+
+**Por qué se divide entre \(k!\).** Cada grupo de \(k\) elementos aparece \(k!\) veces entre las permutaciones, una por cada orden posible. Dividir entre \(k!\) lo cuenta una sola vez.
+
+**Ejemplo resuelto.** Hay 10 sensores.
+
+1. Elegir 3 y asignarlos a las posiciones A, B y C: el orden importa, \(P(10,3) = 10\cdot 9\cdot 8 = 720\).
+2. Elegir 3 para revisarlos, sin posiciones: \(C(10,3) = \dfrac{720}{6} = 120\).
+
+**Cómo decidir.** Intercambia dos de los elegidos. Si el resultado es distinto, es permutación; si es el mismo, combinación.
+
+> **Error común:** usar \(C(n,k)\) para una clave. En una clave 12 y 21 son diferentes.
+
+**Comprueba.** ¿Cuántas claves de 4 dígitos sin repetir hay? ¿Cuántos grupos de 2 se forman con 6 personas?
+
+<details>
+<summary>Ver solución</summary>
+
+Claves: \(10\cdot 9\cdot 8\cdot 7 = \mathbf{5040}\). Grupos: \(C(6,2) = \dfrac{6\cdot 5}{2} = \mathbf{15}\).
+
+</details>
+
 ## Autoevaluación interactiva
 
 Comprueba al instante antes del taller. Cada ejercicio trae pista y solución.
