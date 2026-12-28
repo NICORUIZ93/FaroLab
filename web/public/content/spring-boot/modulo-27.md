@@ -84,6 +84,7 @@ Successfully applied 2 migrations to schema "PUBLIC", now at version v2 (executi
 #### Comprueba que funciona
 
 1. Arranca. Debes ver: las dos líneas `Migrating schema` y `now at version v2`.
+2. **Rompe y comprueba · 2 min:** borra `datos/`, renombra `V2__agregar_estado.sql` a `V2_agregar_estado.sql` (un solo guion bajo) y ejecuta `./gradlew bootRun`; Flyway ignora el archivo en silencio por no cumplir el patrón `V<n>__` y reporta `now at version v1` en lugar de `v2`, dejando `pedidos` sin la columna `estado`. Restaura el doble guion bajo, borra `datos/` y migra de nuevo.
 
 **Si no ves eso:** no aparece ninguna línea de Flyway → los archivos no están en `db/migration`, o el nombre tiene un solo guion bajo.
 

@@ -79,6 +79,7 @@ código 137
 
 1. Ejecuta el ejemplo. 137 es 128 + 9, el número de SIGKILL.
 2. Lanza `sleep 100 &`, mira `jobs` y detenlo con `kill %1`.
+3. **Rompe y comprueba · 2 min:** reemplaza el primer `kill -TERM $PID` por `kill -KILL $PID` en `scripts/11_proceso_senal.sh` y ejecuta `bash scripts/11_proceso_senal.sh`: ya no verás `guardando antes de salir` y el código subirá a `137` porque el kernel corta el proceso sin disparar el `trap`; restaura `kill -TERM $PID` y confirma `código 0`.
 
 **Si no ves eso:** `kill` sobre un PID ajeno requiere ser administrador.
 

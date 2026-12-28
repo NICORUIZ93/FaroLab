@@ -960,6 +960,7 @@ BUILD SUCCESSFUL in 3s
 
 1. Guarda `src/main/resources/schema.sql`, cambia el escritor a `JdbcBatchItemWriter` y agrega `listarPedidos`. Ejecuta con `archivo=data/pedidos.csv`. Debes ver: `1 Ana Gómez $9000`, `2 Luis Peña $15000`, `4 Pedro Gil $7000` y `5 Sofía Lara $11000`.
 2. Agrega la consulta a `batch_step_execution` y ejecuta otra vez. Debes ver: `cargarPedidos: leídos=5 filtrados=1 escritos=4 commits=2`.
+3. **Rompe y comprueba · 2 min:** en `escritorPedidos` de `ImportarPedidosConfig.java`, cambia `:pesoKg` por `:peso_kg` dentro del SQL y ejecuta `./gradlew bootRun --args='archivo=data/pedidos.csv'`; el step `cargarPedidos` falla porque `beanMapped()` busca el accesor `peso_kg` en el record `Pedido` y no existe (el nombre real es `pesoKg`). Devuelve `:pesoKg` y ejecuta de nuevo.
 
 **Si no ves eso:** falla diciendo que no existe la tabla `PEDIDO` → `schema.sql` no está en `src/main/resources` o tiene otro nombre. Falla con un parámetro que no encuentra → los `:nombres` del SQL deben ser los del record (`:pesoKg`, no `:peso_kg`).
 

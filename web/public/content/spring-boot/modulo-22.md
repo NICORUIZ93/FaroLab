@@ -622,6 +622,7 @@ BUILD SUCCESSFUL in 28s
 #### Comprueba que funciona
 
 1. Guarda `Notificador`, `PedidoCreado`, el nuevo `PedidoService` y `AvisoDePedidos`, y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `verificarModulos() PASSED`.
+2. **Rompe y comprueba · 2 min:** quita `@Transactional` del método `crear` en `PedidoService.java`, reinicia `bootRun` y repite el `POST /pedidos`; el log registra `Pedido 1 creado`, pero nunca sale `Aviso para Ana Gómez` porque `@ApplicationModuleListener` espera el commit de una transacción activa para ejecutarse. Restaura `@Transactional`, reinicia y verifica que el aviso reaparece.
 
 **Si no ves eso:** el pedido se crea pero no sale el `Aviso` → el evento se publica fuera de un método `@Transactional`; `@ApplicationModuleListener` solo escucha después del commit. La aplicación no arranca por falta de un manejador de transacciones → faltan las dependencias `jdbc` y `h2`.
 

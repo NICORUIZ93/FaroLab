@@ -952,6 +952,7 @@ Nora Vélez no está en la tabla: al fallar el segundo `insert`, Spring deshizo 
 1. Agrega `crearVarios` sin `@Transactional` y `POST /pedidos/lote`, reinicia y manda el lote de Pedro Gil y Sara Díaz. Debes ver: `HTTP/1.1 500`, y en `psql`, `4 | Pedro Gil  | 15000` en la tabla: el lote quedó a medias.
 2. Pon `@Transactional` en `crearVarios`, reinicia y manda el lote de Nora Vélez y Sara Díaz. Debes ver: `HTTP/1.1 500` otra vez.
 3. Repite la consulta `select id, cliente, valor from pedidos`. Debes ver: `(4 rows)` y ninguna fila de Nora Vélez: Spring deshizo su `insert`.
+4. **Rompe y comprueba · 2 min:** comenta la línea `@Transactional` de `crearVarios` en `PedidoService.java`, reinicia y reenvía el lote con `"valor":0` en el segundo elemento; la API seguirá respondiendo `HTTP/1.1 500` por `pedidos_valor_check`, pero el primer cliente sí quedará persistido en PostgreSQL. Descomenta `@Transactional`, reinicia y limpia la fila sobrante en `psql`.
 
 **Si no ves eso:** Nora Vélez sí quedó guardada → falta el `import org.springframework.transaction.annotation.Transactional`, el método no es `public`, o lo llamaste desde otro método de la misma clase; llámalo desde el controlador como en el ejemplo. Responde `400` en vez de `500` → pusiste `@Valid` en el lote; quítalo para este ejemplo.
 

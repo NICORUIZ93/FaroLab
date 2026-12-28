@@ -143,6 +143,7 @@ código 0
 
 1. Ejecuta el ejemplo: primero código 1, después 0.
 2. Añade al guion una revisión de puertos en `0.0.0.0` con `ss`.
+3. **Rompe y comprueba · 2 min:** deja `datos/secreto.env` en modo `644`, cambia `-perm /077` por `-perm /022` en `scripts/22_auditoria_permisos.sh` y ejecútalo: la auditoría devuelve `auditoría OK` con código `0` aunque cualquier usuario puede leer el secreto, porque `022` ignora el bit de lectura; restaura `-perm /077` y comprueba la alerta con código `1`.
 
 **Si no ves eso:** sin `secreto.env` la auditoría pasa desde el principio.
 

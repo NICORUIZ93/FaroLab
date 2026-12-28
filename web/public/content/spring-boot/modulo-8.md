@@ -924,6 +924,7 @@ Primero `Committing JPA transaction` y después los dos SMS. El listener esperó
 #### Comprueba que funciona
 
 1. Cambia `@EventListener` por `@TransactionalEventListener`, reinicia y manda el lote con `valor` 0. Debes ver: `"status":500`, luego `0`, y en el log `violates check constraint "pedidos_valor_check"` sin ninguna línea `SMS desde`.
+2. **Rompe y comprueba · 2 min:** comenta `@Transactional` en `PedidoService.crearVarios`, reinicia y manda el lote válido de Marta Díaz y Pedro Ruiz; ambos pedidos se guardarán en PostgreSQL, pero no aparecerá ningún log `SMS desde` porque `AFTER_COMMIT` exige una transacción activa para dispararse. Descomenta `@Transactional` y reinicia.
 
 **Si no ves eso:** sigue saliendo el SMS de Marta en el lote que falla → no reiniciaste, o la anotación no es `org.springframework.transaction.event.TransactionalEventListener`. No sale ningún SMS en el lote bueno → `crearVarios` perdió su `@Transactional`; sin transacción, este listener no se ejecuta.
 

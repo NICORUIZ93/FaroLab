@@ -344,6 +344,7 @@ Spring convierte el `ID` `2` en el `Long` del parámetro. El pedido 9 no existe 
 1. Guarda `Pedido`, `PedidoRepositorio` y `PedidoGraphqlController`, reinicia y manda `{ pedidos { id cliente } }`. Debes ver: `{"data":{"pedidos":[{"id":"1","cliente":"Ana Gómez"},…]}}`.
 2. Manda `{ pedidos { cliente direccion } }`. Debes ver: los mismos pedidos, ahora con `"direccion"` y sin `"id"`: cada consulta trae solo lo que pide.
 3. Agrega `pedido(id: ID!): Pedido` y su método, reinicia y manda `{ pedido(id: 9) { id cliente } }`. Debes ver: `{"data":{"pedido":null}}`. Con `id: 2`, `"cliente":"Luis Peña"`.
+4. **Rompe y comprueba · 2 min:** en `schema.graphqls`, cambia `pedido(id: ID!): Pedido` por `pedido(id: ID!): Pedido!`, reinicia y consulta `{ pedido(id: 9) { id cliente } }`; en vez de `{"data":{"pedido":null}}`, GraphQL devuelve `errors` con `NullValueInNonNullableField` y `"data":null` porque el contrato prohibió valores nulos. Quita el `!` final y reinicia.
 
 **Si no ves eso:** sigue el error de `non null type` → la clase tiene `@RestController` en vez de `@Controller`, o el método no se llama igual que el campo (`pedidos`). El reporte de inspección sigue listando `pedido` como campo sin mapear → el método no tiene `@QueryMapping` o el parámetro no tiene `@Argument`.
 

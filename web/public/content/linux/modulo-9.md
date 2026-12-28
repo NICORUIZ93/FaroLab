@@ -100,6 +100,7 @@ PID nuevo: systemd lo reinició (active)
 
 1. Ejecuta el ejemplo y revisa `systemctl status aurora-api`.
 2. Detén con `systemctl stop` y confirma que **no** se reinicia: fue a propósito.
+3. **Rompe y comprueba · 2 min:** cambia `Restart=on-failure` a `Restart=no` en `/etc/systemd/system/aurora-api.service`, corre `systemctl daemon-reload` y mata el `MainPID` con `kill -9`: tras tres segundos `systemctl is-active aurora-api` reporta `failed` sin levantarse de nuevo; restaura `Restart=on-failure`, ejecuta `systemctl daemon-reload` y `systemctl restart aurora-api` para volver a `active`.
 
 **Si no ves eso:** tras editar la unidad repite `daemon-reload`.
 

@@ -184,6 +184,7 @@ Límite 20, gastado 0. En una cuenta real añade un aviso por correo al 80 %, co
 
 1. Ejecuta los dos ejemplos.
 2. Estima 4 servidores y 500 GB. ¿Supera el presupuesto de 20 USD?
+3. **Rompe y comprueba · 2 min:** cambia `"t3.micro"` por `"t3.inexistente"` en `costos/estimar.py` y corre `python3 estimar.py 2 100`: la función `precio()` no encuentra coincidencias en `PriceList` y aborta con `sin precio para t3.inexistente` antes de calcular el mes; restaura `"t3.micro"` y confirma que vuelva a mostrar `17.48 USD`.
 
 **Si no ves eso:** el primer número del comando son servidores y el segundo gigas.
 

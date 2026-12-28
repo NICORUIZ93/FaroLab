@@ -1173,6 +1173,7 @@ Ya no hay advertencia (la primera línea es solo el comando: el log no mostró n
 1. Agrega `listarPagina` y `GET /pedidos/pagina`, reinicia y ejecuta `curl -s 'localhost:8080/pedidos/pagina?page=0&size=2&sort=valor,desc'`. Debes ver: `{"content":[{"cliente":"Marta Ruiz",…"valor":32000,…` y en el log `offset ? rows fetch first ? rows only` y la advertencia `Serializing PageImpl instances as-is is not supported`.
 2. Guarda `PaginacionConfig`, reinicia y repite el `curl`. Debes ver: el mismo `content` y ya ninguna línea `WARN` en el log.
 3. Pide `page=1` con el mismo tamaño y orden. Debes ver: `{"content":[{"cliente":"Ana Gómez",…"valor":18000,…`.
+4. **Rompe y comprueba · 2 min:** reemplaza `sort=valor,desc` por `sort=precio,desc` en la URL del `curl` hacia `/pedidos/pagina`; Spring Data lanzará `PropertyReferenceException` al no existir ese atributo en la entidad `Pedido` y recibirás un error `500` en la respuesta. Restaura `sort=valor,desc` para obtener la página ordenada.
 
 **Si no ves eso:** la terminal ignora `&size=2` y trae todo → faltan las comillas simples alrededor de la URL; sin ellas, `&` corta el comando. La advertencia no se va → `PaginacionConfig` no tiene `@Configuration` o quedó fuera de `co.reparto.api`.
 

@@ -383,6 +383,7 @@ Cada pedido quedó en una partición según su clave, con su offset. El consumid
 
 1. Guarda el bloque `spring.kafka.producer` y `PedidoKafkaPublisher.java`, reinicia y crea tres pedidos. Debes ver: tres líneas `Pedido … enviado a Kafka: partición …, offset …`.
 2. Lee el tópico con `kafka-console-consumer.sh … --from-beginning --property print.key=true --property print.partition=true --timeout-ms 5000`. Debes ver: `Partition:` con la clave (el id del pedido) y el JSON con `"cliente"` de cada pedido.
+3. **Rompe y comprueba · 2 min:** comenta la línea `value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer` en `application.yml`, reinicia y crea un pedido; el envío falla con `SerializationException` porque `StringSerializer` (el serializador por defecto) rechaza el record `PedidoCreado`, y no entra nada nuevo al tópico `pedidos`. Descomenta la línea y reinicia.
 
 **Si no ves eso:** si el envío falla al convertir `PedidoCreado`, falta el `value-serializer` `JacksonJsonSerializer` o quedó fuera de `spring.kafka.producer` (revisa la sangría).
 

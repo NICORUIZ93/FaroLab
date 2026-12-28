@@ -220,6 +220,7 @@ apagado
 
 1. Ejecuta los ejemplos.
 2. Decide para los comentarios de un producto muy popular: colección `comentarios` con `productoId`, y si acaso los tres últimos incrustados.
+3. **Rompe y comprueba · 2 min:** quita el signo menos en `m02/limite.js` dejando `$slice: 3` y ejecuta `bash correr.sh limite.js`: `ultimos` quedará estancado en `[1,2,3]` aunque `total` suba a `5`, ya que conserva las tres primeras lecturas y descarta las recientes; restaura `$slice: -3` y verifica `[3,4,5]`.
 
 **Si no ves eso:** comprueba que copiaste `$slice: -3` con el signo menos.
 

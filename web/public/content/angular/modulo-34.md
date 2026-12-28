@@ -229,6 +229,7 @@ El botón late dos veces (600 ms cada una). Mientras tanto dice «Enviando…» 
 
 1. Guarda los dos archivos y toca «Pedir pan». Debes ver: el botón crece y vuelve dos veces, con «Enviando…», y al final «Pedido recibido».
 2. Cambia `iterations: 2` por `iterations: 5`. Debes ver: cinco latidos y el mensaje final unos tres segundos después.
+3. **Rompe y comprueba · 2 min:** borra `#boton` en `src/app/app.html`, guarda y pulsa «Pedir pan» en `localhost:4200`: `viewChild.required('boton')` no encuentra el elemento y Angular lanza `NG0951` en consola antes de iniciar `nativeElement.animate(...)`; repón `#boton` y comprueba que tras dos latidos aparece `Pedido recibido`.
 
 **Si no ves eso:** el build dice que `boton` no existe o falla `viewChild.required` → en `app.html` falta `#boton`. El texto se queda en «Enviando…» → la animación no terminó; revisa que no diga `iterations: Infinity`.
 

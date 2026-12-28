@@ -533,6 +533,7 @@ A los 2 segundos `reparto-api` deja de esperar: `ResourceAccessException` con la
 1. Detén el servicio de zonas y pide `time curl -s -u operador:operador123 "localhost:8080/tarifas?km=5&barrio=Chapinero"`. Debes ver: `"status":500` y un `real` de menos de un segundo.
 2. Arranca `java ServicioZonas.java lento 5` y repite. Debes ver: `"valor":11000` con un `real` de unos 5 segundos.
 3. Agrega el bloque `spring.http.clients` del ejemplo 3, reinicia `reparto-api` y repite. Debes ver: `"status":500` con un `real` de unos 2 segundos, y `HttpTimeoutException: Request cancelled` en el log.
+4. **Rompe y comprueba · 2 min:** en `application.yml` sube `read-timeout: 2s` a `read-timeout: 6s`, reinicia `reparto-api` y repite el `time curl` contra `ServicioZonas.java lento 5`; como el servicio responde antes del nuevo límite, dejarás de ver `HttpTimeoutException` y la petición completará en unos 5 segundos devolviendo `"valor":11000`. Regresa `read-timeout` a `2s` y reinicia.
 
 **Si no ves eso:** si el paso 3 sigue tardando 5 segundos, el bloque `http` quedó fuera de `spring:` (revisa la sangría: dos espacios antes de `http`) o no reiniciaste `reparto-api`.
 

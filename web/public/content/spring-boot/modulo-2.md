@@ -1007,6 +1007,7 @@ Los mensajes en español están en el log (en la parte `default message`), pero 
 #### Comprueba que funciona
 
 1. Agrega `spring-boot-starter-validation` a `build.gradle.kts`, las reglas al record y `@Valid` al controlador. Reinicia con `dev` y manda el pedido inválido (`"cliente":""`, `"valor":0`). Debes ver: `HTTP/1.1 400` y, en el log, una línea `WARN` con `MethodArgumentNotValidException`.
+2. **Rompe y comprueba · 2 min:** quita temporalmente `@Valid` del parámetro `datos` en `PedidoController.crear`, reinicia y reenvía el JSON con `"cliente":""` y `"valor":0`; el controlador omitirá las anotaciones del record, creará el pedido inválido y devolverá `201`. Vuelve a añadir `@Valid` y reinicia.
 
 **Si no ves eso:** el pedido inválido sigue creándose → falta `@Valid` antes de `@RequestBody`, o no reiniciaste la aplicación tras agregar el starter. No compila `jakarta.validation` → la dependencia no quedó en `dependencies` o tiene un error de escritura; cópiala del ejemplo.
 

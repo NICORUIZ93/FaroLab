@@ -574,6 +574,7 @@ Spring convirtió la `List<String>` en un arreglo JSON y puso `Content-Type: app
 #### Comprueba que funciona
 
 1. Guarda `SaludoController.java`, detén la aplicación con `Ctrl+C` y arráncala de nuevo con `./gradlew bootRun`. Ejecuta `curl -s -i localhost:8080/hola`. Debes ver: `HTTP/1.1 200`, `Content-Type: text/plain;charset=UTF-8` y `Hola desde reparto-api`.
+2. **Rompe y comprueba · 2 min:** en `SaludoController.java` cambia `@GetMapping("/hola")` por `@GetMapping("/saludo")`, reinicia con `./gradlew bootRun` y ejecuta `curl -s -i localhost:8080/hola`; verás `HTTP/1.1 404` porque Spring ya no tiene esa ruta registrada. Vuelve a poner `@GetMapping("/hola")` y reinicia.
 
 **Si no ves eso:** responde `404` con `"path":"/hola"` → no reiniciaste después de guardar, o el controlador quedó fuera de `co.reparto.api`; revisa la línea `package` y vuelve a arrancar. No compila porque no reconoce `GetMapping` o `RestController` → falta un `import` de `GetMapping` o `RestController`; cópialos del ejemplo.
 

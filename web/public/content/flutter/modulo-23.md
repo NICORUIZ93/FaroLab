@@ -237,6 +237,7 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m23_imagenes
 1. Con `aurora-api` corriendo, sube una imagen y mira la barra: `_progreso` debe ir de `0.0` a `1.0`. Debes ver: la respuesta `{"url": "https://.../imagenes/xxxx.jpg"}` en el log.
 2. Abre esa URL en el navegador. Debes ver: la imagen que subiste.
 3. **Si no ves eso:** el backend responde `413 Payload Too Large` → tu imagen no se comprimió (revisa el tema 2) o el servidor tiene el límite muy bajo. Responde `415 Unsupported Media Type` → faltó el `contentType` en el `MultipartFile`.
+4. **Rompe y comprueba · 2 min:** cambia `DioMediaType('image', 'jpeg')` por `DioMediaType('text', 'plain')` en `ImageUploader.subir` y corre `flutter test test/aurora_m23_imagenes_test.dart --reporter expanded`: falla `ImageUploader arma FormData con MultipartFile image/jpeg` porque la cabecera de la parte declara texto plano (motivo de un `415` en `aurora-api`); restaura `image/jpeg` y confirma `+3: All tests passed!`.
 
 ## Autoevaluación del capítulo
 

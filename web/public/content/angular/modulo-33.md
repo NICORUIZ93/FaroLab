@@ -653,6 +653,7 @@ View
 
 1. Guarda `app.ts` y `nombre.test.ts` del ejemplo 1 y ejecuta `npx vitest run --project node --silent=false src/app/nombre.test.ts`. Debes ver: `Error: Unable to find a node with role "button" and name "Agregar pan de bono".` y `Tests  1 failed (1)`.
 2. Agrega `accessibilityLabel="Agregar pan de bono"` al `<pressable>` (ejemplo 2) y repite. Debes ver: `View accessibilityRole="button" accessibilityLabel="Agregar pan de bono"`, `RawText "Panes de bono: 1"` y `Tests  1 passed (1)`.
+3. **Rompe y comprueba · 2 min:** quita `accessibilityRole="button"` del `<pressable>` en `src/app/app.ts` del tema 6 y ejecuta `npx vitest run --project node --silent=false src/app/nombre.test.ts`: falla con `Unable to find a node with role "button" and name "Agregar pan de bono"` aunque conserve el `accessibilityLabel`; repón `accessibilityRole="button"` y confirma `Test Files  1 passed (1)`.
 
 **Si no ves eso:** sigue fallando en el paso 2 → el texto de `accessibilityLabel` no coincide letra por letra con el `name` de la prueba (mayúsculas y espacios incluidos). Lo que dice el lector del teléfono no se puede ver aquí: se comprueba en el simulador.
 

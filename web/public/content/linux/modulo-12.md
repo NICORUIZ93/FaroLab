@@ -168,6 +168,7 @@ hola
 
 1. Ejecuta el ejemplo: aquí la causa sí son los permisos de una carpeta.
 2. Si tras esto sigue el 403 en un sistema con SELinux, sigue con los pasos 2 a 4.
+3. **Rompe y comprueba · 2 min:** sustituye `chmod 755 /srv/web` por `chmod 744 /srv/web` en `scripts/22e_ruta.sh` y corre el script: aunque otros tienen lectura, sin el bit `x` no pueden atravesar la carpeta y la última orden falla con `Permission denied`; restaura `chmod 755 /srv/web` y verifica la salida `hola`.
 
 **Si no ves eso:** `namei` viene en el paquete `util-linux`.
 

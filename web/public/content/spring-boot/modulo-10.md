@@ -744,6 +744,7 @@ Ahora las tres líneas tienen el mismo código, aunque las del SMS corren en otr
 1. Guarda `SolicitudFilter.java` y el bloque `logging.pattern.level`, reinicia y crea un pedido con `curl -si … | grep -i x-solicitud`. Debes ver: `X-Solicitud:` seguido de un código de 8 caracteres.
 2. Busca ese código en la terminal de `bootRun`. Debes ver: el código en la línea de `PedidoService` y `[sin-solicitud]` en las dos líneas del SMS.
 3. Guarda `AsyncConfig.java`, reinicia y repite. Debes ver: el mismo código en la línea de `PedidoService` y en las dos del SMS.
+4. **Rompe y comprueba · 2 min:** comenta la línea `@Bean` sobre `copiarMdc()` en `AsyncConfig.java`, reinicia y crea un pedido con el `curl`; `PedidoService` conservará el código de `X-Solicitud`, pero las dos líneas del SMS volverán a imprimir `[sin-solicitud]` porque Spring Boot no registra el `TaskDecorator`. Descomenta `@Bean` y reinicia.
 
 **Si no ves eso:** si ninguna línea muestra corchetes con el código, el patrón no está bajo `logging.pattern.level` o le faltan las comillas. Si el SMS sigue en `sin-solicitud`, el método de `AsyncConfig` no tiene `@Bean`.
 

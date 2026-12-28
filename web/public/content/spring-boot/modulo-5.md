@@ -614,6 +614,7 @@ La prueba del `404` demuestra que `ManejadorDeErrores` convierte la excepción e
 #### Comprueba que funciona
 
 1. Agrega las dos pruebas del Ejemplo 1 a `PedidoControllerTest` y ejecuta `./gradlew test --tests '*PedidoControllerTest'`. Debes ver: `unPedidoQueNoExisteResponde404() PASSED` y `unPedidoValidoLlegaAlServicio() PASSED`.
+2. **Rompe y comprueba · 2 min:** en `unPedidoValidoLlegaAlServicio()` cambia el monto esperado `32000` dentro de `should().crear(...)` por `31000` y lanza `./gradlew test --tests '*PedidoControllerTest'`; Mockito fallará la prueba con `ArgumentsAreDifferent` mostrando el `CrearPedidoRequest` real frente al esperado. Devuelve el valor a `32000` y repite el comando.
 
 **Si no ves eso:** `unPedidoValidoLlegaAlServicio` falla en `should()` → el JSON de la prueba no coincide con el `CrearPedidoRequest` esperado (un espacio o una letra distinta en el cliente); cópialo igual. No compila `any()` → falta `import static org.mockito.ArgumentMatchers.any`.
 

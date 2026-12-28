@@ -202,6 +202,7 @@ Los números con coma de JavaScript no son exactos. Para dinero usa **Decimal128
 
 1. Ejecuta el ejemplo.
 2. Abre el shell interactivo y escribe `show collections`. Verás `clientes` y `pedidos`.
+3. **Rompe y comprueba · 2 min:** en `m00/tipos.js`, cambia `Decimal128("0.20")` por el texto `"0.20"` en el `$add` y ejecuta `bash correr.sh tipos.js`: MongoDB aborta con `$add only supports numeric or date types, not string` porque no suma cadenas; restaura `Decimal128("0.20")` y confirma la salida `0.30`.
 
 **Si no ves eso:** comprueba que entraste a la base `tienda`: el aviso del shell muestra su nombre.
 

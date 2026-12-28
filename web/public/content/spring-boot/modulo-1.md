@@ -915,6 +915,7 @@ $ curl -s localhost:8080/pedidos
 
 1. Agrega `@Primary` a `NotificadorCorreo` y arranca. Debes ver: `Correo para Ana Gómez: recibimos tu pedido 1`.
 2. Agrega `@Qualifier("notificadorSms")` en el constructor de `PedidoService` y arranca. Debes ver: `SMS para Ana Gómez: recibimos tu pedido 1`, aunque el correo sigue con `@Primary`.
+3. **Rompe y comprueba · 2 min:** cambia `@Qualifier("notificadorSms")` por `@Qualifier("notificadorPush")` en `PedidoService.java` y arranca la aplicación; Spring abortará con `APPLICATION FAILED TO START` y `NoSuchBeanDefinitionException` al no existir ese bean en el contexto. Restaura `"notificadorSms"` y vuelve a arrancar.
 
 **Si no ves eso:** con `@Qualifier` sigue saliendo `Correo para` → no guardaste `PedidoService` o el nombre está mal escrito (debe ser `notificadorSms`, con minúscula inicial). No compila `@Primary` → falta `import org.springframework.context.annotation.Primary`.
 

@@ -813,6 +813,7 @@ BUILD SUCCESSFUL in 56s
 #### Comprueba que funciona
 
 1. Ejecuta `./gradlew test` con Docker encendido. Debes ver: `PedidoServiceTest > entregarPublicaPedidoEntregado() PASSED`.
+2. **Rompe y comprueba · 2 min:** quita temporalmente `@Qualifier("notificadorSms")` del constructor de `AvisoDeEntrega.java` y ejecuta `./gradlew test --tests co.reparto.api.pedido.PedidoServiceTest`; el contexto falla al arrancar con `NoUniqueBeanDefinitionException` porque existen varias implementaciones de `Notificador` y Spring no sabe cuál inyectar. Restaura `@Qualifier("notificadorSms")` y vuelve a lanzar la prueba.
 
 **Si no ves eso:** si la entrega responde bien pero no aparece el SMS, a `AvisoDeEntrega` le falta `@Component` o está fuera de `co.reparto.api` → revisa la anotación y el paquete. Si la prueba falla con `No qualifying bean of type 'ApplicationEvents'`, falta `@RecordApplicationEvents` sobre la clase.
 

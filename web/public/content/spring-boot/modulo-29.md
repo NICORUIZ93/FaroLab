@@ -255,6 +255,7 @@ Los `id` pueden ser otros en tu base.
 #### Comprueba que funciona
 
 1. Ejecuta los dos `curl`. Debes ver: dos conductores con 3 km y cuatro con 6 km.
+2. **Rompe y comprueba · 2 min:** invierte los parámetros de la consulta pidiendo `'localhost:8080/conductores/cercanos?lon=4.5981&lat=-74.0758&radio=6000'`; PostGIS no lanza error pero busca lejos de Bogotá y responde `[]` vacío. Vuelve a enviar `lon=-74.0758&lat=4.5981` para recuperar los cuatro conductores ordenados por distancia.
 
 **Si no ves eso:** `401` → falta `-u operador:operador123`. `[]` → no cargaste `sql/conductores.sql`, o cambiaste de orden `lon` y `lat`.
 

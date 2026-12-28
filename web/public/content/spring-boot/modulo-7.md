@@ -491,6 +491,7 @@ Las reglas siguen ahí; simplemente se cumplen.
 
 1. Agrega `@Validated` y las dos reglas `@Min` al record, escribe `tarifa-base: 500` y arranca. Debes ver: `APPLICATION FAILED TO START` con `Property: reparto.tarifaBase`, `Value: "500"` y `Reason: must be greater than or equal to 1000`.
 2. Pon la tarifa bien, borra la línea `valor-km` y arranca. Debes ver: `Property: reparto.valorKm`, `Value: "0"` y `Reason: must be greater than or equal to 1`.
+3. **Rompe y comprueba · 2 min:** escribe `tiempo-maximo: una-hora` en `application.yml` y arranca la aplicación; el enlace de `RepartoProperties` fallará con `APPLICATION FAILED TO START` y `Failed to convert from type [java.lang.String] to type [java.time.Duration]` al no poder interpretar ese texto como duración. Restaura `tiempo-maximo: 1h` y arranca de nuevo.
 
 **Si no ves eso:** con `500` la aplicación arranca igual → falta `@Validated` en el record, o importaste `Validated` de otro paquete; debe ser `org.springframework.validation.annotation.Validated`. Las reglas no se aplican → `@Min` debe venir de `jakarta.validation.constraints.Min`.
 

@@ -86,9 +86,9 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | Curso | Módulos v4 | Animaciones | Capturas reales | Bloq. código comentados | Estado real y qué se hizo |
 |---|---:|---:|---:|---:|---|
 | **`farologistica-360`** | 8 / 8 | 8 | 13 | **100 %** | Curso capstone referencia de v4; proyecto completo funcionando en Docker Compose, mTLS, Keycloak, Floci, Angular, Flutter y CI `farologistica-live` |
-| **`flutter`** | 25 / 25 | 99 | 7 (6 PNG únicos) | **100 %** | Nivelado al 100 %: `M0–M24` incluyendo bloque corporativo BLoC/Cubit, PKCE/Biometría, Push/Deep Links, Flavors/`GetIt`/Fastlane y Proyecto final; probado además en emulador Android y simulador iPhone 17 |
+| **`flutter`** | 25 / 25 | 99 | 7 (6 PNG únicos) | **100 %** | Nivelado al 100 %: `M0–M24` incluyendo bloque corporativo BLoC/Cubit, PKCE/Biometría, Push/Deep Links, Flavors/`GetIt`/Fastlane, Proyecto final y *Rompe y comprueba* 25/25; probado además en emulador Android y simulador iPhone 17 |
 | **`java`** | 17 / 17 | 85 | 3 | 88 % | `M0–M16` en v4 verificados en OpenJDK 25 + Gradle + JUnit 5 + Mockito + JDBC/H2 + JPA + HTTP en vivo + SLF4J/Logback; 3 capturas reales de terminal (M0, M1, M3) |
-| **`spring-boot`** | 32 / 32 | 210 | 3 | 76 % | `M0–M31` en v4 (incluye WebSockets M16 con Tema 7 de dos copias y `enableStompBrokerRelay`/RabbitMQ STOMP + captura real en `:18081`/`:18082`, SSE, gRPC, SOAP, Ollama, bloque corporativo, PostGIS y despliegue final M31) |
+| **`spring-boot`** | 32 / 32 | 210 | 3 | 76 % | `M0–M31` en v4 (incluye WebSockets M16 con Tema 7 de dos copias y `enableStompBrokerRelay`/RabbitMQ STOMP + captura real en `:18081`/`:18082`, *Rompe y comprueba* 32/32, SSE, gRPC, SOAP, Ollama, bloque corporativo, PostGIS y despliegue final M31) |
 | **`spring-microservices`** | 22 / 22 | 134 | 2 | 74 % | `M0–M21` en v4 incluyendo resiliencia, Zero-Trust mTLS/OAuth2, observabilidad, Outbox/Sagas, ArchUnit, pruebas de caos, *Rompe y comprueba* (22/22) y 2 capturas reales en M0 (OpenJDK 25) |
 
 > **Nota honesta sobre Java / Spring Boot / Spring Microservices:** `java` (`3`), `spring-microservices` (`2`) y `spring-boot` (`3`) ya tienen capturas reales en `figures/`; en `spring-boot` M16 Tema 7 se ejecutaron en vivo las dos copias (`:18081` vs `:18082`) y `./gradlew test` con `reactor-netty`, mientras que el arranque de RabbitMQ STOMP (`compose.yaml`) queda marcado explícitamente como pendiente de Docker.
@@ -97,16 +97,16 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 
 | Curso | Módulos v4 | Animaciones | Capturas | Comentados | Rompe | Estado / qué falta |
 |---|---:|---:|---:|---:|---:|---|
-| **`angular`** | 36 / 36 | 276 | 43 | 86 % | 119 | M0–M35 verificados con Angular 22+, Cypress, Playwright, Storybook, ESLint y OpenAPI; faltan comentarios en bloques cortos restantes |
+| **`angular`** | 36 / 36 | 276 | 43 | 86 % | 121 | M0–M35 verificados con Angular 22+, Cypress, Playwright, Storybook, ESLint y OpenAPI; *Rompe y comprueba* 36/36; faltan comentarios en bloques cortos restantes |
 | **`clean-code`** | 19 / 19 | 129 | 3 | **99 %** | 19 | *Rompe y comprueba* cubierto (19/19) y 3 capturas reales (M0, M1, M10, OpenJDK 25) |
 | **`docker`** | 20 / 20 | 81 | 80 | 89 % | 82 | Completo de cero a máster con salidas ejecutadas en Docker Engine 29+ |
 | **`kubernetes`** | 21 / 21 | 84 | 80 | 81 % | 83 | Completo de cero a máster en k3s (Helm, cert-manager, Argo CD, operador con CRD en M19) |
-| **`cloud`** | 32 / 32 | 130 | 59 | **100 %** | 102 | M0–M31 en v4 con Floci (AWS, Azure, GCP y OCI); comentarios de intención al 100 % (98/98) |
+| **`cloud`** | 32 / 32 | 130 | 59 | **100 %** | 103 | M0–M31 en v4 con Floci (AWS, Azure, GCP y OCI); comentarios al 100 % (98/98) y *Rompe y comprueba* 32/32 |
 | **`ciberseguridad`** | 20 / 20 | 68 | 9 | **100 %** | 83 | M0–M19 verificados (incluye ejercicio de seguridad móvil en emulador Android); comentarios de intención al 100 % (95/95) |
 | **`ios`** | 15 / 15 | 62 | 2 | **100 %** | 62 | Los 15 módulos verificados en runners macOS de GitHub; 2 capturas reales en M0 (Apple Swift 6.4.4); comentarios al 100 % (371/371) |
-| **`linux`** | 14 / 14 | 42 | 3 | — | 13 | Reescrito completo en v4 con salidas ejecutadas; 3 capturas reales de terminal (M0, M1, M3 en macOS/bash) |
+| **`linux`** | 14 / 14 | 42 | 3 | — | 17 | Reescrito completo en v4 con salidas ejecutadas; 3 capturas reales de terminal (M0, M1, M3 en macOS/bash); *Rompe y comprueba* 14/14 |
 | **`react`** | 10 / 10 | 27 | 2 | **100 %** | 13 | Reescrito con proyecto real en Vite; 2 capturas reales (M0, M1 con Node 22 + tsx + Vite + Testing Library); comentarios al 100 % (97/97) |
-| **`mongodb`** | 11 / 11 | 32 | 1 | **100 %** | 12 | Reescrito con laboratorios ejecutados (replica set, sharding y proyecto); comentarios al 100 % (59/59); faltan capturas |
+| **`mongodb`** | 11 / 11 | 32 | 1 | **100 %** | 14 | Reescrito con laboratorios ejecutados (replica set, sharding y proyecto); comentarios al 100 % (59/59) y *Rompe y comprueba* 11/11; faltan capturas |
 | **`pruebas-carga`** | 8 / 8 | 41 | 0 | 66 % | 8 | Verificado con k6, Newman y JMeter; *Rompe y comprueba* cubierto (8/8); sigue en `0` capturas porque requiere Docker + k6 (no instalados en este Mac) |
 | **`stack-aurora`** | 11 / 12 | 33 | 2 | 60 % | 11 | M1–M11 en v4 ejecutables y con *Rompe y comprueba* (M0 es orientación); 2 capturas reales (M1 Node 22 + Express, M7 `node --test`) |
 
@@ -128,7 +128,7 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | **P0 (Hecho)** | Mantener **CI en verde (`web` E2E + `farologistica-*`)** y **CD Orange Pi / CloudFront** funcionando | Sin CI verde no hay garantía real de publicación en la Orange Pi ni protección contra regresiones |
 | **P1 (Hecho)** | **Migrar `sql/modulo-14.md` a formato v4** | Completado el 2026-12-27 (SQL 16/16 en v4 con 3 animaciones `sqlx14-*`) |
 | **P1.5 (En curso)** | **Capturas reales (`figures/*.png`)**: 20 nuevas capturas verificadas en 8 cursos (`java` 3, `clean-code` 3, `sql` 3, `linux` 3, `ios` 2, `react` 2, `stack-aurora` 2, `spring-microservices` 2) | Solo queda `pruebas-carga` en `0` (requiere Docker + k6, no instalados en este Mac), además de ampliar `mongodb` (1) y `spring-boot` (2) |
-| **P2 (Hecho)** | **Comentarios de intención (Regla 9) y *Rompe y comprueba* (Regla 5) en los 6 cursos objetivo** | Completado el 2026-12-27: `ios` (371/371), `sql` (60/60 + 16/16 *Rompe*), `react` (97/97), `mongodb` (59/59), `cloud` (98/98) y `ciberseguridad` (95/95) |
+| **P2 (Hecho)** | **Comentarios de intención (Regla 9) y *Rompe y comprueba* (Regla 5)** | Comentarios al 100 % en `ios` (371/371), `sql` (60/60), `react` (97/97), `mongodb` (59/59), `cloud` (98/98) y `ciberseguridad` (95/95); *Rompe y comprueba* al **100 %** en los 18 cursos de software (337/337 módulos con práctica; `stack-aurora` M0 es orientación) |
 | **P2.5 (Hecho)** | **Spring Boot M16 (WebSockets con varias copias y broker externo) y modularización de `lesson-viewer.ts`** | Completado el 2026-12-27: Tema 7 + animación `sb16-ws-broker` + captura real de 2 copias (`:18081`/`:18082`) + `enableStompBrokerRelay` compilado y probado (`reactor-netty`); `compose.yaml` RabbitMQ documentado (requiere Docker) |
 | **P3** | **Revisión humana de matemáticas/ingeniería y activar Google Drive (`google-client-id`)** | Dependen de validación docente y credenciales OAuth del propietario (`docs/CUENTAS.md`) |
 
