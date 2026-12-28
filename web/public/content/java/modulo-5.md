@@ -250,7 +250,7 @@ BUILD SUCCESSFUL
 #### Comprueba que funciona
 
 1. Crea `settings.gradle.kts`, `dominio/build.gradle.kts` y los diez archivos `.java` de arriba, y ejecuta `gradle :dominio:compileJava` desde `tienda-aurora/`. Debes ver: `BUILD SUCCESSFUL`.
-2. **Rompe y comprueba · 2 min:** renombra la carpeta `dominio/src/main/java` a `dominio/src/fuente` y ejecuta `gradle :dominio:compileJava --rerun-tasks`. Debes ver: `> Task :dominio:compileJava NO-SOURCE`, porque Gradle solo busca código en `src/main/java`. Devuélvele su nombre.
+2. **Rompe y comprueba · 2 min:** renombra la carpeta `dominio/src/main/java` a `dominio/src/fuente` y ejecuta `gradle :dominio:compileJava --rerun-tasks --console=plain` (sin `--console=plain` la terminal oculta las etiquetas de tarea). Debes ver: `> Task :dominio:compileJava NO-SOURCE`, porque Gradle solo busca código en `src/main/java`. Devuélvele su nombre.
 
 ---
 

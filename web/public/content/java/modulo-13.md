@@ -63,6 +63,59 @@ mods/aurora-api.jar empaquetado con descriptor module-info.class (exports com.au
 
 #### Comprueba que funciona
 
+**Los otros dos módulos.** Crea estos cuatro archivos ahora: los compilas en el tema 2.
+```java
+// aurora.app/module-info.java
+module aurora.app {
+    requires aurora.api;
+    uses com.aurora.api.ReglaPrecio;
+}
+```
+```java
+// aurora.app/com/aurora/app/MotorPreciosApp.java
+package com.aurora.app;
+
+import com.aurora.api.ReglaPrecio;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.ServiceLoader;
+
+public class MotorPreciosApp {
+    public static void main(String[] args) {
+        long base = 2000L;
+        List<ReglaPrecio> reglas = ServiceLoader.load(ReglaPrecio.class).stream()
+                .map(ServiceLoader.Provider::get)
+                .sorted(Comparator.comparing(ReglaPrecio::nombre))
+                .toList();
+
+        System.out.println("Plugins detectados vía ServiceLoader: " + reglas.size());
+        long actual = base;
+        for (ReglaPrecio regla : reglas) {
+            actual = regla.aplicar(actual);
+            System.out.println(" - Aplicada [" + regla.nombre() + "] -> " + actual + " centavos");
+        }
+        System.out.println("Precio final Tienda Aurora: " + actual + " centavos");
+    }
+}
+```
+```java
+// aurora.plugin.vip/module-info.java
+module aurora.plugin.vip {
+    requires aurora.api;
+    provides com.aurora.api.ReglaPrecio with com.aurora.plugin.vip.ReglaVip;
+}
+```
+```java
+// aurora.plugin.vip/com/aurora/plugin/vip/ReglaVip.java
+package com.aurora.plugin.vip;
+import com.aurora.api.ReglaPrecio;
+public class ReglaVip implements ReglaPrecio {
+    public String nombre() { return "VIP-15%"; }
+    public long aplicar(long montoCentavos) { return montoCentavos * 85 / 100; }
+}
+```
+
 1. Verifica que `aurora.plugin.vip` y `aurora.app` declaran `requires aurora.api;`.
 2. **Rompe y comprueba · 2 min:** comenta temporalmente `exports com.aurora.api;` dentro de `aurora.api/module-info.java`, intenta compilar `aurora.app` y observa el error exacto: `package com.aurora.api is declared in module aurora.api, which does not export it`. Restaura `exports`.
 
@@ -123,44 +176,9 @@ Por su parte, cada plugin declara **`provides com.aurora.api.ReglaPrecio with co
 j13-serviceloader
 ```
 
-**Implementación completa de `MotorPreciosApp.java` y `ReglaVip.java`:**
+Vuelve a mirar `MotorPreciosApp.java` y `ReglaVip.java` (los creaste en el tema 1): la aplicación no nombra ninguna clase del plugin.
 
-```java
-// aurora.app/module-info.java
-module aurora.app {
-    requires aurora.api;
-    uses com.aurora.api.ReglaPrecio;
-}
-```
 
-```java
-// aurora.app/com/aurora/app/MotorPreciosApp.java
-package com.aurora.app;
-
-import com.aurora.api.ReglaPrecio;
-
-import java.util.Comparator;
-import java.util.List;
-import java.util.ServiceLoader;
-
-public class MotorPreciosApp {
-    public static void main(String[] args) {
-        long base = 2000L;
-        List<ReglaPrecio> reglas = ServiceLoader.load(ReglaPrecio.class).stream()
-                .map(ServiceLoader.Provider::get)
-                .sorted(Comparator.comparing(ReglaPrecio::nombre))
-                .toList();
-
-        System.out.println("Plugins detectados vía ServiceLoader: " + reglas.size());
-        long actual = base;
-        for (ReglaPrecio regla : reglas) {
-            actual = regla.aplicar(actual);
-            System.out.println(" - Aplicada [" + regla.nombre() + "] -> " + actual + " centavos");
-        }
-        System.out.println("Precio final Tienda Aurora: " + actual + " centavos");
-    }
-}
-```
 
 ```bash
 java --module-path mods --module aurora.app/com.aurora.app.MotorPreciosApp
@@ -175,7 +193,7 @@ Precio final Tienda Aurora: 1700 centavos
 #### Comprueba que funciona
 
 1. Comprueba que `aurora.plugin.vip/module-info.java` tampoco tiene ningún `exports`.
-2. **Rompe y comprueba · 2 min:** borra temporalmente `uses com.aurora.api.ReglaPrecio;` de `aurora.app/module-info.java`, recompila y ejecuta `MotorPreciosApp`; verifica el error `ServiceConfigurationError: module aurora.app does not declare uses com.aurora.api.ReglaPrecio`. Restaura `uses`.
+2. **Rompe y comprueba · 2 min:** borra temporalmente `uses com.aurora.api.ReglaPrecio;` de `aurora.app/module-info.java`, recompila y ejecuta `MotorPreciosApp`; verifica el error `ServiceConfigurationError: com.aurora.api.ReglaPrecio: module aurora.app does not declare uses` (en la salida real, `uses` aparece entre acentos graves). Restaura `uses`.
 
 ---
 
@@ -203,11 +221,30 @@ flowchart LR
   Carp2 -->|"2000 -> -100 -> VIP-15%"| P2["1615 centavos"]
 ```
 
+**Archivos del nuevo plugin:**
+```java
+// aurora.plugin.navidad/module-info.java
+module aurora.plugin.navidad {
+    requires aurora.api;
+    provides com.aurora.api.ReglaPrecio with com.aurora.plugin.navidad.ReglaNavidad;
+}
+```
+```java
+// aurora.plugin.navidad/com/aurora/plugin/navidad/ReglaNavidad.java
+package com.aurora.plugin.navidad;
+import com.aurora.api.ReglaPrecio;
+public class ReglaNavidad implements ReglaPrecio {
+    public String nombre() { return "NAVIDAD-100"; }
+    public long aplicar(long montoCentavos) { return Math.max(0, montoCentavos - 100); }
+}
+```
+
 ```bash
 # Compilamos SOLO el nuevo plugin y lo agregamos junto a los JARs ya compilados
 javac --module-path out/aurora.api -d out/aurora.plugin.navidad \
   aurora.plugin.navidad/module-info.java aurora.plugin.navidad/com/aurora/plugin/navidad/ReglaNavidad.java
 
+mkdir -p mods_all
 cp mods/*.jar mods_all/
 jar --create --file mods_all/aurora-plugin-navidad.jar -C out/aurora.plugin.navidad .
 

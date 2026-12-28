@@ -217,7 +217,7 @@ BUILD SUCCESSFUL in 1s
 #### Comprueba que funciona
 
 1. Verifica en `dominio/build/test-results/test/TEST-com.aurora.dominio.ProcesadorPedidoTest.xml` las `3` pruebas en verde.
-2. **Rompe y comprueba · 2 min:** en `ProcesadorPedido.java`, mueve temporalmente la línea `notificador.enviarRecibo(recibo);` antes de `pasarelaPago.cobrar(...)`, ejecuta `:dominio:test` y observa cómo `verify(notificador, never())` atrapa el envío indebido tras fallo de pago antes de revertir el cambio.
+2. **Rompe y comprueba · 2 min:** en `ProcesadorPedido.java`, añade temporalmente, justo antes de `pasarelaPago.cobrar(...)`, la línea `notificador.enviarRecibo(new Recibo("PENDIENTE", correoCliente, totalFinal));` (un aviso prematuro), ejecuta `:dominio:test` y observa cómo `verify(notificador, never())` atrapa el envío indebido tras fallo de pago antes de revertir el cambio.
 
 ---
 

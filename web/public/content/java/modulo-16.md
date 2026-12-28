@@ -111,7 +111,7 @@ Prueba concurrente (5 hilos vs stock 3 CAF-001) -> aprobadas=3, rechazadas=2, st
 #### Comprueba que funciona
 
 1. Cambia temporalmente el stock inicial de `CAF-001` a `1` y comprueba que responde `aprobadas=1, rechazadas=4, stockFinal=0`.
-2. **Rompe y comprueba · 2 min:** quita temporalmente `AND stock >= ?` del `UPDATE` dejando solo `WHERE sku = ?`, ejecuta `--solo-concurrencia` y observa cómo la restricción `CHECK (stock >= 0)` de H2 atrapa los dos intentos sobrantes con `JdbcSQLIntegrityConstraintViolationException`. Restaura `AND stock >= ?`.
+2. **Rompe y comprueba · 2 min:** quita temporalmente `AND stock >= ?` del `UPDATE` dejando solo `WHERE sku = ?` y borra también la línea `ps.setInt(3, cantidad);` (ya no hay tercer `?`), ejecuta `--solo-concurrencia` y observa cómo la restricción `CHECK (stock >= 0)` de H2 atrapa los dos intentos sobrantes con `JdbcSQLIntegrityConstraintViolationException`. Restaura `AND stock >= ?`.
 
 ---
 

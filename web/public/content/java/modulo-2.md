@@ -325,7 +325,7 @@ Suma (Double): 23.4
 
 **Rompe y comprueba (2 min — aprende provocando el fallo):**
 
-1. **Predice:** si en `DemoColecciones.java` reemplazas `new LinkedHashSet<>(carrito)` por `new ArrayList<>(carrito)`, ¿seguirá eliminando `"CAF-001"` repetido?
+1. **Predice:** si en `DemoColecciones.java` reemplazas la línea `Set<String> skusUnicos = new LinkedHashSet<>(carrito);` por `List<String> skusUnicos = new ArrayList<>(carrito);`, ¿seguirá eliminando `"CAF-001"` repetido?
 2. **Comprueba:** imprimirá tres elementos (`[CAF-001, PAN-002, CAF-001]`) porque `List` permite duplicados mientras `Set` garantiza unicidad; restaura `LinkedHashSet`.
 
 **Para ir más allá:** consulta la guía oficial de [Java Collections Framework](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/doc-files/coll-index.html) y [Java Generics Wildcards](https://docs.oracle.com/javase/tutorial/java/generics/wildcards.html).

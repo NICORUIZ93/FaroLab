@@ -332,7 +332,7 @@ Content-length: 61
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** pasa `"café"` con tilde modificando `body` para enviar `texto.length()` en lugar de `body.length` (longitud en caracteres en vez de bytes UTF-8) y observa cómo `curl` corta el último carácter por desacuerdo en `Content-Length`. Restaura `body.length`.
+1. **Rompe y comprueba · 2 min:** pon `café` en el JSON de `/api/productos` y declara el largo en caracteres en vez de bytes: `ex.sendResponseHeaders(200, new String(body, StandardCharsets.UTF_8).length());`. `curl` responde `(52) Empty reply from server`, porque el servidor se niega a escribir más bytes de los que anunció. Restaura `body.length`.
 
 ---
 

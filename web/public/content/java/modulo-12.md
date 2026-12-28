@@ -199,7 +199,43 @@ Decorator con IVA: 1511
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** si sacas `CotizadorBase` a su propio archivo `CotizadorBase.java` en un paquete `com.aurora.interno` sin `public`, verifica cómo `javac` impide instanciarla desde fuera del paquete mientras `CotizadorPrecio.base()` funciona.
+1. **Rompe y comprueba · 5 min:** crea estos tres archivos en una carpeta aparte, compila con `javac -d out Cliente.java com/aurora/interno/*.java` y ejecuta `java -cp out Cliente` (imprime `1270`). Luego cambia en `Cliente` la expresión `CotizadorPrecio.base()` por `new com.aurora.interno.CotizadorBase()` y vuelve a compilar: `javac` responde `CotizadorBase is not public in com.aurora.interno; cannot be accessed from outside package`.
+
+```java
+// com/aurora/interno/CotizadorPrecio.java
+package com.aurora.interno;
+
+public interface CotizadorPrecio {
+    long calcular(long montoCentavos);
+
+    static CotizadorPrecio base() {
+        return new CotizadorBase();
+    }
+}
+```
+
+```java
+// com/aurora/interno/CotizadorBase.java
+package com.aurora.interno;
+
+final class CotizadorBase implements CotizadorPrecio {
+    @Override
+    public long calcular(long montoCentavos) {
+        return montoCentavos;
+    }
+}
+```
+
+```java
+// Cliente.java
+import com.aurora.interno.CotizadorPrecio;
+
+public class Cliente {
+    public static void main(String[] args) {
+        System.out.println(CotizadorPrecio.base().calcular(1270L));
+    }
+}
+```
 
 ---
 

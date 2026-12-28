@@ -68,7 +68,7 @@ Pool cerrado ordenadamente: true
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** comenta temporalmente el bloque `finally` en `DemoExecutorShutdown.java`, vuelve a ejecutar `java DemoExecutorShutdown` y observa que el prompt de la terminal no regresa hasta que canceles el proceso (`Ctrl+C`). Restaura `finally`.
+1. **Rompe y comprueba · 2 min:** comenta temporalmente las líneas que están dentro del bloque `finally` en `DemoExecutorShutdown.java` (deja las llaves), vuelve a ejecutar `java DemoExecutorShutdown` y observa que el prompt de la terminal no regresa hasta que canceles el proceso (`Ctrl+C`). Restaura `finally`.
 
 ---
 

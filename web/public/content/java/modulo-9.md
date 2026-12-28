@@ -195,7 +195,7 @@ INFO: HHH10001005: Database info: Database JDBC URL [jdbc:h2:mem:aurora_jpa;DB_C
 
 1. Añade `org.hibernate.orm:hibernate-core:7.4.15.Final` en `build.gradle.kts` y coloca `persistence.xml` en `src/main/resources/META-INF/`.
 2. Ejecuta `gradle runJpa` y verifica en consola que Hibernate 7 detecta `H2Dialect` y arranca `aurora-pu`.
-3. **Rompe y comprueba · 2 min:** cambia `ProductoEntity` a `public final class ProductoEntity` o elimina su constructor vacío `protected ProductoEntity()`, ejecuta `gradle runJpa` y observa cómo falla la creación del proxy o la instanciación antes de restaurarlo.
+3. **Rompe y comprueba · 2 min:** elimina el constructor vacío `protected ProductoEntity()`, ejecuta `gradle runJpa` y observa `InstantiationException: No default constructor for entity` antes de restaurarlo.
 
 ---
 
@@ -252,7 +252,7 @@ Proyección DTO -> [ResumenProductoDto[sku=CAF-001, nombre=Café de Origen, cate
 #### Comprueba que funciona
 
 1. Verifica que no hizo falta llamar a `em.merge(cafe)`.
-2. **Rompe y comprueba · 2 min:** mueve `cafe.actualizarPrecio(1550L);` fuera del bloque `try (EntityManager em = ...)` (después de `commit()` y cierre), ejecuta `gradle runJpa` y comprueba que el precio almacenado sigue en `1490`. Restáuralo dentro de la transacción.
+2. **Rompe y comprueba · 2 min:** mueve `cafe.actualizarPrecio(1550L);` a la línea siguiente de `em.getTransaction().commit();` (dentro del mismo `try`), ejecuta `gradle runJpa` y comprueba que el precio almacenado sigue en `1490`. Devuélvelo antes del `commit()`.
 
 ---
 
@@ -519,7 +519,7 @@ Proyección DTO -> [ResumenProductoDto[sku=CAF-001, nombre=Café de Origen, cate
 #### Comprueba que funciona
 
 1. Observa cómo la proyección `SELECT new ...` retorna directamente `List<ResumenProductoDto>` en `SQL=1`.
-2. **Rompe y comprueba · 2 min:** invierte el orden entre `p.sku` y `p.nombre` dentro de `SELECT new com.aurora.jpa.ResumenProductoDto(...)`, o quita un campo del constructor, y observa cómo Hibernate falla de inmediato indicando que no coincide la firma del constructor del DTO.
+2. **Rompe y comprueba · 2 min:** intercambia `p.categoria.nombre` y `p.precioCentavos` dentro de `SELECT new com.aurora.jpa.ResumenProductoDto(...)`, o quita un campo del constructor, y observa cómo Hibernate falla de inmediato indicando que no coincide la firma del constructor del DTO.
 
 ---
 

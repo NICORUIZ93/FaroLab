@@ -193,7 +193,7 @@ CAF-001 tras rollback (debe seguir en 5): Producto[sku=CAF-001, nombre=Café de 
 
 1. Revisa que `ProductoDao` no devuelve `ResultSet` ni `PreparedStatement` en ningún método público.
 2. Verifica que los nombres exactos de columna (`precio_centavos`) coinciden con la definición `CREATE TABLE`.
-3. **Rompe y comprueba · 2 min:** cambia temporalmente `"precio_centavos"` por `"precio"` dentro de `mapearLista`, ejecuta `gradle runJdbc` y observa el `JdbcSQLNonTransientException: Column "PRECIO" not found` antes de restaurarlo.
+3. **Rompe y comprueba · 2 min:** cambia temporalmente `"precio_centavos"` por `"precio"` dentro de `mapearLista`, ejecuta `gradle runJdbc` y observa el `JdbcSQLSyntaxErrorException: Column "precio" not found` antes de restaurarlo.
 
 ---
 

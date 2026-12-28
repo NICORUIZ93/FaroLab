@@ -209,7 +209,7 @@ jfr summary aurora.jfr | head -n 22
 
 #### Comprueba que funciona
 
-1. **Rompe y comprueba · 2 min:** pasa una ruta en un directorio inexistente (`/no-existe/aurora.jfr`) y observa el aviso inmediato de JFR al fallar al escribir la grabación.
+1. **Rompe y comprueba · 2 min:** pasa una ruta en un directorio inexistente (`/no-existe/aurora.jfr`) y observa que la JVM ni siquiera arranca: `Could not start recording, not able to write to file /no-existe/aurora.jfr` seguido de `Failure when starting JFR`.
 
 ---
 
@@ -295,7 +295,7 @@ Precio final Tienda Aurora: 1615 centavos
 
 #### Comprueba que funciona
 
-1. Arranca `MotorPreciosApp` usando `./runtime-minimo/bin/java` y confirma `1615 centavos`. **Rompe y comprueba · 2 min:** si un programa usa `java.net.http.HttpClient` e intentas correrlo en un `runtime-minimo` creado solo con `java.base`, observa el fallo `Module java.net.http not found`; en ese caso `jdeps` te indica incluir `java.base,java.net.http`.
+1. Arranca `MotorPreciosApp` usando `./runtime-minimo/bin/java` y confirma `1615 centavos`. **Rompe y comprueba · 2 min:** si un programa usa `java.net.http.HttpClient` e intentas correrlo en un `runtime-minimo` creado solo con `java.base`, observa el fallo `java.lang.NoClassDefFoundError: java/net/http/HttpClient`; en ese caso `jdeps` te indica incluir `java.base,java.net.http`.
 
 ---
 
