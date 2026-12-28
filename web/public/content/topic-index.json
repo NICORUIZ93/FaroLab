@@ -284,6 +284,14 @@
       {
         "title": "El error más común",
         "fragment": "tema-8-el-error-mas-comun"
+      },
+      {
+        "title": "Angular Material",
+        "fragment": "tema-9-angular-material"
+      },
+      {
+        "title": "Tailwind CSS en Angular",
+        "fragment": "tema-10-tailwind-css-en-angular"
       }
     ],
     "6": [
@@ -326,6 +334,10 @@
       {
         "title": "@let",
         "fragment": "tema-10-let"
+      },
+      {
+        "title": "Internacionalización (i18n)",
+        "fragment": "tema-11-internacionalizacion-i18n"
       }
     ],
     "7": [
@@ -526,6 +538,10 @@
       {
         "title": "El error más común: toSignal() sin initialValue",
         "fragment": "tema-9-el-error-mas-comun-tosignal-sin-initialvalue"
+      },
+      {
+        "title": "WebSocket con RxJS",
+        "fragment": "tema-10-websocket-con-rxjs"
       }
     ],
     "13": [
@@ -964,6 +980,10 @@
       {
         "title": "El error más común: bundle initial exceeded maximum budget",
         "fragment": "tema-9-el-error-mas-comun-bundle-initial-exceeded-maximum-budget"
+      },
+      {
+        "title": "PWA con Angular",
+        "fragment": "tema-10-pwa-con-angular"
       }
     ],
     "26": [

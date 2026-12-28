@@ -1126,6 +1126,72 @@ Sin aviso ni error, y la carpeta `browser` vuelve a tener los archivos.
 
 **Si no ves eso:** en el ejemplo 1 solo sale el `WARNING` → cambiaste el `maximumError` del bloque `anyComponentStyle` y no el del `initial`. En el paso 2 sigue el error → `angular.json` no se guardó; guárdalo y corre `ng build` otra vez.
 
+### Tema 10: PWA con Angular · Experto · 45 min
+
+#### Explicación
+
+Una **PWA** (aplicación web progresiva) es tu misma página, pero **instalable** y capaz de abrir **sin internet**. Lo logra con dos piezas: el **manifiesto** (`manifest.webmanifest`: nombre e iconos) y un **service worker**, un programa del navegador que se pone entre la app y la red y guarda los archivos.
+
+`ng add @angular/pwa` crea ambas. El service worker solo actúa en la compilación de producción, sobre HTTPS o en `localhost`. Ojo: guarda los archivos de tu app; los datos de tu API no, salvo que lo configures en `ngsw-config.json`.
+
+#### Ejemplos
+
+```animacion
+ng-pwa
+```
+
+**Preparación** (proyecto aparte; responde `Y` si pide confirmar)
+
+```bash
+npx -y @angular/cli@22 new pwa --defaults --skip-git --style=css --ssr=false
+cd pwa
+npx ng add @angular/pwa --skip-confirmation
+npm i -D @playwright/test@1.58.2
+npx playwright install chromium
+```
+
+El script abre la app, deja que se guarde, corta la red y recarga:
+
+`sin-red.mjs`
+
+```js
+import { chromium } from '@playwright/test';
+
+const navegador = await chromium.launch();
+const contexto = await navegador.newContext();
+const pagina = await contexto.newPage();
+await pagina.goto('http://localhost:8085/');
+await pagina.waitForTimeout(5000);   // el service worker guarda los archivos
+await pagina.reload();
+await contexto.setOffline(true);
+try {
+  await pagina.reload();
+  console.log('sin red, título:', await pagina.title());
+} catch {
+  console.log('sin red: no abre');
+}
+await navegador.close();
+```
+
+```bash
+npx ng build
+npx -y http-server@14.1.1 -p 8085 -c-1 -s dist/pwa/browser &
+sleep 4
+node sin-red.mjs
+kill %1
+```
+
+```salida
+sin red, título: Pwa
+```
+
+#### Comprueba que funciona
+
+1. La última línea muestra el título aun sin red.
+2. **Rompe y comprueba · 3 min:** en `src/app/app.config.ts` cambia `enabled: !isDevMode()` por `enabled: false`, compila y repite: imprime `sin red: no abre`.
+
+**Si no ves eso:** si conservas un service worker viejo, borra los datos del sitio en DevTools → Application.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -951,6 +951,109 @@ Al abrir la página:
 
 **Si no ves eso:** `ng build` dice que no encuentra un `angular.json` → estás en otra carpeta: entra con `cd` a la del proyecto. Con `npm start` el error sale en la terminal y en el navegador; si solo miras el navegador y ves la página vieja, recárgala.
 
+### Tema 10: WebSocket con RxJS · Experto · 45 min
+
+#### Explicación
+
+Un **WebSocket** es una conexión que queda abierta para que el servidor **envíe datos cuando quiera**. RxJS trae `webSocket()`, que la convierte en un **Observable**; con `toSignal` la plantilla la lee como un signal.
+
+La conexión se abre al suscribirse y se cierra al destruir el componente: `toSignal` se desuscribe solo. `retry` reintenta cuando la red se cae.
+
+#### Ejemplos
+
+```animacion
+ng-websocket
+```
+
+**Preparación** (proyecto aparte; responde `Y` si pide confirmar)
+
+```bash
+npx -y @angular/cli@22 new ws --defaults --skip-git --style=css --ssr=false
+cd ws
+npm i -D ws@8.23.4 @types/ws@8
+```
+
+`src/app/app.ts`
+
+```ts
+import { Component } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { webSocket } from 'rxjs/webSocket';
+import { map, retry } from 'rxjs';
+
+@Component({
+  selector: 'app-root',
+  template: `<p>Precio: {{ precio() ?? 'esperando' }}</p>`,
+})
+export class App {
+  protected readonly precio = toSignal(
+    webSocket<{ precio: number }>('ws://localhost:3002').pipe(
+      map((m) => m.precio),
+      retry({ delay: 2000 }),   // si se cae, reintenta
+    ),
+  );
+}
+```
+
+`src/app/app.spec.ts`
+
+```ts
+import { TestBed } from '@angular/core/testing';
+import { WebSocket, WebSocketServer } from 'ws';
+import { App } from './app';
+
+it('recibe el precio del servidor', async () => {
+  // jsdom trae un WebSocket que choca con Node: se usa el cliente de ws
+  vi.stubGlobal('WebSocket', WebSocket);
+  const servidor = new WebSocketServer({ port: 3002 });
+  servidor.on('connection', (c) => c.send(JSON.stringify({ precio: 1200 })));
+
+  const vista = TestBed.createComponent(App);
+  const texto = () => (vista.nativeElement as HTMLElement).textContent!;
+  await expect.poll(texto, { timeout: 3000 }).toContain('Precio: 1200');
+
+  vista.destroy();   // cierra la conexión
+  servidor.close();
+});
+```
+
+```bash
+npx ng test --watch=false
+```
+
+```salida
+Test Files  1 passed (1)
+     Tests  1 passed (1)
+```
+
+Para verlo en el navegador, levanta un servidor que sube el precio cada segundo y en otra terminal ejecuta `npx ng serve`:
+
+`servidor.mjs`
+
+```js
+import { WebSocketServer } from 'ws';
+
+const servidor = new WebSocketServer({ port: 3002 });
+let precio = 1200;
+servidor.on('connection', (cliente) => {
+  cliente.send(JSON.stringify({ precio }));
+  const reloj = setInterval(() => cliente.send(JSON.stringify({ precio: (precio += 50) })), 1000);
+  cliente.on('close', () => clearInterval(reloj));
+});
+console.log('escuchando en 3002');
+```
+
+```bash
+node servidor.mjs
+```
+
+#### Comprueba que funciona
+
+1. La prueba pasa; en el navegador el precio cambia solo.
+2. **Rompe y comprueba · 3 min:** cambia `map((m) => m.precio)` por `map((m) => m)`: la prueba falla mostrando `[object Object]`.
+
+**Si no ves eso:** si aparece `EADDRINUSE`, deja libre el puerto 3002 (cierra `servidor.mjs` antes de probar).
+
 ## Autoevaluación del capítulo
 
 ```practica

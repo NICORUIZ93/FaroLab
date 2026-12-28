@@ -904,6 +904,144 @@ Dentro de un `display: flex` (o `grid`), cada hijo pasa a ser una caja: la tarje
 
 **Si no ves eso:** la consola responde `null` o un error al leer → la etiqueta no está en la página o se llama distinto; revisa `<app-tarjeta-producto />` en `app.html`. Nada cambia en el paso 2 → `tarjeta-producto.css` no se guardó.
 
+### Tema 9: Angular Material · Integración · 35 min
+
+#### Explicación
+
+**Angular Material** es la librería oficial de componentes ya hechos (botones, tablas, diálogos, menús) que siguen **Material Design**. Traen resuelto lo difícil: teclado, lectores de pantalla y temas.
+
+Cada componente se importa por separado (`MatButtonModule`), así solo viaja lo que usas. Los colores y la tipografía se cambian en `src/material-theme.scss`, no sobrescribiendo sus clases internas.
+
+#### Ejemplos
+
+```animacion
+ng-material
+```
+
+**Preparación** (proyecto aparte; responde `Y` si pide confirmar)
+
+```bash
+npx -y @angular/cli@22 new mat --defaults --skip-git --style=css --ssr=false
+cd mat
+npx ng add @angular/material --skip-confirmation --defaults
+```
+
+`src/app/app.ts`
+
+```ts
+import { Component, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatToolbarModule } from '@angular/material/toolbar';
+
+@Component({
+  selector: 'app-root',
+  imports: [MatButtonModule, MatToolbarModule],
+  template: `
+    <mat-toolbar>Tienda</mat-toolbar>
+    <button matButton="filled" (click)="sumar()">Agregar</button>
+    <p>Carrito: {{ unidades() }}</p>
+  `,
+})
+export class App {
+  protected readonly unidades = signal(0);
+  sumar() {
+    this.unidades.update((n) => n + 1);
+  }
+}
+```
+
+`src/app/app.spec.ts`
+
+```ts
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+it('suma al pulsar el botón de Material', async () => {
+  const vista = TestBed.createComponent(App);
+  await vista.whenStable();
+  const html: HTMLElement = vista.nativeElement;
+  html.querySelector('button')!.click();
+  await vista.whenStable();
+  console.log(html.querySelector('button')!.className.includes('mat-mdc-button-base'));
+  expect(html.querySelector('p')!.textContent).toContain('Carrito: 1');
+});
+```
+
+```bash
+npx ng test --watch=false
+```
+
+```salida
+true
+Test Files  1 passed (1)
+     Tests  1 passed (1)
+```
+
+#### Comprueba que funciona
+
+1. La prueba pulsa el botón de Material y lee «Carrito: 1».
+2. **Rompe y comprueba · 3 min:** cambia `n + 1` por `n + 2`: la prueba falla y muestra `Carrito: 2`.
+
+**Si no ves eso:** si sale `'mat-toolbar' is not a known element`, falta el módulo en `imports`.
+
+### Tema 10: Tailwind CSS en Angular · Integración · 35 min
+
+#### Explicación
+
+**Tailwind** da estilo con **clases de utilidad** escritas en la plantilla: `p-4` es relleno, `text-xl` tamaño de letra, `rounded-xl` esquinas. No inventas nombres de clases ni saltas entre archivos.
+
+Los prefijos aplican estilos según la situación: `md:` desde pantallas medianas y `hover:` al pasar el puntero. Al compilar solo se genera el CSS de las clases que aparecen en tu código, por eso no debes armar nombres a trozos (`'bg-' + color`).
+
+#### Ejemplos
+
+```animacion
+ng-tailwind
+```
+
+**Preparación** (otro proyecto nuevo, para no mezclar Tailwind con Material)
+
+```bash
+npx -y @angular/cli@22 new tw --defaults --skip-git --style=css --ssr=false
+cd tw
+npx ng add tailwindcss --skip-confirmation
+rm src/app/app.spec.ts
+```
+
+`src/app/app.ts`
+
+```ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <article class="mx-auto max-w-sm rounded-xl border p-4 md:p-8">
+      <h2 class="text-xl font-bold">Caja</h2>
+      <button class="mt-3 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Agregar</button>
+    </article>
+  `,
+})
+export class App {}
+```
+
+```bash
+npx ng build
+grep -oE 'md\\:p-8|bg-blue-600|max-w-sm' dist/tw/browser/*.css | sort -u
+```
+
+```salida
+bg-blue-600
+max-w-sm
+md\:p-8
+```
+
+#### Comprueba que funciona
+
+1. El `grep` encuentra en el CSS final las clases que usaste.
+2. **Rompe y comprueba · 3 min:** borra `md:p-8` de la plantilla y repite: esa regla desaparece del CSS.
+
+**Si no ves eso:** revisa que `src/styles.css` tenga `@import 'tailwindcss';` y que exista `.postcssrc.json`.
+
 ## Autoevaluación del capítulo
 
 ```practica

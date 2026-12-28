@@ -409,7 +409,7 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 8,
+   "topicCount": 10,
    "topics": [
     {
      "title": "Modelo de caja (box model)",
@@ -498,6 +498,28 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Angular Material",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 9,
+      "fragment": "tema-9-angular-material"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Tailwind CSS en Angular",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 10,
+      "fragment": "tema-10-tailwind-css-en-angular"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -505,7 +527,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 10,
+   "topicCount": 11,
    "topics": [
     {
      "title": "Interpolación",
@@ -613,6 +635,17 @@
       "module": "6",
       "order": 10,
       "fragment": "tema-10-let"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Internacionalización (i18n)",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 11,
+      "fragment": "tema-11-internacionalizacion-i18n"
      },
      "sources": [],
      "courseSources": []
@@ -1081,7 +1114,7 @@
    "id": "12",
    "kind": "current",
    "title": null,
-   "topicCount": 9,
+   "topicCount": 10,
    "topics": [
     {
      "title": "Observable y subscribe()",
@@ -1178,6 +1211,17 @@
       "module": "12",
       "order": 9,
       "fragment": "tema-9-el-error-mas-comun-tosignal-sin-initialvalue"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "WebSocket con RxJS",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 10,
+      "fragment": "tema-10-websocket-con-rxjs"
      },
      "sources": [],
      "courseSources": []
@@ -2318,7 +2362,7 @@
    "id": "25",
    "kind": "current",
    "title": null,
-   "topicCount": 9,
+   "topicCount": 10,
    "topics": [
     {
      "title": "ng build y la carpeta dist/<app>/browser",
@@ -2415,6 +2459,17 @@
       "module": "25",
       "order": 9,
       "fragment": "tema-9-el-error-mas-comun-bundle-initial-exceeded-maximum-budget"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "PWA con Angular",
+     "status": "actual",
+     "current": {
+      "module": "25",
+      "order": 10,
+      "fragment": "tema-10-pwa-con-angular"
      },
      "sources": [],
      "courseSources": []

@@ -1031,6 +1031,88 @@ Así se ve después de tocar «Agregar» tres veces: 5 panes dan 12500. Como `ca
 
 **Si no ves eso:** la terminal marca un error en la línea de `@let` → falta el punto y coma final: `@let total = precio * cantidad();`. La terminal marca un error de tipos en la cuenta → escribiste `cantidad` sin paréntesis en el `@let`; un signal se lee con `cantidad()`.
 
+### Tema 11: Internacionalización (i18n) · Experto · 45 min
+
+#### Explicación
+
+**Internacionalizar** es preparar la app para varios idiomas. En Angular se marca cada texto con el atributo `i18n`; `ng extract-i18n` los reúne en un archivo **XLIFF**, se traduce y `ng build --localize` genera **una copia de la app por idioma**.
+
+El `@@titulo` da un identificador estable: si luego corriges el texto, la traducción no se pierde. Como hay una compilación por idioma, cambiar de idioma es cambiar de dirección (`/en/`, `/es/`).
+
+#### Ejemplos
+
+```animacion
+ng-i18n
+```
+
+**Preparación** (proyecto aparte; responde `Y` si pide confirmar)
+
+```bash
+npx -y @angular/cli@22 new i18n --defaults --skip-git --style=css --ssr=false
+cd i18n
+npx ng add @angular/localize@22 --skip-confirmation
+rm src/app/app.spec.ts
+```
+
+`src/app/app.ts`
+
+```ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <h1 i18n="@@titulo">Catálogo de la tienda</h1>
+    <button i18n="@@agregar">Agregar al carrito</button>
+  `,
+})
+export class App {}
+```
+
+```bash
+npx ng extract-i18n --output-path src/locale
+```
+
+El script declara los idiomas en `angular.json` y agrega las traducciones:
+
+`idioma.mjs`
+
+```js
+// Declara el idioma original y la traducción, y crea messages.en.xlf
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const config = JSON.parse(readFileSync('angular.json', 'utf8'));
+const [proyecto] = Object.values(config.projects);
+proyecto.i18n = { sourceLocale: 'es', locales: { en: 'src/locale/messages.en.xlf' } };
+writeFileSync('angular.json', JSON.stringify(config, null, 2));
+
+const ingles = { titulo: 'Store catalog', agregar: 'Add to cart' };
+let xlf = readFileSync('src/locale/messages.xlf', 'utf8');
+for (const [id, texto] of Object.entries(ingles)) {
+  const bloque = new RegExp(`(<trans-unit id="${id}"[\\s\\S]*?</source>)`);
+  xlf = xlf.replace(bloque, `$1\n        <target>${texto}</target>`);
+}
+writeFileSync('src/locale/messages.en.xlf', xlf);
+```
+
+```bash
+node idioma.mjs
+npx ng build --localize
+grep -oh 'Store catalog\|Add to cart' dist/i18n/browser/en/*.js | sort -u
+```
+
+```salida
+Add to cart
+Store catalog
+```
+
+#### Comprueba que funciona
+
+1. En `dist/i18n/browser/` hay una carpeta `es` y otra `en`, y la inglesa contiene los textos traducidos.
+2. **Rompe y comprueba · 3 min:** quita `titulo: 'Store catalog', ` del script y repite: compila sin fallar, pero el `grep` solo encuentra `Add to cart` y el título queda en español. Revisa las traducciones antes de publicar.
+
+**Si no ves eso:** el identificador de `idioma.mjs` debe ser igual al `@@` de la plantilla.
+
 ## Autoevaluación del capítulo
 
 ```practica
