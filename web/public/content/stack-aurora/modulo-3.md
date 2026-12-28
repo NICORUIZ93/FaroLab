@@ -356,6 +356,66 @@ tipos: sin errores
 
 **Rompe y comprueba · 2 min:** quita temporalmente la línea `.env` de `.gitignore` y ejecuta `git status` o `grep -c` (sin hacer `git add` ni `git commit`). Comprobarás que Git intentaría rastrear tus secretos; vuelve a restaurar `.env` en `.gitignore` enseguida.
 
+### Tema 4: Límite de peticiones (Rate Limiting) con ventana fija y 429 · Aplicación · 40 min
+
+#### Explicación
+
+Sin un límite de peticiones, un bucle accidental de un cliente o un ataque de fuerza bruta puede saturar tu API en segundos. El **rate limiting** cuenta cuántas peticiones hace cada IP o usuario dentro de una ventana de tiempo y rechaza el exceso con **HTTP 429 Too Many Requests** y la cabecera `Retry-After`.
+
+En una instancia local basta un `Map` en memoria; con varias réplicas detrás de un balanceador, el contador se comparte en Redis (`INCR` + `EXPIRE`).
+
+#### Ejemplos
+
+```animacion
+sa3-rate-limit
+```
+
+`rate-limit-lab.mjs`
+
+```javascript
+import http from 'node:http';
+
+const LIMITE = 3;
+const conteo = new Map();
+
+const srv = http.createServer((req, res) => {
+  const ip = req.socket.remoteAddress || 'local';
+  const actual = (conteo.get(ip) || 0) + 1;
+  conteo.set(ip, actual);
+  if (actual > LIMITE) {
+    res.writeHead(429, { 'Retry-After': '60', 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ error: 'demasiadas peticiones' }));
+  }
+  res.writeHead(200, { 'X-RateLimit-Remaining': String(LIMITE - actual) });
+  res.end('ok');
+});
+
+await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+const url = `http://127.0.0.1:${srv.address().port}/pedidos`;
+const codigos = [];
+for (let i = 0; i < 5; i++) {
+  const r = await fetch(url);
+  codigos.push(r.status);
+}
+console.log('Respuestas:', codigos.join(', '));
+srv.close();
+```
+
+```bash
+node rate-limit-lab.mjs
+```
+
+```salida
+Respuestas: 200, 200, 200, 429, 429
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node rate-limit-lab.mjs` y verifica `200, 200, 200, 429, 429`.
+2. **Rompe y comprueba · 2 min:** sube `LIMITE` a `5` y vuelve a ejecutar. Las cinco peticiones responderán `200` sin disparar `429`.
+
+**Si no ves eso:** comprueba que el servidor escucha en `127.0.0.1` y que no cerraste `srv.close()` antes de terminar el bucle `for`.
+
 ## Autoevaluación del capítulo
 
 ```practica

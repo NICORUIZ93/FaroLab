@@ -351,6 +351,77 @@ Los cuatro errores tienen la forma `{"error": ...}` y el texto "la base de datos
 
 **Rompe y comprueba · 2 min:** comenta temporalmente el middleware central de errores en `aurora/src/app.ts` y dispara la ruta que falla. Verás el stack trace completo filtrándose en la respuesta HTTP en lugar de `{"error": ...}`; restáuralo para volver a ocultarlo.
 
+### Tema 4: Documentar y validar contratos HTTP con OpenAPI · Fundamentos · 40 min
+
+#### Explicación
+
+Cuando el equipo de React o Flutter consume tu API leyendo solo correos o mensajes de chat, cualquier cambio de campo rompe la app. **OpenAPI 3.1** describe rutas, parámetros, cuerpos JSON y códigos de respuesta en un único documento legible por máquinas (`/openapi.json`).
+
+A partir de ese contrato puedes generar documentación interactiva (Swagger UI), clientes tipados y validaciones automáticas antes de desplegar.
+
+#### Ejemplos
+
+```animacion
+sa1-openapi
+```
+
+`openapi-lab.mjs`
+
+```javascript
+import http from 'node:http';
+
+const spec = {
+  openapi: '3.1.0',
+  info: { title: 'Aurora Pedidos API', version: '1.0.0' },
+  paths: {
+    '/pedidos': {
+      post: {
+        summary: 'Crear pedido',
+        requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['cliente', 'total'] } } } },
+        responses: { '201': { description: 'Creado' }, '400': { description: 'Contrato invalido' } },
+      },
+    },
+  },
+};
+
+function validarContraSpec(cuerpo) {
+  const req = spec.paths['/pedidos'].post.requestBody.content['application/json'].schema.required;
+  return req.filter((k) => !(k in cuerpo));
+}
+
+const srv = http.createServer((req, res) => {
+  if (req.url === '/openapi.json') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify(spec));
+  }
+  res.writeHead(404).end();
+});
+await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+const port = srv.address().port;
+const doc = await (await fetch(`http://127.0.0.1:${port}/openapi.json`)).json();
+console.log('Spec:', doc.openapi, doc.info.title);
+console.log('Valido faltan:', validarContraSpec({ cliente: 'Ana', total: 45 }));
+console.log('Invalido faltan:', validarContraSpec({ cliente: 'Ana' }));
+srv.close();
+```
+
+```bash
+node openapi-lab.mjs
+```
+
+```salida
+Spec: 3.1.0 Aurora Pedidos API
+Valido faltan: []
+Invalido faltan: [ 'total' ]
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node openapi-lab.mjs` y confirma que sirve `/openapi.json` y detecta `total` como campo faltante.
+2. **Rompe y comprueba · 2 min:** añade `'moneda'` al arreglo `required` del esquema y repite `node openapi-lab.mjs`. Incluso `{ cliente: 'Ana', total: 45 }` pasará a reportar `[ 'moneda' ]`.
+
+**Si no ves eso:** usa Node.js 22 (que incluye `fetch` global) y guarda el archivo con extensión `.mjs` para habilitar `import`.
+
 ## Autoevaluación del capítulo
 
 ```practica

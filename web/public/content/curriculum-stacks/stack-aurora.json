@@ -25,7 +25,7 @@
    "id": "1",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Tu primer servicio en Node.js + TypeScript",
@@ -59,6 +59,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Documentar y validar contratos HTTP con OpenAPI",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 4,
+      "fragment": "tema-4-documentar-y-validar-contratos-http-con-openapi"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -66,7 +77,7 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Modelar documentos con Mongoose",
@@ -100,6 +111,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Caché rápida con Redis y caducidad (TTL)",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 4,
+      "fragment": "tema-4-cache-rapida-con-redis-y-caducidad-ttl"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -107,7 +129,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Autenticación con JWT",
@@ -138,6 +160,17 @@
       "module": "3",
       "order": 3,
       "fragment": "tema-3-endurecimiento-con-helmet-y-secretos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Límite de peticiones (Rate Limiting) con ventana fija y 429",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 4,
+      "fragment": "tema-4-limite-de-peticiones-rate-limiting-con-ventana-fija-y-429"
      },
      "sources": [],
      "courseSources": []
@@ -312,7 +345,7 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Contenedores con Docker",
@@ -343,6 +376,17 @@
       "module": "8",
       "order": 3,
       "fragment": "tema-3-despliegue-a-escala-con-kubernetes"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Integración y entrega continua (CI/CD) con GitHub Actions",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 4,
+      "fragment": "tema-4-integracion-y-entrega-continua-ci-cd-con-github-actions"
      },
      "sources": [],
      "courseSources": []

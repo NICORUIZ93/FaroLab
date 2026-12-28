@@ -9527,6 +9527,10 @@
       {
         "title": "Manejo centralizado de errores",
         "fragment": "tema-3-manejo-centralizado-de-errores"
+      },
+      {
+        "title": "Documentar y validar contratos HTTP con OpenAPI",
+        "fragment": "tema-4-documentar-y-validar-contratos-http-con-openapi"
       }
     ],
     "2": [
@@ -9541,6 +9545,10 @@
       {
         "title": "Soft-delete y trazabilidad",
         "fragment": "tema-3-soft-delete-y-trazabilidad"
+      },
+      {
+        "title": "Caché rápida con Redis y caducidad (TTL)",
+        "fragment": "tema-4-cache-rapida-con-redis-y-caducidad-ttl"
       }
     ],
     "3": [
@@ -9555,6 +9563,10 @@
       {
         "title": "Endurecimiento con Helmet y secretos",
         "fragment": "tema-3-endurecimiento-con-helmet-y-secretos"
+      },
+      {
+        "title": "Límite de peticiones (Rate Limiting) con ventana fija y 429",
+        "fragment": "tema-4-limite-de-peticiones-rate-limiting-con-ventana-fija-y-429"
       }
     ],
     "4": [
@@ -9625,6 +9637,10 @@
       {
         "title": "Despliegue a escala con Kubernetes",
         "fragment": "tema-3-despliegue-a-escala-con-kubernetes"
+      },
+      {
+        "title": "Integración y entrega continua (CI/CD) con GitHub Actions",
+        "fragment": "tema-4-integracion-y-entrega-continua-ci-cd-con-github-actions"
       }
     ],
     "9": [

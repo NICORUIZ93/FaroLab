@@ -123,6 +123,7 @@ import { CIBER11_CERTIFICACIONES, CIBER12_AD, CIBER14_STRIDE, CIBER15_CSRF_SSRF,
 import { FLT18_TIENDAS, FLT6_GRAPHQL, FLT9_CUSTOMPAINTER } from './codigo-vivo/flutter-temas-v1';
 import { IOS10_INSTRUMENTS, IOS10_LOCALIZACION, IOS11_CI, IOS11_STOREKIT, IOS12_PUSH, IOS12_SIGN_IN_APPLE, IOS13_CAMARA, IOS13_MAPAS, IOS13_WIDGETS, IOS14_COREML } from './codigo-vivo/ios-temas-v1';
 import { CC10_DDD, CC11_CQRS, CC3_CODE_REVIEW, CC3_SONARQUBE, CC7_CODIGO_HEREDADO } from './codigo-vivo/clean-code-temas-v1';
+import { SA1_OPENAPI, SA2_REDIS, SA3_RATE_LIMIT, SA8_CICD } from './codigo-vivo/stack-aurora-temas-v1';
 import { J03_COLLECTORS, J03_COMPOSICION, J03_LAMBDAS, J03_OPTIONAL, J03_STREAMS } from './codigo-vivo/java-03';
 import { J04_BIGDECIMAL, J04_FILES_LINES, J04_JAVA_TIME, J04_JSON_SEGURO, J04_NIO2, J04_REGEX } from './codigo-vivo/java-04';
 import { J05_GRADLE_ESTRUCTURA, J05_GRADLE_MULTIMODULO, J05_GRADLE_RUN, J05_GRADLE_VS_MAVEN, J05_GRADLE_WRAPPER } from './codigo-vivo/java-05';
@@ -2038,4 +2039,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'cc7-codigo-heredado': { title: ANIMATION_TITLES['cc7-codigo-heredado'], component: CodigoVivoComponent, inputs: { config: CC7_CODIGO_HEREDADO } },
   'cc10-ddd': { title: ANIMATION_TITLES['cc10-ddd'], component: CodigoVivoComponent, inputs: { config: CC10_DDD } },
   'cc11-cqrs': { title: ANIMATION_TITLES['cc11-cqrs'], component: CodigoVivoComponent, inputs: { config: CC11_CQRS } },
+  'sa1-openapi': { title: ANIMATION_TITLES['sa1-openapi'], component: CodigoVivoComponent, inputs: { config: SA1_OPENAPI } },
+  'sa2-redis': { title: ANIMATION_TITLES['sa2-redis'], component: CodigoVivoComponent, inputs: { config: SA2_REDIS } },
+  'sa3-rate-limit': { title: ANIMATION_TITLES['sa3-rate-limit'], component: CodigoVivoComponent, inputs: { config: SA3_RATE_LIMIT } },
+  'sa8-cicd': { title: ANIMATION_TITLES['sa8-cicd'], component: CodigoVivoComponent, inputs: { config: SA8_CICD } },
 };

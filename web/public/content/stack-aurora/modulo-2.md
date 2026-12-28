@@ -324,6 +324,48 @@ Se ve 1 factura pero existen 2. Quita `esquema.plugin(softDelete)` y repite: las
 
 **Rompe y comprueba · 2 min:** comenta `esquema.plugin(softDelete)` en `aurora/src/probar.ts` y ejecuta `npx tsx src/probar.ts`. Sale `visibles: 2` y `findById` devuelve la factura borrada: sin el plugin, el esquema ni siquiera tiene `borradoEn`, así que la marca no se guarda (`la borró undefined`). Descomenta la línea.
 
+### Tema 4: Caché rápida con Redis y caducidad (TTL) · Aplicación · 40 min
+
+#### Explicación
+
+Consultar MongoDB mil veces por segundo para el mismo catálogo destacado desperdicia disco y latencia. **Redis** guarda pares clave-valor en memoria RAM con respuestas de menos de un milisegundo siguiendo el patrón *cache-aside*: el backend busca primero en Redis y solo consulta la base de datos si no está.
+
+Toda entrada de caché debe llevar un **TTL** (*Time To Live*, con `EX segundos`): así los datos viejos caducan solos y la memoria no crece sin límite.
+
+#### Ejemplos
+
+```animacion
+sa2-redis
+```
+
+Ejecuta el laboratorio con un contenedor efímero de Redis 7.4 (con Docker o Podman) para ver el guardado, la lectura, el TTL restante y la expiración real.
+
+```bash
+docker run --rm redis:7.4-alpine sh -c '
+redis-server --daemonize yes --save "" --appendonly no
+sleep 0.5
+redis-cli SET catalogo:top "{\"sku\":\"CAF-01\",\"precio\":60}" EX 2
+redis-cli GET catalogo:top
+redis-cli TTL catalogo:top
+sleep 2.2
+redis-cli GET catalogo:top | sed "s/^$/(nil)/"
+'
+```
+
+```salida
+OK
+{"sku":"CAF-01","precio":60}
+2
+(nil)
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el comando y verifica `OK`, el JSON guardado, `TTL` igual a `2` y `(nil)` tras esperar 2,2 segundos.
+2. **Rompe y comprueba · 2 min:** quita `EX 2` del comando `SET` y repite. `redis-cli TTL catalogo:top` devolverá `-1` (sin caducidad) y la clave seguirá viva tras `sleep 2.2`.
+
+**Si no ves eso:** si usas Podman en lugar de Docker, cambia `docker run` por `podman run`.
+
 ## Autoevaluación del capítulo
 
 ```practica

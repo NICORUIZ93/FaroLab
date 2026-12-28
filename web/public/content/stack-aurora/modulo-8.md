@@ -310,6 +310,59 @@ Antes y después hay 3 réplicas, y un pod cambió de nombre. Si `rollout status
 
 **Rompe y comprueba · 2 min:** pon un nombre de imagen inexistente en `aurora/k8s.yaml`, aplica el cambio y revisa `kubectl describe pod`. Verás el fallo al descargar la imagen sin perder las réplicas anteriores si el rollout está protegido; luego restaura la imagen válida.
 
+### Tema 4: Integración y entrega continua (CI/CD) con GitHub Actions · Integración · 40 min
+
+#### Explicación
+
+Publicar compilando a mano desde un portátil termina subiendo código sin pruebas o dependencias distintas a las de producción. Un flujo de **CI/CD** en `.github/workflows/ci.yml` ejecuta automáticamente `npm ci` (versiones exactas del lockfile), `npm test` y `npm run build` en cada Pull Request antes de construir la imagen Docker y desplegar.
+
+La ejecución del runner ocurre en GitHub al hacer `push`, pero puedes verificar en local la estructura obligatoria del archivo YAML antes de subirlo.
+
+#### Ejemplos
+
+```animacion
+sa8-cicd
+```
+
+`validar-ci.mjs`
+
+```javascript
+const workflow = `name: CI Aurora
+on: [push, pull_request]
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test
+      - run: npm run build`;
+
+function auditarPipeline(yaml) {
+  const obligatorios = ['npm ci', 'npm test', 'npm run build'];
+  return obligatorios.filter((paso) => !yaml.includes(paso));
+}
+
+console.log('Pipeline completo, faltan:', auditarPipeline(workflow));
+console.log('Pipeline sin test, faltan:', auditarPipeline(workflow.replace('npm test', 'echo ok')));
+```
+
+```bash
+node validar-ci.mjs
+```
+
+```salida
+Pipeline completo, faltan: []
+Pipeline sin test, faltan: [ 'npm test' ]
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node validar-ci.mjs` y comprueba que detecta la ausencia de `npm test`.
+2. **Rompe y comprueba · 2 min:** cambia `npm ci` por `npm install` en `workflow` y repite la ejecución. Debe señalar `[ 'npm ci' ]`, porque en CI se usa `npm ci` para respetar el `package-lock.json` sin alterarlo.
+
+**Si no ves eso:** guarda el archivo como `.mjs` o ejecuta con Node.js 22+.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -1678,4 +1678,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'cc7-codigo-heredado': 'Código heredado: introducir una costura (Reloj) para probar sin reescribir',
   'cc10-ddd': 'DDD: la raíz del agregado protege sus invariantes',
   'cc11-cqrs': 'CQRS: comandos validan y escriben; consultas leen la proyección en O(1)',
+  'sa1-openapi': 'OpenAPI 3.1: publicar el contrato y detectar campos obligatorios faltantes',
+  'sa2-redis': 'Redis: guardar en caché con TTL y ver cómo caduca sola',
+  'sa3-rate-limit': 'Rate Limit: 3 peticiones permitidas y 429 Too Many Requests a partir de la cuarta',
+  'sa8-cicd': 'CI/CD: verificar que el flujo corre npm ci, npm test y npm run build',
 };
