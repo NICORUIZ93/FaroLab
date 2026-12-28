@@ -224,6 +224,117 @@ apagado
 
 **Si no ves eso:** comprueba que copiaste `$slice: -3` con el signo menos.
 
+### Tema 4: Series de tiempo · Experto · 35 min
+
+#### Explicación
+
+Lecturas de sensores, precios o métricas llegan sin parar y casi nunca se modifican. Una colección **time series** las agrupa por dentro por fuente (`metaField`) y tiempo (`timeField`): ocupa menos y consulta más rápido.
+
+`expireAfterSeconds` borra lo viejo solo, y `$dateTrunc` agrupa por hora o por día.
+
+#### Ejemplos
+
+```animacion
+mgx-series
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/mongodb/extra/series && cd ~/labs/mongodb/extra/series
+docker run -d --rm --name ex-mg mongo:8
+sleep 6
+```
+
+`series.js`
+
+```js
+db.createCollection('lecturas', {
+  timeseries: { timeField: 'momento', metaField: 'sensor', granularity: 'minutes' },
+  expireAfterSeconds: 60 * 60 * 24 * 365,     // borra solo lo de más de un año
+});
+const base = new Date('2026-12-01T10:00:00Z');
+db.lecturas.insertMany([0, 10, 20, 70, 80].map((m, i) =>
+  ({ momento: new Date(base.getTime() + m * 60000), sensor: 'bodega', grados: 18 + i })));
+db.lecturas.aggregate([
+  { $group: { _id: { $dateTrunc: { date: '$momento', unit: 'hour' } }, media: { $avg: '$grados' } } },
+  { $sort: { _id: 1 } },
+]).forEach(r => print(r._id.toISOString().slice(11, 16), r.media));
+```
+
+```bash
+docker cp series.js ex-mg:/tmp/
+docker exec ex-mg mongosh --quiet "mongodb://localhost/series?directConnection=true" --file /tmp/series.js
+```
+
+```salida
+10:00 19
+11:00 21.5
+```
+
+```bash
+docker stop ex-mg
+```
+
+#### Comprueba que funciona
+
+1. Cinco lecturas resumidas en dos horas.
+2. **Rompe y comprueba · 3 min:** cambia `unit: 'hour'` por `'day'` y `slice(11, 16)` por `slice(0, 10)`: queda una sola línea con la media del día, `2026-12-01 20`.
+
+**Si no ves eso:** una colección normal no se puede convertir: hay que crearla como serie de tiempo.
+
+### Tema 5: GridFS: archivos grandes · Experto · 35 min
+
+#### Explicación
+
+Un documento de MongoDB no puede pasar de **16 MB**. **GridFS** parte un archivo en **trozos** de 255 KB (colección `fs.chunks`) y guarda sus datos en `fs.files`; al pedirlo lo vuelve a unir.
+
+Úsalo si quieres archivos grandes replicados y respaldados junto a los datos. Para muchas imágenes o videos públicos suele convenir un almacén de objetos (como S3) y guardar en MongoDB solo la dirección.
+
+#### Ejemplos
+
+```animacion
+mgx-gridfs
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/mongodb/extra/gridfs && cd ~/labs/mongodb/extra/gridfs
+docker run -d --rm --name ex-mg mongo:8
+sleep 6
+```
+
+`grid.sh`
+
+```bash
+cd /tmp
+head -c 30000000 /dev/urandom > video.bin
+mongofiles --quiet -d archivos put video.bin
+mongofiles --quiet -d archivos list
+mongosh --quiet archivos --eval 'print("trozos", db.fs.chunks.countDocuments())'
+mkdir -p copia && cd copia
+mongofiles --quiet -d archivos get video.bin && cmp video.bin ../video.bin && echo IDENTICO
+```
+
+```bash
+docker cp grid.sh ex-mg:/tmp/
+docker exec ex-mg sh /tmp/grid.sh
+```
+
+```salida
+video.bin	30000000
+trozos 115
+IDENTICO
+```
+
+#### Comprueba que funciona
+
+1. 30 MB quedan en 115 trozos y el archivo recuperado es idéntico byte a byte.
+2. **Rompe y comprueba · 3 min:** intenta guardar 17 MB en un documento normal: `docker exec ex-mg mongosh --quiet x --eval 'db.c.insertOne({ d: "x".repeat(17*1024*1024) })'` falla porque se pasa del límite.
+
+**Si no ves eso:** `mongofiles` viene dentro de la imagen; ejecútalo con `docker exec`. Al terminar: `docker stop ex-mg`.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -77,7 +77,7 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Incrustar",
@@ -108,6 +108,28 @@
       "module": "2",
       "order": 3,
       "fragment": "tema-3-listas-que-crecen-sin-limite"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Series de tiempo",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 4,
+      "fragment": "tema-4-series-de-tiempo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "GridFS: archivos grandes",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 5,
+      "fragment": "tema-5-gridfs-archivos-grandes"
      },
      "sources": [],
      "courseSources": []
@@ -200,7 +222,7 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 6,
    "topics": [
     {
      "title": "COLLSCAN contra IXSCAN",
@@ -231,6 +253,39 @@
       "module": "5",
       "order": 3,
       "fragment": "tema-3-indices-que-cumplen-reglas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Búsqueda de texto y vectorial",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 4,
+      "fragment": "tema-4-busqueda-de-texto-y-vectorial"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Consultas geoespaciales",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 5,
+      "fragment": "tema-5-consultas-geoespaciales"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El profiler: encontrar consultas lentas",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 6,
+      "fragment": "tema-6-el-profiler-encontrar-consultas-lentas"
      },
      "sources": [],
      "courseSources": []
@@ -405,7 +460,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Conjuntos de réplicas y caída del primario",
@@ -436,6 +491,28 @@
       "module": "10",
       "order": 3,
       "fragment": "tema-3-proyecto-tienda-que-no-pierde-ni-duplica"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "MongoDB Atlas",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 4,
+      "fragment": "tema-4-mongodb-atlas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Respaldos con mongodump y mongorestore",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 5,
+      "fragment": "tema-5-respaldos-con-mongodump-y-mongorestore"
      },
      "sources": [],
      "courseSources": []

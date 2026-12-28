@@ -6987,6 +6987,14 @@
       {
         "title": "Listas que crecen sin límite",
         "fragment": "tema-3-listas-que-crecen-sin-limite"
+      },
+      {
+        "title": "Series de tiempo",
+        "fragment": "tema-4-series-de-tiempo"
+      },
+      {
+        "title": "GridFS: archivos grandes",
+        "fragment": "tema-5-gridfs-archivos-grandes"
       }
     ],
     "3": [
@@ -7029,6 +7037,18 @@
       {
         "title": "Índices que cumplen reglas",
         "fragment": "tema-3-indices-que-cumplen-reglas"
+      },
+      {
+        "title": "Búsqueda de texto y vectorial",
+        "fragment": "tema-4-busqueda-de-texto-y-vectorial"
+      },
+      {
+        "title": "Consultas geoespaciales",
+        "fragment": "tema-5-consultas-geoespaciales"
+      },
+      {
+        "title": "El profiler: encontrar consultas lentas",
+        "fragment": "tema-6-el-profiler-encontrar-consultas-lentas"
       }
     ],
     "6": [
@@ -7099,6 +7119,14 @@
       {
         "title": "Proyecto: tienda que no pierde ni duplica",
         "fragment": "tema-3-proyecto-tienda-que-no-pierde-ni-duplica"
+      },
+      {
+        "title": "MongoDB Atlas",
+        "fragment": "tema-4-mongodb-atlas"
+      },
+      {
+        "title": "Respaldos con mongodump y mongorestore",
+        "fragment": "tema-5-respaldos-con-mongodump-y-mongorestore"
       }
     ]
   },

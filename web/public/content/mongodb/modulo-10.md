@@ -383,6 +383,118 @@ apagado
 
 **Si no ves eso:** ejecuta `tienda.js` antes de comprar para empezar limpio.
 
+### Tema 4: MongoDB Atlas · Integración · 40 min
+
+#### Explicación
+
+**Atlas** es MongoDB como servicio en la nube: crea el clúster, lo replica, hace respaldos y añade búsqueda. Para usarlo en la nube: crea una cuenta en cloud.mongodb.com, un clúster gratuito, un **usuario de base de datos**, autoriza **tu dirección IP** (nunca `0.0.0.0/0` en producción) y copia la cadena de conexión, que va en una variable de entorno y jamás en el repositorio.
+
+Para practicar sin cuenta existe **Atlas Local**, una imagen con el mismo motor de búsqueda (`$search`). Los pasos de la nube no se ejecutaron al preparar esta lección y sus pantallas pueden cambiar.
+
+#### Ejemplos
+
+```animacion
+mgx-atlas
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/mongodb/extra/atlas && cd ~/labs/mongodb/extra/atlas
+docker run -d --rm --name ex-atlas mongodb/mongodb-atlas-local:8
+until [ "$(docker inspect -f '{{.State.Health.Status}}' ex-atlas)" = healthy ]; do sleep 3; done
+```
+
+`atlas.js`
+
+```js
+db.cafes.deleteMany({});
+db.cafes.insertMany([{ nombre: 'Café molido' }, { nombre: 'Café en grano' }, { nombre: 'Cafetera' }, { nombre: 'Té verde' }]);
+if (db.cafes.getSearchIndexes('buscador').length === 0)
+  db.cafes.createSearchIndex('buscador', { mappings: { dynamic: true } });
+
+// Búsqueda tolerante a errores de escritura (fuzzy)
+const buscar = () => db.cafes.aggregate([
+  { $search: { index: 'buscador', text: { query: 'molidp', path: 'nombre', fuzzy: { maxEdits: 1 } } } },
+  { $project: { _id: 0, nombre: 1 } },
+]).toArray();
+
+let res = [];
+for (let i = 0; i < 60 && res.length === 0; i++) { sleep(1000); res = buscar(); }
+print(res.length ? res.map(d => d.nombre).join(', ') : 'sin resultados');
+```
+
+```bash
+docker cp atlas.js ex-atlas:/tmp/
+docker exec ex-atlas mongosh --quiet "mongodb://localhost/tienda?directConnection=true" --file /tmp/atlas.js
+```
+
+```salida
+Café molido
+```
+
+```bash
+docker stop ex-atlas
+```
+
+#### Comprueba que funciona
+
+1. Escribiste «molidp» y encuentra el café molido.
+2. **Rompe y comprueba · 3 min:** quita `, fuzzy: { maxEdits: 1 }`: la palabra mal escrita ya no encuentra nada y tras un minuto imprime `sin resultados`.
+
+**Si no ves eso:** el índice tarda unos segundos en estar listo; el script reintenta solo.
+
+### Tema 5: Respaldos con mongodump y mongorestore · Experto · 35 min
+
+#### Explicación
+
+La replicación **no es un respaldo**: si borras por error, el borrado se replica. **`mongodump`** exporta a BSON y **`mongorestore`** lo carga de vuelta.
+
+Un respaldo que no se ha **restaurado** no está probado. Guárdalo en otro equipo. En bases muy grandes se usan instantáneas del disco o los respaldos de Atlas, porque `mongodump` tarda y carga el servidor.
+
+#### Ejemplos
+
+```animacion
+mgx-respaldo
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/mongodb/extra/respaldo && cd ~/labs/mongodb/extra/respaldo
+docker run -d --rm --name ex-mg mongo:8
+sleep 6
+```
+
+`respaldo.sh`
+
+```bash
+cd /tmp
+mongosh --quiet tienda --eval 'db.p.insertMany([{a:1},{a:2},{a:3}])' > /dev/null
+mongodump --quiet --db tienda --gzip --archive=tienda.gz
+mongosh --quiet tienda --eval 'db.dropDatabase()' > /dev/null
+echo "tras borrar: $(mongosh --quiet tienda --eval 'db.p.countDocuments()')"
+mongorestore --quiet --gzip --archive=tienda.gz
+echo "tras restaurar: $(mongosh --quiet tienda --eval 'db.p.countDocuments()')"
+```
+
+```bash
+docker cp respaldo.sh ex-mg:/tmp/
+docker exec ex-mg sh /tmp/respaldo.sh
+```
+
+```salida
+tras borrar: 0
+tras restaurar: 3
+```
+
+#### Comprueba que funciona
+
+1. Los 3 documentos desaparecen y vuelven.
+2. **Rompe y comprueba · 3 min:** ejecuta `docker exec ex-mg sh -c 'cd /tmp && mongorestore --archive=tienda.gz'` (sin `--gzip`): `stream or file does not appear to be a mongodump archive`.
+
+**Si no ves eso:** restaura con las mismas opciones con que exportaste. Al terminar: `docker stop ex-mg`.
+
 ## Autoevaluación del capítulo
 
 ```practica

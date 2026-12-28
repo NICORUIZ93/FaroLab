@@ -264,6 +264,223 @@ apagado
 
 **Si no ves eso:** si `unique` falla al crearse, ya había repetidos; bórralos antes.
 
+### Tema 4: Búsqueda de texto y vectorial · Experto · 45 min
+
+#### Explicación
+
+El **índice de texto** (`$text`) busca palabras, las reduce a su raíz según el idioma y puntúa los resultados. La **búsqueda vectorial** busca por **significado**: cada cosa se representa como una lista de números (un *embedding*) y se devuelven las más cercanas.
+
+Aquí los vectores son de 3 números inventados para ver la idea; en la práctica los genera un modelo y tienen cientos. `$vectorSearch` necesita Atlas o Atlas Local.
+
+#### Ejemplos
+
+```animacion
+mgx-busqueda
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/mongodb/extra/busqueda && cd ~/labs/mongodb/extra/busqueda
+docker run -d --rm --name ex-mg mongo:8
+sleep 6
+```
+
+`texto.js`
+
+```js
+db.productos.insertMany([
+  { _id: 1, nombre: 'Caja reforzada', detalle: 'cartón para envíos' },
+  { _id: 2, nombre: 'Cinta', detalle: 'para sellar cajas' },
+  { _id: 3, nombre: 'Estante', detalle: 'metálico' },
+]);
+// El nombre pesa 5 veces más que el detalle
+db.productos.createIndex({ nombre: 'text', detalle: 'text' },
+  { weights: { nombre: 5 }, default_language: 'spanish' });
+db.productos.find({ $text: { $search: 'cajas' } }, { nombre: 1, puntos: { $meta: 'textScore' } })
+  .sort({ puntos: { $meta: 'textScore' } })
+  .forEach(d => print(d.nombre, d.puntos.toFixed(2)));
+```
+
+```bash
+docker cp texto.js ex-mg:/tmp/
+docker exec ex-mg mongosh --quiet "mongodb://localhost/texto?directConnection=true" --file /tmp/texto.js
+```
+
+```salida
+Caja reforzada 3.75
+Cinta 0.75
+```
+
+Ahora la vectorial, con Atlas Local:
+
+```bash
+docker stop ex-mg
+docker run -d --rm --name ex-atlas mongodb/mongodb-atlas-local:8
+until [ "$(docker inspect -f '{{.State.Health.Status}}' ex-atlas)" = healthy ]; do sleep 3; done
+```
+
+`vector.js`
+
+```js
+// Vectores de 3 números a mano para entender la idea: [bebida, herramienta, ropa]
+db.items.deleteMany({});
+db.items.insertMany([
+  { nombre: 'Café molido', v: [0.9, 0.1, 0.0] },
+  { nombre: 'Martillo',    v: [0.0, 0.9, 0.1] },
+  { nombre: 'Té verde',    v: [0.8, 0.0, 0.1] },
+  { nombre: 'Camiseta',    v: [0.0, 0.1, 0.9] },
+]);
+if (db.items.getSearchIndexes('por_vector').length === 0) db.items.createSearchIndex('por_vector', 'vectorSearch', {
+  fields: [{ type: 'vector', path: 'v', numDimensions: 3, similarity: 'cosine' }],
+});
+const buscar = () => db.items.aggregate([
+  { $vectorSearch: { index: 'por_vector', path: 'v', queryVector: [1, 0, 0], exact: true, limit: 2 } },
+  { $project: { _id: 0, nombre: 1, puntos: { $meta: 'vectorSearchScore' } } },
+]).toArray();
+
+// El índice se construye en segundo plano: se reintenta hasta que responda
+let res = [];
+for (let i = 0; i < 60 && res.length < 2; i++) { sleep(1000); res = buscar(); }
+res.forEach(d => print(d.nombre, d.puntos.toFixed(3)));
+```
+
+```bash
+docker cp vector.js ex-atlas:/tmp/
+docker exec ex-atlas mongosh --quiet "mongodb://localhost/tienda?directConnection=true" --file /tmp/vector.js
+```
+
+```salida
+Café molido 0.997
+Té verde 0.996
+```
+
+```bash
+docker stop ex-atlas
+```
+
+#### Comprueba que funciona
+
+1. El texto encuentra «cajas» en nombre y detalle; el vector devuelve las dos bebidas.
+2. **Rompe y comprueba · 3 min:** en `vector.js` cambia `queryVector: [1, 0, 0]` por `[0, 1, 0]` y repite: ahora gana «Martillo».
+
+**Si no ves eso:** `$vectorSearch` sobre la imagen `mongo:8` falla: usa la de Atlas Local.
+
+### Tema 5: Consultas geoespaciales · Experto · 35 min
+
+#### Explicación
+
+Para «las tiendas cerca de mí» MongoDB entiende **GeoJSON** y tiene el índice **`2dsphere`**, que calcula sobre la esfera terrestre. El orden es **[longitud, latitud]**, al revés de como suelen mostrarlo los mapas.
+
+`$geoNear` debe ser la primera etapa; devuelve ordenado por cercanía y agrega la distancia en metros.
+
+#### Ejemplos
+
+```animacion
+mgx-geo
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/mongodb/extra/geo && cd ~/labs/mongodb/extra/geo
+docker run -d --rm --name ex-mg mongo:8
+sleep 6
+```
+
+`geo.js`
+
+```js
+// GeoJSON: [longitud, latitud], en ese orden
+db.tiendas.insertMany([
+  { nombre: 'Bosa',     ubicacion: { type: 'Point', coordinates: [-74.185, 4.630] } },
+  { nombre: 'Kennedy',  ubicacion: { type: 'Point', coordinates: [-74.150, 4.628] } },
+  { nombre: 'Usaquén',  ubicacion: { type: 'Point', coordinates: [-74.031, 4.695] } },
+]);
+db.tiendas.createIndex({ ubicacion: '2dsphere' });
+db.tiendas.aggregate([
+  { $geoNear: { near: { type: 'Point', coordinates: [-74.180, 4.630] },
+                distanceField: 'metros', maxDistance: 5000 } },
+]).forEach(t => print(t.nombre, Math.round(t.metros), 'm'));
+```
+
+```bash
+docker cp geo.js ex-mg:/tmp/
+docker exec ex-mg mongosh --quiet "mongodb://localhost/geo?directConnection=true" --file /tmp/geo.js
+```
+
+```salida
+Bosa 555 m
+Kennedy 3336 m
+```
+
+```bash
+docker stop ex-mg
+```
+
+#### Comprueba que funciona
+
+1. Usaquén queda fuera: está a más de 5 km.
+2. **Rompe y comprueba · 3 min:** cambia `maxDistance: 5000` por `2000`: Kennedy sale de la lista.
+
+**Si no ves eso:** si las distancias son absurdas, invertiste longitud y latitud.
+
+### Tema 6: El profiler: encontrar consultas lentas · Experto · 35 min
+
+#### Explicación
+
+El **profiler** anota en la colección `system.profile` las operaciones que ejecuta el servidor: qué plan usó, cuántos documentos revisó y cuántos devolvió. La señal de alarma es **revisar muchos para devolver pocos**.
+
+El nivel `1` guarda solo las lentas (más de 100 ms por defecto) y es el adecuado en producción; el `2` guarda todo y aquí se usa para aprender.
+
+#### Ejemplos
+
+```animacion
+mgx-profiler
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/mongodb/extra/profiler && cd ~/labs/mongodb/extra/profiler
+docker run -d --rm --name ex-mg mongo:8
+sleep 6
+```
+
+`profiler.js`
+
+```js
+db.pedidos.insertMany(Array.from({ length: 20000 }, (_, i) => ({ n: i, cliente: 'c' + (i % 200) })));
+db.setProfilingLevel(2);                       // 2 = registra todo (solo para practicar)
+db.pedidos.find({ cliente: 'c7' }).toArray();
+db.pedidos.createIndex({ cliente: 1 });
+db.pedidos.find({ cliente: 'c9' }).toArray();
+db.setProfilingLevel(0);
+db.system.profile.find({ op: 'query', 'command.find': 'pedidos' }).sort({ ts: 1 })
+  .forEach(p => print(p.planSummary, 'revisados', p.docsExamined, 'devueltos', p.nreturned));
+```
+
+```bash
+docker cp profiler.js ex-mg:/tmp/
+docker exec ex-mg mongosh --quiet "mongodb://localhost/profiler?directConnection=true" --file /tmp/profiler.js
+```
+
+```salida
+COLLSCAN revisados 20000 devueltos 100
+IXSCAN { cliente: 1 } revisados 100 devueltos 100
+```
+
+```bash
+docker stop ex-mg
+```
+
+#### Comprueba que funciona
+
+1. De 20000 documentos revisados a 100.
+2. **Rompe y comprueba · 3 min:** borra la línea `createIndex`: las dos consultas quedan en `COLLSCAN` revisando 20000.
+
+**Si no ves eso:** el profiler gasta recursos: vuelve al nivel `0` al terminar.
+
 ## Autoevaluación del capítulo
 
 ```practica
