@@ -446,7 +446,7 @@ BUILD SUCCESSFUL in 4m 33s
 
 `BUILD SUCCESSFUL`: 32 pruebas, ninguna fallida.
 
-**Rompe y comprueba · 2 min:** detén Docker temporalmente o apunta a un puerto incorrecto en `compose.prod.yaml` y ejecuta `./gradlew test`. Las pruebas de integración marcarán el fallo de entorno; vuelve a restaurarlo para ver las 32 pruebas en verde.
+**Rompe y comprueba · 2 min:** detén Docker y ejecuta `./gradlew test --rerun-tasks`: las pruebas que usan base de datos fallan porque no pueden crear su contenedor. Enciende Docker y repite para volver a las 32 en verde. Sin `--rerun-tasks`, Gradle reutiliza el resultado anterior y no notarías el fallo.
 
 **Si no ves eso:** las pruebas con base de datos necesitan Docker encendido.
 

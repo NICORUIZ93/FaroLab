@@ -455,7 +455,7 @@ $ ls -1 docs/adr
 
 1. Ejecuta `ls -1 docs/adr`. Debes ver: los cuatro archivos.
 
-**Rompe y comprueba · 2 min:** omite temporalmente un ADR al revisar `ls -1 docs/adr` o prueba `git checkout` con una referencia inválida. Confirmarás la importancia de mantener los cuatro ADR versionados junto al código.
+**Rompe y comprueba · 2 min:** borra `docs/adr/0003-configuracion-central.md` (ya confirmado en git) y ejecuta `ls -1 docs/adr` y `git status`: quedan tres archivos y git marca el cuarto como `deleted`. Recupéralo con `git restore docs/adr/0003-configuracion-central.md`.
 
 **Si no ves eso:** si `checkout` dice `pathspec did not match`, olvidaste el `^` o usaste otro código.
 
