@@ -734,6 +734,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'pc04-afirmacion': 'Carga: Falló y salió 0',
   'pc04-correlacion': 'Carga: Cadena de pasos',
   'pc04-ritmo': 'Carga: El ritmo logrado',
+  'pc04-429': 'Carga: El límite responde 429',
+  'pc04-postman': 'Carga: Sin pausas y con pausas',
   'pc05-medir': 'Carga: La base lenta',
   'pc05-culpable': 'Carga: La culpable',
   'pc05-indice': 'Carga: El índice',

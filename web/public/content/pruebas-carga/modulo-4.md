@@ -1,6 +1,6 @@
 # Módulo 4: JMeter
 
-**Objetivo:** ejecutar pruebas de carga con JMeter, leer su informe, comprobar respuestas, encadenar pasos y evitar las trampas que hacen parecer correcta una prueba que falló.
+**Objetivo:** ejecutar pruebas de carga con JMeter, leer su informe, comprobar respuestas, encadenar pasos, probar límites de peticiones (429), usar Postman y evitar las trampas que hacen parecer correcta una prueba que falló.
 
 **Para practicar:** la carpeta `~/labs/carga` de los capítulos anteriores, con `Tienda.java` (incluidas las rutas `/login` y `/pedidos` del capítulo 3) y `compose.yaml`. Todos los comandos se ejecutan desde ahí.
 
@@ -453,6 +453,221 @@ La primera línea queda cerca de 30 por segundo y la segunda no pasa de 40.
 **Si no ves eso:** si las dos dan el mismo ritmo, el temporizador no quedó antes de la petición o le falta su `<hashTree/>`.
 
 **Rompe y comprueba · 2 min:** quita temporalmente el temporizador de ritmo (o déjalo fuera del alcance de la petición) y vuelve a ejecutar la prueba. El tráfico dejará de limitarse cerca de 30–40 por segundo y golpeará la tienda sin freno; luego restáuralo.
+
+### Tema 6: Cuando el servidor dice basta: el 429 · Máster · 30 min
+
+#### Explicación
+
+Un servidor puede atender rápido y aun así negarse a atenderte. Se llama **límite de peticiones** (*rate limit*): solo acepta cierta cantidad por segundo y al resto les responde **429 Too Many Requests**, "demasiadas peticiones".
+
+Sirve para que un solo cliente, un error en bucle o un abuso no dejen sin servicio a los demás. Junto al 429 suele ir la cabecera **`Retry-After`**, que dice cuántos segundos esperar antes de volver a intentar.
+
+En una prueba de carga esto importa por una razón: un 429 no es un servidor caído, es un servidor que cumple su regla. Si no separas los códigos, el informe dice "31 % de errores" y no sabes cuál de las dos cosas pasó.
+
+#### Ejemplos
+
+```animacion
+pc04-429
+```
+
+**Ejemplo 1 · Ponerle un límite a la tienda**
+
+En `Tienda.java`, pega esto justo **antes** de la línea `s.start();`:
+
+```java
+        s.createContext("/cupo", h -> {
+            if (hayCupo()) responde(h, "{\"ok\":true}");
+            else {
+                h.getResponseHeaders().set("Retry-After", "1");
+                h.sendResponseHeaders(429, -1);   // -1: sin cuerpo
+                h.close();
+            }
+        });
+```
+
+Y esto justo **antes** de la línea que empieza por `static void responde(`:
+
+```java
+    static final int LIMITE = 20;   // peticiones permitidas por segundo
+    static long segundo = 0;
+    static int usadas = 0;
+
+    static synchronized boolean hayCupo() {
+        long ahora = System.currentTimeMillis() / 1000;
+        if (ahora != segundo) { segundo = ahora; usadas = 0; }
+        return ++usadas <= LIMITE;
+    }
+```
+
+La tienda cuenta cuántas peticiones llegaron en el segundo actual y, cuando pasan de `LIMITE`, responde 429. Reiníciala y pide la ruta una vez:
+
+```bash
+docker compose up -d --wait tienda
+docker compose restart tienda
+docker compose up -d --wait tienda
+curl -s localhost:8080/cupo; echo
+```
+
+```salida
+{"ok":true}
+```
+
+**Ejemplo 2 · Pasarse del límite**
+
+Usa el plan `ritmo.jmx` del tema anterior. Primero pides 30 por segundo y después 15:
+
+```bash
+docker compose run --rm jmeter -n -f -t /pruebas/ritmo.jmx -l /resultados/limite.jtl -Jusuarios=10 -Jruta=cupo -Jespera=ok -Jporminuto=1800
+cut -d, -f4 resultados/limite.jtl | sort | uniq -c
+```
+
+```salida
+summary =    302 in 00:00:10 =   30.0/s Avg:     5 Min:     2 Max:   147 Err:    95 (31.46%)
+    207 200
+     95 429
+      1 responseCode
+```
+
+La cuarta columna del archivo `.jtl` es el código de respuesta. La tienda dejó pasar unas 20 por segundo y rechazó el resto. La línea `responseCode` es el encabezado de la tabla.
+
+```bash
+docker compose run --rm jmeter -n -f -t /pruebas/ritmo.jmx -l /resultados/limite.jtl -Jusuarios=10 -Jruta=cupo -Jespera=ok -Jporminuto=900
+```
+
+```salida
+summary =    158 in 00:00:10 =   15.7/s Avg:     3 Min:     1 Max:    28 Err:     0 (0.00%)
+```
+
+Por debajo del límite no hay ningún rechazo.
+
+**Ejemplo 3 · Decir que el 429 es una respuesta esperada**
+
+Si lo que pruebas es que el límite funcione, el 429 no es una falla. Copia el plan:
+
+```bash
+cp pruebas/ritmo.jmx pruebas/esperado.jmx
+```
+
+En `pruebas/esperado.jmx`, reemplaza todo el bloque `ResponseAssertion` (hasta su `<hashTree/>`) por este:
+
+```xml
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="200 o 429">
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="1">200|429</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">true</boolProp>
+            <intProp name="Assertion.test_type">1</intProp>
+          </ResponseAssertion>
+          <hashTree/>
+```
+
+`response_code` mira el código en lugar del texto y `assume_success` olvida que JMeter marca como falla todo 4xx. Desde ahí solo falla lo que no sea 200 ni 429.
+
+```bash
+docker compose run --rm jmeter -n -f -t /pruebas/esperado.jmx -l /resultados/limite.jtl -Jusuarios=10 -Jruta=cupo -Jporminuto=1800
+```
+
+```salida
+summary =    306 in 00:00:10 =   30.4/s Avg:     3 Min:     1 Max:    44 Err:     0 (0.00%)
+```
+
+Un `Err: 0` aquí no significa que todos fueron atendidos. Cuenta los códigos con `cut` para saber cuántos rechazó.
+
+#### Comprueba que funciona
+
+A 30 por segundo aparecen códigos 429 y a 15 por segundo no.
+
+**Si no ves eso:** si todo da 404, la tienda no se reinició con el código nuevo. Si no aparece ningún 429 a 30 por segundo, revisa que el plan tenga el temporizador y que pasaste `-Jruta=cupo`.
+
+**Rompe y comprueba · 3 min:** cambia `LIMITE = 20` por `LIMITE = 100`, ejecuta `docker compose restart tienda` y repite la prueba de 30 por segundo. Ya no habrá ningún 429. Luego vuelve a dejarlo en 20 y reinicia.
+
+### Tema 7: La misma prueba con Postman · Intermedio · 25 min
+
+#### Explicación
+
+**Postman** es un programa para enviar peticiones a una API y comprobar sus respuestas. Las peticiones se guardan en una **colección**, y cada una puede llevar **pruebas** escritas en JavaScript.
+
+**Newman** ejecuta esas colecciones desde la terminal. Sirve para automatizar, pero envía una petición tras otra: no simula usuarios al mismo tiempo. Para eso, Postman tiene la pestaña **Performance** en su aplicación de escritorio.
+
+#### Ejemplos
+
+```animacion
+pc04-postman
+```
+
+**Ejemplo 1 · La colección**
+
+Guarda esto como `pruebas/limite.json`:
+
+```json
+{
+  "info": { "name": "Limite", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [{
+    "name": "cupo",
+    "request": { "method": "GET", "url": "http://tienda:8080/cupo" },
+    "event": [{ "listen": "test", "script": { "exec": [
+      "pm.test('responde 200', () => pm.response.to.have.status(200));",
+      "if (pm.response.code === 429) {",
+      "  pm.test('el 429 dice cuándo volver', () => pm.response.to.have.header('Retry-After'));",
+      "}"
+    ] } }]
+  }]
+}
+```
+
+Añade este servicio **al final** de `compose.yaml`, con dos espacios delante de `newman:`:
+
+```yaml
+  newman:
+    image: postman/newman:6-alpine
+    profiles: [carga]
+    volumes: ['./pruebas:/etc/newman:ro']
+    depends_on:
+      tienda: { condition: service_healthy }
+```
+
+**Ejemplo 2 · Sin pausas y con pausas**
+
+`-n 60` repite la colección 60 veces:
+
+```bash
+docker compose run --rm newman run limite.json -n 60
+```
+
+```salida
+│              iterations │               60 │               0 │
+│                requests │               60 │               0 │
+│              assertions │               80 │              20 │
+```
+
+Las 60 salieron en segundo y medio. Las que pasaron del límite fallaron la prueba `responde 200` y, además, se comprobó que traían `Retry-After`. Por eso hay 80 comprobaciones y no 60.
+
+```bash
+docker compose run --rm newman run limite.json -n 60 --delay-request 100
+```
+
+```salida
+│              iterations │               60 │               0 │
+│                requests │               60 │               0 │
+│              assertions │               60 │               0 │
+```
+
+Con 100 milisegundos entre peticiones son unas 10 por segundo, por debajo del límite. Tus cantidades de la primera ejecución pueden variar un poco.
+
+A diferencia de JMeter, Newman termina con un código distinto de 0 cuando una comprobación falla, así que tu automatización se entera sola.
+
+**Ejemplo 3 · Carga desde la aplicación de Postman**
+
+Este paso es con ventana. Importa `limite.json`, cambia en la petición `tienda` por `localhost` (la aplicación corre fuera de Docker), pulsa **Run** sobre la colección y elige la pestaña **Performance**. Indicas cuántos usuarios virtuales y cuántos minutos, y al terminar muestra tiempos y errores. Los pasos vienen de la documentación oficial y no los ejecutamos al escribir este curso; los menús pueden cambiar entre versiones.
+
+#### Comprueba que funciona
+
+La ejecución sin pausas tiene comprobaciones fallidas y la que lleva `--delay-request 100` tiene 0.
+
+**Si no ves eso:** `ENOTFOUND tienda` indica que ejecutaste Newman fuera de Docker. Si las dos ejecuciones dan 0 fallas, la tienda tiene un `LIMITE` mayor que 20.
+
+**Rompe y comprueba · 3 min:** en `Tienda.java`, borra la línea que pone `Retry-After`, ejecuta `docker compose restart tienda` y repite sin pausas. Ahora falla también `el 429 dice cuándo volver`. Vuelve a poner la línea y reinicia.
 
 ---
 

@@ -247,7 +247,7 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 7,
    "topics": [
     {
      "title": "El primer plan de JMeter",
@@ -300,6 +300,28 @@
       "module": "4",
       "order": 5,
       "fragment": "tema-5-controlar-el-ritmo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cuando el servidor dice basta: el 429",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 6,
+      "fragment": "tema-6-cuando-el-servidor-dice-basta-el-429"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La misma prueba con Postman",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 7,
+      "fragment": "tema-7-la-misma-prueba-con-postman"
      },
      "sources": [],
      "courseSources": []

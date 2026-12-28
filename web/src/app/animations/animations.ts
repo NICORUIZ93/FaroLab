@@ -108,7 +108,7 @@ import { PC00_TIENDA, PC00_UNO, PC00_ATASCO, PC00_ARREGLO } from './codigo-vivo/
 import { PC01_NUMEROS, PC01_PROMEDIO, PC01_PAUSA, PC01_RODILLA, PC01_UMBRAL } from './codigo-vivo/pruebas-carga-1';
 import { PC02_HUMO, PC02_CARGA, PC02_ESTRES, PC02_PICO, PC02_RESISTENCIA } from './codigo-vivo/pruebas-carga-2';
 import { PC03_TOKEN, PC03_CORRELACION, PC03_MEZCLA, PC03_SIN_CHECK, PC03_CACHE } from './codigo-vivo/pruebas-carga-3';
-import { PC04_PLAN, PC04_RESUMEN, PC04_AFIRMACION, PC04_CORRELACION, PC04_RITMO } from './codigo-vivo/pruebas-carga-4';
+import { PC04_PLAN, PC04_RESUMEN, PC04_AFIRMACION, PC04_CORRELACION, PC04_RITMO, PC04_LIMITE429, PC04_POSTMAN } from './codigo-vivo/pruebas-carga-4';
 import { PC05_MEDIR, PC05_CULPABLE, PC05_INDICE, PC05_BUCLE, PC05_POOL, PC05_BLOQUEO } from './codigo-vivo/pruebas-carga-5';
 import { PC06_CPU, PC06_PERFIL, PC06_MEMORIA, PC06_EXTERNO, PC06_CORTE } from './codigo-vivo/pruebas-carga-6';
 import { PC07_META, PC07_PORTADA, PC07_INDICE, PC07_BUCLE, PC07_BANCO, PC07_LIMITE } from './codigo-vivo/pruebas-carga-7';
@@ -1082,6 +1082,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'pc04-afirmacion': { title: ANIMATION_TITLES['pc04-afirmacion'], component: CodigoVivoComponent, inputs: { config: PC04_AFIRMACION } },
   'pc04-correlacion': { title: ANIMATION_TITLES['pc04-correlacion'], component: CodigoVivoComponent, inputs: { config: PC04_CORRELACION } },
   'pc04-ritmo': { title: ANIMATION_TITLES['pc04-ritmo'], component: CodigoVivoComponent, inputs: { config: PC04_RITMO } },
+  'pc04-429': { title: ANIMATION_TITLES['pc04-429'], component: CodigoVivoComponent, inputs: { config: PC04_LIMITE429 } },
+  'pc04-postman': { title: ANIMATION_TITLES['pc04-postman'], component: CodigoVivoComponent, inputs: { config: PC04_POSTMAN } },
   'pc05-medir': { title: ANIMATION_TITLES['pc05-medir'], component: CodigoVivoComponent, inputs: { config: PC05_MEDIR } },
   'pc05-culpable': { title: ANIMATION_TITLES['pc05-culpable'], component: CodigoVivoComponent, inputs: { config: PC05_CULPABLE } },
   'pc05-indice': { title: ANIMATION_TITLES['pc05-indice'], component: CodigoVivoComponent, inputs: { config: PC05_INDICE } },

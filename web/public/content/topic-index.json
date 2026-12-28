@@ -6895,6 +6895,14 @@
       {
         "title": "Controlar el ritmo",
         "fragment": "tema-5-controlar-el-ritmo"
+      },
+      {
+        "title": "Cuando el servidor dice basta: el 429",
+        "fragment": "tema-6-cuando-el-servidor-dice-basta-el-429"
+      },
+      {
+        "title": "La misma prueba con Postman",
+        "fragment": "tema-7-la-misma-prueba-con-postman"
       }
     ],
     "5": [

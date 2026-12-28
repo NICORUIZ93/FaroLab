@@ -25,3 +25,13 @@ export const PC04_RITMO: LiveCodeConfig = {
   title: "El ritmo logrado",
   steps: [{"caption": "Pide 30 y cumple.", "files": [{"name": "ritmo.jmx", "code": "porminuto=1800"}], "active": "ritmo.jmx", "output": {"cmd": "summary", "lines": ["31.9/s"]}}, {"caption": "Pide 50 y no llega.", "files": [{"name": "ritmo.jmx", "code": "porminuto=3000"}], "active": "ritmo.jmx", "output": {"cmd": "summary", "lines": ["38.6/s"]}}],
 };
+
+export const PC04_LIMITE429: LiveCodeConfig = {
+  title: "El límite responde 429",
+  steps: [{"caption": "Pide 30 por segundo.", "files": [{"name": "Tienda.java", "code": "LIMITE = 20"}], "active": "Tienda.java", "output": {"cmd": "cut", "lines": ["207 200", "95 429"]}}, {"caption": "Por debajo, nada falla.", "files": [{"name": "ritmo.jmx", "code": "porminuto=900"}], "active": "ritmo.jmx", "output": {"cmd": "summary", "lines": ["15.7/s  Err: 0"]}}],
+};
+
+export const PC04_POSTMAN: LiveCodeConfig = {
+  title: "Sin pausas y con pausas",
+  steps: [{"caption": "Sin pausas se pasa.", "files": [{"name": "limite.json", "code": "newman run -n 60"}], "active": "limite.json", "output": {"cmd": "assertions", "lines": ["80 hechas", "20 fallidas"]}}, {"caption": "Con pausas cumple.", "files": [{"name": "limite.json", "code": "--delay-request 100"}], "active": "limite.json", "output": {"cmd": "assertions", "lines": ["60 hechas", "0 fallidas"]}}],
+};
