@@ -1630,4 +1630,13 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'sb30-jmeter': 'JMeter: la ventana arma, la terminal mide',
   'sb30-indice': 'Una corrección y la misma prueba',
   'sb30-llegada': 'La gente no espera a que tu API se recupere',
+  'lxv05-lvm-raid': 'Crecer sin reparticionar y tolerar un disco caído',
+  'lxv05-compilar': 'Configurar, compilar e instalar en una carpeta propia',
+  'lxv06-dhcp': 'Rango dinámico y reserva fija validados antes de arrancar',
+  'lxv06-ntp': 'Reloj sincronizado y configuración comprobada con chrony',
+  'lxv07-nfs-samba': 'Compartir carpetas entre Linux y equipos mixtos',
+  'lxv08-git': 'Rama aislada, fusión limpia y registro de cambios',
+  'lxv10-logrotate': 'Rotar, comprimir y vaciar el archivo sin reiniciar la app',
+  'lxv10-ansible': 'Idempotencia: la segunda pasada no cambia nada',
+  'lxv11-cloud-init': 'Validar el esquema de user-data antes de lanzar la máquina',
 };

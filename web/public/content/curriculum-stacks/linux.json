@@ -211,7 +211,7 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Empaquetar y verificar respaldos con tar y huellas SHA-256",
@@ -245,6 +245,28 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Volúmenes lógicos (LVM) y arreglos RAID por software (mdadm)",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 4,
+      "fragment": "tema-4-volumenes-logicos-lvm-y-arreglos-raid-por-software-mdadm"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Compilar software desde el código fuente (configure, make, install)",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 5,
+      "fragment": "tema-5-compilar-software-desde-el-codigo-fuente-configure-make-install"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -252,7 +274,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Puertos en escucha (ss / lsof) e interfaces de red (ip addr)",
@@ -286,6 +308,28 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Asignación automática de red con DHCP (dnsmasq)",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-asignacion-automatica-de-red-con-dhcp-dnsmasq"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Sincronización de reloj con NTP y chrony",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 5,
+      "fragment": "tema-5-sincronizacion-de-reloj-con-ntp-y-chrony"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -293,7 +337,7 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Configuración profesional de ~/.ssh/config y endurecimiento de sshd",
@@ -327,6 +371,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Compartir carpetas en red con NFS y Samba (SMB)",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 4,
+      "fragment": "tema-4-compartir-carpetas-en-red-con-nfs-y-samba-smb"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -334,7 +389,7 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Modo estricto (set -euo pipefail) y entrecomillado seguro \"$var\"",
@@ -365,6 +420,17 @@
       "module": "8",
       "order": 3,
       "fragment": "tema-3-procesar-json-real-en-terminal-con-jq-y-codigos-de-salida-claros"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Control de versiones en terminal con Git",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 4,
+      "fragment": "tema-4-control-de-versiones-en-terminal-con-git"
      },
      "sources": [],
      "courseSources": []
@@ -416,7 +482,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Sintaxis cron y los 3 errores clásicos que hacen fallar tus cron jobs",
@@ -450,6 +516,28 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Rotación automática de registros con logrotate",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 4,
+      "fragment": "tema-4-rotacion-automatica-de-registros-con-logrotate"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Automatización declarativa de servidores con Ansible",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 5,
+      "fragment": "tema-5-automatizacion-declarativa-de-servidores-con-ansible"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -457,7 +545,7 @@
    "id": "11",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Firewall en Linux (ufw y nftables): política «denegar todo por defecto»",
@@ -488,6 +576,17 @@
       "module": "11",
       "order": 3,
       "fragment": "tema-3-diagnostico-profundo-de-fallos-strace-dmesg-y-logs-del-kernel"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Aprovisionamiento inicial de servidores con cloud-init",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 4,
+      "fragment": "tema-4-aprovisionamiento-inicial-de-servidores-con-cloud-init"
      },
      "sources": [],
      "courseSources": []

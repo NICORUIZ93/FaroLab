@@ -118,6 +118,7 @@ import { FL00_ARRANQUE, FL01_DOMINIO_API, FL02_MTLS_KEYCLOAK, FL03_PORTAL_ANGULA
 import { J00_ARREGLOS, J00_BUCLES_METODOS, J00_CENTAVOS_TEXTO, J00_DECISIONES, J00_PRIMER_SALUDO, J00_VARIABLES } from './codigo-vivo/java-00';
 import { J01_ANIDADAS, J01_COMPOSICION, J01_ENCAPSULACION, J01_ENUM, J01_INMUTABILIDAD, J01_PATTERN_MATCHING, J01_RECORD, J01_SEALED } from './codigo-vivo/java-01';
 import { J02_COLECCIONES, J02_EQUALS_HASHCODE, J02_EXCEPCIONES, J02_GENERICOS } from './codigo-vivo/java-02';
+import { LXV05_COMPILAR, LXV05_LVM_RAID, LXV06_DHCP, LXV06_NTP, LXV07_NFS_SAMBA, LXV08_GIT, LXV10_ANSIBLE, LXV10_LOGROTATE, LXV11_CLOUD_INIT } from './codigo-vivo/linux-temas-v1';
 import { J03_COLLECTORS, J03_COMPOSICION, J03_LAMBDAS, J03_OPTIONAL, J03_STREAMS } from './codigo-vivo/java-03';
 import { J04_BIGDECIMAL, J04_FILES_LINES, J04_JAVA_TIME, J04_JSON_SEGURO, J04_NIO2, J04_REGEX } from './codigo-vivo/java-04';
 import { J05_GRADLE_ESTRUCTURA, J05_GRADLE_MULTIMODULO, J05_GRADLE_RUN, J05_GRADLE_VS_MAVEN, J05_GRADLE_WRAPPER } from './codigo-vivo/java-05';
@@ -1983,4 +1984,13 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sb30-jmeter': { title: ANIMATION_TITLES['sb30-jmeter'], component: CodigoVivoComponent, inputs: { config: SB30_JMETER } },
   'sb30-indice': { title: ANIMATION_TITLES['sb30-indice'], component: CodigoVivoComponent, inputs: { config: SB30_INDICE } },
   'sb30-llegada': { title: ANIMATION_TITLES['sb30-llegada'], component: CodigoVivoComponent, inputs: { config: SB30_LLEGADA } },
+  'lxv05-lvm-raid': { title: ANIMATION_TITLES['lxv05-lvm-raid'], component: CodigoVivoComponent, inputs: { config: LXV05_LVM_RAID } },
+  'lxv05-compilar': { title: ANIMATION_TITLES['lxv05-compilar'], component: CodigoVivoComponent, inputs: { config: LXV05_COMPILAR } },
+  'lxv06-dhcp': { title: ANIMATION_TITLES['lxv06-dhcp'], component: CodigoVivoComponent, inputs: { config: LXV06_DHCP } },
+  'lxv06-ntp': { title: ANIMATION_TITLES['lxv06-ntp'], component: CodigoVivoComponent, inputs: { config: LXV06_NTP } },
+  'lxv07-nfs-samba': { title: ANIMATION_TITLES['lxv07-nfs-samba'], component: CodigoVivoComponent, inputs: { config: LXV07_NFS_SAMBA } },
+  'lxv08-git': { title: ANIMATION_TITLES['lxv08-git'], component: CodigoVivoComponent, inputs: { config: LXV08_GIT } },
+  'lxv10-logrotate': { title: ANIMATION_TITLES['lxv10-logrotate'], component: CodigoVivoComponent, inputs: { config: LXV10_LOGROTATE } },
+  'lxv10-ansible': { title: ANIMATION_TITLES['lxv10-ansible'], component: CodigoVivoComponent, inputs: { config: LXV10_ANSIBLE } },
+  'lxv11-cloud-init': { title: ANIMATION_TITLES['lxv11-cloud-init'], component: CodigoVivoComponent, inputs: { config: LXV11_CLOUD_INIT } },
 };

@@ -186,6 +186,54 @@ código: 3
 
 **Si no ves eso:** instala `jq` con el comando del módulo 0.
 
+### Tema 4: Control de versiones en terminal con Git · Integración · 40 min
+
+#### Explicación
+
+Editar guiones de servidor sin historial hace imposible saber qué cambió antes de una caída. **Git** guarda instantáneas (*commits*) en un repositorio local: modificas en tu carpeta de trabajo, seleccionas cambios con `git add` y los sellas con `git commit`.
+
+Para probar un ajuste sin romper la rama principal (`main`), creas una rama ligera con `git switch -c`, verificas el cambio y luego integras con `git merge`. Si dos ramas tocaron la misma línea, Git se detiene y marca el conflicto para que decidas a mano.
+
+#### Ejemplos
+
+```animacion
+lxv08-git
+```
+
+`aurora-sys/scripts/16d_git_flujo.sh`
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+rm -rf repo-ops && mkdir repo-ops && cd repo-ops
+git init -b main -q
+git config user.name "Admin Aurora"
+git config user.email "admin@aurora.local"
+echo "puerto=8080" > app.conf
+git add app.conf && git commit -q -m "config inicial"
+git switch -q -c ajuste-puerto
+echo "puerto=9090" > app.conf
+git commit -q -am "cambiar puerto a 9090"
+git switch -q main && git merge -q ajuste-puerto
+git log --oneline
+```
+
+```bash
+bash scripts/16d_git_flujo.sh
+```
+
+```salida
+dc6036d cambiar puerto a 9090
+c54f48c config inicial
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `bash scripts/16d_git_flujo.sh` y comprueba los dos commits en `git log --oneline` (los hashes cortos cambian según la hora).
+2. **Rompe y comprueba · 2 min:** dentro de `repo-ops`, crea `rama-a` con `puerto=7000`, vuelve a `main`, pon `puerto=8000` en un nuevo commit y ejecuta `git merge rama-a`. Git debe detenerse con `CONFLICT (content): Merge conflict in app.conf`.
+
+**Si no ves eso:** asegúrate de tener `git` instalado y de hacer `commit` en ambas ramas antes de lanzar `git merge`.
+
 ## Autoevaluación del capítulo
 
 ```practica

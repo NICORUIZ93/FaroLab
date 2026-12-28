@@ -211,6 +211,122 @@ backups/aurora-20260104.tar.gz
 
 **Si no ves eso:** devuelve el nombre a la carpeta `datos`.
 
+### Tema 4: Rotación automática de registros con logrotate · Integración · 30 min
+
+#### Explicación
+
+Un servicio que escribe sin parar en un `.log` termina llenando el disco y deteniendo toda la máquina. **logrotate** automatiza la limpieza: cuando el archivo supera un tamaño o cumple un periodo, lo renombra, lo comprime y borra las copias más antiguas que `rotate N`.
+
+La opción `copytruncate` copia el contenido al archivo rotado y vacía el original sin cambiar su descriptor, útil cuando el programa no sabe reabrir el archivo tras renombrarlo.
+
+#### Ejemplos
+
+```animacion
+lxv10-logrotate
+```
+
+Instala `logrotate` (`sudo apt-get install -y logrotate`). El guion crea un registro de 4 KB, aplica la regla con `-f` (forzar) usando un archivo de estado propio y muestra el tamaño final.
+
+`aurora-sys/docs/logrotate-aurora.conf`
+
+```conf
+/tmp/aurora-sys/logs-rotar/aurora.log {
+    size 1k
+    rotate 3
+    compress
+    copytruncate
+    missingok
+    notifempty
+}
+```
+
+```bash
+mkdir -p /tmp/aurora-sys/logs-rotar
+dd if=/dev/zero bs=1024 count=4 2>/dev/null | tr '\0' 'A' > /tmp/aurora-sys/logs-rotar/aurora.log
+logrotate -f -s /tmp/lr.state docs/logrotate-aurora.conf
+ls -la /tmp/aurora-sys/logs-rotar | awk '{print $5, $9}' | grep aurora
+```
+
+```salida
+0 aurora.log
+40 aurora.log.1.gz
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta los comandos y comprueba que `aurora.log` queda en `0` bytes y aparece `aurora.log.1.gz` comprimido.
+2. **Rompe y comprueba · 2 min:** sustituye `rotate 3` por `rotar 3` en una copia `docs/logrotate-roto.conf` y prueba en modo depuración con `logrotate -d -s /tmp/lr.state docs/logrotate-roto.conf`. Debe avisar `unknown option 'rotar'`.
+
+**Si no ves eso:** usa una ruta absoluta en el encabezado del bloque de `logrotate-aurora.conf` que coincida exactamente con el archivo creado.
+
+### Tema 5: Automatización declarativa de servidores con Ansible · Integración · 45 min
+
+#### Explicación
+
+Repetir comandos por SSH en diez servidores acaba dejando cada máquina distinta. **Ansible** conecta por SSH sin instalar agentes en los destinos y aplica un archivo YAML (*playbook*) que describe el estado deseado: carpetas, paquetes, archivos y servicios.
+
+Su propiedad clave es la **idempotencia**: si la carpeta y el archivo ya existen con el contenido exacto, la segunda ejecución no modifica nada (`changed=0`). Además, `--check` simula los cambios antes de tocar producción.
+
+#### Ejemplos
+
+```animacion
+lxv10-ansible
+```
+
+Instala `ansible-core` (`sudo apt-get install -y ansible-core`). Con `ansible_connection=local` puedes probar el playbook en tu propia máquina sin configurar SSH.
+
+`aurora-sys/ansible-lab/inventory.ini`
+
+```ini
+[local]
+localhost ansible_connection=local
+```
+
+`aurora-sys/ansible-lab/site.yml`
+
+```yaml
+- name: Preparar servicio Aurora
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Crear carpeta de configuracion
+      ansible.builtin.file:
+        path: /tmp/aurora-ansible
+        state: directory
+        mode: "0755"
+
+    - name: Escribir archivo de entorno
+      ansible.builtin.copy:
+        dest: /tmp/aurora-ansible/app.env
+        content: "APP_ENV=produccion\nPORT=8080\n"
+        mode: "0644"
+```
+
+```bash
+cd ansible-lab
+ansible-playbook -i inventory.ini site.yml
+ansible-playbook -i inventory.ini site.yml
+```
+
+```salida
+PLAY [Preparar servicio Aurora] ************************************************
+TASK [Crear carpeta de configuracion] ******************************************
+changed: [localhost]
+TASK [Escribir archivo de entorno] *********************************************
+changed: [localhost]
+PLAY RECAP *********************************************************************
+localhost                  : ok=2    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+localhost                  : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `ansible-playbook -i inventory.ini site.yml` dos veces y comprueba que pasa de `changed=2` a `changed=0`.
+2. **Rompe y comprueba · 2 min:** borra `/tmp/aurora-ansible/app.env` y ejecuta `ansible-playbook -i inventory.ini site.yml --check`. Debe reportar `changed=1` sin volver a crear el archivo.
+
+**Si no ves eso:** verifica la indentación de 2 espacios en `site.yml`; YAML rechaza tabulaciones.
+
 ## Autoevaluación del capítulo
 
 ```practica

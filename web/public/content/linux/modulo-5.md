@@ -174,6 +174,147 @@ desmontado
 
 **Si no ves eso:** `mount: permission denied` indica que no eres administrador o que el contenedor no lo permite.
 
+### Tema 4: Volúmenes lógicos (LVM) y arreglos RAID por software (mdadm) · Aplicación · 45 min
+
+#### Explicación
+
+Una partición fija cuesta ampliarla cuando el disco se llena. **LVM** (*Logical Volume Manager*) agrupa discos físicos (*PV*, con `pvcreate`) en un grupo (*VG*, con `vgcreate`) y reparte volúmenes lógicos (*LV*, con `lvcreate`) que crecen en caliente con `lvextend`.
+
+**RAID** por software (`mdadm`) combina discos para tolerar fallos: RAID 1 duplica todo en espejo y RAID 5 usa paridad. RAID da disponibilidad si muere un disco, pero nunca sustituye a un respaldo porque un borrado accidental se replica al instante.
+
+#### Ejemplos
+
+```animacion
+lxv05-lvm-raid
+```
+
+Requiere Linux con permisos de administrador, paquetes `lvm2` y `mdadm`, y acceso a dispositivos `loop` y módulos `dm_mod`/`md` del kernel (en contenedores sin privilegios de kernel, `losetup` devuelve `Permission denied` y este guion no puede ejecutarse localmente).
+
+`aurora-sys/scripts/13d_lvm_raid.sh`
+
+```bash
+truncate -s 64M pv1.img pv2.img
+L1=$(losetup --find --show pv1.img)
+L2=$(losetup --find --show pv2.img)
+pvcreate -q "$L1" "$L2"
+vgcreate -q vg_aurora "$L1" "$L2"
+lvcreate -q -L 40M -n lv_datos vg_aurora
+lvextend -L +20M /dev/vg_aurora/lv_datos
+lvs --noheadings -o lv_name,vg_name,lv_size vg_aurora
+lvremove -f -q vg_aurora/lv_datos && vgremove -q vg_aurora
+losetup -d "$L1" "$L2" && rm pv1.img pv2.img
+```
+
+```bash
+sudo bash scripts/13d_lvm_raid.sh
+```
+
+```salida
+  Size of logical volume vg_aurora/lv_datos changed from 40.00 MiB (10 extents) to 60.00 MiB (15 extents).
+  Logical volume vg_aurora/lv_datos successfully resized.
+  lv_datos vg_aurora 60.00m
+```
+
+Para crear un espejo RAID 1 en dos discos de prueba (`L3` y `L4`) y revisar su estado en `/proc/mdstat`:
+
+```bash
+sudo mdadm --create /dev/md0 --level=1 --raid-devices=2 "$L3" "$L4"
+cat /proc/mdstat
+sudo mdadm --stop /dev/md0
+```
+
+```salida
+Personalities : [raid1]
+md0 : active raid1 loop3[1] loop2[0]
+      63424 blocks super 1.2 [2/2] [UU]
+```
+
+#### Comprueba que funciona
+
+1. En una máquina virtual Linux con `lvm2` y `mdadm`, ejecuta `sudo bash scripts/13d_lvm_raid.sh` y comprueba que `lv_datos` crece de 40 MiB a 60 MiB sin desmontar nada.
+2. **Rompe y comprueba · 2 min:** pide más espacio del que existe con `sudo lvextend -L +200M /dev/vg_aurora/lv_datos` antes de borrar el volumen. LVM detiene el cambio con `Insufficient free space` sin dañar los datos.
+
+**Si no ves eso:** `losetup: cannot find an unused loop device: Permission denied` significa que estás en un contenedor sin acceso a dispositivos de bloque; pruébalo en una máquina virtual Ubuntu o Debian.
+
+### Tema 5: Compilar software desde el código fuente (configure, make, install) · Aplicación · 35 min
+
+#### Explicación
+
+A veces necesitas una versión más nueva que la del repositorio o una opción desactivada en el paquete oficial. Compilar desde el código fuente sigue tres pasos: `./configure` revisa el compilador y fija la ruta con `--prefix`, `make` compila solo lo necesario y `make install` copia el binario.
+
+Instalar con `--prefix="$PWD/local"` te permite probar sin tocar `/usr/bin` ni usar `sudo`, y desinstalar borrando una sola carpeta.
+
+#### Ejemplos
+
+```animacion
+lxv05-compilar
+```
+
+Necesitas `gcc` y `make` (`sudo apt-get install -y build-essential`). Crea la carpeta `fuente` con un programa mínimo en C, su `configure` y su `Makefile`.
+
+`aurora-sys/fuente/saludo.c`
+
+```c
+#include <stdio.h>
+int main(void) {
+    printf("aurora-cli 1.0 listo\n");
+    return 0;
+}
+```
+
+`aurora-sys/fuente/configure`
+
+```bash
+#!/usr/bin/env bash
+set -e
+PREFIX="/usr/local"
+for arg in "$@"; do
+  case "$arg" in
+    --prefix=*) PREFIX="${arg#*=}" ;;
+  esac
+done
+command -v gcc >/dev/null || { echo "falta gcc"; exit 1; }
+printf "PREFIX=%s\n" "$PREFIX" > config.mk
+echo "Configurado con PREFIX=$PREFIX"
+```
+
+`aurora-sys/fuente/Makefile`
+
+```makefile
+include config.mk
+
+aurora-cli: saludo.c
+	gcc -O2 -Wall -o aurora-cli saludo.c
+
+install: aurora-cli
+	mkdir -p $(PREFIX)/bin
+	cp aurora-cli $(PREFIX)/bin/aurora-cli
+
+clean:
+	rm -f aurora-cli
+```
+
+```bash
+cd fuente && chmod +x configure
+./configure --prefix="$PWD/local" && make && make install
+./local/bin/aurora-cli
+```
+
+```salida
+Configurado con PREFIX=/tmp/aurora-sys/fuente/local
+gcc -O2 -Wall -o aurora-cli saludo.c
+mkdir -p /tmp/aurora-sys/fuente/local/bin
+cp aurora-cli /tmp/aurora-sys/fuente/local/bin/aurora-cli
+aurora-cli 1.0 listo
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta el ciclo completo y verifica que `./local/bin/aurora-cli` imprime `aurora-cli 1.0 listo`.
+2. **Rompe y comprueba · 2 min:** quita el `;` de `return 0;` en `saludo.c` y ejecuta `make`. Debe detenerse con `error: expected ';' before '}' token` y `make: *** [Makefile:4: aurora-cli] Error 1`.
+
+**Si no ves eso:** en `Makefile`, las líneas debajo de cada objetivo deben llevar una tabulación real, nunca espacios (`missing separator`).
+
 ## Autoevaluación del capítulo
 
 ```practica

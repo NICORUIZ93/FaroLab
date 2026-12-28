@@ -169,6 +169,90 @@ no resuelve
 
 **Si no ves eso:** `.test` está reservado para pruebas, así que nunca existe en internet.
 
+### Tema 4: Asignación automática de red con DHCP (dnsmasq) · Aplicación · 35 min
+
+#### Explicación
+
+**DHCP** entrega automáticamente IP, máscara, puerta de enlace y DNS a cada equipo nuevo sin configurarlo a mano. El intercambio sigue cuatro pasos (**DORA**): el cliente envía *Discover*, el servidor responde *Offer*, el cliente confirma *Request* y el servidor sella la concesión con *Ack*.
+
+Con `dnsmasq` declaras en un solo archivo el rango dinámico (`dhcp-range`), las opciones de red (`dhcp-option`) y las reservas fijas por dirección MAC (`dhcp-host`) para servidores cuya IP nunca debe cambiar.
+
+#### Ejemplos
+
+```animacion
+lxv06-dhcp
+```
+
+Instala `dnsmasq` (`sudo apt-get install -y dnsmasq`) y valida el archivo con `--test` antes de tocar el servicio real.
+
+`aurora-sys/docs/dhcp-aurora.conf`
+
+```ini
+interface=eth0
+dhcp-range=192.168.50.100,192.168.50.200,12h
+dhcp-option=option:router,192.168.50.1
+dhcp-option=option:dns-server,192.168.50.1
+dhcp-host=52:54:00:12:34:56,servidor-db,192.168.50.10
+```
+
+```bash
+dnsmasq --test -C docs/dhcp-aurora.conf
+```
+
+```salida
+dnsmasq: syntax check OK.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `dnsmasq --test -C docs/dhcp-aurora.conf` y verifica `syntax check OK.`.
+2. **Rompe y comprueba · 2 min:** cambia `192.168.50.200` por `192.168.50.999` en una copia `docs/dhcp-roto.conf` y repite `dnsmasq --test -C docs/dhcp-roto.conf`. Debe fallar con `dnsmasq: bad dhcp-range at line 2 of docs/dhcp-roto.conf`.
+
+**Si no ves eso:** instala `dnsmasq`; validar con `--test` no abre puertos ni requiere reiniciar el servicio de red.
+
+### Tema 5: Sincronización de reloj con NTP y chrony · Aplicación · 30 min
+
+#### Explicación
+
+Si el reloj de un servidor se adelanta o atrasa unos segundos, fallan los certificados TLS, caducan tokens JWT antes de tiempo y los registros de dos máquinas dejan de coincidir. **NTP** sincroniza la hora contra servidores de referencia organizados por estratos.
+
+En Linux moderno el servicio estándar es **chrony** (`chronyd` + `chronyc`). Corrige pequeñas desviaciones acelerando o frenando el reloj poco a poco (*slew*) para no romper temporizadores, y solo da un salto (*step*) si el desfase supera `makestep` al arrancar.
+
+#### Ejemplos
+
+```animacion
+lxv06-ntp
+```
+
+Instala `chrony` (`sudo apt-get install -y chrony`). La opción `-p` analiza el archivo y muestra las directivas efectivas sin modificar el reloj del sistema.
+
+`aurora-sys/docs/chrony-aurora.conf`
+
+```conf
+pool pool.ntp.org iburst
+makestep 1.0 3
+driftfile /var/lib/chrony/chrony.drift
+```
+
+```bash
+chronyd -p -f docs/chrony-aurora.conf
+```
+
+```salida
+pool pool.ntp.org iburst
+makestep 1.0 3
+driftfile /var/lib/chrony/chrony.drift
+```
+
+En un servidor Linux con `systemd` (no dentro de un contenedor sin permiso `CAP_SYS_TIME`), consulta el estado real del reloj con `chronyc tracking` y las fuentes activas con `chronyc sources -v`.
+
+#### Comprueba que funciona
+
+1. Ejecuta `chronyd -p -f docs/chrony-aurora.conf` y comprueba que imprime las tres líneas sin errores.
+2. **Rompe y comprueba · 2 min:** escribe `piscina pool.ntp.org` en `docs/chrony-roto.conf` y ejecuta `chronyd -p -f docs/chrony-roto.conf`. Debe abortar con `Fatal error : Invalid directive at line 1`.
+
+**Si no ves eso:** instala el paquete `chrony`; si ejecutas `chronyc tracking` en un contenedor, verás `506 Cannot talk to daemon` porque el reloj lo controla el anfitrión.
+
 ## Autoevaluación del capítulo
 
 ```practica

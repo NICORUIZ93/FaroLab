@@ -6559,6 +6559,14 @@
       {
         "title": "Discos, particiones, montaje y /etc/fstab sin bloquear el arranque",
         "fragment": "tema-3-discos-particiones-montaje-y-etc-fstab-sin-bloquear-el-arranque"
+      },
+      {
+        "title": "Volúmenes lógicos (LVM) y arreglos RAID por software (mdadm)",
+        "fragment": "tema-4-volumenes-logicos-lvm-y-arreglos-raid-por-software-mdadm"
+      },
+      {
+        "title": "Compilar software desde el código fuente (configure, make, install)",
+        "fragment": "tema-5-compilar-software-desde-el-codigo-fuente-configure-make-install"
       }
     ],
     "6": [
@@ -6573,6 +6581,14 @@
       {
         "title": "Resolución DNS (dig, /etc/hosts) y diagnóstico de rutas",
         "fragment": "tema-3-resolucion-dns-dig-etc-hosts-y-diagnostico-de-rutas"
+      },
+      {
+        "title": "Asignación automática de red con DHCP (dnsmasq)",
+        "fragment": "tema-4-asignacion-automatica-de-red-con-dhcp-dnsmasq"
+      },
+      {
+        "title": "Sincronización de reloj con NTP y chrony",
+        "fragment": "tema-5-sincronizacion-de-reloj-con-ntp-y-chrony"
       }
     ],
     "7": [
@@ -6587,6 +6603,10 @@
       {
         "title": "Túneles SSH (Local Port Forwarding) para bases de datos privadas",
         "fragment": "tema-3-tuneles-ssh-local-port-forwarding-para-bases-de-datos-privadas"
+      },
+      {
+        "title": "Compartir carpetas en red con NFS y Samba (SMB)",
+        "fragment": "tema-4-compartir-carpetas-en-red-con-nfs-y-samba-smb"
       }
     ],
     "8": [
@@ -6601,6 +6621,10 @@
       {
         "title": "Procesar JSON real en terminal con jq y códigos de salida claros",
         "fragment": "tema-3-procesar-json-real-en-terminal-con-jq-y-codigos-de-salida-claros"
+      },
+      {
+        "title": "Control de versiones en terminal con Git",
+        "fragment": "tema-4-control-de-versiones-en-terminal-con-git"
       }
     ],
     "9": [
@@ -6629,6 +6653,14 @@
       {
         "title": "Rotación de backups (retención 7 días) con script verificable",
         "fragment": "tema-3-rotacion-de-backups-retencion-7-dias-con-script-verificable"
+      },
+      {
+        "title": "Rotación automática de registros con logrotate",
+        "fragment": "tema-4-rotacion-automatica-de-registros-con-logrotate"
+      },
+      {
+        "title": "Automatización declarativa de servidores con Ansible",
+        "fragment": "tema-5-automatizacion-declarativa-de-servidores-con-ansible"
       }
     ],
     "11": [
@@ -6643,6 +6675,10 @@
       {
         "title": "Diagnóstico profundo de fallos: strace, dmesg y logs del kernel",
         "fragment": "tema-3-diagnostico-profundo-de-fallos-strace-dmesg-y-logs-del-kernel"
+      },
+      {
+        "title": "Aprovisionamiento inicial de servidores con cloud-init",
+        "fragment": "tema-4-aprovisionamiento-inicial-de-servidores-con-cloud-init"
       }
     ],
     "12": [

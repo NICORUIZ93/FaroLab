@@ -187,6 +187,58 @@ openat(AT_FDCWD, "/etc/aurora.conf", O_RDONLY) = -1 ENOENT (No such file or dire
 
 **Si no ves eso:** instala `strace`; en contenedores puede necesitar permisos extra.
 
+### Tema 4: Aprovisionamiento inicial de servidores con cloud-init · Experto · 35 min
+
+#### Explicación
+
+Al lanzar una máquina virtual Linux en la nube o en un hipervisor local, no quieres entrar a mano a crear usuarios, instalar paquetes y abrir el firewall. **cloud-init** lee un archivo `user-data` en el primer arranque y deja el servidor listo antes del primer SSH.
+
+El archivo debe empezar en la primera línea por `#cloud-config` seguido de YAML válido. Antes de subirlo a un proveedor, `cloud-init schema --config-file` comprueba que cada sección cumpla el esquema oficial.
+
+#### Ejemplos
+
+```animacion
+lxv11-cloud-init
+```
+
+Instala `cloud-init` (`sudo apt-get install -y cloud-init`). Sustituye la llave pública de ejemplo por tu propia `~/.ssh/id_ed25519.pub` antes de usarlo en una máquina real.
+
+`aurora-sys/docs/user-data.yaml`
+
+```yaml
+#cloud-config
+users:
+  - name: deploy
+    groups: sudo
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyForLabOnly deploy@aurora
+packages:
+  - curl
+  - ufw
+write_files:
+  - path: /etc/aurora.conf
+    content: |
+      env=produccion
+runcmd:
+  - ufw allow 22/tcp
+```
+
+```bash
+cloud-init schema --config-file docs/user-data.yaml
+```
+
+```salida
+Valid schema docs/user-data.yaml
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `cloud-init schema --config-file docs/user-data.yaml` y comprueba que responde `Valid schema docs/user-data.yaml`.
+2. **Rompe y comprueba · 2 min:** cambia la sección `packages:` por `packages: 123` en una copia `docs/user-data-roto.yaml` y repite la validación. Debe fallar con `Error: Cloud config schema errors: packages: 123 is not of type 'array'`.
+
+**Si no ves eso:** revisa que `#cloud-config` esté en la línea 1 sin espacios delante; si falta, `cloud-init` no reconoce el archivo como configuración declarativa.
+
 ## Autoevaluación del capítulo
 
 ```practica

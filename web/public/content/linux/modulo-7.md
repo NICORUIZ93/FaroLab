@@ -211,6 +211,71 @@ túnel cerrado
 
 **Si no ves eso:** el puerto local 9000 debe estar libre.
 
+### Tema 4: Compartir carpetas en red con NFS y Samba (SMB) · Integración · 40 min
+
+#### Explicación
+
+Cuando varios equipos necesitan leer y escribir la misma carpeta en red, Linux ofrece dos estándares. **NFS** es nativo entre servidores Linux: se declara en `/etc/exports`, se aplica con `exportfs -ra` y se monta como cualquier disco local.
+
+**Samba** implementa el protocolo **SMB** para compartir carpetas con clientes Windows, macOS y Linux desde un único archivo `smb.conf`. Antes de reiniciar `smbd`, `testparm -s` valida la sintaxis y muestra los parámetros efectivos.
+
+#### Ejemplos
+
+```animacion
+lxv07-nfs-samba
+```
+
+Instala las herramientas de validación (`sudo apt-get install -y samba-common-bin`). Primero documenta una exportación NFS restringida a tu subred local y luego valida el recurso Samba con `testparm`.
+
+`aurora-sys/docs/exports.ejemplo`
+
+```conf
+/srv/aurora 192.168.50.0/24(rw,sync,no_subtree_check)
+```
+
+`aurora-sys/docs/smb-aurora.conf`
+
+```ini
+[global]
+   workgroup = AURORA
+   server string = Servidor Aurora
+   security = user
+
+[compartida]
+   path = /srv/aurora
+   browsable = yes
+   read only = no
+```
+
+```bash
+testparm -s docs/smb-aurora.conf
+```
+
+```salida
+Load smb config files from docs/smb-aurora.conf
+Loaded services file OK.
+Server role: ROLE_STANDALONE
+
+# Global parameters
+[global]
+	security = USER
+	server string = Servidor Aurora
+	workgroup = AURORA
+	idmap config * : backend = tdb
+
+
+[compartida]
+	path = /srv/aurora
+	read only = No
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `testparm -s docs/smb-aurora.conf` y verifica `Loaded services file OK.` y la sección `[compartida]`.
+2. **Rompe y comprueba · 2 min:** cambia `read only = no` por `read onlys = no` en una copia `docs/smb-roto.conf` y ejecuta `testparm -s docs/smb-roto.conf`. Debe avisar `Unknown parameter encountered: "read onlys"`.
+
+**Si no ves eso:** instala `samba-common-bin`; los avisos sobre `/run/samba` son normales cuando solo validas un archivo local sin haber iniciado el demonio `smbd`.
+
 ## Autoevaluación del capítulo
 
 ```practica
