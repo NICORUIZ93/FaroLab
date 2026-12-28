@@ -12,7 +12,7 @@
 mkdir -p ~/labs/mongodb/aurora/m07 && cd ~/labs/mongodb/aurora/m07
 ```
 
-Solo necesitas Docker. El servidor arranca como **conjunto de réplicas** de un nodo, que más adelante exigen las transacciones.
+Solo necesitas Docker. El servidor arranca como **conjunto de réplicas** de un nodo, como requieren las transacciones y los Change Streams.
 
 `m07/docker-compose.yml`
 

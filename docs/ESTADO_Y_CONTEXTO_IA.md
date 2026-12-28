@@ -112,9 +112,8 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 
 ### Grupo C — Pendientes puntuales y cursos de matemáticas/ingeniería
 
-1. **SQL (`sql`, 16 módulos — 15/16 en v4):**
-   - `M0–M13` y `M15` reescritos en v4 con salidas ejecutadas (0 capturas, 33 % comentados, 9 *Rompe*).
-   - **Pendiente:** migrar **`sql/modulo-14.md`** (Replicación y alta disponibilidad), actualmente en formato anterior (`#### Objetivos` / `#### Cómo funciona`).
+1. **SQL (`sql`, 16/16 en v4):**
+   - `M0–M15` completos en v4 con salidas ejecutadas (`modulo-14.md` migrado el 2026-12-27 con 3 animaciones `sqlx14-*`). Pendientes: capturas reales (`figures/`), subir comentarios de intención (33 %) y *Rompe y comprueba*.
 
 2. **Matemáticas, Física, Circuitos, Electrónica y Control (12 cursos — 128 módulos):**
    - `control-1` (21), `senales-sistemas` (13), `control-2` (12), `ecuaciones-diferenciales` (12; 10 en v4), `electronica-i` (11), `matematicas-base` (11), `electronica-potencia` (10), `calculo` (9; 3 en v4), `fisica-em` (8), `circuitos-i` (8), `circuitos-ii` (7), `algebra-lineal` (6).
@@ -127,7 +126,7 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 | Prioridad | Objetivo | Por qué va aquí |
 |---|---|---|
 | **P0 (Hecho)** | Mantener **CI en verde (`web` E2E + `farologistica-*`)** y **CD Orange Pi / CloudFront** funcionando | Sin CI verde no hay garantía real de publicación en la Orange Pi ni protección contra regresiones |
-| **P1** | **Migrar `sql/modulo-14.md` a formato v4** | Es el único módulo de software/datos suelto que quedó en formato anterior |
+| **P1 (Hecho)** | **Migrar `sql/modulo-14.md` a formato v4** | Completado el 2026-12-27 (SQL 16/16 en v4 con 3 animaciones `sqlx14-*`) |
 | **P1.5** | **Agregar capturas reales (`figures/*.png`) en los 9 cursos con 0 imágenes** (`java`, `spring-microservices`, `clean-code`, `ios`, `linux`, `sql`, `stack-aurora`, `react`, `pruebas-carga`) y ampliar `mongodb` (1) y `spring-boot` (2) | Cerrar la Regla 1 de `ESTANDAR.md` en todo el catálogo de software |
 | **P2** | **Agregar *Rompe y comprueba* y subir comentarios de intención** (`clean-code`, `pruebas-carga`, `stack-aurora`, `spring-microservices` para Regla 5; `ios`, `sql`, `react`, `mongodb`, `cloud`, `ciberseguridad` para Regla 9) | Homogeneizar el aprendizaje consciente y las pruebas de error en los cursos reescritos |
 | **P2.5** | **Spring Boot M16 (WebSockets con varias copias y broker externo)** y **refactor de `lesson-viewer.ts`** (2.324 líneas) | Cerrar el pendiente técnico anotado en `PLAN.md` y reducir la deuda de mantenimiento del lector Angular |

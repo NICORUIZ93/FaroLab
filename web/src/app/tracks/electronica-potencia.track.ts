@@ -20,7 +20,7 @@ export const ELECTRONICA_POTENCIA_MODULES: CourseModule[] = [
     'Ejercicios de Dispositivos verificados.'
   ),
   m(2, 'Cálculo térmico, disipadores y circuitos de disparo (Gate Drivers)', 'Térmica y Drivers', 'Aplicación', '2 h', '#b45309',
-    'Resistencias térmicas \(R_{\theta JA}\), bootstrap de lado alto y tiempo muerto (*dead-time*).',
+    'Resistencias térmicas RθJA, bootstrap de lado alto y tiempo muerto (dead-time).',
     ['Marco teórico y modelo térmico', 'Ejemplo resuelto', 'Ejercicios propuestos'],
     ['Resolver procedimiento paso a paso de Térmica y Drivers'],
     ['¿Qué límite físico o normativo rige Térmica y Drivers?'],
@@ -28,7 +28,7 @@ export const ELECTRONICA_POTENCIA_MODULES: CourseModule[] = [
     'Ejercicios de Térmica y Drivers verificados.'
   ),
   m(3, 'Rectificadores no controlados y controlados (Tiristores/SCR)', 'Rectificadores', 'Aplicación', '2 h', '#b45309',
-    'Puentes monofásicos/trifásicos, rizado, filtrado capacitivo y ángulo de disparo \(\alpha\).',
+    'Puentes monofásicos/trifásicos, rizado, filtrado capacitivo y ángulo de disparo α.',
     ['Marco teórico y ecuaciones exactas', 'Ejemplo resuelto', 'Ejercicios propuestos'],
     ['Resolver procedimiento paso a paso de Rectificadores'],
     ['¿Qué límite físico o normativo rige Rectificadores?'],
@@ -36,7 +36,7 @@ export const ELECTRONICA_POTENCIA_MODULES: CourseModule[] = [
     'Ejercicios de Rectificadores verificados.'
   ),
   m(4, 'Convertidor DC-DC Reductor (Buck) en modo continuo y discontinuo', 'Convertidor Buck', 'Aplicación', '2,5 h', '#b45309',
-    'Balance volt-segundo en el inductor, ciclo útil \(D = V_o/V_i\) y dimensionado de \(L\) y \(C\).',
+    'Balance volt-segundo en el inductor, ciclo útil D = Vo/Vi y dimensionado de L y C.',
     ['Marco teórico y ecuaciones exactas', 'Ejemplo resuelto', 'Ejercicios propuestos'],
     ['Resolver procedimiento paso a paso de Convertidor Buck'],
     ['¿Qué límite físico o normativo rige Convertidor Buck?'],
@@ -44,7 +44,7 @@ export const ELECTRONICA_POTENCIA_MODULES: CourseModule[] = [
     'Ejercicios de Convertidor Buck verificados.'
   ),
   m(5, 'Convertidor DC-DC Elevador (Boost) y Buck-Boost', 'Boost/Buck-Boost', 'Integración', '2,5 h', '#b45309',
-    'Ecuación \(V_o = V_i/(1-D)\), polo en semiplano derecho y límites de eficiencia.',
+    'Ecuación Vo = Vi/(1-D), polo en semiplano derecho y límites de eficiencia.',
     ['Marco teórico y ecuaciones exactas', 'Ejemplo resuelto', 'Ejercicios propuestos'],
     ['Resolver procedimiento paso a paso de Boost/Buck-Boost'],
     ['¿Qué límite físico o normativo rige Boost/Buck-Boost?'],

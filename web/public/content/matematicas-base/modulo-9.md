@@ -1,10 +1,12 @@
 # Módulo 9: Geometría analítica: distancias, rectas y cónicas
 
-La geometría analítica describe formas con ecuaciones: una circunferencia es \(x^2 + y^2 = r^2\), una antena parabólica es \(y = \frac{x^2}{4p}\). En ingeniería la usas para posicionar un robot, saber si un punto está al alcance de un brazo, diseñar una antena o leer el diagrama de Lissajous de un osciloscopio. Es el último capítulo de Matemáticas Base y cierra con el **Taller 9**: el espacio de trabajo de un brazo robótico y el foco de una antena.
+La geometría analítica describe formas con ecuaciones: una circunferencia es \(x^2 + y^2 = r^2\), una antena parabólica es \(y = \frac{x^2}{4p}\). En ingeniería la usas para posicionar un robot, saber si un punto está al alcance de un brazo, diseñar una antena o leer el diagrama de Lissajous de un osciloscopio. Cierra los temas teóricos de Matemáticas Base antes del integrador final y termina con el **Taller 9**: el espacio de trabajo de un brazo robótico y el foco de una antena.
 
 > 📖 **Lee en tu libro:** Zill & Dewar, capítulo 4, secciones 4.1 a 4.3, y capítulo 11, secciones 11.1 a 11.3 (PDF 184–205 y 498–519).
 
 **Vienes de:** [Módulo 8: Identidades trigonométricas](/curso/matematicas-base/8).
+
+**Sigues con:** [Módulo 10: Integrador de admisión](/curso/matematicas-base/10).
 
 ## Aprende construyendo
 

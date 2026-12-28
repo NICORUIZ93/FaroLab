@@ -12,7 +12,7 @@
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#ios)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
-Este curso usa **Swift** y se trabaja en **Xcode** (solo en Mac), no en VS Code. El código va en archivos `.swift` y se ejecuta con el botón de reproducir de Xcode. Lo que debes instalar está más abajo en este módulo.
+Este curso usa **Swift**. En este módulo 0 trabajas directo en la terminal con **Swift Package Manager** (sin necesitar Xcode completo todavía); a partir del módulo 1 (SwiftUI y simulador de iPhone) sí usarás **Xcode** en Mac. El código va en archivos `.swift`. Lo que debes instalar está justo arriba en «Punto de partida».
 
 ## Aprende construyendo
 

@@ -69,7 +69,7 @@ export const SQL_MODULES: CourseModule[] = [
     ['ACID y transacciones: todo o nada', 'Niveles de aislamiento y MVCC', 'Bloqueo pesimista, optimista y deadlocks'],
     ['Un fallo a mitad no deja restos', 'La misma consulta, dos respuestas', 'Dos compradores, una unidad'],
     ['En Read Committed, ¿pueden dos lecturas de una transacción dar distinto? Responde sí o no.', '¿Cómo se previene un deadlock entre dos filas? Bloqueando siempre en el mismo ...'],
-    ['SQLite 3'],
+    ['SQLite 3', 'PostgreSQL', 'Docker'],
     'Compras concurrentes sin sobreventa, comprobadas'),
   m(10, 'Vistas (VIEW), Triggers de auditoría y funciones/procedimientos', 'Vistas y triggers', 'Experto', '2 h 20 min', '#0e7490',
     'Vistas, triggers de auditoría y rutinas en PostgreSQL.',

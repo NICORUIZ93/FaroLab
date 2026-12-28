@@ -598,15 +598,15 @@ Si mañana Reparto decide que una ciudad con pedidos sin entregar no se puede de
 
 ```practica
 id: cc18-mentira
-pregunta: ¿Qué es una "hexagonal de mentira"?
+pregunta: ¿Qué es una "hexagonal de mentira" como la del ejemplo `Mentira.java`?
 opciones:
 - Una hexagonal bien hecha
-- [x] Tener las carpetas y nombres de la hexagonal, pero el dominio sigue dependiendo de la infraestructura
+- [x] Tener las carpetas y capas de fachada, pero con un modelo anémico y capas pasamanos sin reglas de negocio reales
 - Una app sin pruebas
 - Una app sin Spring
-pista: La estructura por fuera, sin la regla de dependencias por dentro.
-paso: Se copian los nombres (puertos, adaptadores) pero el dominio importa JPA/Spring.
-paso: Sin la regla de dependencias respetada, la hexagonal es solo fachada.
+pista: Muchas capas que solo copian datos sin proteger ninguna regla del dominio.
+paso: Se crean puertos, adaptadores y DTOs aunque las reglas reales no existan o vivan fuera del dominio.
+paso: Si las capas solo reenvían datos de un lado a otro, añaden ceremonia sin desacoplar nada útil.
 ```
 
 ```practica

@@ -237,6 +237,7 @@ import { SQLX09_ACID, SQLX09_AISLAMIENTO, SQLX09_BLOQUEOS } from './codigo-vivo/
 import { SQLX11_JSON, SQLX11_FTS, SQLX11_PART } from './codigo-vivo/sql-m11-v4';
 import { SQLX12_INYECCION, SQLX12_BACKUP, SQLX12_EXPAND } from './codigo-vivo/sql-m12-v4';
 import { SQLX13_ESTRELLA } from './codigo-vivo/sql-m13-v4';
+import { SQLX14_STREAMING, SQLX14_FAILOVER, SQLX14_LECTURAS } from './codigo-vivo/sql-m14-v4';
 import { SQLX15_TABLERO, SQLX15_RFM, SQLX15_AUDITORIA } from './codigo-vivo/sql-m15-v4';
 import { SQLX10_VISTA, SQLX10_TRIGGER, SQLX10_PROC } from './codigo-vivo/sql-m10-v4';
 import { SQLX07_OVER, SQLX07_RANK, SQLX07_LAG } from './codigo-vivo/sql-m07-v4';
@@ -1576,6 +1577,9 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sqlx15-rfm': { title: ANIMATION_TITLES['sqlx15-rfm'], component: CodigoVivoComponent, inputs: { config: SQLX15_RFM } },
   'sqlx15-auditoria': { title: ANIMATION_TITLES['sqlx15-auditoria'], component: CodigoVivoComponent, inputs: { config: SQLX15_AUDITORIA } },
   'sqlx13-estrella': { title: ANIMATION_TITLES['sqlx13-estrella'], component: CodigoVivoComponent, inputs: { config: SQLX13_ESTRELLA } },
+  'sqlx14-streaming': { title: ANIMATION_TITLES['sqlx14-streaming'], component: CodigoVivoComponent, inputs: { config: SQLX14_STREAMING } },
+  'sqlx14-failover': { title: ANIMATION_TITLES['sqlx14-failover'], component: CodigoVivoComponent, inputs: { config: SQLX14_FAILOVER } },
+  'sqlx14-lecturas': { title: ANIMATION_TITLES['sqlx14-lecturas'], component: CodigoVivoComponent, inputs: { config: SQLX14_LECTURAS } },
   'sqlx12-inyeccion': { title: ANIMATION_TITLES['sqlx12-inyeccion'], component: CodigoVivoComponent, inputs: { config: SQLX12_INYECCION } },
   'sqlx12-backup': { title: ANIMATION_TITLES['sqlx12-backup'], component: CodigoVivoComponent, inputs: { config: SQLX12_BACKUP } },
   'sqlx12-expand': { title: ANIMATION_TITLES['sqlx12-expand'], component: CodigoVivoComponent, inputs: { config: SQLX12_EXPAND } },

@@ -628,11 +628,10 @@ Con el override (combinado solo), la base publica el 5432 en `127.0.0.1`. Pidien
 
 ```practica
 id: dk6-composeup
-pregunta: ¿Qué comando levanta todos los servicios definidos en un docker-compose.yml?
+pregunta: ¿Qué comando moderno levanta todos los servicios definidos en `compose.yaml`?
 texto: docker compose up
-texto: docker-compose up
-pista: "Up" = arriba.
-paso: compose describe varios servicios en un archivo.
+pista: "Up" = arriba (sin guion en la CLI moderna de Compose).
+paso: compose.yaml describe varios servicios en un solo archivo.
 paso: docker compose up los arranca todos juntos.
 ```
 

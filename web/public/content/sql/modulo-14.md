@@ -4,23 +4,28 @@
 
 **Sigues con:** [Módulo 15: Proyecto final master SQL: tablero analítico completo y auditoría de rendimiento](/curso/sql/15).
 
-Un solo servidor es un único punto de fallo: si se cae, la aplicación se cae. La **replicación** mantiene copias vivas de la base en otros servidores; la **alta disponibilidad** (HA) usa esas copias para seguir operando cuando el principal falla. En PostgreSQL esto se hace con **replicación por streaming** del WAL (el registro de escritura anticipada que ya viste en backups).
-
-> **Nota:** los comandos de los temas 1 y 2 son los de un montaje en servidores y sirven de referencia. En el tema 3 levantas un primario y dos réplicas reales con Docker, con la salida de la ejecución; ahí puedes probar también lo de los dos primeros.
+**Punto de partida:** necesitas Docker con Compose. En el tema 3 levantas un primario y dos réplicas reales de PostgreSQL 18 en `~/labs/sql/aurora/lecturas`. Los temas 1 y 2 explican la configuración equivalente en servidores.
 
 ## Aprende construyendo
 
 ### Tema 1: Replicación por streaming: primario y réplica · Avanzado · 40 min
 
-#### Objetivos
-Al terminar sabrás:
-- qué es el WAL y cómo la réplica lo aplica en continuo.
-- preparar un primario para replicar y crear una réplica con `pg_basebackup`.
-- consultar el retraso (lag) de la réplica.
+#### Explicación
 
-#### Cómo funciona
+Un solo servidor es un único punto de fallo: si se cae, la aplicación se detiene. La **replicación** mantiene copias vivas en otros servidores mediante **streaming del WAL** (el registro de escritura anticipada).
+
+El **primario** acepta escrituras y anota cada cambio en el WAL. Cada **réplica** (hot standby) recibe ese flujo y lo aplica sobre su propia copia, quedando en modo **solo lectura**.
+
+La diferencia en tiempo o bytes entre el primario y la réplica se llama **lag de replicación**. Si crece sin parar, hay un cuello de botella de red o de disco.
+
+#### Ejemplos
+
+```animacion
+sqlx14-streaming
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e0f2fe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#0284c7', 'lineColor': '#334155', 'secondaryColor': '#fef3c7', 'tertiaryColor': '#dcfce7'}}}%%
 flowchart LR
   APP["App (escrituras)"] --> P["Primario"]
   P -->|"stream del WAL"| R1["Réplica 1 (solo lectura)"]
@@ -28,94 +33,109 @@ flowchart LR
   LEC["App (lecturas / reportes)"] --> R1
 ```
 
-El primario acepta escrituras y va anotando cada cambio en el **WAL**. Cada réplica se conecta al primario, recibe ese flujo de WAL y lo aplica sobre su propia copia, quedando casi al día (segundos o menos). Las réplicas son de **solo lectura**: sirven para repartir la carga de reportes (como el tablero del módulo 13) y para ascender a primario si el original muere.
-
-#### Conceptos clave
-- **WAL (Write-Ahead Log):** registro secuencial de todos los cambios; es lo que se transmite a las réplicas.
-- **Réplica de solo lectura (hot standby):** copia viva que atiende consultas de lectura mientras sigue al primario.
-- **Lag de replicación:** cuánto tiempo/bytes va por detrás la réplica; si crece, hay un problema de red o de carga.
-
-#### Implementación paso a paso
+**Ejemplo 1 · Configuración de referencia en servidores**
 
 ```bash
 # En el PRIMARIO: habilitar replicación en postgresql.conf
 #   wal_level = replica
 #   max_wal_senders = 10
-# y permitir la conexión del replicador en pg_hba.conf:
+# Permitir la conexión del replicador en pg_hba.conf:
 #   host replication replicador 10.0.0.0/24 scram-sha-256
 
-# En la RÉPLICA: clonar el primario (deja la réplica lista para arrancar)
+# En la RÉPLICA: clonar el primario y dejarla lista para arrancar (-R)
 pg_basebackup -h 10.0.0.1 -U replicador -D /var/lib/postgresql/data -R -P
 
-# Ya en marcha, medir el retraso desde el PRIMARIO:
+# Medir el retraso desde el PRIMARIO:
 psql -c "SELECT client_addr, state, replay_lag FROM pg_stat_replication;"
 ```
 
-```text
+```salida
  client_addr | state     | replay_lag
 -------------+-----------+------------
  10.0.0.2    | streaming | 00:00:00.012
  10.0.0.3    | streaming | 00:00:00.040
 ```
 
-#### Ejercicio verificable 1
-En un par primario/réplica, inserta una fila en el primario y consúltala en la réplica un segundo después: debe aparecer. Luego intenta escribir en la réplica: PostgreSQL lo rechaza con `cannot execute INSERT in a read-only transaction`. Eso confirma que la réplica sigue al primario y es de solo lectura.
+#### Comprueba que funciona
+
+1. En el laboratorio del tema 3, consulta `pg_stat_replication` en el primario y verifica que `state` dice `streaming` para ambas réplicas.
+2. **Rompe y comprueba · 2 min:** ejecuta `UPDATE pedidos SET estado = 'x'` contra `replica1`. Debes ver `ERROR:  cannot execute UPDATE in a read-only transaction`.
+
+**Si no ves eso:** si `pg_stat_replication` sale vacío, revisa que `pg_hba.conf` permita `replication` y que `replica.sh` haya terminado `pg_basebackup`.
+
+**Para ir más allá:** [Streaming Replication en PostgreSQL](https://www.postgresql.org/docs/current/warm-standby.html) · [pg_stat_replication](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-VIEW).
 
 ### Tema 2: Failover: ascender una réplica cuando el primario muere · Avanzado · 35 min
 
-#### Objetivos
-Al terminar sabrás:
-- qué es un **failover** y la diferencia entre promoción manual y automática.
-- promover una réplica a primario con `pg_ctl promote`.
-- por qué hace falta un punto de entrada estable (VIP o pgBouncer) para que la app no cambie de dirección.
+#### Explicación
 
-#### Cómo funciona
+Un **failover** sustituye el primario caído promoviendo una réplica a primario. Al **promoverse**, deja de seguir el WAL anterior y pasa a aceptar escrituras.
+
+Para que la aplicación no tenga que cambiar de dirección IP en cada caída, se conecta a un **punto de entrada estable** (una IP virtual, un balanceador TCP o un pooler como pgBouncer).
+
+El peligro principal es el **split-brain**: dos nodos creyéndose primario a la vez. Por eso en producción se usa un orquestador (Patroni, repmgr) que aísla (*fencing*) al primario viejo antes de reincorporarlo.
+
+#### Ejemplos
+
+```animacion
+sqlx14-failover
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e0f2fe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#0284c7', 'lineColor': '#334155', 'secondaryColor': '#fee2e2', 'tertiaryColor': '#dcfce7'}}}%%
 flowchart TD
-  P["Primario (caído)"] -. "falla" .-> X((x))
+  P["Primario (caído)"] -. "falla" .-> X(("x"))
   R1["Réplica 1"] -->|"promote"| NP["Nuevo primario"]
   APP["App"] --> VIP["Punto de entrada estable (VIP / pgBouncer)"]
   VIP --> NP
 ```
 
-Si el primario muere, una réplica se **promueve** a primario: deja de seguir el WAL de nadie y empieza a aceptar escrituras. La promoción puede ser manual o la decide un orquestador (Patroni, repmgr). La clave es que la aplicación no debe conocer la IP de cada servidor: apunta a un **punto de entrada estable** (una IP virtual o un pooler como pgBouncer) que se redirige al primario vigente.
-
-#### Conceptos clave
-- **Failover:** sustituir el primario caído por una réplica promovida.
-- **Promoción:** la réplica deja de ser de solo lectura y pasa a aceptar escrituras.
-- **Split-brain:** el error a evitar: dos servidores creyéndose primario a la vez; por eso el viejo primario debe quedar aislado (fencing) antes de reincorporarse.
-
-#### Implementación paso a paso
+**Ejemplo 1 · Promoción manual y comprobación**
 
 ```bash
-# Promover la réplica a primario (promoción manual)
+# Promover la réplica para que deje de seguir el WAL y acepte escrituras
 pg_ctl promote -D /var/lib/postgresql/data
 
-# Confirmar que ya NO está en modo recuperación (false = es primario)
+# Confirmar que ya NO está en modo recuperación (f = ya es primario)
 psql -c "SELECT pg_is_in_recovery();"
 ```
 
-```text
+```salida
  pg_is_in_recovery
 -------------------
  f
 ```
 
-#### Ejercicio verificable 2
-En un laboratorio con primario y una réplica, detén el primario y promueve la réplica con `pg_ctl promote`. Comprueba con `SELECT pg_is_in_recovery();` que devuelve `f` (ya es primario) y que ahora acepta una escritura. Describe qué pasaría si vuelves a encender el viejo primario sin aislarlo: tendrías split-brain. Esa es la razón por la que producción usa un orquestador que hace fencing automático.
+#### Comprueba que funciona
+
+1. Comprueba con `SELECT pg_is_in_recovery();` que una réplica devuelve `t` antes de promoverse y `f` después de ejecutar `pg_ctl promote`.
+2. **Rompe y comprueba · 2 min:** imagina que vuelves a encender el primario viejo sin aislarlo ni reconstruirlo. Habría **split-brain**: dos servidores aceptando escrituras divergentes.
+
+**Si no ves eso:** si `pg_is_in_recovery()` sigue en `t`, confirma que `pg_ctl promote` apuntó al mismo `PGDATA` que ejecuta el proceso de PostgreSQL.
+
+**Para ir más allá:** [Failover en PostgreSQL](https://www.postgresql.org/docs/current/warm-standby-failover.html) · [Patroni](https://patroni.readthedocs.io/).
 
 ### Tema 3: Repartir las lecturas entre réplicas · Avanzado · 45 min
 
-#### Objetivos
-Al terminar sabrás:
-- por qué las lecturas se pueden repartir y las escrituras no.
-- pedirle al propio cliente que balancee, sin instalar nada más.
-- reconocer la lectura atrasada, el problema que aparece al repartir.
+#### Explicación
 
-#### Cómo funciona
+Solo el primario acepta escrituras, así que añadir réplicas no acelera los `INSERT`. Las lecturas suelen ser mayoría y sí se pueden repartir entre las réplicas.
+
+PostgreSQL usa su propio protocolo sobre TCP, no HTTP. Sirve un balanceador de capa 4 (HAProxy TCP o NLB), pero `libpq` (la librería de `psql`) ya reparte pasando varios hosts y dos opciones:
+
+- `target_session_attrs`: `read-write` busca al primario; `prefer-standby` prefiere una réplica (y usa el primario si no quedan réplicas).
+- `load_balance_hosts=random` (desde PostgreSQL 16): elige servidor al azar en vez de ir siempre al primero.
+
+Al repartir aparece la **lectura atrasada**: si guardas un cambio y lees enseguida desde una réplica con lag, puedes no ver tu propio cambio. Por eso la confirmación de un pago lee del primario.
+
+#### Ejemplos
+
+```animacion
+sqlx14-lecturas
+```
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e0f2fe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#0284c7', 'lineColor': '#334155', 'secondaryColor': '#fef3c7', 'tertiaryColor': '#dcfce7'}}}%%
 flowchart LR
   APP["Aplicación"] -->|"escrituras: read-write"| P[("Primario")]
   APP -->|"lecturas: al azar"| R1[("Réplica 1")]
@@ -124,27 +144,13 @@ flowchart LR
   P -. "WAL" .-> R2
 ```
 
-Solo el **primario** acepta escrituras, así que agregar réplicas no acelera los `INSERT`. Las lecturas, en cambio, suelen ser la mayoría y cualquier réplica puede atenderlas.
-
-PostgreSQL habla su propio protocolo sobre TCP: no es HTTP. Un balanceador web de capa 7 no lo entiende; sirve uno de **capa 4**, como HAProxy en modo TCP o un NLB. Pero `libpq`, la librería que usan `psql` y muchos lenguajes, ya sabe repartir. Le das varios servidores y dos opciones:
-
-- `target_session_attrs`: qué tipo de servidor buscas. `read-write` encuentra al primario, esté donde esté; `prefer-standby` busca una réplica.
-- `load_balance_hosts=random` (desde PostgreSQL 16): elige al azar en vez de empezar siempre por el primero.
-
-#### Conceptos clave
-- **Reparto por conexión:** se elige servidor al conectar. Con un *pool* de conexiones largas, el reparto queda fijo hasta que se renuevan.
-- **Lectura atrasada:** la réplica va unos milisegundos detrás. Si guardas y lees enseguida, puede que no veas tu propio cambio.
-- **Leer lo propio:** después de escribir, lee del primario, o espera a que la réplica alcance esa posición del WAL.
-
-#### Implementación paso a paso
-
-**1. Un primario y dos réplicas de verdad.** Crea la carpeta `~/labs/sql/aurora/lecturas` con estos archivos:
+**Ejemplo 1 · Primario y dos réplicas reales en Docker**
 
 `lecturas/primario.sh`
 
 ```bash
 #!/bin/bash
-# Se ejecuta una vez, al crear el primario: usuario de replicación y permiso para conectarse
+# Se ejecuta una vez, al crear el primario: usuario de replicación y permiso en pg_hba.conf
 set -e
 psql -v ON_ERROR_STOP=1 -U postgres -c "CREATE ROLE replicador WITH REPLICATION LOGIN PASSWORD 'laboratorio'"
 echo "host replication replicador all scram-sha-256" >> "$PGDATA/pg_hba.conf"
@@ -154,21 +160,13 @@ echo "host replication replicador all scram-sha-256" >> "$PGDATA/pg_hba.conf"
 
 ```bash
 #!/bin/bash
-# Clona al primario y arranca como réplica (-R escribe la configuración que la mantiene conectada)
+# Clona al primario y arranca como réplica (-R escribe la configuración de seguimiento)
 set -e
 export PGPASSWORD=laboratorio
 until pg_basebackup -h primario -U replicador -D "$PGDATA" -R -X stream 2> /dev/null; do rm -rf "${PGDATA:?}"/*; sleep 1; done
 chmod 700 "$PGDATA"
 exec postgres
 ```
-
-**Nombres que aparecen aquí por primera vez:**
-
-- `sleep`: espera los segundos indicados.
-- `chmod`: cambia quién puede leer, escribir o ejecutar un archivo.
-- `exec`: reemplaza el guion por otro programa.
-- `until`: repite un bloque hasta que un comando salga bien.
-- `export`: define una variable que heredan los programas que lances después.
 
 `lecturas/compose.yaml`
 
@@ -193,7 +191,7 @@ services:
 ```
 
 ```bash
-cd ~/labs/sql/aurora/lecturas
+mkdir -p ~/labs/sql/aurora/lecturas && cd ~/labs/sql/aurora/lecturas
 docker compose up -d > /dev/null 2>&1
 for i in $(seq 60); do [ "$(docker compose exec -T primario psql -U postgres -Atc 'SELECT count(*) FROM pg_stat_replication' 2> /dev/null)" = 2 ] && break; sleep 1; done
 docker compose exec -T primario psql -U postgres -c "SELECT count(*) AS replicas, bool_and(state = 'streaming') AS al_dia FROM pg_stat_replication"
@@ -206,13 +204,13 @@ docker compose exec -T primario psql -U postgres -c "SELECT count(*) AS replicas
 (1 row)
 ```
 
-**2. Una dirección para escribir y otra para leer.** Las dos llevan los mismos tres servidores; cambia lo que piden.
+**Ejemplo 2 · Una dirección para escribir y otra para leer**
 
 `lecturas/repartir.sh`
 
 ```bash
 #!/bin/bash
-# Se ejecuta dentro del primario. Muestra a qué servidor llega cada tipo de conexión
+# Se ejecuta dentro del primario: muestra a qué servidor llega cada tipo de conexión
 export PGPASSWORD=laboratorio
 servidores='host=primario,replica1,replica2 user=postgres dbname=postgres'
 quien="SELECT CASE WHEN pg_is_in_recovery() THEN 'replica' ELSE 'primario' END || ' ' || inet_server_addr()"
@@ -221,10 +219,6 @@ for i in $(seq 60); do psql "$servidores target_session_attrs=prefer-standby loa
 echo "leer: 60 conexiones a $(grep -c replica /tmp/lecturas) réplicas y $(grep -c primario /tmp/lecturas) al primario"
 awk '{ok = ok && ($1 >= 15)} BEGIN {ok = 1} END {print "reparto razonable entre las dos: " (ok ? "sí" : "no")}' /tmp/lecturas
 ```
-
-**Nombres que aparecen aquí por primera vez:**
-
-- `awk`: procesa texto por columnas.
 
 ```bash
 docker compose cp repartir.sh primario:/tmp/repartir.sh > /dev/null 2>&1
@@ -237,7 +231,7 @@ leer: 60 conexiones a 2 réplicas y 0 al primario
 reparto razonable entre las dos: sí
 ```
 
-**3. La lectura atrasada.** Pausamos la aplicación de cambios en una réplica para ver, sin prisa, algo que en producción dura milisegundos.
+**Ejemplo 3 · Lectura atrasada y caída de una réplica**
 
 ```bash
 docker compose exec -T primario psql -U postgres -qc "CREATE TABLE pedidos (id int, estado text); INSERT INTO pedidos VALUES (1, 'pendiente')"
@@ -248,6 +242,9 @@ sleep 1
 for s in primario replica1 replica2; do echo "$s: $(docker compose exec -T $s psql -U postgres -Atc 'SELECT estado FROM pedidos')"; done
 docker compose exec -T replica1 psql -U postgres -qAtc "SELECT pg_wal_replay_resume()" > /dev/null
 docker compose exec -T replica1 psql -U postgres -c "UPDATE pedidos SET estado = 'x'" 2>&1 | head -1
+docker compose stop replica2 > /dev/null 2>&1
+docker compose exec -T primario bash /tmp/repartir.sh | sed -n 2p
+docker compose down -v > /dev/null 2>&1
 ```
 
 ```salida
@@ -255,30 +252,20 @@ primario: pagado
 replica1: pendiente
 replica2: pagado
 ERROR:  cannot execute UPDATE in a read-only transaction
-```
-
-El cliente pagó y, si su siguiente consulta cae en `replica1`, verá «pendiente». Por eso no todas las lecturas se reparten: un reporte sí; la confirmación de un pago, no.
-
-**4. Cae una réplica.** El cliente prueba con otro servidor de la lista, sin cambiar nada:
-
-```bash
-docker compose stop replica2 > /dev/null 2>&1
-docker compose exec -T primario bash /tmp/repartir.sh | sed -n 2p
-docker compose down -v > /dev/null 2>&1
-```
-
-```salida
 leer: 60 conexiones a 1 réplicas y 0 al primario
 ```
 
-#### Ejercicio verificable 3
-Detén también `replica1` y repite el paso 4: `prefer-standby` significa «mejor una réplica, pero si no hay, el primario», así que las 60 conexiones llegan al primario. Cambia a `target_session_attrs=standby` y repite: ahora falla. Decide cuál conviene en cada caso: el primero protege la disponibilidad; el segundo evita que un reporte pesado termine cargando al primario.
+#### Comprueba que funciona
 
-## Qué sigue
+1. En el ejemplo 2, las escrituras van siempre a `primario` y las 60 lecturas se reparten entre las dos réplicas.
+2. En el ejemplo 3, `replica1` muestra `pendiente` mientras el primario ya dice `pagado` (lectura atrasada); al caer `replica2`, las 60 lecturas van a la réplica viva.
+3. **Rompe y comprueba · 2 min:** antes de `docker compose down -v`, detén también `replica1` y repite `repartir.sh`. Con `prefer-standby` las 60 conexiones caen al primario; cambia a `target_session_attrs=standby` y verás que falla.
 
-En el **Módulo 15** cierras el curso: el tablero analítico completo con auditoría de rendimiento, ya sobre una base modelada para analítica (módulo 13) y preparada para no caerse (este módulo).
+**Si no ves eso:** si el contenedor `replica1` no arranca, revisa que `primario.sh` tenga permisos de lectura y que hayas ejecutado `docker compose up -d` dentro de `~/labs/sql/aurora/lecturas`.
 
-## Autoevaluación interactiva
+**Para ir más allá:** [Conexiones y load_balance_hosts en libpq](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-PARAMKEYWORDS).
+
+## Autoevaluación del capítulo
 
 ```practica
 id: sqm14-replica
@@ -290,6 +277,8 @@ opciones:
 - crear índices
 pista: Lecturas y HA.
 solucion: Copia que atiende consultas de lectura y puede sustituir al primario si cae.
+paso: Solo el primario acepta escrituras, así que una réplica no acelera los INSERT.
+paso: Las réplicas descargan las consultas de lectura y sirven como respaldo vivo si cae el primario.
 ```
 
 ```practica
@@ -302,4 +291,6 @@ opciones:
 - que no necesita backups
 pista: Tolerancia a fallos.
 solucion: Hay redundancia para que una caída no detenga el servicio.
+paso: Un único servidor detiene el sistema si falla.
+paso: Con réplicas listas para promoción, el servicio continúa operando ante la caída de un nodo.
 ```

@@ -879,15 +879,15 @@ OK: objeto S3 existe y worker marcó evidencia PROCESADA -> pedidos/2/evidencias
 
 ```practica
 id: fa5-s3
-pregunta: La evidencia (fotos de entrega) se sube a S3 de forma autorizada usando...
+pregunta: En FaroLogística 360, ¿cómo se sube la evidencia (fotos de entrega) a S3 local sin exponer credenciales en el cliente?
 opciones:
-- La clave maestra de AWS en la app
-- [x] Una URL prefirmada (presigned) temporal, sin exponer credenciales en el cliente
-- FTP
-- Correo
-pista: El cliente no debe llevar credenciales de AWS.
-paso: Poner credenciales de AWS en la app las expone.
-paso: Una URL prefirmada permite subir a S3 por un tiempo limitado, sin credenciales.
+- Poniendo la clave maestra de AWS dentro de la app móvil
+- [x] El cliente envía el archivo al backend, y Spring Boot usa `S3Client` (sin exponer credenciales en el cliente) para guardarlo en Floci/S3
+- Por FTP directo al bucket
+- Por correo electrónico
+pista: El cliente móvil nunca debe llevar credenciales de S3/AWS.
+paso: Poner credenciales de S3 en la app móvil las expone a cualquiera que inspeccione la aplicación.
+paso: El backend autentica al usuario y sube el objeto a S3/Floci mediante `AwsLocalConfiguration` (`S3Client` con `pathStyleAccessEnabled(true)`).
 ```
 
 ```practica

@@ -424,5 +424,5 @@ pregunta: Para abrir una shell DENTRO de un contenedor en ejecución, ¿qué com
 texto: docker exec
 pista: Ejecuta un comando dentro del contenedor vivo.
 paso: docker run crea uno nuevo; aquí el contenedor ya corre.
-paso: docker exec -it <c> bash entra a una shell dentro de él.
+paso: docker exec -it <c> sh (o bash si la imagen lo incluye) entra a una shell dentro de él.
 ```
