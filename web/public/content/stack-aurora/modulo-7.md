@@ -149,8 +149,6 @@ npx tsx --test --test-reporter=spec pruebas/total.test.ts 2>&1 | grep -vE 'durat
 ℹ todo 0
 ```
 
-![Captura real (Node 22 --experimental-strip-types --test): 3/3 pruebas unitarias de total.ts en verde](./figures/m07-tema1-terminal.png)
-
 #### Comprueba que funciona
 
 Terminan en `pass 3` y `fail 0`.

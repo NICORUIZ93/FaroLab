@@ -600,8 +600,6 @@ suscrito al pedido 7 en :18081
 0
 ```
 
-![Captura real (OpenJDK 25.0.5.1 + Spring Boot 4.2.0): dos copias aisladas con enableSimpleBroker (0 mensajes recibidos)](./figures/m16-tema7-dos-copias.png)
-
 **Ejemplo 2 · Activar `enableStompBrokerRelay` con Reactor Netty**
 
 Spring necesita un cliente TCP para hablar con el broker externo. En `build.gradle.kts` se añade `reactor-netty`:

@@ -79,8 +79,6 @@ sqlite3 -box aurora.db < crear.sql
 └─────────────────┴─────────┴─────────────┘
 ```
 
-![Captura real (SQLite 3.54.0): creación y esquema de la tabla productos](./figures/m00-tema1-terminal.png)
-
 #### Comprueba que funciona
 
 1. Ejecuta el ejemplo: salen cinco columnas.

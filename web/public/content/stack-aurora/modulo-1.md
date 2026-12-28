@@ -147,8 +147,6 @@ pedidos escuchando en el puerto 3000
 {"error":"pedido no encontrado"}  -> 404
 ```
 
-![Captura real (Node 22 + Express): GET /pedidos, /pedidos/1 y 404 en puerto 3456](./figures/m01-tema1-terminal.png)
-
 #### Comprueba que funciona
 
 La lista y el pedido 1 responden JSON; el 9 responde `404`. Si ves `EADDRINUSE`, otro programa ocupa el puerto 3000: ciérralo o cambia el número en `server.ts`.

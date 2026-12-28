@@ -1299,7 +1299,7 @@ Un commit por paso en verde. Si el paso siguiente sale mal, `git restore .` vuel
 
 1. Ejecuta `git add .` y `git commit -m "Rechazar modalidades desconocidas en Liquidador"`. Debes ver: una línea entre corchetes que termina con `Rechazar modalidades desconocidas en Liquidador`, seguida del resumen de archivos cambiados.
 
-**Rompe y comprueba · 2 min:** comenta la validación de modalidad desconocida en `Liquidador.java` y corre `./gradlew test`. `LiquidadorTest` debe ponerse en rojo atrapando la regresión; vuelve a activarla.
+**Rompe y comprueba · 2 min:** en `Modalidad.java`, cambia el `throw` del final de `desdeCodigo` por `return NORMAL;` y corre `./gradlew test`. `modalidadDesconocidaSeRechaza` queda en rojo: la prueba atrapó la regresión. Restaura el `throw`.
 
 **Si no ves eso:** si `git commit` dice `not a git repository`, falta ejecutar `git init` una vez en `reparto-pruebas`. Si git pide tu nombre y correo, configúralos con `git config --global user.name` y `git config --global user.email` y repite el commit. Si en el ejemplo 2 sigue el rojo, `desdeCodigo` todavía devuelve vacío en vez de lanzar la excepción.
 

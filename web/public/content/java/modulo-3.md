@@ -66,8 +66,6 @@ javac DemoLambdas.java && java DemoLambdas
 Ticket -> $149,00 COP
 ```
 
-![Captura real (OpenJDK 25.0.5.1): ejecución de DemoLambdas.java](./figures/m03-tema1-terminal.png)
-
 La coma decimal depende del idioma de tu computador: en español sale `$149,00` y en inglés `$149.00`.
 
 #### Comprueba que funciona

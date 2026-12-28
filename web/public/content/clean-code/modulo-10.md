@@ -55,8 +55,6 @@ $ java Main.java
 Dominio de Reparto: listo
 ```
 
-![Captura real (OpenJDK 25.0.5.1): ejecución de Main.java del dominio](./figures/m10-tema1-terminal.png)
-
 Desde Java 22, `java Main.java` también compila los otros archivos `.java` que `Main` use, buscándolos por su paquete. Así trabajas con varios archivos sin Gradle.
 
 #### Comprueba que funciona
@@ -1277,7 +1275,7 @@ La usará el servicio del capítulo 11 cuando busque un pedido que no está guar
 
 1. Ejecuta `find co -name "*.java" | sort` (en PowerShell, `dir co -Recurse -Filter *.java -Name`). Debes ver: los siete archivos, de `Dinero.java` a `ReglaDeNegocioException.java`.
 
-**Rompe y comprueba · 2 min:** añade un setter público o deja un valor negativo permitido en `Pedido.java` o `Dinero.java` y ejecuta. Verás que el dominio deja de proteger sus propias invariantes; restaura la validación en el constructor.
+**Rompe y comprueba · 2 min:** añade como primera línea de `main` `System.out.println(co.reparto.pedidos.domain.Dinero.pesos(-100));` y ejecuta: `ReglaDeNegocioException: El dinero no puede ser negativo: -100`. Ahora borra el `if` de `Dinero.java` y repite: imprime `$-100`. Restaura el `if` y quita la línea.
 
 **Si no ves eso:** si el programa termina con una traza de `IllegalArgumentException`, uno de los cuatro archivos todavía lanza la excepción vieja y el `catch (ReglaDeNegocioException ...)` no la atrapa → busca `IllegalArgumentException` en la carpeta `co` y cámbiala. Si el `find` muestra menos de siete, falta guardar alguno.
 

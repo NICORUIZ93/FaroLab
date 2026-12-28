@@ -76,8 +76,6 @@ scripts/08_permisos_seguros.sh: line 6: ./scripts/hola.sh: Permission denied
 hola
 ```
 
-![Captura real (macOS/bash): cambio de permisos con chmod 600/755 (en macOS stat usa -f '%Sp %Lp %N')](./figures/m03-tema1-terminal.png)
-
 #### Comprueba que funciona
 
 1. Ejecuta el ejemplo: antes del `chmod 755` la ejecución da `Permission denied`.

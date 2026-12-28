@@ -893,7 +893,7 @@ El proyecto del capítulo 18 todavía no existe en tu computador, así que este 
 
 1. Ahora los de salida. Debes ver: `PedidoRepository` y `Notificador` en `application/port/out/`, y sus adaptadores `PedidoPersistenceAdapter` y `NotificadorEnConsola` dentro de `adapter/out/`.
 
-**Rompe y comprueba · 2 min:** imagina importar `jakarta.persistence.*` dentro de `Modalidad.java` en el diagrama hexagonal. La flecha de dependencia apuntaría hacia afuera y rompería el aislamiento del dominio; quita esa dependencia mentalmente antes de continuar.
+**Rompe y comprueba · 2 min:** en `adentro/ServicioEntregas.java` añade `import afuera.NotificadorSms;` y ejecuta `java Main.java`: sigue funcionando, porque el compilador no vigila la regla. `grep -rn "^import afuera" adentro` sí la delata: el centro ahora depende de afuera. Borra la línea.
 
 **Si no ves eso:** si ubicas `PedidoRepository` en `adapter/out/persistence/`, confundiste el puerto con el adaptador → el puerto es la interfaz y vive en `application/port/out/`; el adaptador es la clase que la cumple. Si buscas `PedidoConfig`, está en `config/`, fuera del centro.
 

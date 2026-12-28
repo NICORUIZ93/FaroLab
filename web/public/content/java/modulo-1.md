@@ -83,8 +83,6 @@ javac DemoProducto.java && java DemoProducto
 CAF-001 -> stock restante: 7
 ```
 
-![Captura real (OpenJDK 25.0.5.1): ejecución de DemoProducto.java](./figures/m01-tema1-terminal.png)
-
 #### Comprueba que funciona
 
 1. Intenta llamar `cafe.descontarStock(20)` y comprueba que el programa detiene la operación con `IllegalArgumentException`.

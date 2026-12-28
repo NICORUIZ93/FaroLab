@@ -162,8 +162,6 @@ npm run -s build > /dev/null && echo "compila"
 compila
 ```
 
-![Captura real (Node 22 + tsx + Vite + Testing Library): montaje de App.jsx y compilación](./figures/m00-tema1-terminal.png)
-
 #### Comprueba que funciona
 
 1. Ejecuta `npm run dev`, abre la dirección que muestra (suele ser `http://localhost:5173`) y verás el título. Se detiene con `Ctrl+C`.

@@ -146,8 +146,6 @@ línea rechazada: pesoInvalido("cero")
 línea rechazada: camposInsuficientes(2)
 ```
 
-![Captura real (Apple Swift 6.4.4): lectura tipada de líneas con opcionales](./figures/m00-tema1-terminal.png)
-
 **Ejemplo 4 · El choque de forzar un opcional**
 
 `!` le dice al compilador «confía en mí, esto no es `nil`». Si lo es, el programa se detiene:
@@ -241,8 +239,6 @@ swift run -q 2>&1
 struct: original=Bogotá, copia=Cali
 class: camion=40, otroNombre=40, mismo objeto=true
 ```
-
-![Captura real (Apple Swift 6.4.4): copia en struct frente a referencia en class](./figures/m00-tema2-terminal.png)
 
 **Ejemplo 2 · `let` no significa lo mismo en los dos**
 

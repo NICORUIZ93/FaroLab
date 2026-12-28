@@ -75,8 +75,6 @@ Sobran 5 kilos
 
 `kilosDeMas` explica qué es `pesoEnKilos - pesoMaximoEnKilos` sin necesidad de un comentario.
 
-![Captura real (OpenJDK 25.0.5.1): ejecución de Reparto.java con kilosDeMas](./figures/m01-tema1-terminal.png)
-
 #### Comprueba que funciona
 
 1. Guarda el ejemplo 1 como `Reparto.java` en tu carpeta `reparto` y ejecuta `java Reparto.java`. Debes ver: `true`, la respuesta a «¿el peso en kilos es menor o igual que el peso máximo?».

@@ -752,7 +752,7 @@ El cliente recibió un `500`, pero el pedido quedó `ENTREGADO` y el aviso se pe
 2. Consulta ese pedido con `curl -s localhost:8080/pedidos/` y su id. Debes ver: `"estado":"ENTREGADO"`. El cliente recibió un error, pero el pedido sí quedó entregado y el aviso se perdió.
 3. Arranca `python3 mensajes.py 9090` y repite crear, asignar y entregar con un pedido nuevo. Debes ver: `"estado":"ENTREGADO"` y el `POST /mensajes` en la terminal de `mensajes.py`.
 
-**Rompe y comprueba · 2 min:** apunta `--reparto.notificaciones.url=http://localhost:9090` sin levantar `mensajes.py` y asigna un pedido. Comprobarás que el fallo del adaptador externo de notificación se aísla y se diagnostica sin corromper el pedido.
+**Rompe y comprueba · 2 min:** arranca con `--reparto.notificaciones.url=http://localhost:9090` sin levantar `mensajes.py`, crea un pedido y asígnalo: responde bien porque asignar no avisa a nadie. Ahora pide `POST /pedidos/{id}/entrega`: responde `500`, pero el `GET` del pedido muestra `"estado":"ENTREGADO"`. El cambio se guardó y el aviso se perdió.
 
 **Si no ves eso:** si en el paso 1 la entrega responde bien, `mensajes.py` seguía abierto en alguna terminal → ciérralo con Ctrl+C. Si en el paso 1 no aparece el `500` sino `422`, el pedido no tenía conductor: asígnalo antes de entregar.
 
