@@ -295,6 +295,8 @@ tipos: sin errores
 
 Un identificador en cada grupo. Los montos son enteros en pesos: nunca guardes dinero con decimales de coma flotante.
 
+**Rompe y comprueba · 2 min:** cambia un solo carácter de la firma antes de ejecutar `aurora/src/probar-firma.ts`. La verificación debe rechazar el mensaje alterado (evitando webhooks falsificados); vuelve a poner la firma válida para verlo aprobar.
+
 ## Autoevaluación del capítulo
 
 ```practica

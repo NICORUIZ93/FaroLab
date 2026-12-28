@@ -343,6 +343,8 @@ La primera prueba pasa y la segunda no, sin cambiar nada de la tienda.
 
 **Si no ves eso:** vuelve a crear la tienda antes de cada prueba; si no, la caché conserva las búsquedas de la anterior.
 
+**Rompe y comprueba · 2 min:** repite la prueba que lee `pruebas/usuarios.json` sin reiniciar la tienda ni variar las búsquedas. Verás un resultado engañosamente bueno por efecto de la caché; reinicia la tienda antes de comparar dos pruebas.
+
 ## Autoevaluación del capítulo
 
 ```practica

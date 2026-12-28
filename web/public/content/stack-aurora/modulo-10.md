@@ -329,6 +329,8 @@ tipos: sin errores
 
 Cinco líneas, una por situación. Quita la comprobación de `r.ok` y repite: el `404` acabará anunciado como "no hay conexión", un mensaje falso.
 
+**Rompe y comprueba · 2 min:** quita la comprobación de `r.ok` al consumir `/pedidos` y repite la prueba del `404`. El error HTTP terminará mostrándose como un fallo de red engañoso («no hay conexión»); vuelve a restaurar `if (!r.ok)` para distinguir ambos casos.
+
 ## Autoevaluación del capítulo
 
 ```practica

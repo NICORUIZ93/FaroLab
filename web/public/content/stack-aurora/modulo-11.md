@@ -437,6 +437,8 @@ La app se probó en un emulador de Android 15 (Pixel 6) y en el simulador de iPh
 
 La prueba pasa y el analizador no reporta problemas. La app usa `dart:io`, así que no funciona compilada para la web.
 
+**Rompe y comprueba · 2 min:** altera el JSON que devuelve el doble de pruebas en `aurora_movil/test/api_test.dart` (por ejemplo quitando un campo obligatorio) y corre `flutter test`. La prueba debe detectar el contrato roto en vez de fallar silenciosamente; luego restáuralo.
+
 ## Autoevaluación del capítulo
 
 ```practica

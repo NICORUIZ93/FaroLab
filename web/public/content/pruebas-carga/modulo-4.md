@@ -452,6 +452,8 @@ La primera línea queda cerca de 30 por segundo y la segunda no pasa de 40.
 
 **Si no ves eso:** si las dos dan el mismo ritmo, el temporizador no quedó antes de la petición o le falta su `<hashTree/>`.
 
+**Rompe y comprueba · 2 min:** quita temporalmente el temporizador de ritmo (o déjalo fuera del alcance de la petición) y vuelve a ejecutar la prueba. El tráfico dejará de limitarse cerca de 30–40 por segundo y golpeará la tienda sin freno; luego restáuralo.
+
 ---
 
 ## Autoevaluación del capítulo

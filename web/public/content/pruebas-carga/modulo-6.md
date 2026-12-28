@@ -523,6 +523,8 @@ Con protección, la línea de productos vuelve a verde aunque el banco siga lent
 
 **Si no ves eso:** confirma que escribiste `PAGO=pago-limite` o `PAGO=pago-corte`. Al terminar, apaga todo con `docker compose down`.
 
+**Rompe y comprueba · 2 min:** quita `PAGO=pago-limite` y `PAGO=pago-corte` mientras el banco sigue lento y lanza `pruebas/mezcla.js`. Los hilos ocupados esperando al banco terminan degradando también el endpoint de productos; al reactivar la protección, productos vuelve a verde.
+
 ---
 
 ## Autoevaluación del capítulo

@@ -349,6 +349,8 @@ tipos: sin errores
 
 Los cuatro errores tienen la forma `{"error": ...}` y el texto "la base de datos no responde" solo aparece en `servidor.log`, nunca en la respuesta.
 
+**Rompe y comprueba · 2 min:** comenta temporalmente el middleware central de errores en `aurora/src/app.ts` y dispara la ruta que falla. Verás el stack trace completo filtrándose en la respuesta HTTP en lugar de `{"error": ...}`; restáuralo para volver a ocultarlo.
+
 ## Autoevaluación del capítulo
 
 ```practica

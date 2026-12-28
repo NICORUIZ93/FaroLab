@@ -309,6 +309,8 @@ El segundo número debe ser unos 300 más que el primero.
 
 **Si no ves eso:** si no crece, estás llamando a otra dirección. Revisa que escribiste `-e RUTA=fuga`.
 
+**Rompe y comprueba · 2 min:** cambia `-e RUTA=fuga` por una ruta sin fuga y vuelve a medir la memoria antes y después. El segundo número ya no sube unos 300 MB, confirmando que la fuga venía del endpoint que retiene objetos en memoria.
+
 ## Autoevaluación del capítulo
 
 ```practica

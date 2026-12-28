@@ -272,6 +272,8 @@ Con `/mixto` el código es 99. Con `-e RUTA=productos -e PAUSA=1` es 0.
 
 **Si no ves eso:** `$?` guarda el resultado del último comando. Escribe el `echo` inmediatamente después de la prueba, sin nada en medio.
 
+**Rompe y comprueba · 2 min:** endurece temporalmente el umbral de `pruebas/leer.js` para que no se cumpla y revisa `echo $?` justo después de la corrida. Debes ver un código distinto de `0` (la señal con la que un pipeline de CI detiene un despliegue lento); luego restáuralo.
+
 ## Autoevaluación del capítulo
 
 ```practica

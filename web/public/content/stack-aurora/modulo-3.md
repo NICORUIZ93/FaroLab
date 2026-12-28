@@ -354,6 +354,8 @@ tipos: sin errores
 
 `grep -c` imprime `0`: Git no tomaría el `.env`. Si un secreto llegó alguna vez a Git, borrarlo del archivo no basta: cámbialo por uno nuevo.
 
+**Rompe y comprueba · 2 min:** quita temporalmente la línea `.env` de `.gitignore` y ejecuta `git status` o `grep -c` (sin hacer `git add` ni `git commit`). Comprobarás que Git intentaría rastrear tus secretos; vuelve a restaurar `.env` en `.gitignore` enseguida.
+
 ## Autoevaluación del capítulo
 
 ```practica

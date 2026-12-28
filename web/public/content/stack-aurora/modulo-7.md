@@ -292,6 +292,8 @@ tipos: sin errores
 
 Con el error, salida `1` y una prueba en rojo. Reparado, vuelve a verde. En la tabla, `app.ts` tiene el 85 % de sus **ramas**: hay un camino que ninguna prueba recorre (enviar la petición sin cuerpo). La línea 1 de `total.ts` es solo la declaración del tipo, que desaparece al traducir a JavaScript: no hay nada que probar ahí.
 
+**Rompe y comprueba · 2 min:** rompe intencionalmente el cálculo en `aurora/src/total.ts` y ejecuta las pruebas de `aurora/pruebas/total.test.ts`. El comando saldrá con código distinto de `0` y la prueba en rojo; restaura la fórmula y vuelve a correrlo para verlo en verde.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -314,6 +314,8 @@ tipos: sin errores
 
 Luis sigue el pedido 8 y no recibe nada, aunque está conectado. Este ejemplo no comprueba identidades: antes de publicarlo, valida el token del [Módulo 3](/curso/stack-aurora/3) en la conexión.
 
+**Rompe y comprueba · 2 min:** publica un evento con un `pedidoId` distinto al que escucha Luis y observa su conexión. Confirmarás que el filtro aísla el mensaje y Luis no recibe notificaciones ajenas; restaura el `pedidoId` original para verificar la entrega.
+
 ## Autoevaluación del capítulo
 
 ```practica

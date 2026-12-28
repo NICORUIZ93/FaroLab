@@ -312,6 +312,8 @@ tipos: sin errores
 
 Un pago traducido y dos errores. Si mañana el proveedor cambia `amt` por `amount`, solo editas `acl.ts`.
 
+**Rompe y comprueba · 2 min:** cambia temporalmente el nombre del campo `amt` en la respuesta simulada del proveedor (sin actualizar `aurora/src/acl.ts`) y ejecuta el script. El traductor debe rechazar el payload con error en vez de dejar pasar un monto inválido; luego restáuralo.
+
 ## Autoevaluación del capítulo
 
 ```practica

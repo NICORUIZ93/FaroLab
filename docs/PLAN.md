@@ -69,6 +69,6 @@ Revisado el 27 de diciembre de 2026. Documentación maestra de continuidad y arq
 
 ## P5 · Código de la app
 
-- [/] **Partir `web/src/app/course/lesson-viewer.ts`** (2026-12-05: extraídos `lesson-math.ts` y `lesson-diagrams.ts` con tests; queda pendiente extraer bloques educativos y ejercicios.)
-- [/] **Agregarle tests al lector de lecciones** (2026-12-05: añadidos `lesson-math.spec.ts`, `lesson-diagrams.spec.ts`, `content.service.spec.ts` y prueba de cuota en `progress.service.spec.ts`.)
+- [x] **Partir `web/src/app/course/lesson-viewer.ts`** (2026-12-27: extraídos `lesson-math.ts`, `lesson-diagrams.ts`, `lesson-editorial.ts` y `lesson-exercises.ts`; `lesson-viewer.ts` bajó de 2.337 a 1.440 líneas.)
+- [x] **Agregarle tests al lector de lecciones** (2026-12-27: `lesson-math.spec.ts`, `lesson-diagrams.spec.ts`, `lesson-editorial.spec.ts`, `lesson-exercises.spec.ts`, `content.service.spec.ts` y prueba de cuota en `progress.service.spec.ts`.)
 - [x] **Correr y dejar verde** `npm test -- --watch=false`, `npm run build` y `npm run e2e`. (2026-12-14: corregido `cleanTopicTitle` en `sync-indices.mjs` y ancla de práctica en `academy.spec.ts` para dejar CI E2E `45/45` y Vitest en verde.)

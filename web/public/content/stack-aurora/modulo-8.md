@@ -308,6 +308,8 @@ tipos: sin errores
 
 Antes y después hay 3 réplicas, y un pod cambió de nombre. Si `rollout status` no termina, mira la causa con `kubectl describe pod`.
 
+**Rompe y comprueba · 2 min:** pon un nombre de imagen inexistente en `aurora/k8s.yaml`, aplica el cambio y revisa `kubectl describe pod`. Verás el fallo al descargar la imagen sin perder las réplicas anteriores si el rollout está protegido; luego restaura la imagen válida.
+
 ## Autoevaluación del capítulo
 
 ```practica

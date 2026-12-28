@@ -520,6 +520,8 @@ La versión lenta queda cerca de 20 por segundo (una compra cada 50 ms) y la cor
 
 **Si no ves eso:** si la consulta de bloqueos sale vacía, la prueba ya había terminado; dura 10 segundos. Al acabar la práctica, apaga todo con `docker compose down -v`.
 
+**Rompe y comprueba · 2 min:** vuelve a ejecutar `pruebas/bd.js` con la versión lenta sin optimizar el bloqueo o la consulta y mira los bloqueos mientras corre. El rendimiento cae cerca de 20 por segundo (unos 50 ms por compra) hasta restaurar el arreglo.
+
 ---
 
 ## Autoevaluación del capítulo

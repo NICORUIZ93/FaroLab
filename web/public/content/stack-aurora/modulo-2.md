@@ -322,6 +322,8 @@ aurora-mongo
 
 Se ve 1 factura pero existen 2. Quita `esquema.plugin(softDelete)` y repite: las dos volverán a aparecer.
 
+**Rompe y comprueba · 2 min:** comenta `esquema.plugin(softDelete)` en `aurora/src/modelo.ts` y vuelve a ejecutar la consulta. Reaparecerán las 2 facturas (incluida la marcada como borrada); reactiva el plugin para conservar el borrado lógico.
+
 ## Autoevaluación del capítulo
 
 ```practica

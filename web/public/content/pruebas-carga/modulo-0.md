@@ -261,6 +261,8 @@ El umbral vuelve a `✓`. Puedes confirmar los cupos con `docker compose logs ti
 
 **Si no ves eso:** ejecuta `echo $CUPOS`. Si no muestra 50, repite el `export` en esa misma ventana.
 
+**Rompe y comprueba · 2 min:** baja `CUPOS` a un valor menor (por ejemplo `export CUPOS=5`) y vuelve a correr `pruebas/carga.js` sin cambiar la prueba. El umbral vuelve a fallar porque la tienda se queda sin cupos; luego restaura `CUPOS=50` y repite para verlo volver a verde.
+
 ## Autoevaluación del capítulo
 
 ```practica

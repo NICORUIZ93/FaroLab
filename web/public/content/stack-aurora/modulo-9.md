@@ -301,6 +301,8 @@ tipos: sin errores
 
 Con `compra-001` salen 3 líneas de 6: las otras 3 son de la segunda compra, que recibió un id al azar.
 
+**Rompe y comprueba · 2 min:** omite el `request-id` en una llamada de `aurora/src/demo.ts` y filtra el log por `compra-001`. Verás que esa línea pierde el hilo de la petición y ya no se agrupa con las demás; restáuralo para recuperar la traza completa.
+
 ## Autoevaluación del capítulo
 
 ```practica

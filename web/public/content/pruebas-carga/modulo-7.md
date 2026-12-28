@@ -561,6 +561,8 @@ Puedes explicar cada fila: qué medida señaló el problema, qué cambiaste y cu
 
 **Si no ves eso:** repite el proyecto desde `Final.java` original y anota cada medida antes de tocar nada. Al terminar, apaga todo con `docker compose down -v`.
 
+**Rompe y comprueba · 2 min:** revierte uno solo de los arreglos aplicados sobre `Final.java` y corre `pruebas/mil.js` de nuevo. El cuello de botella asociado reaparece en las métricas, demostrando con números que esa mejora puntual era necesaria; luego vuelve a aplicarlo.
+
 ---
 
 ## Autoevaluación del capítulo
