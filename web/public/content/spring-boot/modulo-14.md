@@ -949,7 +949,7 @@ El JSON no trae `id`, así que `save` hace un `insert` y la base le pone el 3 (`
 #### Comprueba que funciona
 
 1. Agrega el `@PostMapping`, reinicia y manda el pedido de Marta Ríos. Debes ver: `HTTP/1.1 201 Created` y `{"id":3,"cliente":"Marta Ríos","direccion":"Avenida 68 # 22-31","pesoKg":3}`.
-2. **Rompe y comprueba · 2 min:** envía el `POST /pedidos` añadiendo `"id":99` al cuerpo JSON; como `Pedido` lleva `@Id` con valor no nulo, R2DBC intenta un `UPDATE` sobre una fila inexistente en lugar de un `INSERT` y responde `500` con `TransientDataAccessResourceException`. Quita el campo `id` del JSON y repite para ver `201 Created`.
+2. **Rompe y comprueba · 2 min:** envía el `POST /pedidos` añadiendo `"id":99` al cuerpo JSON. Responde `201` y te devuelve el pedido 99, pero `GET /pedidos/99` da `404`: como `id` no es nulo, R2DBC hizo un `UPDATE` sobre una fila que no existe y no guardó nada, sin avisar. Por eso un cliente nunca debe elegir el `id`. Quita el campo, repite y comprueba con `GET` que ahora sí queda guardado.
 
 **Si no ves eso:** `pesoKg` sale en `0` → la columna se llama distinto; en `schema.sql` debe ser `peso_kg`. El `POST` falla al guardar → el JSON trae un `id`, y `save` intenta actualizar en vez de insertar; quítalo del JSON.
 

@@ -388,9 +388,9 @@ $ curl -s -u operador:operador123 -o /dev/null -w '%{http_code} %{content_type}'
 #### Comprueba que funciona
 
 1. Ejecuta los cuatro comandos en orden. Debes ver: el pedido, dos veces la misma URL y al final `200 image/png`.
-2. **Rompe y comprueba · 2 min:** en `ImagenesWebConfig.java`, quita la barra final de `"file:uploads/"` dejándola en `"file:uploads"`, reinicia y abre la URL devuelta por `/imagenes/pedido/1`; Spring deja de resolver los archivos del directorio y responde `404` aunque el comprobante exista en disco. Restaura `"file:uploads/"`, reinicia y confirma `200 image/png`.
+2. **Rompe y comprueba · 2 min:** en `ImagenesWebConfig.java`, cambia `"file:uploads/"` por `"file:upload/"` (sin la `s`), reinicia y abre la URL devuelta por `/imagenes/pedido/1`: responde `404` aunque el comprobante exista en disco, y la aplicación arranca sin ningún error. Restaura `"file:uploads/"`, reinicia y confirma `200 image/png`.
 
-**Si no ves eso:** `404` al abrir la URL → `addResourceLocations` debe ser `file:uploads/`, con la barra final. `relation "comprobantes" does not exist` → el archivo `V7__` no está en `db/migration`. `500` al subir el comprobante → ese pedido no existe.
+**Si no ves eso:** `404` al abrir la URL → `addResourceLocations` debe ser `file:uploads/`, escrito igual que la carpeta donde guardas. `relation "comprobantes" does not exist` → el archivo `V7__` no está en `db/migration`. `500` al subir el comprobante → ese pedido no existe.
 
 ### Tema 4: Subir varios archivos a la vez · Experto · 25 min
 

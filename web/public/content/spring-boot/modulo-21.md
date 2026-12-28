@@ -421,7 +421,7 @@ Otra vez 401, pero ahora con `error="invalid_token"` y la razón: el texto no es
 #### Comprueba que funciona
 
 1. Pon `issuer-uri` en el `application.yml` de `reparto-api`, guarda `PedidoController`, arranca la API en el 8080 y ejecuta `curl -s -i localhost:8080/pedidos`. Debes ver: `HTTP/1.1 401` y `WWW-Authenticate: Bearer`.
-2. **Rompe y comprueba · 2 min:** con un `$TOKEN` válido guardado en tu terminal, reinicia `reparto-auth` y llama otra vez a `GET /pedidos` con ese mismo token; responde `401` con `error="invalid_token"` porque el servidor genera un par de llaves RSA y `kid` nuevos en cada arranque e invalida la firma previa. Pide un token fresco para recuperar el `200`.
+2. **Rompe y comprueba · 2 min:** con un `$TOKEN` válido guardado en tu terminal, reinicia solo `reparto-auth` y repite `GET /pedidos` con ese mismo token: sigue respondiendo `200`, porque `reparto-api` ya había descargado la llave pública y la tiene guardada. Ahora reinicia también `reparto-api` y repite: responde `401` con `error="invalid_token"`, porque `reparto-auth` genera un par de llaves nuevo en cada arranque y la API ya solo conoce la nueva. Pide un token fresco para recuperar el `200`.
 
 **Si no ves eso:** la API no arranca porque no puede leer el `issuer-uri` → arranca primero `reparto-auth` en el 9000. Con token sigue el `401` → el token venció (dura 5 minutos); pide otro.
 

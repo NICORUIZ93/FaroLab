@@ -961,7 +961,7 @@ El origen permitido recibe `Access-Control-Allow-Origin` y los métodos aceptado
 1. Con la `SeguridadConfig` del tema 6, manda el preflight `OPTIONS` con `Origin: http://localhost:4200`. Debes ver: `HTTP/1.1 401` y ninguna línea `Access-Control`.
 2. Agrega `.cors(withDefaults())` y el bean `corsConfigurationSource`, reinicia y repite. Debes ver: `HTTP/1.1 200`, `Access-Control-Allow-Origin: http://localhost:4200` y `Access-Control-Allow-Methods: GET,POST,PUT,DELETE`.
 3. Repite con `Origin: http://sitio-malo.com`. Debes ver: `HTTP/1.1 403` e `Invalid CORS request`.
-4. **Rompe y comprueba · 2 min:** agrega una barra final a `"http://localhost:4200/"` en `permitido.setAllowedOrigins(...)` dentro de `SeguridadConfig.java`, reinicia y reenvía el preflight `OPTIONS` con `Origin: http://localhost:4200`; al no coincidir de forma exacta la cadena, obtendrás `HTTP/1.1 403` e `Invalid CORS request`. Retira la barra final y reinicia.
+4. **Rompe y comprueba · 2 min:** en `SeguridadConfig.java`, cambia `http://localhost:4200` por `http://localhost:4201` en `permitido.setAllowedOrigins(...)`, reinicia y reenvía el preflight `OPTIONS` con `Origin: http://localhost:4200`: obtendrás `HTTP/1.1 403` e `Invalid CORS request`, porque otro puerto es otro origen. Restaura `4200` y reinicia.
 
 **Si no ves eso:** responde `200` pero sin cabeceras `Access-Control` → el método del bean no se llama exactamente `corsConfigurationSource`. El origen permitido recibe `403` → escribiste el origen con `/` al final o con otro puerto; debe ser `http://localhost:4200`.
 

@@ -319,7 +319,7 @@ La cola tiene 2 mensajes: RabbitMQ los guarda hasta que alguien los lea. Si rein
 #### Comprueba que funciona
 
 1. Guarda `PedidoPublisher.java`, reinicia y crea dos pedidos. Debes ver: dos líneas `Enviado a RabbitMQ: Pedido … de …` en el log.
-2. **Rompe y comprueba · 2 min:** en `PedidoPublisher.java`, cambia temporalmente `RabbitConfig.CLAVE_CREADO` por `"pedido.otro"`, reinicia y crea un pedido; el log imprimirá `Enviado a RabbitMQ`, pero `rabbitmqctl list_queues name messages` seguirá en `0` porque el binding solo enruta `pedido.creado` y RabbitMQ descarta el mensaje sin avisar. Restaura `RabbitConfig.CLAVE_CREADO` y reinicia.
+2. **Rompe y comprueba · 2 min:** en `PedidoPublisher.java`, cambia temporalmente `RabbitConfig.CLAVE_CREADO` por `"pedido.otro"`, reinicia y crea un pedido; el log imprimirá `Enviado a RabbitMQ`, pero el número de `pedidos.creados` en `rabbitmqctl list_queues name messages` no sube, porque el binding solo enruta `pedido.creado` y RabbitMQ descarta el mensaje sin avisar. Restaura `RabbitConfig.CLAVE_CREADO` y reinicia.
 
 **Si no ves eso:** si la cola queda en 0 y no hay log, `PedidoPublisher` no tiene `@Component` o su método no tiene `@TransactionalEventListener`. Si el log aparece pero la cola sigue en 0, revisa que la clave sea `pedido.creado`, la del binding.
 
