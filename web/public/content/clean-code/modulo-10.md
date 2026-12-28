@@ -55,6 +55,8 @@ $ java Main.java
 Dominio de Reparto: listo
 ```
 
+![Captura real (OpenJDK 25.0.5.1): ejecución de Main.java del dominio](./figures/m10-tema1-terminal.png)
+
 Desde Java 22, `java Main.java` también compila los otros archivos `.java` que `Main` use, buscándolos por su paquete. Así trabajas con varios archivos sin Gradle.
 
 #### Comprueba que funciona

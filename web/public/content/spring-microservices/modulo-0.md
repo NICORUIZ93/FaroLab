@@ -335,6 +335,8 @@ Conductores guarda: Conductor[id=1, nombre=Carlos Ruiz, placa=ABC123, disponible
 Pedidos guarda:     Pedido[id=7, cliente=Ana Gómez, direccion=Calle 80 # 15-20, valor=18000, conductorId=1]
 ```
 
+![Captura real (OpenJDK 25.0.5.1): ejecución de Contextos.java (dos bounded contexts)](./figures/m00-tema1-terminal.png)
+
 El contexto de conductores conoce la placa y si está disponible; el de pedidos solo guarda `conductorId=1`.
 
 **Ejemplo 2 · La misma palabra, dos significados**
@@ -359,6 +361,8 @@ $ java Lenguaje.java
 Estados de un pedido:    [CREADO, ASIGNADO, ENTREGADO]
 Estados de un conductor: [DISPONIBLE, EN_RUTA, DESCANSANDO]
 ```
+
+![Captura real (OpenJDK 25.0.5.1): ejecución de Lenguaje.java (enums independientes)](./figures/m00-tema2-terminal.png)
 
 Si los dos estados vivieran en la misma clase, cada cambio de un área tocaría a la otra. Separados, cada contexto nombra sus cosas a su manera.
 

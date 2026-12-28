@@ -87,33 +87,33 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 |---|---:|---:|---:|---:|---|
 | **`farologistica-360`** | 8 / 8 | 8 | 13 | **100 %** | Curso capstone referencia de v4; proyecto completo funcionando en Docker Compose, mTLS, Keycloak, Floci, Angular, Flutter y CI `farologistica-live` |
 | **`flutter`** | 25 / 25 | 99 | 7 (6 PNG únicos) | **100 %** | Nivelado al 100 %: `M0–M24` incluyendo bloque corporativo BLoC/Cubit, PKCE/Biometría, Push/Deep Links, Flavors/`GetIt`/Fastlane y Proyecto final; probado además en emulador Android y simulador iPhone 17 |
-| **`java`** | 17 / 17 | 85 | 0 | 88 % | `M0–M16` en v4 verificados en OpenJDK 25 + Gradle + JUnit 5 + Mockito + JDBC/H2 + JPA + HTTP en vivo + SLF4J/Logback |
+| **`java`** | 17 / 17 | 85 | 3 | 88 % | `M0–M16` en v4 verificados en OpenJDK 25 + Gradle + JUnit 5 + Mockito + JDBC/H2 + JPA + HTTP en vivo + SLF4J/Logback; 3 capturas reales de terminal (M0, M1, M3) |
 | **`spring-boot`** | 32 / 32 | 209 | 2 | 76 % | `M0–M31` en v4 (incluye WebSockets M16, SSE, gRPC, SOAP, Ollama, bloque corporativo, PostGIS y despliegue final M31). Pendiente: balanceo de carga WebSocket con varias copias y broker externo (M16) |
-| **`spring-microservices`** | 22 / 22 | 134 | 0 | 74 % | `M0–M21` en v4 incluyendo resiliencia, Zero-Trust mTLS/OAuth2, observabilidad, Outbox/Sagas, ArchUnit, pruebas de caos y *Rompe y comprueba* en los 22 módulos |
+| **`spring-microservices`** | 22 / 22 | 134 | 2 | 74 % | `M0–M21` en v4 incluyendo resiliencia, Zero-Trust mTLS/OAuth2, observabilidad, Outbox/Sagas, ArchUnit, pruebas de caos, *Rompe y comprueba* (22/22) y 2 capturas reales en M0 (OpenJDK 25) |
 
-> **Nota honesta sobre Java / Spring Boot / Spring Microservices:** aunque la estructura v4, animaciones, pruebas en caliente y comentarios están avanzados, **`java` y `spring-microservices` tienen `0` capturas reales en `figures/`** (y `spring-boot` solo `2`).
+> **Nota honesta sobre Java / Spring Boot / Spring Microservices:** `java` (`3`), `spring-microservices` (`2`) y `spring-boot` (`2`) ya tienen capturas reales en `figures/`; queda ampliar la cobertura visual en los módulos intermedios y avanzados.
 
 ### Grupo B — Otros cursos de software, cloud e infraestructura ya en v4 (con brechas de nivelación)
 
 | Curso | Módulos v4 | Animaciones | Capturas | Comentados | Rompe | Estado / qué falta |
 |---|---:|---:|---:|---:|---:|---|
 | **`angular`** | 36 / 36 | 276 | 43 | 86 % | 119 | M0–M35 verificados con Angular 22+, Cypress, Playwright, Storybook, ESLint y OpenAPI; faltan comentarios en bloques cortos restantes |
-| **`clean-code`** | 19 / 19 | 129 | 0 | **99 %** | 19 | *Rompe y comprueba* cubierto (19/19); falta añadir capturas reales (`figures/`) |
+| **`clean-code`** | 19 / 19 | 129 | 3 | **99 %** | 19 | *Rompe y comprueba* cubierto (19/19) y 3 capturas reales (M0, M1, M10, OpenJDK 25) |
 | **`docker`** | 20 / 20 | 81 | 80 | 89 % | 82 | Completo de cero a máster con salidas ejecutadas en Docker Engine 29+ |
 | **`kubernetes`** | 21 / 21 | 84 | 80 | 81 % | 83 | Completo de cero a máster en k3s (Helm, cert-manager, Argo CD, operador con CRD en M19) |
 | **`cloud`** | 32 / 32 | 130 | 59 | 54 % | 102 | M0–M31 en v4 con Floci (AWS, Azure, GCP y OCI); pendiente subir comentarios de intención |
 | **`ciberseguridad`** | 20 / 20 | 68 | 9 | 57 % | 83 | M0–M19 verificados (incluye ejercicio de seguridad móvil en emulador Android); pendiente subir comentarios de intención |
-| **`ios`** | 15 / 15 | 62 | 0 | 28 % | 62 | Los 15 módulos verificados en runners macOS de GitHub; faltan capturas reales y comentarios |
-| **`linux`** | 14 / 14 | 42 | 0 | — | 13 | Reescrito completo en v4 con salidas ejecutadas; faltan capturas reales |
-| **`react`** | 10 / 10 | 27 | 0 | 36 % | 13 | Reescrito con proyecto real en Vite y salidas ejecutadas; faltan capturas reales actualizadas (se retiraron 11 PNG antiguos huérfanos) y comentarios |
+| **`ios`** | 15 / 15 | 62 | 2 | 28 % | 62 | Los 15 módulos verificados en runners macOS de GitHub; 2 capturas reales en M0 (Apple Swift 6.4.4); faltan comentarios |
+| **`linux`** | 14 / 14 | 42 | 3 | — | 13 | Reescrito completo en v4 con salidas ejecutadas; 3 capturas reales de terminal (M0, M1, M3 en macOS/bash) |
+| **`react`** | 10 / 10 | 27 | 2 | 36 % | 13 | Reescrito con proyecto real en Vite; 2 capturas reales (M0, M1 con Node 22 + tsx + Vite + Testing Library); faltan comentarios |
 | **`mongodb`** | 11 / 11 | 32 | 1 | 38 % | 12 | Reescrito con laboratorios ejecutados (replica set, sharding y proyecto); faltan capturas y comentarios |
-| **`pruebas-carga`** | 8 / 8 | 41 | 0 | 66 % | 8 | Verificado con k6, Newman y JMeter; *Rompe y comprueba* cubierto (8/8); faltan capturas reales |
-| **`stack-aurora`** | 11 / 12 | 33 | 0 | 60 % | 11 | M1–M11 en v4 ejecutables y con *Rompe y comprueba* (M0 es orientación); faltan capturas reales |
+| **`pruebas-carga`** | 8 / 8 | 41 | 0 | 66 % | 8 | Verificado con k6, Newman y JMeter; *Rompe y comprueba* cubierto (8/8); sigue en `0` capturas porque requiere Docker + k6 (no instalados en este Mac) |
+| **`stack-aurora`** | 11 / 12 | 33 | 2 | 60 % | 11 | M1–M11 en v4 ejecutables y con *Rompe y comprueba* (M0 es orientación); 2 capturas reales (M1 Node 22 + Express, M7 `node --test`) |
 
 ### Grupo C — Pendientes puntuales y cursos de matemáticas/ingeniería
 
 1. **SQL (`sql`, 16/16 en v4):**
-   - `M0–M15` completos en v4 con salidas ejecutadas (`modulo-14.md` migrado el 2026-12-27 con 3 animaciones `sqlx14-*`). Pendientes: capturas reales (`figures/`), subir comentarios de intención (33 %) y *Rompe y comprueba*.
+   - `M0–M15` completos en v4 con salidas ejecutadas (`modulo-14.md` migrado el 2026-12-27 con 3 animaciones `sqlx14-*`) y 3 capturas reales en SQLite 3.54.0 (M0, M2, M13). Pendientes: subir comentarios de intención (33 %) y *Rompe y comprueba*.
 
 2. **Matemáticas, Física, Circuitos, Electrónica y Control (12 cursos — 128 módulos):**
    - `control-1` (21), `senales-sistemas` (13), `control-2` (12), `ecuaciones-diferenciales` (12; 10 en v4), `electronica-i` (11), `matematicas-base` (11), `electronica-potencia` (10), `calculo` (9; 3 en v4), `fisica-em` (8), `circuitos-i` (8), `circuitos-ii` (7), `algebra-lineal` (6).
@@ -127,7 +127,7 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 |---|---|---|
 | **P0 (Hecho)** | Mantener **CI en verde (`web` E2E + `farologistica-*`)** y **CD Orange Pi / CloudFront** funcionando | Sin CI verde no hay garantía real de publicación en la Orange Pi ni protección contra regresiones |
 | **P1 (Hecho)** | **Migrar `sql/modulo-14.md` a formato v4** | Completado el 2026-12-27 (SQL 16/16 en v4 con 3 animaciones `sqlx14-*`) |
-| **P1.5** | **Agregar capturas reales (`figures/*.png`) en los 9 cursos con 0 imágenes** (`java`, `spring-microservices`, `clean-code`, `ios`, `linux`, `sql`, `stack-aurora`, `react`, `pruebas-carga`) y ampliar `mongodb` (1) y `spring-boot` (2) | Cerrar la Regla 1 de `ESTANDAR.md` en todo el catálogo de software |
+| **P1.5 (En curso)** | **Capturas reales (`figures/*.png`)**: 20 nuevas capturas verificadas en 8 cursos (`java` 3, `clean-code` 3, `sql` 3, `linux` 3, `ios` 2, `react` 2, `stack-aurora` 2, `spring-microservices` 2) | Solo queda `pruebas-carga` en `0` (requiere Docker + k6, no instalados en este Mac), además de ampliar `mongodb` (1) y `spring-boot` (2) |
 | **P2** | **Subir comentarios de intención (Regla 9)** (`ios`, `sql`, `react`, `mongodb`, `cloud`, `ciberseguridad`) | *Rompe y comprueba* (Regla 5) ya quedó cubierto en `clean-code`, `pruebas-carga`, `stack-aurora` (M1–M11) y `spring-microservices` el 2026-12-27 |
 | **P2.5** | **Spring Boot M16 (WebSockets con varias copias y broker externo)** | `lesson-viewer.ts` ya fue partido en 4 módulos (`2.337 → 1.440` líneas) con tests el 2026-12-27 |
 | **P3** | **Revisión humana de matemáticas/ingeniería y activar Google Drive (`google-client-id`)** | Dependen de validación docente y credenciales OAuth del propietario (`docs/CUENTAS.md`) |

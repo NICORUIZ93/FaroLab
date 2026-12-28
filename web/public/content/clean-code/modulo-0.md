@@ -98,6 +98,8 @@ $ java Reparto.java
 
 La salida es idéntica a la del ejemplo 1: limpiar no cambió lo que hace el programa. Ahora `calcularTarifa(10, true)` se lee solo: 10 kilos, express.
 
+![Captura real (OpenJDK 25.0.5.1): ejecución de Reparto.java refactorizado](./figures/m00-tema1-terminal.png)
+
 #### Comprueba que funciona
 
 1. En tu carpeta `reparto`, guarda el código del ejemplo 1 como `Reparto.java` y ejecuta `java Reparto.java`. Debes ver: `6200` y, en la línea de abajo, `21000`.

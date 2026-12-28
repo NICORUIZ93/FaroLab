@@ -73,6 +73,8 @@ javac Hola.java && java Hola
 Hola, bienvenido a Tienda Aurora
 ```
 
+![Captura real (OpenJDK 25.0.5.1): compilación y ejecución de Hola.java](./figures/m00-tema1-terminal.png)
+
 **Nombres que aparecen aquí por primera vez:**
 
 - `mkdir`: crea carpetas; con `-p` crea también las intermedias.

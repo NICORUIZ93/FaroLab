@@ -118,6 +118,8 @@ sqlite3 -box aurora.db < nulos.sql
 └─────────┴─────────────────┴───────┴───────┘
 ```
 
+![Captura real (SQLite 3.54.0): consultas con NULL y COALESCE en aurora.db](./figures/m02-tema1-terminal.png)
+
 #### Comprueba que funciona
 
 1. Ejecuta el ejemplo: el Mouse no tiene precio en la columna `mal`.

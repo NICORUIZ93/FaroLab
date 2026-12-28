@@ -119,6 +119,8 @@ sqlite3 -box aurora.db < estrella.sql
 └──────────┴────────┘
 ```
 
+![Captura real (SQLite 3.54.0): verificación de totales en el esquema estrella](./figures/m13-tema1-terminal.png)
+
 **Ejemplo 2 · La consulta de tablero**
 
 `m13/tablero.sql`

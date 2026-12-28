@@ -93,6 +93,8 @@ logs
 scripts
 ```
 
+![Captura real (macOS/bash): pwd, cd y ls -a en aurora-sys](./figures/m00-tema1-terminal.png)
+
 #### Comprueba que funciona
 
 1. Ejecuta las órdenes una por una y predice cada `pwd` antes de pulsar Enter.

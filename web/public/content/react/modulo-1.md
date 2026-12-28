@@ -159,6 +159,8 @@ npx tsx probar/jsx.jsx
 <small>&lt;script&gt;alert(1)&lt;/script&gt;</small>
 ```
 
+![Captura real (Node 22 + tsx + Testing Library): renderizado JSX y escape automático de Encabezado.jsx](./figures/m01-tema1-terminal.png)
+
 #### Comprueba que funciona
 
 1. Ejecuta el ejemplo: `className` salió como `class`.

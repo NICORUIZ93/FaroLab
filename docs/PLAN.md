@@ -40,7 +40,7 @@ Revisado el 27 de diciembre de 2026. Documentación maestra de continuidad y arq
 - [ ] **Microservicios con Node.js: decidir.** El curso ya no existe en el catálogo (se retiró). Queda pendiente decidir si se crea la ruta Node dentro de Microservicios, como se acordó el 24 de noviembre, o si se descarta.
 - [ ] **Alinear lo que se anuncia con lo que se escribe en todos los cursos.** El conteo histórico halló 85 de 319 módulos; en la auditoría actual Spring Boot quedó alineado y se corrigió el único desfase detectado en Microservicios con Spring Boot M15. La validación automatizada track/Markdown ahora cubre estos dos cursos Spring; falta recalcular y revisar los demás cursos.
 - [x] **Retirar la compatibilidad del formato heredado.** Se migró el módulo 2 de Ecuaciones Diferenciales y se retiró del validador la rama de seis temas. Otros capítulos con estructuras distintas a la validada permanecen intactos y no se convierten automáticamente.
-- [ ] **Agregar pantallazos reales.** Ya tienen capturas reales `farologistica-360`, `flutter`, `angular`, `docker`, `kubernetes`, `cloud`, `ciberseguridad` y varios cursos de ingeniería; faltan en `java`, `spring-microservices`, `clean-code`, `ios`, `linux`, `sql`, `stack-aurora`, `react` y `pruebas-carga` (y ampliar `mongodb` y `spring-boot`; detalle en `ESTADO_Y_CONTEXTO_IA.md`).
+- [/] **Agregar pantallazos reales.** (2026-12-27: añadidas 20 capturas reales de terminal en 8 cursos — `java` 3, `clean-code` 3, `sql` 3, `linux` 3, `ios` 2, `react` 2, `stack-aurora` 2 y `spring-microservices` 2.) Solo queda `pruebas-carga` en `0` (requiere Docker + k6, no instalados en este Mac) y ampliar `mongodb` (1) y `spring-boot` (2); detalle en `ESTADO_Y_CONTEXTO_IA.md`.
 
 ## P2 · Índice y navegación
 
