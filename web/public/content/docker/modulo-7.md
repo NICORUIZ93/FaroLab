@@ -675,6 +675,57 @@ Al detener `watch`, el contenedor sigue corriendo con el último código **copia
 
 **Para ir más allá:** [Healthchecks en Compose](https://docs.docker.com/reference/compose-file/services/#healthcheck) · [Secretos en Compose](https://docs.docker.com/compose/how-tos/use-secrets/) · [Perfiles](https://docs.docker.com/compose/how-tos/profiles/) · [Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/)
 
+### Tema 5: Dev Containers · Integración · 35 min
+
+#### Explicación
+
+«En mi máquina funciona» ocurre porque cada quien tiene versiones distintas. Un **Dev Container** describe el **entorno de desarrollo** en `.devcontainer/devcontainer.json`: imagen, variables, puertos y comandos iniciales. VS Code lo abre dentro del contenedor con tu código montado.
+
+Es una especificación abierta: también la usan GitHub Codespaces y la herramienta de línea de comandos `devcontainer`, que usaremos aquí.
+
+#### Ejemplos
+
+```animacion
+dkx-devcontainers
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/docker/extra/devc && cd ~/labs/docker/extra/devc
+mkdir -p .devcontainer
+```
+
+`.devcontainer/devcontainer.json`
+
+```json
+{
+  "name": "tienda",
+  "image": "node:26-alpine",
+  "containerEnv": { "APP_ENV": "desarrollo" },
+  "forwardPorts": [3000],
+  "postCreateCommand": "npm --version"
+}
+```
+
+```bash
+npx -y @devcontainers/cli@0.93.0 up --workspace-folder .
+npx -y @devcontainers/cli@0.93.0 exec --workspace-folder . sh -c 'node --version; echo $APP_ENV; pwd'
+```
+
+```salida
+v26.15.1
+desarrollo
+/workspaces/devc
+```
+
+#### Comprueba que funciona
+
+1. Node y la variable existen aunque no los tengas instalados en tu equipo.
+2. **Rompe y comprueba · 3 min:** cambia la imagen por `alpine:3.25` y repite con `--remove-existing-container`: falla con `npm: not found` porque esa imagen no trae Node.
+
+**Si no ves eso:** la versión menor de Node puede variar. Para borrar el contenedor usa `docker ps` y `docker rm -f`.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -605,6 +605,77 @@ rm -rf /tmp/repo-roto
 
 **Para ir más allá:** [GitHub Actions](https://docs.github.com/actions) · [Publicar imágenes con Actions](https://docs.docker.com/build/ci/github-actions/) · [metadata-action](https://github.com/docker/metadata-action) · [actionlint](https://github.com/rhysd/actionlint)
 
+### Tema 5: Testcontainers · Experto · 45 min
+
+#### Explicación
+
+Probar contra una base falsa en memoria deja pasar errores que en PostgreSQL sí ocurren, y compartir una base de pruebas hace que unas pruebas ensucien a otras. **Testcontainers** levanta desde tu código un contenedor **real y desechable**, y lo borra al terminar.
+
+Existe para Java, Node, Python, Go y otros. Solo necesita Docker, también en CI. Aquí con Node y su ejecutor de pruebas incluido.
+
+#### Ejemplos
+
+```animacion
+dkx-testcontainers
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/docker/extra/testcontainers && cd ~/labs/docker/extra/testcontainers
+```
+
+```bash
+npm init -y && npm pkg set type=module
+npm i -D @testcontainers/postgresql@12.2.4 pg@8.23.1
+```
+
+`db.test.js`
+
+```js
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { PostgreSqlContainer } from '@testcontainers/postgresql';
+import pg from 'pg';
+
+let contenedor, cliente;
+
+before(async () => {
+  // Un PostgreSQL nuevo, solo para esta prueba
+  contenedor = await new PostgreSqlContainer('postgres:18-alpine').start();
+  cliente = new pg.Client({ connectionString: contenedor.getConnectionUri() });
+  await cliente.connect();
+});
+
+after(async () => {
+  await cliente?.end();
+  await contenedor?.stop();
+});
+
+test('el SKU no se puede repetir', async () => {
+  await cliente.query('CREATE TABLE producto (sku text UNIQUE)');
+  await cliente.query("INSERT INTO producto VALUES ('CAJA')");
+  await assert.rejects(cliente.query("INSERT INTO producto VALUES ('CAJA')"), /duplicate key/);
+});
+```
+
+```bash
+node --test
+```
+
+```salida
+# tests 1
+# pass 1
+# fail 0
+```
+
+#### Comprueba que funciona
+
+1. Pasa en pocos segundos y `docker ps -a` no muestra restos.
+2. **Rompe y comprueba · 3 min:** cambia `(sku text UNIQUE)` por `(sku text)`: la base acepta el duplicado y la prueba falla con `Missing expected rejection`.
+
+**Si no ves eso:** `Could not find a working container runtime strategy` significa que Docker no está encendido.
+
 ## Autoevaluación del capítulo
 
 ```practica

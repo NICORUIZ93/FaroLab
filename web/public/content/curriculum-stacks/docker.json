@@ -370,7 +370,7 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "El healthcheck de tu propia API y el reinicio automático",
@@ -412,6 +412,17 @@
       "module": "7",
       "order": 4,
       "fragment": "tema-4-compose-watch-el-codigo-llega-solo-al-contenedor"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Dev Containers",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 5,
+      "fragment": "tema-5-dev-containers"
      },
      "sources": [],
      "courseSources": []
@@ -526,7 +537,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "No correr como root",
@@ -568,6 +579,17 @@
       "module": "10",
       "order": 4,
       "fragment": "tema-4-no-new-privileges-el-socket-de-docker-y-privileged"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Imágenes distroless",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 5,
+      "fragment": "tema-5-imagenes-distroless"
      },
      "sources": [],
      "courseSources": []
@@ -734,7 +756,7 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "El primer flujo: construir y probar en cada push",
@@ -776,6 +798,17 @@
       "module": "14",
       "order": 4,
       "fragment": "tema-4-versiones-con-etiquetas-de-git-y-publicacion-multiplataforma"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Testcontainers",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 5,
+      "fragment": "tema-5-testcontainers"
      },
      "sources": [],
      "courseSources": []
@@ -849,7 +882,7 @@
    "id": "16",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Políticas de reinicio y apagado ordenado",
@@ -894,6 +927,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Docker Swarm",
+     "status": "actual",
+     "current": {
+      "module": "16",
+      "order": 5,
+      "fragment": "tema-5-docker-swarm"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -901,7 +945,7 @@
    "id": "17",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Namespaces: la vista aislada de un proceso",
@@ -943,6 +987,17 @@
       "module": "17",
       "order": 4,
       "fragment": "tema-4-oci-containerd-y-runc-quien-arranca-tu-contenedor"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Podman: contenedores sin demonio",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 5,
+      "fragment": "tema-5-podman-contenedores-sin-demonio"
      },
      "sources": [],
      "courseSources": []

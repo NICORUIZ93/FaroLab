@@ -1194,11 +1194,11 @@
    "id": "docker",
    "asset": "content/curriculum-stacks/docker.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 81,
+   "currentTopicCount": 86,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 81,
+   "topicCount": 86,
    "moduleCount": 20,
    "bookCount": 0,
    "courseCount": 0,
@@ -1250,7 +1250,7 @@
      "id": "7",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "8",
@@ -1268,7 +1268,7 @@
      "id": "10",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "11",
@@ -1292,7 +1292,7 @@
      "id": "14",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "15",
@@ -1304,13 +1304,13 @@
      "id": "16",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "17",
      "kind": "current",
      "title": null,
-     "topicCount": 4
+     "topicCount": 5
     },
     {
      "id": "18",

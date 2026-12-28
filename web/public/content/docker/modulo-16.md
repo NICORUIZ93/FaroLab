@@ -498,6 +498,77 @@ La coma sobrante de `roto.json` habría dejado el servidor sin Docker. Con el ar
 
 **Para ir más allá:** [Políticas de reinicio](https://docs.docker.com/engine/containers/start-containers-automatically/) · [Controladores de registros](https://docs.docker.com/engine/logging/configure/) · [Secretos en Compose](https://docs.docker.com/compose/how-tos/use-secrets/) · [Modo rootless](https://docs.docker.com/engine/security/rootless/) · [live-restore](https://docs.docker.com/engine/daemon/live-restore/)
 
+### Tema 5: Docker Swarm · Experto · 45 min
+
+#### Explicación
+
+Compose levanta contenedores en **una** máquina. **Swarm** es el orquestador incluido en Docker: declaras cuántas **réplicas** quieres y él las mantiene, repone las que mueren y actualiza por turnos, en una o varias máquinas.
+
+Es más simple que Kubernetes y mucho menos usado. `start-first` arranca la nueva antes de quitar la vieja, y si una actualización falla se pausa y puedes volver atrás con `rollback`.
+
+#### Ejemplos
+
+```animacion
+dkx-swarm
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/docker/extra/swarm && cd ~/labs/docker/extra/swarm
+```
+
+`stack.yaml`
+
+```yaml
+services:
+  web:
+    image: nginx:1.30-alpine
+    ports: ["8088:80"]
+    networks: [red]
+    deploy:
+      replicas: 3
+      update_config: { parallelism: 1, order: start-first, failure_action: pause }
+networks:
+  red:
+    driver: overlay
+    attachable: true
+```
+
+```bash
+docker swarm init
+docker stack deploy -c stack.yaml tienda
+sleep 15
+docker service ls
+docker run --rm --network tienda_red alpine:3.25 wget -qO- http://tasks.web | grep title
+```
+
+```salida
+... tienda_web   replicated   3/3
+<title>Welcome to nginx!</title>
+```
+
+Borra una réplica y mira cómo vuelve; luego provoca una actualización fallida:
+
+```bash
+docker rm -f $(docker ps -q --filter name=tienda_web | head -1)
+sleep 10
+docker service ls
+docker service update --detach --image nginx:no-existe tienda_web
+sleep 20
+docker service ps tienda_web
+docker service rollback tienda_web
+```
+
+Al terminar: `docker stack rm tienda && docker swarm leave --force`. El puerto publicado `localhost:8088` no se pudo comprobar al preparar la lección (el entorno de pruebas no admite la red de entrada de Swarm); la comprobación usa la red interna.
+
+#### Comprueba que funciona
+
+1. Siempre vuelve a haber 3 de 3 réplicas.
+2. **Rompe y comprueba · 3 min:** haz la actualización a `nginx:no-existe` y repite el `wget`: sigue respondiendo, porque las réplicas viejas no se quitan.
+
+**Si no ves eso:** `This node is already part of a swarm`: sal primero con `docker swarm leave --force`.
+
 ## Autoevaluación del capítulo
 
 ```practica

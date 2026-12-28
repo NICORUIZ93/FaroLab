@@ -426,6 +426,65 @@ Con `--privileged` el contenedor tiene **todas** las capabilities (todos los bit
 
 **Para ir más allá:** [Seguridad del motor de Docker](https://docs.docker.com/engine/security/) · [Capabilities de Linux](https://man7.org/linux/man-pages/man7/capabilities.7.html) · [CIS Docker Benchmark](https://www.cisecurity.org/benchmark/docker)
 
+### Tema 5: Imágenes distroless · Experto · 35 min
+
+#### Explicación
+
+Una imagen normal trae un sistema completo: shell, gestor de paquetes y cientos de programas que tu app no usa, pero que un atacante sí. Una imagen **distroless** contiene solo tu aplicación y lo mínimo para ejecutarla.
+
+Ganas tamaño y menos vulnerabilidades. Pierdes la comodidad de entrar con `docker exec ... sh`: para depurar se usa `docker debug` o una imagen con la etiqueta `debug`. Se compila en una etapa completa y se copia el resultado a la mínima.
+
+#### Ejemplos
+
+```animacion
+dkx-distroless
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/docker/extra/distroless && cd ~/labs/docker/extra/distroless
+```
+
+`Hola.java`
+
+```java
+public class Hola {
+    public static void main(String[] args) {
+        System.out.println("hola desde distroless, usuario " + System.getProperty("user.name"));
+    }
+}
+```
+
+`Dockerfile`
+
+```dockerfile
+FROM eclipse-temurin:25-jdk AS compila
+WORKDIR /app
+COPY Hola.java .
+RUN javac Hola.java
+
+FROM gcr.io/distroless/java25-debian13:nonroot
+COPY --from=compila /app/Hola.class /app/
+ENTRYPOINT ["java", "-cp", "/app", "Hola"]
+```
+
+```bash
+docker build -t tienda-mini .
+docker run --rm tienda-mini
+```
+
+```salida
+hola desde distroless, usuario nonroot
+```
+
+#### Comprueba que funciona
+
+1. El programa corre como usuario `nonroot`. Compara tamaños con `docker images`: la mínima pesa cerca de la mitad que `eclipse-temurin:25-jdk`.
+2. **Rompe y comprueba · 3 min:** ejecuta `docker run --rm --entrypoint sh tienda-mini`: `exec: "sh": executable file not found`. Es la protección funcionando.
+
+**Si no ves eso:** la descarga viene de `gcr.io`; si tu red la bloquea, el `build` falla en el segundo `FROM`.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -409,6 +409,46 @@ Un `dockerd`, un `containerd` y un `containerd-shim` por cada contenedor en marc
 
 **Para ir más allá:** [Namespaces (man7)](https://man7.org/linux/man-pages/man7/namespaces.7.html) · [cgroups v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) · [OverlayFS](https://docs.kernel.org/filesystems/overlayfs.html) · [OCI image spec](https://github.com/opencontainers/image-spec) · [containerd](https://containerd.io/docs/)
 
+### Tema 5: Podman: contenedores sin demonio · Experto · 40 min
+
+#### Explicación
+
+Docker depende de un **demonio** con privilegios que crea los contenedores. **Podman** hace lo mismo **sin demonio** y puede correr **sin root**: usa las mismas imágenes y casi los mismos comandos (`podman run`, `podman build`).
+
+Agrega los **pods**: grupos de contenedores que comparten red (se hablan por `localhost`), la misma idea de Kubernetes, y puede generar su YAML. En macOS y Windows se crea antes una máquina virtual con `podman machine init && podman machine start`.
+
+#### Ejemplos
+
+```animacion
+dkx-podman
+```
+
+**Preparación** (instala Podman desde podman.io; en Ubuntu: `sudo apt install podman`)
+
+```bash
+podman pod create --name tienda -p 8089:80
+podman run -d --pod tienda docker.io/library/nginx:1.30-alpine
+sleep 3
+curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8089
+podman pod ps
+podman generate kube tienda | grep -E "kind:|image:"
+podman pod rm -f tienda
+```
+
+```salida
+200
+... tienda   Running
+kind: Pod
+    image: docker.io/library/nginx:1.30-alpine
+```
+
+#### Comprueba que funciona
+
+1. Responde `200` sin ningún demonio corriendo.
+2. **Rompe y comprueba · 3 min:** crea el pod sin `-p 8089:80`: `curl` imprime `000`, aunque desde otro contenedor del pod (`podman run --rm --pod tienda docker.io/library/alpine:3.25 wget -qO- http://localhost`) sí responde.
+
+**Si no ves eso:** los puertos se declaran al **crear el pod**, no en cada contenedor.
+
 ## Autoevaluación del capítulo
 
 ```practica

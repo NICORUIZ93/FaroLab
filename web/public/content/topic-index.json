@@ -3954,6 +3954,10 @@
       {
         "title": "Compose Watch: el código llega solo al contenedor",
         "fragment": "tema-4-compose-watch-el-codigo-llega-solo-al-contenedor"
+      },
+      {
+        "title": "Dev Containers",
+        "fragment": "tema-5-dev-containers"
       }
     ],
     "8": [
@@ -4008,6 +4012,10 @@
       {
         "title": "no-new-privileges, el socket de Docker y --privileged",
         "fragment": "tema-4-no-new-privileges-el-socket-de-docker-y-privileged"
+      },
+      {
+        "title": "Imágenes distroless",
+        "fragment": "tema-5-imagenes-distroless"
       }
     ],
     "11": [
@@ -4080,6 +4088,10 @@
       {
         "title": "Versiones con etiquetas de Git y publicación multiplataforma",
         "fragment": "tema-4-versiones-con-etiquetas-de-git-y-publicacion-multiplataforma"
+      },
+      {
+        "title": "Testcontainers",
+        "fragment": "tema-5-testcontainers"
       }
     ],
     "15": [
@@ -4120,6 +4132,10 @@
       {
         "title": "El motor en producción: daemon.json, live-restore y modo rootless",
         "fragment": "tema-4-el-motor-en-produccion-daemon-json-live-restore-y-modo-rootless"
+      },
+      {
+        "title": "Docker Swarm",
+        "fragment": "tema-5-docker-swarm"
       }
     ],
     "17": [
@@ -4138,6 +4154,10 @@
       {
         "title": "OCI, containerd y runc: quién arranca tu contenedor",
         "fragment": "tema-4-oci-containerd-y-runc-quien-arranca-tu-contenedor"
+      },
+      {
+        "title": "Podman: contenedores sin demonio",
+        "fragment": "tema-5-podman-contenedores-sin-demonio"
       }
     ],
     "18": [
