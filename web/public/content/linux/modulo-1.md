@@ -77,8 +77,6 @@ primera
 segunda
 ```
 
-![Captura real (macOS/bash): redirección de stdout/stderr y código de salida (1 en BSD ls, 2 en GNU ls)](./figures/m01-tema1-terminal.png)
-
 #### Comprueba que funciona
 
 1. Ejecuta el ejemplo y di qué terminó en cada archivo.
