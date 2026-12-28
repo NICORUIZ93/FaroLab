@@ -232,6 +232,7 @@ import { SBX_VERSION, SBX_QUARTZ, SBX_TENANT, SBX_MONGO, SBX_ELASTIC, SBX_OTEL, 
 import { SQLX_LATERAL, SQLX_UPSERT, SQLX_VACUUM, SQLX_MATVIEW, SQLX_RLS, SQLX_PGSS } from './codigo-vivo/sql-temas-v1';
 import { MGX_ATLAS, MGX_SEARCH, MGX_GEO, MGX_TS, MGX_PROF, MGX_GRID, MGX_DUMP } from './codigo-vivo/mongodb-temas-v1';
 import { DKX_DLESS, DKX_TC, DKX_SWARM, DKX_DEVC, DKX_POD } from './codigo-vivo/docker-temas-v1';
+import { K8X_VPA, K8X_KEDA, K8X_NODOS, K8X_LOKI, K8X_MESH, K8X_VELERO, K8X_KUBEADM } from './codigo-vivo/kubernetes-temas-v1';
 import { RX04_EFECTO, RX04_FETCH, RX04_CARRERA } from './codigo-vivo/react-m04-v4';
 import { RX05_STORE, RX05_ACCIONES, RX05_COMPONENTES } from './codigo-vivo/react-m05-v4';
 import { RX06_RUTAS, RX06_PARAMS, RX06_FORMULARIO } from './codigo-vivo/react-m06-v4';
@@ -1694,6 +1695,13 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'dkx-swarm': { title: ANIMATION_TITLES['dkx-swarm'], component: CodigoVivoComponent, inputs: { config: DKX_SWARM } },
   'dkx-devcontainers': { title: ANIMATION_TITLES['dkx-devcontainers'], component: CodigoVivoComponent, inputs: { config: DKX_DEVC } },
   'dkx-podman': { title: ANIMATION_TITLES['dkx-podman'], component: CodigoVivoComponent, inputs: { config: DKX_POD } },
+  'k8x-vpa': { title: ANIMATION_TITLES['k8x-vpa'], component: CodigoVivoComponent, inputs: { config: K8X_VPA } },
+  'k8x-keda': { title: ANIMATION_TITLES['k8x-keda'], component: CodigoVivoComponent, inputs: { config: K8X_KEDA } },
+  'k8x-nodos': { title: ANIMATION_TITLES['k8x-nodos'], component: CodigoVivoComponent, inputs: { config: K8X_NODOS } },
+  'k8x-loki': { title: ANIMATION_TITLES['k8x-loki'], component: CodigoVivoComponent, inputs: { config: K8X_LOKI } },
+  'k8x-mesh': { title: ANIMATION_TITLES['k8x-mesh'], component: CodigoVivoComponent, inputs: { config: K8X_MESH } },
+  'k8x-velero': { title: ANIMATION_TITLES['k8x-velero'], component: CodigoVivoComponent, inputs: { config: K8X_VELERO } },
+  'k8x-kubeadm': { title: ANIMATION_TITLES['k8x-kubeadm'], component: CodigoVivoComponent, inputs: { config: K8X_KUBEADM } },
   'rx04-efecto': { title: ANIMATION_TITLES['rx04-efecto'], component: CodigoVivoComponent, inputs: { config: RX04_EFECTO } },
   'rx04-fetch': { title: ANIMATION_TITLES['rx04-fetch'], component: CodigoVivoComponent, inputs: { config: RX04_FETCH } },
   'rx04-carrera': { title: ANIMATION_TITLES['rx04-carrera'], component: CodigoVivoComponent, inputs: { config: RX04_CARRERA } },

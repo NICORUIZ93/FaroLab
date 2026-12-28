@@ -718,6 +718,155 @@ Mismo nombre, mismo disco, mismos datos; y la API se reconectó sola. Borrar el 
 
 **Para ir más allá:** [PostgREST](https://docs.postgrest.org/) · [Imagen oficial de PostgreSQL](https://hub.docker.com/_/postgres) · [Buenas prácticas de configuración](https://kubernetes.io/docs/concepts/configuration/overview/) · [Lista de verificación de producción](https://kubernetes.io/docs/setup/production-environment/)
 
+### Tema 5: Copias de seguridad del clúster con Velero · Experto · 50 min
+
+#### Explicación
+
+Git guarda tus manifiestos, pero no lo que se creó a mano ni el estado del clúster. **Velero** copia los objetos de Kubernetes a un almacenamiento de objetos (S3 o compatible) y los **restaura**.
+
+Una copia que nunca se ha restaurado no cuenta: aquí borrarás un namespace y lo recuperarás. El contenido de los volúmenes de disco requiere además instantáneas o copia de archivos, que esta práctica no cubre. El S3 local es Floci.
+
+#### Ejemplos
+
+```animacion
+k8x-velero
+```
+
+**Preparación** (usa tu clúster local del módulo 0 y Helm)
+
+```bash
+mkdir -p ~/labs/k8s/extra/velero && cd ~/labs/k8s/extra/velero
+```
+
+Instala la CLI de Velero desde sus *releases* (o `brew install velero`).
+
+`s3.yaml`
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: s3, namespace: velero }
+spec:
+  selector: { matchLabels: { app: s3 } }
+  template:
+    metadata: { labels: { app: s3 } }
+    spec:
+      enableServiceLinks: false
+      containers: [{ name: floci, image: "floci/floci:latest", ports: [{ containerPort: 4566 }] }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: s3, namespace: velero }
+spec:
+  selector: { app: s3 }
+  ports: [{ port: 4566 }]
+---
+apiVersion: batch/v1
+kind: Job
+metadata: { name: crear-bucket, namespace: velero }
+spec:
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: aws
+          image: amazon/aws-cli:2.32.0
+          env:
+            - { name: AWS_ACCESS_KEY_ID, value: test }
+            - { name: AWS_SECRET_ACCESS_KEY, value: test }
+            - { name: AWS_DEFAULT_REGION, value: us-east-1 }
+          args: ["--endpoint-url", "http://s3:4566", "s3", "mb", "s3://respaldos"]
+```
+
+```bash
+kubectl create ns velero
+kubectl apply -f s3.yaml
+kubectl -n velero wait --for=condition=complete job/crear-bucket --timeout=300s
+printf '[default]\naws_access_key_id=test\naws_secret_access_key=test\n' > cred.txt
+velero install --provider aws --plugins velero/velero-plugin-for-aws:v1.14.0 --bucket respaldos --secret-file cred.txt --use-volume-snapshots=false --backup-location-config region=us-east-1,s3ForcePathStyle=true,s3Url=http://s3.velero.svc:4566
+kubectl -n velero rollout status deploy/velero
+```
+
+Respalda, borra y restaura:
+
+```bash
+kubectl create ns tienda
+kubectl -n tienda create configmap precios --from-literal=cafe=12000
+velero backup create antes --include-namespaces tienda --wait
+kubectl delete ns tienda
+velero restore create --from-backup antes --wait
+kubectl -n tienda get configmap precios -o jsonpath='{.data.cafe}'
+```
+
+```salida
+Backup completed with status: Completed.
+12000
+```
+
+#### Comprueba que funciona
+
+1. El ConfigMap vuelve con `12000` después de borrar el namespace.
+2. **Rompe y comprueba · 3 min:** `velero backup create mal --include-namespaces no-existe` y luego `velero backup get`: queda `PartiallyFailed` y no copia nada.
+
+**Si no ves eso:** `velero backup-location get` debe decir `Available`. Un `delete ns` atascado en `Terminating` suele deberse a un `apiservice` caído: `kubectl get apiservices`.
+
+### Tema 6: kubeadm: crear y actualizar un clúster · Experto · 45 min
+
+#### Explicación
+
+En servicios administrados el proveedor actualiza el plano de control. En servidores propios se usa **kubeadm**: `kubeadm init` crea el primer nodo de control y `kubeadm join` une los demás.
+
+Kubernetes publica versiones menores varias veces al año y cada una tiene soporte limitado. Reglas: subir **una versión menor cada vez**, copiar **etcd** antes, actualizar el plano de control antes que los nodos y vaciar cada nodo (`drain`) antes de tocarlo. Necesitas máquinas Linux reales o virtuales; **estos comandos no se ejecutaron al preparar la lección**, sigue la documentación oficial de tu versión.
+
+#### Ejemplos
+
+```animacion
+k8x-kubeadm
+```
+
+**1. Plano de control** (instala primero el paquete `kubeadm` de la versión nueva):
+
+`plano.sh`
+
+```bash
+sudo kubeadm upgrade plan
+sudo kubeadm upgrade apply v1.35.0
+```
+
+**2. Cada nodo**, uno por uno:
+
+`nodo.sh`
+
+```bash
+kubectl drain nodo-1 --ignore-daemonsets --delete-emptydir-data
+sudo kubeadm upgrade node
+# actualiza kubelet y kubectl con tu gestor de paquetes
+sudo systemctl daemon-reload && sudo systemctl restart kubelet
+kubectl uncordon nodo-1
+```
+
+**3. Lo que sí puedes practicar en tu clúster local:** vaciar de trabajo nuevo un nodo y volver a abrirlo (usa el nombre que muestre `kubectl get nodes`).
+
+```bash
+kubectl cordon <nodo>
+kubectl run prueba --image=alpine:3.25 --restart=Never -- sleep 60
+kubectl get pod prueba
+kubectl uncordon <nodo>
+kubectl get pod prueba
+```
+
+```salida
+prueba   0/1     Pending
+prueba   1/1     Running
+```
+
+#### Comprueba que funciona
+
+1. anota el orden sin mirar: plan, apply, drain, upgrade node, reiniciar kubelet, uncordon.
+2. **Rompe y comprueba · 3 min:** con el nodo en `cordon`, el Pod nuevo queda `Pending`; arranca en cuanto haces `uncordon`.
+
+**Si no ves eso:** si `drain` se queda esperando, un `PodDisruptionBudget` lo está protegiendo.
+
 ## Autoevaluación del capítulo
 
 ```practica

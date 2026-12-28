@@ -464,6 +464,105 @@ La copia reemplazó la imagen del contenedor `minima` por una con shell, sin toc
 
 **Para ir más allá:** [Depurar aplicaciones](https://kubernetes.io/docs/tasks/debug/debug-application/) · [Contenedores efímeros](https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/) · [Arquitectura de registros](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [Prometheus](https://prometheus.io/docs/introduction/overview/) · [podinfo](https://github.com/stefanprodan/podinfo)
 
+### Tema 5: Registros centralizados con Loki · Experto · 45 min
+
+#### Explicación
+
+`kubectl logs` solo muestra los registros de Pods que siguen existiendo: al borrarse uno, se pierden. Un sistema **centralizado** los recoge y guarda. **Loki** los almacena indexando solo etiquetas (barato), **Alloy** los recoge de cada Pod y se consultan con **LogQL**, normalmente desde Grafana.
+
+`{app="tienda"} |= "ERROR"` significa: registros de la app tienda que contienen ERROR. Esta instalación es de práctica: guarda en el propio Pod.
+
+#### Ejemplos
+
+```animacion
+k8x-loki
+```
+
+**Preparación** (usa tu clúster local del módulo 0 y Helm)
+
+```bash
+mkdir -p ~/labs/k8s/extra/loki && cd ~/labs/k8s/extra/loki
+```
+
+`loki.yaml`
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: loki, namespace: logs }
+spec:
+  selector: { matchLabels: { app: loki } }
+  template:
+    metadata: { labels: { app: loki } }
+    spec:
+      containers: [{ name: loki, image: "grafana/loki:3.6.3", ports: [{ containerPort: 3100 }] }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: loki, namespace: logs }
+spec:
+  selector: { app: loki }
+  ports: [{ port: 3100 }]
+```
+
+`alloy.yaml`
+
+```yaml
+alloy:
+  configMap:
+    content: |
+      discovery.kubernetes "pods" {
+        role = "pod"
+      }
+      discovery.relabel "pods" {
+        targets = discovery.kubernetes.pods.targets
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          target_label  = "namespace"
+        }
+        rule {
+          source_labels = ["__meta_kubernetes_pod_label_app"]
+          target_label  = "app"
+        }
+      }
+      loki.source.kubernetes "pods" {
+        targets    = discovery.relabel.pods.output
+        forward_to = [loki.write.local.receiver]
+      }
+      loki.write "local" {
+        endpoint {
+          url = "http://loki.logs.svc:3100/loki/api/v1/push"
+        }
+      }
+```
+
+```bash
+helm repo add grafana https://grafana.github.io/helm-charts
+kubectl create ns logs
+kubectl apply -f loki.yaml
+helm install alloy grafana/alloy -n logs -f alloy.yaml
+kubectl create deploy tienda --image=alpine:3.25 -- sh -c 'while true; do echo "pedido recibido"; echo "ERROR sin stock"; sleep 3; done'
+kubectl -n logs wait --for=condition=ready pod --all --timeout=240s
+sleep 45
+```
+
+En **otra terminal** deja abierto `kubectl -n logs port-forward svc/loki 3100` y consulta:
+
+```bash
+curl -sG localhost:3100/loki/api/v1/query_range --data-urlencode 'query={app="tienda"} |= "ERROR"' --data-urlencode limit=3
+```
+
+```salida
+{"status":"success", ... "namespace":"default" ... "ERROR sin stock\n" ... }
+```
+
+#### Comprueba que funciona
+
+1. Cada línea llega con las etiquetas `namespace` y `app`.
+2. **Rompe y comprueba · 3 min:** consulta `{app="tiemda"}` (mal escrito): la respuesta es `success` con `"result":[]`. Una etiqueta errónea no da error.
+
+**Si no ves eso:** si `result` está vacío, revisa `kubectl -n logs logs ds/alloy -c alloy`.
+
 ## Autoevaluación del capítulo
 
 ```practica

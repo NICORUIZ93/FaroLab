@@ -626,6 +626,104 @@ Cuatro políticas pequeñas, cada una con un propósito claro: denegar todo, abr
 
 **Para ir más allá:** [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/) · [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/) · [securityContext](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/) · [NetworkPolicies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 
+### Tema 5: Service mesh con Linkerd · Experto · 60 min
+
+#### Explicación
+
+Un **service mesh** pone junto a cada contenedor un **proxy** que intercepta su tráfico. Sin tocar el código obtienes **cifrado mutuo (mTLS)** entre servicios, identidad de quién llama, reintentos y métricas.
+
+**Linkerd** es ligero; Istio es más amplio y complejo. Cuesta memoria y una pieza más que operar: úsalo cuando necesites cifrado o métricas uniformes entre muchos servicios. La anotación `all-authenticated` rechaza a quien no esté dentro de la malla.
+
+#### Ejemplos
+
+```animacion
+k8x-mesh
+```
+
+**Preparación** (usa tu clúster local del módulo 0 y Helm)
+
+```bash
+mkdir -p ~/labs/k8s/extra/mesh && cd ~/labs/k8s/extra/mesh
+```
+
+Linkerd necesita una autoridad certificadora propia (estas claves son de práctica: no las publiques):
+
+```bash
+openssl ecparam -name prime256v1 -genkey -noout -out ca.key
+openssl req -x509 -new -key ca.key -out ca.crt -days 3650 -subj /CN=root.linkerd.cluster.local -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign
+openssl ecparam -name prime256v1 -genkey -noout -out issuer.key
+openssl req -new -key issuer.key -subj /CN=identity.linkerd.cluster.local -out issuer.csr
+printf 'basicConstraints=critical,CA:TRUE,pathlen:0\nkeyUsage=critical,keyCertSign,cRLSign\n' > ext
+openssl x509 -req -in issuer.csr -CA ca.crt -CAkey ca.key -CAcreateserial -days 365 -extfile ext -out issuer.crt
+helm repo add linkerd-edge https://helm.linkerd.io/edge
+kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.0/standard-install.yaml
+helm install linkerd-crds linkerd-edge/linkerd-crds -n linkerd --create-namespace
+helm install linkerd linkerd-edge/linkerd-control-plane -n linkerd --set-file identityTrustAnchorsPEM=ca.crt --set-file identity.issuer.tls.crtPEM=issuer.crt --set-file identity.issuer.tls.keyPEM=issuer.key --set proxyInit.runAsRoot=true --wait
+```
+
+`malla.yaml`
+
+```yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tienda
+  annotations:
+    linkerd.io/inject: enabled
+    config.linkerd.io/default-inbound-policy: all-authenticated
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: web, namespace: tienda }
+spec:
+  selector: { matchLabels: { app: web } }
+  template:
+    metadata: { labels: { app: web } }
+    spec:
+      containers: [{ name: nginx, image: "nginx:1.30-alpine", ports: [{ containerPort: 80 }] }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: web, namespace: tienda }
+spec:
+  selector: { app: web }
+  ports: [{ port: 80 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: cliente, namespace: tienda }
+spec:
+  selector: { matchLabels: { app: cliente } }
+  template:
+    metadata: { labels: { app: cliente } }
+    spec:
+      containers: [{ name: sh, image: "alpine:3.25", command: ["sleep", "infinity"] }]
+```
+
+```bash
+kubectl apply -f malla.yaml
+kubectl -n tienda wait --for=condition=available deploy --all --timeout=180s
+kubectl -n tienda get pods
+kubectl -n tienda exec deploy/cliente -c sh -- wget -qO- http://web | grep title
+kubectl -n tienda exec deploy/cliente -c sh -- wget -qO- localhost:4191/metrics | grep -m1 'tls="true"'
+```
+
+```salida
+cliente-...   2/2     Running
+web-...       2/2     Running
+<title>Welcome to nginx!</title>
+... tls="true" ...
+```
+
+Los Pods muestran `2/2`: tu contenedor y el proxy.
+
+#### Comprueba que funciona
+
+1. El cliente de la malla recibe la página y el intruso recibe `403`.
+2. **Rompe y comprueba · 3 min:** desde un Pod sin proxy: `kubectl run intruso --image=alpine:3.25 --restart=Never -- sleep 600` y luego `kubectl exec intruso -- wget -qO- http://web.tienda`: `403 Forbidden`.
+
+**Si no ves eso:** si los Pods salen `1/1`, se crearon antes de anotar el namespace: `kubectl -n tienda rollout restart deploy`.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -693,7 +693,7 @@
    "id": "13",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "securityContext: contenedores sin root ni privilegios",
@@ -738,6 +738,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Service mesh con Linkerd",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 5,
+      "fragment": "tema-5-service-mesh-con-linkerd"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -745,7 +756,7 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 7,
    "topics": [
     {
      "title": "HorizontalPodAutoscaler: más réplicas cuando sube la carga",
@@ -787,6 +798,39 @@
       "module": "14",
       "order": 4,
       "fragment": "tema-4-repartir-replicas-anti-afinidad-y-topologyspreadconstraints"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "VerticalPodAutoscaler: pedir lo justo",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 5,
+      "fragment": "tema-5-verticalpodautoscaler-pedir-lo-justo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "KEDA: escalar por eventos, hasta cero",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 6,
+      "fragment": "tema-6-keda-escalar-por-eventos-hasta-cero"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Autoescalado de nodos",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 7,
+      "fragment": "tema-7-autoescalado-de-nodos"
      },
      "sources": [],
      "courseSources": []
@@ -901,7 +945,7 @@
    "id": "17",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Registros y eventos",
@@ -943,6 +987,17 @@
       "module": "17",
       "order": 4,
       "fragment": "tema-4-kubectl-debug-entrar-donde-no-hay-shell"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Registros centralizados con Loki",
+     "status": "actual",
+     "current": {
+      "module": "17",
+      "order": 5,
+      "fragment": "tema-5-registros-centralizados-con-loki"
      },
      "sources": [],
      "courseSources": []
@@ -1046,7 +1101,7 @@
    "id": "20",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 6,
    "topics": [
     {
      "title": "La arquitectura y la base de datos",
@@ -1088,6 +1143,28 @@
       "module": "20",
       "order": 4,
       "fragment": "tema-4-operar-actualizar-sin-cortes-copias-de-seguridad-y-caidas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Copias de seguridad del clúster con Velero",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 5,
+      "fragment": "tema-5-copias-de-seguridad-del-cluster-con-velero"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "kubeadm: crear y actualizar un clúster",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 6,
+      "fragment": "tema-6-kubeadm-crear-y-actualizar-un-cluster"
      },
      "sources": [],
      "courseSources": []

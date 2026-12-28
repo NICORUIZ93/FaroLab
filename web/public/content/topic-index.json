@@ -6479,6 +6479,10 @@
       {
         "title": "Salida y namespaces: cerrar el resto del camino",
         "fragment": "tema-4-salida-y-namespaces-cerrar-el-resto-del-camino"
+      },
+      {
+        "title": "Service mesh con Linkerd",
+        "fragment": "tema-5-service-mesh-con-linkerd"
       }
     ],
     "14": [
@@ -6497,6 +6501,18 @@
       {
         "title": "Repartir réplicas: anti-afinidad y topologySpreadConstraints",
         "fragment": "tema-4-repartir-replicas-anti-afinidad-y-topologyspreadconstraints"
+      },
+      {
+        "title": "VerticalPodAutoscaler: pedir lo justo",
+        "fragment": "tema-5-verticalpodautoscaler-pedir-lo-justo"
+      },
+      {
+        "title": "KEDA: escalar por eventos, hasta cero",
+        "fragment": "tema-6-keda-escalar-por-eventos-hasta-cero"
+      },
+      {
+        "title": "Autoescalado de nodos",
+        "fragment": "tema-7-autoescalado-de-nodos"
       }
     ],
     "15": [
@@ -6551,6 +6567,10 @@
       {
         "title": "kubectl debug: entrar donde no hay shell",
         "fragment": "tema-4-kubectl-debug-entrar-donde-no-hay-shell"
+      },
+      {
+        "title": "Registros centralizados con Loki",
+        "fragment": "tema-5-registros-centralizados-con-loki"
       }
     ],
     "18": [
@@ -6601,6 +6621,14 @@
       {
         "title": "Operar: actualizar sin cortes, copias de seguridad y caídas",
         "fragment": "tema-4-operar-actualizar-sin-cortes-copias-de-seguridad-y-caidas"
+      },
+      {
+        "title": "Copias de seguridad del clúster con Velero",
+        "fragment": "tema-5-copias-de-seguridad-del-cluster-con-velero"
+      },
+      {
+        "title": "kubeadm: crear y actualizar un clúster",
+        "fragment": "tema-6-kubeadm-crear-y-actualizar-un-cluster"
       }
     ]
   },

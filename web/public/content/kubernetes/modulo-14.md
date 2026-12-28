@@ -604,6 +604,236 @@ Con un solo dominio no hay diferencia posible: las tres caben. Con tres nodos, `
 
 **Para ir más allá:** [HorizontalPodAutoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) · [Interrupciones y PDB](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/) · [Asignar Pods a nodos](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/) · [Taints y tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) · [Topology spread](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)
 
+### Tema 5: VerticalPodAutoscaler: pedir lo justo · Experto · 35 min
+
+#### Explicación
+
+El HPA cambia **cuántas** copias hay. El **VPA** cambia **cuánto** pide cada una: observa el consumo real y recomienda `requests` de CPU y memoria, para no reservar de más (pagas máquinas vacías) ni de menos (te expulsan o te frenan).
+
+No viene con Kubernetes: se instala. Empieza siempre con `updateMode: "Off"`, que solo recomienda; en modo automático puede recrear tus Pods. No pongas VPA y HPA sobre la misma métrica de CPU.
+
+#### Ejemplos
+
+```animacion
+k8x-vpa
+```
+
+**Preparación** (usa tu clúster local del módulo 0 y Helm)
+
+```bash
+mkdir -p ~/labs/k8s/extra/vpa && cd ~/labs/k8s/extra/vpa
+```
+
+```bash
+helm repo add fairwinds https://charts.fairwinds.com/stable
+helm install vpa fairwinds/vpa -n vpa --create-namespace --set updater.enabled=true --wait
+```
+
+Un programa que consume CPU pero solo pide `10m`:
+
+`vpa.yaml`
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: calculo }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: calculo } }
+  template:
+    metadata: { labels: { app: calculo } }
+    spec:
+      containers:
+        - name: app
+          image: alpine:3.25
+          command: ["sh", "-c", "while true; do :; done"]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 200m, memory: 64Mi }
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: { name: calculo }
+spec:
+  targetRef: { apiVersion: apps/v1, kind: Deployment, name: calculo }
+  updatePolicy: { updateMode: "Off" }
+```
+
+```bash
+kubectl apply -f vpa.yaml
+sleep 100
+kubectl get vpa calculo
+kubectl describe vpa calculo
+```
+
+```salida
+NAME      MODE   CPU    MEM     PROVIDED
+calculo   Off    247m   100Mi   True
+```
+
+#### Comprueba que funciona
+
+1. `Target` ronda el límite de `200m` o más, muy lejos de los `10m` pedidos.
+2. **Rompe y comprueba · 3 min:** `kubectl patch vpa calculo --type merge -p '{"spec":{"targetRef":{"name":"no-existe"}}}'`: tras un minuto, `describe` avisa `Cannot read targetRef`.
+
+**Si no ves eso:** sin recomendación todavía: necesita `metrics-server` y un par de minutos de datos. Tus cifras serán distintas.
+
+### Tema 6: KEDA: escalar por eventos, hasta cero · Experto · 45 min
+
+#### Explicación
+
+Un trabajador que procesa una cola no se mide por CPU: lo que importa es **cuántos mensajes esperan**. **KEDA** escala un Deployment según eventos externos (colas, Kafka, bases de datos, horarios) y puede bajarlo a **cero** cuando no hay trabajo.
+
+Declaras un `ScaledObject` y KEDA crea por dentro un HPA. `listLength: "5"` significa: una réplica por cada 5 mensajes pendientes.
+
+#### Ejemplos
+
+```animacion
+k8x-keda
+```
+
+**Preparación** (usa tu clúster local del módulo 0 y Helm)
+
+```bash
+mkdir -p ~/labs/k8s/extra/keda && cd ~/labs/k8s/extra/keda
+```
+
+```bash
+helm repo add kedacore https://kedacore.github.io/charts
+helm install keda kedacore/keda -n keda --create-namespace --wait
+```
+
+`cola.yaml`
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: cola }
+spec:
+  selector: { matchLabels: { app: cola } }
+  template:
+    metadata: { labels: { app: cola } }
+    spec:
+      containers: [{ name: redis, image: "redis:8-alpine" }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: cola }
+spec:
+  selector: { app: cola }
+  ports: [{ port: 6379 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: trabajador }
+spec:
+  selector: { matchLabels: { app: trabajador } }
+  template:
+    metadata: { labels: { app: trabajador } }
+    spec:
+      containers: [{ name: t, image: "alpine:3.25", command: ["sleep", "infinity"] }]
+```
+
+`escala.yaml`
+
+```yaml
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: trabajador }
+spec:
+  scaleTargetRef: { name: trabajador }
+  minReplicaCount: 0
+  maxReplicaCount: 5
+  pollingInterval: 5
+  cooldownPeriod: 30
+  triggers:
+    - type: redis
+      metadata:
+        address: cola.default.svc.cluster.local:6379
+        listName: pedidos
+        listLength: "5"
+```
+
+Sin mensajes hay cero trabajadores. Mete 30 y luego vacía la cola:
+
+```bash
+kubectl apply -f cola.yaml -f escala.yaml
+kubectl rollout status deploy/cola
+sleep 40; kubectl get deploy trabajador
+kubectl exec deploy/cola -- redis-cli rpush pedidos $(seq 1 30)
+sleep 40; kubectl get deploy trabajador
+kubectl exec deploy/cola -- redis-cli del pedidos
+sleep 75; kubectl get deploy trabajador
+```
+
+```salida
+trabajador   0/0
+trabajador   5/5
+trabajador   0/0
+```
+
+#### Comprueba que funciona
+
+1. Las réplicas suben con la cola y desaparecen al vaciarla.
+2. **Rompe y comprueba · 3 min:** cambia `listName: pedidos` por `listName: otra`: con 30 mensajes sigue en `0/0` y `kubectl get scaledobject` muestra `ACTIVE False`, **sin ningún error**.
+
+**Si no ves eso:** `no matches for kind "ScaledObject"`: KEDA aún no está instalado.
+
+### Tema 7: Autoescalado de nodos · Experto · 30 min
+
+#### Explicación
+
+HPA y KEDA crean más Pods, pero los Pods necesitan sitio. Si ningún nodo tiene recursos libres, quedan en **`Pending`**. El **autoescalado de nodos** agrega máquinas cuando hay Pods pendientes y las retira cuando sobran.
+
+Hay dos herramientas habituales: **Cluster Autoscaler** (hace crecer grupos de máquinas ya definidos) y **Karpenter** (elige el tipo de máquina según lo que piden los Pods). Deciden con los `requests`, no con el consumo real. Ambas necesitan un proveedor de nube: en un clúster local solo se puede ver la señal que las activa.
+
+#### Ejemplos
+
+```animacion
+k8x-nodos
+```
+
+**Preparación** (usa tu clúster local del módulo 0 y Helm)
+
+```bash
+mkdir -p ~/labs/k8s/extra/nodos && cd ~/labs/k8s/extra/nodos
+```
+
+`grande.yaml`
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata: { name: enorme }
+spec:
+  containers:
+    - name: app
+      image: alpine:3.25
+      command: ["sleep", "600"]
+      resources: { requests: { cpu: "100" } }
+```
+
+```bash
+kubectl apply -f grande.yaml
+sleep 8
+kubectl get pod enorme
+kubectl describe pod enorme
+```
+
+```salida
+enorme   0/1     Pending
+... 0/1 nodes are available: 1 Insufficient cpu.
+```
+
+Al terminar: `kubectl delete pod enorme`. La creación de nodos por Karpenter o Cluster Autoscaler no se ejecutó al preparar esta lección.
+
+#### Comprueba que funciona
+
+1. El Pod queda `Pending` con `Insufficient cpu`: justo lo que hace crecer un clúster en la nube.
+2. **Rompe y comprueba · 3 min:** baja la petición a `cpu: 50m`, borra y vuelve a crear el Pod: pasa a `Running`.
+
+**Si no ves eso:** si tu máquina tuviera 100 CPU libres, sube la cifra.
+
 ## Autoevaluación del capítulo
 
 ```practica
