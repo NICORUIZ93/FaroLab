@@ -316,6 +316,79 @@ compila
 
 **Si no ves eso:** si el panel sale vacío, falta `{children}`.
 
+### Tema 4: TypeScript en componentes · Integración · 40 min
+
+#### Explicación
+
+TypeScript es JavaScript con **tipos**: declaras qué forma tiene cada dato y el compilador avisa **antes de ejecutar** si algo no encaja. En React lo más útil es tipar las *props*: si un componente espera un número y le pasas un texto, el error sale en tu editor y no en el navegador del cliente.
+
+Los archivos con JSX se llaman `.tsx`. Vite los ejecuta quitando los tipos, sin revisarlos; quien revisa es `tsc`, por eso se corre aparte (y en CI).
+
+#### Ejemplos
+
+```animacion
+rx-typescript
+```
+
+**Preparación** (carpeta propia, no toca tus capítulos)
+
+```bash
+mkdir -p ~/labs/react/aurora/extra/typescript/src && cd ~/labs/react/aurora/extra/typescript
+npm init -y && npm pkg set type=module
+npm i react@19.3.1 react-dom@19.3.1
+npm i -D vite@8.4.6 @vitejs/plugin-react@6.4.0 vitest@5.1.2 jsdom@31.3.0 @testing-library/react@16.3.3 @testing-library/dom@10.4.1
+npm i -D typescript@7.1.2 @types/react@19.3.4 @types/react-dom@19.3.0
+```
+
+`tsconfig.json`
+
+```json
+{
+  "compilerOptions": { "strict": true, "jsx": "react-jsx", "noEmit": true, "module": "esnext", "moduleResolution": "bundler", "target": "es2022", "skipLibCheck": true },
+  "include": ["src/Tarjeta.tsx", "src/mal.tsx"]
+}
+```
+
+`src/Tarjeta.tsx`
+
+```tsx
+type Producto = { id: number; nombre: string; precio: number };
+
+export function Tarjeta({ producto, onAgregar }: {
+  producto: Producto;
+  onAgregar: (id: number) => void;
+}) {
+  return (
+    <button onClick={() => onAgregar(producto.id)}>
+      {producto.nombre}: ${producto.precio}
+    </button>
+  );
+}
+```
+
+`src/mal.tsx`
+
+```tsx
+import { Tarjeta } from './Tarjeta';
+
+export const vista = <Tarjeta producto={{ id: 1, nombre: 'Caja', precio: '1200' }} onAgregar={() => {}} />;
+```
+
+```bash
+npx tsc -p .
+```
+
+```salida
+src/mal.tsx(3,66): error TS2322: Type 'string' is not assignable to type 'number'.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `tsc`: debe señalar la línea 3 de `mal.tsx`, porque `precio` llega como texto.
+2. **Rompe y comprueba · 3 min:** en `mal.tsx` cambia `'1200'` por `1200` y vuelve a ejecutar: `tsc` termina sin imprimir nada.
+
+**Si no ves eso:** revisa que `tsconfig.json` tenga `"strict": true` y que el archivo esté en `include`.
+
 ## Autoevaluación del capítulo
 
 ```practica

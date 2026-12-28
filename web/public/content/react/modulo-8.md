@@ -345,6 +345,90 @@ compila
 
 **Si no ves eso:** si el puerto 4000 quedó ocupado, cierra el `node api.mjs` anterior.
 
+### Tema 3: WebSocket en tiempo real · Experto · 45 min
+
+#### Explicación
+
+Con `fetch` el cliente **pregunta** y el servidor responde. Un **WebSocket** deja una conexión abierta por la que el servidor **envía cuando quiera**: precios, chat, avisos. En React la conexión se abre dentro de un efecto y se **cierra en su limpieza**; si no, cada montaje deja una conexión viva.
+
+En producción hay que prever la reconexión (las redes se caen) y autenticar la conexión. Si solo el servidor envía, *Server-Sent Events* es una opción más simple.
+
+#### Ejemplos
+
+```animacion
+rx-websocket
+```
+
+**Preparación** (carpeta propia, no toca tus capítulos)
+
+```bash
+mkdir -p ~/labs/react/aurora/extra/websocket/src && cd ~/labs/react/aurora/extra/websocket
+npm init -y && npm pkg set type=module
+npm i react@19.3.1 react-dom@19.3.1
+npm i -D vite@8.4.6 @vitejs/plugin-react@6.4.0 vitest@5.1.2 jsdom@31.3.0 @testing-library/react@16.3.3 @testing-library/dom@10.4.1
+npm i -D ws@8.23.4
+```
+
+`vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({ plugins: [react()] });
+```
+
+`src/Precio.jsx`
+
+```jsx
+import { useEffect, useState } from 'react';
+
+export function Precio({ url }) {
+  const [precio, setPrecio] = useState(null);
+  useEffect(() => {
+    const canal = new WebSocket(url);
+    canal.onmessage = (e) => setPrecio(JSON.parse(e.data).precio);
+    return () => canal.close();   // al salir se cierra la conexión
+  }, [url]);
+  return <p>Precio: {precio ?? 'esperando'}</p>;
+}
+```
+
+`src/precio.test.jsx`
+
+```jsx
+// @vitest-environment jsdom
+import { render, screen } from '@testing-library/react';
+import { test, expect } from 'vitest';
+import { WebSocketServer, WebSocket as Cliente } from 'ws';
+import { Precio } from './Precio';
+
+test('recibe precios sin preguntar', async () => {
+  globalThis.WebSocket = Cliente;
+  const servidor = new WebSocketServer({ port: 3002 });
+  servidor.on('connection', (c) => c.send(JSON.stringify({ precio: 1200 })));
+  const vista = render(<Precio url="ws://localhost:3002" />);
+  expect(await screen.findByText('Precio: 1200')).toBeTruthy();
+  vista.unmount();
+  servidor.close();
+});
+```
+
+```bash
+npx vitest run
+```
+
+```salida
+Test Files  1 passed (1)
+     Tests  1 passed (1)
+```
+
+#### Comprueba que funciona
+
+1. La prueba levanta un servidor real en el puerto 3002, y el componente muestra «Precio: 1200».
+2. **Rompe y comprueba · 3 min:** cambia `JSON.parse(e.data).precio` por `e.data.precio`: el mensaje llega como texto, no aparece el precio y la prueba falla.
+
+**Si no ves eso:** revisa que el puerto 3002 esté libre.
+
 ## Autoevaluación del capítulo
 
 ```practica

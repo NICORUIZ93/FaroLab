@@ -366,6 +366,94 @@ tras cambiar de lento a rapido: rapido
 
 **Si no ves eso:** la línea de `AbortController` en la prueba es por jsdom; en el navegador no hace falta.
 
+### Tema 4: useRef · Integración · 35 min
+
+#### Explicación
+
+`useRef` guarda una caja `{ current }` que **sobrevive entre renders** y que, al cambiar, **no repinta**. Sirve para dos cosas: apuntar a un elemento real del DOM (para enfocarlo, medirlo o reproducir un vídeo) y recordar datos que no se ven, como el id de un temporizador.
+
+Regla: si el dato debe verse en pantalla, es estado; si no, puede ser una referencia. No leas ni escribas `current` mientras se pinta: hazlo en efectos o manejadores.
+
+#### Ejemplos
+
+```animacion
+rx-useref
+```
+
+**Preparación** (carpeta propia, no toca tus capítulos)
+
+```bash
+mkdir -p ~/labs/react/aurora/extra/useref/src && cd ~/labs/react/aurora/extra/useref
+npm init -y && npm pkg set type=module
+npm i react@19.3.1 react-dom@19.3.1
+npm i -D vite@8.4.6 @vitejs/plugin-react@6.4.0 vitest@5.1.2 jsdom@31.3.0 @testing-library/react@16.3.3 @testing-library/dom@10.4.1
+```
+
+`vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({ plugins: [react()] });
+```
+
+`src/Buscador.jsx`
+
+```jsx
+import { useEffect, useRef, useState } from 'react';
+
+export function Buscador() {
+  const caja = useRef(null);      // apunta al <input> real
+  const teclas = useRef(0);       // se conserva y no repinta
+  const [texto, setTexto] = useState('');
+
+  useEffect(() => caja.current.focus(), []);
+
+  return (
+    <>
+      <input ref={caja} aria-label="buscar" value={texto}
+        onChange={(e) => { teclas.current += 1; setTexto(e.target.value); }} />
+      <button onClick={() => alert(teclas.current)}>Teclas</button>
+    </>
+  );
+}
+```
+
+`src/buscador.test.jsx`
+
+```jsx
+// @vitest-environment jsdom
+import { render, screen, fireEvent } from '@testing-library/react';
+import { test, expect, vi } from 'vitest';
+import { Buscador } from './Buscador';
+
+test('toma el foco y cuenta', () => {
+  window.alert = vi.fn();
+  render(<Buscador />);
+  const caja = screen.getByLabelText('buscar');
+  expect(document.activeElement).toBe(caja);
+  fireEvent.change(caja, { target: { value: 'ca' } });
+  fireEvent.click(screen.getByText('Teclas'));
+  expect(window.alert).toHaveBeenCalledWith(1);
+});
+```
+
+```bash
+npx vitest run
+```
+
+```salida
+Test Files  1 passed (1)
+     Tests  1 passed (1)
+```
+
+#### Comprueba que funciona
+
+1. La prueba confirma que el campo nace enfocado y que se contó un cambio.
+2. **Rompe y comprueba · 3 min:** borra la línea del `useEffect`: el campo ya no toma el foco y la prueba falla.
+
+**Si no ves eso:** el elemento debe tener `ref={caja}`; antes de montarse, `caja.current` es `null`.
+
 ## Autoevaluación del capítulo
 
 ```practica

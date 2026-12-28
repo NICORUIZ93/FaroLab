@@ -332,6 +332,86 @@ con id: Teclado = "frágil"
 
 **Si no ves eso:** `aria-label` se actualiza, pero el texto escrito vive en el elemento que React conservó.
 
+### Tema 4: Estilos con CSS Modules · Integración · 35 min
+
+#### Explicación
+
+En una hoja CSS normal todas las clases son **globales**: dos componentes que usen `.tarjeta` se pisan. Un **CSS Module** es un archivo `*.module.css` que importas como objeto: cada clase recibe un nombre único, así que el estilo queda encerrado en su componente.
+
+Para estilos que dependen de los datos se arma la lista de clases en JavaScript. Las otras opciones habituales son el atributo `style` (valores calculados, como un ancho) y Tailwind (clases de utilidad).
+
+#### Ejemplos
+
+```animacion
+rx-estilos
+```
+
+**Preparación** (carpeta propia, no toca tus capítulos)
+
+```bash
+mkdir -p ~/labs/react/aurora/extra/estilos/src && cd ~/labs/react/aurora/extra/estilos
+npm init -y && npm pkg set type=module
+npm i react@19.3.1 react-dom@19.3.1
+npm i -D vite@8.4.6 @vitejs/plugin-react@6.4.0 vitest@5.1.2 jsdom@31.3.0 @testing-library/react@16.3.3 @testing-library/dom@10.4.1
+```
+
+`vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({ plugins: [react()] });
+```
+
+`src/Tarjeta.module.css`
+
+```css
+.tarjeta { border: 1px solid #ccc; padding: 12px; }
+.agotado { opacity: 0.5; }
+```
+
+`src/Etiqueta.jsx`
+
+```jsx
+import css from './Tarjeta.module.css';
+
+export function Etiqueta({ nombre, stock }) {
+  const clase = stock > 0 ? css.tarjeta : `${css.tarjeta} ${css.agotado}`;
+  return <p className={clase}>{nombre}</p>;
+}
+```
+
+`src/estilos.test.jsx`
+
+```jsx
+// @vitest-environment jsdom
+import { render } from '@testing-library/react';
+import { test, expect } from 'vitest';
+import { Etiqueta } from './Etiqueta';
+
+test('marca el agotado', () => {
+  const { container } = render(<Etiqueta nombre="Caja" stock={0} />);
+  console.log(container.innerHTML);
+  expect(container.innerHTML).toContain('agotado');
+});
+```
+
+```bash
+npx vitest run
+```
+
+```salida
+Test Files  1 passed (1)
+     Tests  1 passed (1)
+```
+
+#### Comprueba que funciona
+
+1. La prueba pasa e imprime el HTML: verás dos clases con un sufijo distinto en cada proyecto.
+2. **Rompe y comprueba · 3 min:** en `Etiqueta.jsx` cambia `stock > 0` por `stock >= 0`: con stock 0 ya no se marca agotado y la prueba falla.
+
+**Si no ves eso:** el archivo debe terminar en `.module.css`; con `.css` a secas `css.tarjeta` es `undefined`.
+
 ## Autoevaluación del capítulo
 
 ```practica

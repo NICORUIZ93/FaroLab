@@ -36,7 +36,7 @@
    "id": "1",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "JSX y el primer componente",
@@ -70,6 +70,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "TypeScript en componentes",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 4,
+      "fragment": "tema-4-typescript-en-componentes"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -77,7 +88,7 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "useState",
@@ -111,6 +122,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "useReducer",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 4,
+      "fragment": "tema-4-usereducer"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -118,7 +140,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Renderizado condicional",
@@ -152,6 +174,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Estilos con CSS Modules",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 4,
+      "fragment": "tema-4-estilos-con-css-modules"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -159,7 +192,7 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "useEffect",
@@ -190,6 +223,17 @@
       "module": "4",
       "order": 3,
       "fragment": "tema-3-estados-de-carga-y-error"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "useRef",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 4,
+      "fragment": "tema-4-useref"
      },
      "sources": [],
      "courseSources": []
@@ -241,7 +285,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "React Router",
@@ -272,6 +316,28 @@
       "module": "6",
       "order": 3,
       "fragment": "tema-3-formularios-controlados"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Validación de formularios",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-validacion-de-formularios"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Autenticación con JWT",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 5,
+      "fragment": "tema-5-autenticacion-con-jwt"
      },
      "sources": [],
      "courseSources": []
@@ -312,7 +378,7 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
      "title": "useQuery y sus estados",
@@ -335,6 +401,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "WebSocket en tiempo real",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 3,
+      "fragment": "tema-3-websocket-en-tiempo-real"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -342,7 +419,7 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 7,
    "topics": [
     {
      "title": "Rendimiento y re-renders",
@@ -373,6 +450,50 @@
       "module": "9",
       "order": 3,
       "fragment": "tema-3-proyecto-final"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Suspense y lazy",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 4,
+      "fragment": "tema-4-suspense-y-lazy"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Error Boundaries",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 5,
+      "fragment": "tema-5-error-boundaries"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Pruebas E2E con Playwright",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 6,
+      "fragment": "tema-6-pruebas-e2e-con-playwright"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Next.js y Server Components",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 7,
+      "fragment": "tema-7-next-js-y-server-components"
      },
      "sources": [],
      "courseSources": []

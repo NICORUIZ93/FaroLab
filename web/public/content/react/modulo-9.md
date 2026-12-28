@@ -506,6 +506,401 @@ compila
 
 **Si no ves eso:** ejecuta `npx vitest run` sin filtros para leer el detalle.
 
+### Tema 4: Suspense y lazy · Experto · 40 min
+
+#### Explicación
+
+Por defecto todo tu código viaja en **un solo archivo**. `lazy` parte un componente a un archivo aparte que se descarga **la primera vez que se pinta**, y `Suspense` muestra un sustituto (*fallback*) mientras llega.
+
+Se usa en lo que no todos ven: rutas, paneles de administración, gráficas pesadas. Declara `lazy` **fuera** del componente; dentro se crearía uno nuevo en cada render.
+
+#### Ejemplos
+
+```animacion
+rx-lazy
+```
+
+**Preparación** (carpeta propia, no toca tus capítulos)
+
+```bash
+mkdir -p ~/labs/react/aurora/extra/lazy/src && cd ~/labs/react/aurora/extra/lazy
+npm init -y && npm pkg set type=module
+npm i react@19.3.1 react-dom@19.3.1
+npm i -D vite@8.4.6 @vitejs/plugin-react@6.4.0 vitest@5.1.2 jsdom@31.3.0 @testing-library/react@16.3.3 @testing-library/dom@10.4.1
+```
+
+`vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({ plugins: [react()] });
+```
+
+`src/Ayuda.jsx`
+
+```jsx
+export default function Ayuda() {
+  return <p>Manual de la tienda</p>;
+}
+```
+
+`src/Perezoso.jsx`
+
+```jsx
+import { lazy, Suspense, useState } from 'react';
+
+const Ayuda = lazy(() => import('./Ayuda'));   // fuera del componente
+
+export function Perezoso() {
+  const [ver, setVer] = useState(false);
+  return (
+    <>
+      <button onClick={() => setVer(true)}>Ayuda</button>
+      {ver && (
+        <Suspense fallback={<p>Cargando…</p>}>
+          <Ayuda />
+        </Suspense>
+      )}
+    </>
+  );
+}
+```
+
+`src/perezoso.test.jsx`
+
+```jsx
+// @vitest-environment jsdom
+import { render, screen, fireEvent } from '@testing-library/react';
+import { test, expect } from 'vitest';
+import { Perezoso } from './Perezoso';
+
+test('carga cuando se pide', async () => {
+  render(<Perezoso />);
+  fireEvent.click(screen.getByText('Ayuda'));
+  expect(screen.getByText('Cargando…')).toBeTruthy();
+  expect(await screen.findByText('Manual de la tienda')).toBeTruthy();
+});
+```
+
+```bash
+npx vitest run
+```
+
+```salida
+Test Files  1 passed (1)
+     Tests  1 passed (1)
+```
+
+#### Comprueba que funciona
+
+1. La prueba ve «Cargando…» justo después del clic y luego el manual.
+2. **Rompe y comprueba · 3 min:** quita `fallback={<p>Cargando…</p>}`: no hay nada que mostrar mientras carga y la prueba falla.
+
+**Si no ves eso:** el archivo perezoso debe usar `export default`.
+
+### Tema 5: Error Boundaries · Experto · 40 min
+
+#### Explicación
+
+Si un componente lanza un error al pintar, React **desmonta todo el árbol** y queda la pantalla en blanco. Una **barrera de errores** atrapa el fallo de sus hijos y muestra un aviso, mientras el resto sigue funcionando.
+
+Todavía se escribe como **clase** (o se usa el paquete `react-error-boundary`). No atrapa errores de manejadores de eventos ni de código asíncrono: ahí usa `try/catch`.
+
+#### Ejemplos
+
+```animacion
+rx-errores
+```
+
+**Preparación** (carpeta propia, no toca tus capítulos)
+
+```bash
+mkdir -p ~/labs/react/aurora/extra/errores/src && cd ~/labs/react/aurora/extra/errores
+npm init -y && npm pkg set type=module
+npm i react@19.3.1 react-dom@19.3.1
+npm i -D vite@8.4.6 @vitejs/plugin-react@6.4.0 vitest@5.1.2 jsdom@31.3.0 @testing-library/react@16.3.3 @testing-library/dom@10.4.1
+```
+
+`vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({ plugins: [react()] });
+```
+
+`src/Barrera.jsx`
+
+```jsx
+import { Component } from 'react';
+
+export class Barrera extends Component {
+  state = { error: null };
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  componentDidCatch(error) {
+    console.log('registrado:', error.message);
+  }
+  render() {
+    if (this.state.error) return <p role="alert">Esta parte falló</p>;
+    return this.props.children;
+  }
+}
+```
+
+`src/barrera.test.jsx`
+
+```jsx
+// @vitest-environment jsdom
+import { render } from '@testing-library/react';
+import { test, expect } from 'vitest';
+import { Barrera } from './Barrera';
+
+function Rota() {
+  throw new Error('precio sin definir');
+}
+
+test('el resto sigue en pie', () => {
+  const { container } = render(
+    <>
+      <h1>Tienda</h1>
+      <Barrera><Rota /></Barrera>
+    </>,
+  );
+  console.log(container.textContent);
+  expect(container.textContent).toBe('TiendaEsta parte falló');
+});
+```
+
+```bash
+npx vitest run
+```
+
+```salida
+Test Files  1 passed (1)
+     Tests  1 passed (1)
+```
+
+#### Comprueba que funciona
+
+1. La prueba imprime `TiendaEsta parte falló`: el título sobrevivió. React además escribe el error en la consola, es normal.
+2. **Rompe y comprueba · 3 min:** en `getDerivedStateFromError` devuelve `{ error: null }`: la barrera no recuerda el fallo, el error se propaga y la prueba falla.
+
+**Si no ves eso:** la barrera debe **envolver** al componente que falla; no atrapa sus propios errores.
+
+### Tema 6: Pruebas E2E con Playwright · Experto · 45 min
+
+#### Explicación
+
+Una prueba unitaria revisa una pieza aislada. Una prueba **de extremo a extremo** abre un **navegador real**, entra a tu aplicación y hace lo que haría el cliente: clic, escribir, leer. Detecta lo que las otras no: que la app no arranque, rutas rotas o piezas que no se entienden entre sí.
+
+Son más lentas, así que se reservan para los recorridos que importan (comprar, entrar, pagar). Busca elementos por su rol y texto, como un usuario, no por clases CSS.
+
+#### Ejemplos
+
+```animacion
+rx-e2e
+```
+
+**Preparación** (carpeta propia, no toca tus capítulos)
+
+```bash
+mkdir -p ~/labs/react/aurora/extra/e2e/src && cd ~/labs/react/aurora/extra/e2e
+npm init -y && npm pkg set type=module
+npm i react@19.3.1 react-dom@19.3.1
+npm i -D vite@8.4.6 @vitejs/plugin-react@6.4.0 vitest@5.1.2 jsdom@31.3.0 @testing-library/react@16.3.3 @testing-library/dom@10.4.1
+mkdir -p e2e
+npm i -D @playwright/test@1.58.2
+npx playwright install chromium
+```
+
+`vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({ plugins: [react()] });
+```
+
+`index.html`
+
+```html
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+```
+
+`src/main.jsx`
+
+```jsx
+import { createRoot } from 'react-dom/client';
+import { Carrito } from './Carrito';
+
+createRoot(document.getElementById('root')).render(<Carrito />);
+```
+
+`src/carrito.js`
+
+```js
+export function carrito(estado, accion) {
+  switch (accion.tipo) {
+    case 'agregar':
+      return { ...estado, [accion.id]: (estado[accion.id] ?? 0) + 1 };
+    case 'quitar': {
+      const { [accion.id]: _, ...resto } = estado;
+      return resto;
+    }
+    case 'vaciar':
+      return {};
+    default:
+      throw new Error('Acción desconocida: ' + accion.tipo);
+  }
+}
+```
+
+`src/Carrito.jsx`
+
+```jsx
+import { useReducer } from 'react';
+import { carrito } from './carrito';
+
+export function Carrito() {
+  const [estado, despachar] = useReducer(carrito, {});
+  const total = Object.values(estado).reduce((a, b) => a + b, 0);
+  return (
+    <>
+      <p>Unidades: {total}</p>
+      <button onClick={() => despachar({ tipo: 'agregar', id: 'caja' })}>Caja</button>
+      <button onClick={() => despachar({ tipo: 'vaciar' })}>Vaciar</button>
+    </>
+  );
+}
+```
+
+`playwright.config.js`
+
+```js
+import { defineConfig } from '@playwright/test';
+export default defineConfig({
+  testDir: 'e2e',
+  use: { baseURL: 'http://localhost:5173' },
+  webServer: { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true },
+});
+```
+
+`e2e/carrito.spec.js`
+
+```js
+import { test, expect } from '@playwright/test';
+
+test('el cliente arma y vacía el carrito', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Caja' }).click();
+  await expect(page.getByText('Unidades: 1')).toBeVisible();
+  await page.getByRole('button', { name: 'Vaciar' }).click();
+  await expect(page.getByText('Unidades: 0')).toBeVisible();
+});
+```
+
+```bash
+npx playwright test --reporter=line
+```
+
+```salida
+1 passed
+```
+
+#### Comprueba que funciona
+
+1. Playwright arranca Vite solo, abre Chromium y debe informar `1 passed`.
+2. **Rompe y comprueba · 3 min:** en `carrito.js`, caso `vaciar`, devuelve `estado`: la prueba falla en la línea que espera «Unidades: 0».
+
+**Si no ves eso:** si dice que falta el navegador, ejecuta `npx playwright install chromium`.
+
+### Tema 7: Next.js y Server Components · Experto · 55 min
+
+#### Explicación
+
+Con React y Vite el navegador recibe una página vacía y **construye todo con JavaScript**. **Next.js** puede pintar en el **servidor**: el HTML llega ya escrito, lo que mejora la primera carga y el posicionamiento en buscadores.
+
+En su carpeta `app/` cada componente es, por defecto, un **Server Component**: corre en el servidor, puede leer la base de datos y **no envía su código** al navegador, pero no puede usar estado ni eventos. Cuando los necesitas, marcas el archivo con `'use client'`. Las rutas son carpetas: `app/pedidos/page.js` responde en `/pedidos`.
+
+#### Ejemplos
+
+```animacion
+rx-next
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/react/aurora/extra/next/app && cd ~/labs/react/aurora/extra/next
+npm init -y && npm pkg set scripts.build="next build" scripts.start="next start -p 3005"
+npm i next@16.5.3 react@19.3.1 react-dom@19.3.1
+```
+
+`app/layout.js`
+
+```jsx
+export default function Raiz({ children }) {
+  return (
+    <html lang="es">
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+`app/page.js`
+
+```jsx
+import Contador from './Contador';
+
+export default async function Inicio() {
+  const productos = [{ id: 1, nombre: 'Caja' }, { id: 2, nombre: 'Cinta' }];
+  console.log('esto se imprime en el servidor');
+  return (
+    <main>
+      <h1>Catálogo</h1>
+      <ul>{productos.map((p) => <li key={p.id}>{p.nombre}</li>)}</ul>
+      <Contador />
+    </main>
+  );
+}
+```
+
+`app/Contador.js`
+
+```jsx
+'use client';
+import { useState } from 'react';
+
+export default function Contador() {
+  const [n, setN] = useState(0);
+  return <button onClick={() => setN(n + 1)}>Visitas: {n}</button>;
+}
+```
+
+```bash
+npm run build
+npm start &
+sleep 3
+curl -s localhost:3005 | grep -o "<main>.*</main>"
+kill %1
+```
+
+```salida
+<main><h1>Catálogo</h1><ul><li>Caja</li><li>Cinta</li></ul><button>Visitas: <!-- -->0</button></main>
+```
+
+#### Comprueba que funciona
+
+1. `curl` devuelve la lista ya escrita en el HTML, sin ejecutar nada en un navegador.
+2. **Rompe y comprueba · 3 min:** borra `'use client';` de `Contador.js` y ejecuta `npm run build`: falla diciendo que `useState` solo funciona en componentes de cliente.
+
+**Si no ves eso:** si el puerto 3005 está ocupado, cámbialo en el script `start`.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -204,7 +204,7 @@ Resuelve \(y' = 2y/x\).
 <details>
 <summary>Ver solución</summary>
 
-\(v + xv\' = 2v\), así que \(x v\' = v\) y \(v = Cx\). Entonces \(y = Cx^2\).
+\(v + xv' = 2v\), así que \(x v' = v\) y \(v = Cx\). Entonces \(y = Cx^2\).
 
 </details>
 

@@ -7187,6 +7187,10 @@
       {
         "title": "Componer componentes",
         "fragment": "tema-3-componer-componentes"
+      },
+      {
+        "title": "TypeScript en componentes",
+        "fragment": "tema-4-typescript-en-componentes"
       }
     ],
     "2": [
@@ -7201,6 +7205,10 @@
       {
         "title": "Actualización inmutable",
         "fragment": "tema-3-actualizacion-inmutable"
+      },
+      {
+        "title": "useReducer",
+        "fragment": "tema-4-usereducer"
       }
     ],
     "3": [
@@ -7215,6 +7223,10 @@
       {
         "title": "La importancia de key",
         "fragment": "tema-3-la-importancia-de-key"
+      },
+      {
+        "title": "Estilos con CSS Modules",
+        "fragment": "tema-4-estilos-con-css-modules"
       }
     ],
     "4": [
@@ -7229,6 +7241,10 @@
       {
         "title": "Estados de carga y error",
         "fragment": "tema-3-estados-de-carga-y-error"
+      },
+      {
+        "title": "useRef",
+        "fragment": "tema-4-useref"
       }
     ],
     "5": [
@@ -7257,6 +7273,14 @@
       {
         "title": "Formularios controlados",
         "fragment": "tema-3-formularios-controlados"
+      },
+      {
+        "title": "Validación de formularios",
+        "fragment": "tema-4-validacion-de-formularios"
+      },
+      {
+        "title": "Autenticación con JWT",
+        "fragment": "tema-5-autenticacion-con-jwt"
       }
     ],
     "7": [
@@ -7277,6 +7301,10 @@
       {
         "title": "Caché, revalidación y mutaciones",
         "fragment": "tema-2-cache-revalidacion-y-mutaciones"
+      },
+      {
+        "title": "WebSocket en tiempo real",
+        "fragment": "tema-3-websocket-en-tiempo-real"
       }
     ],
     "9": [
@@ -7291,6 +7319,22 @@
       {
         "title": "Proyecto final",
         "fragment": "tema-3-proyecto-final"
+      },
+      {
+        "title": "Suspense y lazy",
+        "fragment": "tema-4-suspense-y-lazy"
+      },
+      {
+        "title": "Error Boundaries",
+        "fragment": "tema-5-error-boundaries"
+      },
+      {
+        "title": "Pruebas E2E con Playwright",
+        "fragment": "tema-6-pruebas-e2e-con-playwright"
+      },
+      {
+        "title": "Next.js y Server Components",
+        "fragment": "tema-7-next-js-y-server-components"
       }
     ]
   },

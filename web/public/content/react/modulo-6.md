@@ -374,6 +374,189 @@ compila
 
 **Si no ves eso:** un `input type="number"` entrega texto; por eso se usa `Number`.
 
+### Tema 4: Validación de formularios · Integración · 45 min
+
+#### Explicación
+
+Validar a mano cada campo crece rápido y se vuelve frágil. La combinación habitual es **react-hook-form** (maneja los valores y los envíos sin repintar en cada tecla) y **Zod** (describe en un **esquema** qué es válido). El *resolver* conecta los dos.
+
+La validación del navegador mejora la experiencia, pero **no es seguridad**: el servidor debe validar otra vez, porque cualquiera puede enviar peticiones sin tu formulario.
+
+#### Ejemplos
+
+```animacion
+rx-formularios
+```
+
+**Preparación** (carpeta propia, no toca tus capítulos)
+
+```bash
+mkdir -p ~/labs/react/aurora/extra/formularios/src && cd ~/labs/react/aurora/extra/formularios
+npm init -y && npm pkg set type=module
+npm i react@19.3.1 react-dom@19.3.1
+npm i -D vite@8.4.6 @vitejs/plugin-react@6.4.0 vitest@5.1.2 jsdom@31.3.0 @testing-library/react@16.3.3 @testing-library/dom@10.4.1
+npm i react-hook-form@7.94.0 zod@4.6.7 @hookform/resolvers@7.0.37
+```
+
+`vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({ plugins: [react()] });
+```
+
+`src/Alta.jsx`
+
+```jsx
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+
+export const esquema = z.object({
+  correo: z.email('Correo inválido'),
+  clave: z.string().min(8, 'Mínimo 8 caracteres'),
+});
+
+export function Alta({ onGuardar }) {
+  const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(esquema) });
+  return (
+    <form onSubmit={handleSubmit(onGuardar)} noValidate>
+      <input aria-label="correo" {...register('correo')} />
+      {errors.correo && <p role="alert">{errors.correo.message}</p>}
+      <input aria-label="clave" type="password" {...register('clave')} />
+      {errors.clave && <p role="alert">{errors.clave.message}</p>}
+      <button>Crear</button>
+    </form>
+  );
+}
+```
+
+`src/alta.test.jsx`
+
+```jsx
+// @vitest-environment jsdom
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { test, expect, vi } from 'vitest';
+import { Alta } from './Alta';
+
+test('valida antes de guardar', async () => {
+  const guardar = vi.fn();
+  render(<Alta onGuardar={guardar} />);
+  fireEvent.click(screen.getByText('Crear'));
+  const avisos = await screen.findAllByRole('alert');
+  console.log(avisos.map((a) => a.textContent));
+  expect(guardar).not.toHaveBeenCalled();
+  fireEvent.change(screen.getByLabelText('correo'), { target: { value: 'ana@aurora.co' } });
+  fireEvent.change(screen.getByLabelText('clave'), { target: { value: 'secreta123' } });
+  fireEvent.click(screen.getByText('Crear'));
+  await waitFor(() => expect(guardar).toHaveBeenCalled());
+});
+```
+
+```bash
+npx vitest run
+```
+
+```salida
+Test Files  1 passed (1)
+     Tests  1 passed (1)
+```
+
+#### Comprueba que funciona
+
+1. La prueba envía vacío (salen dos avisos y no se guarda) y luego datos válidos (se guarda).
+2. **Rompe y comprueba · 3 min:** cambia `min(8,` por `min(20,`: la clave de 9 caracteres deja de valer, no se guarda y la prueba falla.
+
+**Si no ves eso:** revisa que cada campo use `{...register('nombre')}` con el mismo nombre del esquema.
+
+### Tema 5: Autenticación con JWT · Experto · 50 min
+
+#### Explicación
+
+Un **JWT** es un texto en tres partes separadas por puntos: cabecera, datos y **firma**. El servidor lo entrega al iniciar sesión y el navegador lo reenvía en la cabecera `Authorization`. Como está firmado con un secreto que solo conoce el servidor, si alguien altera una letra la firma deja de coincidir.
+
+Cuidado: los datos van **codificados, no cifrados**; cualquiera puede leerlos. Ponle caducidad (`exp`). En producción usa una librería mantenida (por ejemplo `jose`), prefiere una *cookie* `HttpOnly` a `localStorage` y recuerda que ocultar un botón en React no protege nada: quien decide es el servidor. Este ejemplo se escribe a mano solo para ver las piezas.
+
+#### Ejemplos
+
+```animacion
+rx-jwt
+```
+
+**Preparación** (carpeta propia, no toca tus capítulos)
+
+```bash
+mkdir -p ~/labs/react/aurora/extra/jwt/src && cd ~/labs/react/aurora/extra/jwt
+npm init -y && npm pkg set type=module
+npm i react@19.3.1 react-dom@19.3.1
+npm i -D vite@8.4.6 @vitejs/plugin-react@6.4.0 vitest@5.1.2 jsdom@31.3.0 @testing-library/react@16.3.3 @testing-library/dom@10.4.1
+```
+
+`servidor.js`
+
+```js
+import { createServer } from 'node:http';
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+const SECRETO = 'solo-para-practicar';
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const firma = (datos) => createHmac('sha256', SECRETO).update(datos).digest('base64url');
+
+function crear(usuario) {
+  const datos = `${b64({ alg: 'HS256' })}.${b64({ sub: usuario, exp: Math.floor(Date.now() / 1000) + 600 })}`;
+  return `${datos}.${firma(datos)}`;
+}
+function leer(token = '') {
+  const [c, p, f = ''] = token.split('.');
+  const buena = Buffer.from(firma(`${c}.${p}`));
+  if (f.length !== buena.length || !timingSafeEqual(Buffer.from(f), buena)) return null;
+  const carga = JSON.parse(Buffer.from(p, 'base64url'));
+  return carga.exp > Date.now() / 1000 ? carga : null;
+}
+
+createServer((req, res) => {
+  if (req.url === '/login' && req.method === 'POST') return res.end(crear('ana'));
+  const usuario = leer(req.headers.authorization?.replace('Bearer ', ''));
+  if (!usuario) return res.writeHead(401).end('sin permiso');
+  res.end('pedidos de ' + usuario.sub);
+}).listen(3001);
+```
+
+`cliente.js`
+
+```js
+const url = 'http://localhost:3001';
+const pedir = async (token) => {
+  const r = await fetch(url + '/pedidos', { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  console.log(r.status, await r.text());
+};
+await pedir();
+const token = await (await fetch(url + '/login', { method: 'POST' })).text();
+await pedir(token);
+await pedir(token.slice(0, -2) + 'xx');
+```
+
+```bash
+node servidor.js &
+sleep 1
+node cliente.js
+kill %1
+```
+
+```salida
+401 sin permiso
+200 pedidos de ana
+401 sin permiso
+```
+
+#### Comprueba que funciona
+
+1. Las tres líneas son: sin token, con token y con el token alterado.
+2. **Rompe y comprueba · 3 min:** en `servidor.js` cambia `carga.exp > Date.now() / 1000` por `<`: ahora el token recién creado se considera vencido y las tres respuestas son 401.
+
+**Si no ves eso:** si aparece `ECONNREFUSED`, el servidor no arrancó o el puerto 3001 está ocupado.
+
 ## Autoevaluación del capítulo
 
 ```practica

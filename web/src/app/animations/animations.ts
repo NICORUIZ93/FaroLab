@@ -218,6 +218,7 @@ import { RX00_ARRANQUE, RX00_DATOS } from './codigo-vivo/react-m00-v4';
 import { RX01_JSX, RX01_PROPS, RX01_COMPONER } from './codigo-vivo/react-m01-v4';
 import { RX02_ESTADO, RX02_EVENTOS, RX02_INMUTABLE } from './codigo-vivo/react-m02-v4';
 import { RX03_CONDICIONAL, RX03_LISTA, RX03_KEY } from './codigo-vivo/react-m03-v4';
+import { RXT_TS, RXT_ESTILOS, RXT_REDUCER, RXT_REF, RXT_FORM, RXT_JWT, RXT_WS, RXT_LAZY, RXT_ERR, RXT_E2E, RXT_NEXT } from './codigo-vivo/react-temas-v1';
 import { RX04_EFECTO, RX04_FETCH, RX04_CARRERA } from './codigo-vivo/react-m04-v4';
 import { RX05_STORE, RX05_ACCIONES, RX05_COMPONENTES } from './codigo-vivo/react-m05-v4';
 import { RX06_RUTAS, RX06_PARAMS, RX06_FORMULARIO } from './codigo-vivo/react-m06-v4';
@@ -1632,6 +1633,17 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'rx05-store': { title: ANIMATION_TITLES['rx05-store'], component: CodigoVivoComponent, inputs: { config: RX05_STORE } },
   'rx05-acciones': { title: ANIMATION_TITLES['rx05-acciones'], component: CodigoVivoComponent, inputs: { config: RX05_ACCIONES } },
   'rx05-componentes': { title: ANIMATION_TITLES['rx05-componentes'], component: CodigoVivoComponent, inputs: { config: RX05_COMPONENTES } },
+  'rx-typescript': { title: ANIMATION_TITLES['rx-typescript'], component: CodigoVivoComponent, inputs: { config: RXT_TS } },
+  'rx-estilos': { title: ANIMATION_TITLES['rx-estilos'], component: CodigoVivoComponent, inputs: { config: RXT_ESTILOS } },
+  'rx-usereducer': { title: ANIMATION_TITLES['rx-usereducer'], component: CodigoVivoComponent, inputs: { config: RXT_REDUCER } },
+  'rx-useref': { title: ANIMATION_TITLES['rx-useref'], component: CodigoVivoComponent, inputs: { config: RXT_REF } },
+  'rx-formularios': { title: ANIMATION_TITLES['rx-formularios'], component: CodigoVivoComponent, inputs: { config: RXT_FORM } },
+  'rx-jwt': { title: ANIMATION_TITLES['rx-jwt'], component: CodigoVivoComponent, inputs: { config: RXT_JWT } },
+  'rx-websocket': { title: ANIMATION_TITLES['rx-websocket'], component: CodigoVivoComponent, inputs: { config: RXT_WS } },
+  'rx-lazy': { title: ANIMATION_TITLES['rx-lazy'], component: CodigoVivoComponent, inputs: { config: RXT_LAZY } },
+  'rx-errores': { title: ANIMATION_TITLES['rx-errores'], component: CodigoVivoComponent, inputs: { config: RXT_ERR } },
+  'rx-e2e': { title: ANIMATION_TITLES['rx-e2e'], component: CodigoVivoComponent, inputs: { config: RXT_E2E } },
+  'rx-next': { title: ANIMATION_TITLES['rx-next'], component: CodigoVivoComponent, inputs: { config: RXT_NEXT } },
   'rx04-efecto': { title: ANIMATION_TITLES['rx04-efecto'], component: CodigoVivoComponent, inputs: { config: RX04_EFECTO } },
   'rx04-fetch': { title: ANIMATION_TITLES['rx04-fetch'], component: CodigoVivoComponent, inputs: { config: RX04_FETCH } },
   'rx04-carrera': { title: ANIMATION_TITLES['rx04-carrera'], component: CodigoVivoComponent, inputs: { config: RX04_CARRERA } },

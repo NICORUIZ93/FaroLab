@@ -352,6 +352,109 @@ sin Mouse: Teclado
 
 **Si no ves eso:** ese «elemento fantasma» es justo el error que causa mutar el estado.
 
+### Tema 4: useReducer · Integración · 40 min
+
+#### Explicación
+
+`useReducer` es `useState` para estado con **varias formas de cambiar**. En vez de repartir la lógica por los botones, la juntas en una función **reductora**: recibe el estado actual y una **acción** (un objeto que dice qué pasó) y devuelve el estado nuevo, sin modificar el anterior.
+
+Ventajas: la reductora es una función pura que se prueba sin pantalla, y el componente solo **despacha** intenciones. Es la misma idea que usa Redux.
+
+#### Ejemplos
+
+```animacion
+rx-usereducer
+```
+
+**Preparación** (carpeta propia, no toca tus capítulos)
+
+```bash
+mkdir -p ~/labs/react/aurora/extra/usereducer/src && cd ~/labs/react/aurora/extra/usereducer
+npm init -y && npm pkg set type=module
+npm i react@19.3.1 react-dom@19.3.1
+npm i -D vite@8.4.6 @vitejs/plugin-react@6.4.0 vitest@5.1.2 jsdom@31.3.0 @testing-library/react@16.3.3 @testing-library/dom@10.4.1
+```
+
+`vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({ plugins: [react()] });
+```
+
+`src/carrito.js`
+
+```js
+export function carrito(estado, accion) {
+  switch (accion.tipo) {
+    case 'agregar':
+      return { ...estado, [accion.id]: (estado[accion.id] ?? 0) + 1 };
+    case 'quitar': {
+      const { [accion.id]: _, ...resto } = estado;
+      return resto;
+    }
+    case 'vaciar':
+      return {};
+    default:
+      throw new Error('Acción desconocida: ' + accion.tipo);
+  }
+}
+```
+
+`src/Carrito.jsx`
+
+```jsx
+import { useReducer } from 'react';
+import { carrito } from './carrito';
+
+export function Carrito() {
+  const [estado, despachar] = useReducer(carrito, {});
+  const total = Object.values(estado).reduce((a, b) => a + b, 0);
+  return (
+    <>
+      <p>Unidades: {total}</p>
+      <button onClick={() => despachar({ tipo: 'agregar', id: 'caja' })}>Caja</button>
+      <button onClick={() => despachar({ tipo: 'vaciar' })}>Vaciar</button>
+    </>
+  );
+}
+```
+
+`src/carrito.test.jsx`
+
+```jsx
+// @vitest-environment jsdom
+import { render, screen, fireEvent } from '@testing-library/react';
+import { test, expect } from 'vitest';
+import { Carrito } from './Carrito';
+
+test('suma y vacía', () => {
+  render(<Carrito />);
+  fireEvent.click(screen.getByText('Caja'));
+  fireEvent.click(screen.getByText('Caja'));
+  expect(screen.getByText('Unidades: 2')).toBeTruthy();
+  fireEvent.click(screen.getByText('Vaciar'));
+  expect(screen.getByText('Unidades: 0')).toBeTruthy();
+});
+```
+
+```bash
+npx vitest run
+```
+
+```salida
+Test Files  1 passed (1)
+     Tests  1 passed (1)
+```
+
+#### Comprueba que funciona
+
+1. La prueba agrega dos cajas, lee «Unidades: 2», vacía y lee «Unidades: 0».
+2. **Rompe y comprueba · 3 min:** en el caso `vaciar` devuelve `estado` en lugar de `{}`: el contador no baja y la prueba falla.
+
+**Si no ves eso:** la reductora debe **devolver** un objeto nuevo; si mutas el anterior, React no repinta.
+
 ## Autoevaluación del capítulo
 
 ```practica
