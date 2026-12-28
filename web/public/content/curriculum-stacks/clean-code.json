@@ -272,7 +272,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 8,
+   "topicCount": 10,
    "topics": [
     {
      "title": "Cuándo un comentario sobra",
@@ -358,6 +358,28 @@
       "module": "3",
       "order": 8,
       "fragment": "tema-8-formateador-automatico"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Revisión de código (Code Review) efectiva y lista de verificación",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 9,
+      "fragment": "tema-9-revision-de-codigo-code-review-efectiva-y-lista-de-verificacion"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Análisis estático de calidad con SonarQube y Quality Gates",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 10,
+      "fragment": "tema-10-analisis-estatico-de-calidad-con-sonarqube-y-quality-gates"
      },
      "sources": [],
      "courseSources": []
@@ -645,7 +667,7 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 8,
+   "topicCount": 9,
    "topics": [
     {
      "title": "Olores de código: método largo y clase dios",
@@ -731,6 +753,17 @@
       "module": "7",
       "order": 8,
       "fragment": "tema-8-refactor-completo-de-una-clase-heredada-de-reparto"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Trabajar con código heredado: costuras (seams) y estrangulador",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 9,
+      "fragment": "tema-9-trabajar-con-codigo-heredado-costuras-seams-y-estrangulador"
      },
      "sources": [],
      "courseSources": []
@@ -900,7 +933,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 8,
    "topics": [
     {
      "title": "Dónde estamos",
@@ -978,6 +1011,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Diseño guiado por el dominio (DDD): lenguaje ubicuo, agregados y contextos delimitados",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 8,
+      "fragment": "tema-8-diseno-guiado-por-el-dominio-ddd-lenguaje-ubicuo-agregados-y-contextos-delimitados"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -985,7 +1029,7 @@
    "id": "11",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 8,
    "topics": [
     {
      "title": "Dónde estamos",
@@ -1060,6 +1104,17 @@
       "module": "11",
       "order": 7,
       "fragment": "tema-7-el-error-mas-comun-un-puerto-sin-adaptador"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "CQRS: separar modelos de escritura (comandos) y lectura (consultas)",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 8,
+      "fragment": "tema-8-cqrs-separar-modelos-de-escritura-comandos-y-lectura-consultas"
      },
      "sources": [],
      "courseSources": []

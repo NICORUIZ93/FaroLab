@@ -714,6 +714,115 @@ El formateador no le agrega llaves al `if` de una línea: esa decisión es tuya.
 
 **Si no ves eso:** si la terminal dice que no existe `./gradlew`, al proyecto le falta el wrapper de Gradle → créalo como explica el capítulo 6. Si `spotlessCheck` pasa en el ejemplo 1, el archivo no quedó en la ruta `src/main/java/co/reparto/` → muévelo ahí, con esa misma ruta.
 
+### Tema 9: Revisión de código (Code Review) efectiva y lista de verificación · Fundamentos · 35 min
+
+#### Explicación
+
+La **revisión de código** (*Code Review*) atrapa errores de diseño, casos borde y nombres confusos antes de llegar a `main`, y reparte el conocimiento del sistema en el equipo.
+
+Para que funcione sin fricción, automatiza primero lo mecánico (formato, tamaño del PR, `System.out.println` olvidados) y reserva los comentarios humanos para la claridad y las reglas de negocio, siempre opinando sobre el código y nunca sobre la persona.
+
+#### Ejemplos
+
+```animacion
+cc3-code-review
+```
+
+`RevisionPR.java`
+
+```java
+import java.util.*;
+
+public class RevisionPR {
+    record PullRequest(int lineasCambiadas, boolean tienePruebas, boolean tienePrintln) {}
+
+    static List<String> revisar(PullRequest pr) {
+        List<String> notas = new ArrayList<>();
+        if (pr.lineasCambiadas() > 400) notas.add("PR demasiado grande (>400 lineas): dividir antes de revisar");
+        if (!pr.tienePruebas()) notas.add("Faltan pruebas automatizadas para el cambio");
+        if (pr.tienePrintln()) notas.add("Eliminar System.out.println de depuracion");
+        return notas;
+    }
+
+    public static void main(String[] args) {
+        var bueno = revisar(new PullRequest(120, true, false));
+        var grande = revisar(new PullRequest(520, false, true));
+        System.out.println("PR limpio: " + (bueno.isEmpty() ? "APROBADO" : bueno));
+        System.out.println("PR con problemas (" + grande.size() + "): " + grande);
+    }
+}
+```
+
+```bash
+java RevisionPR.java
+```
+
+```salida
+PR limpio: APROBADO
+PR con problemas (3): [PR demasiado grande (>400 lineas): dividir antes de revisar, Faltan pruebas automatizadas para el cambio, Eliminar System.out.println de depuracion]
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `java RevisionPR.java` y comprueba que el PR pequeño pasa como `APROBADO` y el grande lista los 3 problemas.
+2. **Rompe y comprueba · 2 min:** cambia `120` por `450` en `bueno` y vuelve a ejecutar. El PR dejará de aprobarse y sugerirá dividirlo.
+
+**Si no ves eso:** comprueba que ejecutas `java` (JDK 21 o superior) desde la carpeta donde guardaste `RevisionPR.java`.
+
+### Tema 10: Análisis estático de calidad con SonarQube y Quality Gates · Fundamentos · 40 min
+
+#### Explicación
+
+El **análisis estático** inspecciona el código fuente sin ejecutarlo para detectar fallos probables (*bugs*), olores de código, complejidad cognitiva alta, bloques duplicados y puntos calientes de seguridad.
+
+**SonarQube** reúne esas métricas en una **Quality Gate** (puerta de calidad) que corre en CI sobre el código nuevo: si aparecen bugs críticos, baja la cobertura por debajo del umbral o se dispara la complejidad, el Pull Request queda bloqueado automáticamente.
+
+#### Ejemplos
+
+```animacion
+cc3-sonarqube
+```
+
+Levantar un servidor SonarQube completo requiere contenedor dedicado; este programa modela exactamente la evaluación de una **Quality Gate** estándar sobre las métricas de una rama.
+
+`PuertaCalidad.java`
+
+```java
+import java.util.*;
+
+public class PuertaCalidad {
+    record MetricasSonar(int bugsCriticos, double coberturaPct, int complejidadMax) {}
+
+    static String evaluar(MetricasSonar m) {
+        List<String> fallos = new ArrayList<>();
+        if (m.bugsCriticos() > 0) fallos.add("bugs criticos=" + m.bugsCriticos());
+        if (m.coberturaPct() < 80.0) fallos.add("cobertura " + m.coberturaPct() + "% < 80.0%");
+        if (m.complejidadMax() > 10) fallos.add("complejidad " + m.complejidadMax() + " > 10");
+        return fallos.isEmpty() ? "QUALITY GATE: PASSED" : "QUALITY GATE: FAILED (" + String.join(", ", fallos) + ")";
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Rama limpia -> " + evaluar(new MetricasSonar(0, 86.5, 6)));
+        System.out.println("Rama rota   -> " + evaluar(new MetricasSonar(1, 72.0, 14)));
+    }
+}
+```
+
+```bash
+java PuertaCalidad.java
+```
+
+```salida
+Rama limpia -> QUALITY GATE: PASSED
+Rama rota   -> QUALITY GATE: FAILED (bugs criticos=1, cobertura 72.0% < 80.0%, complejidad 14 > 10)
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `java PuertaCalidad.java` y confirma `PASSED` en la rama limpia y `FAILED` en la rama rota.
+2. **Rompe y comprueba · 2 min:** cambia `86.5` por `79.9` en la rama limpia y vuelve a ejecutar. Debe pasar a `QUALITY GATE: FAILED (cobertura 79.9% < 80.0%)`.
+
+**Si no ves eso:** en un proyecto Gradle real se conecta con el plugin `org.sonarqube` ejecutando `./gradlew sonar` con la URL del servidor y el token en variable de entorno.
 
 ## Autoevaluación del capítulo
 

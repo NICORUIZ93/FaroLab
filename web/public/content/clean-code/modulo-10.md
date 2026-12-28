@@ -1279,6 +1279,71 @@ La usará el servicio del capítulo 11 cuando busque un pedido que no está guar
 
 **Si no ves eso:** si el programa termina con una traza de `IllegalArgumentException`, uno de los cuatro archivos todavía lanza la excepción vieja y el `catch (ReglaDeNegocioException ...)` no la atrapa → busca `IllegalArgumentException` en la carpeta `co` y cámbiala. Si el `find` muestra menos de siete, falta guardar alguno.
 
+### Tema 8: Diseño guiado por el dominio (DDD): lenguaje ubicuo, agregados y contextos delimitados · Aplicación · 45 min
+
+#### Explicación
+
+**DDD** (*Domain-Driven Design*) alinea el código con el negocio usando tres ideas prácticas: **lenguaje ubicuo** (las clases usan las mismas palabras que el equipo de operaciones: `Guia`, `Bodega`, `Pedido`), **contextos delimitados** (un `Pedido` en Facturación no comparte tabla ni reglas con un `Envio` en Logística) y **agregados**.
+
+Un **agregado** agrupa entidades y objetos de valor detrás de una **raíz** que garantiza sus invariantes: nadie puede modificar su lista interna desde afuera ni saltarse una transición de estado.
+
+#### Ejemplos
+
+```animacion
+cc10-ddd
+```
+
+`AgregadoPedido.java`
+
+```java
+import java.util.*;
+
+public class AgregadoPedido {
+    private final List<String> items = new ArrayList<>();
+    private boolean confirmado = false;
+
+    void agregarItem(String sku) {
+        if (confirmado) throw new IllegalStateException("No se puede modificar un pedido confirmado");
+        items.add(sku);
+    }
+
+    void confirmar() {
+        if (items.isEmpty()) throw new IllegalStateException("Un pedido vacio no puede confirmarse");
+        confirmado = true;
+    }
+
+    List<String> items() { return List.copyOf(items); }
+
+    public static void main(String[] args) {
+        var pedido = new AgregadoPedido();
+        pedido.agregarItem("CAJA-01");
+        pedido.confirmar();
+        System.out.println("Confirmado con items: " + pedido.items());
+        try {
+            pedido.agregarItem("CAJA-02");
+        } catch (IllegalStateException e) {
+            System.out.println("Invariante protegida: " + e.getMessage());
+        }
+    }
+}
+```
+
+```bash
+java AgregadoPedido.java
+```
+
+```salida
+Confirmado con items: [CAJA-01]
+Invariante protegida: No se puede modificar un pedido confirmado
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `java AgregadoPedido.java` y confirma que el agregado bloquea `agregarItem` tras `confirmar()`.
+2. **Rompe y comprueba · 2 min:** intenta llamar a `pedido.items().add("INTRUSO")` en `main`. `List.copyOf` lanzará `UnsupportedOperationException`, impidiendo que el exterior rompa la encapsulación del agregado.
+
+**Si no ves eso:** evita exponer `getItems()` devolviendo la `ArrayList` original; devuelve siempre una copia inmutable.
+
 ## Autoevaluación del capítulo
 
 ```practica

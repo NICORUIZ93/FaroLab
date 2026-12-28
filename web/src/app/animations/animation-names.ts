@@ -1668,4 +1668,9 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'ios13-mapas': 'MapKit y CoreLocation: calcular distancias geodésicas reales en metros',
   'ios13-camara': 'Cámara y PhotosUI: decidir entre abrir cámara, pedir permiso o ir a Ajustes',
   'ios14-coreml': 'Core ML: preparar entradas en MLMultiArray y puntuar localmente',
+  'cc3-code-review': 'Revisión de código: PR pequeño, con pruebas y sin depuración olvidada',
+  'cc3-sonarqube': 'SonarQube: Quality Gate automático antes de fusionar',
+  'cc7-codigo-heredado': 'Código heredado: introducir una costura (Reloj) para probar sin reescribir',
+  'cc10-ddd': 'DDD: la raíz del agregado protege sus invariantes',
+  'cc11-cqrs': 'CQRS: comandos validan y escriben; consultas leen la proyección en O(1)',
 };

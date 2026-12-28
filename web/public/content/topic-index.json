@@ -2302,6 +2302,14 @@
       {
         "title": "Formateador automático",
         "fragment": "tema-8-formateador-automatico"
+      },
+      {
+        "title": "Revisión de código (Code Review) efectiva y lista de verificación",
+        "fragment": "tema-9-revision-de-codigo-code-review-efectiva-y-lista-de-verificacion"
+      },
+      {
+        "title": "Análisis estático de calidad con SonarQube y Quality Gates",
+        "fragment": "tema-10-analisis-estatico-de-calidad-con-sonarqube-y-quality-gates"
       }
     ],
     "4": [
@@ -2434,6 +2442,10 @@
       {
         "title": "Refactor completo de una clase heredada de Reparto",
         "fragment": "tema-8-refactor-completo-de-una-clase-heredada-de-reparto"
+      },
+      {
+        "title": "Trabajar con código heredado: costuras (seams) y estrangulador",
+        "fragment": "tema-9-trabajar-con-codigo-heredado-costuras-seams-y-estrangulador"
       }
     ],
     "8": [
@@ -2520,6 +2532,10 @@
       {
         "title": "Excepciones del dominio",
         "fragment": "tema-7-excepciones-del-dominio"
+      },
+      {
+        "title": "Diseño guiado por el dominio (DDD): lenguaje ubicuo, agregados y contextos delimitados",
+        "fragment": "tema-8-diseno-guiado-por-el-dominio-ddd-lenguaje-ubicuo-agregados-y-contextos-delimitados"
       }
     ],
     "11": [
@@ -2550,6 +2566,10 @@
       {
         "title": "El error más común: un puerto sin adaptador",
         "fragment": "tema-7-el-error-mas-comun-un-puerto-sin-adaptador"
+      },
+      {
+        "title": "CQRS: separar modelos de escritura (comandos) y lectura (consultas)",
+        "fragment": "tema-8-cqrs-separar-modelos-de-escritura-comandos-y-lectura-consultas"
       }
     ],
     "12": [

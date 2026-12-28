@@ -989,6 +989,67 @@ Así queda el proyecto del capítulo: el dominio, un puerto de entrada con su se
 
 **Si no ves eso:** si en el paso 1 el compilador se queja del `import` que sobra, no es un error: el aviso desaparece al volver a usar la clase. Si en el paso 2 sale `cannot find symbol: class PedidoRepositoryEnMemoria`, falta el `import co.reparto.pedidos.adapter.out.persistence.PedidoRepositoryEnMemoria;`.
 
+### Tema 8: CQRS: separar modelos de escritura (comandos) y lectura (consultas) · Aplicación · 40 min
+
+#### Explicación
+
+En sistemas con muchas pantallas de reportes y pocas escrituras, usar el mismo modelo rico de dominio para ambas tareas vuelve lentas las consultas y complica las entidades. **CQRS** (*Command Query Responsibility Segregation*) separa el lado de **comandos** (que validan invariantes y cambian estado) del lado de **consultas** (que leen proyecciones ligeras listas para pintar).
+
+No exige dos bases de datos desde el día uno: puedes empezar separando casos de uso de escritura y vistas de lectura dentro del mismo proceso.
+
+#### Ejemplos
+
+```animacion
+cc11-cqrs
+```
+
+`CqrsReparto.java`
+
+```java
+import java.util.*;
+
+public class CqrsReparto {
+    record CrearPedidoCmd(String ciudad, int monto) {}
+
+    static final Map<String, Integer> proyeccionPorCiudad = new HashMap<>();
+
+    static void ejecutarComando(CrearPedidoCmd cmd) {
+        if (cmd.monto() <= 0) throw new IllegalArgumentException("El monto debe ser positivo");
+        proyeccionPorCiudad.merge(cmd.ciudad(), cmd.monto(), Integer::sum);
+    }
+
+    static int consultarTotalCiudad(String ciudad) {
+        return proyeccionPorCiudad.getOrDefault(ciudad, 0);
+    }
+
+    public static void main(String[] args) {
+        ejecutarComando(new CrearPedidoCmd("Bogota", 12000));
+        ejecutarComando(new CrearPedidoCmd("Bogota", 8000));
+        System.out.println("Lectura O(1) Bogota: " + consultarTotalCiudad("Bogota"));
+        try {
+            ejecutarComando(new CrearPedidoCmd("Bogota", 0));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Comando rechazado: " + e.getMessage());
+        }
+    }
+}
+```
+
+```bash
+java CqrsReparto.java
+```
+
+```salida
+Lectura O(1) Bogota: 20000
+Comando rechazado: El monto debe ser positivo
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `java CqrsReparto.java` y verifica que la lectura responde `20000` en tiempo constante y el comando con `0` se rechaza.
+2. **Rompe y comprueba · 2 min:** pasa `new CrearPedidoCmd("Bogota", -5000)` sin la validación `if (cmd.monto() <= 0)` y verás cómo la proyección de lectura baja incorrectamente a `15000`. Restaura la validación.
+
+**Si no ves eso:** recuerda que CQRS solo vale la pena cuando lectura y escritura tienen formas o cargas realmente distintas; en un CRUD simple añade complejidad innecesaria.
 
 ## Autoevaluación del capítulo
 

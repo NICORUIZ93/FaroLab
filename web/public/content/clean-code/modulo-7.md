@@ -1303,6 +1303,56 @@ Un commit por paso en verde. Si el paso siguiente sale mal, `git restore .` vuel
 
 **Si no ves eso:** si `git commit` dice `not a git repository`, falta ejecutar `git init` una vez en `reparto-pruebas`. Si git pide tu nombre y correo, configúralos con `git config --global user.name` y `git config --global user.email` y repite el commit. Si en el ejemplo 2 sigue el rojo, `desdeCodigo` todavía devuelve vacío en vez de lanzar la excepción.
 
+### Tema 9: Trabajar con código heredado: costuras (seams) y estrangulador · Aplicación · 40 min
+
+#### Explicación
+
+En ingeniería de software, **código heredado** (*legacy code*) es simplemente código en producción **sin pruebas automáticas**. Reescribirlo todo desde cero suele fallar porque se pierden reglas escondidas durante años.
+
+En su lugar se usan dos técnicas seguras: introducir una **costura (*seam*)** —un punto donde sustituyes una dependencia fija como `LocalTime.now()` por una interfaz para poder probar— y el **patrón estrangulador**, que migra rutas una por una al módulo limpio mientras el viejo sigue operando.
+
+#### Ejemplos
+
+```animacion
+cc7-codigo-heredado
+```
+
+`CosturaHeredada.java`
+
+```java
+import java.time.LocalTime;
+
+public class CosturaHeredada {
+    interface Reloj { LocalTime ahora(); }
+
+    static int calcularRecargoNocturno(Reloj reloj) {
+        return reloj.ahora().getHour() >= 20 ? 1500 : 0;
+    }
+
+    public static void main(String[] args) {
+        int dia = calcularRecargoNocturno(() -> LocalTime.of(10, 0));
+        int noche = calcularRecargoNocturno(() -> LocalTime.of(22, 0));
+        System.out.println("10:00 -> recargo=" + dia);
+        System.out.println("22:00 -> recargo=" + noche);
+    }
+}
+```
+
+```bash
+java CosturaHeredada.java
+```
+
+```salida
+10:00 -> recargo=0
+22:00 -> recargo=1500
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `java CosturaHeredada.java` y verifica que ambos horarios producen siempre el mismo resultado sin importar a qué hora corras la prueba.
+2. **Rompe y comprueba · 2 min:** cambia `>= 20` por `> 22` y repite la ejecución. `22:00` bajará erróneamente a `recargo=0`, mostrando cómo la costura permite detectar regresiones al instante.
+
+**Si no ves eso:** en producción se inyecta `LocalTime::now` como implementación real de `Reloj` sin tocar la firma del método.
 
 ## Autoevaluación del capítulo
 
