@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractModuleTopics, getTrackEntries, stripFencedCode } from './sync-indices.mjs';
-import { revisarCapitulo } from './quality-rules.mjs';
+import { revisarCapitulo, revisarFences } from './quality-rules.mjs';
 import { extractTrackModuleTopics, normalizeTopicTitle } from './track-topic-parity.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -169,6 +169,9 @@ for (const entry of fs.readdirSync(contentDir, { withFileTypes: true })) {
       : PROJECT_COURSES.has(entry.name) ? 'proyecto' : 'programacion';
     for (const problema of revisarCapitulo(raw, { disciplina })) {
       errors.push(`Calidad en ${entry.name}/${file}: ${problema}`);
+    }
+    for (const problema of revisarFences(raw)) {
+      errors.push(`Bloque de código en ${entry.name}/${file}: ${problema}`);
     }
     const proseNoInlineCode = prose.replace(/`[^`\n]+`/g, '');
 

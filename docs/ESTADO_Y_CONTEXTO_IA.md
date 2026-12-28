@@ -1,12 +1,12 @@
 # Estado, Contexto Maestro y Guía de Continuidad para IAs — FaroLab
 
-> **Lectura obligatoria al iniciar cualquier nueva sesión o agente.** Este documento concentra el **para qué**, el **por qué**, el **cómo se hizo**, el **estado exacto** de los 26 cursos y **qué falta** en FaroLab para evitar que cualquier límite de contexto o cambio de IA haga perder criterio o repetir trabajo.
+> **Lectura obligatoria al iniciar cualquier nueva sesión o agente.** Este documento concentra el **para qué**, el **por qué**, el **cómo se hizo**, el **estado exacto** de los 30 cursos y **qué falta** en FaroLab para evitar que cualquier límite de contexto o cambio de IA haga perder criterio o repetir trabajo.
 
 ---
 
 ## 1. Para qué existe FaroLab y qué principio rige todo
 
-**FaroLab** es una plataforma de aprendizaje técnico abierto (26 cursos de ingeniería de software, infraestructura, electrónica, matemáticas y control) construida como aplicación **Angular 21+** (`web/`) acompañada de un proyecto integrador real (**FaroLogística 360** en `projects/farologistica-360/`) y despliegue automatizado hacia **Orange Pi / GitHub Actions**.
+**FaroLab** es una plataforma de aprendizaje técnico abierto (30 cursos de ingeniería de software, infraestructura, electrónica, matemáticas y control) construida como aplicación **Angular 21+** (`web/`) acompañada de un proyecto integrador real (**FaroLogística 360** en `projects/farologistica-360/`) y despliegue automatizado hacia **Orange Pi / GitHub Actions**.
 
 El principio no negociable definido por el autor del proyecto (**Nicolás Ruiz**, `NICORUIZ93`) es:
 
@@ -79,44 +79,46 @@ Cuando migres o niveles un curso, sigue exactamente esta secuencia:
 
 ---
 
-## 5. Foto exacta del progreso de los 26 cursos (auditado el 2026-12-14)
+## 5. Foto exacta del progreso de los 30 cursos (auditado el 2026-12-27 — 466 módulos, 2.031 temas)
 
 ### Grupo A — Cursos migrados a v4 y verificados recientemente
 
 | Curso | Módulos v4 | Animaciones | Capturas reales | Bloq. código comentados | Estado real y qué se hizo |
 |---|---:|---:|---:|---:|---|
-| **`farologistica-360`** | 8 / 8 | 8 | 13 | 81 % | Curso capstone referencia de v4; proyecto completo funcionando en Docker Compose, mTLS, Keycloak, Floci, Angular, Flutter y CI `farologistica-live` |
-| **`flutter`** | 24 / 24 | 96 | 7 (6 PNG únicos) | **100 %** (118/118) | Nivelado al 100 %: `M0–M18` + bloque corporativo `M19` BLoC/Cubit (`flutter_bloc`), `M20` PKCE/SecureStorage/Biometría, `M21` Push FCM/Deep Links, `M22` Flavors/`GetIt`/Fastlane + `M23` Proyecto final `AuroraBootstrapApp`; `aurora_app` validada con `39/39` tests reales (`build_runner`/`@freezed`, `testWidgets`, Golden Test, `integration_test`) y pasos en caliente |
-| **`java`** | 16 / 16 | 82 | 0 | 88 % (`100 %` en última revisión editorial; algunos ejemplos bash/otros) | `M0–M15` en v4 verificados en OpenJDK 25 + Gradle + JUnit 5 + Mockito + JDBC/H2 + JPA + HTTP en vivo + JPMS + JFR/JMH + Tienda Aurora CLI/HTTP |
-| **`spring-boot`** | 28 / 28 | 188 | 0 | 82 % (código fuente comentado al 100 % tras revisión M0–M27) | Incluye WebSockets (`M16`), SSE (`M17`), gRPC, SOAP, Ollama separados en módulos propios (`M18–M20`) y bloque corporativo OpenAPI/Swagger, Lombok, MapStruct, Spotless/Checkstyle/Sonar (`M23–M26`) antes de `M27` |
-| **`spring-microservices`** | 19 / 19 | 117 | 0 | 63 % | `M0–M18` en v4 incluyendo resiliencia, Zero-Trust mTLS/OAuth2, observabilidad, Outbox/Sagas, ArchUnit 1.4.1 y pruebas en caliente en `reparto-ms` |
+| **`farologistica-360`** | 8 / 8 | 8 | 13 | **100 %** | Curso capstone referencia de v4; proyecto completo funcionando en Docker Compose, mTLS, Keycloak, Floci, Angular, Flutter y CI `farologistica-live` |
+| **`flutter`** | 25 / 25 | 99 | 7 (6 PNG únicos) | **100 %** | Nivelado al 100 %: `M0–M24` incluyendo bloque corporativo BLoC/Cubit, PKCE/Biometría, Push/Deep Links, Flavors/`GetIt`/Fastlane y Proyecto final; probado además en emulador Android y simulador iPhone 17 |
+| **`java`** | 17 / 17 | 85 | 0 | 88 % | `M0–M16` en v4 verificados en OpenJDK 25 + Gradle + JUnit 5 + Mockito + JDBC/H2 + JPA + HTTP en vivo + SLF4J/Logback |
+| **`spring-boot`** | 32 / 32 | 209 | 2 | 76 % | `M0–M31` en v4 (incluye WebSockets M16, SSE, gRPC, SOAP, Ollama, bloque corporativo, PostGIS y despliegue final M31). Pendiente: balanceo de carga WebSocket con varias copias y broker externo (M16) |
+| **`spring-microservices`** | 22 / 22 | 134 | 0 | 74 % | `M0–M21` en v4 incluyendo resiliencia, Zero-Trust mTLS/OAuth2, observabilidad, Outbox/Sagas, ArchUnit y pruebas de caos; falta ampliar `Rompe y comprueba` (actualmente 3) |
 
-> **Nota honesta sobre Java / Spring Boot / Spring Microservices:** aunque la estructura v4, animaciones, pruebas en caliente y comentarios están hechos, **tienen `0` capturas reales en `figures/`** (faltan pantallazos reales de Swagger UI, Grafana/Prometheus, reportes HTML de Gradle/Checkstyle o `reparto-ms` en vivo), y en `spring-boot` sigue abierto reproducir uno a uno los laboratorios de `M3–M18` sobre Docker + Java 25 actualizado como marca `docs/PLAN.md`.
+> **Nota honesta sobre Java / Spring Boot / Spring Microservices:** aunque la estructura v4, animaciones, pruebas en caliente y comentarios están avanzados, **`java` y `spring-microservices` tienen `0` capturas reales en `figures/`** (y `spring-boot` solo `2`).
 
-### Grupo B — Cursos ya en estructura v4, pero con deuda de nivelación (Reglas 1, 7, 9, 10)
+### Grupo B — Otros cursos de software, cloud e infraestructura ya en v4 (con brechas de nivelación)
 
-| Curso | Módulos v4 | Animaciones | Capturas | Comentados | Qué falta exactamente y por qué |
-|---|---:|---:|---:|---:|---|
-| **`clean-code`** | 19 / 19 | 129 | 0 | **100 %** (311/311, 14 dic) | Falta añadir capturas reales (Gradle/ArchUnit/Jacoco) y verificar todos los módulos con pruebas en caliente de `reparto` |
-| **`angular`** | 35 / 35 | 272 | 44 (todos los capítulos menos M3–M5 tienen al menos una; M0, M3, M4, M5 con varias) | 87 % (796/915) | Migración v4 completa en M0–M34 (14 dic 2026): todos los ejemplos ejecutados en Angular 22.3.1 con build de producción y navegador real (M7 18/18, M8 19/19, M9 22/22, M10 18/18, M11 18/18, M12 19/19, M13 12/12, M14 19/19, M15 15/15, M16 19/19, M17 13/13, M18 23/23, M19 11/11, M20 22/22, M21 23/23, M22 21/21 con ng test, M23 10 pruebas Playwright + 3/3, M24 11/11 con login real, M25 4/4 + nginx en Docker, M26 17/17 con NgRx, M27 13/13, M28 12/12 con CDK, M29 9/9 con SSR real, M30 13/13 con teclado, M31 19/19, M32 con Nx 24.1.1 y Native Federation 22.3.0 reales, M33 14/14 en proyecto Expo, M34 15/15 + 5/5 pruebas). Todos con tablas «Entiende cada pieza». «Rompe y comprueba» en M13–M34 (M33 usa su tema 8). Capturas reales en todos los capítulos (14 dic). Comentarios de intención en M30–M34 (14 dic; 139 bloques, verificados de nuevo sin cambios). Herramientas de empresa (Regla 10) agregadas y probadas: ESLint/Prettier (M25 tema 8), cliente OpenAPI con ng-openapi-gen (M16 tema 7) y Storybook 11 (M27 tema 8). Pendiente menor: 145 bloques cortos sin comentario en M1–M29. Herramienta en `tools/verificador-angular/` |
-| **`docker`** | 20 / 20 | 80 | 80 (4 por capítulo) | — | Migración v4 completa en M0–M19 (15 dic 2026), de cero a nivel master: cada salida ejecutada con Docker Engine 29.10.1 (Compose 5.8, BuildKit 0.35) con `tools/verificador-docker/verif.py`; «Rompe y comprueba» probados. Curso autónomo: todo vive en `~/labs/docker/aurora`. M14 (GitHub Actions): los flujos se revisaron con actionlint y los scripts que llaman se ejecutaron; la ejecución dentro de GitHub no se pudo correr aquí. M16 tema 4 y M17 se verificaron en un motor con cgroup v1 (el script de M17 cubre v1 y v2) |
-| **`kubernetes`** | 20 / 20 | 80 | 80 (4 por capítulo) | — | Migración v4 completa en M0–M19 (15 dic 2026), de cero a nivel master: cada salida ejecutada en un clúster k3s v1.37.3 (un nodo, Traefik 3.7, metrics-server, local-path) con `tools/verificador-docker/verif.py`; Helm 4.3.3, cert-manager 1.21.3, Argo CD 3.6.6 (chart 10.20.12), Gitea 28.4, PostgreSQL 18 y PostgREST 16.8 reales. «Rompe y comprueba» probados. Curso autónomo: todo vive en `~/labs/kubernetes/aurora`. Nota honesta: el clúster de verificación corre en el espacio de trabajo en la nube (host con cgroup v1), no en Docker Desktop del Mac; los capítulos indican qué cambia en Docker Desktop/k3d (dirección de entrada, metrics-server). La imagen de redis de Argo CD se trajo por el espejo de Docker Hub porque ecr-public limitaba las descargas desde este entorno |
+| Curso | Módulos v4 | Animaciones | Capturas | Comentados | Rompe | Estado / qué falta |
+|---|---:|---:|---:|---:|---:|---|
+| **`angular`** | 36 / 36 | 276 | 43 | 86 % | 119 | M0–M35 verificados con Angular 22+, Cypress, Playwright, Storybook, ESLint y OpenAPI; faltan comentarios en bloques cortos restantes |
+| **`clean-code`** | 19 / 19 | 129 | 0 | **99 %** | 0 | Falta añadir capturas reales (`figures/`) y retos *Rompe y comprueba* |
+| **`docker`** | 20 / 20 | 81 | 80 | 89 % | 82 | Completo de cero a máster con salidas ejecutadas en Docker Engine 29+ |
+| **`kubernetes`** | 21 / 21 | 84 | 80 | 81 % | 83 | Completo de cero a máster en k3s (Helm, cert-manager, Argo CD, operador con CRD en M19) |
+| **`cloud`** | 32 / 32 | 130 | 59 | 54 % | 102 | M0–M31 en v4 con Floci (AWS, Azure, GCP y OCI); pendiente subir comentarios de intención |
+| **`ciberseguridad`** | 20 / 20 | 68 | 9 | 57 % | 83 | M0–M19 verificados (incluye ejercicio de seguridad móvil en emulador Android); pendiente subir comentarios de intención |
+| **`ios`** | 15 / 15 | 62 | 0 | 28 % | 62 | Los 15 módulos verificados en runners macOS de GitHub; faltan capturas reales y comentarios |
+| **`linux`** | 14 / 14 | 42 | 0 | — | 13 | Reescrito completo en v4 con salidas ejecutadas; faltan capturas reales |
+| **`react`** | 10 / 10 | 27 | 0 | 36 % | 13 | Reescrito con proyecto real en Vite y salidas ejecutadas; faltan capturas reales actualizadas (se retiraron 11 PNG antiguos huérfanos) y comentarios |
+| **`mongodb`** | 11 / 11 | 32 | 1 | 38 % | 12 | Reescrito con laboratorios ejecutados (replica set, sharding y proyecto); faltan capturas y comentarios |
+| **`pruebas-carga`** | 8 / 8 | 41 | 0 | 66 % | 0 | Verificado con k6, Newman y JMeter; faltan capturas reales y *Rompe y comprueba* |
+| **`stack-aurora`** | 11 / 12 | 33 | 0 | 60 % | 0 | M1–M11 en v4 ejecutables (M0 es orientación); faltan capturas reales y *Rompe y comprueba* |
 
-### Grupo C — Cursos aún sin migrar a metodología v4 (`v4 = 0`)
+### Grupo C — Pendientes puntuales y cursos de matemáticas/ingeniería
 
-Divididos en dos bloques muy claros para priorizar:
+1. **SQL (`sql`, 16 módulos — 15/16 en v4):**
+   - `M0–M13` y `M15` reescritos en v4 con salidas ejecutadas (0 capturas, 33 % comentados, 9 *Rompe*).
+   - **Pendiente:** migrar **`sql/modulo-14.md`** (Replicación y alta disponibilidad), actualmente en formato anterior (`#### Objetivos` / `#### Cómo funciona`).
 
-1. **Software, Cloud e Infraestructura (6 cursos — 104 módulos; `docker` y `kubernetes` ya migrados):**
-   - `cloud` (15 módulos M0–M14, formato v4 verificado con Floci; retirados los antiguos 15–35 el 2026-12-15)
-   - `ciberseguridad` (20 módulos en v4 desde el 2026-12-24, 175 salidas verificadas con `tools/verificador-docker`; faltan Active Directory, iOS y memoria completa)
-   - `ios` (15 módulos, 81 % comentados, 98 imgs — texto muy largo ~16.8k palabras/módulo sin formato v4)
-   - `sql` (14 módulos, 5 % comentados, 0 imgs)
-   - `linux` (13 módulos, 0 imgs)
-   - *Por qué importan:* aquí faltan laboratorios ejecutados reales (Floci, Docker Compose real, PostgreSQL/SQLite vivo, Kind/k3d, Swift/XCTest), Código Vivo y las 10 reglas de `ESTANDAR.md`.
-
-2. **Matemáticas, Física, Circuitos, Electrónica y Control (12 cursos — 119 módulos):**
-   - `control-1` (21), `senales-sistemas` (13), `control-2` (12), `electronica-i` (11), `electronica-potencia` (10), `matematicas-base` (10), `calculo` (9), `fisica-em` (8), `circuitos-ii` (7), `algebra-lineal` (6), `circuitos-i` (4), `ecuaciones-diferenciales` (3, solo M2 migrado).
-   - *Criterio clave:* varios ya tienen visuales HTML o figuras (`electronica-i` 93, `senales-sistemas` 71, `circuitos-ii` 46, `control-1` 15), pero carecen de bloques Código Vivo/pasos homogéneos o scripts Python ejecutados/comentados donde apliquen. Consultar `validate-content.mjs` porque matemáticas e ingeniería tienen reglas propias de ejemplos (pasos/prácticas/tablas en lugar de animación obligatoria).
+2. **Matemáticas, Física, Circuitos, Electrónica y Control (12 cursos — 128 módulos):**
+   - `control-1` (21), `senales-sistemas` (13), `control-2` (12), `ecuaciones-diferenciales` (12; 10 en v4), `electronica-i` (11), `matematicas-base` (11), `electronica-potencia` (10), `calculo` (9; 3 en v4), `fisica-em` (8), `circuitos-i` (8), `circuitos-ii` (7), `algebra-lineal` (6).
+   - *Estado (26 dic 2026):* talleres resueltos y comprobados, 108 scripts Python ejecutados, 45 respuestas nuevas a «Detecta el error», 123 soluciones a «Retos para afianzar», gráficas en Física y revisión de 1.136 ecuaciones. Queda pendiente la revisión humana/docente de redacción y homogeneizar el formato v4 en los módulos de cálculo/EDO que aún conservan estructura clásica.
 
 ---
 
@@ -124,11 +126,12 @@ Divididos en dos bloques muy claros para priorizar:
 
 | Prioridad | Objetivo | Por qué va aquí |
 |---|---|---|
-| **P0 (Hecho hoy)** | Mantener **CI en verde (`web` E2E + `farologistica-*`)** y **CD Orange Pi** funcionando | Sin CI verde no hay garantía real de publicación en la Orange Pi ni protección contra regresiones |
-| **P1** | **Capturas + pruebas en caliente de `clean-code`** (Angular cerrado el 14 dic: M0–M34 verificado, «Rompe y comprueba», capturas, comentarios M30–M34 y herramientas de empresa) | clean-code tiene comentarios al 100 % pero 0 capturas |
-| **P1.5** | **Agregar capturas reales (`figures/*.png`) y re-verificar M3–M18 en `java`, `spring-boot` y `spring-microservices`** | Tienen 0 imágenes reales frente a `farologistica-360` y `flutter`; el alumno necesita ver evidencia visual de Swagger, métricas y endpoints vivos |
-| **P2** | **Migrar Software/Infra (`sql`, `linux`, `ios`; `docker`, `kubernetes`, `cloud` y `ciberseguridad` ya hechos) a v4 real** | Cursos técnicos centrales con promedio bajo y sin `animacion` ni laboratorio probado paso a paso |
-| **P3** | **Completar visual/práctica en Matemáticas, Circuitos, Electrónica y Control** (los visuales HTML ya están depurados: quedan 15 y todos enlazados) | Unificar la experiencia de talleres y cálculos verificados con Python/KaTeX sin romper las pruebas existentes de `academy.spec.ts` |
+| **P0 (Hecho)** | Mantener **CI en verde (`web` E2E + `farologistica-*`)** y **CD Orange Pi / CloudFront** funcionando | Sin CI verde no hay garantía real de publicación en la Orange Pi ni protección contra regresiones |
+| **P1** | **Migrar `sql/modulo-14.md` a formato v4** | Es el único módulo de software/datos suelto que quedó en formato anterior |
+| **P1.5** | **Agregar capturas reales (`figures/*.png`) en los 9 cursos con 0 imágenes** (`java`, `spring-microservices`, `clean-code`, `ios`, `linux`, `sql`, `stack-aurora`, `react`, `pruebas-carga`) y ampliar `mongodb` (1) y `spring-boot` (2) | Cerrar la Regla 1 de `ESTANDAR.md` en todo el catálogo de software |
+| **P2** | **Agregar *Rompe y comprueba* y subir comentarios de intención** (`clean-code`, `pruebas-carga`, `stack-aurora`, `spring-microservices` para Regla 5; `ios`, `sql`, `react`, `mongodb`, `cloud`, `ciberseguridad` para Regla 9) | Homogeneizar el aprendizaje consciente y las pruebas de error en los cursos reescritos |
+| **P2.5** | **Spring Boot M16 (WebSockets con varias copias y broker externo)** y **refactor de `lesson-viewer.ts`** (2.324 líneas) | Cerrar el pendiente técnico anotado en `PLAN.md` y reducir la deuda de mantenimiento del lector Angular |
+| **P3** | **Revisión humana de matemáticas/ingeniería y activar Google Drive (`google-client-id`)** | Dependen de validación docente y credenciales OAuth del propietario (`docs/CUENTAS.md`) |
 
 ---
 

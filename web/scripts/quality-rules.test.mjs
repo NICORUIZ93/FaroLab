@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { revisarCapitulo } from './quality-rules.mjs';
+import { revisarCapitulo, revisarFences } from './quality-rules.mjs';
 import { extractTrackModuleTopics, normalizeTopicTitle } from './track-topic-parity.mjs';
 
 const piloto = fs.readFileSync(new URL('../public/content/ecuaciones-diferenciales/modulo-2.md', import.meta.url), 'utf8');
@@ -89,4 +89,25 @@ test('en cursos de proyecto los diagramas Mermaid pueden acompañar los ejemplos
   const sinVisual = conDiagrama.replace(/```mermaid[\s\S]*?```/, '');
   assert.ok(revisarCapitulo(sinVisual, { disciplina: 'proyecto' })
     .some(problema => problema.includes('animación o un diagrama Mermaid')));
+});
+
+test('revisarFences detecta cierres extra y bloques sin cerrar respetando anidación', () => {
+  assert.deepEqual(revisarFences('```bash\necho ok\n```\n'), []);
+  assert.deepEqual(revisarFences('````markdown\n```mermaid\nflowchart LR\n  A --> B\n```\n````\n'), []);
+  const extraClose = [
+    '```salida',
+    '"pedido normal"',
+    '"pedido grande"',
+    '```',
+    '"pedido grande"',
+    '```',
+    '',
+    '```json',
+    '{}',
+    '```',
+  ].join('\n');
+  const problemasExtra = revisarFences(extraClose);
+  assert.ok(problemasExtra.some(p => p.includes('bloque de código desbalanceado') && p.includes('```json')));
+  const sinCerrar = '```bash\necho hola\n';
+  assert.ok(revisarFences(sinCerrar).some(p => p.includes('bloque de código sin cerrar')));
 });

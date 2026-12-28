@@ -1,7 +1,9 @@
+import { Injectable } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AuthService } from './auth.service';
 import { App } from './app';
 
+@Injectable()
 class AuthStub extends AuthService {
   override async initialize(): Promise<boolean> {
     return false;

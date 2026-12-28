@@ -5,9 +5,9 @@
 
 Academia en español para aprender programación de cero a experto. Es una aplicación Angular que muestra
 lecciones escritas en Markdown, guarda el progreso en el navegador y trae laboratorios que se ejecutan en
-tu computador, incluida una **nube local con Floci** (AWS, Azure y GCP sin cuenta ni costo).
+tu computador, incluida una **nube local con Floci** (AWS, Azure, GCP y OCI sin cuenta ni costo).
 
-**Estado (14 dic 2026):** 26 cursos técnicos, 383 módulos de libro y 1.664 temas indexados, organizados en 5 rutas de aprendizaje (Ingeniería en Automatización y Control, Backend Java y Microservicios Spring, Contenedores y Cloud, Apps web y móviles, y Ciberseguridad), además del curso independiente FaroLogística 360.
+**Estado (27 dic 2026):** 30 cursos técnicos, 466 módulos de libro y 2.031 temas indexados, organizados en 5 rutas de aprendizaje (Ingeniería en Automatización y Control, Backend Java y Microservicios Spring, Contenedores y Cloud, Apps web y móviles, y Ciberseguridad), además de los cursos de proyecto (FaroLogística 360, Stack Aurora, React, MongoDB y Pruebas de carga).
 
 ## Empezar
 

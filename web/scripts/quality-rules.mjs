@@ -40,6 +40,39 @@ export function parrafos(md) {
 
 const palabras = texto => texto.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, ' x ').split(/\s+/).filter(Boolean).length;
 
+/** Comprueba que los bloques cercados con comillas invertidas estén balanceados (regla CommonMark de longitud). */
+export function revisarFences(md) {
+  const problemas = [];
+  const lineas = md.split(/\r?\n/);
+  let openTicks = 0;
+  let openLine = 0;
+  let openTag = '';
+  for (let i = 0; i < lineas.length; i += 1) {
+    const m = /^(`{3,})(.*)$/.exec(lineas[i]);
+    if (!m) continue;
+    const ticks = m[1].length;
+    const rest = m[2].trim();
+    const lineNum = i + 1;
+    if (openTicks === 0) {
+      openTicks = ticks;
+      openLine = lineNum;
+      openTag = rest;
+    } else if (ticks >= openTicks && rest === '') {
+      openTicks = 0;
+      openLine = 0;
+      openTag = '';
+    } else if (ticks === openTicks && openTag === '' && /^[a-z0-9_-]+$/i.test(rest)) {
+      problemas.push(`bloque de código desbalanceado cerca de la línea ${openLine} (posible cierre extra antes de \`\`\`${rest} en línea ${lineNum})`);
+      openLine = lineNum;
+      openTag = rest;
+    }
+  }
+  if (openTicks > 0) {
+    problemas.push(`bloque de código sin cerrar (abierto en línea ${openLine})`);
+  }
+  return problemas;
+}
+
 /** Devuelve la lista de problemas del capítulo (vacía si cumple el formato). */
 export function revisarCapitulo(md, { disciplina = 'programacion' } = {}) {
   if (esFormatoTemas(md)) return revisarTemas(md, { disciplina });

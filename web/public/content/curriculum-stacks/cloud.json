@@ -578,7 +578,7 @@
    "id": "11",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Tu primera máquina de estados",
@@ -598,6 +598,28 @@
       "module": "11",
       "order": 2,
       "fragment": "tema-2-decisiones-esperas-y-errores"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Llamar a Lambda, reintentar y recuperarse",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 3,
+      "fragment": "tema-3-llamar-a-lambda-reintentar-y-recuperarse"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "En paralelo, en lote y hablando con otros servicios",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 4,
+      "fragment": "tema-4-en-paralelo-en-lote-y-hablando-con-otros-servicios"
      },
      "sources": [],
      "courseSources": []

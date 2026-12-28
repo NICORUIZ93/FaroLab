@@ -226,8 +226,6 @@ e=$(aws stepfunctions start-execution --state-machine-arn $sm:revisar --input '{
 "pedido normal"
 "pedido grande"
 ```
-"pedido grande"
-```
 
 La misma máquina dio respuestas distintas según el dato de entrada.
 
