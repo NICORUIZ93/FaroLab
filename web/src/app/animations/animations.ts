@@ -221,6 +221,7 @@ import { RX03_CONDICIONAL, RX03_LISTA, RX03_KEY } from './codigo-vivo/react-m03-
 import { RXT_TS, RXT_ESTILOS, RXT_REDUCER, RXT_REF, RXT_FORM, RXT_JWT, RXT_WS, RXT_LAZY, RXT_ERR, RXT_E2E, RXT_NEXT } from './codigo-vivo/react-temas-v1';
 import { NGT_PWA, NGT_MATERIAL, NGT_TAILWIND, NGT_WS, NGT_I18N } from './codigo-vivo/angular-temas-v1';
 import { JX_GATHER, JX_SCOPED, JX_ESTRUCT, JX_ANOT, JX_JSPEC, JX_GRAAL } from './codigo-vivo/java-temas-v1';
+import { SBX_VERSION, SBX_QUARTZ, SBX_TENANT, SBX_MONGO, SBX_ELASTIC, SBX_OTEL, SBX_AI, SBX_NATIVE } from './codigo-vivo/spring-boot-temas-v1';
 import { RX04_EFECTO, RX04_FETCH, RX04_CARRERA } from './codigo-vivo/react-m04-v4';
 import { RX05_STORE, RX05_ACCIONES, RX05_COMPONENTES } from './codigo-vivo/react-m05-v4';
 import { RX06_RUTAS, RX06_PARAMS, RX06_FORMULARIO } from './codigo-vivo/react-m06-v4';
@@ -1657,6 +1658,14 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'jx-anotaciones': { title: ANIMATION_TITLES['jx-anotaciones'], component: CodigoVivoComponent, inputs: { config: JX_ANOT } },
   'jx-jspecify': { title: ANIMATION_TITLES['jx-jspecify'], component: CodigoVivoComponent, inputs: { config: JX_JSPEC } },
   'jx-graalvm': { title: ANIMATION_TITLES['jx-graalvm'], component: CodigoVivoComponent, inputs: { config: JX_GRAAL } },
+  'sbx-version': { title: ANIMATION_TITLES['sbx-version'], component: CodigoVivoComponent, inputs: { config: SBX_VERSION } },
+  'sbx-quartz': { title: ANIMATION_TITLES['sbx-quartz'], component: CodigoVivoComponent, inputs: { config: SBX_QUARTZ } },
+  'sbx-tenant': { title: ANIMATION_TITLES['sbx-tenant'], component: CodigoVivoComponent, inputs: { config: SBX_TENANT } },
+  'sbx-mongo': { title: ANIMATION_TITLES['sbx-mongo'], component: CodigoVivoComponent, inputs: { config: SBX_MONGO } },
+  'sbx-elastic': { title: ANIMATION_TITLES['sbx-elastic'], component: CodigoVivoComponent, inputs: { config: SBX_ELASTIC } },
+  'sbx-otel': { title: ANIMATION_TITLES['sbx-otel'], component: CodigoVivoComponent, inputs: { config: SBX_OTEL } },
+  'sbx-springai': { title: ANIMATION_TITLES['sbx-springai'], component: CodigoVivoComponent, inputs: { config: SBX_AI } },
+  'sbx-nativo': { title: ANIMATION_TITLES['sbx-nativo'], component: CodigoVivoComponent, inputs: { config: SBX_NATIVE } },
   'rx04-efecto': { title: ANIMATION_TITLES['rx04-efecto'], component: CodigoVivoComponent, inputs: { config: RX04_EFECTO } },
   'rx04-fetch': { title: ANIMATION_TITLES['rx04-fetch'], component: CodigoVivoComponent, inputs: { config: RX04_FETCH } },
   'rx04-carrera': { title: ANIMATION_TITLES['rx04-carrera'], component: CodigoVivoComponent, inputs: { config: RX04_CARRERA } },

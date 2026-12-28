@@ -1437,6 +1437,149 @@ BUILD SUCCESSFUL in 8s
 
 **Si no ves eso:** sigue saliendo una sola medición → `PedidoLoteService` no llama a `pedidos::crear` (el `PedidoService` que recibe por constructor) o el controlador sigue usando el `crearVarios` viejo. No compila → borraste `crearVarios` de `PedidoService` pero `PedidoController` aún lo llama.
 
+### Tema 8: Tareas programadas con Quartz · Experto · 45 min
+
+#### Explicación
+
+`@Scheduled` basta para una tarea simple en **una** instancia. **Quartz** es un planificador completo: tareas con datos propios, que se crean, pausan o reprograman mientras la app corre, con reintentos y calendarios.
+
+Sus tres piezas: **Job** (qué hacer), **JobDetail** (una tarea concreta con sus datos) y **Trigger** (cuándo). Por defecto guarda todo en memoria; con `spring.quartz.job-store-type=jdbc` lo guarda en la base de datos y, en modo clúster, solo una instancia ejecuta cada disparo.
+
+#### Ejemplos
+
+```animacion
+sbx-quartz
+```
+
+**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-api`)
+
+```bash
+mkdir -p ~/spring-extra/quartz/src/main/java/demo && cd ~/spring-extra/quartz
+cp -r ~/reparto-api/gradle ~/reparto-api/gradlew .
+```
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "extra"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    implementation("org.springframework.boot:spring-boot-starter-quartz")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { showStandardStreams = false; events("passed", "failed") }
+}
+```
+
+`src/main/java/demo/App.java`
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+    }
+}
+```
+
+`src/main/java/demo/Tareas.java`
+
+```java
+package demo;
+
+import java.util.concurrent.atomic.AtomicInteger;
+import org.quartz.*;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.quartz.QuartzJobBean;
+
+@Configuration
+public class Tareas {
+    static final AtomicInteger EJECUCIONES = new AtomicInteger();
+
+    public static class Resumen extends QuartzJobBean {
+        @Override
+        protected void executeInternal(JobExecutionContext contexto) {
+            var sede = contexto.getMergedJobDataMap().getString("sede");
+            System.out.println("resumen de " + sede + " #" + EJECUCIONES.incrementAndGet());
+        }
+    }
+
+    @Bean
+    JobDetail resumen() {
+        return JobBuilder.newJob(Resumen.class).withIdentity("resumen")
+            .usingJobData("sede", "Bosa").storeDurably().build();
+    }
+
+    @Bean
+    Trigger cadaSegundo(JobDetail resumen) {
+        return TriggerBuilder.newTrigger().forJob(resumen)
+            .withSchedule(CronScheduleBuilder.cronSchedule("* * * * * ?"))
+            .build();
+    }
+}
+```
+
+`src/test/java/demo/TareasTest.java`
+
+```java
+package demo;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class TareasTest {
+    @Test
+    void seEjecutaSola() throws InterruptedException {
+        Thread.sleep(3500);
+        assertTrue(Tareas.EJECUCIONES.get() >= 2, "ejecuciones: " + Tareas.EJECUCIONES.get());
+    }
+}
+```
+
+```bash
+./gradlew test
+```
+
+```salida
+TareasTest > seEjecutaSola() PASSED
+
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. La prueba espera 3,5 segundos y exige al menos dos ejecuciones.
+2. **Rompe y comprueba · 3 min:** cambia la expresión por `"0 0 3 * * ?"` (las 3 a. m.): en 3 segundos no se ejecuta y la prueba falla.
+
+**Si no ves eso:** las expresiones cron de Quartz empiezan por los **segundos** y usan `?` en uno de los dos campos de día.
+
 ## Autoevaluación del capítulo
 
 ```practica

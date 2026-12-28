@@ -1048,6 +1048,198 @@ Flyway validó la versión 1 (otra vez coincide) y aplicó la 2. Regla de oro: u
 
 **Si no ves eso:** el error de checksum sigue después de devolver `V1` → el archivo no quedó idéntico (un espacio o una línea en blanco de más también cuenta); cópialo otra vez del tema 4. `V2` no se aplica → revisa los dos guiones bajos del nombre y que esté en la misma carpeta que `V1`.
 
+### Tema 8: Multi-empresa (multi-tenant) · Experto · 50 min
+
+#### Explicación
+
+Una aplicación **multi-tenant** atiende a varias empresas con el mismo despliegue, y **ninguna puede ver datos de otra**. Hay tres formas de separarlas: una columna `empresa` en cada tabla (barata), un esquema por empresa o una base de datos por empresa (más aislamiento, más costo).
+
+Aquí se usa la columna. Un filtro lee la empresa de la petición y la guarda en un `ScopedValue`. En producción la empresa sale del **token de sesión**, nunca de una cabecera que el cliente pueda inventar, y conviene reforzar con seguridad por filas en la base.
+
+#### Ejemplos
+
+```animacion
+sbx-tenant
+```
+
+**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-api`)
+
+```bash
+mkdir -p ~/spring-extra/tenant/src/main/java/demo && cd ~/spring-extra/tenant
+cp -r ~/reparto-api/gradle ~/reparto-api/gradlew .
+```
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "extra"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    implementation("org.springframework.boot:spring-boot-starter-jdbc")
+    runtimeOnly("com.h2database:h2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { showStandardStreams = false; events("passed", "failed") }
+}
+```
+
+`src/main/java/demo/App.java`
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+    }
+}
+```
+
+`src/main/resources/schema.sql`
+
+```sql
+CREATE TABLE pedido (id INT PRIMARY KEY, empresa VARCHAR(20) NOT NULL, detalle VARCHAR(50));
+```
+
+`src/main/resources/data.sql`
+
+```sql
+INSERT INTO pedido VALUES (1, 'acme', 'cajas'), (2, 'globex', 'cintas'), (3, 'acme', 'sellos');
+```
+
+`src/main/java/demo/Empresa.java`
+
+```java
+package demo;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+/** Saca la empresa de la petición y la deja disponible mientras dura. */
+@Component
+public class Empresa extends OncePerRequestFilter {
+    static final ScopedValue<String> ACTUAL = ScopedValue.newInstance();
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain cadena)
+            throws ServletException, IOException {
+        var empresa = req.getHeader("X-Empresa");
+        if (empresa == null) {
+            res.sendError(400, "falta X-Empresa");
+            return;
+        }
+        ScopedValue.where(ACTUAL, empresa).<Void, RuntimeException>call(() -> {
+            try {
+                cadena.doFilter(req, res);
+            } catch (IOException | ServletException e) {
+                throw new IllegalStateException(e);
+            }
+            return null;
+        });
+    }
+}
+```
+
+`src/main/java/demo/PedidoController.java`
+
+```java
+package demo;
+
+import java.util.List;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class PedidoController {
+    private final JdbcClient jdbc;
+
+    PedidoController(JdbcClient jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @GetMapping("/pedidos")
+    List<String> pedidos() {
+        return jdbc.sql("SELECT detalle FROM pedido WHERE empresa = ? ORDER BY id")
+            .param(Empresa.ACTUAL.get())
+            .query(String.class).list();
+    }
+}
+```
+
+`src/test/java/demo/AislamientoTest.java`
+
+```java
+package demo;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.web.servlet.assertj.MockMvcTester;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+class AislamientoTest {
+    @Autowired MockMvcTester mvc;
+
+    @Test
+    void cadaEmpresaVeSoloLoSuyo() {
+        assertThat(mvc.get().uri("/pedidos").header("X-Empresa", "acme"))
+            .bodyText().isEqualTo("[\"cajas\",\"sellos\"]");
+        assertThat(mvc.get().uri("/pedidos").header("X-Empresa", "globex"))
+            .bodyText().isEqualTo("[\"cintas\"]");
+        assertThat(mvc.get().uri("/pedidos")).hasStatus(400);
+    }
+}
+```
+
+```bash
+./gradlew test
+```
+
+```salida
+AislamientoTest > cadaEmpresaVeSoloLoSuyo() PASSED
+
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. Cada empresa recibe solo sus pedidos y sin cabecera la respuesta es 400.
+2. **Rompe y comprueba · 3 min:** en `PedidoController` cambia `WHERE empresa = ?` por `WHERE ? IS NOT NULL`: `acme` ve pedidos ajenos y la prueba lo detecta.
+
+**Si no ves eso:** `schema.sql` y `data.sql` van en `src/main/resources`.
+
 ## Autoevaluación del capítulo
 
 ```practica

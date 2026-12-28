@@ -720,6 +720,190 @@ Esa es la lección del capítulo: la validación atrapa los errores *de forma* (
 
 **Para ir más allá:** [Documentación de Ollama](https://github.com/ollama/ollama/blob/main/docs/api.md) · [Los 10 riesgos principales para aplicaciones con LLM (OWASP)](https://owasp.org/www-project-top-10-for-large-language-model-applications/) · [RestClient en Spring](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html)
 
+### Tema 7: Spring AI · Experto · 45 min
+
+#### Explicación
+
+**Spring AI** da a los modelos de lenguaje el mismo trato que Spring da a las bases de datos: una interfaz común (`ChatClient`) y adaptadores por proveedor (Ollama, OpenAI, Anthropic y otros). Cambiar de modelo es cambiar la dependencia y la configuración, no tu código.
+
+El **mensaje de sistema** fija el papel del modelo. Las respuestas no son deterministas, por eso la prueba usa un **modelo falso**: comprueba qué envía tu código sin depender de la calidad de una respuesta.
+
+#### Ejemplos
+
+```animacion
+sbx-springai
+```
+
+**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-api`)
+
+```bash
+mkdir -p ~/spring-extra/ia/src/main/java/demo && cd ~/spring-extra/ia
+cp -r ~/reparto-api/gradle ~/reparto-api/gradlew .
+```
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "extra"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencyManagement {
+    imports { mavenBom("org.springframework.ai:spring-ai-bom:2.1.1") }
+}
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    implementation("org.springframework.ai:spring-ai-starter-model-ollama")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { showStandardStreams = false; events("passed", "failed") }
+}
+```
+
+`src/main/java/demo/App.java`
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+    }
+}
+```
+
+`src/main/java/demo/AsistenteController.java`
+
+```java
+package demo;
+
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class AsistenteController {
+    private final ChatClient chat;
+
+    AsistenteController(ChatClient.Builder builder) {
+        this.chat = builder.defaultSystem("Eres el asistente de una tienda. Responde en una frase.").build();
+    }
+
+    @GetMapping("/preguntar")
+    String preguntar(@RequestParam String q) {
+        return chat.prompt().user(q).call().content();
+    }
+}
+```
+
+`src/main/resources/application.properties`
+
+```properties
+spring.ai.ollama.base-url=http://localhost:11434
+spring.ai.ollama.chat.model=llama3.2:1b
+```
+
+`src/test/java/demo/AsistenteTest.java`
+
+```java
+package demo;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.web.servlet.assertj.MockMvcTester;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+class AsistenteTest {
+    static HttpServer falso;
+    static String recibido = "";
+
+    /** Un modelo de mentira: la prueba no depende de descargar uno real. */
+    @DynamicPropertySource
+    static void modelo(DynamicPropertyRegistry props) throws IOException {
+        falso = HttpServer.create(new InetSocketAddress(0), 0);
+        falso.createContext("/api/chat", x -> {
+            recibido = new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+            var json = """
+                {"model":"llama3.2:1b","created_at":"2026-01-01T00:00:00Z",
+                 "message":{"role":"assistant","content":"Abrimos a las 8."},"done":true}
+                """.getBytes(StandardCharsets.UTF_8);
+            x.getResponseHeaders().add("Content-Type", "application/json");
+            x.sendResponseHeaders(200, json.length);
+            x.getResponseBody().write(json);
+            x.close();
+        });
+        falso.start();
+        props.add("spring.ai.ollama.base-url", () -> "http://localhost:" + falso.getAddress().getPort());
+    }
+
+    @AfterAll
+    static void apagar() {
+        falso.stop(0);
+    }
+
+    @Autowired MockMvcTester mvc;
+
+    @Test
+    void enviaElRolYLaPregunta() {
+        assertThat(mvc.get().uri("/preguntar").param("q", "horario"))
+            .bodyText().isEqualTo("Abrimos a las 8.");
+        assertThat(recibido).contains("asistente de una tienda", "horario");
+    }
+}
+```
+
+```bash
+./gradlew test
+```
+
+```salida
+AsistenteTest > enviaElRolYLaPregunta() PASSED
+
+BUILD SUCCESSFUL
+```
+
+Para hablar con un modelo real (el Ollama de este capítulo): `ollama pull llama3.2:1b`, `./gradlew bootRun` y `curl "localhost:8080/preguntar?q=horario"`. La respuesta cambia entre ejecuciones.
+
+#### Comprueba que funciona
+
+1. La prueba confirma que viajan el mensaje de sistema y la pregunta.
+2. **Rompe y comprueba · 3 min:** cambia el texto de `defaultSystem` quitando «asistente de una tienda»: la prueba falla.
+
+**Si no ves eso:** la versión de Spring AI se fija con el bloque `dependencyManagement`; sin él Gradle no sabe qué versión bajar.
+
 ## Autoevaluación del capítulo
 
 ```practica

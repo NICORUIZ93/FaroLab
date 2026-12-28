@@ -1094,6 +1094,132 @@ Todo en verde y la tarifa llega al aviso. Regla: entre módulos, comunica con ev
 
 **Si no ves eso:** sigue el error de `non-exposed type` → quedó un `import co.reparto.api.pedido.internal…` en `AvisoDePedidos`; bórralo. No compila `PedidoModuloTest` → la llamada a `crear` aún tiene dos argumentos; agrega el peso (`2`).
 
+### Tema 8: Imagen nativa de Spring Boot · Experto · 55 min
+
+#### Explicación
+
+Una app Spring en la JVM tarda segundos en arrancar. Con **imagen nativa** se compila a un ejecutable que arranca en centésimas de segundo, útil cuando las instancias se crean y destruyen todo el tiempo.
+
+Spring hace antes un paso **AOT** (por adelantado): resuelve los beans al compilar y genera las pistas de reflexión. A cambio, compilar tarda varios minutos y hay que probar el binario, porque no todo se comporta igual.
+
+#### Ejemplos
+
+```animacion
+sbx-nativo
+```
+
+**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-api`)
+
+```bash
+mkdir -p ~/spring-extra/nativo/src/main/java/demo && cd ~/spring-extra/nativo
+cp -r ~/reparto-api/gradle ~/reparto-api/gradlew .
+```
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "extra"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+    id("io.spring.dependency-management") version "1.1.7"
+    id("org.graalvm.buildtools.native") version "1.1.21"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { showStandardStreams = false; events("passed", "failed") }
+}
+```
+
+`src/main/java/demo/App.java`
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+    }
+}
+```
+
+`src/main/java/demo/Saludo.java`
+
+```java
+package demo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class Saludo {
+    @GetMapping("/saludo")
+    String saludo() {
+        return "hola desde nativo";
+    }
+}
+```
+
+`Dockerfile`
+
+```dockerfile
+FROM ghcr.io/graalvm/native-image-community:25 AS compila
+WORKDIR /app
+COPY build/libs/extra.jar .
+# El jar trae el código AOT que Spring generó; se desempaqueta, se quita el
+# cargador de jar anidados (no sirve en un binario) y se compila
+RUN mkdir src && cd src && jar -xf ../extra.jar && rm -rf org META-INF/services \
+ && native-image -o /app/tienda  \
+      -cp .:BOOT-INF/classes:$(find BOOT-INF/lib | tr '\n' ':') demo.App
+
+FROM debian:trixie-slim
+RUN apt-get update >/dev/null && apt-get install -y zlib1g >/dev/null
+COPY --from=compila /app/tienda /tienda
+ENTRYPOINT ["/tienda"]
+```
+
+```bash
+./gradlew bootJar
+docker build -t tienda-nativa .
+docker run -d --rm --name ex-n -p 8080:8080 tienda-nativa
+sleep 3
+curl -s localhost:8080/saludo
+echo
+docker logs ex-n | grep Started
+docker stop ex-n
+```
+
+```salida
+hola desde nativo
+... Started App in 0.074 seconds (process running for 0.082)
+```
+
+#### Comprueba que funciona
+
+1. El registro muestra un arranque de centésimas (la cifra exacta cambia según tu equipo). La compilación tarda unos 5 minutos y Docker necesita 6 GB de memoria.
+2. **Rompe y comprueba · 3 min:** quita `&& rm -rf org META-INF/services` del `Dockerfile`: `native-image` se detiene con un error sobre `NestedFileSystemProvider`, una pieza que solo sirve para leer un `.jar`.
+
+**Si no ves eso:** si el proceso muere sin error claro, casi siempre es memoria: súbela en Docker Desktop → Settings → Resources.
+
 ## Autoevaluación del capítulo
 
 ```practica

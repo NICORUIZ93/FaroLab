@@ -1612,6 +1612,142 @@ Ahora responde. El primer `curl` dice que el nivel efectivo es `INFO`; el `POST`
 
 **Si no ves eso:** sigue el `404` → escribiste `logger` en vez de `loggers`, o lo pusiste fuera de `management.endpoints.web.exposure.include`. Responde `401` → olvidaste `-u operador:operador123`: `loggers` no es público en `SeguridadConfig`.
 
+### Tema 8: Trazas con OpenTelemetry · Experto · 50 min
+
+#### Explicación
+
+Cuando una petición va lenta, los registros dicen qué pasó pero no **dónde se fue el tiempo**. Una **traza** es el recorrido completo de una petición, formado por **tramos** (*spans*) con su duración. **OpenTelemetry** es el estándar abierto para producirlas y enviarlas; **Jaeger** las muestra.
+
+Spring Boot crea el tramo de cada petición solo; con `Observation` agregas los tuyos. La probabilidad `1.0` guarda todo: en producción se guarda una muestra.
+
+#### Ejemplos
+
+```animacion
+sbx-otel
+```
+
+**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-api`)
+
+```bash
+mkdir -p ~/spring-extra/otel/src/main/java/demo && cd ~/spring-extra/otel
+cp -r ~/reparto-api/gradle ~/reparto-api/gradlew .
+```
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "extra"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    implementation("org.springframework.boot:spring-boot-starter-opentelemetry")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { showStandardStreams = false; events("passed", "failed") }
+}
+```
+
+`src/main/java/demo/App.java`
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+    }
+}
+```
+
+`src/main/java/demo/PedidoController.java`
+
+```java
+package demo;
+
+import io.micrometer.observation.Observation;
+import io.micrometer.observation.ObservationRegistry;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class PedidoController {
+    private final ObservationRegistry registro;
+
+    PedidoController(ObservationRegistry registro) {
+        this.registro = registro;
+    }
+
+    @GetMapping("/pedidos")
+    String pedidos() {
+        // Un tramo propio dentro de la traza de la petición
+        return Observation.createNotStarted("consultar-inventario", registro).observe(() -> {
+            try {
+                Thread.sleep(120);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            return "3 pedidos";
+        });
+    }
+}
+```
+
+`src/main/resources/application.properties`
+
+```properties
+spring.application.name=tienda
+management.tracing.sampling.probability=1.0
+management.opentelemetry.tracing.export.otlp.endpoint=http://localhost:4318/v1/traces
+management.otlp.metrics.export.enabled=false
+```
+
+```bash
+docker run -d --rm --name ex-jaeger -p 16686:16686 -p 4318:4318 jaegertracing/jaeger:2.19.0
+./gradlew bootRun
+```
+
+En otra terminal:
+
+```bash
+curl -s localhost:8080/pedidos
+sleep 8
+curl -s 'localhost:16686/api/traces?service=tienda&limit=1' | grep -oE '"operationName":"[^"]*"'
+```
+
+```salida
+3 pedidos
+"operationName":"http get /pedidos"
+"operationName":"consultar-inventario"
+```
+
+#### Comprueba que funciona
+
+1. Abre http://localhost:16686, elige el servicio `tienda` y mira los dos tramos: casi todo el tiempo está en `consultar-inventario`.
+2. **Rompe y comprueba · 3 min:** sube el `Thread.sleep(120)` a `900`, reinicia y repite: el tramo del inventario crece y señala al culpable.
+
+**Si no ves eso:** las trazas se envían por lotes; espera unos segundos y revisa que Jaeger siga corriendo con `docker ps`. Al terminar: `docker stop ex-jaeger`.
+
 ## Autoevaluación del capítulo
 
 ```practica

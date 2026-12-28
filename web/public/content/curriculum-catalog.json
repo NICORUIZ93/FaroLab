@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 2108,
+  "currentTopics": 2116,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 2108,
+  "provisionalTopics": 2116,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -2734,11 +2734,11 @@
    "id": "spring-boot",
    "asset": "content/curriculum-stacks/spring-boot.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 210,
+   "currentTopicCount": 218,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 210,
+   "topicCount": 218,
    "moduleCount": 32,
    "bookCount": 0,
    "courseCount": 0,
@@ -2760,19 +2760,19 @@
      "id": "2",
      "kind": "current",
      "title": null,
-     "topicCount": 8
+     "topicCount": 9
     },
     {
      "id": "3",
      "kind": "current",
      "title": null,
-     "topicCount": 7
+     "topicCount": 8
     },
     {
      "id": "4",
      "kind": "current",
      "title": null,
-     "topicCount": 8
+     "topicCount": 10
     },
     {
      "id": "5",
@@ -2790,13 +2790,13 @@
      "id": "7",
      "kind": "current",
      "title": null,
-     "topicCount": 7
+     "topicCount": 8
     },
     {
      "id": "8",
      "kind": "current",
      "title": null,
-     "topicCount": 7
+     "topicCount": 8
     },
     {
      "id": "9",
@@ -2868,7 +2868,7 @@
      "id": "20",
      "kind": "current",
      "title": null,
-     "topicCount": 6
+     "topicCount": 7
     },
     {
      "id": "21",
@@ -2880,7 +2880,7 @@
      "id": "22",
      "kind": "current",
      "title": null,
-     "topicCount": 7
+     "topicCount": 8
     },
     {
      "id": "23",

@@ -198,7 +198,7 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 8,
+   "topicCount": 9,
    "topics": [
     {
      "title": "Dónde estamos",
@@ -287,6 +287,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Versionado de API",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 9,
+      "fragment": "tema-9-versionado-de-api"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -294,7 +305,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 8,
    "topics": [
     {
      "title": "Dónde estamos",
@@ -372,6 +383,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Multi-empresa (multi-tenant)",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 8,
+      "fragment": "tema-8-multi-empresa-multi-tenant"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -379,7 +401,7 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 8,
+   "topicCount": 10,
    "topics": [
     {
      "title": "Dónde estamos",
@@ -465,6 +487,28 @@
       "module": "4",
       "order": 8,
       "fragment": "tema-8-el-error-mas-comun-lazyinitializationexception"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Spring Data MongoDB",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 9,
+      "fragment": "tema-9-spring-data-mongodb"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Búsqueda con Elasticsearch",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 10,
+      "fragment": "tema-10-busqueda-con-elasticsearch"
      },
      "sources": [],
      "courseSources": []
@@ -667,7 +711,7 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 8,
    "topics": [
     {
      "title": "Dónde estamos",
@@ -745,6 +789,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Trazas con OpenTelemetry",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 8,
+      "fragment": "tema-8-trazas-con-opentelemetry"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -752,7 +807,7 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 8,
    "topics": [
     {
      "title": "Dónde estamos",
@@ -827,6 +882,17 @@
       "module": "8",
       "order": 7,
       "fragment": "tema-7-el-error-mas-comun-la-autoinvocacion-salta-el-proxy"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Tareas programadas con Quartz",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 8,
+      "fragment": "tema-8-tareas-programadas-con-quartz"
      },
      "sources": [],
      "courseSources": []
@@ -1728,7 +1794,7 @@
    "id": "20",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 7,
    "topics": [
     {
      "title": "Dónde estamos: un proyecto nuevo",
@@ -1792,6 +1858,17 @@
       "module": "20",
       "order": 6,
       "fragment": "tema-6-con-un-modelo-de-verdad-y-por-que-la-validacion-importa"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Spring AI",
+     "status": "actual",
+     "current": {
+      "module": "20",
+      "order": 7,
+      "fragment": "tema-7-spring-ai"
      },
      "sources": [],
      "courseSources": []
@@ -1887,7 +1964,7 @@
    "id": "22",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 8,
    "topics": [
     {
      "title": "Dónde estamos",
@@ -1962,6 +2039,17 @@
       "module": "22",
       "order": 7,
       "fragment": "tema-7-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Imagen nativa de Spring Boot",
+     "status": "actual",
+     "current": {
+      "module": "22",
+      "order": 8,
+      "fragment": "tema-8-imagen-nativa-de-spring-boot"
      },
      "sources": [],
      "courseSources": []

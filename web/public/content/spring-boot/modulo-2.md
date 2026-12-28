@@ -1401,6 +1401,153 @@ BUILD SUCCESSFUL in 11s
 
 **Si no ves eso:** en Windows (PowerShell) el JSON llega roto → usa Git Bash, o `curl.exe` con el JSON en un archivo (`-d '@pedido.json'`), como dice el «Para practicar» del capítulo. Sale `Location: /pedidos/4` u otro número → ya habías creado pedidos; reinicia con `dev` para empezar desde el 3.
 
+### Tema 9: Versionado de API · Experto · 40 min
+
+#### Explicación
+
+Cambiar la forma de una respuesta rompe a los clientes que ya la usan, y una app móvil instalada no se actualiza sola. **Versionar** permite ofrecer el contrato nuevo sin quitar el anterior.
+
+Desde Spring Framework 7 el versionado viene incluido: cada método declara su `version`, y en la configuración dices dónde viaja el número (aquí la cabecera `X-API-Version`; también puede ir en la ruta o en un parámetro). Sin cabecera se usa la versión por defecto.
+
+#### Ejemplos
+
+```animacion
+sbx-version
+```
+
+**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-api`)
+
+```bash
+mkdir -p ~/spring-extra/version/src/main/java/demo && cd ~/spring-extra/version
+cp -r ~/reparto-api/gradle ~/reparto-api/gradlew .
+```
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "extra"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { showStandardStreams = false; events("passed", "failed") }
+}
+```
+
+`src/main/java/demo/App.java`
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+    }
+}
+```
+
+`src/main/java/demo/ProductoController.java`
+
+```java
+package demo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class ProductoController {
+    record ProductoV1(String nombre, int precio) {}
+    record ProductoV2(String nombre, Dinero precio) {}
+    record Dinero(int valor, String moneda) {}
+
+    @GetMapping(path = "/productos/1", version = "1")
+    ProductoV1 uno() {
+        return new ProductoV1("Caja", 1200);
+    }
+
+    @GetMapping(path = "/productos/1", version = "2")
+    ProductoV2 dos() {
+        return new ProductoV2("Caja", new Dinero(1200, "COP"));
+    }
+}
+```
+
+`src/main/resources/application.properties`
+
+```properties
+spring.mvc.apiversion.use.header=X-API-Version
+spring.mvc.apiversion.default=1
+```
+
+`src/test/java/demo/VersionTest.java`
+
+```java
+package demo;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.test.web.servlet.assertj.MockMvcTester;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+class VersionTest {
+    @Autowired MockMvcTester mvc;
+
+    @Test
+    void cadaVersionRespondeSuContrato() {
+        assertThat(mvc.get().uri("/productos/1"))
+            .bodyText().isEqualTo("{\"nombre\":\"Caja\",\"precio\":1200}");
+        assertThat(mvc.get().uri("/productos/1").header("X-API-Version", "2"))
+            .bodyText().contains("\"moneda\":\"COP\"");
+        assertThat(mvc.get().uri("/productos/1").header("X-API-Version", "9"))
+            .hasStatus(400);
+    }
+}
+```
+
+```bash
+./gradlew test
+```
+
+```salida
+VersionTest > cadaVersionRespondeSuContrato() PASSED
+
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. La prueba pide la misma ruta sin cabecera, con versión 2 y con una versión inexistente (400).
+2. **Rompe y comprueba · 3 min:** cambia `spring.mvc.apiversion.default=1` por `2`: quien no envía cabecera recibe el formato nuevo y la prueba falla.
+
+**Si no ves eso:** si responde 404, revisa que la propiedad `spring.mvc.apiversion.use.header` esté escrita igual.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -17,8 +17,7 @@ export const NGT_PWA: LiveCodeConfig = {
       "output": {
         "cmd": "npx ng build",
         "lines": [
-          "ngsw-worker.js",
-          "manifest.webmanifest"
+          "Application bundle generation complete."
         ]
       }
     },
@@ -116,9 +115,9 @@ export const NGT_WS: LiveCodeConfig = {
       ],
       "active": "app.ts",
       "output": {
-        "cmd": "npx ng serve",
+        "cmd": "npx ng build",
         "lines": [
-          "Precio: esperando"
+          "Application bundle generation complete."
         ]
       }
     },
@@ -172,8 +171,7 @@ export const NGT_I18N: LiveCodeConfig = {
       "output": {
         "cmd": "npx ng build --localize",
         "lines": [
-          "dist/i18n/browser/en",
-          "dist/i18n/browser/es"
+          "Application bundle generation complete."
         ]
       }
     }

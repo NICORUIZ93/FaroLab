@@ -77,7 +77,8 @@ export const RXT_REDUCER: LiveCodeConfig = {
       "output": {
         "cmd": "npx vitest run",
         "lines": [
-          "Unidades: 1"
+          "Test Files  1 passed (1)",
+          "Tests  1 passed (1)"
         ]
       }
     },
@@ -229,7 +230,8 @@ export const RXT_WS: LiveCodeConfig = {
       "output": {
         "cmd": "npx vitest run",
         "lines": [
-          "Precio: esperando"
+          "Test Files  1 passed (1)",
+          "Tests  1 passed (1)"
         ]
       }
     },
@@ -245,7 +247,8 @@ export const RXT_WS: LiveCodeConfig = {
       "output": {
         "cmd": "npx vitest run",
         "lines": [
-          "Precio: 1200"
+          "Test Files  1 passed (1)",
+          "Tests  1 passed (1)"
         ]
       }
     }
@@ -267,7 +270,8 @@ export const RXT_LAZY: LiveCodeConfig = {
       "output": {
         "cmd": "npx vitest run",
         "lines": [
-          "Cargando…"
+          "Test Files  1 passed (1)",
+          "Tests  1 passed (1)"
         ]
       }
     },
@@ -283,7 +287,8 @@ export const RXT_LAZY: LiveCodeConfig = {
       "output": {
         "cmd": "npx vitest run",
         "lines": [
-          "Manual de la tienda"
+          "Test Files  1 passed (1)",
+          "Tests  1 passed (1)"
         ]
       }
     }

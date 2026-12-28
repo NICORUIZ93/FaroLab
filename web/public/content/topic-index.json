@@ -7655,6 +7655,10 @@
       {
         "title": "El error más común: 400 por JSON mal formado",
         "fragment": "tema-8-el-error-mas-comun-400-por-json-mal-formado"
+      },
+      {
+        "title": "Versionado de API",
+        "fragment": "tema-9-versionado-de-api"
       }
     ],
     "3": [
@@ -7685,6 +7689,10 @@
       {
         "title": "El error más común: Flyway «checksum mismatch»",
         "fragment": "tema-7-el-error-mas-comun-flyway-checksum-mismatch"
+      },
+      {
+        "title": "Multi-empresa (multi-tenant)",
+        "fragment": "tema-8-multi-empresa-multi-tenant"
       }
     ],
     "4": [
@@ -7719,6 +7727,14 @@
       {
         "title": "El error más común: LazyInitializationException",
         "fragment": "tema-8-el-error-mas-comun-lazyinitializationexception"
+      },
+      {
+        "title": "Spring Data MongoDB",
+        "fragment": "tema-9-spring-data-mongodb"
+      },
+      {
+        "title": "Búsqueda con Elasticsearch",
+        "fragment": "tema-10-busqueda-con-elasticsearch"
       }
     ],
     "5": [
@@ -7817,6 +7833,10 @@
       {
         "title": "El error más común: el endpoint de Actuator no está expuesto",
         "fragment": "tema-7-el-error-mas-comun-el-endpoint-de-actuator-no-esta-expuesto"
+      },
+      {
+        "title": "Trazas con OpenTelemetry",
+        "fragment": "tema-8-trazas-con-opentelemetry"
       }
     ],
     "8": [
@@ -7847,6 +7867,10 @@
       {
         "title": "El error más común: la autoinvocación salta el proxy",
         "fragment": "tema-7-el-error-mas-comun-la-autoinvocacion-salta-el-proxy"
+      },
+      {
+        "title": "Tareas programadas con Quartz",
+        "fragment": "tema-8-tareas-programadas-con-quartz"
       }
     ],
     "9": [
@@ -8187,6 +8211,10 @@
       {
         "title": "Con un modelo de verdad (y por qué la validación importa)",
         "fragment": "tema-6-con-un-modelo-de-verdad-y-por-que-la-validacion-importa"
+      },
+      {
+        "title": "Spring AI",
+        "fragment": "tema-7-spring-ai"
       }
     ],
     "21": [
@@ -8247,6 +8275,10 @@
       {
         "title": "El error más común: un módulo usa una clase interna de otro",
         "fragment": "tema-7-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
+      },
+      {
+        "title": "Imagen nativa de Spring Boot",
+        "fragment": "tema-8-imagen-nativa-de-spring-boot"
       }
     ],
     "23": [

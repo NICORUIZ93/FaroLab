@@ -2088,6 +2088,298 @@ Responde bien con una consulta para los conductores. Regla práctica: recorre la
 
 **Si no ves eso:** el error no sale en el paso 1 → `open-in-view` no está en `false` en `application.yml`, y la sesión sigue abierta; revísalo (tema 2). Sigue el `500` después del arreglo → el `import` de `@Transactional` es de `jakarta.transaction` y no de `org.springframework.transaction.annotation`; cámbialo.
 
+### Tema 9: Spring Data MongoDB · Integración · 40 min
+
+#### Explicación
+
+**MongoDB** guarda **documentos** parecidos a JSON en colecciones, y cada documento puede tener campos distintos. Sirve cuando la forma de los datos varía (atributos de productos, eventos). Para datos muy relacionados y transacciones complejas sigue siendo mejor SQL.
+
+Spring Data funciona igual que con JPA: declaras un repositorio y el nombre del método se convierte en la consulta.
+
+#### Ejemplos
+
+```animacion
+sbx-mongo
+```
+
+**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-api`)
+
+```bash
+mkdir -p ~/spring-extra/mongo/src/main/java/demo && cd ~/spring-extra/mongo
+cp -r ~/reparto-api/gradle ~/reparto-api/gradlew .
+```
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "extra"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    implementation("org.springframework.boot:spring-boot-starter-data-mongodb")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { showStandardStreams = false; events("passed", "failed") }
+}
+```
+
+`src/main/java/demo/App.java`
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+    }
+}
+```
+
+`src/main/java/demo/Productos.java`
+
+```java
+package demo;
+
+import java.util.List;
+import java.util.Map;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+public interface Productos extends MongoRepository<Productos.Producto, String> {
+    // Cada documento puede traer atributos distintos
+    record Producto(@Id String id, String nombre, int precio, Map<String, String> atributos) {}
+
+    List<Producto> findByPrecioLessThanOrderByPrecio(int tope);
+}
+```
+
+`src/main/resources/application.properties`
+
+```properties
+spring.mongodb.uri=mongodb://localhost:27017/tienda
+```
+
+`src/test/java/demo/ProductosTest.java`
+
+```java
+package demo;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import demo.Productos.Producto;
+import java.util.Map;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class ProductosTest {
+    @Autowired Productos productos;
+
+    @Test
+    void guardaYConsulta() {
+        productos.deleteAll();
+        productos.save(new Producto(null, "Caja", 1200, Map.of("talla", "M")));
+        productos.save(new Producto(null, "Cinta", 800, Map.of("color", "gris")));
+        productos.save(new Producto(null, "Estante", 90000, Map.of()));
+
+        assertThat(productos.findByPrecioLessThanOrderByPrecio(5000))
+            .extracting(Producto::nombre).containsExactly("Cinta", "Caja");
+    }
+}
+```
+
+```bash
+docker run -d --rm --name ex-mongo -p 27017:27017 mongo:8
+sleep 5
+./gradlew test
+docker stop ex-mongo
+```
+
+```salida
+ProductosTest > guardaYConsulta() PASSED
+
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. La consulta devuelve Cinta y Caja, ordenadas por precio.
+2. **Rompe y comprueba · 3 min:** en la prueba cambia `(5000)` por `(100000)`: entra el estante y la prueba falla.
+
+**Si no ves eso:** en Spring Boot 4 la propiedad es `spring.mongodb.uri` (antes `spring.data.mongodb.uri`).
+
+### Tema 10: Búsqueda con Elasticsearch · Experto · 50 min
+
+#### Explicación
+
+Un `LIKE '%caja%'` no entiende el idioma y se vuelve lento con muchos textos. **Elasticsearch** es un motor de búsqueda: antes de guardar, un **analizador** parte el texto en palabras, quita las vacías y las reduce a su raíz, así «reforzadas» y «reforzado» coinciden.
+
+Normalmente no reemplaza a tu base de datos: es una copia preparada para buscar, que hay que mantener al día.
+
+#### Ejemplos
+
+```animacion
+sbx-elastic
+```
+
+**Preparación** (otro proyecto nuevo, separado del de MongoDB)
+
+```bash
+mkdir -p ~/spring-extra/elastic/src/main/java/demo && cd ~/spring-extra/elastic
+cp -r ~/reparto-api/gradle ~/reparto-api/gradlew .
+```
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "extra"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    implementation("org.springframework.boot:spring-boot-starter-data-elasticsearch")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { showStandardStreams = false; events("passed", "failed") }
+}
+```
+
+`src/main/java/demo/App.java`
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+    }
+}
+```
+
+`src/main/java/demo/Articulos.java`
+
+```java
+package demo;
+
+import java.util.List;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.elasticsearch.annotations.Document;
+import org.springframework.data.elasticsearch.annotations.Field;
+import org.springframework.data.elasticsearch.annotations.FieldType;
+import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
+
+public interface Articulos extends ElasticsearchRepository<Articulos.Articulo, String> {
+    @Document(indexName = "articulos")
+    record Articulo(@Id String id, @Field(type = FieldType.Text, analyzer = "spanish") String texto) {}
+
+    List<Articulo> findByTexto(String palabra);
+}
+```
+
+`src/main/resources/application.properties`
+
+```properties
+spring.elasticsearch.uris=http://localhost:9200
+```
+
+`src/test/java/demo/BusquedaTest.java`
+
+```java
+package demo;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import demo.Articulos.Articulo;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
+
+@SpringBootTest
+class BusquedaTest {
+    @Autowired Articulos articulos;
+    @Autowired ElasticsearchOperations operaciones;
+
+    @Test
+    void encuentraOtraFormaDeLaPalabra() {
+        var indice = operaciones.indexOps(Articulo.class);
+        indice.delete();
+        indice.createWithMapping();           // índice limpio en cada prueba
+        articulos.saveAll(List.of(
+            new Articulo("1", "Cajas de cartón reforzadas"),
+            new Articulo("2", "Cinta para sellar")));
+        indice.refresh();   // hace visible lo recién guardado
+
+        assertThat(articulos.findByTexto("reforzado")).extracting(Articulo::id).containsExactly("1");
+    }
+}
+```
+
+```bash
+docker run -d --rm --name ex-es -p 9200:9200 -e discovery.type=single-node \
+  -e xpack.security.enabled=false -e ES_JAVA_OPTS="-Xms512m -Xmx512m" \
+  -e cluster.routing.allocation.disk.threshold_enabled=false \
+  docker.elastic.co/elasticsearch/elasticsearch:9.3.0
+until curl -s localhost:9200 >/dev/null; do sleep 3; done
+./gradlew test
+docker stop ex-es
+```
+
+```salida
+BusquedaTest > encuentraOtraFormaDeLaPalabra() PASSED
+
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. Buscas «reforzado» y aparece el artículo que dice «reforzadas».
+2. **Rompe y comprueba · 3 min:** cambia `analyzer = "spanish"` por `"standard"`: ya no reduce a la raíz y no encuentra nada.
+
+**Si no ves eso:** la seguridad está apagada solo para practicar; en un servidor real nunca se expone así.
 
 ## Autoevaluación del capítulo
 
