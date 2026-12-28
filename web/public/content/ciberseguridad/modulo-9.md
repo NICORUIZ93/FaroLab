@@ -283,6 +283,68 @@ Tras tres fallos la cuenta queda `BLOQUEADO`, y el intento siguiente ni siquiera
 
 **Para ir más allá:** [OWASP Top 10](https://owasp.org/www-project-top-ten/) · [Inyección SQL (OWASP)](https://owasp.org/www-community/attacks/SQL_Injection) · [Inyección de comandos (OWASP)](https://owasp.org/www-community/attacks/Command_Injection) · [Hoja de referencia de autenticación (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 
+### Tema 4: Validación controlada de vulnerabilidades y verificación con Metasploit · Aplicación · 40 min
+
+#### Explicación
+
+En un entorno autorizado y en laboratorio propio, **Metasploit Framework** (`msfconsole`) organiza módulos auxiliares y de verificación (`check`) para confirmar si un servicio sigue expuesto antes y después de aplicar un parche.
+
+La regla profesional es priorizar `check` (verificación no destructiva que devuelve `CheckCode::Appears`, `Vulnerable` o `Safe`) sobre el lanzamiento ciego de cargas, evitando tumbar servicios o dejar artefactos innecesarios.
+
+#### Ejemplos
+
+```animacion
+ciber9-metasploit
+```
+
+Instalar `msfconsole` completo requiere una máquina virtual dedicada de laboratorio. Este guion en Python reproduce el patrón no destructivo `check()` contra un servicio TCP propio en `127.0.0.1` antes y después de actualizar su versión.
+
+`msf_check_sim.py`
+
+```python
+import socket, threading
+
+def levantar(banner):
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    s.listen(1)
+    puerto = s.getsockname()[1]
+    def atender():
+        conn, _ = s.accept()
+        conn.sendall(banner.encode())
+        conn.close()
+        s.close()
+    threading.Thread(target=atender, daemon=True).start()
+    return puerto
+
+def check_no_destructivo(puerto):
+    with socket.create_connection(("127.0.0.1", puerto), timeout=2) as c:
+        banner = c.recv(128).decode().strip()
+    version = tuple(int(x) for x in banner.split("/")[1].split("."))
+    if version < (2, 4, 60):
+        return f"{banner} -> CheckCode::Appears (vulnerable, requiere parche)"
+    return f"{banner} -> CheckCode::Safe (parcheado)"
+
+print("Antes:", check_no_destructivo(levantar("LabHTTP/2.4.49\n")))
+print("Despues:", check_no_destructivo(levantar("LabHTTP/2.4.62\n")))
+```
+
+```bash
+python3 msf_check_sim.py
+```
+
+```salida
+Antes: LabHTTP/2.4.49 -> CheckCode::Appears (vulnerable, requiere parche)
+Despues: LabHTTP/2.4.62 -> CheckCode::Safe (parcheado)
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `python3 msf_check_sim.py` y verifica el cambio de `CheckCode::Appears` a `CheckCode::Safe`.
+2. **Rompe y comprueba · 2 min:** cambia `LabHTTP/2.4.62` por `LabHTTP/2.4.59` en la última línea y repite. Debe volver a marcar `CheckCode::Appears`.
+
+**Si no ves eso:** comprueba que el banner conserva el formato `Nombre/X.Y.Z` y que el proceso tiene permiso para abrir puertos locales en `127.0.0.1`.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -528,6 +528,59 @@ El trabajo del módulo encaja en las seis funciones del marco **NIST CSF 2.0**, 
 
 **Para ir más allá:** [Lynis](https://cisofy.com/lynis/) · [Manual de sshd_config](https://man.openbsd.org/sshd_config) · [nftables](https://wiki.nftables.org/) · [NIST CSF 2.0](https://www.nist.gov/cyberframework) · [NIST SP 800-207, Zero Trust](https://csrc.nist.gov/pubs/sp/800/207/final) · [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)
 
+### Tema 5: Modelado de amenazas con STRIDE y árboles de ataque · Experto · 40 min
+
+#### Explicación
+
+Corregir un fallo de diseño cuando el sistema ya está en producción cuesta mucho más que detectarlo en la pizarra. El **modelado de amenazas** revisa cada frontera de confianza con cuatro preguntas: qué construimos, qué puede salir mal, qué hacemos al respecto y si hicimos bien el análisis.
+
+**STRIDE** ordena las amenazas en seis categorías: **S**uplantación, **T**ampering (manipulación), **R**epudio, **I**nformation disclosure (divulgación), **D**enegación de servicio y **E**levación de privilegios. Cada categoría debe tener un control asignado y comprobable.
+
+#### Ejemplos
+
+```animacion
+ciber14-stride
+```
+
+`modelo_stride.py`
+
+```python
+REQUISITOS = {
+    "S (Suplantacion)": "mTLS",
+    "T (Manipulacion)": "firma_integridad",
+    "R (Repudio)": "registro_inmutable",
+    "I (Divulgacion)": "cifrado_tls",
+    "D (Denegacion)": "rate_limit",
+    "E (Elevacion)": "minimo_privilegio",
+}
+
+def evaluar(controles):
+    faltan = [f"{cat}: falta {ctrl}" for cat, ctrl in REQUISITOS.items() if ctrl not in controles]
+    cubiertas = len(REQUISITOS) - len(faltan)
+    return cubiertas, faltan
+
+c1, f1 = evaluar({"cifrado_tls", "firma_integridad", "minimo_privilegio"})
+print(f"Inicial: {c1}/6 -> faltan: {len(f1)} ({'; '.join(f1)})")
+c2, f2 = evaluar(set(REQUISITOS.values()))
+print(f"Endurecido: {c2}/6 -> faltan: {len(f2)}")
+```
+
+```bash
+python3 modelo_stride.py
+```
+
+```salida
+Inicial: 3/6 -> faltan: 3 (S (Suplantacion): falta mTLS; R (Repudio): falta registro_inmutable; D (Denegacion): falta rate_limit)
+Endurecido: 6/6 -> faltan: 0
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `python3 modelo_stride.py` y observa cómo pasa de `3/6` a `6/6` al cubrir las tres categorías faltantes.
+2. **Rompe y comprueba · 2 min:** quita `"rate_limit"` del conjunto endurecido y vuelve a ejecutar. Debe bajar a `5/6` señalando `D (Denegacion): falta rate_limit`.
+
+**Si no ves eso:** comprueba que los nombres en el conjunto coincidan exactamente con los valores de `REQUISITOS`.
+
 ## Autoevaluación del capítulo
 
 ```practica

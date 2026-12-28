@@ -1639,4 +1639,13 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'lxv10-logrotate': 'Rotar, comprimir y vaciar el archivo sin reiniciar la app',
   'lxv10-ansible': 'Idempotencia: la segunda pasada no cambia nada',
   'lxv11-cloud-init': 'Validar el esquema de user-data antes de lanzar la máquina',
+  'ciber6-burp': 'Intercepción HTTP: lo que el navegador oculta, el proxy lo ve',
+  'ciber6-phishing': 'Phishing defensivo: leer cabeceras antes de abrir un enlace',
+  'ciber9-metasploit': 'Verificación no destructiva (check) antes y después del parche',
+  'ciber11-certificaciones': 'Elegir certificaciones por rol y práctica real',
+  'ciber12-ad': 'Active Directory: detectar cuentas SPN con RC4 y delegación abierta',
+  'ciber14-stride': 'STRIDE: detectar huecos de seguridad antes de programar',
+  'ciber15-csrf-ssrf': 'Bloquear CSRF con token y SSRF rechazando redes internas',
+  'ciber19-ransomware': 'Entropía alta, archivo canario y restauración verificada con SHA-256',
+  'ciber19-reversing': 'Análisis estático de un binario sin ejecutarlo',
 };

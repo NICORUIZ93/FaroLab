@@ -290,6 +290,60 @@ Si el retest no reproduce el fallo, el hallazgo queda cerrado; si lo reproduce, 
 
 **Para ir más allá:** [Guía de reporte de la OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/) · [Estándar de ejecución de pentest (PTES): informe](http://www.pentest-standard.org/index.php/Reporting) · [NIST SP 800-115: pruebas de seguridad](https://csrc.nist.gov/publications/detail/sp/800-115/final) · [Plantillas de informe de pentest](https://github.com/juliocesarfort/public-pentesting-reports)
 
+### Tema 4: Mapa de certificaciones en ciberseguridad y ruta profesional · Integración · 30 min
+
+#### Explicación
+
+Las certificaciones no sustituyen a la práctica, pero ayudan a ordenar el estudio y a demostrar conocimientos ante reclutadores. Elegir mal cuesta dinero y meses estudiando contenido que no encaja con tu rol.
+
+Divide el camino por especialidad: **SOC / Blue Team** (CompTIA Security+, BTL1, CySA+, GCIH), **Pentest** (eJPT, PNPT/CPTS, OSCP) y **AppSec** (BSCP, OSWE). Prioriza exámenes prácticos con laboratorio e informe escrito sobre la memorización de bancos de preguntas.
+
+#### Ejemplos
+
+```animacion
+ciber11-certificaciones
+```
+
+`ruta_certificaciones.py`
+
+```python
+RUTAS = {
+    "soc": [("Inicial", "CompTIA Security+ (opcion multiple)"), ("Intermedio", "BTL1 / CySA+ (practico y analisis)"), ("Avanzado", "GCIH / CCD (respuesta a incidentes)")],
+    "pentest": [("Inicial", "eJPT (practico en laboratorio)"), ("Intermedio", "PNPT / CPTS (informe y AD)"), ("Avanzado", "OSCP (24h practico + informe)")],
+    "appsec": [("Inicial", "CompTIA Security+"), ("Intermedio", "Burp Suite BSCP (practico web)"), ("Avanzado", "OSWE (auditoria de codigo)")],
+}
+
+def recomendar(rol):
+    if rol not in RUTAS:
+        raise ValueError(f"Rol desconocido: {rol}. Validos: {', '.join(RUTAS)}")
+    return [f"{nivel}: {cert}" for nivel, cert in RUTAS[rol]]
+
+for linea in recomendar("soc"):
+    print(linea)
+try:
+    recomendar("espacial")
+except ValueError as e:
+    print("ERROR:", e)
+```
+
+```bash
+python3 ruta_certificaciones.py
+```
+
+```salida
+Inicial: CompTIA Security+ (opcion multiple)
+Intermedio: BTL1 / CySA+ (practico y analisis)
+Avanzado: GCIH / CCD (respuesta a incidentes)
+ERROR: Rol desconocido: espacial. Validos: soc, pentest, appsec
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `python3 ruta_certificaciones.py` y prueba cambiar `"soc"` por `"pentest"` o `"appsec"`.
+2. **Rompe y comprueba · 2 min:** pasa un rol fuera de la tabla (como `"espacial"`). El programa debe lanzar `ValueError` listando los roles válidos.
+
+**Si no ves eso:** revisa que el nombre del rol esté en minúsculas y coincida con las claves de `RUTAS`.
+
 ## Autoevaluación del capítulo
 
 ```practica

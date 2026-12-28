@@ -435,6 +435,163 @@ Al cambiar `/backup` a 403 en el servidor, el mismo inventario deja de marcar ru
 
 **Para ir más allá:** [OWASP: cabeceras seguras](https://owasp.org/www-project-secure-headers/) · [SPF, DKIM y DMARC explicados](https://www.cloudflare.com/learning/dns/dns-records/dns-dmarc-record/) · [crt.sh, transparencia de certificados](https://crt.sh/) · [Guía de reconocimiento de la OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/)
 
+### Tema 4: Proxy de intercepción HTTP y auditoría con Burp Suite en laboratorio propio · Aplicación · 40 min
+
+#### Explicación
+
+Un **proxy de intercepción** como Burp Suite (Proxy y Repeater) se coloca entre tu navegador y una aplicación de tu propio laboratorio (`127.0.0.1`) para ver y reenviar peticiones HTTP sin pasar por las validaciones del formulario.
+
+En auditoría defensiva sirve para demostrar que nunca debe confiarse en campos que llegan del cliente (como precios, roles o descuentos) y verificar que el servidor rechaza cualquier parámetro manipulado.
+
+#### Ejemplos
+
+```animacion
+ciber6-burp
+```
+
+Burp Suite Community requiere entorno gráfico para interceptar el navegador; este laboratorio reproduce el mismo ciclo de Burp Repeater contra una tienda local en `127.0.0.1` en dos versiones: `/v1/comprar` confía en `descuento` y `/v2/comprar` lo rechaza.
+
+`burp_proxy_lab.py`
+
+```python
+import http.server, json, threading, urllib.request, urllib.error
+
+class TiendaHandler(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_POST(self):
+        n = int(self.headers.get("Content-Length", 0))
+        datos = json.loads(self.rfile.read(n))
+        precio = 100
+        if self.path == "/v1/comprar":
+            total = max(0, precio - int(datos.get("descuento", 0)))
+            self._resp(200, {"total": total})
+        elif self.path == "/v2/comprar":
+            if "descuento" in datos:
+                self._resp(400, {"error": "descuento no aceptado desde cliente"})
+            else:
+                self._resp(200, {"total": precio})
+    def _resp(self, code, body):
+        raw = json.dumps(body).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(raw)
+
+srv = http.server.HTTPServer(("127.0.0.1", 0), TiendaHandler)
+port = srv.server_address[1]
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+
+def repeater(ruta, payload):
+    req = urllib.request.Request(
+        f"http://127.0.0.1:{port}{ruta}",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req) as r:
+            return r.status, r.read().decode()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()
+
+print("v1 manipulado:", *repeater("/v1/comprar", {"producto": "curso", "descuento": 90}))
+print("v2 manipulado:", *repeater("/v2/comprar", {"producto": "curso", "descuento": 90}))
+print("v2 legitimo:", *repeater("/v2/comprar", {"producto": "curso"}))
+srv.shutdown()
+```
+
+```bash
+python3 burp_proxy_lab.py
+```
+
+```salida
+v1 manipulado: 200 {"total": 10}
+v2 manipulado: 400 {"error": "descuento no aceptado desde cliente"}
+v2 legitimo: 200 {"total": 100}
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `python3 burp_proxy_lab.py` y verifica que `v1` acepta el descuento manipulado (`10`) mientras `v2` devuelve `400`.
+2. **Rompe y comprueba · 2 min:** cambia `{"producto": "curso"}` en la última línea a `{"producto": "curso", "descuento": 5}` y vuelve a ejecutar. Incluso un descuento pequeño debe responder `400`.
+
+**Si no ves eso:** asegúrate de usar `127.0.0.1` y puerto `0` (el sistema asigna uno libre automáticamente).
+
+### Tema 5: Phishing defensivo: análisis de cabeceras, SPF/DKIM/DMARC y detección · Aplicación · 35 min
+
+#### Explicación
+
+El **phishing** busca engañar a personas con correos que imitan a un remitente legítimo. Como defensor, nunca haces clic en el enlace ni abres adjuntos: primero inspeccionas las cabeceras crudas del correo.
+
+Tres comprobaciones rápidas revelan la mayoría de los intentos: comparar el dominio visible (`From`) contra el sobre real (`Return-Path`), leer el resultado de `SPF`, `DKIM` y `DMARC` en `Authentication-Results`, y verificar si el dominio real de los enlaces coincide con el remitente.
+
+#### Ejemplos
+
+```animacion
+ciber6-phishing
+```
+
+`analizar_correo.py`
+
+```python
+from email.parser import Parser
+import re
+
+CORREO_SOSPECHOSO = """From: Soporte Banco <soporte@banco-ejemplo.com>
+Return-Path: <envios@promociones-externas.invalid>
+Authentication-Results: mx.local; spf=fail; dkim=none; dmarc=fail
+Subject: URGENTE: verifica tu cuenta hoy
+
+Haz clic en http://banco-ejemplo.com.acceso-rapido.invalid/login
+"""
+
+CORREO_LIMPIO = """From: Avisos <avisos@banco-ejemplo.com>
+Return-Path: <avisos@banco-ejemplo.com>
+Authentication-Results: mx.local; spf=pass; dkim=pass; dmarc=pass
+Subject: Estado de cuenta mensual
+
+Consulta tu portal en https://banco-ejemplo.com/resumen
+"""
+
+def dominio(cabecera):
+    m = re.search(r"@([a-z0-9.-]+)", cabecera.lower())
+    return m.group(1) if m else ""
+
+def auditar(crudo):
+    msg = Parser().parsestr(crudo)
+    senales = []
+    d_from, d_ret = dominio(msg["From"]), dominio(msg["Return-Path"])
+    if d_from != d_ret:
+        senales.append(f"From ({d_from}) != Return-Path ({d_ret})")
+    auth = msg["Authentication-Results"].lower()
+    if "spf=fail" in auth or "dmarc=fail" in auth:
+        senales.append("SPF/DMARC fallido")
+    cuerpo = msg.get_payload()
+    for url in re.findall(r"https?://([^/\s]+)", cuerpo):
+        if not url.endswith(d_from):
+            senales.append(f"enlace externo: {url}")
+    estado = "PHISHING" if senales else "LIMPIO"
+    return f"VEREDICTO: {estado} ({len(senales)} senales)" + ("" if not senales else " -> " + "; ".join(senales))
+
+print("Caso 1:", auditar(CORREO_SOSPECHOSO))
+print("Caso 2:", auditar(CORREO_LIMPIO))
+```
+
+```bash
+python3 analizar_correo.py
+```
+
+```salida
+Caso 1: VEREDICTO: PHISHING (3 senales) -> From (banco-ejemplo.com) != Return-Path (promociones-externas.invalid); SPF/DMARC fallido; enlace externo: banco-ejemplo.com.acceso-rapido.invalid
+Caso 2: VEREDICTO: LIMPIO (0 senales)
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `python3 analizar_correo.py` y confirma las 3 señales en el Caso 1 y `LIMPIO (0 senales)` en el Caso 2.
+2. **Rompe y comprueba · 2 min:** cambia `dmarc=pass` por `dmarc=fail` en `CORREO_LIMPIO` y vuelve a ejecutar. El Caso 2 debe pasar a `VEREDICTO: PHISHING (1 senales)`.
+
+**Si no ves eso:** revisa que la línea en blanco entre las cabeceras y el cuerpo del correo se conserve intacta, pues así separa RFC 5322 ambos bloques.
+
 ## Autoevaluación del capítulo
 
 ```practica

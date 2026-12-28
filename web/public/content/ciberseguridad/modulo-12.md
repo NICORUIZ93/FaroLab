@@ -551,6 +551,62 @@ Un cambio de hora altera el orden aparente de los eventos. Puede ser una simple 
 
 **Para ir más allá:** [rsyslog](https://www.rsyslog.com/doc/) · [Eventos de seguridad de Windows](https://learn.microsoft.com/windows/security/threat-protection/auditing/security-auditing-overview) · [NIST SP 800-92, gestión de registros](https://csrc.nist.gov/pubs/sp/800/92/final) · [Hoja de referencia de registros (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 
+### Tema 5: Seguridad defensiva en Active Directory: Kerberos, delegación y endurecimiento · Integración · 45 min
+
+#### Explicación
+
+En redes corporativas Windows, **Active Directory (AD)** centraliza identidades y emite boletos **Kerberos** (TGT y TGS). Dos malas configuraciones concentran gran parte de los incidentes: cuentas de servicio con SPN cifradas con **RC4 (`0x17`)** —expuestas a *Kerberoasting*— y equipos con **delegación sin restricción** (`TRUSTED_FOR_DELEGATION`).
+
+La defensa consiste en vigilar el evento **4769** buscando cifrado `0x17`, migrar cuentas de servicio a contraseñas largas o **gMSA** con cifrado **AES (`0x12`)**, y retirar toda delegación sin restricción.
+
+#### Ejemplos
+
+```animacion
+ciber12-ad
+```
+
+Un controlador de dominio real requiere Windows Server en máquina virtual. Este auditor en Python inspecciona una exportación de cuentas de servicio con los mismos atributos que entrega PowerShell (`Get-ADUser`) y verifica el endurecimiento.
+
+`auditar_ad.py`
+
+```python
+cuentas_inseguras = [
+    {"usuario": "svc_backup", "spn": "MSSQLSvc/db01.aurora.local", "cifrado": "0x17", "delegacion_sin_restriccion": True},
+    {"usuario": "ana.lopez", "spn": None, "cifrado": "0x12", "delegacion_sin_restriccion": False},
+]
+cuentas_endurecidas = [
+    {"usuario": "svc_backup", "spn": "MSSQLSvc/db01.aurora.local", "cifrado": "0x12", "delegacion_sin_restriccion": False},
+]
+
+def auditar(cuentas):
+    hallazgos = []
+    for c in cuentas:
+        if c["spn"] and c["cifrado"] == "0x17":
+            hallazgos.append(f"{c['usuario']}: SPN con RC4 (0x17) expuesto a Kerberoasting")
+        if c["delegacion_sin_restriccion"]:
+            hallazgos.append(f"{c['usuario']}: TRUSTED_FOR_DELEGATION activa")
+    return hallazgos
+
+print("Antes:", auditar(cuentas_inseguras))
+print("Despues:", auditar(cuentas_endurecidas), "-> hallazgos:", len(auditar(cuentas_endurecidas)))
+```
+
+```bash
+python3 auditar_ad.py
+```
+
+```salida
+Antes: ['svc_backup: SPN con RC4 (0x17) expuesto a Kerberoasting', 'svc_backup: TRUSTED_FOR_DELEGATION activa']
+Despues: [] -> hallazgos: 0
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `python3 auditar_ad.py` y verifica los dos hallazgos iniciales frente a `hallazgos: 0` tras endurecer.
+2. **Rompe y comprueba · 2 min:** cambia `"cifrado": "0x12"` por `"0x17"` en `cuentas_endurecidas` y ejecuta de nuevo. El auditor debe volver a reportar 1 hallazgo de Kerberoasting.
+
+**Si no ves eso:** revisa que `"spn"` no sea `None` en la cuenta modificada, porque Kerberoasting solo afecta a cuentas con SPN registrado.
+
 ## Autoevaluación del capítulo
 
 ```practica

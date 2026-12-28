@@ -455,6 +455,69 @@ PASA  A10 ante un fallo, no aprueba
 
 **Para ir más allá:** [OWASP Top 10:2025](https://owasp.org/Top10/2025/) · [Control de acceso (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [Prevenir XSS (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) · [Instalación con huellas (pip)](https://pip.pypa.io/en/stable/topics/secure-installs/)
 
+### Tema 5: CSRF y SSRF: suplantación de peticiones y cómo bloquearlas · Experto · 45 min
+
+#### Explicación
+
+En **CSRF** (*Cross-Site Request Forgery*), una página maliciosa hace que el navegador de la víctima envíe una petición a tu sitio adjuntando su cookie de sesión automáticamente. Se bloquea combinando cookies `SameSite=Lax` o `Strict` con un **token anti-CSRF** impredecible verificado con comparación en tiempo constante (`secrets.compare_digest`).
+
+En **SSRF** (*Server-Side Request Forgery*), el servidor descarga una URL suministrada por el usuario y puede ser engañado para consultar servicios internos (`127.0.0.1`, `::1` o metadatos de nube en `169.254.169.254`). La defensa exige lista blanca de esquemas (`http`/`https`) y bloquear direcciones locales, privadas o reservadas.
+
+#### Ejemplos
+
+```animacion
+ciber15-csrf-ssrf
+```
+
+`defensa_csrf_ssrf.py`
+
+```python
+import ipaddress, secrets, urllib.parse
+
+def validar_csrf(token_sesion, token_peticion):
+    if not token_peticion or not secrets.compare_digest(token_sesion, token_peticion):
+        return "403 CSRF bloqueado"
+    return "200 accion autorizada"
+
+def validar_url_ssrf(url):
+    p = urllib.parse.urlparse(url)
+    if p.scheme not in ("http", "https") or not p.hostname:
+        return "BLOQUEADO (esquema invalido)"
+    try:
+        ip = ipaddress.ip_address(p.hostname)
+        if ip.is_loopback or ip.is_private or ip.is_link_local or ip.is_reserved:
+            return f"BLOQUEADO ({p.hostname} red interna)"
+    except ValueError:
+        pass
+    return f"PERMITIDO ({p.hostname})"
+
+tok = secrets.token_hex(16)
+print("CSRF sin token:", validar_csrf(tok, ""))
+print("CSRF valido:", validar_csrf(tok, tok))
+print("SSRF metadata:", validar_url_ssrf("http://169.254.169.254/latest/meta-data/"))
+print("SSRF ipv6:", validar_url_ssrf("http://[::1]/admin"))
+print("SSRF externo:", validar_url_ssrf("https://api.ejemplo.com/estado"))
+```
+
+```bash
+python3 defensa_csrf_ssrf.py
+```
+
+```salida
+CSRF sin token: 403 CSRF bloqueado
+CSRF valido: 200 accion autorizada
+SSRF metadata: BLOQUEADO (169.254.169.254 red interna)
+SSRF ipv6: BLOQUEADO (::1 red interna)
+SSRF externo: PERMITIDO (api.ejemplo.com)
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `python3 defensa_csrf_ssrf.py` y verifica que tanto el envío sin token CSRF como las URLs internas (IPv4 e IPv6) quedan bloqueadas.
+2. **Rompe y comprueba · 2 min:** agrega `print(validar_url_ssrf("file:///etc/passwd"))` al final y ejecuta. Debe responder `BLOQUEADO (esquema invalido)`.
+
+**Si no ves eso:** en producción, además de validar la IP literal, resuelve el DNS antes de abrir el socket y vuelve a validar la IP resuelta para evitar *DNS rebinding*.
+
 ## Autoevaluación del capítulo
 
 ```practica

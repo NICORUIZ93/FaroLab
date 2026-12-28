@@ -624,6 +624,123 @@ Un buen informe dice también lo que **no** se sabe. Escribir una suposición co
 
 **Para ir más allá:** [NIST SP 800-61, respuesta a incidentes](https://csrc.nist.gov/pubs/sp/800/61/r3/final) · [The Sleuth Kit](https://www.sleuthkit.org/) · [YARA](https://yara.readthedocs.io/) · [Volatility 3](https://github.com/volatilityfoundation/volatility3) · [RFC 3227, recolección de evidencia](https://www.rfc-editor.org/rfc/rfc3227)
 
+### Tema 5: Defensa, detección temprana y recuperación ante ransomware · Experto · 40 min
+
+#### Explicación
+
+El **ransomware** cifra archivos del disco para impedir la operación y exigir un rescate. La defensa se apoya en tres pilares: reducir el radio de impacto (segmentación y mínimo privilegio), **detección temprana** mediante archivos canario y medición de entropía de Shannon, y **respaldos inmutables 3-2-1** probados periódicamente.
+
+Un archivo de texto plano tiene entropía cercana a 4 bits por byte; los datos cifrados o comprimidos se acercan al máximo de 8. Detectar ese salto junto con la alteración de un archivo canario permite aislar el equipo antes de perder más carpetas.
+
+#### Ejemplos
+
+```animacion
+ciber19-ransomware
+```
+
+Este laboratorio defensivo trabaja solo sobre una carpeta temporal propia (`lab_ransom`), simula el salto de entropía escribiendo bytes aleatorios en un archivo de prueba y restaura desde un respaldo separado verificando SHA-256.
+
+`detector_ransomware.py`
+
+```python
+import hashlib, math, os, pathlib, shutil
+
+def entropia(datos):
+    if not datos: return 0.0
+    freq = [datos.count(b) / len(datos) for b in set(datos)]
+    return -sum(p * math.log2(p) for p in freq)
+
+def sha256(ruta):
+    return hashlib.sha256(pathlib.Path(ruta).read_bytes()).hexdigest()[:12]
+
+base = pathlib.Path("lab_ransom")
+backup = pathlib.Path("backup_inmutable")
+shutil.rmtree(base, ignore_errors=True); shutil.rmtree(backup, ignore_errors=True)
+base.mkdir(); backup.mkdir()
+
+(base / "reporte.txt").write_text("Ventas diarias: 120 unidades en bodega norte.\n" * 20)
+(base / "_canario.txt").write_text("CANARIO-NO-MODIFICAR")
+shutil.copy2(base / "reporte.txt", backup / "reporte.txt")
+huella_ok = sha256(backup / "reporte.txt")
+
+def inspeccionar():
+    e = entropia((base / "reporte.txt").read_bytes())
+    canario_ok = (base / "_canario.txt").read_text() == "CANARIO-NO-MODIFICAR"
+    if e > 7.2 or not canario_ok:
+        return f"ALERTA (entropia={e:.2f}, canario_intacto={canario_ok})"
+    return f"NORMAL (entropia={e:.2f}, canario_intacto={canario_ok})"
+
+print("Antes:", inspeccionar())
+(base / "reporte.txt").write_bytes(os.urandom(1024))
+(base / "_canario.txt").write_text("ALTERADO")
+print("Incidente:", inspeccionar())
+shutil.copy2(backup / "reporte.txt", base / "reporte.txt")
+print("Restaurado SHA256 coincide:", sha256(base / "reporte.txt") == huella_ok)
+```
+
+```bash
+python3 detector_ransomware.py
+```
+
+```salida
+Antes: NORMAL (entropia=4.00, canario_intacto=True)
+Incidente: ALERTA (entropia=7.80, canario_intacto=False)
+Restaurado SHA256 coincide: True
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `python3 detector_ransomware.py` y verifica que detecta el salto de entropía (`7.80`), dispara `ALERTA` y restaura el archivo con la misma huella SHA-256.
+2. **Rompe y comprueba · 2 min:** sustituye `os.urandom(1024)` por texto normal (`b"Actualizacion rutinaria\n" * 40`) y deja intacto `_canario.txt`. El detector debe permanecer en `NORMAL` sin falsas alarmas.
+
+**Si no ves eso:** recuerda que un archivo `.zip` o `.jpg` legítimo también tiene entropía alta; por eso los detectores reales combinan entropía con archivos canario y tasa de renombres por segundo.
+
+### Tema 6: Ingeniería inversa defensiva de binarios (strings, objdump y análisis estático) · Experto · 45 min
+
+#### Explicación
+
+Cuando aparece un ejecutable desconocido durante un incidente, nunca lo ejecutes directamente en tu equipo. El **análisis estático** extrae pistas sin correr ni una instrucción: `file` identifica la arquitectura, `sha256sum` calcula su huella, `strings` lista cadenas legibles (URLs, rutas, mensajes) y `nm` o `objdump -d` muestran símbolos e instrucciones.
+
+Los binarios reales suelen pasar por `strip` para borrar la tabla de símbolos y dificultar la lectura; herramientas interactivas como Ghidra completan el análisis cuando los símbolos ya no están.
+
+#### Ejemplos
+
+```animacion
+ciber19-reversing
+```
+
+Compila una muestra inofensiva propia con un indicador de laboratorio (`.invalid`) e inspecciónala sin ejecutarla.
+
+`muestra_lab.c`
+
+```c
+#include <stdio.h>
+const char *INDICADOR = "http://c2.laboratorio.invalid/ping";
+int verificar_licencia(int clave) { return clave == 4242; }
+int main(void) {
+    printf("muestra lista: %d\n", verificar_licencia(4242));
+    return 0;
+}
+```
+
+```bash
+cc -O0 muestra_lab.c -o muestra_lab
+strings muestra_lab | grep "laboratorio.invalid"
+nm muestra_lab | grep verificar_licencia | awk '{print $3}'
+```
+
+```salida
+http://c2.laboratorio.invalid/ping
+_verificar_licencia
+```
+
+#### Comprueba que funciona
+
+1. Compila e inspecciona `muestra_lab` con `strings` y `nm` sin ejecutar el binario; debes ver el indicador de red y la función `verificar_licencia`.
+2. **Rompe y comprueba · 2 min:** ejecuta `cp muestra_lab muestra_strip && strip muestra_strip`, luego repite `nm muestra_strip | grep verificar_licencia` y `strings muestra_strip | grep laboratorio.invalid`. El símbolo desaparece de `nm`, pero la cadena sigue visible en `strings`.
+
+**Si no ves eso:** en Linux el símbolo aparece como `verificar_licencia` (sin guion bajo inicial, a diferencia de macOS); si `cc` no existe, instala `build-essential` o Xcode Command Line Tools.
+
 ## Autoevaluación del capítulo
 
 ```practica

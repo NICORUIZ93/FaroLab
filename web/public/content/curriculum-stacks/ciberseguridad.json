@@ -252,7 +252,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Reconocimiento activo y huella tecnológica HTTP",
@@ -283,6 +283,28 @@
       "module": "6",
       "order": 3,
       "fragment": "tema-3-mapa-de-superficie-de-ataque"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Proxy de intercepción HTTP y auditoría con Burp Suite en laboratorio propio",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-proxy-de-intercepcion-http-y-auditoria-con-burp-suite-en-laboratorio-propio"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Phishing defensivo: análisis de cabeceras, SPF/DKIM/DMARC y detección",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 5,
+      "fragment": "tema-5-phishing-defensivo-analisis-de-cabeceras-spf-dkim-dmarc-y-deteccion"
      },
      "sources": [],
      "courseSources": []
@@ -375,7 +397,7 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Inyección de comandos y su corrección",
@@ -406,6 +428,17 @@
       "module": "9",
       "order": 3,
       "fragment": "tema-3-credenciales-debiles-y-como-frenarlas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Validación controlada de vulnerabilidades y verificación con Metasploit",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 4,
+      "fragment": "tema-4-validacion-controlada-de-vulnerabilidades-y-verificacion-con-metasploit"
      },
      "sources": [],
      "courseSources": []
@@ -457,7 +490,7 @@
    "id": "11",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "La anatomía de un hallazgo completo",
@@ -491,6 +524,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Mapa de certificaciones en ciberseguridad y ruta profesional",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 4,
+      "fragment": "tema-4-mapa-de-certificaciones-en-ciberseguridad-y-ruta-profesional"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -498,7 +542,7 @@
    "id": "12",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Dónde viven los registros y cómo se leen",
@@ -540,6 +584,17 @@
       "module": "12",
       "order": 4,
       "fragment": "tema-4-windows-leer-un-registro-de-seguridad-real"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Seguridad defensiva en Active Directory: Kerberos, delegación y endurecimiento",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 5,
+      "fragment": "tema-5-seguridad-defensiva-en-active-directory-kerberos-delegacion-y-endurecimiento"
      },
      "sources": [],
      "courseSources": []
@@ -602,7 +657,7 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Línea base: medir antes de tocar con Lynis",
@@ -647,6 +702,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Modelado de amenazas con STRIDE y árboles de ataque",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 5,
+      "fragment": "tema-5-modelado-de-amenazas-con-stride-y-arboles-de-ataque"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -654,7 +720,7 @@
    "id": "15",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "La lista vigente y cómo auditar con ella",
@@ -696,6 +762,17 @@
       "module": "15",
       "order": 4,
       "fragment": "tema-4-a03-y-a10-las-categorias-nuevas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "CSRF y SSRF: suplantación de peticiones y cómo bloquearlas",
+     "status": "actual",
+     "current": {
+      "module": "15",
+      "order": 5,
+      "fragment": "tema-5-csrf-y-ssrf-suplantacion-de-peticiones-y-como-bloquearlas"
      },
      "sources": [],
      "courseSources": []
@@ -862,7 +939,7 @@
    "id": "19",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 6,
    "topics": [
     {
      "title": "Los primeros minutos: evidencia volátil",
@@ -904,6 +981,28 @@
       "module": "19",
       "order": 4,
       "fragment": "tema-4-capstone-contener-limpiar-recuperar-e-informar"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Defensa, detección temprana y recuperación ante ransomware",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 5,
+      "fragment": "tema-5-defensa-deteccion-temprana-y-recuperacion-ante-ransomware"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ingeniería inversa defensiva de binarios (strings, objdump y análisis estático)",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 6,
+      "fragment": "tema-6-ingenieria-inversa-defensiva-de-binarios-strings-objdump-y-analisis-estatico"
      },
      "sources": [],
      "courseSources": []

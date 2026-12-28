@@ -1656,6 +1656,14 @@
       {
         "title": "Mapa de superficie de ataque",
         "fragment": "tema-3-mapa-de-superficie-de-ataque"
+      },
+      {
+        "title": "Proxy de intercepción HTTP y auditoría con Burp Suite en laboratorio propio",
+        "fragment": "tema-4-proxy-de-intercepcion-http-y-auditoria-con-burp-suite-en-laboratorio-propio"
+      },
+      {
+        "title": "Phishing defensivo: análisis de cabeceras, SPF/DKIM/DMARC y detección",
+        "fragment": "tema-5-phishing-defensivo-analisis-de-cabeceras-spf-dkim-dmarc-y-deteccion"
       }
     ],
     "7": [
@@ -1698,6 +1706,10 @@
       {
         "title": "Credenciales débiles y cómo frenarlas",
         "fragment": "tema-3-credenciales-debiles-y-como-frenarlas"
+      },
+      {
+        "title": "Validación controlada de vulnerabilidades y verificación con Metasploit",
+        "fragment": "tema-4-validacion-controlada-de-vulnerabilidades-y-verificacion-con-metasploit"
       }
     ],
     "10": [
@@ -1726,6 +1738,10 @@
       {
         "title": "El retest y la tasa de cierre",
         "fragment": "tema-3-el-retest-y-la-tasa-de-cierre"
+      },
+      {
+        "title": "Mapa de certificaciones en ciberseguridad y ruta profesional",
+        "fragment": "tema-4-mapa-de-certificaciones-en-ciberseguridad-y-ruta-profesional"
       }
     ],
     "12": [
@@ -1744,6 +1760,10 @@
       {
         "title": "Windows: leer un registro de seguridad real",
         "fragment": "tema-4-windows-leer-un-registro-de-seguridad-real"
+      },
+      {
+        "title": "Seguridad defensiva en Active Directory: Kerberos, delegación y endurecimiento",
+        "fragment": "tema-5-seguridad-defensiva-en-active-directory-kerberos-delegacion-y-endurecimiento"
       }
     ],
     "13": [
@@ -1780,6 +1800,10 @@
       {
         "title": "Zero Trust con mTLS y la medición final",
         "fragment": "tema-4-zero-trust-con-mtls-y-la-medicion-final"
+      },
+      {
+        "title": "Modelado de amenazas con STRIDE y árboles de ataque",
+        "fragment": "tema-5-modelado-de-amenazas-con-stride-y-arboles-de-ataque"
       }
     ],
     "15": [
@@ -1798,6 +1822,10 @@
       {
         "title": "A03 y A10, las categorías nuevas",
         "fragment": "tema-4-a03-y-a10-las-categorias-nuevas"
+      },
+      {
+        "title": "CSRF y SSRF: suplantación de peticiones y cómo bloquearlas",
+        "fragment": "tema-5-csrf-y-ssrf-suplantacion-de-peticiones-y-como-bloquearlas"
       }
     ],
     "16": [
@@ -1870,6 +1898,14 @@
       {
         "title": "Capstone: contener, limpiar, recuperar e informar",
         "fragment": "tema-4-capstone-contener-limpiar-recuperar-e-informar"
+      },
+      {
+        "title": "Defensa, detección temprana y recuperación ante ransomware",
+        "fragment": "tema-5-defensa-deteccion-temprana-y-recuperacion-ante-ransomware"
+      },
+      {
+        "title": "Ingeniería inversa defensiva de binarios (strings, objdump y análisis estático)",
+        "fragment": "tema-6-ingenieria-inversa-defensiva-de-binarios-strings-objdump-y-analisis-estatico"
       }
     ]
   },
