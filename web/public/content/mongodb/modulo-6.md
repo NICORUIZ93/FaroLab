@@ -249,10 +249,10 @@ paso: Respuesta: no.
 id: mo6-abort
 pregunta: La segunda escritura de una transacción falla y se aborta. ¿Qué pasa con la primera?
 opciones:
-- Se deshace también *
+- [x] Se deshace también
 - Queda guardada
 - Se guarda a medias
-explicacion: Todo o nada.
+solucion: Todo o nada.
 paso: Ambas pertenecen a la misma transacción.
 paso: Abortar descarta las dos.
 ```

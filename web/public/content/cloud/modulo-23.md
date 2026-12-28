@@ -391,10 +391,10 @@ apagado
 id: cl23-quien
 pregunta: Tres personas comparten la misma clave de acceso. Alguien borra un bucket. ¿Qué podrá decir CloudTrail?
 opciones:
-- Qué clave se usó, pero no cuál de las tres personas *
+- [x] Qué clave se usó, pero no cuál de las tres personas
 - El nombre real de la persona
 - Nada, porque no registra borrados
-explicacion: El registro identifica credenciales; si se comparten, no se puede atribuir a nadie.
+solucion: El registro identifica credenciales; si se comparten, no se puede atribuir a nadie.
 paso: Cada evento guarda la identidad de las credenciales usadas.
 paso: Con un usuario por persona, la identidad señala a una sola.
 ```
@@ -403,10 +403,10 @@ paso: Con un usuario por persona, la identidad señala a una sola.
 id: cl23-forbid
 pregunta: Una regla permite ver el pedido a su dueña y otra prohíbe ver pedidos archivados. ¿Qué pasa con un pedido archivado?
 opciones:
-- La dueña no puede verlo *
+- [x] La dueña no puede verlo
 - La dueña puede verlo porque su regla es más específica
 - Depende de qué regla se creó primero
-explicacion: En Cedar un forbid gana siempre, sin importar el orden.
+solucion: En Cedar un forbid gana siempre, sin importar el orden.
 paso: Se evalúan todas las reglas que coinciden.
 paso: Si alguna es forbid, la decisión es DENY.
 ```

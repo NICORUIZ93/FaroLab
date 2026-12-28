@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { revisarCapitulo, revisarFences } from './quality-rules.mjs';
+import { revisarCapitulo, revisarFences, revisarPracticas } from './quality-rules.mjs';
 import { extractTrackModuleTopics, normalizeTopicTitle } from './track-topic-parity.mjs';
 
 const piloto = fs.readFileSync(new URL('../public/content/ecuaciones-diferenciales/modulo-2.md', import.meta.url), 'utf8');
@@ -110,4 +110,16 @@ test('revisarFences detecta cierres extra y bloques sin cerrar respetando anidac
   assert.ok(problemasExtra.some(p => p.includes('bloque de código desbalanceado') && p.includes('```json')));
   const sinCerrar = '```bash\necho hola\n';
   assert.ok(revisarFences(sinCerrar).some(p => p.includes('bloque de código sin cerrar')));
+});
+
+test('revisarPracticas valida formato compatible con practice-quiz.ts', () => {
+  const valida = '```practica\nid: p1\npregunta: ¿2+2?\nopciones:\n- [x] 4\n- 5\nsolucion: Suma básica.\n```\n';
+  assert.deepEqual(revisarPracticas(valida), []);
+  const invalida = '```practica\nid: p2\npregunta: ¿2+2?\nopciones:\n- 4 *\n- 5\nexplicacion: Suma básica.\n```\n';
+  const probs = revisarPracticas(invalida);
+  assert.ok(probs.some(p => p.includes('explicacion:')));
+  assert.ok(probs.some(p => p.includes('marcada con «*»')));
+  assert.ok(probs.some(p => p.includes('sin ninguna respuesta marcada con [x]')));
+  const partida = '```practica\nid: p3\npregunta: ¿Dónde?\nopciones:\n- [x] donde \\(\n- G\n- =1\\)\n```\n';
+  assert.ok(revisarPracticas(partida).some(p => p.includes('LaTeX desbalanceados')));
 });

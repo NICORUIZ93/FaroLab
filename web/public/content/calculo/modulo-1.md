@@ -564,9 +564,9 @@ Para \(y(t) = e^{-2t}\operatorname{sen}(3t)\), calcula \(y'(t)\) y \(y''(t)\) y 
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué (teoría):** El controlador modifica los polos y ceros de lazo abierto para cumplir especificaciones de estado transitorio (\(M_p, t_s\)) y error en estado estacionario (determinado por el tipo de sistema y la constante de error \(K_p, K_v, K_a\) vía Teorema del Valor Final).
+- **Regla aplicada y por qué (teoría):** Se aplica la regla del producto junto con la regla de la cadena dos veces para hallar \(y'\) y \(y''\), y luego se sustituyen ambas en la ecuación diferencial para comprobar que se anulan todos los términos.
 \[\begin{aligned} y' &= e^{-2t}(3\cos 3t - 2\operatorname{sen} 3t) \\ y'' &= e^{-2t}(-5\operatorname{sen} 3t - 12\cos 3t) \\ y'' + 4y' + 13y &= e^{-2t}[(-5 - 8 + 13)\operatorname{sen} 3t + (-12 + 12)\cos 3t] = \mathbf{0} \end{aligned}\]
-- **Comprobación:** Verifica que la ganancia o polos añadidos mantengan la estabilidad en lazo cerrado y reduzcan el error al valor pedido.
+- **Comprobación:** Los coeficientes de \(\operatorname{sen}(3t)\) (\(-5 - 8 + 13 = 0\)) y de \(\cos(3t)\) (\(-12 + 12 = 0\)) dan cero idénticamente para todo \(t\).
 
 </details>
 
@@ -606,10 +606,8 @@ Falta la regla de la cadena: hay que multiplicar por la derivada de lo de adentr
 
 | Regla | Significado | Dónde se dedujo |
 |---|---|---|
-| Fórmula | Significado | Dónde se dedujo |
 | \(f'(x) = \lim_{h\to 0}\frac{f(x+h)-f(x)}{h}\) | Definición formal de derivada | Tema 2 |
 | \(\frac{d}{dx}(x^n) = n x^{n-1}\) | Regla de la potencia | Tema 3 |
-| Fórmula | Significado | Dónde se dedujo |
 | \((fg)' = f'g + fg'\) | Regla del producto | Tema 5 |
 | \((f(g(x)))' = f'(g(x))g'(x)\) | Regla de la cadena | Tema 6 |
 | \((e^x)' = e^x,\; (\ln x)' = 1/x,\; (\operatorname{sen} x)' = \cos x\) | Derivadas trascendentes | Temas 7–8 |

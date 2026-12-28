@@ -252,9 +252,9 @@ Obtén \(G(z)\) con ZOH para \(G_p(s) = 1/(s+2)\) con \(T_s = 0{,}1\,\text{s}\).
 <details>
 <summary>Ver solución</summary>
 
-- **Regla:** \(G(z) = \dfrac{1 - e^{-aT_s}}{z - e^{-aT_s}}\) con \(a = 2\).
-- **Cálculo:** \(e^{-2(0{,}1)} = e^{-0{,}2} \approx 0{,}8187\); \(1 - 0{,}8187 = 0{,}1813\).
-- **Resultado:** \(G(z) = \dfrac{0{,}1813}{z - 0{,}8187}\). Polo dentro del círculo → estable. \(\checkmark\)
+- **Regla:** \(G(z) = \dfrac{1}{a}\cdot\dfrac{1 - e^{-aT_s}}{z - e^{-aT_s}}\) con \(a = 2\) (la ganancia en reposo de \(1/(s+a)\) es \(1/a\)).
+- **Cálculo:** \(e^{-2(0{,}1)} = e^{-0{,}2} \approx 0{,}8187\); \(b = \dfrac{1}{2}(1 - 0{,}8187) = 0{,}0906\).
+- **Resultado:** \(G(z) = \dfrac{0{,}0906}{z - 0{,}8187}\). Polo dentro del círculo → estable. \(\checkmark\)
 
 </details>
 

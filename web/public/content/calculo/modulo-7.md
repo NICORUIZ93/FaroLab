@@ -451,7 +451,6 @@ Las dos partes son la misma: \((C_1+C_2)e^{-2t}\) tiene una sola constante, y co
 
 | Regla | Significado | Dónde se dedujo |
 |---|---|---|
-| Fórmula | Significado | Dónde se dedujo |
 | \(\mu(t) = e^{\int P(t)\,dt}\) | Factor integrante lineal | Tema 2 |
 | \(x(t) = x(\infty) + [x(0)-x(\infty)]e^{-t/\tau}\) | Respuesta universal de 1.er orden | Tema 3 |
 | Caso de \(ar^2 + br + c = 0\) | Forma de \(y_h(t)\) | Dónde se dedujo |

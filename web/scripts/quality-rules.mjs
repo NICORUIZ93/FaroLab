@@ -73,6 +73,65 @@ export function revisarFences(md) {
   return problemas;
 }
 
+const CAMPOS_PRACTICA = new Set([
+  'id', 'pregunta', 'respuesta', 'unidad', 'tolerancia', 'pista', 'solucion', 'paso',
+  'opciones', 'tipo', 'nivel', 'expresion', 'variable', 'intervalo', 'constante', 'texto', 'forma',
+]);
+
+/** Valida que cada bloque ```practica cumpla el formato que acepta practice-quiz.ts. */
+export function revisarPracticas(md) {
+  const problemas = [];
+  for (const m of md.matchAll(/^```practica[^\n]*\n([\s\S]*?)^```/gm)) {
+    const lineas = m[1].replace(/\r/g, '').split('\n');
+    const campos = {};
+    const opciones = [];
+    const textos = [];
+    let actual = '';
+    for (const raw of lineas) {
+      const linea = raw.trimEnd();
+      if (!linea.trim()) continue;
+      const opt = /^\s*-\s+(\[x\]\s*)?(.+)$/i.exec(linea);
+      if (actual === 'opciones' && opt) {
+        const texto = opt[2].trim();
+        opciones.push({ texto, correcta: Boolean(opt[1]) });
+        if (/\s\*$/.test(texto)) {
+          problemas.push(`bloque ${campos['id'] ?? '(sin id)'}: opción marcada con «*» en lugar de «[x]» («${texto.slice(0, 50)}»)`);
+        }
+        const abre = (texto.match(/\\\(/g) ?? []).length;
+        const cierra = (texto.match(/\\\)/g) ?? []).length;
+        if (abre !== cierra) {
+          problemas.push(`bloque ${campos['id'] ?? '(sin id)'}: delimitadores LaTeX desbalanceados en opción («${texto.slice(0, 50)}»)`);
+        }
+        continue;
+      }
+      const field = /^([a-záéíóúñ]+):\s?(.*)$/i.exec(linea);
+      if (field) {
+        actual = field[1].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        if (!CAMPOS_PRACTICA.has(actual)) {
+          problemas.push(`bloque ${campos['id'] ?? '(sin id)'}: campo desconocido «${actual}:»`);
+        }
+        if (actual === 'texto') textos.push(field[2].trim());
+        else if (actual !== 'paso') campos[actual] = field[2].trim();
+      } else if (actual && actual !== 'paso') {
+        campos[actual] = `${campos[actual] ?? ''} ${linea.trim()}`.trim();
+      }
+    }
+    const id = campos['id'] ?? '(sin id)';
+    if (!campos['pregunta']) {
+      problemas.push(`bloque ${id}: falta campo «pregunta:»`);
+      continue;
+    }
+    if (opciones.length) {
+      if (!opciones.some(o => o.correcta)) {
+        problemas.push(`bloque ${id}: «opciones:» sin ninguna respuesta marcada con [x]`);
+      }
+    } else if (!campos['respuesta'] && !campos['expresion'] && !textos.length) {
+      problemas.push(`bloque ${id}: falta «opciones:», «respuesta:», «expresion:» o «texto:»`);
+    }
+  }
+  return problemas;
+}
+
 /** Devuelve la lista de problemas del capítulo (vacía si cumple el formato). */
 export function revisarCapitulo(md, { disciplina = 'programacion' } = {}) {
   if (esFormatoTemas(md)) return revisarTemas(md, { disciplina });

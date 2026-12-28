@@ -414,9 +414,9 @@ Calcula el área total (no el valor neto) limitada por \(y = \operatorname{sen} 
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué (teoría):** El controlador modifica los polos y ceros de lazo abierto para cumplir especificaciones de estado transitorio (\(M_p, t_s\)) y error en estado estacionario (determinado por el tipo de sistema y la constante de error \(K_p, K_v, K_a\) vía Teorema del Valor Final).
+- **Regla aplicada y por qué (teoría):** El área total integra el valor absoluto \(\lvert f(x)\rvert\); por eso se parte el intervalo en \(x = \pi\), donde \(\operatorname{sen} x\) cambia de signo.
 Como en \([\pi, 2\pi]\) es negativa, \(A = \int_0^\pi \operatorname{sen} x\,dx + \left\lvert\int_\pi^{2\pi} \operatorname{sen} x\,dx\right\rvert = 2 + 2 = \mathbf{4}\).
-- **Comprobación:** Verifica que la ganancia o polos añadidos mantengan la estabilidad en lazo cerrado y reduzcan el error al valor pedido.
+- **Comprobación:** Ambos arcos son simétricos y tienen área \(2\), así que el área total es \(2 + 2 = 4\) (mientras que la integral neta sería \(2 - 2 = 0\)).
 
 </details>
 
@@ -445,9 +445,7 @@ La integral **resta** lo que está debajo del eje: \(+2\) del primer arco y \(-2
 
 | Regla | Significado | Dónde se dedujo |
 |---|---|---|
-| Fórmula | Significado | Dónde se dedujo |
 | \(\int x^n\,dx = \frac{x^{n+1}}{n+1} + C\) | Regla de la potencia (\(n \neq -1\)) | Tema 2 |
-| Fórmula | Significado | Dónde se dedujo |
 | \(\int_a^b f(x)\,dx = F(b) - F(a)\) | Teorema Fundamental del Cálculo | Tema 5 |
 | \(V_{\text{rms}} = V_m / \sqrt{2}\) | Valor eficaz senoidal | Tema 6 |
 

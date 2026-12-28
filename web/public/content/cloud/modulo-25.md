@@ -402,10 +402,10 @@ apagado
 id: cl25-historia
 pregunta: Un equipo nuevo necesita procesar las ventas de la semana pasada. Se publicaron en una cola SQS y ya se atendieron. ¿Qué pasa?
 opciones:
-- Los mensajes se borraron al atenderse; hacía falta un diario como Kafka *
+- [x] Los mensajes se borraron al atenderse; hacía falta un diario como Kafka
 - Basta con conectar el equipo nuevo a la cola
 - Hay que aumentar la retención de la cola ya vacía
-explicacion: Una cola borra lo confirmado; un diario conserva los eventos para releerlos.
+solucion: Una cola borra lo confirmado; un diario conserva los eventos para releerlos.
 paso: El consumidor borra el mensaje de la cola al terminar.
 paso: En Kafka cada grupo lleva su posición y el evento permanece.
 ```
@@ -414,10 +414,10 @@ paso: En Kafka cada grupo lleva su posición y el evento permanece.
 id: cl25-ack
 pregunta: Un trabajador envía el correo y se cae justo antes de confirmar. ¿Qué ocurre?
 opciones:
-- El mensaje vuelve a la cola y el correo puede enviarse dos veces *
+- [x] El mensaje vuelve a la cola y el correo puede enviarse dos veces
 - El mensaje se pierde
 - La cola sabe que el correo ya salió
-explicacion: Sin confirmación, el servidor lo entrega de nuevo.
+solucion: Sin confirmación, el servidor lo entrega de nuevo.
 paso: La cola no ve lo que hizo el programa, solo si confirmó.
 paso: Por eso la tarea debe comprobar si ya se hizo.
 ```

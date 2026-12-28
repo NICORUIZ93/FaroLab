@@ -359,10 +359,10 @@ apagado
 id: cl24-buscar
 pregunta: Los clientes escriben mal los nombres de los productos y no encuentran nada. ¿Qué añades?
 opciones:
-- Un índice de búsqueda en OpenSearch alimentado desde la base principal *
+- [x] Un índice de búsqueda en OpenSearch alimentado desde la base principal
 - Cambiar toda la tienda a una base de grafos
 - Más memoria a PostgreSQL
-explicacion: El problema es de búsqueda de texto, no de capacidad.
+solucion: El problema es de búsqueda de texto, no de capacidad.
 paso: OpenSearch tolera errores y ordena por relevancia.
 paso: La base principal sigue guardando la verdad.
 ```
@@ -371,10 +371,10 @@ paso: La base principal sigue guardando la verdad.
 id: cl24-reporte
 pregunta: El reporte anual hace lenta la tienda cada vez que se ejecuta. ¿Qué conviene?
 opciones:
-- Copiar los datos a un almacén y hacer el reporte allí *
+- [x] Copiar los datos a un almacén y hacer el reporte allí
 - Ejecutar el reporte varias veces para que quede en memoria
 - Borrar las ventas antiguas
-explicacion: Separar los reportes de las ventas evita que compitan por los mismos recursos.
+solucion: Separar los reportes de las ventas evita que compitan por los mismos recursos.
 paso: Los datos se exportan a S3.
 paso: El almacén los carga con COPY y ejecuta las sumas.
 ```

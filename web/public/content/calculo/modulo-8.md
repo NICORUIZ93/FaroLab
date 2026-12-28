@@ -463,7 +463,6 @@ Saltó el primer paso. RMS se lee al revés: primero **cuadrado**, luego **prome
 
 | Regla | Significado | Dónde se dedujo |
 |---|---|---|
-| Fórmula | Significado | Dónde se dedujo |
 | \(\mathbf{x}(t) = \sum c_k \mathbf{v}_k e^{\lambda_k t}\) | Solución modal de \(\dot{\mathbf{x}} = A\mathbf{x}\) | Tema 2 |
 
 ## Bibliografía

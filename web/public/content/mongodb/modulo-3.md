@@ -252,10 +252,10 @@ paso: Ese operador es $elemMatch.
 id: mo3-skip
 pregunta: ¿Por qué un skip muy grande es lento?
 opciones:
-- El servidor recorre todo lo que salta *
+- [x] El servidor recorre todo lo que salta
 - Porque borra los documentos saltados
 - Porque desordena la colección
-explicacion: Saltar no es gratis; paginar por clave evita ese recorrido.
+solucion: Saltar no es gratis; paginar por clave evita ese recorrido.
 paso: skip no teletransporta.
 paso: Cuenta uno a uno hasta llegar.
 ```

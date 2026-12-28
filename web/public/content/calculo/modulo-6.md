@@ -298,7 +298,6 @@ Trató a \(y\) como variable. En la derivada parcial respecto a \(x\), \(y\) es 
 
 | Regla | Significado | Dónde se dedujo |
 |---|---|---|
-| Fórmula | Significado | Dónde se dedujo |
 | \(\Delta f \approx f_x(x_0,u_0)\Delta x + f_u(x_0,u_0)\Delta u\) | Linealización multivariable | Tema 3 |
 
 ## Bibliografía

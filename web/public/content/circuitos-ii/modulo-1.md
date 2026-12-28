@@ -1,6 +1,6 @@
 # Módulo 1: Senoides y fasores
 
-**Vienes de:** [Electrónica I, módulo 5](/curso/electronica-i/5) — ya dominas respuestas transitorias en el tiempo.
+**Vienes de:** [Módulo 0: Orientación y puerta de entrada](/curso/circuitos-ii/0) — y las bases de [Circuitos I (DC)](/curso/circuitos-i/0).
 
 **Sigues con:** [Módulo 2: Análisis de circuitos AC en estado estacionario](/curso/circuitos-ii/2).
 **Necesitas:** Fórmula de Euler y números complejos ([Matemáticas Base, capítulo 7](/curso/matematicas-base/7)) y derivadas de senoides ([Cálculo, capítulo 1](/curso/calculo/1)).
@@ -177,7 +177,7 @@ Calcula \(Z_L\) de una bobina de \(L = 25\,\text{mH}\) a \(f = 60\,\text{Hz}\).
 
 - **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
 - **Desarrollo paso a paso:** \(\omega = 2\pi(60) = 120\pi \approx 377\,\text{rad/s}\). \(Z_L = j(377)(0.025) \approx \mathbf{j9.425\,\Omega}\).
-- **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).
+- **Comprobación:** Comprueba la magnitud, la fase (en grados o radianes) y las unidades (\(\Omega\) o \(\text{S}\)) de la impedancia o admitancia equivalente.
 
 </details>
 
@@ -192,7 +192,7 @@ Calcula la impedancia equivalente de \(R = 4\,\Omega\) en paralelo con \(Z_C = -
 
 - **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
 - **Desarrollo paso a paso:** \[Z_{\text{eq}} = \frac{4(-j4)}{4 - j4} = \frac{-j16(4+j4)}{32} = \mathbf{2 - j2 = 2.828\angle -45^\circ\,\Omega}\]
-- **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).
+- **Comprobación:** Comprueba la magnitud, la fase (en grados o radianes) y las unidades (\(\Omega\) o \(\text{S}\)) de la impedancia o admitancia equivalente.
 
 </details>
 
@@ -223,7 +223,7 @@ En el tiempo: \(v_C(t) = \mathbf{7.071\cos(500t - 45^\circ)\,\text{V}}\).
 
 - **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
 - **Desarrollo paso a paso:** Cuando \(\omega_0 L = \frac{1}{\omega_0 C} \implies \omega_0 = \frac{1}{\sqrt{LC}} = \frac{1}{\sqrt{10^{-7}}} \approx \mathbf{3162.3\,\text{rad/s}}\).
-- **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).
+- **Comprobación:** Comprueba la magnitud, la fase (en grados o radianes) y las unidades (\(\Omega\) o \(\text{S}\)) de la impedancia o admitancia equivalente.
 
 </details>
 
@@ -238,7 +238,7 @@ Calcula la admitancia \(Y = 1/Z\) de \(Z = 6 + j8\,\Omega\) y exprésala como co
 
 - **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
 - **Desarrollo paso a paso:** \[Y = \frac{1}{6 + j8} = \frac{6 - j8}{100} = \mathbf{0.06 - j0.08\,\text{S}}\]
-- **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).
+- **Comprobación:** Comprueba la magnitud, la fase (en grados o radianes) y las unidades (\(\Omega\) o \(\text{S}\)) de la impedancia o admitancia equivalente.
 
 </details>
 

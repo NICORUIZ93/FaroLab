@@ -354,7 +354,6 @@ L'Hôpital exige \(0/0\) o \(\infty/\infty\). Aquí al sustituir da \(\frac{3}{2
 
 | Regla | Significado | Dónde se dedujo |
 |---|---|---|
-| Fórmula | Significado | Dónde se dedujo |
 | \(R_L = R_{\text{th}}\) | Máxima transferencia de potencia | Tema 2 |
 | \(L(x) = f(x_0) + f'(x_0)(x - x_0)\) | Linealización local | Tema 4 |
 

@@ -148,7 +148,7 @@ Calcula \(Q_C\) para llevar una carga de \(5\,\text{kW}\) desde \(\text{FP}=0.7\
 3. **Criterio 3:** ¿Distingo impedancia en serie vs paralelo en AC? — Si fallas, repasa Módulo 2.
 
 #### Puente al siguiente módulo
-Con Circuitos I (DC) y Circuitos II (AC) dominados, estás listo para **Electrónica I** y **Máquinas Eléctricas**.
+Con Circuitos I (DC) y Circuitos II (AC) dominados, estás listo para **[Electrónica I](/curso/electronica-i/0)** y **[Electrónica de Potencia](/curso/electronica-potencia/0)**.
 
 ## Autoevaluación del capítulo
 

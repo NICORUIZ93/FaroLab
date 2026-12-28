@@ -266,10 +266,10 @@ apagado
 id: mo9-minimo
 pregunta: ¿Qué rol das a un programa que solo lee una colección?
 opciones:
-- Un rol propio con find sobre esa colección *
+- [x] Un rol propio con find sobre esa colección
 - root
 - readWriteAnyDatabase
-explicacion: Mínimo privilegio.
+solucion: Mínimo privilegio.
 paso: Solo necesita leer.
 paso: Solo en esa colección.
 ```

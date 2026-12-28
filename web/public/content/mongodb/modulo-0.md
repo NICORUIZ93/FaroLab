@@ -220,10 +220,10 @@ paso: MongoDB guarda documentos en colecciones.
 id: mo0-dinero
 pregunta: ¿Qué tipo usarías para guardar un precio con centavos?
 opciones:
-- Decimal128 *
+- [x] Decimal128
 - Un número con coma de JavaScript
 - Un texto
-explicacion: Decimal128 es exacto y se puede sumar y comparar en la base.
+solucion: Decimal128 es exacto y se puede sumar y comparar en la base.
 paso: Los flotantes redondean.
 paso: El texto no se puede sumar.
 ```

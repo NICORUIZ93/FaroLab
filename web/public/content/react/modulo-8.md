@@ -338,10 +338,10 @@ compila
 id: rx8-invalidar
 pregunta: Tras crear un pedido, ¿cómo haces que la lista se vuelva a pedir?
 opciones:
-- invalidateQueries con la clave de la lista *
+- [x] invalidateQueries con la clave de la lista
 - Recargar la página
 - Cambiar staleTime a infinito
-explicacion: Marca la caché como vieja.
+solucion: Marca la caché como vieja.
 paso: La mutación cambió el servidor.
 paso: Se invalida la consulta afectada.
 ```

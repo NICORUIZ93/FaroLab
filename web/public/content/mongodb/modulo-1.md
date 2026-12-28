@@ -242,10 +242,10 @@ apagado
 id: mo1-matched
 pregunta: updateOne responde matchedCount 1 y modifiedCount 0. ¿Qué pasó?
 opciones:
-- El documento ya tenía ese valor *
+- [x] El documento ya tenía ese valor
 - No existía el documento
 - Hubo un error de conexión
-explicacion: Encontró el documento, pero no había nada que cambiar.
+solucion: Encontró el documento, pero no había nada que cambiar.
 paso: matched cuenta los que cumplen el filtro.
 paso: modified cuenta los que cambiaron.
 ```

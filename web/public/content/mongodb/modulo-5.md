@@ -263,10 +263,10 @@ apagado
 id: mo5-scan
 pregunta: explain muestra COLLSCAN. ¿Qué significa?
 opciones:
-- Leyó toda la colección *
+- [x] Leyó toda la colección
 - Usó un índice
 - Devolvió todo desde la caché
-explicacion: No había índice útil para ese filtro.
+solucion: No había índice útil para ese filtro.
 paso: COLL es colección.
 paso: SCAN es recorrido completo.
 ```
@@ -275,10 +275,10 @@ paso: SCAN es recorrido completo.
 id: mo5-esr
 pregunta: En la regla ESR, ¿qué va primero en el índice?
 opciones:
-- Los campos con igualdad *
+- [x] Los campos con igualdad
 - Los campos con rango
 - El campo de orden
-explicacion: Igualdad, orden y rango.
+solucion: Igualdad, orden y rango.
 paso: E de Equality.
 paso: Después Sort y Range.
 ```

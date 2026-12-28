@@ -254,10 +254,10 @@ apagado
 id: mo8-token
 pregunta: ¿Qué guardas para continuar un Change Stream tras reiniciar?
 opciones:
-- El resume token, que es el _id del evento *
+- [x] El resume token, que es el _id del evento
 - La hora del reloj del cliente
 - El número de documentos
-explicacion: Con resumeAfter se reanuda desde ese punto.
+solucion: Con resumeAfter se reanuda desde ese punto.
 paso: Cada evento trae su posición.
 paso: Se pasa de vuelta al abrir el flujo.
 ```

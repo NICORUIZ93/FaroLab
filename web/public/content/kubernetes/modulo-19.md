@@ -430,17 +430,17 @@ pregunta: ¿Un CRD por sí solo crea la copia de seguridad de un Backup? Respond
 texto: no
 paso: El CRD registra el tipo y valida su esquema.
 paso: Quien actúa es el operador.
-explicacion: Sin operador, el objeto queda guardado y nada ocurre.
+solucion: Sin operador, el objeto queda guardado y nada ocurre.
 ```
 
 ```practica
 id: km19-reconciliar
 pregunta: Alguien borra a mano el CronJob. ¿Qué hace un operador bien escrito?
 opciones:
-- Detecta la diferencia en el siguiente ciclo y lo crea otra vez *
+- [x] Detecta la diferencia en el siguiente ciclo y lo crea otra vez
 - Espera a que vuelvas a aplicar el Backup
 - Borra el Backup para dejar todo igual
-explicacion: El bucle compara lo deseado con lo real, sin importar quién cambió qué.
+solucion: El bucle compara lo deseado con lo real, sin importar quién cambió qué.
 paso: Lo deseado sigue declarado.
 paso: Lo real ya no coincide, así que corrige.
 ```

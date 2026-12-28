@@ -427,10 +427,10 @@ En AWS real, la factura en modo `COMPLIANCE` impediría vaciar el bucket hasta v
 id: cl31-idempotente
 pregunta: El mismo pago llega dos veces por un reintento. ¿Qué evita la segunda factura?
 opciones:
-- Escribirla solo si no existe *
+- [x] Escribirla solo si no existe
 - Confiar en que la cola entregue una sola vez
 - Borrar la primera y crear otra
-explicacion: Las colas pueden repetir; la escritura condicional hace que repetir no cambie nada.
+solucion: Las colas pueden repetir; la escritura condicional hace que repetir no cambie nada.
 paso: Usa el número de pedido como nombre del archivo.
 paso: Si la condición falla, ya estaba hecho.
 ```
@@ -439,10 +439,10 @@ paso: Si la condición falla, ya estaba hecho.
 id: cl31-aceptacion
 pregunta: ¿Cómo compruebas que un pedido sin pagar no genera factura?
 opciones:
-- Esperar un tiempo razonable y mirar que no exista *
+- [x] Esperar un tiempo razonable y mirar que no exista
 - Mirar justo después de guardarlo
 - Leer el filtro y darlo por bueno
-explicacion: Mirar de inmediato daría bien aunque el filtro estuviera roto.
+solucion: Mirar de inmediato daría bien aunque el filtro estuviera roto.
 paso: Guarda el pedido sin pagar.
 paso: Espera más de lo que tarda el flujo y revisa.
 ```

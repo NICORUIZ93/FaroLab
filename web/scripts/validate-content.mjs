@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractModuleTopics, getTrackEntries, stripFencedCode } from './sync-indices.mjs';
-import { revisarCapitulo, revisarFences } from './quality-rules.mjs';
+import { revisarCapitulo, revisarFences, revisarPracticas } from './quality-rules.mjs';
 import { extractTrackModuleTopics, normalizeTopicTitle } from './track-topic-parity.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -150,6 +150,12 @@ for (const file of fs.readdirSync(tracksSrcDir).filter(f => f.endsWith('.track.t
 // 2. Enlaces de imágenes/figuras/archivos locales rotos, HTML crudo peligroso, rutas locales y fechas imposibles
 const mdImgRe = /!\[[^\]]*\]\(([^)]+)\)|<(?:img|source|iframe)\b[^>]*src=["']([^"']+)["']/g;
 const LIBRO_IDS = new Set([...fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../src/app/libros.ts'), 'utf8').matchAll(/^\s*'([a-z0-9-]+)': \{ titulo:/gm)].map(m => m[1]));
+const OFFICIAL_PATH_IDS = new Set([...fs.readFileSync(path.join(webDir, 'src', 'app', 'official-learning-paths.ts'), 'utf8').matchAll(/trackId:\s*'([a-z0-9-]+)'/g)].map(m => m[1]));
+for (const { courseId } of trackEntries) {
+  if (!OFFICIAL_PATH_IDS.has(courseId)) {
+    errors.push(`Falta entrada en src/app/official-learning-paths.ts para el curso "${courseId}".`);
+  }
+}
 const ANIMATION_NAMES = new Set([...fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../src/app/animations/animation-names.ts'), 'utf8').matchAll(/^\s*'([a-z0-9-]+)':/gm)].map(m => m[1]));
 const AUTONOMIA_PENDIENTES = new Set(fs.readFileSync(path.join(webDir, '..', 'docs', 'autonomia-pendientes.txt'), 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')));
 const ANIMATION_BLOCK_RE = /^```animacion\s*\n\s*([^\n]*?)\s*\n```/gm;
@@ -172,6 +178,9 @@ for (const entry of fs.readdirSync(contentDir, { withFileTypes: true })) {
     }
     for (const problema of revisarFences(raw)) {
       errors.push(`Bloque de código en ${entry.name}/${file}: ${problema}`);
+    }
+    for (const problema of revisarPracticas(raw)) {
+      errors.push(`Práctica inválida en ${entry.name}/${file}: ${problema}`);
     }
     const proseNoInlineCode = prose.replace(/`[^`\n]+`/g, '');
 

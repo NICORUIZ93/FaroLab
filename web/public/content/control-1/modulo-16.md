@@ -316,9 +316,7 @@ solucion: \(20\log_{10}1 = 0\ \text{dB}\).
 id: c1m16-pm
 pregunta: El margen de fase se mide…
 opciones:
-- [x] en la frecuencia de cruce de ganancia (donde \(
-- G
-- =1\))
+- [x] en la frecuencia de cruce de ganancia (donde \(\lvert G\rvert = 1\))
 - en la frecuencia cero
 - donde la fase es 0°
 - en el polo dominante

@@ -387,10 +387,10 @@ apagado
 id: cl29-generacion
 pregunta: Dos procesos actualizan el mismo archivo y uno borra sin querer el cambio del otro. ¿Qué añades?
 opciones:
-- Escribir solo si la generación sigue siendo la leída *
+- [x] Escribir solo si la generación sigue siendo la leída
 - Activar un bucket más grande
 - Hacer que ambos reintenten siempre
-explicacion: La condición convierte el pisado silencioso en un error que se puede tratar.
+solucion: La condición convierte el pisado silencioso en un error que se puede tratar.
 paso: Cada escritura produce una generación nueva.
 paso: Si cambió, el servidor rechaza y vuelves a leer.
 ```
@@ -399,10 +399,10 @@ paso: Si cambió, el servidor rechaza y vuelves a leer.
 id: cl29-minimo
 pregunta: Una aplicación necesita leer un único secreto. ¿Qué rol y dónde?
 opciones:
-- secretAccessor solo sobre ese secreto *
+- [x] secretAccessor solo sobre ese secreto
 - Propietario del proyecto
 - Administrador de Secret Manager en el proyecto
-explicacion: Se da la operación mínima sobre el recurso mínimo.
+solucion: Se da la operación mínima sobre el recurso mínimo.
 paso: Leer no requiere administrar.
 paso: Asignarlo en el secreto evita que lea los demás.
 ```

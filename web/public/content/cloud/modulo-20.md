@@ -594,10 +594,10 @@ apagado
 id: cl20-alias
 pregunta: Los clientes llaman a tarifa:prod. La versión nueva cobra mal. ¿Qué es lo más rápido y seguro?
 opciones:
-- Mover el alias prod a la versión anterior *
+- [x] Mover el alias prod a la versión anterior
 - Corregir el código y publicar encima de la versión rota
 - Borrar la función y crearla otra vez
-explicacion: Las versiones publicadas no cambian, así que la anterior sigue intacta y basta con apuntar el alias a ella.
+solucion: Las versiones publicadas no cambian, así que la anterior sigue intacta y basta con apuntar el alias a ella.
 paso: La versión publicada antes no cambió: sigue siendo la que funcionaba.
 paso: El alias es solo un puntero, así que moverlo no requiere construir nada.
 ```
@@ -606,10 +606,10 @@ paso: El alias es solo un puntero, así que moverlo no requiere construir nada.
 id: cl20-canario
 pregunta: ¿Para qué sirve enviar primero el 10 % del tráfico a la versión nueva?
 opciones:
-- Para que un fallo que las pruebas no vieron afecte a pocos *
+- [x] Para que un fallo que las pruebas no vieron afecte a pocos
 - Para que la función responda más rápido
 - Para pagar solo el 10 % del despliegue
-explicacion: El canario limita cuántos clientes sufren un error que nadie pensó en probar.
+solucion: El canario limita cuántos clientes sufren un error que nadie pensó en probar.
 paso: Las pruebas solo cubren los casos que alguien escribió.
 paso: Si el fallo aparece con tráfico real, solo lo sufre la porción del canario.
 ```

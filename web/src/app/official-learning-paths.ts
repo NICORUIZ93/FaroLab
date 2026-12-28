@@ -35,6 +35,9 @@ export const OFFICIAL_LEARNING_PATHS: OfficialLearningPath[] = [
   { trackId: 'electronica-i', source: 'MIT OCW — Circuits & Electronics', sourceUrl: 'https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/' },
   { trackId: 'control-2', source: 'Control Tutorials (Digital Control)', sourceUrl: 'https://ctms.engin.umich.edu/CTMS/index.php?aux=Index_Digital' },
   { trackId: 'electronica-potencia', source: 'MIT OCW — Power Electronics', sourceUrl: 'https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/' },
+  { trackId: 'mongodb', source: 'Documentación de MongoDB', sourceUrl: 'https://www.mongodb.com/docs/manual/' },
+  { trackId: 'react', source: 'Documentación oficial de React', sourceUrl: 'https://react.dev/learn' },
+  { trackId: 'stack-aurora', source: 'Documentación de Node.js, React y Flutter', sourceUrl: 'https://nodejs.org/docs/latest-v22.x/api/' },
 ];
 
 const CLOUD_MODULE_SOURCES: Record<number, { label: string; url: string }> = {

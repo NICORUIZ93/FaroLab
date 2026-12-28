@@ -358,10 +358,10 @@ apagado
 id: cl22-certificado
 pregunta: ¿Qué certificado puede dejar tu sitio caído sin que AWS lo renueve?
 opciones:
-- Uno importado desde fuera *
+- [x] Uno importado desde fuera
 - Uno emitido por ACM y validado por DNS
 - Cualquiera usado en CloudFront
-explicacion: ACM solo renueva los que emitió; los importados hay que reemplazarlos antes de que venzan.
+solucion: ACM solo renueva los que emitió; los importados hay que reemplazarlos antes de que venzan.
 paso: ACM renueva sus certificados comprobando el registro DNS.
 paso: De un certificado importado no tiene forma de generar uno nuevo.
 ```
@@ -370,10 +370,10 @@ paso: De un certificado importado no tiene forma de generar uno nuevo.
 id: cl22-waf
 pregunta: Creaste una regla de WAF y la respuesta fue correcta. ¿Qué demuestra que protege?
 opciones:
-- Enviar peticiones que deberían bloquearse y ver que se bloquean *
+- [x] Enviar peticiones que deberían bloquearse y ver que se bloquean
 - Volver a leer la regla con el comando de consulta
 - Que la regla tenga métricas activadas
-explicacion: Leer lo que guardaste no prueba que alguien lo aplique; hay que buscar el efecto.
+solucion: Leer lo que guardaste no prueba que alguien lo aplique; hay que buscar el efecto.
 paso: La creación solo confirma que la configuración se guardó.
 paso: La protección se comprueba atacando en un entorno de prueba y mirando el resultado.
 ```

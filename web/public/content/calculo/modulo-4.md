@@ -409,7 +409,6 @@ Los dos últimos términos son el mismo: \(\frac{B+C}{s+1}\). Un factor repetido
 
 | Regla | Significado | Dónde se dedujo |
 |---|---|---|
-| Fórmula | Significado | Dónde se dedujo |
 | \(\int u\,dv = uv - \int v\,du\) | Integración por partes | Tema 2 |
 | Método | Cuándo se usa | Dónde se dedujo |
 | Cubrimiento (Heaviside) | Factores lineales distintos en denominador | Tema 6 |

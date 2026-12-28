@@ -286,10 +286,10 @@ paso: debug es menos grave y se descarta.
 id: j15-mdc-limpiar
 pregunta: ¿Por qué hay que limpiar el MDC en un pool de hilos?
 opciones:
-- El hilo se reutiliza y arrastra el contexto *
+- [x] El hilo se reutiliza y arrastra el contexto
 - Porque el MDC ocupa el disco
 - Para que compile
-explicacion: La siguiente tarea heredaría el id.
+solucion: La siguiente tarea heredaría el id.
 paso: El MDC vive en el hilo.
 paso: El pool no destruye el hilo.
 ```

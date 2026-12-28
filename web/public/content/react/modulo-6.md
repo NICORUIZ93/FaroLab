@@ -375,10 +375,10 @@ paso: Todo en la URL es texto.
 id: rx6-controlado
 pregunta: ¿Qué es un campo controlado?
 opciones:
-- Su valor viene del estado y onChange lo actualiza *
+- [x] Su valor viene del estado y onChange lo actualiza
 - Uno que el navegador valida solo
 - Uno de solo lectura
-explicacion: El estado es la fuente del valor.
+solucion: El estado es la fuente del valor.
 paso: value sale del estado.
 paso: onChange guarda cada tecla.
 ```

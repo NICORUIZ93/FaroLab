@@ -335,10 +335,10 @@ apagado
 id: cl28-policy
 pregunta: Quieres que sea imposible crear recursos sin la etiqueta equipo. ¿Qué usas en Azure?
 opciones:
-- Una política con efecto deny, asignada a la suscripción *
+- [x] Una política con efecto deny, asignada a la suscripción
 - Un informe mensual de recursos sin etiqueta
 - Un grupo de recursos llamado equipo
-explicacion: La política actúa en el momento de crear; el informe llega tarde.
+solucion: La política actúa en el momento de crear; el informe llega tarde.
 paso: La definición describe la regla y su efecto.
 paso: La asignación decide dónde se aplica.
 ```
@@ -347,10 +347,10 @@ paso: La asignación decide dónde se aplica.
 id: cl28-sas
 pregunta: Un cliente debe descargar solo su factura durante diez minutos. ¿Qué le entregas?
 opciones:
-- Un enlace SAS de solo lectura con vencimiento *
+- [x] Un enlace SAS de solo lectura con vencimiento
 - La clave de la cuenta de almacenamiento
 - Un contenedor público
-explicacion: La SAS limita el archivo, la operación y el tiempo.
+solucion: La SAS limita el archivo, la operación y el tiempo.
 paso: La clave de la cuenta daría acceso a todo.
 paso: La SAS caduca sola.
 ```

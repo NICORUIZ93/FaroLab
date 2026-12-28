@@ -335,10 +335,10 @@ paso: React sí pinta los números.
 id: rx3-key
 pregunta: Una lista permite borrar filas. ¿Qué usas como key?
 opciones:
-- El id del dato *
+- [x] El id del dato
 - El índice
 - Un número aleatorio
-explicacion: Debe identificar el dato, no la posición.
+solucion: Debe identificar el dato, no la posición.
 paso: Borrar corre las posiciones.
 paso: El id no cambia.
 ```

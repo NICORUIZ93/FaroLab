@@ -387,10 +387,10 @@ paso: Respuesta: 1.
 id: mo10-clave
 pregunta: En una colección repartida, una consulta no incluye la shard key. ¿Qué pasa?
 opciones:
-- mongos pregunta a todos los shards *
+- [x] mongos pregunta a todos los shards
 - Falla la consulta
 - Solo responde el primer shard
-explicacion: No se sabe dónde están los documentos.
+solucion: No se sabe dónde están los documentos.
 paso: La clave dice en qué shard está cada uno.
 paso: Sin ella hay que preguntar a todos.
 ```

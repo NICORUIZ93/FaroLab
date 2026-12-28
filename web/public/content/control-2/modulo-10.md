@@ -17,14 +17,13 @@
 **Diagrama del tema:**
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e0f2fe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#0284c7', 'lineColor': '#334155', 'secondaryColor': '#fef3c7', 'tertiaryColor': '#dcfce7'}}}%%
 flowchart LR
-  R["r"] --> T["T(z)"]
-  T --> SUM["suma +/-"]
-  SUM --> INV["1/R(z)"]
-  INV --> P["Planta B/A"]
-  P --> Y["y"]
-  Y --> S["S(z)"]
-  S --> SUM
+  R["Referencia R(s)"] --> SUM["(+) / (-)"]
+  SUM -->|"E(s)"| C["Controlador C(s) = Bc(s)/Ac(s)"]
+  C -->|"U(s)"| P["Planta G(s) = B(s)/A(s)"]
+  P --> Y["Salida Y(s)"]
+  Y --> SUM
 ```
 
 ## Aprende construyendo
@@ -180,10 +179,10 @@ Diseña un PI para \(G(s)=1/(s+1)\) con polos deseados en \(-3\pm j\).
 
 ```practica
 id: c2-diofantica
-pregunta: Para ubicar los polos de una planta de orden 2 por el método polinomial, el polinomio característico deseado tiene grado...
-respuesta: 2
+pregunta: Con una planta de orden 2 y un controlador propio de grado 1 (como en el Taller 10), ¿qué grado tiene el polinomio característico de lazo cerrado?
+respuesta: 3
 unidad: 
 tolerancia: 0
-pista: El grado del característico iguala el orden del sistema (más el del controlador, si lo hay).
-solucion: Grado 2 para la parte de la planta.
+pista: El lazo cerrado es A(s)Ac(s) + B(s)Bc(s): suma el grado de la planta y el grado del controlador.
+solucion: Grado 2 + grado 1 = grado 3 (tres polos y tres coeficientes libres que fijan el controlador).
 ```

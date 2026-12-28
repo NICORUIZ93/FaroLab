@@ -228,6 +228,17 @@ export function Pedidos() {
 }
 ```
 
+`m04/src/App.jsx`
+
+```jsx
+// Punto de entrada para npm run dev: monta la lista de pedidos
+import { Pedidos } from './Pedidos.jsx';
+
+export default function App() {
+  return <Pedidos />;
+}
+```
+
 `m04/probar/pedidos.jsx`
 
 ```jsx
@@ -354,10 +365,10 @@ tras cambiar de lento a rapido: rapido
 id: rx4-deps
 pregunta: ¿Cuándo corre un efecto con dependencias []?
 opciones:
-- Solo al montar el componente *
+- [x] Solo al montar el componente
 - En cada render
 - Nunca
-explicacion: No hay ningún valor que pueda cambiar.
+solucion: No hay ningún valor que pueda cambiar.
 paso: Se ejecuta tras el primer render.
 paso: No se repite por cambios.
 ```

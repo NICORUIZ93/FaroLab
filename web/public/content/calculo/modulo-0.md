@@ -598,7 +598,6 @@ En grados, \(\operatorname{sen}(x^\circ) = \operatorname{sen}\left(\frac{\pi x}{
 |---|---|---|
 | \(\lim_{x\to a} f(x) = L\) | Existencia vía límites laterales iguales | Tema 2 |
 | \(\lim_{x\to \infty} \frac{c}{x^k} = 0\) | Base de límites al infinito (\(k>0\)) | Tema 4 |
-| Fórmula | Significado | Dónde se dedujo |
 | \(\lim_{x\to 0}\frac{\operatorname{sen} x}{x} = 1\) | Límite trigonométrico fundamental | Tema 7 |
 | \(\lim_{x\to\infty}(1 + k/x)^x = e^k\) | Límite exponencial fundamental | Tema 8 |
 

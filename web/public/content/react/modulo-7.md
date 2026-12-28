@@ -147,6 +147,21 @@ function Boton() {
 export const Barra = () => <nav><Boton /></nav>;      // no recibe ni pasa el tema
 ```
 
+`m07/src/App.jsx`
+
+```jsx
+// Punto de entrada para npm run dev: envuelve la barra con el proveedor de tema
+import { TemaProvider, Barra } from './Tema.jsx';
+
+export default function App() {
+  return (
+    <TemaProvider>
+      <Barra />
+    </TemaProvider>
+  );
+}
+```
+
 `m07/probar/tema.jsx`
 
 ```jsx
@@ -285,10 +300,10 @@ paso: Respuesta: no.
 id: rx7-context
 pregunta: ¿Para qué encaja mejor Context?
 opciones:
-- Tema o usuario que cambian poco *
+- [x] Tema o usuario que cambian poco
 - El texto de cada tecla de un formulario
 - Sustituir toda petición al servidor
-explicacion: Todos los lectores se repintan al cambiar.
+solucion: Todos los lectores se repintan al cambiar.
 paso: El valor llega a muchos componentes.
 paso: Si cambia a menudo, repinta demasiado.
 ```

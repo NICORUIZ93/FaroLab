@@ -371,10 +371,10 @@ apagado
 id: cl30-enlace
 pregunta: Un cliente necesita descargar una sola factura hoy, sin tener usuario en tu cuenta. ¿Qué creas?
 opciones:
-- Una solicitud preautenticada a ese objeto con vencimiento corto *
+- [x] Una solicitud preautenticada a ese objeto con vencimiento corto
 - Un bucket público
 - Un usuario administrador temporal
-explicacion: El enlace da acceso a un solo archivo y caduca solo.
+solucion: El enlace da acceso a un solo archivo y caduca solo.
 paso: Limita el objeto y la operación.
 paso: Pon el vencimiento más corto que sirva.
 ```
@@ -383,10 +383,10 @@ paso: Pon el vencimiento más corto que sirva.
 id: cl30-nosql
 pregunta: Guardas un pago con IF_ABSENT y la respuesta llega sin versión. ¿Qué pasó?
 opciones:
-- La clave ya existía y no se escribió nada *
+- [x] La clave ya existía y no se escribió nada
 - El pago se guardó dos veces
 - La tabla se borró
-explicacion: La escritura condicional no lanza error; lo dice la respuesta.
+solucion: La escritura condicional no lanza error; lo dice la respuesta.
 paso: Revisa si la respuesta trae versión.
 paso: Sin versión, trata el pago como repetido.
 ```

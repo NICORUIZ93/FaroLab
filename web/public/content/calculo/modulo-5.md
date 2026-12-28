@@ -453,9 +453,7 @@ La suma es \(1+2+4+8+\dots\), que crece sin parar. La suma de los primeros \(n\)
 
 | Regla | Significado | Dónde se dedujo |
 |---|---|---|
-| Fórmula | Significado | Dónde se dedujo |
 | \(\int_0^\infty e^{-st}\,dt = \frac{1}{s}\) (\(s>0\)) | Convergencia exponencial | Tema 3 |
-| Fórmula | Significado | Dónde se dedujo |
 | \(\sum_{k=0}^\infty a r^k = \frac{a}{1-r}\) | Suma geométrica (\(\lvert r\rvert < 1\)) | Tema 4 |
 | \(e^{j\theta} = \cos\theta + j\operatorname{sen}\theta\) | Fórmula de Euler demostrada | Tema 7 |
 

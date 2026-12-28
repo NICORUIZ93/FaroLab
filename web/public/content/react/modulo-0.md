@@ -226,10 +226,10 @@ npx tsx probar/datos.jsx
 id: rx0-libreria
 pregunta: ¿Qué incluye React por sí mismo?
 opciones:
-- Componentes para construir la interfaz *
+- [x] Componentes para construir la interfaz
 - Un enrutador completo
 - Una base de datos
-explicacion: Rutas y datos del servidor se añaden con otras librerías.
+solucion: Rutas y datos del servidor se añaden con otras librerías.
 paso: React es una librería de interfaz.
 paso: Lo demás se elige aparte.
 ```

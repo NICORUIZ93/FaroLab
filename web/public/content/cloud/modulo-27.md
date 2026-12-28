@@ -329,10 +329,10 @@ apagado
 id: cl27-pitr
 pregunta: Un programa borró pedidos hace una hora y la tabla no tenía PITR ni respaldos. Lo activas ahora. ¿Recuperas los pedidos?
 opciones:
-- No: solo se puede volver a momentos posteriores a la activación *
+- [x] No: solo se puede volver a momentos posteriores a la activación
 - Sí, PITR guarda siempre 35 días
 - Sí, con las copias internas de AWS
-explicacion: La recuperación hay que activarla antes del incidente.
+solucion: La recuperación hay que activarla antes del incidente.
 paso: PITR empieza a registrar cuando se activa.
 paso: Antes de ese momento no hay historia que restaurar.
 ```
@@ -341,10 +341,10 @@ paso: Antes de ese momento no hay historia que restaurar.
 id: cl27-presupuesto
 pregunta: Tu presupuesto de 20 USD se supera a mitad de mes. ¿Qué hace AWS Budgets por sí solo, sin acciones configuradas?
 opciones:
-- Envía el aviso, pero los recursos siguen funcionando *
+- [x] Envía el aviso, pero los recursos siguen funcionando
 - Apaga los servidores
 - Rechaza nuevas peticiones
-explicacion: Un presupuesto informa; detener recursos requiere acciones aparte.
+solucion: Un presupuesto informa; detener recursos requiere acciones aparte.
 paso: Budgets compara el gasto con el límite.
 paso: Sin una acción configurada solo notifica.
 ```

@@ -316,10 +316,10 @@ compila
 id: rx5-mutar
 pregunta: ¿Dónde puedes escribir estado.items.push(x) con Redux Toolkit?
 opciones:
-- Solo dentro de un reducer de createSlice *
+- [x] Solo dentro de un reducer de createSlice
 - En cualquier componente
 - En un selector
-explicacion: Ahí Immer crea la copia.
+solucion: Ahí Immer crea la copia.
 paso: Immer envuelve los reducers.
 paso: Fuera el estado está congelado.
 ```

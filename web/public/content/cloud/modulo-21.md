@@ -333,10 +333,10 @@ apagado
 id: cl21-muertos
 pregunta: Un cierre de caja programado no ocurrió y no hay ningún error visible. ¿Qué faltaba para enterarse?
 opciones:
-- Una cola de muertos en el horario y una alarma sobre ella *
+- [x] Una cola de muertos en el horario y una alarma sobre ella
 - Un horario con una frecuencia mayor
 - Una cuenta de AWS diferente
-explicacion: Sin cola de muertos, un disparo que falla no deja mensaje que revisar.
+solucion: Sin cola de muertos, un disparo que falla no deja mensaje que revisar.
 paso: El horario reintenta y, cuando se rinde, descarta el disparo.
 paso: Con una cola de muertos queda el mensaje y el motivo, y una alarma te avisa.
 ```
@@ -345,10 +345,10 @@ paso: Con una cola de muertos queda el mensaje y el motivo, y una alarma te avis
 id: cl21-filtro
 pregunta: Un mensaje no cumple el filtro de un pipe que lee de una cola SQS. ¿Qué le pasa?
 opciones:
-- Se retira de la cola y no llega al destino *
+- [x] Se retira de la cola y no llega al destino
 - Se queda en la cola para otro consumidor
 - Llega al destino marcado como inválido
-explicacion: El pipe consume el mensaje aunque lo descarte, así que un filtro equivocado pierde datos.
+solucion: El pipe consume el mensaje aunque lo descarte, así que un filtro equivocado pierde datos.
 paso: El pipe lee el mensaje de la cola y evalúa el filtro.
 paso: Si no coincide, lo da por procesado y la cola lo borra.
 ```

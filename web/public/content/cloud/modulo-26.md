@@ -359,10 +359,10 @@ apagado
 id: cl26-filtro
 pregunta: Un cliente pregunta algo y el documento más parecido es interno. ¿Dónde debe impedirse que lo reciba?
 opciones:
-- En la búsqueda, con un filtro según la sesión verificada *
+- [x] En la búsqueda, con un filtro según la sesión verificada
 - En la petición al modelo, rogándole que no lo mencione
 - En la pantalla, ocultando la respuesta
-explicacion: Lo que no se recupera no puede filtrarse.
+solucion: Lo que no se recupera no puede filtrarse.
 paso: El filtro se aplica antes de armar el contexto.
 paso: El valor del filtro sale del servidor, no del cliente.
 ```
@@ -371,10 +371,10 @@ paso: El valor del filtro sale del servidor, no del cliente.
 id: cl26-limite
 pregunta: Ningún documento queda cerca de la pregunta. ¿Qué conviene?
 opciones:
-- No llamar al modelo y decir que no se tiene la información *
+- [x] No llamar al modelo y decir que no se tiene la información
 - Enviar los dos menos lejanos para que decida
 - Pedir al modelo que conteste de memoria
-explicacion: Sin base, el modelo tiende a inventar y además cuesta dinero.
+solucion: Sin base, el modelo tiende a inventar y además cuesta dinero.
 paso: Se compara la distancia con un límite.
 paso: Si nada lo cumple, se deriva a una persona.
 ```

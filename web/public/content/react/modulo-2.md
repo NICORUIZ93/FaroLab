@@ -358,10 +358,10 @@ paso: Las tres piden 1.
 id: rx2-inmutable
 pregunta: ¿Cómo añades un elemento a un arreglo en el estado?
 opciones:
-- setItems([...items, x]) *
+- [x] setItems([...items, x])
 - items.push(x)
 - items[items.length] = x
-explicacion: React necesita un arreglo nuevo.
+solucion: React necesita un arreglo nuevo.
 paso: Mutar conserva la referencia.
 paso: Copiar crea otra.
 ```

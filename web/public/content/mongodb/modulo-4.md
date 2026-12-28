@@ -261,10 +261,10 @@ apagado
 id: mo4-match
 pregunta: ¿Por qué conviene poner $match al inicio del pipeline?
 opciones:
-- Reduce los documentos y puede usar índices *
+- [x] Reduce los documentos y puede usar índices
 - Es obligatorio por sintaxis
 - Ordena el resultado
-explicacion: Menos documentos que procesar en las etapas siguientes.
+solucion: Menos documentos que procesar en las etapas siguientes.
 paso: Filtrar primero ahorra trabajo.
 paso: Además permite usar índices.
 ```

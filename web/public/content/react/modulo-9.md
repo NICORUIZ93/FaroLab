@@ -505,10 +505,10 @@ paso: Respuesta: no.
 id: rx9-prueba
 pregunta: ¿Qué debe comprobar una prueba de componente?
 opciones:
-- Lo que el usuario ve y puede hacer *
+- [x] Lo que el usuario ve y puede hacer
 - El nombre de las variables internas
 - El número de líneas
-explicacion: Así sobrevive a los cambios internos.
+solucion: Así sobrevive a los cambios internos.
 paso: El usuario no ve el estado interno.
 paso: Ve texto, roles y botones.
 ```

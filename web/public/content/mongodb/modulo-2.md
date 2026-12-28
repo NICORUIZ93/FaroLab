@@ -225,10 +225,10 @@ apagado
 id: mo2-precio
 pregunta: ¿Por qué se copia el precio dentro de la línea del pedido?
 opciones:
-- Porque debe conservar el precio del momento de la venta *
+- [x] Porque debe conservar el precio del momento de la venta
 - Porque MongoDB no permite referencias
 - Para ahorrar espacio
-explicacion: Es un dato histórico; no debe seguir al catálogo.
+solucion: Es un dato histórico; no debe seguir al catálogo.
 paso: El catálogo cambia.
 paso: Lo vendido no.
 ```
