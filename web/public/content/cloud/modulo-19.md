@@ -439,6 +439,98 @@ docker ps -a --format '{{.Names}}' | grep -c floci || true
 
 **Para ir más allá:** [Inmutabilidad en ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html) · [Entradas de acceso en EKS](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html) · [Seguimiento de objetivo](https://docs.aws.amazon.com/autoscaling/application/userguide/application-auto-scaling-target-tracking.html)
 
+### Tema 5: Discos y archivos compartidos: EBS y EFS · Experto · 45 min
+
+#### Explicación
+
+S3 guarda objetos, pero un servidor también necesita un **disco**. **EBS** es el disco de **una** máquina: vive en una zona de disponibilidad y se copia con **instantáneas**, con las que puedes recrearlo en otra zona. **EFS** es una carpeta de red (NFS) que **varias** máquinas montan a la vez, incluso en zonas distintas.
+
+Regla: base de datos o sistema operativo, EBS; archivos compartidos entre varios servidores, EFS; archivos que se piden por HTTP, S3. Un disco sin usar se sigue cobrando.
+
+#### Ejemplos
+
+```animacion
+clx-discos
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/cloud/extra/discos && cd ~/labs/cloud/extra/discos
+docker start floci 2>/dev/null || docker run -d --name floci -p 4566:4566 floci/floci:2.7.0
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+```
+
+```bash
+I=$(aws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t3.micro --placement AvailabilityZone=us-east-1a --query 'Instances[0].InstanceId' --output text)
+sleep 5
+V=$(aws ec2 create-volume --availability-zone us-east-1a --size 10 --volume-type gp3 --query VolumeId --output text)
+aws ec2 attach-volume --volume-id $V --instance-id $I --device /dev/sdf --query State --output text
+S=$(aws ec2 create-snapshot --volume-id $V --query SnapshotId --output text)
+sleep 3
+aws ec2 create-volume --availability-zone us-east-1b --snapshot-id $S --query AvailabilityZone --output text
+F=$(aws efs create-file-system --creation-token aurora-$RANDOM --query FileSystemId --output text)
+aws efs describe-file-systems --file-system-id $F --query 'FileSystems[0].LifeCycleState' --output text
+```
+
+```salida
+attaching
+us-east-1b
+available
+```
+
+El emulador administra los recursos pero no monta discos dentro de la máquina.
+
+#### Comprueba que funciona
+
+1. La copia del disco nace en otra zona.
+2. **Rompe y comprueba · 3 min:** crea un volumen en `us-east-1b` e intenta conectarlo a `$I`: `InvalidParameterValue ... must be in the same Availability Zone`.
+
+**Si no ves eso:** si `$I` está vacío, repite desde la primera línea en la misma terminal.
+
+### Tema 6: Instancias Spot: capacidad sobrante y barata · Experto · 30 min
+
+#### Explicación
+
+AWS vende su capacidad libre con un gran descuento como instancias **Spot**, con una condición: puede **quitártela avisando con 2 minutos**. Sirven para trabajo que se puede repetir: colas, procesamiento por lotes, pruebas, contenedores con varias réplicas.
+
+No las uses para la única copia de una base de datos. Lo habitual es combinar una base **bajo demanda** y el resto Spot, con varios tipos de instancia para no depender de uno.
+
+#### Ejemplos
+
+```animacion
+clx-spot
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/cloud/extra/spot && cd ~/labs/cloud/extra/spot
+docker start floci 2>/dev/null || docker run -d --name floci -p 4566:4566 floci/floci:2.7.0
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+```
+
+```bash
+aws ec2 describe-spot-price-history --instance-types t3.micro --query 'SpotPriceHistory[0].[InstanceType,AvailabilityZone,SpotPrice]' --output text
+aws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t3.micro --instance-market-options MarketType=spot --query 'Instances[0].[InstanceLifecycle,State.Name]' --output text
+```
+
+```salida
+t3.micro	us-east-1a	0.004400
+spot	running
+```
+
+Los precios del emulador no son reales y aquí nadie interrumpe la instancia. En AWS el aviso se lee desde la máquina en los metadatos (`spot/instance-action`) para guardar el trabajo.
+
+#### Comprueba que funciona
+
+1. La instancia queda marcada como `spot`.
+2. **Rompe y comprueba · 3 min:** quita `--instance-market-options`: la columna de tipo de compra muestra `None`, es una instancia bajo demanda, al precio completo.
+
+**Si no ves eso:** `UnrecognizedClientException`: faltan las variables `export` de la preparación.
+
 ## Autoevaluación del capítulo
 
 ```practica

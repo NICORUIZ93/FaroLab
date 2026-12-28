@@ -393,6 +393,55 @@ apagado
 
 **Si no ves eso:** si aparecen otros buckets, son de una práctica anterior que no limpiaste.
 
+### Tema 5: AWS Organizations y políticas de control (SCP) · Experto · 45 min
+
+#### Explicación
+
+Las empresas separan producción, pruebas y equipos en **cuentas distintas**: un error o un gasto no afecta al resto. **Organizations** las agrupa en **unidades organizativas (OU)** y cobra todo en una factura.
+
+Una **SCP** fija el **techo** de permisos de las cuentas de una OU: aunque alguien sea administrador, lo denegado por la SCP queda denegado. Una SCP no concede permisos, solo limita, y no aplica a la cuenta principal.
+
+#### Ejemplos
+
+```animacion
+clx-org
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/cloud/extra/org && cd ~/labs/cloud/extra/org
+docker start floci 2>/dev/null || docker run -d --name floci -p 4566:4566 floci/floci:2.7.0
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+```
+
+```bash
+aws organizations create-organization --query Organization.FeatureSet --output text
+ROOT=$(aws organizations list-roots --query 'Roots[0].Id' --output text)
+OU=$(aws organizations create-organizational-unit --parent-id $ROOT --name pruebas-$RANDOM --query OrganizationalUnit.Id --output text)
+aws organizations enable-policy-type --root-id $ROOT --policy-type SERVICE_CONTROL_POLICY --query 'Root.PolicyTypes[0].Status' --output text
+echo '{"Version":"2012-10-17","Statement":[{"Effect":"Deny","Action":"s3:DeleteBucket","Resource":"*"}]}' > scp.json
+P=$(aws organizations create-policy --name sin-borrar-$RANDOM --description "no borrar buckets" --type SERVICE_CONTROL_POLICY --content file://scp.json --query Policy.PolicySummary.Id --output text)
+aws organizations attach-policy --policy-id $P --target-id $OU
+aws organizations list-policies-for-target --target-id $OU --filter SERVICE_CONTROL_POLICY --query 'Policies[].Name' --output text
+```
+
+```salida
+ALL
+ENABLED
+FullAWSAccess	sin-borrar-...
+```
+
+Si la organización ya existe, la primera orden avisa y puedes seguir. El emulador guarda la política; la denegación real se comprueba en AWS con una cuenta miembro.
+
+#### Comprueba que funciona
+
+1. La OU muestra `FullAWSAccess` más tu política de denegación.
+2. **Rompe y comprueba · 3 min:** en un emulador recién creado, ejecuta `create-policy` **sin** habilitar antes el tipo: `PolicyTypeNotEnabledException`.
+
+**Si no ves eso:** `AlreadyInOrganizationException` o `DuplicatePolicyException`: ya lo habías creado; puedes continuar.
+
 ## Autoevaluación del capítulo
 
 ```practica

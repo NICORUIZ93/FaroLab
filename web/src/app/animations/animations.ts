@@ -233,6 +233,7 @@ import { SQLX_LATERAL, SQLX_UPSERT, SQLX_VACUUM, SQLX_MATVIEW, SQLX_RLS, SQLX_PG
 import { MGX_ATLAS, MGX_SEARCH, MGX_GEO, MGX_TS, MGX_PROF, MGX_GRID, MGX_DUMP } from './codigo-vivo/mongodb-temas-v1';
 import { DKX_DLESS, DKX_TC, DKX_SWARM, DKX_DEVC, DKX_POD } from './codigo-vivo/docker-temas-v1';
 import { K8X_VPA, K8X_KEDA, K8X_NODOS, K8X_LOKI, K8X_MESH, K8X_VELERO, K8X_KUBEADM } from './codigo-vivo/kubernetes-temas-v1';
+import { CLX_DISCOS, CLX_SPOT, CLX_ORG, CLX_TGW, CLX_TERRAFORM, CLX_CDK, CLX_XRAY, CLX_WA } from './codigo-vivo/cloud-temas-v1';
 import { RX04_EFECTO, RX04_FETCH, RX04_CARRERA } from './codigo-vivo/react-m04-v4';
 import { RX05_STORE, RX05_ACCIONES, RX05_COMPONENTES } from './codigo-vivo/react-m05-v4';
 import { RX06_RUTAS, RX06_PARAMS, RX06_FORMULARIO } from './codigo-vivo/react-m06-v4';
@@ -1702,6 +1703,14 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'k8x-mesh': { title: ANIMATION_TITLES['k8x-mesh'], component: CodigoVivoComponent, inputs: { config: K8X_MESH } },
   'k8x-velero': { title: ANIMATION_TITLES['k8x-velero'], component: CodigoVivoComponent, inputs: { config: K8X_VELERO } },
   'k8x-kubeadm': { title: ANIMATION_TITLES['k8x-kubeadm'], component: CodigoVivoComponent, inputs: { config: K8X_KUBEADM } },
+  'clx-discos': { title: ANIMATION_TITLES['clx-discos'], component: CodigoVivoComponent, inputs: { config: CLX_DISCOS } },
+  'clx-spot': { title: ANIMATION_TITLES['clx-spot'], component: CodigoVivoComponent, inputs: { config: CLX_SPOT } },
+  'clx-org': { title: ANIMATION_TITLES['clx-org'], component: CodigoVivoComponent, inputs: { config: CLX_ORG } },
+  'clx-tgw': { title: ANIMATION_TITLES['clx-tgw'], component: CodigoVivoComponent, inputs: { config: CLX_TGW } },
+  'clx-terraform': { title: ANIMATION_TITLES['clx-terraform'], component: CodigoVivoComponent, inputs: { config: CLX_TERRAFORM } },
+  'clx-cdk': { title: ANIMATION_TITLES['clx-cdk'], component: CodigoVivoComponent, inputs: { config: CLX_CDK } },
+  'clx-xray': { title: ANIMATION_TITLES['clx-xray'], component: CodigoVivoComponent, inputs: { config: CLX_XRAY } },
+  'clx-wa': { title: ANIMATION_TITLES['clx-wa'], component: CodigoVivoComponent, inputs: { config: CLX_WA } },
   'rx04-efecto': { title: ANIMATION_TITLES['rx04-efecto'], component: CodigoVivoComponent, inputs: { config: RX04_EFECTO } },
   'rx04-fetch': { title: ANIMATION_TITLES['rx04-fetch'], component: CodigoVivoComponent, inputs: { config: RX04_FETCH } },
   'rx04-carrera': { title: ANIMATION_TITLES['rx04-carrera'], component: CodigoVivoComponent, inputs: { config: RX04_CARRERA } },

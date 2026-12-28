@@ -516,6 +516,148 @@ aws cloudformation list-stacks --stack-status-filter ROLLBACK_COMPLETE --query '
 
 **Para ir más allá:** [Guía de CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) · [Referencia de tipos de recursos](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html) · [Funciones intrínsecas](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference.html) · [Conjuntos de cambios](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html)
 
+### Tema 5: Terraform: infraestructura para cualquier nube · Experto · 50 min
+
+#### Explicación
+
+CloudFormation solo sirve en AWS. **Terraform** describe infraestructura en archivos `.tf` y sirve para muchas nubes y servicios. `init` descarga el proveedor, `plan` **muestra** qué cambiaría y `apply` lo hace.
+
+Guarda lo que creó en un archivo de **estado**; en equipo va en un almacenamiento remoto con bloqueo, nunca en Git porque puede contener secretos. `plan` detecta además la **deriva**: cambios hechos a mano. OpenTofu es su alternativa de código abierto.
+
+#### Ejemplos
+
+```animacion
+clx-terraform
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/cloud/extra/terraform && cd ~/labs/cloud/extra/terraform
+docker start floci 2>/dev/null || docker run -d --name floci -p 4566:4566 floci/floci:2.7.0
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+```
+
+Instala Terraform desde developer.hashicorp.com y crea `main.tf`:
+
+`main.tf`
+
+```hcl
+terraform {
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "~> 6.0" }
+  }
+}
+
+provider "aws" {
+  region                      = "us-east-1"
+  access_key                  = "test"
+  secret_key                  = "test"
+  s3_use_path_style           = true
+  skip_credentials_validation = true
+  skip_metadata_api_check     = true
+  skip_requesting_account_id  = true
+  endpoints {
+    s3  = "http://localhost:4566"
+    sqs = "http://localhost:4566"
+  }
+}
+
+resource "aws_s3_bucket" "fotos" {
+  bucket = "aurora-fotos"
+}
+
+resource "aws_sqs_queue" "pedidos" {
+  name                       = "aurora-pedidos"
+  visibility_timeout_seconds = 30
+}
+```
+
+```bash
+terraform init -no-color > init.log
+terraform apply -auto-approve -no-color | tail -1
+aws sqs set-queue-attributes --queue-url http://localhost:4566/000000000000/aurora-pedidos --attributes VisibilityTimeout=90
+terraform plan -no-color | grep -E 'visibility|Plan:'
+```
+
+```salida
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+      ~ visibility_timeout_seconds        = 90 -> 30
+Plan: 0 to add, 1 to change, 0 to destroy.
+```
+
+Para borrar lo creado: `terraform destroy`.
+
+#### Comprueba que funciona
+
+1. Terraform avisa de la diferencia antes de tocar nada.
+2. **Rompe y comprueba · 3 min:** cambia la cola a mano con `aws sqs set-queue-attributes` y mira `plan`: propone devolverla a `30`.
+
+**Si no ves eso:** si `apply` dice que el bucket ya existe, lo creó otra lección: cambia el nombre.
+
+### Tema 6: AWS CDK: infraestructura con un lenguaje de programación · Experto · 45 min
+
+#### Explicación
+
+Escribir plantillas largas a mano cansa. Con **CDK** describes la infraestructura con TypeScript, JavaScript, Python o Java, con bucles y funciones; `synth` la traduce a **CloudFormation** y `deploy` la publica.
+
+Los **constructos** traen valores seguros por defecto y permiten reutilizar piezas. Antes del primer despliegue, `bootstrap` crea los recursos que CDK necesita en la cuenta.
+
+#### Ejemplos
+
+```animacion
+clx-cdk
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/cloud/extra/cdk && cd ~/labs/cloud/extra/cdk
+docker start floci 2>/dev/null || docker run -d --name floci -p 4566:4566 floci/floci:2.7.0
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+```
+
+```bash
+npm init -y > /dev/null
+npm i aws-cdk-lib@2 constructs@10 aws-cdk@2
+```
+
+`app.js`
+
+```js
+const { App, Stack, CfnOutput } = require('aws-cdk-lib');
+const sqs = require('aws-cdk-lib/aws-sqs');
+
+const app = new App();
+const stack = new Stack(app, 'ColasAurora');
+for (const nombre of ['pedidos', 'correos']) {
+  const cola = new sqs.Queue(stack, nombre, { queueName: `cdk-${nombre}` });
+  new CfnOutput(stack, `url-${nombre}`, { value: cola.queueUrl });
+}
+```
+
+```bash
+npx cdk synth --app "node app.js" | grep QueueName
+npx cdk bootstrap --app "node app.js"
+npx cdk deploy --app "node app.js" --require-approval never
+aws sqs list-queues --query QueueUrls --output text
+```
+
+```salida
+      QueueName: cdk-pedidos
+      QueueName: cdk-correos
+... http://localhost:4566/000000000000/cdk-correos  http://localhost:4566/000000000000/cdk-pedidos
+```
+
+#### Comprueba que funciona
+
+1. Dos colas salen de un solo bloque de código.
+2. **Rompe y comprueba · 3 min:** añade `'pedidos'` repetido a la lista y ejecuta `synth`: falla con `There is already a Construct with name 'pedidos'`.
+
+**Si no ves eso:** sin `AWS_ENDPOINT_URL`, CDK intentaría usar tu cuenta real.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -2930,6 +2930,10 @@
       {
         "title": "Alarmas: que la nube te avise",
         "fragment": "tema-4-alarmas-que-la-nube-te-avise"
+      },
+      {
+        "title": "X-Ray: seguir una petición entre servicios",
+        "fragment": "tema-5-x-ray-seguir-una-peticion-entre-servicios"
       }
     ],
     "10": [
@@ -2948,6 +2952,14 @@
       {
         "title": "Condiciones, mapeos y qué hacer cuando algo falla",
         "fragment": "tema-4-condiciones-mapeos-y-que-hacer-cuando-algo-falla"
+      },
+      {
+        "title": "Terraform: infraestructura para cualquier nube",
+        "fragment": "tema-5-terraform-infraestructura-para-cualquier-nube"
+      },
+      {
+        "title": "AWS CDK: infraestructura con un lenguaje de programación",
+        "fragment": "tema-6-aws-cdk-infraestructura-con-un-lenguaje-de-programacion"
       }
     ],
     "11": [
@@ -3020,6 +3032,10 @@
       {
         "title": "NLB, Route 53 y cómo elegir",
         "fragment": "tema-4-nlb-route-53-y-como-elegir"
+      },
+      {
+        "title": "Conectar redes: peering, Transit Gateway y VPN",
+        "fragment": "tema-5-conectar-redes-peering-transit-gateway-y-vpn"
       }
     ],
     "15": [
@@ -3114,6 +3130,14 @@
       {
         "title": "Grupos de máquinas que se reparan, y cierre",
         "fragment": "tema-4-grupos-de-maquinas-que-se-reparan-y-cierre"
+      },
+      {
+        "title": "Discos y archivos compartidos: EBS y EFS",
+        "fragment": "tema-5-discos-y-archivos-compartidos-ebs-y-efs"
+      },
+      {
+        "title": "Instancias Spot: capacidad sobrante y barata",
+        "fragment": "tema-6-instancias-spot-capacidad-sobrante-y-barata"
       }
     ],
     "20": [
@@ -3190,6 +3214,10 @@
       {
         "title": "Config: revisar que todo cumpla, y cierre",
         "fragment": "tema-4-config-revisar-que-todo-cumpla-y-cierre"
+      },
+      {
+        "title": "AWS Organizations y políticas de control (SCP)",
+        "fragment": "tema-5-aws-organizations-y-politicas-de-control-scp"
       }
     ],
     "24": [
@@ -3262,6 +3290,10 @@
       {
         "title": "Copias que nadie puede borrar, y cierre",
         "fragment": "tema-4-copias-que-nadie-puede-borrar-y-cierre"
+      },
+      {
+        "title": "Well-Architected: revisar antes de publicar",
+        "fragment": "tema-5-well-architected-revisar-antes-de-publicar"
       }
     ],
     "28": [

@@ -452,6 +452,57 @@ Aquí solo compruebas la configuración: Floci guarda los registros pero no resp
 
 **Para ir más allá:** [Subredes de una VPC](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html) · [Application Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html) · [Network Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html) · [Políticas de Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html)
 
+### Tema 5: Conectar redes: peering, Transit Gateway y VPN · Experto · 40 min
+
+#### Explicación
+
+Cada VPC está aislada. Para unir **dos** basta *peering*; con muchas, el número de conexiones se dispara y se usa un **Transit Gateway**, un concentrador al que se conecta cada red. Las tablas de rutas deciden qué tráfico va por él.
+
+Para unir tu oficina hay dos caminos: **VPN Site-to-Site** (túneles cifrados por Internet, rápida de montar) y **Direct Connect** (línea dedicada, estable y cara). Las redes que se conectan no pueden tener direcciones solapadas.
+
+#### Ejemplos
+
+```animacion
+clx-tgw
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/cloud/extra/tgw && cd ~/labs/cloud/extra/tgw
+docker start floci 2>/dev/null || docker run -d --name floci -p 4566:4566 floci/floci:2.7.0
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+```
+
+```bash
+VPC=$(aws ec2 create-vpc --cidr-block 10.1.0.0/16 --query Vpc.VpcId --output text)
+SUB=$(aws ec2 create-subnet --vpc-id $VPC --cidr-block 10.1.1.0/24 --query Subnet.SubnetId --output text)
+T=$(aws ec2 create-transit-gateway --query TransitGateway.TransitGatewayId --output text)
+aws ec2 create-transit-gateway-vpc-attachment --transit-gateway-id $T --vpc-id $VPC --subnet-ids $SUB --query TransitGatewayVpcAttachment.State --output text
+RT=$(aws ec2 create-route-table --vpc-id $VPC --query RouteTable.RouteTableId --output text)
+aws ec2 create-route --route-table-id $RT --destination-cidr-block 10.2.0.0/16 --transit-gateway-id $T --query Return --output text
+aws ec2 describe-route-tables --route-table-ids $RT --query 'RouteTables[0].Routes[].[DestinationCidrBlock,State]' --output text
+aws ec2 create-customer-gateway --type ipsec.1 --public-ip 203.0.113.10 --bgp-asn 65000 --query CustomerGateway.State --output text
+```
+
+```salida
+available
+True
+10.1.0.0/16	active
+10.2.0.0/16	active
+available
+```
+
+El *customer gateway* describe el router de tu oficina. El emulador no crea túneles VPN, así que la conexión en sí no se probó.
+
+#### Comprueba que funciona
+
+1. La tabla tiene la ruta local y la que sale por el Transit Gateway.
+2. **Rompe y comprueba · 3 min:** ejecuta `aws ec2 create-vpn-connection` en este emulador y lee el error `UnsupportedOperation`: verificar qué admite un emulador evita creer que algo quedó probado.
+
+**Si no ves eso:** sin las variables `export`, los comandos irían a tu cuenta real de AWS.
+
 ## Autoevaluación del capítulo
 
 ```practica

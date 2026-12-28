@@ -423,6 +423,50 @@ Todo el camino funciona: una línea `ERROR` en los registros → métrica `Error
 
 **Para ir más allá:** [Guía de CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [Sintaxis de filtros de registros](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html) · [Métricas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html) · [Alarmas](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html)
 
+### Tema 5: X-Ray: seguir una petición entre servicios · Experto · 35 min
+
+#### Explicación
+
+Cuando una petición atraviesa varios servicios, los registros sueltos no dicen dónde se fue el tiempo. Una **traza** reúne los **segmentos** de cada servicio bajo un mismo identificador y dibuja el **mapa de servicios**.
+
+En aplicaciones reales los segmentos los envía una librería (hoy se recomienda OpenTelemetry) y no se guarda el 100 %: se **muestrea**. Aquí enviarás uno a mano para ver de qué está hecho.
+
+#### Ejemplos
+
+```animacion
+clx-xray
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/cloud/extra/xray && cd ~/labs/cloud/extra/xray
+docker start floci 2>/dev/null || docker run -d --name floci -p 4566:4566 floci/floci:2.7.0
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+```
+
+```bash
+AHORA=$(date +%s)
+ID="1-$(printf %08x $AHORA)-$(openssl rand -hex 12)"
+aws xray put-trace-segments --trace-segment-documents "{\"name\":\"api\",\"id\":\"$(openssl rand -hex 8)\",\"trace_id\":\"$ID\",\"start_time\":$AHORA,\"end_time\":$((AHORA+1))}" --query UnprocessedTraceSegments --output text
+sleep 3
+aws xray get-trace-summaries --start-time $((AHORA-60)) --end-time $((AHORA+60)) --query 'TraceSummaries[].Duration' --output text
+aws xray get-service-graph --start-time $((AHORA-60)) --end-time $((AHORA+60)) --query 'Services[].Name' --output text
+```
+
+```salida
+1.0
+api
+```
+
+#### Comprueba que funciona
+
+1. La traza dura `1.0` segundos y el mapa muestra `api`.
+2. **Rompe y comprueba · 3 min:** consulta un intervalo de ayer (resta `86400` a las dos fechas): no aparece nada, aunque la traza existe.
+
+**Si no ves eso:** usa la misma terminal: las variables `AHORA` e `ID` no pasan a otra.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -335,6 +335,64 @@ apagado
 
 **Si no ves eso:** si el borrado de la versión funciona, el bucket no se creó con Object Lock.
 
+### Tema 5: Well-Architected: revisar antes de publicar · Experto · 40 min
+
+#### Explicación
+
+El marco **Well-Architected** de AWS es una lista de preguntas agrupada en seis pilares: **excelencia operativa, seguridad, fiabilidad, eficiencia del rendimiento, optimización de costos y sostenibilidad**. No es un examen: ayuda a ver riesgos y decidir cuáles aceptar.
+
+AWS ofrece una herramienta en la consola para registrar la revisión. Lo que se puede comprobar con un programa conviene automatizarlo; aquí revisarás dos preguntas de fiabilidad.
+
+#### Ejemplos
+
+```animacion
+clx-wa
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/labs/cloud/extra/wa && cd ~/labs/cloud/extra/wa
+docker start floci 2>/dev/null || docker run -d --name floci -p 4566:4566 floci/floci:2.7.0
+for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+```
+
+`revisar.sh`
+
+```bash
+#!/usr/bin/env bash
+# Uso: bash revisar.sh BUCKET COLA
+V=$(aws s3api get-bucket-versioning --bucket "$1" --query Status --output text)
+if [ "$V" = "Enabled" ]; then echo "OK versionado: $1"; else echo "RIESGO versionado: $1"; fi
+
+URL=$(aws sqs get-queue-url --queue-name "$2" --query QueueUrl --output text)
+D=$(aws sqs get-queue-attributes --queue-url "$URL" --attribute-names RedrivePolicy --query Attributes.RedrivePolicy --output text)
+if [ "$D" != "None" ]; then echo "OK cola de muertos: $2"; else echo "RIESGO sin cola de muertos: $2"; fi
+```
+
+```bash
+aws s3 mb s3://revision-aurora
+aws sqs create-queue --queue-name revision-cobros > /dev/null
+bash revisar.sh revision-aurora revision-cobros
+aws s3api put-bucket-versioning --bucket revision-aurora --versioning-configuration Status=Enabled
+bash revisar.sh revision-aurora revision-cobros
+```
+
+```salida
+RIESGO versionado: revision-aurora
+RIESGO sin cola de muertos: revision-cobros
+OK versionado: revision-aurora
+RIESGO sin cola de muertos: revision-cobros
+```
+
+#### Comprueba que funciona
+
+1. Una respuesta pasa a `OK` y la otra queda pendiente para que la resuelvas con una DLQ.
+2. **Rompe y comprueba · 3 min:** suspende el versionado con `Status=Suspended` y ejecuta otra vez: vuelve a salir `RIESGO`.
+
+**Si no ves eso:** si `mb` dice que el bucket existe, sigue adelante.
+
 ## Autoevaluación del capítulo
 
 ```practica

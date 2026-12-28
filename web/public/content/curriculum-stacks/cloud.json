@@ -474,7 +474,7 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Registros: grupos, flujos y eventos",
@@ -519,6 +519,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "X-Ray: seguir una petición entre servicios",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 5,
+      "fragment": "tema-5-x-ray-seguir-una-peticion-entre-servicios"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -526,7 +537,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 6,
    "topics": [
     {
      "title": "Tu primera plantilla y tu primera pila",
@@ -568,6 +579,28 @@
       "module": "10",
       "order": 4,
       "fragment": "tema-4-condiciones-mapeos-y-que-hacer-cuando-algo-falla"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Terraform: infraestructura para cualquier nube",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 5,
+      "fragment": "tema-5-terraform-infraestructura-para-cualquier-nube"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "AWS CDK: infraestructura con un lenguaje de programación",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 6,
+      "fragment": "tema-6-aws-cdk-infraestructura-con-un-lenguaje-de-programacion"
      },
      "sources": [],
      "courseSources": []
@@ -734,7 +767,7 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "VPC con subredes públicas y privadas",
@@ -776,6 +809,17 @@
       "module": "14",
       "order": 4,
       "fragment": "tema-4-nlb-route-53-y-como-elegir"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Conectar redes: peering, Transit Gateway y VPN",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 5,
+      "fragment": "tema-5-conectar-redes-peering-transit-gateway-y-vpn"
      },
      "sources": [],
      "courseSources": []
@@ -1005,7 +1049,7 @@
    "id": "19",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 6,
    "topics": [
     {
      "title": "ECR: tu registro privado de imágenes",
@@ -1047,6 +1091,28 @@
       "module": "19",
       "order": 4,
       "fragment": "tema-4-grupos-de-maquinas-que-se-reparan-y-cierre"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Discos y archivos compartidos: EBS y EFS",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 5,
+      "fragment": "tema-5-discos-y-archivos-compartidos-ebs-y-efs"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Instancias Spot: capacidad sobrante y barata",
+     "status": "actual",
+     "current": {
+      "module": "19",
+      "order": 6,
+      "fragment": "tema-6-instancias-spot-capacidad-sobrante-y-barata"
      },
      "sources": [],
      "courseSources": []
@@ -1224,7 +1290,7 @@
    "id": "23",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "CloudTrail: quién hizo qué",
@@ -1266,6 +1332,17 @@
       "module": "23",
       "order": 4,
       "fragment": "tema-4-config-revisar-que-todo-cumpla-y-cierre"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "AWS Organizations y políticas de control (SCP)",
+     "status": "actual",
+     "current": {
+      "module": "23",
+      "order": 5,
+      "fragment": "tema-5-aws-organizations-y-politicas-de-control-scp"
      },
      "sources": [],
      "courseSources": []
@@ -1432,7 +1509,7 @@
    "id": "27",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Etiquetas: cada recurso con dueño",
@@ -1474,6 +1551,17 @@
       "module": "27",
       "order": 4,
       "fragment": "tema-4-copias-que-nadie-puede-borrar-y-cierre"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Well-Architected: revisar antes de publicar",
+     "status": "actual",
+     "current": {
+      "module": "27",
+      "order": 5,
+      "fragment": "tema-5-well-architected-revisar-antes-de-publicar"
      },
      "sources": [],
      "courseSources": []
