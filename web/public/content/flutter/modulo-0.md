@@ -2,6 +2,13 @@
 
 **Sigues con:** [Módulo 1: Dart orientado a objetos, async/await y tu primera pantalla Flutter](/curso/flutter/1).
 
+
+**Si usas Mac (una sola vez en todo el curso):** para que la Terminal ignore comentarios `#` al pegar comandos en cualquier ventana futura, ejecuta una vez:
+
+```bash
+echo 'setopt interactivecomments' >> ~/.zshrc && source ~/.zshrc
+```
+
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#flutter)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.

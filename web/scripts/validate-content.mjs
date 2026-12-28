@@ -77,13 +77,16 @@ for (const { courseId, ids } of trackEntries) {
   }
 }
 
-// 1a. Paridad de temas entre los tracks y las lecciones de los cursos Spring prioritarios.
-for (const courseId of ['spring-boot', 'spring-microservices', 'ecuaciones-diferenciales', 'farologistica-360']) {
+// 1a. Paridad estricta de temas entre los tracks y las lecciones en todos los cursos.
+for (const { courseId } of trackEntries) {
   const trackPath = path.join(webDir, 'src', 'app', 'tracks', `${courseId}.track.ts`);
   const trackTopics = extractTrackModuleTopics(fs.readFileSync(trackPath, 'utf8'));
-  // En EDO, solo el módulo 2 usa sus conceptos como títulos de los temas.
-  const modules = Object.entries(expectedIndex[courseId] ?? {}).filter(([moduleId]) =>
-    courseId !== 'ecuaciones-diferenciales' || moduleId === '2');
+  const modules = Object.entries(expectedIndex[courseId] ?? {}).filter(([moduleId, lessonTopics]) => {
+    // Módulos sin encabezados "### Tema N:" (p. ej. orientación plana) o plantillas escalera EDO M0–M1.
+    if (lessonTopics.length === 0) return false;
+    if (courseId === 'ecuaciones-diferenciales' && (moduleId === '0' || moduleId === '1')) return false;
+    return true;
+  });
   for (const [moduleId, lessonTopics] of modules) {
     const declaredTopics = trackTopics.get(Number(moduleId));
     if (!declaredTopics) {

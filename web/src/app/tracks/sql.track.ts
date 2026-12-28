@@ -101,7 +101,7 @@ export const SQL_MODULES: CourseModule[] = [
     'Estrella cargada y cuadrada contra el origen'),
   m(14, 'Replicación y alta disponibilidad en PostgreSQL', 'Replicación y HA', 'Experto', '2 h', '#0e7490',
     'Lleva la base a producción seria: replicación por streaming del WAL (primario y réplicas de solo lectura), medición del lag, y failover promoviendo una réplica a primario sin caer en split-brain.',
-    ['Replicación por streaming: primario y réplica de solo lectura con pg_basebackup', 'Medir el lag de replicación con pg_stat_replication', 'Failover: promover una réplica con pg_ctl promote y por qué hace falta un punto de entrada estable', 'Repartir las lecturas entre réplicas con load_balance_hosts y reconocer la lectura atrasada'],
+    ['Replicación por streaming: primario y réplica', 'Failover: ascender una réplica cuando el primario muere', 'Repartir las lecturas entre réplicas'],
     ['Crea una réplica, confirma que recibe escrituras del primario y que rechaza escrituras propias', 'Promueve la réplica a primario y verifica con pg_is_in_recovery()'],
     ['¿Por qué una réplica de solo lectura ayuda tanto con la carga de reportes como con la disponibilidad?', '¿Qué es split-brain y por qué producción necesita fencing automático en el failover?'],
     ['WAL / streaming', 'pg_basebackup', 'pg_stat_replication', 'failover'],

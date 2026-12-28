@@ -199,7 +199,7 @@ export const ANGULAR_MODULES: CourseModule[] = [
     'Dominar: Arquitectura por features.'),
   m(28, 'Rendimiento avanzado', 'Rendimiento', 'Experto', '1 h 30 min', '#dd0031',
     'Mostrar listas enormes sin trabar el navegador, cargar imágenes de la forma correcta, dejar para después lo pesado, reutilizar filas con track, saber qué mide Angular DevTools y medir el peso de cada decisión con ng build.',
-    ['Virtualización con CdkVirtualScrollViewport', 'NgOptimizedImage', '@defer', 'track en @for', 'Angular DevTools', 'Medir con ng build', 'El error más común: itemSize sin CdkFixedSizeVirtualScroll'],
+    ['Virtualización con CdkVirtualScrollViewport', 'NgOptimizedImage', '@defer', 'track en @for', 'Medir en el navegador con Playwright', 'Medir con ng build', 'El error más común: itemSize sin CdkFixedSizeVirtualScroll'],
     ['Repite los ejemplos en tu aplicación'],
     [],
     ['Angular CDK'],

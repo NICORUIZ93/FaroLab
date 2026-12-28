@@ -9,7 +9,7 @@ const contentDir = path.join(webDir, 'public', 'content');
 const tracksDir = path.join(webDir, 'src', 'app', 'tracks');
 const courseDataPath = path.join(webDir, 'src', 'app', 'course-data.ts');
 
-export const TOPIC_META = /\s+·\s+(?:Básico|Intermedio|Avanzado|Experto|Fundamentos|Aplicación|Integración)\s+·\s+\d+(?:[–-]\d+)?\s*(?:min|h(?:\s+\d+\s*min)?)\s*$/i;
+export const TOPIC_META = /\s+·\s+(?:Básico|Intermedio|Avanzado|Experto|Máster|Fundamentos|Aplicación|Integración)\s+·\s+\d+(?:[,.]\d+)?(?:[–-]\d+(?:[,.]\d+)?)?\s*(?:min|h(?:\s+\d+\s*min)?)\s*$/i;
 const FICHA_FIRST = /^####\s+1\.\s*UBICACI[OÓ]N\b/i;
 
 export function stripFencedCode(md) {

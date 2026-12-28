@@ -2038,8 +2038,8 @@
     ],
     "6": [
       {
-        "title": "Corrección del factor de potencia e integración AC · Experto · 2,5 h",
-        "fragment": "tema-1-correccion-del-factor-de-potencia-e-integracion-ac-experto-2-5-h"
+        "title": "Corrección del factor de potencia e integración AC",
+        "fragment": "tema-1-correccion-del-factor-de-potencia-e-integracion-ac"
       }
     ]
   },
@@ -6849,8 +6849,8 @@
         "fragment": "tema-4-prueba-de-picos-y-recuperacion"
       },
       {
-        "title": "Prueba de resistencia · Máster · 25 min",
-        "fragment": "tema-5-prueba-de-resistencia-master-25-min"
+        "title": "Prueba de resistencia",
+        "fragment": "tema-5-prueba-de-resistencia"
       }
     ],
     "3": [
@@ -6871,8 +6871,8 @@
         "fragment": "tema-4-la-prueba-que-miente-por-no-comprobar"
       },
       {
-        "title": "La prueba que miente por repetir datos · Máster · 25 min",
-        "fragment": "tema-5-la-prueba-que-miente-por-repetir-datos-master-25-min"
+        "title": "La prueba que miente por repetir datos",
+        "fragment": "tema-5-la-prueba-que-miente-por-repetir-datos"
       }
     ],
     "4": [
@@ -6893,8 +6893,8 @@
         "fragment": "tema-4-encadenar-pasos-con-token-y-datos"
       },
       {
-        "title": "Controlar el ritmo · Máster · 25 min",
-        "fragment": "tema-5-controlar-el-ritmo-master-25-min"
+        "title": "Controlar el ritmo",
+        "fragment": "tema-5-controlar-el-ritmo"
       }
     ],
     "5": [
@@ -6919,8 +6919,8 @@
         "fragment": "tema-5-el-pool-de-conexiones"
       },
       {
-        "title": "Filas bloqueadas · Máster · 30 min",
-        "fragment": "tema-6-filas-bloqueadas-master-30-min"
+        "title": "Filas bloqueadas",
+        "fragment": "tema-6-filas-bloqueadas"
       }
     ],
     "6": [
@@ -6941,8 +6941,8 @@
         "fragment": "tema-4-un-servicio-externo-lento"
       },
       {
-        "title": "Límite de espera y cortacircuitos · Máster · 35 min",
-        "fragment": "tema-5-limite-de-espera-y-cortacircuitos-master-35-min"
+        "title": "Límite de espera y cortacircuitos",
+        "fragment": "tema-5-limite-de-espera-y-cortacircuitos"
       }
     ],
     "7": [
@@ -6963,12 +6963,12 @@
         "fragment": "tema-4-tercer-arreglo-la-consulta-en-bucle"
       },
       {
-        "title": "Cuarto arreglo, cobrar fuera · Máster · 30 min",
-        "fragment": "tema-5-cuarto-arreglo-cobrar-fuera-master-30-min"
+        "title": "Cuarto arreglo, cobrar fuera",
+        "fragment": "tema-5-cuarto-arreglo-cobrar-fuera"
       },
       {
-        "title": "Hasta dónde aguanta y el informe · Máster · 30 min",
-        "fragment": "tema-6-hasta-donde-aguanta-y-el-informe-master-30-min"
+        "title": "Hasta dónde aguanta y el informe",
+        "fragment": "tema-6-hasta-donde-aguanta-y-el-informe"
       }
     ]
   },

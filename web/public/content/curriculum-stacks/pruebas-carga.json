@@ -168,12 +168,12 @@
      "courseSources": []
     },
     {
-     "title": "Prueba de resistencia · Máster · 25 min",
+     "title": "Prueba de resistencia",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 5,
-      "fragment": "tema-5-prueba-de-resistencia-master-25-min"
+      "fragment": "tema-5-prueba-de-resistencia"
      },
      "sources": [],
      "courseSources": []
@@ -231,12 +231,12 @@
      "courseSources": []
     },
     {
-     "title": "La prueba que miente por repetir datos · Máster · 25 min",
+     "title": "La prueba que miente por repetir datos",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 5,
-      "fragment": "tema-5-la-prueba-que-miente-por-repetir-datos-master-25-min"
+      "fragment": "tema-5-la-prueba-que-miente-por-repetir-datos"
      },
      "sources": [],
      "courseSources": []
@@ -294,12 +294,12 @@
      "courseSources": []
     },
     {
-     "title": "Controlar el ritmo · Máster · 25 min",
+     "title": "Controlar el ritmo",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 5,
-      "fragment": "tema-5-controlar-el-ritmo-master-25-min"
+      "fragment": "tema-5-controlar-el-ritmo"
      },
      "sources": [],
      "courseSources": []
@@ -368,12 +368,12 @@
      "courseSources": []
     },
     {
-     "title": "Filas bloqueadas · Máster · 30 min",
+     "title": "Filas bloqueadas",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 6,
-      "fragment": "tema-6-filas-bloqueadas-master-30-min"
+      "fragment": "tema-6-filas-bloqueadas"
      },
      "sources": [],
      "courseSources": []
@@ -431,12 +431,12 @@
      "courseSources": []
     },
     {
-     "title": "Límite de espera y cortacircuitos · Máster · 35 min",
+     "title": "Límite de espera y cortacircuitos",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 5,
-      "fragment": "tema-5-limite-de-espera-y-cortacircuitos-master-35-min"
+      "fragment": "tema-5-limite-de-espera-y-cortacircuitos"
      },
      "sources": [],
      "courseSources": []
@@ -494,23 +494,23 @@
      "courseSources": []
     },
     {
-     "title": "Cuarto arreglo, cobrar fuera · Máster · 30 min",
+     "title": "Cuarto arreglo, cobrar fuera",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 5,
-      "fragment": "tema-5-cuarto-arreglo-cobrar-fuera-master-30-min"
+      "fragment": "tema-5-cuarto-arreglo-cobrar-fuera"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Hasta dónde aguanta y el informe · Máster · 30 min",
+     "title": "Hasta dónde aguanta y el informe",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 6,
-      "fragment": "tema-6-hasta-donde-aguanta-y-el-informe-master-30-min"
+      "fragment": "tema-6-hasta-donde-aguanta-y-el-informe"
      },
      "sources": [],
      "courseSources": []

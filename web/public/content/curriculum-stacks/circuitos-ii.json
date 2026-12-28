@@ -244,12 +244,12 @@
    "topicCount": 1,
    "topics": [
     {
-     "title": "Corrección del factor de potencia e integración AC · Experto · 2,5 h",
+     "title": "Corrección del factor de potencia e integración AC",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 1,
-      "fragment": "tema-1-correccion-del-factor-de-potencia-e-integracion-ac-experto-2-5-h"
+      "fragment": "tema-1-correccion-del-factor-de-potencia-e-integracion-ac"
      },
      "sources": [],
      "courseSources": []

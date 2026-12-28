@@ -5,7 +5,7 @@
 export type BookPageKind = 'front' | 'topic' | 'back';
 
 export const TOPIC_META =
-  /\s+·\s+(?:Básico|Intermedio|Avanzado|Experto|Fundamentos|Aplicación|Integración)\s+·\s+\d+(?:[–-]\d+)?\s*(?:min|h(?:\s+\d+\s*min)?)\s*$/i;
+  /\s+·\s+(?:Básico|Intermedio|Avanzado|Experto|Máster|Fundamentos|Aplicación|Integración)\s+·\s+\d+(?:[,.]\d+)?(?:[–-]\d+(?:[,.]\d+)?)?\s*(?:min|h(?:\s+\d+\s*min)?)\s*$/i;
 
 export function slugSource(text: string): string {
   return text.replace(TOPIC_META, '');
