@@ -16,6 +16,10 @@
 
 En la Parte 1 aprendiste a escribir funciones, clases y pruebas limpias. La Parte 2 responde otra pregunta: ¿dónde va cada clase en un servicio de verdad, con web, base de datos y avisos? La respuesta es la **arquitectura hexagonal**. Este capítulo explica la idea sin Spring; del 9 al 12 construyes el servicio de Reparto paso a paso, desde un archivo de pocas líneas hasta Spring Boot.
 
+![Arquitectura hexagonal: flujo de dependencias hacia el dominio](/content/figures/editorial/clean-code-hexagonal.svg)
+
+Observa en la figura que los adaptadores (web y base de datos) apuntan siempre hacia el dominio; el dominio nunca importa frameworks.
+
 ```mermaid
 flowchart LR
     c8["8 · La idea"] --> c9["9 · Un solo archivo"] --> c10["10 · El dominio"] --> c11["11 · Casos de uso y puertos"] --> c12["12 · Spring Boot"] --> c13["13 a 18 · Web, base de datos, pruebas"]

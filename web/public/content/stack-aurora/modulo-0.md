@@ -11,6 +11,11 @@ Este curso es transversal: reúne un **stack de producción moderno** —un back
 - Entender por qué el sistema se divide en microservicios por dominio.
 - Seguir la hoja de ruta de los módulos que vienen.
 
+
+![Arquitectura de capas del Stack Aurora](/content/figures/editorial/stack-aurora-capas.svg)
+
+Observa cómo React y Flutter consumen el mismo backend Node/TS respaldado por caché Redis, MongoDB y eventos Kafka.
+
 ## Instala el entorno desde cero
 
 Todo el backend corre sobre **Node.js 22 LTS**. Instálalo según tu sistema:

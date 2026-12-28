@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 230" role="img" aria-label="Arquitectura Hexagonal: regla de dependencias">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="780" height="230" rx="14" fill="#0f172a"/>
+  <text x="28" y="34" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">Arquitectura Hexagonal: regla de dependencias</text>
+  <text x="28" y="54" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#94a3b8">Todo apunta hacia adentro; el negocio no conoce HTTP ni SQL</text>
+  
+  <rect x="28" y="72" width="127" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="91.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Adaptador Web</text>
+  <text x="91.5" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Controller REST</text>
+  <text x="91.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">traduce HTTP</text>
+  <line x1="157" y1="120" x2="173" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="177" y="72" width="127" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="240.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Puerto Entrada</text>
+  <text x="240.5" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">UseCase (interfaz)</text>
+  <text x="240.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">contrato</text>
+  <line x1="306" y1="120" x2="322" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="326" y="72" width="127" height="96" rx="10" fill="#0f766e" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="389.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Dominio Puro</text>
+  <text x="389.5" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#ccfbf1">Entidades + Reglas</text>
+  <text x="389.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#ccfbf1">sin Spring/JPA</text>
+  <line x1="455" y1="120" x2="471" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="475" y="72" width="127" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="538.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Puerto Salida</text>
+  <text x="538.5" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Repository</text>
+  <text x="538.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">interfaz</text>
+  <line x1="604" y1="120" x2="620" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="624" y="72" width="127" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="687.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Adaptador BD</text>
+  <text x="687.5" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">JPA / Memoria</text>
+  <text x="687.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">implementación</text>
+  <text x="28" y="210" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#38bdf8">Clave: si cambias la base de datos o el framework web, el núcleo de Dominio Puro no se toca.</text>
+</svg>

@@ -37,6 +37,10 @@ Este curso usa **Java con Spring**. El código va en IntelliJ IDEA o VS Code, en
 
 `reparto-api`, el proyecto que descargaste en el punto de partida, es una sola aplicación que crea pedidos, guarda conductores, factura, manda notificaciones y publica eventos. Todo vive en un solo proyecto y corre en un solo proceso. En este curso vas a partir esa aplicación en varios servicios pequeños que se hablan por la red. Este capítulo crea los dos primeros.
 
+![Fronteras de microservicios: API Gateway, base de datos por servicio y eventos](/content/figures/editorial/microservicios-fronteras.svg)
+
+Observa la regla de oro: cada microservicio es dueño exclusivo de su base de datos y se comunica por contratos HTTP o eventos.
+
 ```mermaid
 flowchart LR
     mono["reparto-api<br/>(un solo proceso)"] -->|"se parte en"| ped["pedidos-service :8081<br/>(nuevo)"]

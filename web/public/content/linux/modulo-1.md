@@ -40,6 +40,10 @@ lista
 
 Cada programa tiene tres canales: **stdin** (0, entrada), **stdout** (1, resultado) y **stderr** (2, errores).
 
+![Canales estándar stdin, stdout, stderr y tuberías en Linux](/content/figures/editorial/linux-pipes-canales.svg)
+
+Observa que el pipe (|) conecta únicamente stdout (1) con el stdin (0) del siguiente comando; los errores viajan aparte por stderr (2).
+
 `>` manda el resultado a un archivo y **lo sobrescribe**; `>>` añade al final. `2>` hace lo mismo con los errores y `2>&1` los une al resultado.
 
 `/dev/null` descarta lo que recibe. El **código de salida** (`echo $?`) es 0 si todo fue bien.

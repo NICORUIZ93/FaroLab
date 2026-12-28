@@ -111,6 +111,10 @@ dependencias instaladas
 
 **JSX** es marcado escrito dentro de JavaScript. Vite lo convierte en llamadas que describen elementos.
 
+![Flujo unidireccional de datos en React: estado, render y eventos](/content/figures/editorial/react-flujo-datos.svg)
+
+Observa el ciclo cerrado: el estado baja como props, React actualiza el DOM y un evento del usuario pide el siguiente cambio de estado.
+
 Reglas: un componente devuelve **un** elemento raíz (puede ser el fragmento `<>...</>`), las llaves `{}` meten una expresión, `class` se escribe `className` y toda etiqueta se cierra.
 
 React **escapa** el texto que pones entre llaves: un `<script>` escrito por un usuario se muestra, no se ejecuta.

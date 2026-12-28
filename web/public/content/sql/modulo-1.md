@@ -66,6 +66,10 @@ sqlite3 -box aurora.db "SELECT COUNT(*) AS productos FROM productos;"
 
 `WHERE` deja pasar solo las filas cuya condición es verdadera. Se combinan con `AND`, `OR` y `NOT`.
 
+![Orden lógico de ejecución de una consulta SQL](/content/figures/editorial/sql-orden-ejecucion.svg)
+
+Observa que aunque escribas SELECT primero, el motor SQL ejecuta FROM y WHERE antes de agrupar y proyectar columnas.
+
 `AND` se evalúa **antes** que `OR`. Sin paréntesis, `a OR b AND c` significa `a OR (b AND c)`. Ponlos siempre que mezcles.
 
 Atajos: `BETWEEN` (rango que incluye los extremos), `IN` (lista) y `LIKE` (`%` cualquier texto, `_` un carácter).

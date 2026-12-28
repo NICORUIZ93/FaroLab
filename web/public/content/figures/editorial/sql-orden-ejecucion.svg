@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 230" role="img" aria-label="Orden lógico de ejecución de una consulta SQL">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="780" height="230" rx="14" fill="#0f172a"/>
+  <text x="28" y="34" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">Orden lógico de ejecución de una consulta SQL</text>
+  <text x="28" y="54" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#94a3b8">Por qué no puedes usar un alias del SELECT dentro del WHERE</text>
+  
+  <rect x="28" y="72" width="127" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="91.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">1. FROM / JOIN</text>
+  <text x="91.5" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Elige tablas</text>
+  <text x="91.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">cruza filas</text>
+  <line x1="157" y1="120" x2="173" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="177" y="72" width="127" height="96" rx="10" fill="#0f766e" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="240.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">2. WHERE</text>
+  <text x="240.5" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#ccfbf1">Filtra filas</text>
+  <text x="240.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#ccfbf1">antes de agrupar</text>
+  <line x1="306" y1="120" x2="322" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="326" y="72" width="127" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="389.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">3. GROUP / HAVING</text>
+  <text x="389.5" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Agrupa y filtra</text>
+  <text x="389.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">agregados</text>
+  <line x1="455" y1="120" x2="471" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="475" y="72" width="127" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="538.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">4. SELECT</text>
+  <text x="538.5" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Calcula columnas</text>
+  <text x="538.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">y alias</text>
+  <line x1="604" y1="120" x2="620" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="624" y="72" width="127" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="687.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">5. ORDER / LIMIT</text>
+  <text x="687.5" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Ordena salida</text>
+  <text x="687.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">recorta filas</text>
+  <text x="28" y="210" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#38bdf8">Clave: WHERE filtra filas individuales; HAVING filtra grupos ya agregados.</text>
+</svg>

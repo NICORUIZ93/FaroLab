@@ -14,6 +14,10 @@
 
 Una prueba sirve para tomar decisiones, y para eso hay que entender lo que imprime. Imagina que anotas cuánto tardó cada pedido y luego resumes esa lista larga en pocos números.
 
+![Curva de carga: zona estable, rodilla de capacidad y saturación](/content/figures/editorial/pruebas-carga-rodilla.svg)
+
+Observa el punto de quiebre (rodilla): antes de la rodilla el p95 apenas sube; después se forma cola y la latencia se dispara.
+
 El **promedio** (`avg`) suma todos los tiempos y divide por la cantidad. La **mediana** (`med`) es el tiempo del medio: la mitad de los pedidos tardó menos y la otra mitad más.
 
 El **percentil 95** (`p(95)`) es el tiempo que no superan 95 de cada 100 pedidos. El `p(99)` hace lo mismo con 99 de cada 100, y `max` es el peor de todos.

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 230" role="img" aria-label="Capas en iOS: SwiftUI + MVVM + Dominio puro">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="780" height="230" rx="14" fill="#0f172a"/>
+  <text x="28" y="34" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">Capas en iOS: SwiftUI + MVVM + Dominio puro</text>
+  <text x="28" y="54" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#94a3b8">Separación que permite probar reglas y ViewModel sin simulador</text>
+  
+  <rect x="28" y="72" width="164" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="110" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Vista SwiftUI</text>
+  <text x="110" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">body declarativo</text>
+  <text x="110" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">sin lógica</text>
+  <line x1="194" y1="120" x2="210" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="214" y="72" width="164" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="296" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">ViewModel</text>
+  <text x="296" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">@Observable</text>
+  <text x="296" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">estado de pantalla</text>
+  <line x1="380" y1="120" x2="396" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="400" y="72" width="164" height="96" rx="10" fill="#0f766e" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="482" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Dominio</text>
+  <text x="482" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#ccfbf1">Casos de uso</text>
+  <text x="482" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#ccfbf1">Swift puro</text>
+  <line x1="566" y1="120" x2="582" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="586" y="72" width="164" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="668" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Repositorio</text>
+  <text x="668" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Protocolo</text>
+  <text x="668" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">URLSession / disco</text>
+  <text x="28" y="210" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#38bdf8">Clave: el módulo de Dominio nunca importa SwiftUI ni UIKit; sus pruebas corren en milisegundos con swift test.</text>
+</svg>

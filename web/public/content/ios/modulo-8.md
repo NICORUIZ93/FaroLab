@@ -18,6 +18,10 @@
 
 Una pantalla que carga datos, filtra, decide una regla y dibuja, todo dentro de su `body`, solo se puede probar abriéndola. Cambiar el diseño rompe la lógica y cambiar la lógica obliga a revisar el diseño.
 
+![Arquitectura MVVM por capas en iOS](/content/figures/editorial/ios-mvvm-capas.svg)
+
+Observa cómo la Vista SwiftUI solo lee el ViewModel @Observable; las reglas viven en el Dominio y el Repositorio aísla red y disco.
+
 **Para qué sirve:** reunir en una clase el **estado** de la pantalla (qué se muestra) y sus **acciones** (qué puede hacer la persona), de modo que se pueda probar con un programa, sin ninguna vista.
 
 **Cómo se hace:** un view model es una clase `@MainActor @Observable` que no importa `SwiftUI`. Expone propiedades que la vista lee (`titulo`, `visibles`, `estado`, `aviso`), las escribe solo él (`private(set)`) y recibe el repositorio por el inicializador, como un protocolo, para poder darle uno falso.

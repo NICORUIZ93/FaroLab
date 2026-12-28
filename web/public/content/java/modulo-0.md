@@ -25,6 +25,10 @@ Este curso usa **Java**. Escribes el código en VS Code o **IntelliJ IDEA**, en 
 
 Un **programa** es una receta precisa escrita en un archivo de texto que tu computadora sigue línea por línea. En Java ese proceso ocurre en dos pasos: primero el compilador **`javac`** revisa tu archivo `.java` para detectar errores antes de arrancar, y luego la máquina virtual **`java`** (JVM) ejecuta las instrucciones traducidas.
 
+![Ciclo de compilación y ejecución en Java y la JVM](/content/figures/editorial/java-ciclo-jvm.svg)
+
+Observa las tres etapas: escribes .java, javac lo traduce a bytecode .class y la JVM lo ejecuta en cualquier sistema operativo.
+
 Regla fundamental desde el minuto uno: si dentro del archivo escribes `public class Hola`, el archivo en disco debe llamarse exactamente **`Hola.java`** (respetando mayúsculas y minúsculas). Todo lo que escribas dentro de `main` se ejecuta en orden.
 
 Antes de programar, instala **JDK 25 LTS (Eclipse Temurin)** según tu sistema operativo:
