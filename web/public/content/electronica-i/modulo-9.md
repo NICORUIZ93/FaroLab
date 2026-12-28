@@ -39,6 +39,37 @@ Un NMOS tiene \(V_{th} = 1.5\,\text{V}\), \(k_n = 2\,\text{mA/V}^2\), \(V_{GS} =
 3. Como \(V_{DS} = 4\,\text{V} \ge V_{OV} = 2.0\,\text{V}\), está en **saturación**, luego:
 \[I_D = \frac{1}{2}k_n(V_{GS} - V_{th})^2 = \frac{1}{2}(2\,\text{mA/V}^2)(2.0\,\text{V})^2 = \mathbf{4\,\text{mA}}\]
 
+### Tema 2: Cómo leer una hoja de datos · Intermedio · 35 min
+
+**Para qué sirve:** elegir una pieza y no quemarla. La hoja de datos (*datasheet*) es el contrato del fabricante.
+
+| Sección | Qué dice |
+|---|---|
+| Valores máximos absolutos | límites que **nunca** se pueden pasar |
+| Condiciones recomendadas | donde debe trabajar |
+| Características eléctricas | valores mínimo, típico y máximo |
+| Térmicas | cuánto se calienta por cada watt |
+| Encapsulado | qué pata es cuál |
+
+**Método.** Diseña con el **peor caso** (mínimo o máximo), no con el típico, y deja margen.
+
+**Ejemplo resuelto.** Un transistor con \(R_{\theta JA} = 200\ ^\circ\text{C/W}\) disipa 0,3 W a 25 °C de ambiente.
+
+1. \(T_J = 25 + 0{,}3\cdot 200 = 85\ ^\circ\text{C}\).
+2. Si el máximo es 150 °C, hay margen.
+3. A 60 °C de ambiente quedaría en 120 °C.
+
+> **Error común:** usar el valor típico de \(\beta\). Entre dos piezas iguales puede variar mucho.
+
+**Comprueba.** Con esos datos, ¿qué potencia lleva la unión a 150 °C a 25 °C de ambiente?
+
+<details>
+<summary>Ver solución</summary>
+
+\((150-25)/200 = 0{,}625\) W.
+
+</details>
+
 ## Taller 9: Elegir el MOSFET correcto para una tira LED
 
 > **Qué vas a resolver:** una tira de 12 V y 5 A controlada desde un pin de 3.3 V. Comparas dos MOSFET y calculas si hace falta disipador.
@@ -110,7 +141,7 @@ B (logic level) con 3,3 V: corriente = 4.95 A   Vds = 0.12 V   calor = 0.59 W
 | Queda encendido al soltar el pin | La compuerta guarda carga | Pon 10 kΩ de compuerta a tierra. |
 | \(P = 0.125\) W | No elevaste la corriente al cuadrado | \(I^2R\): 25, no 5. |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
 

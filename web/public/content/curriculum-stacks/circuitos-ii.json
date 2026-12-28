@@ -159,7 +159,7 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Conexión estrella (Y) y deducción de √3∠30°",
@@ -184,12 +184,34 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Cargas trifásicas desbalanceadas",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-cargas-trifasicas-desbalanceadas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Inductancia mutua y el transformador ideal",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 4,
+      "fragment": "tema-4-inductancia-mutua-y-el-transformador-ideal"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 5,
+      "fragment": "tema-5-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []
@@ -200,7 +222,7 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Función de transferencia H(jω) y diagramas de Bode",
@@ -225,12 +247,34 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Cuadripolos: parámetros Z, Y y H",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-cuadripolos-parametros-z-y-y-h"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Series de Fourier en circuitos",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 4,
+      "fragment": "tema-4-series-de-fourier-en-circuitos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 5,
+      "fragment": "tema-5-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []
@@ -241,7 +285,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 1,
+   "topicCount": 2,
    "topics": [
     {
      "title": "Corrección del factor de potencia e integración AC",
@@ -250,6 +294,17 @@
       "module": "6",
       "order": 1,
       "fragment": "tema-1-correccion-del-factor-de-potencia-e-integracion-ac"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Comprobar la respuesta en frecuencia con ngspice",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 2,
+      "fragment": "tema-2-comprobar-la-respuesta-en-frecuencia-con-ngspice"
      },
      "sources": [],
      "courseSources": []

@@ -345,7 +345,7 @@
    "id": "8",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
      "title": "Modelo de pequeña señal r_π y g_m deducidos",
@@ -359,12 +359,23 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Amplificadores de potencia: clases A, B y AB",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-amplificadores-de-potencia-clases-a-b-y-ab"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "8",
+      "order": 3,
+      "fragment": "tema-3-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []
@@ -375,7 +386,7 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 3,
    "topics": [
     {
      "title": "Regiones de corte, triodo y saturación e interruptor",
@@ -389,12 +400,23 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Cómo leer una hoja de datos",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-como-leer-una-hoja-de-datos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 3,
+      "fragment": "tema-3-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []
@@ -405,7 +427,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 2,
+   "topicCount": 6,
    "topics": [
     {
      "title": "Integrador, derivador y controlador PI con op-amps",
@@ -419,12 +441,56 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "El temporizador 555",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-el-temporizador-555"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Osciladores senoidales",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 3,
+      "fragment": "tema-3-osciladores-senoidales"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Del mundo analógico al digital: ADC y DAC",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 4,
+      "fragment": "tema-4-del-mundo-analogico-al-digital-adc-y-dac"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El op-amp real: offset, slew rate y CMRR",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 5,
+      "fragment": "tema-5-el-op-amp-real-offset-slew-rate-y-cmrr"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Ejercicios propuestos",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 6,
+      "fragment": "tema-6-ejercicios-propuestos"
      },
      "sources": [],
      "courseSources": []

@@ -50,6 +50,45 @@ En serie, la corriente del motor pasa por el banco y la tensión se reparte entr
 
 </details>
 
+### Tema 2: Comprobar la respuesta en frecuencia con ngspice · Avanzado · 40 min
+
+**Para qué sirve:** ver el diagrama de Bode de un circuito sin instrumentos y confirmar la frecuencia de corte calculada.
+
+**Netlist.** La fuente `AC 1` hace que la salida sea directamente la ganancia. Guarda como `rc.cir`:
+
+```text
+Filtro RC
+V1 in 0 AC 1
+R1 in out 10k
+C1 out 0 10n
+.control
+ac dec 20 10 100k
+meas ac fc when vdb(out)=-3.0103
+.endc
+.end
+```
+
+**Ejemplo resuelto.** Con `ngspice -b rc.cir` sale:
+
+```salida
+fc                  =  1.591563e+03
+```
+
+El cálculo da \(f_c = 1/(2\pi RC) = 1591{,}55\) Hz. ✓
+
+**Cómo leer la orden.** `ac dec 20 10 100k` recorre de 10 Hz a 100 kHz con 20 puntos por década, y `vdb` es la salida en decibeles.
+
+> **Error común:** olvidar `AC 1` en la fuente. Todas las salidas quedan en cero.
+
+**Comprueba.** Si cambias `C1` a `100n`, ¿dónde queda el corte?
+
+<details>
+<summary>Ver solución</summary>
+
+Diez veces más abajo: unos 159 Hz.
+
+</details>
+
 ## Taller 6: Quitarle la multa a una fábrica
 
 > **Qué vas a resolver:** 150 kW trifásicos, 440 V, 60 Hz, fp de 0.72. La empresa cobra si baja de 0.9. Diseñas el banco para llegar a 0.95 y revisas que no resuene con la red.

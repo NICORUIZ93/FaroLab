@@ -46,6 +46,67 @@ En un RLC serie, la reactancia total \(X(\omega) = \omega L - \frac{1}{\omega C}
 \boxed{\,Q = \frac{\omega_0 L}{R} = \frac{1}{\omega_0 R C}, \qquad B = \frac{R}{L} = \frac{\omega_0}{Q}\,}
 \]
 
+### Tema 3: Cuadripolos: parámetros Z, Y y H · Experto · 50 min
+
+**Para qué sirve:** describe una caja con entrada y salida sin saber qué hay dentro: amplificadores, filtros y líneas.
+
+| Parámetros | Ecuaciones |
+|---|---|
+| Z | \(V_1 = z_{11}I_1 + z_{12}I_2\); \(V_2 = z_{21}I_1 + z_{22}I_2\) |
+| Y | \(I_1 = y_{11}V_1 + y_{12}V_2\); \(I_2 = y_{21}V_1 + y_{22}V_2\) |
+| H | \(V_1 = h_{11}I_1 + h_{12}V_2\); \(I_2 = h_{21}I_1 + h_{22}V_2\) |
+
+**Cómo se miden.** Se anula una variable. Para \(z_{11}\) se deja la salida abierta (\(I_2 = 0\)) y se calcula \(V_1/I_1\).
+
+**Ejemplo resuelto.** Red en T: \(R_a = 10\) a la entrada, \(R_b = 20\) a la salida y \(R_c = 30\) al centro.
+
+1. \(z_{11} = R_a + R_c = 40\ \Omega\).
+2. \(z_{22} = R_b + R_c = 50\ \Omega\).
+3. \(z_{12} = z_{21} = R_c = 30\ \Omega\).
+
+La matriz Y es la inversa de la Z. Los parámetros H se usan en transistores: \(h_{21}\) es la ganancia de corriente.
+
+> **Error común:** calcular \(y_{11}\) como \(1/z_{11}\). Se miden con condiciones distintas; hay que invertir la matriz completa.
+
+**Comprueba.** ¿Cuál es el determinante de esa matriz Z?
+
+<details>
+<summary>Ver solución</summary>
+
+\(40\cdot 50 - 30^2 = 1100\ \Omega^2\).
+
+</details>
+
+### Tema 4: Series de Fourier en circuitos · Experto · 45 min
+
+**Para qué sirve:** las fuentes conmutadas entregan ondas que no son senoidales. Se descomponen en senos y se analiza cada uno con fasores.
+
+**Onda cuadrada** de \(\pm V\):
+
+\[
+v(t) = \frac{4V}{\pi}\left(\operatorname{sen}\omega_0 t + \tfrac13 \operatorname{sen}3\omega_0 t + \tfrac15\operatorname{sen}5\omega_0 t + \cdots\right)
+\]
+
+**Método.** Se calcula la salida para cada armónico y se suman en el tiempo (superposición).
+
+**Ejemplo resuelto.** \(V = 5\) entra a un filtro RC pasa-bajas cuyo corte coincide con la fundamental.
+
+1. Fundamental: \(4\cdot5/\pi = 6{,}37\) V, ganancia \(1/\sqrt{2}\), salida 4,50 V.
+2. Tercer armónico: 2,12 V, ganancia \(1/\sqrt{10}\), salida 0,67 V.
+
+El filtro deja casi solo la fundamental.
+
+> **Error común:** sumar las amplitudes de los fasores de frecuencias distintas. Se suman las señales en el tiempo.
+
+**Comprueba.** ¿Cuál es la amplitud del quinto armónico a la entrada?
+
+<details>
+<summary>Ver solución</summary>
+
+\(6{,}37/5 \approx 1{,}27\) V.
+
+</details>
+
 ## Taller 5: Sintonizar una emisora
 
 > **Qué vas a resolver:** un RLC serie para captar 1000 kHz sin que se meta la emisora vecina de 1050 kHz. Bobina de 200 µH.
@@ -122,7 +183,7 @@ La última línea de la salida sorprende: 1 mV de antena produce 100 mV en el ca
 | \(R = 2\ \Omega\) | \(B\) en hertz | Para \(R=BL\), \(B\) va en rad/s: por \(2\pi\). |
 | Mayor \(R\) da más selectividad | Confundiste serie con paralelo | En **serie**, menos resistencia es más \(Q\). |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 5: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
 

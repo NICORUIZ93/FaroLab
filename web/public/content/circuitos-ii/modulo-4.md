@@ -97,6 +97,74 @@ pista: \(P_{3\phi}=\sqrt3\,V_L I_L\cos\theta\).
 solucion: \(P_{3\phi}=\sqrt3\cdot 208\cdot 10\cdot 0.8=2882\ \text{W}\).
 ```
 
+### Tema 3: Cargas trifásicas desbalanceadas · Avanzado · 40 min
+
+**Para qué sirve:** en una instalación real las tres fases casi nunca cargan igual, y el neutro lleva la diferencia.
+
+**Con neutro (estrella, 4 hilos).** Cada fase mantiene su voltaje, así que se calcula por separado:
+
+\[
+I_a = \frac{V_{an}}{Z_a},\quad I_n = I_a + I_b + I_c
+\]
+
+**Ejemplo resuelto.** Secuencia abc, 120 V de fase, cargas resistivas de 12, 24 y 24 Ω.
+
+1. Magnitudes: 10 A, 5 A y 5 A.
+2. Ángulos: \(0^\circ\), \(-120^\circ\) y \(120^\circ\).
+3. Las dos de 5 A suman \(-5\) A.
+4. \(I_n = 10 - 5 = 5\) A.
+5. Potencia: \(120\cdot(10+5+5) = 2400\) W.
+
+**Sin neutro.** El punto central de la carga se desplaza y unas fases reciben más voltaje que otras. Se resuelve por mallas o con el teorema de Millman.
+
+> **Error común:** usar \(P = \sqrt3 V_L I_L\cos\phi\). Solo vale balanceado; aquí se suman las tres fases.
+
+**Comprueba.** Con tres cargas de 24 Ω, ¿cuánto vale \(I_n\)?
+
+<details>
+<summary>Ver solución</summary>
+
+Cero: tres corrientes de 5 A separadas 120° se cancelan.
+
+</details>
+
+### Tema 4: Inductancia mutua y el transformador ideal · Avanzado · 50 min
+
+**Para qué sirve:** es el principio de los cargadores, las subestaciones y el aislamiento entre circuitos.
+
+**Inductancia mutua.** La corriente de una bobina induce voltaje en otra:
+
+\[
+V_1 = j\omega L_1 I_1 + j\omega M I_2,\quad M = k\sqrt{L_1L_2}
+\]
+
+El **punto** marca los terminales con la misma polaridad. El acople \(k\) va de 0 a 1.
+
+**Transformador ideal** (\(k = 1\), sin pérdidas), con \(N_1\) y \(N_2\) vueltas:
+
+\[
+\frac{V_2}{V_1} = \frac{N_2}{N_1},\quad \frac{I_2}{I_1} = \frac{N_1}{N_2},\quad Z_{vista} = \left(\frac{N_1}{N_2}\right)^2 Z_L
+\]
+
+**Ejemplo resuelto.** 120 V, relación 10 a 1 y carga de 6 Ω.
+
+1. \(V_2 = 12\) V e \(I_2 = 2\) A.
+2. \(I_1 = 0{,}2\) A.
+3. La fuente ve \(100\cdot 6 = 600\ \Omega\), y \(120/600 = 0{,}2\) A. ✓
+
+**Simulación.** La relación de inductancias es el cuadrado de la de vueltas: 100 mH y 25 mH con `K1 L1 L2 1` dan una relación de 2 a 1.
+
+> **Error común:** esperar que un transformador funcione con corriente continua. Sin cambio de flujo no hay voltaje inducido.
+
+**Comprueba.** Para que 8 Ω se vean como 800 Ω, ¿qué relación de vueltas necesitas?
+
+<details>
+<summary>Ver solución</summary>
+
+\((N_1/N_2)^2 = 100\), así que 10 a 1.
+
+</details>
+
 ## Taller 4: El mismo motor en estrella y en triángulo
 
 > **Qué vas a resolver:** tres impedancias de \(6+j8\ \Omega\) en una red de 208 V de línea, primero en Y y después en Δ. Es el arranque «estrella-triángulo» que usan los motores industriales.
@@ -169,7 +237,7 @@ potencia total en el tiempo: entre 2596 y 2596 W
 | Corriente de línea 20.8 A en Δ | Diste la de fase | En Δ la de línea es \(\sqrt3\) veces mayor. |
 | \(P = 1499\) W en estrella | Multiplicaste por \(\sqrt3\) la potencia de una fase | Son **3** cargas: \(3P_f\). El \(\sqrt3\) va con \(V_LI_L\). |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 5: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
 

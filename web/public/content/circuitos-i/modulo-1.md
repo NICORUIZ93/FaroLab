@@ -263,6 +263,37 @@ pista: Con \(I = 2{,}25\ \text{A}\), la de 4 Ω de entrada se lleva \(4 \cdot 2{
 solucion: \(18 - 4 \cdot 2{,}25 = 9\ \text{V}\) (o \(2{,}25 \cdot 4\ \Omega\) del equivalente).
 ```
 
+### Tema 6: El multímetro y el osciloscopio · Básico · 40 min
+
+**Para qué sirve:** son los ojos del laboratorio. Sin medir no puedes saber si el circuito hace lo que calculaste.
+
+| Quieres medir | Cómo se conecta | Cuidado |
+|---|---|---|
+| Voltaje | en **paralelo** con el elemento | elige DC o AC |
+| Corriente | en **serie**, abriendo el circuito | usa la entrada de corriente |
+| Resistencia | con la fuente **apagada** | suelta una pata del componente |
+
+**El osciloscopio** dibuja el voltaje en el tiempo. El eje horizontal se ajusta en segundos por división y el vertical en volts por división. La pinza negra de la sonda va a tierra.
+
+**Por qué el orden importa.** En modo corriente el multímetro es casi un cable: puesto en paralelo con una fuente hace un corto y quema su fusible.
+
+**Ejemplo resuelto.** Una onda ocupa 4 divisiones de alto pico a pico con 2 V/div, y un ciclo ocupa 5 divisiones con 0,2 ms/div.
+
+1. \(V_{pp} = 4\cdot 2 = 8\) V, así que la amplitud es 4 V.
+2. \(T = 5\cdot 0{,}2 = 1\) ms, así que \(f = 1\) kHz.
+3. Si es senoidal, \(V_{rms} = 4/\sqrt2 \approx 2{,}83\) V, que es lo que marcaría el multímetro en AC.
+
+> **Error común:** dejar las puntas en la entrada de corriente y luego medir un voltaje.
+
+**Comprueba.** ¿Cómo mides la corriente de un LED ya armado?
+
+<details>
+<summary>Ver solución</summary>
+
+Abres el circuito en un punto de esa rama y pones el multímetro en serie, en modo corriente.
+
+</details>
+
 ## Taller 1: Cuatro circuitos, dos leyes
 
 > **Qué vas a hacer:** resolver a mano los divisores, la red mixta y el circuito de Kirchhoff de este capítulo, y luego comprobar todo con Python. Al final, verificar la transformación estrella-delta en un puente desequilibrado, resolviéndolo de dos formas distintas.

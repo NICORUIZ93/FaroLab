@@ -164,6 +164,49 @@ pista: En CC estable no circula corriente; toda la tensión de la fuente queda e
 solucion: \(v_C(\infty) = 12\ \text{V}\): sin corriente no hay caída en R ni en L, así que el capacitor queda con toda la tensión de la fuente.
 ```
 
+### Tema 4: Simular antes de armar: ngspice · Intermedio · 45 min
+
+**Para qué sirve:** comprobar un cálculo o probar un diseño sin quemar piezas. LTspice usa el mismo lenguaje SPICE con ventanas.
+
+**La netlist.** Cada línea es un componente: nombre, los dos nodos y el valor. El nodo `0` es tierra. La primera línea es siempre el título.
+
+**Ejemplo resuelto.** El divisor de 12 V a 5 V. Guarda esto como `divisor.cir`:
+
+```text
+Divisor de tension
+V1 in 0 DC 12
+R1 in out 7k
+R2 out 0 5k
+.control
+op
+print v(out)
+.endc
+.end
+```
+
+Se ejecuta con `ngspice -b divisor.cir` y responde:
+
+```salida
+v(out) = 5.000000e+00
+```
+
+Coincide con \(12\cdot 5/12 = 5\) V.
+
+**Instalación.** En Ubuntu, `sudo apt install ngspice`; en macOS, `brew install ngspice`.
+
+**Cuidado con los sufijos.** `k` es mil, `m` es milésima y `meg` es un millón.
+
+> **Error común:** escribir `1M` creyendo que es un megaohmio. SPICE lo lee como un miliohmio.
+
+**Comprueba.** Cambia `R2` a `14k`. ¿Qué voltaje sale?
+
+<details>
+<summary>Ver solución</summary>
+
+\(12\cdot 14/21 = 8\) V.
+
+</details>
+
 ## Taller 7: Los tres casos de un RLC serie
 
 > **Qué vas a hacer:** para el mismo \(L\) y \(C\), variar \(R\) y ver cómo el circuito pasa de sobreamortiguado a crítico y a subamortiguado, comprobando las raíces con Python.

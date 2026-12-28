@@ -35,6 +35,134 @@ u(t) = -\left[\frac{R_f}{R_1}\,e(t) + \frac{1}{R_1 C_f}\int_0^t e(\tau)\,d\tau\r
 
 ![Controlador analógico PI con amplificador operacional](/content/figures/circuitos/c23-opamp-pi.svg)
 
+### Tema 2: El temporizador 555 · Intermedio · 45 min
+
+**Para qué sirve:** genera retardos y ondas cuadradas sin programar nada.
+
+**Cómo funciona.** Dos comparadores vigilan un capacitor en \(\tfrac13\) y \(\tfrac23\) de la fuente y mueven un biestable que enciende la salida.
+
+**Monoestable** (un pulso por disparo):
+
+\[
+T = 1{,}1\,R\,C
+\]
+
+**Astable** (oscila solo), con \(R_1\), \(R_2\) y \(C\):
+
+\[
+f = \frac{1{,}44}{(R_1 + 2R_2)\,C},\quad D = \frac{R_1 + R_2}{R_1 + 2R_2}
+\]
+
+**Ejemplo resuelto.** \(R_1 = R_2 = 10\) kΩ, \(C = 10\ \mu\)F.
+
+1. \(f = 1{,}44/(30000\cdot 10^{-5}) = 4{,}8\) Hz.
+2. \(D = 20/30 = 66{,}7\%\).
+
+**Por qué no llega a 50 %.** El capacitor se carga por \(R_1 + R_2\) y se descarga solo por \(R_2\).
+
+> **Error común:** dejar la pata 4 (reset) al aire. Va a la fuente.
+
+**Comprueba.** ¿Cuánto dura el pulso con \(R = 100\) kΩ y \(C = 100\ \mu\)F?
+
+<details>
+<summary>Ver solución</summary>
+
+\(1{,}1\cdot 10^5\cdot 10^{-4} = 11\) s.
+
+</details>
+
+### Tema 3: Osciladores senoidales · Avanzado · 40 min
+
+**Para qué sirve:** generan la señal de reloj o de prueba sin ninguna entrada.
+
+**Criterio de Barkhausen.** Para oscilar, la ganancia del lazo debe valer 1 y su fase total \(0^\circ\) (o \(360^\circ\)).
+
+**Puente de Wien** (un op-amp, dos \(R\) y dos \(C\) iguales):
+
+\[
+f_0 = \frac{1}{2\pi RC},\quad \text{ganancia del amplificador} = 3
+\]
+
+**Por qué 3.** La red RC entrega exactamente un tercio a \(f_0\), sin desfase. Se arranca con ganancia algo mayor que 3 y se limita con diodos o un termistor.
+
+**Ejemplo resuelto.** \(R = 10\) kΩ y \(C = 10\) nF: \(f_0 = 1592\) Hz. Para ganancia 3 en un no inversor, \(R_f = 2R_g\): 20 kΩ y 10 kΩ.
+
+**Cristal de cuarzo.** Cuando se necesita precisión, como en el reloj de un microcontrolador, el cuarzo reemplaza a la red RC.
+
+> **Error común:** ganancia exactamente menor que 3. La oscilación muere.
+
+**Comprueba.** ¿Qué pasa con ganancia 5 sin limitador?
+
+<details>
+<summary>Ver solución</summary>
+
+La amplitud crece hasta recortarse contra las fuentes y la onda deja de ser senoidal.
+
+</details>
+
+### Tema 4: Del mundo analógico al digital: ADC y DAC · Avanzado · 45 min
+
+**Para qué sirve:** un microcontrolador solo entiende números. El ADC convierte voltaje en número y el DAC hace lo contrario.
+
+**Resolución.** Con \(N\) bits hay \(2^N\) niveles. El escalón es:
+
+\[
+\Delta = \frac{V_{ref}}{2^N}
+\]
+
+**Ejemplo resuelto.** ADC de 10 bits con 5 V.
+
+1. \(\Delta = 5/1024 = 4{,}88\) mV.
+2. 2,0 V dan el código \(\lfloor 2{,}0/0{,}00488\rfloor = 409\).
+3. El código 409 representa 1,997 V.
+
+**Muestreo.** Hay que tomar muestras a más del doble de la frecuencia más alta. Un filtro pasa-bajas previo (*antialiasing*) elimina lo que sobra.
+
+**Tipos.** SAR: el habitual en microcontroladores. Sigma-delta: mucha resolución, lento. Flash: muy rápido, pocos bits. El DAC R-2R usa solo dos valores de resistencia.
+
+> **Error común:** creer que más bits arreglan una referencia inestable. El error de \(V_{ref}\) pasa entero al resultado.
+
+**Comprueba.** ¿Cuál es el escalón de un ADC de 12 bits a 3,3 V?
+
+<details>
+<summary>Ver solución</summary>
+
+\(3{,}3/4096 = 0{,}806\) mV.
+
+</details>
+
+### Tema 5: El op-amp real: offset, slew rate y CMRR · Avanzado · 40 min
+
+**Para qué sirve:** explica por qué el circuito armado no hace exactamente lo que dice el modelo ideal.
+
+| Parámetro | Qué es | Efecto |
+|---|---|---|
+| Offset \(V_{os}\) | voltaje de error en la entrada | salida distinta de cero sin señal |
+| GBW | ganancia por ancho de banda | a más ganancia, menos frecuencia |
+| Slew rate (SR) | máxima velocidad de cambio de la salida | la senoide se vuelve triángulo |
+| CMRR | rechazo de lo común a las dos entradas | ruido que se cuela |
+
+**Fórmulas.** Sin distorsión hace falta \(SR \ge 2\pi f V_p\). El ancho de banda es \(GBW/G\).
+
+**Ejemplo resuelto.** SR de 0,5 V/µs, GBW de 1 MHz, ganancia 100.
+
+1. Ancho de banda: \(10\) kHz.
+2. Con 10 V de pico, la frecuencia máxima por slew rate es \(0{,}5\cdot10^6/(2\pi\cdot 10) = 7958\) Hz.
+3. Offset de 2 mV por 100 da 0,2 V en la salida.
+
+**CMRR.** 80 dB significa que lo común se amplifica 10 000 veces menos que la diferencia.
+
+> **Error común:** revisar solo el ancho de banda. Con señales grandes manda el slew rate.
+
+**Comprueba.** ¿Qué SR pide una senoide de 5 V de pico a 100 kHz?
+
+<details>
+<summary>Ver solución</summary>
+
+\(2\pi\cdot 10^5\cdot 5 = 3{,}14\) V/µs.
+
+</details>
+
 ## Taller 10: Un termostato que no tiembla
 
 > **Qué vas a resolver:** un comparador enciende un calentador a 25 °C. Con ruido en el sensor, prende y apaga decenas de veces. Con dos resistencias le das histéresis y lo calmas.
@@ -111,7 +239,7 @@ Es un trato: aceptas que la temperatura suba y baje un poco, a cambio de que el 
 | Los umbrales salen iguales | \(R_2\) muy grande | La separación es \(5\frac{R_1}{R_1+R_2}\). |
 | Un integrador se va a la fuente sin señal | Integra el pequeño error propio del op-amp | Pon una resistencia grande en paralelo con el capacitor. |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 6: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
 

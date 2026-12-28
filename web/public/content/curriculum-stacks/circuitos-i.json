@@ -69,7 +69,7 @@
    "id": "1",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 6,
    "topics": [
     {
      "title": "La ley de Ohm",
@@ -122,6 +122,17 @@
       "module": "1",
       "order": 5,
       "fragment": "tema-5-reduccion-de-redes-y-transformacion-estrella-delta"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El multímetro y el osciloscopio",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 6,
+      "fragment": "tema-6-el-multimetro-y-el-osciloscopio"
      },
      "sources": [],
      "courseSources": []
@@ -392,7 +403,7 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "La ecuación característica y los tres casos",
@@ -423,6 +434,17 @@
       "module": "7",
       "order": 3,
       "fragment": "tema-3-la-respuesta-al-escalon"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Simular antes de armar: ngspice",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 4,
+      "fragment": "tema-4-simular-antes-de-armar-ngspice"
      },
      "sources": [],
      "courseSources": []

@@ -1896,6 +1896,10 @@
       {
         "title": "Reducción de redes y transformación estrella-delta",
         "fragment": "tema-5-reduccion-de-redes-y-transformacion-estrella-delta"
+      },
+      {
+        "title": "El multímetro y el osciloscopio",
+        "fragment": "tema-6-el-multimetro-y-el-osciloscopio"
       }
     ],
     "2": [
@@ -2000,6 +2004,10 @@
       {
         "title": "La respuesta al escalón",
         "fragment": "tema-3-la-respuesta-al-escalon"
+      },
+      {
+        "title": "Simular antes de armar: ngspice",
+        "fragment": "tema-4-simular-antes-de-armar-ngspice"
       }
     ]
   },
@@ -2066,8 +2074,16 @@
         "fragment": "tema-2-resolver-por-fase-y-potencia-trifasica"
       },
       {
+        "title": "Cargas trifásicas desbalanceadas",
+        "fragment": "tema-3-cargas-trifasicas-desbalanceadas"
+      },
+      {
+        "title": "Inductancia mutua y el transformador ideal",
+        "fragment": "tema-4-inductancia-mutua-y-el-transformador-ideal"
+      },
+      {
         "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "fragment": "tema-5-ejercicios-propuestos"
       }
     ],
     "5": [
@@ -2080,14 +2096,26 @@
         "fragment": "tema-2-resonancia-rlc-factor-de-calidad-q-y-ancho-de-banda"
       },
       {
+        "title": "Cuadripolos: parámetros Z, Y y H",
+        "fragment": "tema-3-cuadripolos-parametros-z-y-y-h"
+      },
+      {
+        "title": "Series de Fourier en circuitos",
+        "fragment": "tema-4-series-de-fourier-en-circuitos"
+      },
+      {
         "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "fragment": "tema-5-ejercicios-propuestos"
       }
     ],
     "6": [
       {
         "title": "Corrección del factor de potencia e integración AC",
         "fragment": "tema-1-correccion-del-factor-de-potencia-e-integracion-ac"
+      },
+      {
+        "title": "Comprobar la respuesta en frecuencia con ngspice",
+        "fragment": "tema-2-comprobar-la-respuesta-en-frecuencia-con-ngspice"
       }
     ]
   },
@@ -4442,8 +4470,12 @@
         "fragment": "tema-1-modelo-de-pequena-senal-r-y-g-m-deducidos"
       },
       {
+        "title": "Amplificadores de potencia: clases A, B y AB",
+        "fragment": "tema-2-amplificadores-de-potencia-clases-a-b-y-ab"
+      },
+      {
         "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "fragment": "tema-3-ejercicios-propuestos"
       }
     ],
     "9": [
@@ -4452,8 +4484,12 @@
         "fragment": "tema-1-regiones-de-corte-triodo-y-saturacion-e-interruptor"
       },
       {
+        "title": "Cómo leer una hoja de datos",
+        "fragment": "tema-2-como-leer-una-hoja-de-datos"
+      },
+      {
         "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "fragment": "tema-3-ejercicios-propuestos"
       }
     ],
     "10": [
@@ -4462,8 +4498,24 @@
         "fragment": "tema-1-integrador-derivador-y-controlador-pi-con-op-amps"
       },
       {
+        "title": "El temporizador 555",
+        "fragment": "tema-2-el-temporizador-555"
+      },
+      {
+        "title": "Osciladores senoidales",
+        "fragment": "tema-3-osciladores-senoidales"
+      },
+      {
+        "title": "Del mundo analógico al digital: ADC y DAC",
+        "fragment": "tema-4-del-mundo-analogico-al-digital-adc-y-dac"
+      },
+      {
+        "title": "El op-amp real: offset, slew rate y CMRR",
+        "fragment": "tema-5-el-op-amp-real-offset-slew-rate-y-cmrr"
+      },
+      {
         "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "fragment": "tema-6-ejercicios-propuestos"
       }
     ]
   },

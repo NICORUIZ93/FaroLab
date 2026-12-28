@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 2061,
+  "currentTopics": 2074,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 2061,
+  "provisionalTopics": 2074,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -504,11 +504,11 @@
    "id": "circuitos-i",
    "asset": "content/curriculum-stacks/circuitos-i.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 33,
+   "currentTopicCount": 35,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 33,
+   "topicCount": 35,
    "moduleCount": 8,
    "bookCount": 0,
    "courseCount": 0,
@@ -524,7 +524,7 @@
      "id": "1",
      "kind": "current",
      "title": null,
-     "topicCount": 5
+     "topicCount": 6
     },
     {
      "id": "2",
@@ -560,7 +560,7 @@
      "id": "7",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 4
     }
    ]
   },
@@ -568,11 +568,11 @@
    "id": "circuitos-ii",
    "asset": "content/curriculum-stacks/circuitos-ii.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 18,
+   "currentTopicCount": 23,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 18,
+   "topicCount": 23,
    "moduleCount": 7,
    "bookCount": 0,
    "courseCount": 0,
@@ -606,19 +606,19 @@
      "id": "4",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 5
     },
     {
      "id": "5",
      "kind": "current",
      "title": null,
-     "topicCount": 3
+     "topicCount": 5
     },
     {
      "id": "6",
      "kind": "current",
      "title": null,
-     "topicCount": 1
+     "topicCount": 2
     }
    ]
   },
@@ -1418,11 +1418,11 @@
    "id": "electronica-i",
    "asset": "content/curriculum-stacks/electronica-i.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 31,
+   "currentTopicCount": 37,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 31,
+   "topicCount": 37,
    "moduleCount": 11,
    "bookCount": 0,
    "courseCount": 0,
@@ -1480,19 +1480,19 @@
      "id": "8",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 3
     },
     {
      "id": "9",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 3
     },
     {
      "id": "10",
      "kind": "current",
      "title": null,
-     "topicCount": 2
+     "topicCount": 6
     }
    ]
   },

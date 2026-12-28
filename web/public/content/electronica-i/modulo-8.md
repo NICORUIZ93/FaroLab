@@ -39,6 +39,36 @@ En emisor común (con \(R_E\) puenteada por un capacitor en AC), el voltaje de s
 
 ![Amplificador BJT en pequeña señal](/content/figures/circuitos/c20-bjt-divisor.svg)
 
+### Tema 2: Amplificadores de potencia: clases A, B y AB · Avanzado · 45 min
+
+**Para qué sirve:** mover un parlante o un motor pide corriente, y la etapa de salida decide cuánta energía se va en calor.
+
+| Clase | Conduce cada transistor | Rendimiento máximo teórico | Defecto |
+|---|---|---|---|
+| A | todo el ciclo | 25 % con carga resistiva, 50 % con transformador o bobina | gasta aun sin señal |
+| B | medio ciclo | 78,5 % | distorsión de cruce |
+| AB | algo más de medio ciclo | entre A y B | equilibrio habitual en audio |
+
+**Distorsión de cruce.** En clase B, con la señal cerca de cero ningún transistor conduce porque \(V_{BE}\) no llega a 0,7 V. La clase AB pone dos diodos que los dejan apenas encendidos.
+
+**Ejemplo resuelto.** Clase B con \(\pm 12\) V, 8 Ω y 10 V de pico a la salida.
+
+1. \(P_L = 10^2/(2\cdot 8) = 6{,}25\) W.
+2. Potencia de la fuente: \(2\cdot 12\cdot \dfrac{10}{8\pi} = 9{,}55\) W.
+3. Rendimiento: \(6{,}25/9{,}55 = 65{,}4\%\).
+4. Calor entre los dos transistores: \(3{,}3\) W.
+
+> **Error común:** dimensionar el disipador para la potencia máxima de salida. El peor calor ocurre con señal intermedia.
+
+**Comprueba.** ¿Qué rendimiento da la clase B si el pico llega a 12 V?
+
+<details>
+<summary>Ver solución</summary>
+
+El máximo: \(\pi/4 = 78{,}5\%\).
+
+</details>
+
 ## Taller 8: El amplificador del módulo 7, con señal
 
 > **Qué vas a resolver:** el circuito con divisor (\(I_C=1.83\) mA, \(R_C=2.2\) kΩ, \(R_E=680\ \Omega\)) amplifica un micrófono. Hallas la ganancia con y sin capacitor de emisor, y descubres cuál distorsiona.
@@ -111,7 +141,7 @@ Ganancia y calidad se cambian una por otra. Con \(R_E\) tienes poca ganancia, ca
 | \(A_v\) positiva | Perdiste la inversión | Más corriente de colector baja \(V_C\). |
 | La medida da la mitad | Conectaste una carga | La ganancia usa \(R_C\parallel R_L\). |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Ejercicios propuestos · Aplicación · 60 min
 
 #### Ejercicio 1 (Nivel 1 · Básico)
 
