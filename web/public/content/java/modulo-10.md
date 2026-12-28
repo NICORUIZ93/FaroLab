@@ -329,6 +329,107 @@ ConcurrentHashMap.merge CAF-001: 40000
 
 ---
 
+### Tema 6: Scoped Values · Experto · 40 min
+
+#### Explicación
+
+A veces un dato (el usuario de la petición, un identificador de rastreo) lo necesitan métodos muy abajo, y pasarlo como parámetro por todos ensucia el código. `ThreadLocal` lo resolvía, pero es mutable y hay que acordarse de limpiarlo.
+
+Un **`ScopedValue`** (estable desde Java 25) se **liga a un bloque**: `where(CLAVE, valor).run(...)`. Todo lo que se llame dentro lo lee; al salir desaparece solo y nadie puede cambiarlo a mitad de camino. Encaja con los hilos virtuales, que pueden ser miles.
+
+#### Ejemplos
+
+```animacion
+jx-scoped
+```
+
+`Contexto.java`
+
+```java
+public class Contexto {
+    static final ScopedValue<String> USUARIO = ScopedValue.newInstance();
+
+    static void registrar(String accion) {
+        System.out.println(USUARIO.get() + " -> " + accion);
+    }
+
+    public static void main(String[] args) {
+        ScopedValue.where(USUARIO, "ana").run(() -> registrar("compra"));
+        ScopedValue.where(USUARIO, "luis").run(() -> registrar("devolución"));
+        System.out.println("fuera del alcance, ¿hay usuario? " + USUARIO.isBound());
+    }
+}
+```
+
+```bash
+java Contexto.java
+```
+
+```salida
+ana -> compra
+luis -> devolución
+fuera del alcance, ¿hay usuario? false
+```
+
+#### Comprueba que funciona
+
+1. Cada llamada ve su propio usuario y fuera del bloque no queda ninguno.
+2. **Rompe y comprueba · 3 min:** agrega `registrar("sin alcance");` al inicio de `main`: `NoSuchElementException: ScopedValue not bound`.
+
+**Si no ves eso:** antes de Java 25 era una función de vista previa; revisa `java -version`.
+
+### Tema 7: Concurrencia estructurada · Experto · 45 min
+
+#### Explicación
+
+Si lanzas dos tareas en paralelo y una falla, con un `ExecutorService` la otra sigue corriendo sin dueño. La **concurrencia estructurada** trata las tareas como una sola unidad: viven dentro de un bloque `try`, `join()` las espera y, si una falla, **cancela las demás**.
+
+En Java 25 sigue en **vista previa** (su API puede cambiar), por eso se ejecuta con `--enable-preview`.
+
+#### Ejemplos
+
+```animacion
+jx-estructurada
+```
+
+`Ficha.java`
+
+```java
+import java.util.concurrent.StructuredTaskScope;
+
+public class Ficha {
+    static String precio() throws InterruptedException { Thread.sleep(300); return "1200"; }
+    static String stock() throws InterruptedException { Thread.sleep(300); return "8"; }
+
+    public static void main(String[] args) throws Exception {
+        long inicio = System.nanoTime();
+        try (var scope = StructuredTaskScope.open()) {
+            var p = scope.fork(Ficha::precio);
+            var s = scope.fork(Ficha::stock);
+            scope.join();   // espera a las dos; si una falla, cancela la otra
+            System.out.println("precio " + p.get() + ", stock " + s.get());
+        }
+        System.out.println("en menos de 500 ms: " + ((System.nanoTime() - inicio) / 1_000_000 < 500));
+    }
+}
+```
+
+```bash
+java --enable-preview --source 25 Ficha.java
+```
+
+```salida
+precio 1200, stock 8
+en menos de 500 ms: true
+```
+
+#### Comprueba que funciona
+
+1. Cada tarea tarda 300 ms y el total queda por debajo de 500: corrieron a la vez.
+2. **Rompe y comprueba · 3 min:** haz que `stock()` lance `new IllegalStateException("sin inventario")`: `join()` falla con `FailedException` y no se imprime la ficha.
+
+**Si no ves eso:** si dice que la API es de vista previa, falta `--enable-preview`; el código es para JDK 25.
+
 ## Taller 10: Motor concurrente de inventario con Virtual Threads y AtomicInteger
 
 **Objetivo:** compilar y ejecutar los cuatro programas de concurrencia en OpenJDK 25 demostrando cierre limpio de pools, timeouts con fallback, 200 Virtual Threads en ~64 ms y eliminación total de condiciones de carrera.

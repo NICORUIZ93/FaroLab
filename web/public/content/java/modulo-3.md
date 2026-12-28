@@ -358,6 +358,55 @@ Con orElseGet (ausente): 990
 
 **Para ir más allá:** consulta la guía oficial de [java.util.stream](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html) y [java.util.Optional](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html).
 
+### Tema 6: Gatherers: agrupar y acumular en un Stream · Experto · 40 min
+
+#### Explicación
+
+Un `Stream` trae operaciones intermedias fijas: `map`, `filter`, `sorted`. Para partir en lotes, mirar ventanas de elementos o llevar un acumulado había que salirse del stream. Desde Java 24, **`gather`** acepta operaciones intermedias propias, y **`Gatherers`** trae las más pedidas.
+
+`windowFixed(n)` corta en lotes (enviar de 100 en 100), `windowSliding(n)` desliza una ventana (promedios móviles) y `scan` entrega cada acumulado parcial (el saldo tras cada venta).
+
+#### Ejemplos
+
+```animacion
+jx-gatherers
+```
+
+`Lotes.java`
+
+```java
+import java.util.List;
+import java.util.stream.Gatherers;
+import java.util.stream.Stream;
+
+public class Lotes {
+    public static void main(String[] args) {
+        List<Integer> ventas = List.of(10, 20, 30, 40, 50);
+
+        System.out.println("lotes:    " + ventas.stream().gather(Gatherers.windowFixed(2)).toList());
+        System.out.println("ventanas: " + ventas.stream().gather(Gatherers.windowSliding(3)).toList());
+        System.out.println("acumulado: " + ventas.stream().gather(Gatherers.scan(() -> 0, Integer::sum)).toList());
+    }
+}
+```
+
+```bash
+java Lotes.java
+```
+
+```salida
+lotes:    [[10, 20], [30, 40], [50]]
+ventanas: [[10, 20, 30], [20, 30, 40], [30, 40, 50]]
+acumulado: [10, 30, 60, 100, 150]
+```
+
+#### Comprueba que funciona
+
+1. Compara las tres líneas: el último lote queda incompleto y las ventanas se solapan.
+2. **Rompe y comprueba · 3 min:** cambia `windowFixed(2)` por `windowFixed(0)`: `IllegalArgumentException: 'windowSize' must be greater than zero`.
+
+**Si no ves eso:** `gather` necesita Java 24 o superior: revisa `java -version`.
+
 ## Autoevaluación del capítulo
 
 ```practica

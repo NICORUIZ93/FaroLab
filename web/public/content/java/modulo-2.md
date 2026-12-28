@@ -330,6 +330,84 @@ Suma (Double): 23.4
 
 **Para ir más allá:** consulta la guía oficial de [Java Collections Framework](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/doc-files/coll-index.html) y [Java Generics Wildcards](https://docs.oracle.com/javase/tutorial/java/generics/wildcards.html).
 
+### Tema 5: Nulos bajo control con JSpecify · Experto · 50 min
+
+#### Explicación
+
+`NullPointerException` es el fallo más común en Java porque el tipo `String` no dice si puede ser `null`. **JSpecify** son anotaciones estándar para decirlo: con `@NullMarked` nada es `null` salvo lo marcado con `@Nullable`.
+
+Las anotaciones por sí solas no revisan nada: una herramienta las lee. Aquí es **NullAway**, que corre dentro del compilador y convierte el posible fallo en un error **antes de ejecutar**. En un proyecto real se configura en Gradle o Maven.
+
+#### Ejemplos
+
+```animacion
+jx-jspecify
+```
+
+**Preparación** (descarga las herramientas en la carpeta del ejercicio)
+
+```bash
+mkdir -p lib
+curl -sSfLo lib/error_prone_core.jar https://repo1.maven.org/maven2/com/google/errorprone/error_prone_core/2.54.0/error_prone_core-2.54.0-with-dependencies.jar
+curl -sSfLo lib/nullaway.jar https://repo1.maven.org/maven2/com/uber/nullaway/nullaway/0.14.4/nullaway-0.14.4.jar
+curl -sSfLo lib/jspecify.jar https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
+curl -sSfLo lib/dataflow.jar https://repo1.maven.org/maven2/org/checkerframework/dataflow-nullaway/4.5.0/dataflow-nullaway-4.5.0.jar
+curl -sSfLo lib/checker-qual.jar https://repo1.maven.org/maven2/org/checkerframework/checker-qual/4.0.0/checker-qual-4.0.0.jar
+```
+
+`Cliente.java`
+
+```java
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
+@NullMarked   // aquí nada es null salvo que se diga
+public class Cliente {
+    static @Nullable String buscarCorreo(int id) {
+        return id == 1 ? "ana@aurora.co" : null;
+    }
+
+    public static void main(String[] args) {
+        String correo = buscarCorreo(1);
+        System.out.println(correo.length());
+    }
+}
+```
+
+`revisar.sh`
+
+```bash
+#!/bin/sh
+# Compila con Error Prone + NullAway: los fallos de null salen al compilar
+P=jdk.compiler/com.sun.tools.javac
+javac \
+  -J--add-exports=$P.api=ALL-UNNAMED -J--add-exports=$P.file=ALL-UNNAMED \
+  -J--add-exports=$P.main=ALL-UNNAMED -J--add-exports=$P.model=ALL-UNNAMED \
+  -J--add-exports=$P.parser=ALL-UNNAMED -J--add-exports=$P.processing=ALL-UNNAMED \
+  -J--add-exports=$P.tree=ALL-UNNAMED -J--add-exports=$P.util=ALL-UNNAMED \
+  -J--add-opens=$P.code=ALL-UNNAMED -J--add-opens=$P.comp=ALL-UNNAMED \
+  -XDcompilePolicy=simple --should-stop=ifError=FLOW -XDaddTypeAnnotationsToSymbol=true \
+  -processorpath lib/error_prone_core.jar:lib/nullaway.jar:lib/dataflow.jar:lib/checker-qual.jar \
+  -cp lib/jspecify.jar -d out \
+  "-Xplugin:ErrorProne -XepDisableAllChecks -Xep:NullAway:ERROR -XepOpt:NullAway:OnlyNullMarked=true" \
+  "$@"
+```
+
+```bash
+sh revisar.sh Cliente.java
+```
+
+```salida
+Cliente.java:12: error: [NullAway] dereferenced expression 'correo' is @Nullable
+```
+
+#### Comprueba que funciona
+
+1. El compilador señala la línea donde usas `correo` sin comprobarlo.
+2. **Rompe y comprueba · 3 min:** envuelve la línea en `if (correo != null) { ... }` y repite: ya no hay error. Cambiar `buscarCorreo(2)` por `(1)` no basta, porque el tipo sigue diciendo que puede ser `null`.
+
+**Si no ves eso:** los cinco `.jar` deben estar en `lib/`; `ls -l lib` no debe mostrar archivos vacíos.
+
 ## Autoevaluación del capítulo
 
 ```practica

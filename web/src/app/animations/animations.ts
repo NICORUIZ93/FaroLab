@@ -220,6 +220,7 @@ import { RX02_ESTADO, RX02_EVENTOS, RX02_INMUTABLE } from './codigo-vivo/react-m
 import { RX03_CONDICIONAL, RX03_LISTA, RX03_KEY } from './codigo-vivo/react-m03-v4';
 import { RXT_TS, RXT_ESTILOS, RXT_REDUCER, RXT_REF, RXT_FORM, RXT_JWT, RXT_WS, RXT_LAZY, RXT_ERR, RXT_E2E, RXT_NEXT } from './codigo-vivo/react-temas-v1';
 import { NGT_PWA, NGT_MATERIAL, NGT_TAILWIND, NGT_WS, NGT_I18N } from './codigo-vivo/angular-temas-v1';
+import { JX_GATHER, JX_SCOPED, JX_ESTRUCT, JX_ANOT, JX_JSPEC, JX_GRAAL } from './codigo-vivo/java-temas-v1';
 import { RX04_EFECTO, RX04_FETCH, RX04_CARRERA } from './codigo-vivo/react-m04-v4';
 import { RX05_STORE, RX05_ACCIONES, RX05_COMPONENTES } from './codigo-vivo/react-m05-v4';
 import { RX06_RUTAS, RX06_PARAMS, RX06_FORMULARIO } from './codigo-vivo/react-m06-v4';
@@ -1650,6 +1651,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'ng-tailwind': { title: ANIMATION_TITLES['ng-tailwind'], component: CodigoVivoComponent, inputs: { config: NGT_TAILWIND } },
   'ng-websocket': { title: ANIMATION_TITLES['ng-websocket'], component: CodigoVivoComponent, inputs: { config: NGT_WS } },
   'ng-i18n': { title: ANIMATION_TITLES['ng-i18n'], component: CodigoVivoComponent, inputs: { config: NGT_I18N } },
+  'jx-gatherers': { title: ANIMATION_TITLES['jx-gatherers'], component: CodigoVivoComponent, inputs: { config: JX_GATHER } },
+  'jx-scoped': { title: ANIMATION_TITLES['jx-scoped'], component: CodigoVivoComponent, inputs: { config: JX_SCOPED } },
+  'jx-estructurada': { title: ANIMATION_TITLES['jx-estructurada'], component: CodigoVivoComponent, inputs: { config: JX_ESTRUCT } },
+  'jx-anotaciones': { title: ANIMATION_TITLES['jx-anotaciones'], component: CodigoVivoComponent, inputs: { config: JX_ANOT } },
+  'jx-jspecify': { title: ANIMATION_TITLES['jx-jspecify'], component: CodigoVivoComponent, inputs: { config: JX_JSPEC } },
+  'jx-graalvm': { title: ANIMATION_TITLES['jx-graalvm'], component: CodigoVivoComponent, inputs: { config: JX_GRAAL } },
   'rx04-efecto': { title: ANIMATION_TITLES['rx04-efecto'], component: CodigoVivoComponent, inputs: { config: RX04_EFECTO } },
   'rx04-fetch': { title: ANIMATION_TITLES['rx04-fetch'], component: CodigoVivoComponent, inputs: { config: RX04_FETCH } },
   'rx04-carrera': { title: ANIMATION_TITLES['rx04-carrera'], component: CodigoVivoComponent, inputs: { config: RX04_CARRERA } },

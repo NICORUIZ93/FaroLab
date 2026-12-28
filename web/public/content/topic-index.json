@@ -5773,6 +5773,10 @@
       {
         "title": "Genéricos seguros: clases, métodos y comodines (? extends / ? super)",
         "fragment": "tema-4-genericos-seguros-clases-metodos-y-comodines-extends-super"
+      },
+      {
+        "title": "Nulos bajo control con JSpecify",
+        "fragment": "tema-5-nulos-bajo-control-con-jspecify"
       }
     ],
     "3": [
@@ -5795,6 +5799,10 @@
       {
         "title": "Optional sin abusos: ausencia explícita en retornos",
         "fragment": "tema-5-optional-sin-abusos-ausencia-explicita-en-retornos"
+      },
+      {
+        "title": "Gatherers: agrupar y acumular en un Stream",
+        "fragment": "tema-6-gatherers-agrupar-y-acumular-en-un-stream"
       }
     ],
     "4": [
@@ -5949,6 +5957,14 @@
       {
         "title": "Concurrencia sin carreras: AtomicInteger, ConcurrentHashMap y ReentrantLock",
         "fragment": "tema-5-concurrencia-sin-carreras-atomicinteger-concurrenthashmap-y-reentrantlock"
+      },
+      {
+        "title": "Scoped Values",
+        "fragment": "tema-6-scoped-values"
+      },
+      {
+        "title": "Concurrencia estructurada",
+        "fragment": "tema-7-concurrencia-estructurada"
       }
     ],
     "11": [
@@ -5989,6 +6005,10 @@
       {
         "title": "Evolucionar APIs sin romper clientes: default methods y @Deprecated(since, forRemoval)",
         "fragment": "tema-5-evolucionar-apis-sin-romper-clientes-default-methods-y-deprecated-since-forremoval"
+      },
+      {
+        "title": "Anotaciones propias y reflexión",
+        "fragment": "tema-6-anotaciones-propias-y-reflexion"
       }
     ],
     "13": [
@@ -6033,6 +6053,10 @@
       {
         "title": "Empaquetado ligero para contenedores: jdeps, runtime mínimo con jlink y AppCDS",
         "fragment": "tema-6-empaquetado-ligero-para-contenedores-jdeps-runtime-minimo-con-jlink-y-appcds"
+      },
+      {
+        "title": "Binario nativo con GraalVM",
+        "fragment": "tema-7-binario-nativo-con-graalvm"
       }
     ],
     "15": [

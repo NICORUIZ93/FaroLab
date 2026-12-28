@@ -176,7 +176,7 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Elegir entre List, Set y Map según el acceso real",
@@ -221,6 +221,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Nulos bajo control con JSpecify",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 5,
+      "fragment": "tema-5-nulos-bajo-control-con-jspecify"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -228,7 +239,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 6,
    "topics": [
     {
      "title": "Lambdas e interfaces funcionales: Predicate, Function, Consumer y Supplier",
@@ -281,6 +292,17 @@
       "module": "3",
       "order": 5,
       "fragment": "tema-5-optional-sin-abusos-ausencia-explicita-en-retornos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Gatherers: agrupar y acumular en un Stream",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 6,
+      "fragment": "tema-6-gatherers-agrupar-y-acumular-en-un-stream"
      },
      "sources": [],
      "courseSources": []
@@ -669,7 +691,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 7,
    "topics": [
     {
      "title": "ExecutorService y cierre ordenado (shutdown / awaitTermination) sin fugas",
@@ -722,6 +744,28 @@
       "module": "10",
       "order": 5,
       "fragment": "tema-5-concurrencia-sin-carreras-atomicinteger-concurrenthashmap-y-reentrantlock"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Scoped Values",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 6,
+      "fragment": "tema-6-scoped-values"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Concurrencia estructurada",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 7,
+      "fragment": "tema-7-concurrencia-estructurada"
      },
      "sources": [],
      "courseSources": []
@@ -784,7 +828,7 @@
    "id": "12",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 6,
    "topics": [
     {
      "title": "Builder fluido con validación de invariantes en build()",
@@ -837,6 +881,17 @@
       "module": "12",
       "order": 5,
       "fragment": "tema-5-evolucionar-apis-sin-romper-clientes-default-methods-y-deprecated-since-forremoval"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Anotaciones propias y reflexión",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 6,
+      "fragment": "tema-6-anotaciones-propias-y-reflexion"
      },
      "sources": [],
      "courseSources": []
@@ -899,7 +954,7 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 6,
+   "topicCount": 7,
    "topics": [
     {
      "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace (-Xmx y HeapDump)",
@@ -963,6 +1018,17 @@
       "module": "14",
       "order": 6,
       "fragment": "tema-6-empaquetado-ligero-para-contenedores-jdeps-runtime-minimo-con-jlink-y-appcds"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Binario nativo con GraalVM",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 7,
+      "fragment": "tema-7-binario-nativo-con-graalvm"
      },
      "sources": [],
      "courseSources": []

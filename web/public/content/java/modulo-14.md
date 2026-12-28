@@ -299,6 +299,57 @@ Precio final Tienda Aurora: 1615 centavos
 
 ---
 
+### Tema 7: Binario nativo con GraalVM · Experto · 50 min
+
+#### Explicación
+
+La JVM arranca, carga clases y va optimizando mientras corre. **GraalVM Native Image** compila todo por adelantado a un **ejecutable del sistema**: arranca en milisegundos, usa menos memoria y no necesita Java instalado. Sirve para funciones en la nube y herramientas de consola.
+
+El costo: compilar tarda más, el binario es de un solo sistema operativo (aquí Linux, por eso se ejecuta en Docker) y solo incluye lo que se puede descubrir al compilar; lo que se carga por **reflexión** hay que declararlo en la configuración.
+
+#### Ejemplos
+
+```animacion
+jx-graalvm
+```
+
+`Cargar.java`
+
+```java
+public class Cargar {
+    public static class Pago {}
+
+    public static void main(String[] args) throws Exception {
+        var nombre = args.length > 0 ? args[0] : "Cargar$Pago";
+        System.out.println("cargada: " + Class.forName(nombre).getSimpleName());
+    }
+}
+```
+
+```bash
+docker run --rm -v "$PWD":/app -w /app --entrypoint bash ghcr.io/graalvm/native-image-community:25 -c \
+  'javac Cargar.java && native-image -o cargar Cargar && ./cargar'
+```
+
+```salida
+Exception in thread "main" java.lang.ClassNotFoundException: Cargar$Pago
+```
+
+**Cómo se arregla:** declara la clase que se carga por reflexión y vuelve a ejecutar el mismo comando; ahora imprime `cargada: Pago`.
+
+`META-INF/native-image/reachability-metadata.json`
+
+```json
+{ "reflection": [ { "type": "Cargar$Pago" } ] }
+```
+
+#### Comprueba que funciona
+
+1. La compilación tarda uno o dos minutos y el programa **falla**: la clase se pide por un nombre que solo se conoce al ejecutar, así que no quedó en el binario.
+2. **Rompe y comprueba · 3 min:** dentro del comando cambia `./cargar` por `java Cargar`: en la JVM imprime `cargada: Pago`. El mismo código, dos resultados.
+
+**Si no ves eso:** Docker debe estar encendido y con al menos 4 GB de memoria.
+
 ## Taller 14: Diagnóstico en vivo con jcmd/JFR y runtime mínimo con jlink
 
 **Objetivo:** ejecutar de principio a fin las herramientas clínicas de producción incluidas en OpenJDK 25 sobre `ServidorDiagnostico` y `MotorPreciosApp`.

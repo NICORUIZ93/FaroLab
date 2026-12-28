@@ -427,6 +427,63 @@ Decorator con IVA: 1511
 
 ---
 
+### Tema 6: Anotaciones propias y reflexión · Experto · 45 min
+
+#### Explicación
+
+Una **anotación** es una etiqueta sobre tu código (`@Override`, `@Test`). Sola no hace nada: alguien tiene que leerla. La **reflexión** permite a un programa inspeccionar sus clases mientras corre. Juntas son la base de Spring, JPA y JUnit.
+
+`@Retention(RUNTIME)` conserva la etiqueta en ejecución y `@Target` limita dónde puede ponerse. La reflexión es potente pero más lenta y el compilador no la revisa: úsala en piezas de infraestructura, no en la lógica diaria.
+
+#### Ejemplos
+
+```animacion
+jx-anotaciones
+```
+
+`Reporte.java`
+
+```java
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import java.lang.annotation.ElementType;
+
+public class Reporte {
+    @Retention(RetentionPolicy.RUNTIME)     // visible mientras corre el programa
+    @Target(ElementType.RECORD_COMPONENT)
+    @interface Columna { String value(); }
+
+    record Producto(@Columna("Nombre") String nombre, @Columna("Precio") int precio, String interno) {}
+
+    public static void main(String[] args) throws Exception {
+        var fila = new Producto("Caja", 1200, "no mostrar");
+        for (var campo : Producto.class.getRecordComponents()) {
+            var columna = campo.getAnnotation(Columna.class);
+            if (columna != null) {
+                System.out.println(columna.value() + ": " + campo.getAccessor().invoke(fila));
+            }
+        }
+    }
+}
+```
+
+```bash
+java Reporte.java
+```
+
+```salida
+Nombre: Caja
+Precio: 1200
+```
+
+#### Comprueba que funciona
+
+1. El campo `interno` no aparece porque no lleva `@Columna`.
+2. **Rompe y comprueba · 3 min:** cambia `RetentionPolicy.RUNTIME` por `CLASS`: no imprime nada, la etiqueta ya no existe al ejecutar.
+
+**Si no ves eso:** `@Target` debe incluir el lugar donde pusiste la anotación.
+
 ## Taller 12: Motor de precios extensible con patrones modernos
 
 **Objetivo:** compilar y ejecutar en OpenJDK 25 el motor de patrones `DemoPatronesAurora` validando invariantes en `Builder`, selección funcional con `Map` y composición en cadena de `Decorator` con evolución compatible de interfaces.
