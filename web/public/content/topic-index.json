@@ -5669,6 +5669,14 @@
       {
         "title": "Contraste, modo oscuro y las guías de interfaz de Apple",
         "fragment": "tema-4-contraste-modo-oscuro-y-las-guias-de-interfaz-de-apple"
+      },
+      {
+        "title": "Localización e internacionalización con String Catalogs y Locale",
+        "fragment": "tema-5-localizacion-e-internacionalizacion-con-string-catalogs-y-locale"
+      },
+      {
+        "title": "Perfilado de CPU y memoria con Instruments (Time Profiler y Leaks)",
+        "fragment": "tema-6-perfilado-de-cpu-y-memoria-con-instruments-time-profiler-y-leaks"
       }
     ],
     "11": [
@@ -5687,6 +5695,14 @@
       {
         "title": "Manifiesto de privacidad, TestFlight y revisión",
         "fragment": "tema-4-manifiesto-de-privacidad-testflight-y-revision"
+      },
+      {
+        "title": "Compras dentro de la app y suscripciones con StoreKit 2",
+        "fragment": "tema-5-compras-dentro-de-la-app-y-suscripciones-con-storekit-2"
+      },
+      {
+        "title": "Integración continua para iOS con Xcode Cloud y GitHub Actions",
+        "fragment": "tema-6-integracion-continua-para-ios-con-xcode-cloud-y-github-actions"
       }
     ],
     "12": [
@@ -5705,6 +5721,14 @@
       {
         "title": "Sincronización con reintentos: cola de salida, retroceso e idempotencia",
         "fragment": "tema-4-sincronizacion-con-reintentos-cola-de-salida-retroceso-e-idempotencia"
+      },
+      {
+        "title": "Autenticación con Sign in with Apple (AuthenticationServices)",
+        "fragment": "tema-5-autenticacion-con-sign-in-with-apple-authenticationservices"
+      },
+      {
+        "title": "Notificaciones push con APNs y UserNotifications",
+        "fragment": "tema-6-notificaciones-push-con-apns-y-usernotifications"
       }
     ],
     "13": [
@@ -5723,6 +5747,18 @@
       {
         "title": "UIKit y SwiftUI en las dos direcciones",
         "fragment": "tema-4-uikit-y-swiftui-en-las-dos-direcciones"
+      },
+      {
+        "title": "Widgets de pantalla de inicio con WidgetKit y TimelineProvider",
+        "fragment": "tema-5-widgets-de-pantalla-de-inicio-con-widgetkit-y-timelineprovider"
+      },
+      {
+        "title": "Mapas con MapKit y ubicación responsable con CoreLocation",
+        "fragment": "tema-6-mapas-con-mapkit-y-ubicacion-responsable-con-corelocation"
+      },
+      {
+        "title": "Captura de fotos y cámara con PhotosUI y AVFoundation",
+        "fragment": "tema-7-captura-de-fotos-y-camara-con-photosui-y-avfoundation"
       }
     ],
     "14": [
@@ -5741,6 +5777,10 @@
       {
         "title": "Interfaz: cada estado en SwiftUI, comprobado en el simulador",
         "fragment": "tema-4-interfaz-cada-estado-en-swiftui-comprobado-en-el-simulador"
+      },
+      {
+        "title": "Inferencia local en el dispositivo con Core ML",
+        "fragment": "tema-5-inferencia-local-en-el-dispositivo-con-core-ml"
       }
     ]
   },

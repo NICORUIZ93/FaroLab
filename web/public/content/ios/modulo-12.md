@@ -1007,6 +1007,143 @@ Las dos operaciones pendientes estaban en el archivo cuando se creó la segunda 
 
 **Para ir más allá:** [Almacenar claves en el llavero](https://developer.apple.com/documentation/security/keychain-services) · [Mitigar ataques de intermediario con certificados](https://developer.apple.com/documentation/security/preventing-insecure-network-connections) · [Registro unificado](https://developer.apple.com/documentation/os/logging) · [MetricKit](https://developer.apple.com/documentation/metrickit)
 
+### Tema 5: Autenticación con Sign in with Apple (AuthenticationServices) · Experto · 40 min
+
+#### Explicación
+
+Si tu app iOS ofrece inicio de sesión con terceros (Google, Facebook), Apple exige incluir también **Sign in with Apple** (`AuthenticationServices`). Devuelve un identificador estable (`user`), un `identityToken` JWT que valida tu backend y, opcionalmente, nombre y correo (real o privado `@privaterelay.appleid.com`).
+
+El fallo más frecuente en producción: Apple **solo envía `fullName` y `email` la primera vez** que el usuario autoriza tu app. En los inicios siguientes llegan en `nil`, así que nunca debes sobrescribir el perfil guardado con valores vacíos.
+
+#### Ejemplos
+
+```animacion
+ios12-sign-in-apple
+```
+
+El diálogo nativo `SignInWithAppleButton` requiere capacidad firmada con cuenta Apple Developer; la lógica de conservación de perfil ante valores `nil` se comprueba con `swift test`.
+
+`Sources/RutaExtra/SignInApple.swift`
+
+```swift
+public struct PerfilApple: Equatable, Sendable {
+    public let userId: String
+    public let nombre: String?
+    public let email: String?
+    public init(userId: String, nombre: String?, email: String?) {
+        self.userId = userId; self.nombre = nombre; self.email = email
+    }
+}
+
+public func fusionarCredencialApple(
+    existente: PerfilApple?,
+    nuevoUserId: String,
+    nuevoNombre: String?,
+    nuevoEmail: String?
+) -> PerfilApple {
+    PerfilApple(
+        userId: nuevoUserId,
+        nombre: nuevoNombre ?? existente?.nombre,
+        email: nuevoEmail ?? existente?.email
+    )
+}
+```
+
+`Tests/RutaExtraTests/SignInAppleTests.swift`
+
+```swift
+import Testing
+@testable import RutaExtra
+
+@Test func signInWithAppleConservaNombreEnSegundoLogin() {
+    let primero = fusionarCredencialApple(existente: nil, nuevoUserId: "001234.abc", nuevoNombre: "Ana", nuevoEmail: "ana@privaterelay.appleid.com")
+    let segundo = fusionarCredencialApple(existente: primero, nuevoUserId: "001234.abc", nuevoNombre: nil, nuevoEmail: nil)
+    #expect(segundo.nombre == "Ana")
+    #expect(segundo.email == "ana@privaterelay.appleid.com")
+}
+```
+
+```bash
+swift test --filter signInWithAppleConservaNombreEnSegundoLogin
+```
+
+```salida
+✔ Test signInWithAppleConservaNombreEnSegundoLogin() passed after 0.001 seconds.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `swift test --filter signInWithAppleConservaNombreEnSegundoLogin` y confirma que el segundo login conserva nombre y correo.
+2. **Rompe y comprueba · 2 min:** cambia `nuevoNombre ?? existente?.nombre` por `nuevoNombre` y repite `swift test`. Fallará al perder `"Ana"` y quedar en `nil`.
+
+**Si no ves eso:** en producción guarda `userId` en el Keychain y verifica el JWT `identityToken` en tu servidor contra las claves públicas de Apple.
+
+### Tema 6: Notificaciones push con APNs y UserNotifications · Experto · 40 min
+
+#### Explicación
+
+Las notificaciones push en iOS pasan siempre por **APNs** (*Apple Push Notification service*). Tu app pide permiso con `UNUserNotificationCenter.current().requestAuthorization`, solicita registro remoto y recibe en el delegado un `deviceToken: Data` binario que debes convertir a hexadecimal antes de enviarlo a tu backend.
+
+Cuando llega una notificación, su JSON trae la clave reservada `aps` (`alert`, `badge`, `sound`) junto a claves propias (como `guia`) para abrir la pantalla correcta sin confiar ciegamente en campos faltantes.
+
+#### Ejemplos
+
+```animacion
+ios12-push
+```
+
+El envío real por APNs requiere llave `.p8` de cuenta Apple Developer y un iPhone físico (o archivo `.apns` arrastrado al simulador); el formateo del token y la decodificación del payload se verifican con `swift test`.
+
+`Sources/RutaExtra/PushAPNs.swift`
+
+```swift
+import Foundation
+
+public func hexDeviceToken(_ data: Data) -> String {
+    data.map { String(format: "%02x", $0) }.joined()
+}
+
+public struct PayloadPush: Decodable, Equatable, Sendable {
+    public struct Aps: Decodable, Equatable, Sendable {
+        public let alert: String
+        public let badge: Int
+    }
+    public let aps: Aps
+    public let guia: String
+}
+```
+
+`Tests/RutaExtraTests/PushTests.swift`
+
+```swift
+import Testing
+import Foundation
+@testable import RutaExtra
+
+@Test func pushFormateaTokenHexYDecodificaPayload() throws {
+    let hex = hexDeviceToken(Data([0x0a, 0xff, 0x10]))
+    #expect(hex == "0aff10")
+    let json = #"{"aps":{"alert":"Pedido en camino","badge":2},"guia":"G-42"}"#.data(using: .utf8)!
+    let p = try JSONDecoder().decode(PayloadPush.self, from: json)
+    #expect(p.guia == "G-42" && p.aps.badge == 2)
+}
+```
+
+```bash
+swift test --filter pushFormateaTokenHexYDecodificaPayload
+```
+
+```salida
+✔ Test pushFormateaTokenHexYDecodificaPayload() passed after 0.001 seconds.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `swift test --filter pushFormateaTokenHexYDecodificaPayload` y verifica `0aff10` y `G-42`.
+2. **Rompe y comprueba · 2 min:** cambia `"%02x"` por `"%x"` en `hexDeviceToken` y repite la prueba. `0x0a` perderá el cero inicial (`"aff10"`) y el token quedará corrupto para APNs.
+
+**Si no ves eso:** en simulador puedes probar banners locales arrastrando un archivo `.apns` con el campo `"Simulator Target Bundle"` directamente sobre la ventana del iPhone.
+
 ## Autoevaluación del capítulo
 
 ```practica

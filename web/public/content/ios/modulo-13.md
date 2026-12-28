@@ -1210,6 +1210,185 @@ La vista **aparece** en la pantalla, pero el controlador no figura como hijo: a 
 
 **Para ir más allá:** [Animaciones en SwiftUI](https://developer.apple.com/documentation/swiftui/animations) · [Protocolo Layout](https://developer.apple.com/documentation/swiftui/layout) · [UIViewRepresentable](https://developer.apple.com/documentation/swiftui/uiviewrepresentable) · [Controladores hijos en UIKit](https://developer.apple.com/documentation/uikit/uiviewcontroller/addchild(_:))
 
+### Tema 5: Widgets de pantalla de inicio con WidgetKit y TimelineProvider · Experto · 45 min
+
+#### Explicación
+
+Un widget de **WidgetKit** no es una mini-app ejecutándose en segundo plano: el sistema lo renderiza como una instantánea estática basada en una **línea de tiempo (`Timeline`)** de entradas (`TimelineEntry`) precalculadas para las próximas horas y lo despierta con presupuesto limitado.
+
+Tu app principal y la extensión del widget comparten datos mediante **App Groups** (`UserDefaults(suiteName:)` o archivo compartido) y solicitan refresco cuando cambia un pedido llamando a `WidgetCenter.shared.reloadAllTimelines()`.
+
+#### Ejemplos
+
+```animacion
+ios13-widgets
+```
+
+La extensión de widget exige un target `Widget Extension` en Xcode; la generación de entradas horarias de la línea de tiempo se prueba en Swift puro con `swift test`.
+
+`Sources/RutaExtra/WidgetTimeline.swift`
+
+```swift
+import Foundation
+
+public struct EntradaWidget: Equatable, Sendable {
+    public let fecha: Date
+    public let pendientes: Int
+}
+
+public func generarEntradasWidget(inicio: Date, pendientes: Int, horas: Int) -> [EntradaWidget] {
+    (0..<max(1, horas)).map { h in
+        EntradaWidget(fecha: inicio.addingTimeInterval(Double(h) * 3600), pendientes: pendientes)
+    }
+}
+```
+
+`Tests/RutaExtraTests/WidgetTests.swift`
+
+```swift
+import Testing
+import Foundation
+@testable import RutaExtra
+
+@Test func widgetGeneraLineaDeTiempoHoraria() {
+    let inicio = Date(timeIntervalSince1970: 1_700_000_000)
+    let entradas = generarEntradasWidget(inicio: inicio, pendientes: 4, horas: 3)
+    #expect(entradas.count == 3)
+    #expect(entradas[2].fecha.timeIntervalSince(inicio) == 7200)
+}
+```
+
+```bash
+swift test --filter widgetGeneraLineaDeTiempoHoraria
+```
+
+```salida
+✔ Test widgetGeneraLineaDeTiempoHoraria() passed after 0.001 seconds.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `swift test --filter widgetGeneraLineaDeTiempoHoraria` y verifica las 3 entradas separadas exactamente por 3600 segundos.
+2. **Rompe y comprueba · 2 min:** pasa `horas: 0` en una nueva aserción `#expect(generarEntradasWidget(inicio: inicio, pendientes: 4, horas: 0).count == 1)`: gracias a `max(1, horas)`, el widget nunca entrega una línea de tiempo vacía.
+
+**Si no ves eso:** evita hacer llamadas de red lentas dentro de `placeholder(in:)`; ese método debe devolver datos instantáneos para la galería de widgets.
+
+### Tema 6: Mapas con MapKit y ubicación responsable con CoreLocation · Experto · 40 min
+
+#### Explicación
+
+En SwiftUI moderno, **MapKit** (`Map`, `Marker`, `UserAnnotation`) dibuja mapas nativos con aceleración gráfica, mientras **CoreLocation** (`CLLocationManager`, `CLLocation`) entrega coordenadas y calcula distancias geodésicas exactas sobre el elipsoide terrestre.
+
+Pide siempre el mínimo permiso necesario (`NSLocationWhenInUseUsageDescription` en `Info.plist`) y explica al usuario para qué sirve antes de disparar el diálogo del sistema.
+
+#### Ejemplos
+
+```animacion
+ios13-mapas
+```
+
+El GPS físico y el diálogo de permiso del sistema requieren simulador o iPhone; `CLLocation.distance(from:)` de `CoreLocation` sí corre de verdad en macOS con `swift test`.
+
+`Sources/RutaExtra/MapasUbicacion.swift`
+
+```swift
+import CoreLocation
+
+public func distanciaEnMetros(desde: CLLocationCoordinate2D, hasta: CLLocationCoordinate2D) -> Int {
+    let a = CLLocation(latitude: desde.latitude, longitude: desde.longitude)
+    let b = CLLocation(latitude: hasta.latitude, longitude: hasta.longitude)
+    return Int(a.distance(from: b).rounded())
+}
+```
+
+`Tests/RutaExtraTests/MapasTests.swift`
+
+```swift
+import Testing
+import CoreLocation
+@testable import RutaExtra
+
+@Test func coreLocationCalculaDistanciaReal() {
+    let plaza = CLLocationCoordinate2D(latitude: 4.5981, longitude: -74.0758)
+    let parque = CLLocationCoordinate2D(latitude: 4.6584, longitude: -74.0935)
+    let metros = distanciaEnMetros(desde: plaza, hasta: parque)
+    #expect(metros > 6500 && metros < 7500)
+}
+```
+
+```bash
+swift test --filter coreLocationCalculaDistanciaReal
+```
+
+```salida
+✔ Test coreLocationCalculaDistanciaReal() passed after 0.001 seconds.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `swift test --filter coreLocationCalculaDistanciaReal` y confirma que la distancia geodésica entre ambos puntos de Bogotá cae entre 6,5 km y 7,5 km.
+2. **Rompe y comprueba · 2 min:** invierte latitud y longitud en `parque` (`latitude: -74.0935, longitude: 4.6584`) y repite la prueba. La distancia saltará a miles de kilómetros y la prueba fallará.
+
+**Si no ves eso:** en una app iOS real, si olvidas `NSLocationWhenInUseUsageDescription` en `Info.plist`, iOS ignora silenciosamente la solicitud de permiso.
+
+### Tema 7: Captura de fotos y cámara con PhotosUI y AVFoundation · Experto · 40 min
+
+#### Explicación
+
+Para elegir fotos de la galería usa **`PhotosPicker`** (`PhotosUI`): corre fuera de tu proceso y no pide permiso a toda la fototeca. Para tomar una foto en vivo con control total (enfoque, escaneo de códigos) usa **`AVFoundation`** (`AVCaptureSession`) declarando `NSCameraUsageDescription` en `Info.plist`.
+
+Antes de abrir la sesión de captura comprueba `AVCaptureDevice.authorizationStatus(for: .video)` y modela los tres estados posibles: autorizado (abrir cámara), sin determinar (pedir permiso) y denegado (mostrar botón a Ajustes).
+
+#### Ejemplos
+
+```animacion
+ios13-camara
+```
+
+El sensor físico de cámara no existe en el simulador de iPhone; la máquina de estados de permisos se verifica con `swift test`.
+
+`Sources/RutaExtra/CamaraPermiso.swift`
+
+```swift
+public enum AccionCamara: Equatable, Sendable {
+    case abrirCamara, pedirPermiso, abrirAjustes
+}
+
+public func decidirAccionCamara(autorizado: Bool, denegado: Bool) -> AccionCamara {
+    if autorizado { return .abrirCamara }
+    if denegado { return .abrirAjustes }
+    return .pedirPermiso
+}
+```
+
+`Tests/RutaExtraTests/CamaraTests.swift`
+
+```swift
+import Testing
+@testable import RutaExtra
+
+@Test func camaraDecideAccionSegunPermiso() {
+    #expect(decidirAccionCamara(autorizado: true, denegado: false) == .abrirCamara)
+    #expect(decidirAccionCamara(autorizado: false, denegado: true) == .abrirAjustes)
+    #expect(decidirAccionCamara(autorizado: false, denegado: false) == .pedirPermiso)
+}
+```
+
+```bash
+swift test --filter camaraDecideAccionSegunPermiso
+```
+
+```salida
+✔ Test camaraDecideAccionSegunPermiso() passed after 0.001 seconds.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `swift test --filter camaraDecideAccionSegunPermiso` y verifica los tres caminos.
+2. **Rompe y comprueba · 2 min:** elimina la rama `if denegado { return .abrirAjustes }` y repite la prueba. Fallará al intentar volver a pedir un permiso que iOS ya no volverá a mostrar automáticamente.
+
+**Si no ves eso:** en un dispositivo real, si falta `NSCameraUsageDescription` en `Info.plist`, la app se cierra de inmediato (`SIGABRT`) al abrir la cámara.
+
 ## Autoevaluación del capítulo
 
 ```practica

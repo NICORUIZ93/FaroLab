@@ -548,7 +548,7 @@
    "id": "10",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 6,
    "topics": [
     {
      "title": "Medir antes de optimizar: reloj y measure",
@@ -593,6 +593,28 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Localización e internacionalización con String Catalogs y Locale",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 5,
+      "fragment": "tema-5-localizacion-e-internacionalizacion-con-string-catalogs-y-locale"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Perfilado de CPU y memoria con Instruments (Time Profiler y Leaks)",
+     "status": "actual",
+     "current": {
+      "module": "10",
+      "order": 6,
+      "fragment": "tema-6-perfilado-de-cpu-y-memoria-con-instruments-time-profiler-y-leaks"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -600,7 +622,7 @@
    "id": "11",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 6,
    "topics": [
     {
      "title": "Versiones, número de compilación y entornos",
@@ -645,6 +667,28 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Compras dentro de la app y suscripciones con StoreKit 2",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 5,
+      "fragment": "tema-5-compras-dentro-de-la-app-y-suscripciones-con-storekit-2"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Integración continua para iOS con Xcode Cloud y GitHub Actions",
+     "status": "actual",
+     "current": {
+      "module": "11",
+      "order": 6,
+      "fragment": "tema-6-integracion-continua-para-ios-con-xcode-cloud-y-github-actions"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -652,7 +696,7 @@
    "id": "12",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 6,
    "topics": [
     {
      "title": "Secretos en el llavero (Keychain)",
@@ -697,6 +741,28 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Autenticación con Sign in with Apple (AuthenticationServices)",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 5,
+      "fragment": "tema-5-autenticacion-con-sign-in-with-apple-authenticationservices"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Notificaciones push con APNs y UserNotifications",
+     "status": "actual",
+     "current": {
+      "module": "12",
+      "order": 6,
+      "fragment": "tema-6-notificaciones-push-con-apns-y-usernotifications"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -704,7 +770,7 @@
    "id": "13",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 7,
    "topics": [
     {
      "title": "Animaciones: resortes, fotogramas clave y cómo probarlas",
@@ -749,6 +815,39 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Widgets de pantalla de inicio con WidgetKit y TimelineProvider",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 5,
+      "fragment": "tema-5-widgets-de-pantalla-de-inicio-con-widgetkit-y-timelineprovider"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Mapas con MapKit y ubicación responsable con CoreLocation",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 6,
+      "fragment": "tema-6-mapas-con-mapkit-y-ubicacion-responsable-con-corelocation"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Captura de fotos y cámara con PhotosUI y AVFoundation",
+     "status": "actual",
+     "current": {
+      "module": "13",
+      "order": 7,
+      "fragment": "tema-7-captura-de-fotos-y-camara-con-photosui-y-avfoundation"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -756,7 +855,7 @@
    "id": "14",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Arquitectura por capas: el dominio en un paquete Swift",
@@ -798,6 +897,17 @@
       "module": "14",
       "order": 4,
       "fragment": "tema-4-interfaz-cada-estado-en-swiftui-comprobado-en-el-simulador"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Inferencia local en el dispositivo con Core ML",
+     "status": "actual",
+     "current": {
+      "module": "14",
+      "order": 5,
+      "fragment": "tema-5-inferencia-local-en-el-dispositivo-con-core-ml"
      },
      "sources": [],
      "courseSources": []

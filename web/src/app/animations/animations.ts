@@ -121,6 +121,7 @@ import { J02_COLECCIONES, J02_EQUALS_HASHCODE, J02_EXCEPCIONES, J02_GENERICOS } 
 import { LXV05_COMPILAR, LXV05_LVM_RAID, LXV06_DHCP, LXV06_NTP, LXV07_NFS_SAMBA, LXV08_GIT, LXV10_ANSIBLE, LXV10_LOGROTATE, LXV11_CLOUD_INIT } from './codigo-vivo/linux-temas-v1';
 import { CIBER11_CERTIFICACIONES, CIBER12_AD, CIBER14_STRIDE, CIBER15_CSRF_SSRF, CIBER19_RANSOMWARE, CIBER19_REVERSING, CIBER6_BURP, CIBER6_PHISHING, CIBER9_METASPLOIT } from './codigo-vivo/ciberseguridad-temas-v1';
 import { FLT18_TIENDAS, FLT6_GRAPHQL, FLT9_CUSTOMPAINTER } from './codigo-vivo/flutter-temas-v1';
+import { IOS10_INSTRUMENTS, IOS10_LOCALIZACION, IOS11_CI, IOS11_STOREKIT, IOS12_PUSH, IOS12_SIGN_IN_APPLE, IOS13_CAMARA, IOS13_MAPAS, IOS13_WIDGETS, IOS14_COREML } from './codigo-vivo/ios-temas-v1';
 import { J03_COLLECTORS, J03_COMPOSICION, J03_LAMBDAS, J03_OPTIONAL, J03_STREAMS } from './codigo-vivo/java-03';
 import { J04_BIGDECIMAL, J04_FILES_LINES, J04_JAVA_TIME, J04_JSON_SEGURO, J04_NIO2, J04_REGEX } from './codigo-vivo/java-04';
 import { J05_GRADLE_ESTRUCTURA, J05_GRADLE_MULTIMODULO, J05_GRADLE_RUN, J05_GRADLE_VS_MAVEN, J05_GRADLE_WRAPPER } from './codigo-vivo/java-05';
@@ -2015,4 +2016,14 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'flt6-graphql': { title: ANIMATION_TITLES['flt6-graphql'], component: CodigoVivoComponent, inputs: { config: FLT6_GRAPHQL } },
   'flt9-custompainter': { title: ANIMATION_TITLES['flt9-custompainter'], component: CodigoVivoComponent, inputs: { config: FLT9_CUSTOMPAINTER } },
   'flt18-tiendas': { title: ANIMATION_TITLES['flt18-tiendas'], component: CodigoVivoComponent, inputs: { config: FLT18_TIENDAS } },
+  'ios10-localizacion': { title: ANIMATION_TITLES['ios10-localizacion'], component: CodigoVivoComponent, inputs: { config: IOS10_LOCALIZACION } },
+  'ios10-instruments': { title: ANIMATION_TITLES['ios10-instruments'], component: CodigoVivoComponent, inputs: { config: IOS10_INSTRUMENTS } },
+  'ios11-storekit': { title: ANIMATION_TITLES['ios11-storekit'], component: CodigoVivoComponent, inputs: { config: IOS11_STOREKIT } },
+  'ios11-ci': { title: ANIMATION_TITLES['ios11-ci'], component: CodigoVivoComponent, inputs: { config: IOS11_CI } },
+  'ios12-sign-in-apple': { title: ANIMATION_TITLES['ios12-sign-in-apple'], component: CodigoVivoComponent, inputs: { config: IOS12_SIGN_IN_APPLE } },
+  'ios12-push': { title: ANIMATION_TITLES['ios12-push'], component: CodigoVivoComponent, inputs: { config: IOS12_PUSH } },
+  'ios13-widgets': { title: ANIMATION_TITLES['ios13-widgets'], component: CodigoVivoComponent, inputs: { config: IOS13_WIDGETS } },
+  'ios13-mapas': { title: ANIMATION_TITLES['ios13-mapas'], component: CodigoVivoComponent, inputs: { config: IOS13_MAPAS } },
+  'ios13-camara': { title: ANIMATION_TITLES['ios13-camara'], component: CodigoVivoComponent, inputs: { config: IOS13_CAMARA } },
+  'ios14-coreml': { title: ANIMATION_TITLES['ios14-coreml'], component: CodigoVivoComponent, inputs: { config: IOS14_COREML } },
 };

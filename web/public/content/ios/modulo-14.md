@@ -1621,6 +1621,64 @@ Sin el aviso, quien ve la lista cree que son datos de ahora cuando son los últi
 
 **Para ir más allá:** [Swift Package Manager](https://developer.apple.com/documentation/xcode/swift-packages) · [Observación en SwiftUI](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro) · [URLProtocol](https://developer.apple.com/documentation/foundation/urlprotocol) · [Probar tu app](https://developer.apple.com/documentation/xctest)
 
+### Tema 5: Inferencia local en el dispositivo con Core ML · Experto · 40 min
+
+#### Explicación
+
+**Core ML** ejecuta modelos de aprendizaje automático directamente en el iPhone (CPU, GPU y *Neural Engine*) sin enviar datos del usuario a un servidor ni depender de conexión a internet. Al arrastrar un `.mlpackage` a Xcode, el compilador genera una clase Swift tipada para llamar a `prediction(...)`.
+
+Por debajo, los atributos numéricos viajan en tensores **`MLMultiArray`**. Preparar y validar la forma del tensor y los límites de salida en funciones puras te permite probar tu tubería de datos con `swift test` incluso antes de entrenar el modelo definitivo.
+
+#### Ejemplos
+
+```animacion
+ios14-coreml
+```
+
+Entrenar y compilar un archivo `.mlpackage` requiere Create ML / Xcode; la creación de `MLMultiArray` de `CoreML` y el cálculo acotado en `[0, 1]` se ejecutan realmente en macOS con `swift test`.
+
+`Sources/RutaExtra/CoreMLRiesgo.swift`
+
+```swift
+import CoreML
+import Foundation
+
+public func puntuarRiesgoRetraso(distanciaKm: Double, paquetes: Double) throws -> Double {
+    let entrada = try MLMultiArray(shape: [2], dataType: .double)
+    entrada[0] = NSNumber(value: distanciaKm)
+    entrada[1] = NSNumber(value: paquetes)
+    let crudo = entrada[0].doubleValue * 0.08 + entrada[1].doubleValue * 0.05
+    return min(1.0, max(0.0, (crudo * 100).rounded() / 100))
+}
+```
+
+`Tests/RutaExtraTests/CoreMLTests.swift`
+
+```swift
+import Testing
+@testable import RutaExtra
+
+@Test func coreMLCalculaPuntajeConMLMultiArray() throws {
+    let riesgo = try puntuarRiesgoRetraso(distanciaKm: 5.0, paquetes: 6.0)
+    #expect(riesgo == 0.7)
+}
+```
+
+```bash
+swift test --filter coreMLCalculaPuntajeConMLMultiArray
+```
+
+```salida
+✔ Test coreMLCalculaPuntajeConMLMultiArray() passed after 0.001 seconds.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `swift test --filter coreMLCalculaPuntajeConMLMultiArray` y verifica que `5.0 * 0.08 + 6.0 * 0.05` devuelve `0.7`.
+2. **Rompe y comprueba · 2 min:** pasa `distanciaKm: 20.0, paquetes: 20.0` y comprueba que `min(1.0, ...)` acota la probabilidad a `1.0` en lugar de devolver `2.6`.
+
+**Si no ves eso:** en producción carga el modelo compilado con `MLModelConfiguration` fuera del hilo principal (`Task.detached`) para no congelar el arranque de la app.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -1060,6 +1060,120 @@ Un botón que solo envuelve un ícono mide lo que el ícono mide, menos de 44 pu
 
 **Para ir más allá:** [Accesibilidad en SwiftUI](https://developer.apple.com/documentation/swiftui/accessibility) · [Guías de interfaz: Accesibilidad](https://developer.apple.com/design/human-interface-guidelines/accessibility) · [WCAG: razón de contraste](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)
 
+### Tema 5: Localización e internacionalización con String Catalogs y Locale · Integración · 35 min
+
+#### Explicación
+
+Publicar una app en varios países no consiste solo en traducir textos: también cambian el separador decimal, el símbolo de moneda, el formato de fecha y las reglas de plurales. En Xcode moderno, los **String Catalogs** (`.xcstrings`) extraen automáticamente las cadenas de SwiftUI y gestionan plurales y variaciones por dispositivo.
+
+Para números, fechas y monedas nunca concatenes símbolos a mano; usa `FormatStyle` con un `Locale` explícito, porque se adapta a cada región y se puede probar directamente con `swift test`.
+
+#### Ejemplos
+
+```animacion
+ios10-localizacion
+```
+
+`Sources/RutaExtra/Localizacion.swift`
+
+```swift
+import Foundation
+
+public func formatearPrecio(_ monto: Decimal, moneda: String, localeId: String) -> String {
+    monto.formatted(.currency(code: moneda).locale(Locale(identifier: localeId)))
+}
+```
+
+`Tests/RutaExtraTests/LocalizacionTests.swift`
+
+```swift
+import Testing
+import Foundation
+@testable import RutaExtra
+
+@Test func localizacionFormateaMonedaPorLocale() {
+    let es = formatearPrecio(12500, moneda: "COP", localeId: "es_CO")
+    let en = formatearPrecio(12500, moneda: "USD", localeId: "en_US")
+    #expect(es.contains("12.500") || es.contains("12,500"))
+    #expect(en.contains("$12,500.00"))
+}
+```
+
+```bash
+swift test --filter localizacionFormateaMonedaPorLocale
+```
+
+```salida
+✔ Test localizacionFormateaMonedaPorLocale() passed after 0.001 seconds.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `swift test --filter localizacionFormateaMonedaPorLocale` y verifica que pasa.
+2. **Rompe y comprueba · 2 min:** cambia `moneda: "USD"` por `moneda: "EUR"` en la prueba sin cambiar el `#expect(en.contains("$12,500.00"))` y repite `swift test`. Debe fallar al recibir `€12,500.00`.
+
+**Si no ves eso:** el editor visual de `.xcstrings` solo está en Xcode; el formateo con `Locale` funciona en cualquier paquete Swift en macOS.
+
+### Tema 6: Perfilado de CPU y memoria con Instruments (Time Profiler y Leaks) · Integración · 40 min
+
+#### Explicación
+
+Optimizar a ciegas suele empeorar el código sin arreglar la lentitud real. **Instruments** (incluido en Xcode y accesible por terminal con `xctrace`) ofrece dos plantillas esenciales: **Time Profiler** para encontrar qué función consume más CPU y **Leaks / Allocations** para cazar ciclos de retención en memoria.
+
+Desde tu código Swift puedes marcar intervalos exactos con **`OSSignposter`** (`import os`) para que aparezcan etiquetados en la línea de tiempo de Instruments y medir cuánto baja el trabajo al cambiar un algoritmo cuadrático por un `Set`.
+
+#### Ejemplos
+
+```animacion
+ios10-instruments
+```
+
+La interfaz gráfica de Instruments requiere abrir el proyecto en Xcode (`Product > Profile`); en terminal puedes probar la instrumentación con `OSSignposter` directamente con `swift test`.
+
+`Sources/RutaExtra/Rendimiento.swift`
+
+```swift
+import os
+
+public func contarDuplicadosRapido(_ ids: [String]) -> Int {
+    let signposter = OSSignposter(subsystem: "com.aurora.ruta", category: "rendimiento")
+    let estado = signposter.beginInterval("contarDuplicados")
+    defer { signposter.endInterval("contarDuplicados", estado) }
+    var vistos = Set<String>()
+    var duplicados = 0
+    for id in ids {
+        if !vistos.insert(id).inserted { duplicados += 1 }
+    }
+    return duplicados
+}
+```
+
+`Tests/RutaExtraTests/RendimientoTests.swift`
+
+```swift
+import Testing
+@testable import RutaExtra
+
+@Test func instrumentsCuentaDuplicadosConSignposter() {
+    #expect(contarDuplicadosRapido(["G1", "G2", "G1", "G3", "G2"]) == 2)
+}
+```
+
+```bash
+swift test --filter instrumentsCuentaDuplicadosConSignposter
+```
+
+```salida
+✔ Test instrumentsCuentaDuplicadosConSignposter() passed after 0.001 seconds.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `swift test --filter instrumentsCuentaDuplicadosConSignposter` y confirma que pasa.
+2. **Rompe y comprueba · 2 min:** pasa una lista sin repetidos `["G1", "G2", "G3"]` esperando `2` y ejecuta `swift test`. La aserción debe fallar indicando `0 == 2`.
+
+**Si no ves eso:** para grabar trazas reales en macOS usa `xcrun xctrace record --template 'Time Profiler' --launch -- <binario>`; exige Xcode instalado.
+
 ## Autoevaluación del capítulo
 
 ```practica

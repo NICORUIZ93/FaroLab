@@ -646,6 +646,130 @@ Una etiqueta sin cerrar bastó para que el archivo deje de ser válido. Sin `plu
 
 **Para ir más allá:** [Manifiestos de privacidad](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files) · [Subir compilaciones a App Store Connect](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds) · [TestFlight](https://developer.apple.com/testflight/)
 
+### Tema 5: Compras dentro de la app y suscripciones con StoreKit 2 · Integración · 45 min
+
+#### Explicación
+
+**StoreKit 2** reemplaza los recibos opacos antiguos por transacciones firmadas en JSON (JWS) con `async`/`await`. El ciclo seguro tiene cuatro pasos: cargar productos con `Product.products(for:)`, iniciar la compra con `product.purchase()`, verificar la firma (`VerificationResult.verified`) y llamar a `transaction.finish()` **solo después** de conceder el acceso.
+
+Además debes escuchar `Transaction.updates` al arrancar la app para capturar renovaciones, reembolsos (`revocationDate != nil`) o compras aprobadas desde otro dispositivo.
+
+#### Ejemplos
+
+```animacion
+ios11-storekit
+```
+
+Las compras reales contra App Store Sandbox exigen Xcode con un archivo `.storekit` y cuenta Apple Developer; esta regla pura de verificación de estado de suscripción sí se ejecuta y prueba con `swift test`.
+
+`Sources/RutaExtra/StoreKitRegla.swift`
+
+```swift
+import Foundation
+
+public struct TransaccionLocal: Sendable {
+    public let productoId: String
+    public let expiraEn: Date
+    public let revocadaEn: Date?
+    public init(productoId: String, expiraEn: Date, revocadaEn: Date? = nil) {
+        self.productoId = productoId
+        self.expiraEn = expiraEn
+        self.revocadaEn = revocadaEn
+    }
+}
+
+public func suscripcionActiva(_ tx: TransaccionLocal, ahora: Date) -> Bool {
+    tx.revocadaEn == nil && tx.expiraEn > ahora
+}
+```
+
+`Tests/RutaExtraTests/StoreKitTests.swift`
+
+```swift
+import Testing
+import Foundation
+@testable import RutaExtra
+
+@Test func storeKitValidaExpiracionYRevocacion() {
+    let ahora = Date(timeIntervalSince1970: 1_700_000_000)
+    let activa = TransaccionLocal(productoId: "pro.mensual", expiraEn: ahora.addingTimeInterval(3600))
+    let revocada = TransaccionLocal(productoId: "pro.mensual", expiraEn: ahora.addingTimeInterval(3600), revocadaEn: ahora)
+    #expect(suscripcionActiva(activa, ahora: ahora))
+    #expect(!suscripcionActiva(revocada, ahora: ahora))
+}
+```
+
+```bash
+swift test --filter storeKitValidaExpiracionYRevocacion
+```
+
+```salida
+✔ Test storeKitValidaExpiracionYRevocacion() passed after 0.001 seconds.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `swift test --filter storeKitValidaExpiracionYRevocacion` y comprueba que distingue suscripción activa y revocada.
+2. **Rompe y comprueba · 2 min:** quita `tx.revocadaEn == nil &&` de `suscripcionActiva` y repite `swift test`. Debe fallar `#expect(!suscripcionActiva(revocada, ahora: ahora))`, atrapando el bug de seguir dando acceso tras un reembolso.
+
+**Si no ves eso:** asegúrate de importar `Foundation` para usar `Date` en Swift 6.
+
+### Tema 6: Integración continua para iOS con Xcode Cloud y GitHub Actions · Integración · 40 min
+
+#### Explicación
+
+Compilar y probar solo en tu portátil deja pasar errores de versión de Xcode o archivos que olvidaste añadir al repositorio. La **integración continua (CI)** para iOS corre en un runner **macOS** en cada Pull Request: ejecuta `swift test` y compila el esquema con `xcodebuild` antes de permitir el merge.
+
+**Xcode Cloud** se integra directo con App Store Connect y gestiona la firma automática; **GitHub Actions** con `runs-on: macos-15` es ideal para repositorios abiertos y paquetes Swift.
+
+#### Ejemplos
+
+```animacion
+ios11-ci
+```
+
+El disparo remoto del pipeline ocurre en GitHub o Xcode Cloud (no en local), pero puedes validar en una prueba Swift que tu archivo de workflow incluya runner macOS, `swift test` y `xcodebuild`.
+
+`Sources/RutaExtra/ValidadorCI.swift`
+
+```swift
+public func validarWorkflowCI(_ yaml: String) -> [String] {
+    var faltan: [String] = []
+    if !yaml.contains("runs-on: macos") { faltan.append("runner macOS") }
+    if !yaml.contains("swift test") { faltan.append("swift test") }
+    if !yaml.contains("xcodebuild") { faltan.append("xcodebuild") }
+    return faltan
+}
+```
+
+`Tests/RutaExtraTests/CITests.swift`
+
+```swift
+import Testing
+@testable import RutaExtra
+
+@Test func ciValidaPasosObligatorios() {
+    let ok = "runs-on: macos-15\nrun: swift test && xcodebuild -scheme Ruta build"
+    #expect(validarWorkflowCI(ok).isEmpty)
+    #expect(validarWorkflowCI("runs-on: ubuntu-latest").count == 3)
+}
+```
+
+```bash
+swift test --filter ciValidaPasosObligatorios
+```
+
+```salida
+✔ Test ciValidaPasosObligatorios() passed after 0.001 seconds.
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `swift test --filter ciValidaPasosObligatorios` y verifica que aprueba el flujo completo y rechaza un runner Linux sin pasos iOS.
+2. **Rompe y comprueba · 2 min:** quita `swift test && ` de `ok` y repite la prueba. Debe fallar porque el workflow quedó sin pruebas automáticas.
+
+**Si no ves eso:** recuerda fijar la versión de Xcode en GitHub Actions con `sudo xcode-select -s` para evitar sorpresas cuando el runner se actualice.
+
 ## Autoevaluación del capítulo
 
 ```practica
