@@ -184,7 +184,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 6,
    "topics": [
     {
      "title": "Iniciar sesión y usar el token",
@@ -240,6 +240,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Carga sobre WebSocket y gRPC: conexiones persistentes",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 6,
+      "fragment": "tema-6-carga-sobre-websocket-y-grpc-conexiones-persistentes"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -247,7 +258,7 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 7,
+   "topicCount": 8,
    "topics": [
     {
      "title": "El primer plan de JMeter",
@@ -322,6 +333,17 @@
       "module": "4",
       "order": 7,
       "fragment": "tema-7-la-misma-prueba-con-postman"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "La misma prueba con Locust en Python",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 8,
+      "fragment": "tema-8-la-misma-prueba-con-locust-en-python"
      },
      "sources": [],
      "courseSources": []
@@ -406,7 +428,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 5,
+   "topicCount": 7,
    "topics": [
     {
      "title": "El procesador al máximo",
@@ -459,6 +481,28 @@
       "module": "6",
       "order": 5,
       "fragment": "tema-5-limite-de-espera-y-cortacircuitos"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Carga distribuida: cuando el cuello de botella es el generador",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 6,
+      "fragment": "tema-6-carga-distribuida-cuando-el-cuello-de-botella-es-el-generador"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Probar detrás de un balanceador de carga y comprobar el reparto",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 7,
+      "fragment": "tema-7-probar-detras-de-un-balanceador-de-carga-y-comprobar-el-reparto"
      },
      "sources": [],
      "courseSources": []

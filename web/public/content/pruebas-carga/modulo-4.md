@@ -669,6 +669,57 @@ La ejecución sin pausas tiene comprobaciones fallidas y la que lleva `--delay-r
 
 **Rompe y comprueba · 3 min:** en `Tienda.java`, borra la línea que pone `Retry-After`, ejecuta `docker compose restart tienda` y repite sin pausas. Ahora falla también `el 429 dice cuándo volver`. Vuelve a poner la línea y reinicia.
 
+### Tema 8: La misma prueba con Locust en Python · Integración · 40 min
+
+#### Explicación
+
+Además de k6 y JMeter, **Locust** permite escribir pruebas de carga en Python puro —muy cómodo si tu equipo ya usa Python— y ejecutarlas con interfaz web o en modo terminal (`--headless`) para CI. (En el ecosistema JVM, **Gatling** cumple un papel similar con escenarios en Java/Scala.)
+
+Cada clase que hereda de `HttpUser` representa un usuario virtual: `wait_time` define la pausa entre acciones y `@task` marca cada petición que Locust mide con promedio, mediana y percentiles.
+
+#### Ejemplos
+
+```animacion
+pc4-locust
+```
+
+Instala Locust en un entorno virtual (`python3 -m venv .venv && .venv/bin/pip install locust`), define `locustfile.py` y ejecútalo en modo `--headless` contra tu servicio local en `/productos`.
+
+`locustfile.py`
+
+```python
+from locust import HttpUser, task, between
+
+class ClienteTienda(HttpUser):
+    wait_time = between(0.1, 0.2)
+
+    @task
+    def listar_productos(self):
+        self.client.get("/productos")
+```
+
+```bash
+.venv/bin/locust -f locustfile.py --headless -u 10 -r 5 -t 3s --host http://127.0.0.1:8080 --only-summary
+```
+
+```salida
+Type     Name           # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /productos        161     0(0.00%) |      2       0       6      2 |   55.82        0.00
+         Aggregated        161     0(0.00%) |      2       0       6      2 |   55.82        0.00
+
+Response time percentiles (approximated)
+Type     Name            50%    66%    75%    80%    90%    95%    98%    99%   100% # reqs
+GET      /productos        2      3      3      3      4      4      5      6      6    161
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta Locust con `-u 10 -r 5 -t 3s` y comprueba `0(0.00%)` fallos y el percentil `95%` en la tabla final.
+2. **Rompe y comprueba · 2 min:** cambia `/productos` por `/no-existe` en `locustfile.py` y repite el comando. Locust marcará el 100 % en `# fails` y terminará con código de salida distinto de cero.
+
+**Si no ves eso:** asegúrate de tener levantado el servidor HTTP local en el puerto indicado en `--host` antes de lanzar Locust.
+
 ---
 
 ## Autoevaluación del capítulo

@@ -345,6 +345,77 @@ La primera prueba pasa y la segunda no, sin cambiar nada de la tienda.
 
 **Rompe y comprueba · 2 min:** repite la prueba que lee `pruebas/usuarios.json` sin reiniciar la tienda ni variar las búsquedas. Verás un resultado engañosamente bueno por efecto de la caché; reinicia la tienda antes de comparar dos pruebas.
 
+### Tema 6: Carga sobre WebSocket y gRPC: conexiones persistentes · Aplicación · 40 min
+
+#### Explicación
+
+En HTTP tradicional cada petición abre o reutiliza una solicitud corta; en **WebSocket** y **gRPC** (sobre HTTP/2) los clientes mantienen conexiones persistentes y envían muchos mensajes bidireccionales por el mismo canal. Aquí no basta medir peticiones por segundo: importan también las **conexiones simultáneas abiertas**, la memoria por socket y el tiempo de ida y vuelta (*round-trip*) de cada mensaje.
+
+En k6 se prueban con `k6/ws` y `k6/net/grpc`; en este laboratorio sin dependencias externas medimos 20 conexiones WebSocket simultáneas y su percentil 95 con Node.js 22.
+
+#### Ejemplos
+
+```animacion
+pc3-ws-grpc
+```
+
+`ws-carga.mjs`
+
+```javascript
+import http from 'node:http';
+import crypto from 'node:crypto';
+
+const sockets = new Set();
+const srv = http.createServer();
+srv.on('upgrade', (req, socket) => {
+  sockets.add(socket);
+  const key = req.headers['sec-websocket-key'];
+  const accept = crypto.createHash('sha1').update(key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
+  socket.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`);
+  socket.on('data', (buf) => {
+    const len = buf[1] & 127;
+    const mask = buf.subarray(2, 6);
+    const data = Buffer.alloc(len);
+    for (let i = 0; i < len; i++) data[i] = buf[6 + i] ^ mask[i % 4];
+    socket.write(Buffer.concat([Buffer.from([0x81, data.length]), data]));
+  });
+});
+
+await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+const port = srv.address().port;
+const tiempos = [];
+const clientes = 20;
+
+await Promise.all(Array.from({ length: clientes }, (_, i) => new Promise((resolve, reject) => {
+  const t0 = performance.now();
+  const ws = new WebSocket(`ws://127.0.0.1:${port}`);
+  ws.onopen = () => ws.send(`ping-${i}`);
+  ws.onmessage = () => { tiempos.push(performance.now() - t0); ws.close(); resolve(); };
+  ws.onerror = reject;
+})));
+
+tiempos.sort((a, b) => a - b);
+const p95 = tiempos[Math.floor(tiempos.length * 0.95) - 1].toFixed(1);
+console.log(`WebSocket OK: ${tiempos.length}/${clientes} conexiones, p95=${p95}ms`);
+for (const s of sockets) s.destroy();
+srv.close();
+```
+
+```bash
+node ws-carga.mjs
+```
+
+```salida
+WebSocket OK: 20/20 conexiones, p95=10.8ms
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node ws-carga.mjs` y verifica `20/20 conexiones` con su `p95`.
+2. **Rompe y comprueba · 2 min:** sube `clientes` a `100` y añade un retraso `setTimeout(..., 50)` antes de `socket.write` en el servidor. Verás subir `p95` por encima de `50ms`, reflejando la latencia por mensaje en conexiones simultáneas.
+
+**Si no ves eso:** usa Node.js 22 (que trae `WebSocket` global); para gRPC en k6 se carga el archivo `.proto` con `client.load` y se invoca el método RPC midiendo igual `p95` y tasa de errores.
+
 ## Autoevaluación del capítulo
 
 ```practica

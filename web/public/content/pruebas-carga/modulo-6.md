@@ -525,6 +525,142 @@ Con protección, la línea de productos vuelve a verde aunque el banco siga lent
 
 **Rompe y comprueba · 2 min:** quita `PAGO=pago-limite` y `PAGO=pago-corte` mientras el banco sigue lento y lanza `pruebas/mezcla.js`. Los hilos ocupados esperando al banco terminan degradando también el endpoint de productos; al reactivar la protección, productos vuelve a verde.
 
+### Tema 6: Carga distribuida: cuando el cuello de botella es el generador · Integración · 40 min
+
+#### Explicación
+
+A veces una prueba se estanca en 400 peticiones por segundo y el servidor está al 20 % de CPU: el cuello de botella no es tu aplicación, sino la propia máquina que genera la carga (puertos efímeros agotados, CPU al 100 % o ancho de banda saturado).
+
+La **carga distribuida** separa un coordinador (*master*) que agrega las métricas y varios nodos generadores (*workers*) que disparan en paralelo —por ejemplo con `locust --master` / `--worker` o k6 Operator en Kubernetes—. Nunca promedies percentiles por separado: consolida las muestras o histogramas en un único `p95`.
+
+#### Ejemplos
+
+```animacion
+pc6-distribuida
+```
+
+Este laboratorio en Python reproduce el patrón de dos generadores (`worker-1` y `worker-2`) disparando en paralelo y consolidando todas las muestras para calcular un `p95` global exacto.
+
+`distribuida.py`
+
+```python
+import concurrent.futures, http.server, threading, time, urllib.request
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_GET(self):
+        self.send_response(200); self.end_headers(); self.wfile.write(b"ok")
+
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+port = srv.server_address[1]
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+
+def worker(wid, n):
+    lat = []
+    for _ in range(n):
+        t0 = time.perf_counter()
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/") as r:
+            r.read()
+        lat.append((time.perf_counter() - t0) * 1000)
+    return wid, len(lat), lat
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+    res = list(ex.map(lambda w: worker(w, 40), ["worker-1", "worker-2"]))
+
+todas = sorted(x for _, _, l in res for x in l)
+p95 = todas[int(len(todas) * 0.95) - 1]
+for wid, count, _ in res:
+    print(f"{wid}: {count} peticiones")
+print(f"Consolidado: total={len(todas)}, p95={p95:.2f}ms")
+srv.shutdown()
+```
+
+```bash
+python3 distribuida.py
+```
+
+```salida
+worker-1: 40 peticiones
+worker-2: 40 peticiones
+Consolidado: total=80, p95=0.47ms
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `python3 distribuida.py` y verifica que ambos workers suman `total=80` con un único `p95` consolidado.
+2. **Rompe y comprueba · 2 min:** añade `worker-3` y `worker-4` con `max_workers=4` y vuelve a ejecutar. El total debe subir a `160` peticiones repartidas entre los cuatro generadores.
+
+**Si no ves eso:** en pruebas reales con varios servidores generadores, vigila siempre el uso de CPU y memoria del propio generador: si supera el 80 %, añade otro worker antes de sacar conclusiones sobre la API.
+
+### Tema 7: Probar detrás de un balanceador de carga y comprobar el reparto · Integración · 40 min
+
+#### Explicación
+
+En producción raramente corre una sola instancia de tu API: un **balanceador de carga** (Nginx, HAProxy, ALB) reparte el tráfico entre varias réplicas y saca de rotación a cualquier nodo que deje de responder su chequeo de salud (*health check*).
+
+Al hacer pruebas de carga detrás de un balanceador, debes verificar dos cosas: que el tráfico se reparta de forma equilibrada (si *sticky sessions* o *keep-alive* concentran todo en una réplica, escalar no sirve) y que apagar un nodo en mitad de la prueba no dispare errores `502`.
+
+#### Ejemplos
+
+```animacion
+pc6-balanceador
+```
+
+`balanceador.mjs`
+
+```javascript
+import http from 'node:http';
+
+const crearBackend = (nombre) => {
+  const s = http.createServer((_, res) => { res.writeHead(200); res.end(nombre); });
+  return new Promise((r) => s.listen(0, '127.0.0.1', () => r({ nombre, srv: s, port: s.address().port, vivo: true })));
+};
+
+const backends = [await crearBackend('backend-1'), await crearBackend('backend-2')];
+let idx = 0;
+
+const lb = http.createServer(async (req, res) => {
+  const vivos = backends.filter((b) => b.vivo);
+  const destino = vivos[idx++ % vivos.length];
+  const r = await fetch(`http://127.0.0.1:${destino.port}/`);
+  res.writeHead(200);
+  res.end(await r.text());
+});
+await new Promise((r) => lb.listen(0, '127.0.0.1', r));
+const lbUrl = `http://127.0.0.1:${lb.address().port}/`;
+
+async function probar(etiqueta) {
+  const conteo = {};
+  for (let i = 0; i < 40; i++) {
+    const quien = await (await fetch(lbUrl)).text();
+    conteo[quien] = (conteo[quien] || 0) + 1;
+  }
+  console.log(etiqueta, JSON.stringify(conteo));
+}
+
+await probar('Ambos activos:');
+backends[1].vivo = false;
+await probar('Con backend-2 caido:');
+lb.closeAllConnections(); lb.close();
+backends.forEach((b) => { b.srv.closeAllConnections(); b.srv.close(); });
+```
+
+```bash
+node balanceador.mjs
+```
+
+```salida
+Ambos activos: {"backend-1":20,"backend-2":20}
+Con backend-2 caido: {"backend-1":40}
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node balanceador.mjs` y comprueba el reparto `20 / 20` con ambos nodos y `40` hacia `backend-1` al caer `backend-2`.
+2. **Rompe y comprueba · 2 min:** fija `const destino = vivos[0];` (sin `idx++ % vivos.length`) y vuelve a ejecutar. Verás `{"backend-1":40}` incluso con dos nodos vivos, demostrando un desbalanceo que desperdicia la segunda réplica.
+
+**Si no ves eso:** asegúrate de ejecutar con Node.js 22 y extensión `.mjs`.
+
 ---
 
 ## Autoevaluación del capítulo

@@ -124,6 +124,7 @@ import { FLT18_TIENDAS, FLT6_GRAPHQL, FLT9_CUSTOMPAINTER } from './codigo-vivo/f
 import { IOS10_INSTRUMENTS, IOS10_LOCALIZACION, IOS11_CI, IOS11_STOREKIT, IOS12_PUSH, IOS12_SIGN_IN_APPLE, IOS13_CAMARA, IOS13_MAPAS, IOS13_WIDGETS, IOS14_COREML } from './codigo-vivo/ios-temas-v1';
 import { CC10_DDD, CC11_CQRS, CC3_CODE_REVIEW, CC3_SONARQUBE, CC7_CODIGO_HEREDADO } from './codigo-vivo/clean-code-temas-v1';
 import { SA1_OPENAPI, SA2_REDIS, SA3_RATE_LIMIT, SA8_CICD } from './codigo-vivo/stack-aurora-temas-v1';
+import { PC3_WS_GRPC, PC4_LOCUST, PC6_BALANCEADOR, PC6_DISTRIBUIDA } from './codigo-vivo/pruebas-carga-temas-v1';
 import { J03_COLLECTORS, J03_COMPOSICION, J03_LAMBDAS, J03_OPTIONAL, J03_STREAMS } from './codigo-vivo/java-03';
 import { J04_BIGDECIMAL, J04_FILES_LINES, J04_JAVA_TIME, J04_JSON_SEGURO, J04_NIO2, J04_REGEX } from './codigo-vivo/java-04';
 import { J05_GRADLE_ESTRUCTURA, J05_GRADLE_MULTIMODULO, J05_GRADLE_RUN, J05_GRADLE_VS_MAVEN, J05_GRADLE_WRAPPER } from './codigo-vivo/java-05';
@@ -2043,4 +2044,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'sa2-redis': { title: ANIMATION_TITLES['sa2-redis'], component: CodigoVivoComponent, inputs: { config: SA2_REDIS } },
   'sa3-rate-limit': { title: ANIMATION_TITLES['sa3-rate-limit'], component: CodigoVivoComponent, inputs: { config: SA3_RATE_LIMIT } },
   'sa8-cicd': { title: ANIMATION_TITLES['sa8-cicd'], component: CodigoVivoComponent, inputs: { config: SA8_CICD } },
+  'pc3-ws-grpc': { title: ANIMATION_TITLES['pc3-ws-grpc'], component: CodigoVivoComponent, inputs: { config: PC3_WS_GRPC } },
+  'pc4-locust': { title: ANIMATION_TITLES['pc4-locust'], component: CodigoVivoComponent, inputs: { config: PC4_LOCUST } },
+  'pc6-distribuida': { title: ANIMATION_TITLES['pc6-distribuida'], component: CodigoVivoComponent, inputs: { config: PC6_DISTRIBUIDA } },
+  'pc6-balanceador': { title: ANIMATION_TITLES['pc6-balanceador'], component: CodigoVivoComponent, inputs: { config: PC6_BALANCEADOR } },
 };

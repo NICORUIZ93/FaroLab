@@ -7293,6 +7293,10 @@
       {
         "title": "La prueba que miente por repetir datos",
         "fragment": "tema-5-la-prueba-que-miente-por-repetir-datos"
+      },
+      {
+        "title": "Carga sobre WebSocket y gRPC: conexiones persistentes",
+        "fragment": "tema-6-carga-sobre-websocket-y-grpc-conexiones-persistentes"
       }
     ],
     "4": [
@@ -7323,6 +7327,10 @@
       {
         "title": "La misma prueba con Postman",
         "fragment": "tema-7-la-misma-prueba-con-postman"
+      },
+      {
+        "title": "La misma prueba con Locust en Python",
+        "fragment": "tema-8-la-misma-prueba-con-locust-en-python"
       }
     ],
     "5": [
@@ -7371,6 +7379,14 @@
       {
         "title": "Límite de espera y cortacircuitos",
         "fragment": "tema-5-limite-de-espera-y-cortacircuitos"
+      },
+      {
+        "title": "Carga distribuida: cuando el cuello de botella es el generador",
+        "fragment": "tema-6-carga-distribuida-cuando-el-cuello-de-botella-es-el-generador"
+      },
+      {
+        "title": "Probar detrás de un balanceador de carga y comprobar el reparto",
+        "fragment": "tema-7-probar-detras-de-un-balanceador-de-carga-y-comprobar-el-reparto"
       }
     ],
     "7": [

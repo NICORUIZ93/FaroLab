@@ -1682,4 +1682,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'sa2-redis': 'Redis: guardar en caché con TTL y ver cómo caduca sola',
   'sa3-rate-limit': 'Rate Limit: 3 peticiones permitidas y 429 Too Many Requests a partir de la cuarta',
   'sa8-cicd': 'CI/CD: verificar que el flujo corre npm ci, npm test y npm run build',
+  'pc3-ws-grpc': 'WebSocket y gRPC: medir conexiones persistentes sin reabrir TCP en cada mensaje',
+  'pc4-locust': 'Locust en Python: escenarios en código y resumen headless con percentiles',
+  'pc6-distribuida': 'Carga distribuida: repartir la generación entre workers y consolidar p95',
+  'pc6-balanceador': 'Balanceador de carga: reparto equitativo y absorción de una caída sin errores',
 };
