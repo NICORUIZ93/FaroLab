@@ -322,7 +322,7 @@ aurora-mongo
 
 Se ve 1 factura pero existen 2. Quita `esquema.plugin(softDelete)` y repite: las dos volverán a aparecer.
 
-**Rompe y comprueba · 2 min:** comenta `esquema.plugin(softDelete)` en `aurora/src/modelo.ts` y vuelve a ejecutar la consulta. Reaparecerán las 2 facturas (incluida la marcada como borrada); reactiva el plugin para conservar el borrado lógico.
+**Rompe y comprueba · 2 min:** comenta `esquema.plugin(softDelete)` en `aurora/src/probar.ts` y ejecuta `npx tsx src/probar.ts`. Sale `visibles: 2` y `findById` devuelve la factura borrada: sin el plugin, el esquema ni siquiera tiene `borradoEn`, así que la marca no se guarda (`la borró undefined`). Descomenta la línea.
 
 ## Autoevaluación del capítulo
 

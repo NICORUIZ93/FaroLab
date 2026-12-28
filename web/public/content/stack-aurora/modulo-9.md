@@ -301,7 +301,7 @@ tipos: sin errores
 
 Con `compra-001` salen 3 líneas de 6: las otras 3 son de la segunda compra, que recibió un id al azar.
 
-**Rompe y comprueba · 2 min:** omite el `request-id` en una llamada de `aurora/src/demo.ts` y filtra el log por `compra-001`. Verás que esa línea pierde el hilo de la petición y ya no se agrupa con las demás; restáuralo para recuperar la traza completa.
+**Rompe y comprueba · 2 min:** repite la compra sin la cabecera (`curl -s localhost:3000/comprar`) y filtra el log por `compra-001`: siguen saliendo solo las 3 líneas de antes. Las de la nueva compra llevan un id al azar y ya no puedes unirlas con lo que el cliente vio; por eso el id debe viajar desde quien llama.
 
 ## Autoevaluación del capítulo
 

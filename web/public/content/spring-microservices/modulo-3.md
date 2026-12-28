@@ -958,7 +958,7 @@ El pedido 8, que estaba atascado, recibe su aviso: Kafka lo guardó hasta que el
 1. Quita el bloque `properties` del consumidor, reinicia notificaciones y crea un pedido. Debes ver: `The class 'pedidoCreado' is not in the trusted packages: [java.util, java.lang]`.
 2. Detén notificaciones, restaura `spring.json.type.mapping` y arráncalo. Debes ver: `Aviso a <cliente>: recibimos tu pedido <id> …` para el pedido que se había quedado sin aviso.
 
-**Rompe y comprueba · 2 min:** quita la configuración de paquetes de confianza del consumidor y crea un pedido. Verás el rechazo de deserialización de `pedidoCreado`; restáurala para que notificaciones vuelva a consumir eventos.
+**Rompe y comprueba · 2 min:** quita el bloque `properties` del consumidor (ahí está `spring.json.type.mapping`), reinicia notificaciones y crea un pedido. Verás el rechazo de deserialización de `pedidoCreado`; restáurala para que notificaciones vuelva a consumir eventos.
 
 **Si no ves eso:** si después del arreglo sigue el error, el nombre corto del consumidor no es igual al del productor (`pedidoCreado`, con la misma mayúscula) o la clase de la derecha no existe en `co.reparto.notificaciones.evento`.
 
