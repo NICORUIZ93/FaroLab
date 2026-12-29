@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Circuito RLC en serie: diagrama de fasores y triángulo de impedancia Z">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Circuito RLC en serie: diagrama de fasores y triángulo de impedancia Z</text>
+
+  <rect x="36" y="60" width="420" height="274" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Right triangle: base R (110..330, y=266), height XL-XC (266..126) -->
+  <polygon points="110,266 330,266 330,126" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+  <line x1="110" y1="266" x2="330" y2="266" stroke="#0f172a" stroke-width="2.6" marker-end="url(#arr)"/>
+  <line x1="330" y1="266" x2="330" y2="126" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arrT)"/>
+  <line x1="110" y1="266" x2="330" y2="126" stroke="#dc2626" stroke-width="3" marker-end="url(#arrR)"/>
+  <!-- Right angle mark -->
+  <rect x="314" y="250" width="16" height="16" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <text x="220" y="288" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f172a">R  (V_R en fase con I)</text>
+  <text x="342" y="198" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#0d9488">X_L − X_C</text>
+  <text x="196" y="182" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">Z</text>
+  <text x="158" y="254" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#2563eb">φ</text>
+  <rect x="480" y="68" width="306" height="118" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="633" y="106.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Impedancia total y fase</text>
+  <text x="633" y="123.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Z = √[ R² + (X_L − X_C)² ]</text>
+  <text x="633" y="140.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">tan(φ) = (X_L − X_C) / R</text>
+  <text x="633" y="157.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">I_rms = V_rms / Z</text>
+  <rect x="480" y="204" width="306" height="118" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="633" y="242.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Carácter del circuito</text>
+  <text x="633" y="259.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• X_L &gt; X_C → Inductivo (φ &gt; 0)</text>
+  <text x="633" y="276.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• X_C &gt; X_L → Capacitivo (φ &lt; 0)</text>
+  <text x="633" y="293.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• X_L = X_C → Resonante (Z = R, φ = 0)</text>
+</svg>

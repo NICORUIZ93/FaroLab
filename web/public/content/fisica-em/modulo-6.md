@@ -35,6 +35,8 @@ De ella sale también la **bobina**, el componente que se opone a los cambios de
 2. La corriente inducida crea un campo que **se opone** a ese cambio.
 3. La regla de la mano derecha (pulgar = campo creado) te da el sentido de la corriente.
 
+![Ley de Faraday y ley de Lenz: un imán acercándose a una espira induce una corriente que crea un campo opuesto al aumento de flujo](/content/figures/eng-editorial/em-m6-faraday-lenz.svg)
+
 #### Ejemplos
 
 > **Error común:** pensar que el campo inducido siempre es opuesto al campo externo. Se opone al **cambio**: si el flujo disminuye, el campo inducido va a **favor** del externo, para sostenerlo.
@@ -73,6 +75,8 @@ Si el circuito tiene resistencia \(R\), circula \(I = \frac{BLv}{R}\) y la barra
 Esto explica **por qué la red eléctrica es senoidal**: es la derivada de un coseno que gira a 60 vueltas por segundo.
 
 **Motores (Serway 9.5):** un motor es un generador al revés. Al girar, también induce una fem que se opone a la tensión aplicada (la **fuerza contraelectromotriz**, el término \(K\omega\) del motor del Taller 8 de Cálculo). Por eso un motor bloqueado toma muchísima corriente: no gira, no hay contra-fem.
+
+![Barra conductora deslizándose a velocidad v sobre rieles en un campo magnético uniforme generando fem ε = B l v](/content/figures/eng-editorial/em-m6-fem-movimiento-generador.svg)
 
 #### Ejemplos
 
@@ -119,6 +123,8 @@ i(t) = \frac{\varepsilon}{R}\left(1 - e^{-t/\tau}\right)
 
 Es la misma forma que el RC; solo cambia quién guarda la energía.
 
+![Curva exponencial de crecimiento de corriente i(t) = (ε/R)(1 - e^(-t/τ)) en un circuito RL con constante de tiempo τ = L/R](/content/figures/eng-editorial/em-m6-inductancia-rl.svg)
+
 #### Ejemplos
 
 > **Error común:** abrir de golpe un circuito con una bobina. La corriente intenta caer a cero en un instante, \(\frac{di}{dt}\) es enorme y la bobina genera un pico de tensión que puede destruir un transistor. Por eso un relé lleva un diodo en paralelo con su bobina.
@@ -155,6 +161,8 @@ y la energía vive en el **campo magnético**, con densidad \(u_B = \frac{B^2}{2
 \[
 \omega_0 = \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}}
 \]
+
+![Intercambio periódico de energía eléctrica UE y energía magnética UB en un circuito oscilador LC ideal](/content/figures/eng-editorial/em-m6-oscilacion-lc-energia.svg)
 
 #### Ejemplos
 

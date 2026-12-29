@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Conductor en equilibrio electrostático: cuatro propiedades obligatorias">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Conductor en equilibrio electrostático: cuatro propiedades obligatorias</text>
+
+  <rect x="36" y="60" width="356" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <ellipse cx="214" cy="192" rx="92" ry="74" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="214" y="186" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#0f172a">E_interior = 0</text>
+  <text x="214" y="206" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">q_neta interna = 0</text>
+  <!-- Surface charges & perpendicular E arrows -->
+  <line x1="214" y1="118" x2="214" y2="80" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/><circle cx="214" cy="118" r="5" fill="#dc2626"/><line x1="214" y1="266" x2="214" y2="304" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/><circle cx="214" cy="266" r="5" fill="#dc2626"/><line x1="122" y1="192" x2="80" y2="192" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/><circle cx="122" cy="192" r="5" fill="#dc2626"/><line x1="306" y1="192" x2="348" y2="192" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/><circle cx="306" cy="192" r="5" fill="#dc2626"/><line x1="148" y1="140" x2="118" y2="112" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/><circle cx="148" cy="140" r="5" fill="#dc2626"/><line x1="280" y1="140" x2="310" y2="112" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/><circle cx="280" cy="140" r="5" fill="#dc2626"/><line x1="148" y1="244" x2="118" y2="272" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/><circle cx="148" cy="244" r="5" fill="#dc2626"/><line x1="280" y1="244" x2="310" y2="272" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/><circle cx="280" cy="244" r="5" fill="#dc2626"/>
+  <text x="348" y="180" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">E ⊥ sup.</text>
+  <rect x="418" y="66" width="368" height="56" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="602" y="90.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. E = 0 dentro del metal</text>
+  <text x="602" y="107.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Si E ≠ 0, los electrones libres seguirían moviéndose</text>
+  <rect x="418" y="134" width="368" height="56" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="602" y="158.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Toda carga neta reside en la superficie</text>
+  <text x="602" y="175.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Por Gauss, cualquier superficie interna encierra q = 0</text>
+  <rect x="418" y="202" width="368" height="56" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="602" y="226.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">3. E justo afuera es perpendicular y vale σ / ε₀</text>
+  <text x="602" y="243.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Sin componente tangencial (no fluye corriente)</text>
+  <rect x="418" y="270" width="368" height="52" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="602" y="301" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">4. Jaula de Faraday: blinda cables coaxiales y equipos</text>
+</svg>

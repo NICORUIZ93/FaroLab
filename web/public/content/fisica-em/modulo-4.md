@@ -34,6 +34,8 @@ Por convención, la corriente va en el sentido en que se moverían cargas **posi
 
 **El dato sorprendente:** en el cobre, \(n \approx 8{,}46\times 10^{28}\ \text{m}^{-3}\), y con 10 A en un cable de 1,5 mm² los electrones avanzan a **menos de medio milímetro por segundo**. Entonces, ¿por qué la luz se enciende al instante? Porque lo que viaja rápido es el **campo** a lo largo del cable, que empuja a todos los electrones a la vez, como cuando empujas una fila de canicas: la última se mueve de inmediato aunque cada una avance poco.
 
+![Modelo microscópico de corriente eléctrica I = n q vd A mostrando la lenta velocidad de arrastre de los electrones frente al campo E](/content/figures/eng-editorial/em-m4-velocidad-arrastre.svg)
+
 #### Ejemplos
 
 > **Error común:** creer que los electrones salen de la batería y llegan a la bombilla. Los electrones ya estaban en el cable; la batería los empuja a todos a la vez.
@@ -73,6 +75,8 @@ R = R_0\,[1 + \alpha(T - T_0)], \qquad \alpha_{\text{cobre}} \approx 3{,}9\times
 
 Esa dependencia es la base de los sensores de temperatura **RTD** (Pt100) que verás en Instrumentación.
 
+![Resistencia de un conductor R = ρ L / A y variación lineal de la resistividad metálica con la temperatura](/content/figures/eng-editorial/em-m4-resistencia-resistividad.svg)
+
 #### Ejemplos
 
 > **Error común:** usar el diámetro como si fuera el área. \(A = \pi r^2\); un cable de 1,5 mm² ya da el área directamente.
@@ -101,6 +105,8 @@ Si estiras un alambre al doble de largo (su volumen no cambia, así que el área
 \]
 
 Las tres formas son la misma combinando con Ohm. En una resistencia toda esa energía se convierte en calor (**efecto Joule**): es lo que aprovechan una ducha eléctrica o un fusible, y lo que hay que evitar en un cable.
+
+![Triángulo de potencia eléctrica P = I ΔV = I²R = ΔV²/R y transferencia de energía de la fuente al resistor por efecto Joule](/content/figures/eng-editorial/em-m4-potencia-efecto-joule.svg)
 
 #### Ejemplos
 
@@ -137,6 +143,8 @@ Una ducha de 5000 W a 120 V. ¿Qué corriente toma? ¿Qué resistencia tiene?
 2. **Mallas:** la suma de subidas y caídas de tensión alrededor de un lazo cerrado es cero. Es la **conservación de la energía**: el potencial es una función del punto, así que al volver al punto de partida vuelves al mismo valor.
 
 El sistema de ecuaciones que sale se resuelve como en el Taller 4 de Matemáticas Base o con `np.linalg.solve` (Álgebra Lineal, Capítulo 2).
+
+![Batería real con fem ε y resistencia interna r junto con las dos leyes de Kirchhoff de nodos y mallas](/content/figures/eng-editorial/em-m4-kirchhoff-fem.svg)
 
 #### Ejemplos
 

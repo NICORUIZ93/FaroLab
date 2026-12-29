@@ -85,6 +85,8 @@ Un conmutador (o la electrónica de un motor sin escobillas) invierte la corrien
 
 **Momento dipolar magnético:** \(\mu = NIA\). Una espira con corriente se comporta como un imán, y tiende a alinearse con el campo como una brújula.
 
+![Espira con corriente dentro de un campo magnético B produciendo un par de fuerzas opuestas y torque τ = μ × B](/content/figures/eng-editorial/em-m5-torque-espira-motor.svg)
+
 #### Ejemplos
 
 **Efecto Hall (Serway 7.6):** en un conductor con corriente dentro de un campo, los portadores se desvían hacia un lado y aparece una pequeña tensión transversal proporcional a \(B\). Así funcionan los sensores de corriente sin contacto y los sensores de posición de los motores BLDC.
@@ -130,6 +132,8 @@ Las líneas de campo son **círculos** alrededor del cable. Regla de la mano der
 
 Hasta 2019 el amperio se definía con esta fuerza.
 
+![Ley de Biot-Savart: campo magnético circular alrededor de un alambre recto y axial en el centro de una espira](/content/figures/eng-editorial/em-m5-biot-savart-campo.svg)
+
 #### Ejemplos
 
 > **Error común:** pensar que corrientes iguales se repelen «como cargas iguales». En magnetismo es al revés: corrientes paralelas en el mismo sentido se **atraen**.
@@ -167,6 +171,8 @@ Aplicada a un cable, con un círculo de radio \(a\), da \(B\cdot 2\pi a = \mu_0 
 
 Afuera es casi cero. Un solenoide con núcleo de hierro multiplica el campo cientos de veces: es un **electroimán**, el corazón de relés, contactores, válvulas solenoides y altavoces.
 
+![Ley de Ampère aplicada a un solenoide largo con lazo amperiano rectangular dando B = μ0 n I uniforme en el interior](/content/figures/eng-editorial/em-m5-ampere-solenoide.svg)
+
 #### Ejemplos
 
 **Ley de Gauss del magnetismo (Serway 8.5):** el flujo magnético por cualquier superficie cerrada es cero. No existen «cargas magnéticas» sueltas: si partes un imán, obtienes dos imanes, cada uno con su polo norte y su polo sur.
@@ -199,6 +205,8 @@ Afuera es casi cero. Un solenoide con núcleo de hierro multiplica el campo cien
 **Saturación.** Cuando todos los dominios se han alineado, \(B\) casi deja de crecer. En el hierro de transformador ocurre entre 1,5 y 2 T.
 
 **Histéresis.** Al subir y bajar \(H\), \(B\) va por caminos distintos y forma un lazo. El área del lazo es energía perdida como calor en cada ciclo y por unidad de volumen.
+
+![Curva de histéresis magnética B frente a H mostrando saturación, remanencia Br, coercitividad Hc y pérdida por ciclo](/content/figures/eng-editorial/em-m5-histeresis-magnetica.svg)
 
 #### Ejemplos
 

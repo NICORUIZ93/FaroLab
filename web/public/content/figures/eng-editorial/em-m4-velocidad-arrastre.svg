@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Corriente eléctrica I = dQ/dt = n·q·v_d·A y velocidad de arrastre">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Corriente eléctrica I = dQ/dt = n·q·v_d·A y velocidad de arrastre</text>
+
+  <rect x="36" y="60" width="446" height="252" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Wire cylinder -->
+  <rect x="74" y="132" width="368" height="106" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <ellipse cx="258" cy="185" rx="16" ry="53" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="258" y="256" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">Sección transversal A</text>
+  <!-- Conventional current I right -->
+  <line x1="100" y1="96" x2="412" y2="96" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arrR)"/>
+  <text x="256" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#dc2626">Corriente convencional I y campo E →</text>
+  <!-- Electrons drifting left slowly -->
+  <circle cx="150" cy="162" r="8" fill="#0d9488"/><text x="150" y="166" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#ffffff">−</text><line x1="140" y1="162" x2="116" y2="162" stroke="#0d9488" stroke-width="2" marker-end="url(#arrT)"/><circle cx="210" cy="204" r="8" fill="#0d9488"/><text x="210" y="208" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#ffffff">−</text><line x1="200" y1="204" x2="176" y2="204" stroke="#0d9488" stroke-width="2" marker-end="url(#arrT)"/><circle cx="325" cy="168" r="8" fill="#0d9488"/><text x="325" y="172" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#ffffff">−</text><line x1="315" y1="168" x2="291" y2="168" stroke="#0d9488" stroke-width="2" marker-end="url(#arrT)"/><circle cx="375" cy="206" r="8" fill="#0d9488"/><text x="375" y="210" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#ffffff">−</text><line x1="365" y1="206" x2="341" y2="206" stroke="#0d9488" stroke-width="2" marker-end="url(#arrT)"/>
+  <text x="256" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">← Electrones se arrastran a v_d ≈ 0,1 mm/s</text>
+  <rect x="504" y="68" width="282" height="110" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="645" y="102.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Fórmula microscópica</text>
+  <text x="645" y="119.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">I = n · |q| · v_d · A</text>
+  <text x="645" y="136.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">J = I / A = n · |q| · v_d</text>
+  <text x="645" y="153.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1 A = 1 C / s</text>
+  <rect x="504" y="196" width="282" height="112" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="645" y="231.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">¿Por qué enciende la luz al instante?</text>
+  <text x="645" y="248.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">v_d es lentísima (mm/s), pero el campo E</text>
+  <text x="645" y="265.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">se propaga casi a la velocidad de la luz</text>
+  <text x="645" y="282.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">y empuja a todos los electrones a la vez</text>
+</svg>

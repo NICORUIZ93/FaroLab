@@ -36,6 +36,8 @@ C = \frac{Q}{\Delta V} = \frac{Q}{\frac{Q}{\varepsilon_0 A}d} \;\Rightarrow\; \b
 
 Más área → más capacitancia; más separación → menos. Por eso los capacitores grandes enrollan láminas muy finas, muy juntas.
 
+![Capacitancia C = Q/ΔV en las tres geometrías clásicas: placas paralelas, cilíndrico y esférico](/content/figures/eng-editorial/em-m3-capacitor-geometrias.svg)
+
 #### Ejemplos
 
 > **Error común:** pensar que un capacitor descargado «no tiene capacitancia». La capacitancia es una propiedad de la forma, como el volumen de una botella vacía.
@@ -70,6 +72,8 @@ C_{\text{eq}} = C_1 + C_2 + \cdots
 \]
 
 ¡Exactamente al revés que las resistencias! La regla «producto sobre suma» del Taller 0 de Matemáticas Base sirve aquí para capacitores **en serie**.
+
+![Comparación de capacitores en paralelo (misma tensión, Ceq = C1+C2) y en serie (misma carga, 1/Ceq = 1/C1+1/C2)](/content/figures/eng-editorial/em-m3-capacitores-serie-paralelo.svg)
 
 #### Ejemplos
 
@@ -112,6 +116,8 @@ Paralelo: \(15\ \mu\text{F}\). Dos de 15 en serie: \(7{,}5\ \mu\text{F}\).
 
 Consecuencia práctica: la tensión de un capacitor **no puede saltar** de golpe (haría falta corriente infinita). Es lo que viste en el Taller 0 de Cálculo.
 
+![Gráfica lineal ΔV frente a q mostrando el área triangular igual a la energía almacenada U = ½ Q ΔV](/content/figures/eng-editorial/em-m3-energia-capacitor-area.svg)
+
 #### Ejemplos
 
 > **Error común:** olvidar el \(\frac{1}{2}\). La energía guardada es la **mitad** de \(Q\Delta V\).
@@ -142,6 +148,8 @@ C = \kappa\,C_0 = \kappa\frac{\varepsilon_0 A}{d}
 \(\kappa\) es la **constante dieléctrica**: 1 en vacío, ≈ 3,2 en Mylar, ≈ 3,7 en papel, ≈ 80 en agua.
 
 **Rigidez dieléctrica:** el campo máximo antes de que el aislante se perfore y salte una chispa. Aire: ≈ \(3\times 10^{6}\ \text{V/m}\). Fija la **tensión máxima** del capacitor: \(V_{\max} = E_{\max}\,d\). Por eso un capacitor siempre trae dos valores impresos: capacitancia **y tensión**.
+
+![Efecto de un dieléctrico entre placas: los dipolos inducidos crean un campo opuesto reduciendo E en factor κ y multiplicando C por κ](/content/figures/eng-editorial/em-m3-dielectrico-polarizacion.svg)
 
 #### Ejemplos
 

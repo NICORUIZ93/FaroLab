@@ -36,6 +36,8 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 4. En los **conductores** (metales) algunos electrones se mueven libremente; en los **aislantes** (plástico, vidrio) cada electrón queda atado a su átomo. Los **semiconductores** (silicio) están en medio, y por eso existen los transistores.
 5. **Inducción:** si acercas un objeto cargado a un conductor, sus electrones libres se redistribuyen (los atrae o los repele) sin que haya contacto. Si en ese momento conectas el conductor a tierra, queda cargado de forma permanente.
 
+![Comparación microscópica entre un conductor metálico con electrones libres y un aislante con electrones ligados](/content/figures/eng-editorial/em-m0-conductores-aislantes.svg)
+
 #### Ejemplos
 
 > **Error común:** pensar que un objeto «positivo» ganó protones. En sólidos los protones no se mueven (están en los núcleos): un objeto positivo **perdió electrones**.
@@ -77,6 +79,8 @@ La fuerza va **sobre la recta que une las cargas**: hacia afuera si se repelen (
 2. Para cada fuente, calcula la **magnitud** con Coulomb (sin signos).
 3. Decide la **dirección** con el dibujo (atrae o repele) y descompón en \(x\) e \(y\).
 4. Suma componentes. Al final, magnitud con Pitágoras y ángulo con \(\arctan\).
+
+![Ley de Coulomb y principio de superposición vectorial sobre una carga de prueba q0](/content/figures/eng-editorial/em-m0-coulomb-superposicion.svg)
 
 #### Ejemplos
 
@@ -161,6 +165,8 @@ Una vez conocido \(\vec E\), la fuerza sobre **cualquier** carga \(q\) en ese pu
 Es el mismo problema de un proyectil de física mecánica, cambiando la gravedad por \(qE/m\): movimiento uniforme en la dirección paralela a las placas y uniformemente acelerado en la perpendicular.
 
 **Por qué se ignora la gravedad:** para un electrón en un campo de 200 N/C, la fuerza eléctrica es unas \(10^{12}\) veces su peso (Serway lo comenta al final del Ejemplo 23.11).
+
+![Trayectoria parabólica de un electrón entrando horizontalmente en un campo eléctrico uniforme entre placas paralelas](/content/figures/eng-editorial/em-m0-carga-campo-uniforme.svg)
 
 #### Ejemplos
 

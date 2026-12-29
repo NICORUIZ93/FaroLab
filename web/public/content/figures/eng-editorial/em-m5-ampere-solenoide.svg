@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Ley de Ampère ∮ B·dl = μ₀·I_enc aplicada al solenoide">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Ley de Ampère ∮ B·dl = μ₀·I_enc aplicada al solenoide</text>
+
+  <rect x="36" y="60" width="440" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Solenoid cross section: top dots, bottom crosses -->
+  <circle cx="100" cy="128" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="100" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">•</text><circle cx="100" cy="242" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="100" y="247" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">×</text><circle cx="145" cy="128" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="145" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">•</text><circle cx="145" cy="242" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="145" y="247" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">×</text><circle cx="190" cy="128" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="190" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">•</text><circle cx="190" cy="242" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="190" y="247" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">×</text><circle cx="235" cy="128" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="235" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">•</text><circle cx="235" cy="242" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="235" y="247" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">×</text><circle cx="280" cy="128" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="280" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">•</text><circle cx="280" cy="242" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="280" y="247" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">×</text><circle cx="325" cy="128" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="325" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">•</text><circle cx="325" cy="242" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="325" y="247" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">×</text><circle cx="370" cy="128" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="370" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">•</text><circle cx="370" cy="242" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="370" y="247" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">×</text><circle cx="415" cy="128" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/><text x="415" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">•</text><circle cx="415" cy="242" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="415" y="247" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">×</text>
+  <!-- Uniform B inside -->
+  <line x1="84" y1="162" x2="434" y2="162" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/><line x1="84" y1="185" x2="434" y2="185" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/><line x1="84" y1="208" x2="434" y2="208" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/>
+  <text x="444" y="189" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#0d9488">B</text>
+  <!-- Amperian rectangular loop -->
+  <rect x="166" y="88" width="184" height="96" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="6,3"/>
+  <text x="258" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed">Lazo amperiano de largo L (B_ext ≈ 0)</text>
+  <text x="258" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#475569">Solo el lado interior aporta: B·L = μ₀·(n·L)·I</text>
+  <rect x="498" y="68" width="288" height="114" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="642" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Solenoide ideal (n = N/L)</text>
+  <text x="642" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">B = μ₀ · n · I</text>
+  <text x="642" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Campo uniforme en el interior</text>
+  <text x="642" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">y casi nulo en el exterior</text>
+  <rect x="498" y="200" width="288" height="114" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="642" y="236.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Toroide (N espiras, radio r)</text>
+  <text x="642" y="253.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">B = μ₀ · N · I / (2π·r)</text>
+  <text x="642" y="270.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">El campo queda confinado</text>
+  <text x="642" y="287.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">completamente dentro del anillo</text>
+</svg>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Ley de Faraday ε = −N·dΦ_B/dt y ley de Lenz (oposición al cambio)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Ley de Faraday ε = −N·dΦ_B/dt y ley de Lenz (oposición al cambio)</text>
+
+  <rect x="36" y="60" width="436" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Moving magnet -->
+  <rect x="64" y="158" width="60" height="58" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="94" y="193" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#2563eb">S</text>
+  <rect x="124" y="158" width="60" height="58" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="154" y="193" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#dc2626">N</text>
+  <line x1="192" y1="187" x2="250" y2="187" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arrR)"/>
+  <text x="220" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">v (entra)</text>
+  <!-- Coil -->
+  <ellipse cx="348" cy="187" rx="34" ry="74" fill="#ecfdf5" stroke="#0d9488" stroke-width="3.2"/>
+  <line x1="332" y1="187" x2="272" y2="187" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arrT)"/>
+  <text x="348" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">B_inducido se opone al aumento de Φ_B</text>
+  <text x="348" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">Corriente I_ind</text>
+  <rect x="496" y="68" width="290" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="641" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Tres formas de variar Φ_B = B·A·cosθ</text>
+  <text x="641" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1. Cambiar la intensidad de B(t)</text>
+  <text x="641" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">2. Cambiar el área A de la espira</text>
+  <text x="641" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">3. Girar la espira (generador)</text>
+  <rect x="496" y="200" width="290" height="114" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="641" y="236.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Signo menos de Lenz</text>
+  <text x="641" y="253.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">La corriente inducida siempre frena</text>
+  <text x="641" y="270.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">el cambio que la originó</text>
+  <text x="641" y="287.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">(conservación de la energía)</text>
+</svg>

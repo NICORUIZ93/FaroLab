@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Ley de Gauss ∮ E·dA = q_enc / ε₀: las tres simetrías maestras">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Ley de Gauss ∮ E·dA = q_enc / ε₀: las tres simetrías maestras</text>
+
+  <!-- Sphere -->
+  <rect x="34" y="60" width="236" height="274" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="152" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">1. Simetría esférica</text>
+  <circle cx="152" cy="174" r="64" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4"/>
+  <circle cx="152" cy="174" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="152" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">+Q</text>
+  <line x1="152" y1="110" x2="152" y2="92" stroke="#2563eb" stroke-width="2" marker-end="url(#arrB)"/>
+  <line x1="216" y1="174" x2="234" y2="174" stroke="#2563eb" stroke-width="2" marker-end="url(#arrB)"/>
+  <line x1="88" y1="174" x2="70" y2="174" stroke="#2563eb" stroke-width="2" marker-end="url(#arrB)"/>
+  <text x="152" y="274" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">A = 4πr²</text>
+  <text x="152" y="296" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#1d4ed8">E = q_enc / (4πε₀ r²)</text>
+
+  <!-- Cylinder -->
+  <rect x="292" y="60" width="236" height="274" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="410" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f766e">2. Cable largo (cilindro)</text>
+  <rect x="356" y="114" width="108" height="122" rx="16" fill="#ecfdf5" stroke="#0d9488" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="410" y1="100" x2="410" y2="246" stroke="#dc2626" stroke-width="4"/>
+  <line x1="464" y1="154" x2="496" y2="154" stroke="#0d9488" stroke-width="2" marker-end="url(#arrT)"/>
+  <line x1="464" y1="198" x2="496" y2="198" stroke="#0d9488" stroke-width="2" marker-end="url(#arrT)"/>
+  <line x1="356" y1="176" x2="324" y2="176" stroke="#0d9488" stroke-width="2" marker-end="url(#arrT)"/>
+  <text x="410" y="274" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">A_lat = 2πrL</text>
+  <text x="410" y="296" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0f766e">E = λ / (2πε₀ r)</text>
+
+  <!-- Plane -->
+  <rect x="550" y="60" width="236" height="274" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+  <text x="668" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#b45309">3. Plano infinito (píldora)</text>
+  <rect x="661" y="106" width="14" height="136" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <rect x="606" y="146" width="124" height="56" rx="8" fill="#fef3c7" opacity="0.7" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="730" y1="174" x2="766" y2="174" stroke="#d97706" stroke-width="2" marker-end="url(#arrA)"/>
+  <line x1="606" y1="174" x2="570" y2="174" stroke="#d97706" stroke-width="2" marker-end="url(#arrA)"/>
+  <text x="668" y="274" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">2 tapas: 2·E·A = σA / ε₀</text>
+  <text x="668" y="296" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#b45309">E = σ / (2ε₀) (uniforme)</text>
+</svg>

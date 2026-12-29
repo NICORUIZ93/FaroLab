@@ -38,6 +38,8 @@ El signo menos dice que **el potencial baja en la dirección del campo**: las l�
 
 **El electrón-voltio:** la energía que gana una carga \(e\) al atravesar 1 V: \(1\ \text{eV} = 1{,}602\times 10^{-19}\ \text{J}\). Es la unidad natural en electrónica de semiconductores (el «gap» del silicio es 1,1 eV).
 
+![Diferencia de potencial ΔV = -E·d entre placas paralelas y analogía con energía potencial gravitatoria](/content/figures/eng-editorial/em-m2-diferencia-potencial.svg)
+
 #### Ejemplos
 
 > **Error común:** confundir potencial con energía. 12 V no son 12 J: son 12 J **por cada culombio**. Un electrón que atraviesa 12 V gana 12 eV.
@@ -73,6 +75,8 @@ Ahora **sí** se usa el signo de la carga: cerca de una carga negativa el potenc
 
 **Distribuciones continuas:** como con el campo, se integra \(dV = k_e\frac{dq}{r}\), pero ahora sin componentes. Serway resuelve así el anillo (Ejemplo 25.5) y el disco (Ejemplo 25.6).
 
+![Gráfica del potencial eléctrico V(r) = ke q / r frente a la distancia r para carga positiva y negativa](/content/figures/eng-editorial/em-m2-potencial-carga-puntual.svg)
+
 #### Ejemplos
 
 > **Error común:** escribir \(V = k_e\frac{q}{r^2}\). El potencial va como \(\frac{1}{r}\); el campo, como \(\frac{1}{r^2}\).
@@ -102,6 +106,8 @@ Ahora **sí** se usa el signo de la carga: cerca de una carga negativa el potenc
 
 Son las **derivadas parciales** del capítulo de varias variables de Cálculo. El campo apunta hacia donde el potencial **baja más rápido**.
 
+![Relación entre superficies equipotenciales y líneas de campo eléctrico perpendiculares apuntando hacia menor potencial E = -∇V](/content/figures/eng-editorial/em-m2-campo-gradiente-potencial.svg)
+
 #### Ejemplos
 
 **Superficies equipotenciales:** los puntos con el mismo potencial forman superficies, y el campo siempre las corta en ángulo recto. Mover una carga sobre una equipotencial no cuesta trabajo.
@@ -126,6 +132,8 @@ Si \(V(x) = 50 - 200x\) (V, con \(x\) en metros), ¿cuánto vale \(E_x\)?
 **Todo un conductor en equilibrio está al mismo potencial.** Como el campo dentro es cero, no hay diferencia de potencial entre dos puntos del metal. Por eso en un circuito ideal todo un cable está a la misma tensión y en un esquema se dibuja como un solo nodo.
 
 **Por qué las puntas concentran la carga (Ejemplo 25.8):** dos esferas conectadas por un cable quedan al mismo potencial, \(k_e\frac{q_1}{r_1} = k_e\frac{q_2}{r_2}\). La pequeña tiene menos carga, pero su campo en la superficie, \(\frac{V}{r}\), es **mayor**. Una punta es una esfera de radio diminuto: campo enorme. Por eso funcionan los pararrayos y por eso las placas de circuito evitan esquinas en pistas de alta tensión.
+
+![Dos esferas conductoras de distinto radio conectadas por un cable al mismo potencial y mayor campo en la de menor radio](/content/figures/eng-editorial/em-m2-esferas-conectadas.svg)
 
 #### Ejemplos
 

@@ -30,6 +30,8 @@ Además explica por qué dentro de un conductor el campo es cero, que es el prin
 
 **Superficie cerrada:** por convención, el flujo que **sale** es positivo y el que **entra**, negativo.
 
+![Flujo eléctrico ΦE = E A cos(θ) según el ángulo entre el campo eléctrico y el vector normal al área](/content/figures/eng-editorial/em-m1-flujo-electrico.svg)
+
 #### Ejemplos
 
 > **Error común:** usar el ángulo entre el campo y la **superficie**. Es el ángulo con la **perpendicular** (la normal).
@@ -106,6 +108,8 @@ Solo cuenta la carga interior: \(\frac{-2\times 10^{-9}}{8{,}854\times 10^{-12}}
 
 **Dos placas con cargas opuestas** (un condensador): entre ellas los campos de ambas se suman, \(E = \frac{\sigma}{\varepsilon_0}\); afuera se cancelan. Es el campo uniforme que usaste en el Taller 0.
 
+![Las tres superficies gaussianas clásicas: esfera para carga esférica, cilindro para cable largo y caja cilíndrica para plano](/content/figures/eng-editorial/em-m1-gauss-tres-simetrias.svg)
+
 #### Ejemplos
 
 > **Error común:** aplicar Gauss a una distribución sin simetría (por ejemplo, un cubo cargado) y sacar \(E\) de la integral. La ley sigue siendo cierta, pero el campo no es constante sobre la superficie y no se puede despejar así.
@@ -137,6 +141,8 @@ Una placa grande tiene \(\sigma = 3\ \mu\text{C/m}^2\). ¿Cuánto vale el campo 
 4. **La carga se concentra donde la superficie es más curva** (en las puntas), y ahí el campo es más intenso.
 
 **La jaula de Faraday:** una caja metálica cerrada, aunque reciba un campo externo, tiene campo cero adentro. Por eso los cables coaxiales llevan una malla y los equipos sensibles van en cajas metálicas.
+
+![Conductor en equilibrio electrostático: campo nulo en el interior, carga en la superficie y líneas perpendiculares](/content/figures/eng-editorial/em-m1-conductor-equilibrio.svg)
 
 #### Ejemplos
 

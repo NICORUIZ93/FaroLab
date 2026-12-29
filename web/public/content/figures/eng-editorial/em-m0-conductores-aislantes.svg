@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Conductores vs. aislantes: por qué el cobre conduce y el plástico no">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Conductores vs. aislantes: por qué el cobre conduce y el plástico no</text>
+
+  <rect x="36" y="60" width="360" height="252" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="216" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">Conductor (cobre, aluminio)</text>
+  <circle cx="100" cy="148" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="100" y="153" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#dc2626">+</text><circle cx="175" cy="148" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="175" y="153" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#dc2626">+</text><circle cx="250" cy="148" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="250" y="153" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#dc2626">+</text><circle cx="325" cy="148" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="325" y="153" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#dc2626">+</text>
+  <circle cx="100" cy="222" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="100" y="227" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#dc2626">+</text><circle cx="175" cy="222" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="175" y="227" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#dc2626">+</text><circle cx="250" cy="222" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="250" y="227" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#dc2626">+</text><circle cx="325" cy="222" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="325" y="227" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#dc2626">+</text>
+  <circle cx="136" cy="128" r="6" fill="#2563eb"/><line x1="142" y1="128" x2="164" y2="128" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/><circle cx="215" cy="176" r="6" fill="#2563eb"/><line x1="221" y1="176" x2="243" y2="176" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/><circle cx="290" cy="132" r="6" fill="#2563eb"/><line x1="296" y1="132" x2="318" y2="132" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/><circle cx="145" cy="250" r="6" fill="#2563eb"/><line x1="151" y1="250" x2="173" y2="250" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/><circle cx="280" cy="248" r="6" fill="#2563eb"/><line x1="286" y1="248" x2="308" y2="248" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrB)"/>
+  <text x="216" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#1e3a8a">Electrones de valencia libres: se mueven en toda la red</text>
+
+  <rect x="424" y="60" width="360" height="252" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="604" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#b45309">Aislante (plástico, vidrio, aire seco)</text>
+  <circle cx="490" cy="178" r="32" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3"/><circle cx="490" cy="178" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="490" y="183" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">+</text><circle cx="520" cy="168" r="5.5" fill="#2563eb"/><circle cx="462" cy="192" r="5.5" fill="#2563eb"/><circle cx="604" cy="178" r="32" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3"/><circle cx="604" cy="178" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="604" y="183" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">+</text><circle cx="634" cy="168" r="5.5" fill="#2563eb"/><circle cx="576" cy="192" r="5.5" fill="#2563eb"/><circle cx="718" cy="178" r="32" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3"/><circle cx="718" cy="178" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="718" y="183" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">+</text><circle cx="748" cy="168" r="5.5" fill="#2563eb"/><circle cx="690" cy="192" r="5.5" fill="#2563eb"/>
+  <text x="604" y="262" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#78350f">Electrones ligados a su átomo: solo se polarizan</text>
+  <text x="604" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#0f172a">Carga cuantizada: q = n·e  (e = 1,602 × 10⁻¹⁹ C)</text>
+</svg>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Resonancia RLC y factor de potencia cos(φ) = R / Z">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Resonancia RLC y factor de potencia cos(φ) = R / Z</text>
+
+  <rect x="36" y="60" width="440" height="274" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="76" y1="296" x2="452" y2="296" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="76" y1="296" x2="76" y2="86" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="256" y1="296" x2="256" y2="96" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="256" y="314" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">ω₀ = 1/√(LC)</text>
+  <!-- Sharp resonance (small R) -->
+  <polyline points="95.8,267.1 99.6,264.5 103.4,261.9 107.2,259.1 111.1,256.1 114.9,253.0 118.7,249.8 122.5,246.3 126.3,242.6 130.1,238.7 133.9,234.5 137.7,230.0 141.6,225.1 145.4,220.0 149.2,214.4 153.0,208.3 156.8,201.8 160.6,194.7 164.4,187.2 168.3,179.0 172.1,170.4 175.9,161.3 179.7,151.8 183.5,142.2 187.3,132.7 191.1,123.8 194.9,115.9 198.8,109.5 202.6,105.1 206.4,102.9 210.2,103.1 214.0,105.4 217.8,109.5 221.6,115.0 225.5,121.4 229.3,128.3 233.1,135.4 236.9,142.4 240.7,149.3 244.5,155.8 248.3,162.0 252.1,167.8 256.0,173.2 259.8,178.3 263.6,183.0 267.4,187.4 271.2,191.5 275.0,195.3 278.8,198.9 282.7,202.2 286.5,205.3 290.3,208.1 294.1,210.9 297.9,213.4 301.7,215.8 305.5,218.1 309.3,220.2 313.2,222.2 317.0,224.1 320.8,225.9 324.6,227.6 328.4,229.2 332.2,230.7 336.0,232.2 339.9,233.6 343.7,234.9 347.5,236.2 351.3,237.4 355.1,238.6 358.9,239.7 362.7,240.7 366.5,241.8 370.4,242.7 374.2,243.7 378.0,244.6 381.8,245.5 385.6,246.3 389.4,247.1 393.2,247.9 397.1,248.7 400.9,249.4 404.7,250.1 408.5,250.8 412.3,251.5 416.1,252.1 419.9,252.7 423.7,253.3 427.6,253.9 431.4,254.5 435.2,255.0 439.0,255.6" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <!-- Broad resonance (larger R) -->
+  <polyline points="95.8,268.2 99.6,266.0 103.4,263.7 107.2,261.3 111.1,259.0 114.9,256.5 118.7,254.0 122.5,251.5 126.3,248.9 130.1,246.2 133.9,243.6 137.7,240.9 141.6,238.2 145.4,235.4 149.2,232.7 153.0,230.0 156.8,227.4 160.6,224.8 164.4,222.3 168.3,219.9 172.1,217.7 175.9,215.6 179.7,213.7 183.5,212.1 187.3,210.6 191.1,209.4 194.9,208.4 198.8,207.7 202.6,207.3 206.4,207.1 210.2,207.1 214.0,207.3 217.8,207.8 221.6,208.4 225.5,209.1 229.3,210.0 233.1,211.0 236.9,212.1 240.7,213.3 244.5,214.5 248.3,215.8 252.1,217.1 256.0,218.4 259.8,219.7 263.6,221.0 267.4,222.4 271.2,223.7 275.0,225.0 278.8,226.3 282.7,227.5 286.5,228.7 290.3,229.9 294.1,231.1 297.9,232.3 301.7,233.4 305.5,234.5 309.3,235.5 313.2,236.6 317.0,237.6 320.8,238.5 324.6,239.5 328.4,240.4 332.2,241.3 336.0,242.2 339.9,243.0 343.7,243.8 347.5,244.6 351.3,245.4 355.1,246.2 358.9,246.9 362.7,247.6 366.5,248.3 370.4,249.0 374.2,249.6 378.0,250.3 381.8,250.9 385.6,251.5 389.4,252.1 393.2,252.6 397.1,253.2 400.9,253.7 404.7,254.3 408.5,254.8 412.3,255.3 416.1,255.8 419.9,256.3 423.7,256.7 427.6,257.2 431.4,257.6 435.2,258.1 439.0,258.5" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <text x="292" y="122" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">R pequeña (pico alto, Q alto)</text>
+  <text x="310" y="218" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">R grande (más ancha)</text>
+  <rect x="500" y="68" width="286" height="118" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="643" y="106.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Potencia promedio en CA</text>
+  <text x="643" y="123.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">P_prom = I_rms · V_rms · cos(φ)</text>
+  <text x="643" y="140.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">cos(φ) = factor de potencia (FP)</text>
+  <text x="643" y="157.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Si FP → 1: menos corriente en cables</text>
+  <rect x="500" y="204" width="286" height="118" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="643" y="242.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">En resonancia (ω = ω₀)</text>
+  <text x="643" y="259.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">X_L = X_C  ⇒  Z_mín = R</text>
+  <text x="643" y="276.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Corriente máxima I_max = V/R</text>
+  <text x="643" y="293.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">FP = cos(0°) = 1 (potencia máxima)</text>
+</svg>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Obtener el campo desde el potencial: E = −∇V (bajada más empinada)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Obtener el campo desde el potencial: E = −∇V (bajada más empinada)</text>
+
+  <rect x="36" y="60" width="414" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Concentric equipotentials -->
+  <circle cx="243" cy="192" r="110" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <circle cx="243" cy="192" r="72" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <circle cx="243" cy="192" r="36" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+  <circle cx="243" cy="192" r="10" fill="#dc2626"/>
+  <text x="243" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#ffffff">+</text>
+  <!-- Radial E arrows perpendicular to equipotentials -->
+  <line x1="243" y1="156" x2="243" y2="88" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/><line x1="243" y1="228" x2="243" y2="296" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/><line x1="279" y1="192" x2="347" y2="192" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/><line x1="207" y1="192" x2="139" y2="192" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/><line x1="268" y1="167" x2="316" y2="119" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/><line x1="218" y1="217" x2="170" y2="265" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/>
+  <text x="355" y="196" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0d9488">E</text>
+  <text x="308" y="106" font-family="system-ui,sans-serif" font-size="11" fill="#2563eb">10 V</text>
+  <text x="284" y="136" font-family="system-ui,sans-serif" font-size="11" fill="#2563eb">20 V</text>
+  <text x="266" y="164" font-family="system-ui,sans-serif" font-size="11" fill="#1d4ed8">40 V</text>
+  <rect x="474" y="68" width="312" height="118" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="630" y="106.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Derivadas parciales (gradiente)</text>
+  <text x="630" y="123.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">E_x = −∂V/∂x</text>
+  <text x="630" y="140.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">E_y = −∂V/∂y</text>
+  <text x="630" y="157.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">E_z = −∂V/∂z</text>
+  <rect x="474" y="206" width="312" height="112" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="630" y="241.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Dos reglas visuales infalibles</text>
+  <text x="630" y="258.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1. E siempre es ⊥ a las equipotenciales</text>
+  <text x="630" y="275.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">2. Donde las equipotenciales se juntan</text>
+  <text x="630" y="292.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">   más, el campo |E| es más intenso</text>
+</svg>

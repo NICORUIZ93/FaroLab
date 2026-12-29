@@ -36,6 +36,8 @@ Esas dos frases son el principio de **todos los filtros** (Serway 11.9).
 
 **Regla mnemotécnica:** **ELI the ICE man**: en la bobina (L) la tensión (E) va antes que la corriente (I); en el capacitor (C), la corriente (I) va antes que la tensión (E).
 
+![Comportamiento de R, L y C en corriente alterna: desfase entre voltaje y corriente y variación de XL y XC con la frecuencia](/content/figures/eng-editorial/em-m7-reactancias-ca.svg)
+
 #### Ejemplos
 
 > **Error común:** sumar \(R + X_L\) directamente. Están desfasadas 90°: se combinan como catetos de un triángulo (Tema 2).
@@ -64,6 +66,8 @@ Esas dos frases son el principio de **todos los filtros** (Serway 11.9).
 \]
 
 En notación compleja es simplemente \(Z = R + j(X_L - X_C)\), y la ley de Ohm \(\mathbf{I} = \frac{\mathbf{V}}{Z}\) se hace dividiendo complejos en polar, como en el Taller 7 de Matemáticas Base.
+
+![Triángulo de impedancias y fasores de tensión en un circuito RLC serie: Z = √(R² + (XL - XC)²) y ángulo φ](/content/figures/eng-editorial/em-m7-triangulo-impedancia-rlc.svg)
 
 #### Ejemplos
 
@@ -101,6 +105,8 @@ En notación compleja es simplemente \(Z = R + j(X_L - X_C)\), y la ley de Ohm \
 \boxed{\omega_0 = \frac{1}{\sqrt{LC}}}
 \]
 
+![Curva de resonancia de corriente I_rms frente a frecuencia ω en un circuito RLC serie para dos valores de resistencia R](/content/figures/eng-editorial/em-m7-resonancia-factor-potencia.svg)
+
 #### Ejemplos
 
 Es la misma frecuencia de oscilación del LC del Capítulo 6. Así sintoniza una radio: gira un capacitor variable hasta que la frecuencia de resonancia coincida con la de la emisora.
@@ -131,6 +137,8 @@ Es la misma frecuencia de oscilación del LC del Capítulo 6. Así sintoniza una
 Si baja la tensión, sube la corriente en la misma proporción: la potencia se conserva.
 
 **Por qué la red es alterna:** solo con CA funciona el transformador, que permite subir a cientos de kilovoltios para transportar con poca corriente (pérdidas \(I^2R\) mínimas) y bajar a 120 V en tu casa.
+
+![Transformador ideal con núcleo ferromagnético de N1 a N2 espiras y reducción de pérdidas I²R en líneas de alta tensión](/content/figures/eng-editorial/em-m7-transformador-transmision.svg)
 
 #### Ejemplos
 
@@ -172,6 +180,8 @@ Coincidía con la velocidad de la luz medida: **la luz es una onda electromagné
 
 **Relaciones útiles:** \(c = \lambda f\) y \(E = cB\) en cada punto de la onda. Las antenas (Serway 12.6) se diseñan con tamaños del orden de \(\frac{\lambda}{4}\) o \(\frac{\lambda}{2}\).
 
+![Onda electromagnética transversal con campos E y B perpendiculares entre sí y a la dirección de propagación c](/content/figures/eng-editorial/em-m7-maxwell-onda-em.svg)
+
 #### Ejemplos
 
 **El espectro (Serway 12.7):** radio, microondas, infrarrojo, luz visible, ultravioleta, rayos X y gamma son la misma onda con distinta frecuencia.
@@ -204,6 +214,8 @@ Se mide en \(\text{W/m}^2\) y apunta hacia donde va la energía. En una onda pla
 \[
 I = \frac{E_0^2}{2\mu_0 c}
 \]
+
+![Vector de Poynting S = (E × B)/μ0 indicando la dirección y densidad de flujo de potencia electromagnética en W/m²](/content/figures/eng-editorial/em-m7-vector-poynting.svg)
 
 #### Ejemplos
 

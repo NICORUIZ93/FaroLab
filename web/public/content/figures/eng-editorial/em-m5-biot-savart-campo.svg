@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Ley de Biot-Savart: campo magnético producido por una corriente">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Ley de Biot-Savart: campo magnético producido por una corriente</text>
+
+  <!-- Straight wire -->
+  <rect x="36" y="60" width="360" height="264" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="216" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">Alambre recto muy largo</text>
+  <line x1="216" y1="250" x2="216" y2="108" stroke="#dc2626" stroke-width="4" marker-end="url(#arrR)"/>
+  <text x="228" y="122" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">I</text>
+  <ellipse cx="216" cy="182" rx="88" ry="26" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+  <ellipse cx="216" cy="182" rx="52" ry="15" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="212" y1="208" x2="232" y2="208" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrB)"/>
+  <text x="316" y="186" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">B</text>
+  <text x="216" y="278" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">B = μ₀·I / (2π·r)</text>
+  <text x="216" y="302" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">Regla de la mano derecha: pulgar en I → dedos en B</text>
+
+  <!-- Circular loop -->
+  <rect x="424" y="60" width="360" height="264" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="604" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#0f766e">Espira circular de radio R</text>
+  <ellipse cx="604" cy="182" rx="82" ry="30" fill="#ecfdf5" stroke="#dc2626" stroke-width="3"/>
+  <line x1="604" y1="240" x2="604" y2="108" stroke="#0d9488" stroke-width="3" marker-end="url(#arrT)"/>
+  <text x="618" y="122" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#0d9488">B (eje)</text>
+  <text x="696" y="186" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">I</text>
+  <text x="604" y="278" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">B_centro = μ₀·I / (2R)</text>
+  <text x="604" y="302" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">En el eje a distancia x: B = μ₀IR² / [2(R²+x²)^(3/2)]</text>
+</svg>
