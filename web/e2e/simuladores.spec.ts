@@ -218,4 +218,17 @@ test.describe('simuladores interactivos de ingeniería y matemáticas', () => {
     await quiz.getByRole('button', { name: /Comprobar/i }).click();
     await expect(quiz).toHaveClass(/is-correct/);
   });
+
+  test('buscador rápido (Ctrl+K) encuentra y abre simuladores interactivos', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('Control+k');
+    const searchInput = page.getByRole('textbox', { name: /Buscar cursos/i });
+    await expect(searchInput).toBeVisible();
+    await searchInput.fill('recta de carga');
+    const option = page.getByRole('option', { name: /Simulador de BJT/i }).first();
+    await expect(option).toBeVisible();
+    await option.click();
+    await expect(page).toHaveURL(/\/curso\/electronica-i\/7/);
+    await expect(page.locator('.bjt-recta-carga-sim').first()).toBeVisible();
+  });
 });

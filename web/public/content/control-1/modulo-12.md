@@ -139,6 +139,10 @@ t_s &\approx \frac{4}{2} = 2\,\text{s}, \qquad t_p = \frac{\pi}{3} = 1.047\,\tex
 
 ![Mapa del plano s mostrando la forma temporal del modo asociado a cada posición de polo: decaimiento, oscilación amortiguada, sostenida y divergente](/content/figures/eng-editorial/c1-m12-mapa-respuestas-plano-s.svg)
 
+```animacion
+lugar-raices-simulador
+```
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(G(s)=\frac{10}{(s+1)(s-2)}\). Polos en \(-1\) y \(+2\). El polo \(+2\) aporta \(e^{2t}\), que crece: **inestable**.
