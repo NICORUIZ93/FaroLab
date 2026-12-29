@@ -23,6 +23,8 @@ El caso más sencillo de todos: la ecuación te da la derivada como una función
 
 #### Explicación
 
+El caso más sencillo de una ecuación diferencial es \(y' = f(x)\), donde la derivada depende solo de la variable independiente \(x\). Resolverla equivale a encontrar todas las antiderivadas de \(f(x)\) sumando una constante arbitraria \(C\), que representa la familia infinita de curvas desplazadas verticalmente.
+
 ```practica
 id: edo1-gancho
 tipo: gancho
@@ -131,6 +133,8 @@ paso: \(y=x^4-x^2+5\), así que \(y(2)=17\).
 ### Tema 4: Tu escalera · Fundamentos · 35 min
 
 #### Explicación
+
+Al integrar una ecuación de primer orden siempre aparece una constante \(C\) que describe toda la familia de soluciones. Cuando el problema entrega una condición inicial \(y(x_0) = y_0\), sustituyes ese punto para fijar el único valor de \(C\) cuya curva pasa exactamente por el estado inicial.
 
 Si la pregunta no trae condición inicial, puedes escribir \(+\,C\) o dejarlo fuera: se acepta igual.
 
@@ -267,6 +271,8 @@ paso: Resultado comprobado: 1.531.
 ### Tema 5: ¿Qué método es? Y una aplicación real · Aplicación · 15 min
 
 #### Explicación
+
+Reconocer si una ecuación se resuelve por integración directa ahorra trabajo innecesario: comprueba que \(y\) no aparezca del lado derecho junto a \(x\). Cuando además conoces el valor inicial de posición, carga o temperatura, la integración directa entrega la trayectoria exacta en un solo paso.
 
 ```practica
 id: edo1-mix1

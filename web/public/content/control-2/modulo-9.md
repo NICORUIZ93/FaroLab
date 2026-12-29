@@ -85,6 +85,8 @@ En la **predicción del modelo**: al crecer \(R_k\), \(K_k \to 0\), así que la 
 
 #### Explicación
 
+En la práctica nunca mides todos los estados sin ruido. El control **LQG** combina dos piezas óptimas: un **filtro de Kalman** estima el vector de estado \(\hat{x}[k]\) minimizando la varianza del error ante ruido de proceso y sensor, y un regulador **LQR** calcula la acción de control \(u[k] = -K\hat{x}[k]\). Gracias al principio de separación, ambos diseños pueden hacerse de forma independiente.
+
 **Marco teórico**
 
 #### Ejemplos
@@ -219,4 +221,16 @@ pista: Con medición ruidosa conviene confiar más en la predicción del modelo.
 solucion: La ganancia baja (1).
 paso: La ganancia baja (1).
 paso: Resultado comprobado: 1.
+```
+```practica
+id: c2m9-sep
+pregunta: ¿Qué afirma el principio de separación en el diseño LQG?
+opciones:
+- Que LQR y Kalman no pueden usarse juntos
+- [x] Que los polos del regulador LQR y los del observador de Kalman se pueden diseñar por separado sin alterarse entre sí
+- Que el sensor no introduce ruido
+- Que solo aplica a sistemas de orden 1
+pista: El polinomio característico del conjunto se factoriza en dos bloques independientes.
+paso: En lazo cerrado, los autovalores totales son la unión de los de (A−BK) y los de (A−LC).
+paso: Por eso se diseñan K (LQR) y L (Kalman) de forma independiente.
 ```

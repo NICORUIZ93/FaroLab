@@ -254,3 +254,15 @@ solucion: Sigue estable (1).
 paso: Sigue estable (1).
 paso: Resultado comprobado: 1.
 ```
+```practica
+id: c2m11-antiwindup
+pregunta: ¿Qué problema evita un esquema anti-windup en un controlador PI/PID digital?
+opciones:
+- El aliasing del muestreo
+- [x] Que el integrador siga acumulando error mientras el actuador está saturado, causando gran sobrepaso al salir de saturación
+- El ruido de cuantización del ADC
+- La división por cero en ZOH
+pista: Piensa en qué pasa con el término integral cuando la válvula o el PWM ya están al 100 %.
+paso: Si el actuador satura, el error no baja y la suma integral crece sin límite.
+paso: El anti-windup congela o corrige el integrador durante la saturación.
+```

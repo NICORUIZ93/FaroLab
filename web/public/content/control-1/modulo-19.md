@@ -242,3 +242,12 @@ pista: \(\omega_d=\omega_n\sqrt{1-\zeta^2}\).
 paso: \(\sqrt{1-0.5^2}=\sqrt{0.75}=0.866\).
 paso: \(\omega_d=4\times 0.866=3.46\ \text{rad/s}\).
 ```
+```practica
+id: c1m19-ess
+pregunta: Para un sistema de tipo 1 en lazo cerrado unitario con K_v = 10 s⁻¹, ¿cuál es el error en estado estacionario ante una rampa unitaria?
+respuesta: 0.1
+tolerancia: 2%
+pista: Para rampa unitaria en sistema tipo 1, e_ss = 1 / K_v.
+paso: Sustituye K_v = 10 en e_ss = 1 / K_v.
+paso: e_ss = 1 / 10 = 0,1.
+```

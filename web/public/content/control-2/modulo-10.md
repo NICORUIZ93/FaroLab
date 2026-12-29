@@ -244,3 +244,15 @@ solucion: Grado 2 + grado 1 = grado 3 (tres polos y tres coeficientes libres que
 paso: Grado 2 + grado 1 = grado 3 (tres polos y tres coeficientes libres que fijan el controlador).
 paso: Resultado comprobado: 3.
 ```
+```practica
+id: c2m10-diof
+pregunta: ¿Para qué sirve la ecuación diofántica A(z)R(z) + B(z)S(z) = A_cl(z) en asignación polinomial?
+opciones:
+- Para medir el ruido del sensor
+- [x] Para calcular los coeficientes del controlador (R y S) que colocan los polos de lazo cerrado en A_cl(z)
+- Para discretizar con Euler
+- Para eliminar la planta
+pista: A_cl(z) es el polinomio deseado del lazo cerrado.
+paso: Igualar coeficientes potencia a potencia en z produce un sistema lineal para R(z) y S(z).
+paso: Su solución fija los polos exactos del sistema en lazo cerrado.
+```

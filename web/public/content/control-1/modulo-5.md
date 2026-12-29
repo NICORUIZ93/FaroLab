@@ -92,6 +92,8 @@ Para \(m=2\,\text{kg}\), \(b=4\,\text{N·s/m}\), \(k=20\,\text{N/m}\), halla \(\
 
 #### Explicación
 
+Un sistema mecánico rotacional se modela con la misma estructura que uno traslacional, cambiando masa por momento de inercia \(J\), desplazamiento por ángulo \(\theta\) y fuerza por par \(\tau\). Aplicar la segunda ley de Newton rotacional produce una ecuación diferencial de segundo orden cuya función de transferencia relaciona \(\Theta(s)\) con \(T(s)\).
+
 Para un eje con inercia \(J\), fricción viscosa \(b\) y resorte torsional \(k\):
 
 \[

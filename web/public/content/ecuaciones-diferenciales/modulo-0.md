@@ -27,6 +27,8 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los 
 
 #### Explicación
 
+Una ecuación diferencial relaciona una función desconocida con una o más de sus derivadas. Antes de resolverlas necesitas reconocer con soltura qué función al derivarse produce cada término elemental (potencias, exponenciales, senos, cosenos y logaritmos), porque verificar una solución consiste precisamente en derivar y sustituir.
+
 Empieza por algo que ya sabes hacer: derivar.
 
 #### Ejemplos
@@ -132,6 +134,8 @@ paso: \(y\'=2x\), que en 4 vale 8: coincide con la ecuación.
 ### Tema 4: Tu escalera · Fundamentos · 35 min
 
 #### Explicación
+
+Comprobar si una función propuesta satisface una ecuación diferencial evita memorizar trucos sin sentido. Calcula las derivadas que pide la ecuación, sustituye en ambos lados y verifica si la igualdad se cumple para todo \(x\) del dominio; si aparece un término sobrante, la función no es solución.
 
 Ahora tú. Empiezan fáciles y suben de a un escalón. Puedes escribir las funciones así: `x^3`, `e^(2x)`, `3sen(x)`, `ln(x)`.
 
@@ -260,6 +264,8 @@ paso: Resultado comprobado: 1/(2 - x).
 ### Tema 5: ¿Es solución o no? Y una aplicación real · Aplicación · 20 min
 
 #### Explicación
+
+En problemas reales de circuitos, enfriamiento o crecimiento poblacional, el modelo nace como una razón de cambio y la solución describe cómo evoluciona la magnitud en el tiempo. Identificar el orden, la linealidad y si una función propuesta satisface el modelo te permite validar cualquier resultado antes de usarlo.
 
 **Mezcla.** Aquí ya no te dicen qué hacer: decide tú.
 

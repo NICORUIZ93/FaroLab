@@ -356,3 +356,13 @@ solucion: \(1\cdot2\cdot3=6\ \text{N}\).
 paso: \(1\cdot2\cdot3=6\ \text{N}\).
 paso: Resultado comprobado: 6.
 ```
+```practica
+id: fem5-trabajo-b
+pregunta: ¿Cuánto trabajo realiza la fuerza magnética F_B = q(v × B) sobre una carga que se mueve en un campo magnético uniforme?
+respuesta: 0
+unidad: J
+tolerancia: 0
+pista: La fuerza magnética es siempre perpendicular a la velocidad v.
+paso: El producto punto F_B · v es cero porque ambos vectores son perpendiculares.
+paso: Por tanto la fuerza magnética no realiza trabajo y la rapidez permanece constante.
+```

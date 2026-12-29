@@ -191,4 +191,28 @@ Más de 20. Con 20 o menos, se confunde con una señal más lenta.
 #### Ejemplos
 
 </details>
+## Autoevaluación del capítulo
 
+```practica
+id: c2mod0-nyquist
+pregunta: Si una señal tiene frecuencia máxima de 50 Hz, ¿cuál es la frecuencia mínima teórica de muestreo según Nyquist (f_s > 2·f_max)?
+respuesta: 100
+unidad: Hz
+tolerancia: 1%
+pista: Multiplica la frecuencia máxima por 2.
+paso: El criterio de Nyquist exige muestrear a más del doble de f_max.
+paso: 2 × 50 Hz = 100 Hz.
+```
+
+```practica
+id: c2mod0-estabilidad
+pregunta: En control digital (plano z), ¿dónde deben ubicarse los polos de lazo cerrado para que el sistema sea estable?
+opciones:
+- En el semiplano izquierdo Re(z) < 0
+- [x] Estrictamente dentro del círculo unitario |z| < 1
+- Sobre el eje imaginario
+- Fuera del círculo unitario |z| > 1
+pista: Recuerda el mapeo z = e^(sT).
+paso: Si Re(s) < 0, entonces |z| = e^(Re(s)·T) resulta menor que 1.
+paso: Todos los polos discretos estables viven dentro de |z| < 1.
+```

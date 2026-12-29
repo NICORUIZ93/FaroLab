@@ -123,6 +123,8 @@ paso: \(e^{-2\cdot0{,}5}=e^{-1}\approx 0{,}3679\).
 
 #### Explicación
 
+La matriz de transición discreta \(\Phi = A_d = e^{A T_s}\) indica cómo evoluciona el vector de estado de una muestra \(x[k]\) a la siguiente \(x[k+1]\) cuando la entrada es nula. Sus autovalores son exactamente \(e^{\lambda_i T_s}\), por lo que conectan de forma directa los polos continuos con la estabilidad discreta.
+
 **Marco teórico**
 
 Para el modelo discreto del módulo 4, la matriz de transición en un periodo es

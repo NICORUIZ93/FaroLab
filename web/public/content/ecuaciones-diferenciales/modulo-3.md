@@ -89,6 +89,8 @@ Calcula \(\mu\) para \(y' + y = x\) (debe dar \(e^{x}\)) y para \(y' + \tfrac{1}
 
 #### Explicación
 
+Una ecuación lineal de primer orden en forma estándar \(y' + P(x)y = f(x)\) se resuelve multiplicando ambos lados por el factor integrante \(\mu(x) = e^{\int P(x)\,dx}\). Ese factor convierte el lado izquierdo en la derivada exacta del producto \([\mu(x)y]'\), dejando solo una integración directa para despejar \(y\).
+
 El método completo tiene cinco pasos: (1) forma estándar, (2) identificar \(P\) y \(f\), (3) calcular \(\mu\), (4) escribir \(\frac{d}{dx}[\mu y]=\mu f\) e integrar, (5) despejar \(y\).
 
 #### Ejemplos
@@ -124,6 +126,8 @@ Resuelve \(y' + 2y = e^{-x}\). Debes obtener \(\mu = e^{2x}\), luego \(e^{2x}y =
 ### Tema 4: Problemas con valor inicial · Aplicación · 35 min
 
 #### Explicación
+
+Un **problema con valor inicial** (PVI) añade una condición \(y(x_0) = y_0\) a la ecuación lineal. Primero obtienes la solución general con la constante \(C\) —sin olvidar que \(C\) queda dividida por el factor integrante \(\mu(x)\)— y luego evalúas en \(x_0\) para determinar su valor exacto.
 
 Un **problema con valor inicial** (PVI) añade una condición como \(y(x_0)=y_0\). Primero se halla la solución general (con \(C\)) y después se usa la condición para encontrar el valor concreto de \(C\).
 

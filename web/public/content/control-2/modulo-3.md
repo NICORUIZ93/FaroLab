@@ -46,6 +46,8 @@ El PID se diseña con derivadas e integrales, pero un programa solo sabe sumar, 
 
 #### Explicación
 
+Cuando diseñas un controlador en el plano \(s\) (como un PID) y quieres programarlo en C o Python, debes convertir derivadas e integrales en sumas y restas sobre muestras. **Euler hacia atrás** aproxima la derivada con la pendiente entre la muestra actual y la anterior, preservando siempre la estabilidad al mapear el semiplano izquierdo dentro del círculo unitario.
+
 **Marco teórico**
 
 La forma más simple de discretizar es sustituir la derivada por una diferencia. **Euler hacia atrás** usa

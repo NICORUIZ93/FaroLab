@@ -63,6 +63,8 @@ paso: \(e^{-0{,}2}\approx0{,}8187\), dentro del círculo unitario.
 
 #### Explicación
 
+Una **ecuación en diferencias** es el equivalente discreto de una ecuación diferencial y describe exactamente cómo se programa un filtro o controlador digital en código: calcula la salida actual \(y[n]\) como combinación lineal de muestras presentes y pasadas de la entrada \(x[n-k]\) y salidas anteriores \(y[n-m]\).
+
 **Para qué sirve:** es como se programa un sistema digital: la salida actual a partir de entradas y salidas anteriores.
 
 #### Ejemplos
@@ -133,6 +135,8 @@ Con \(a = 0{,}9\), salida en 0 y entrada 10, ¿cuánto vale la primera salida?
 ### Tema 4: La DFT y la FFT · Experto · 45 min
 
 #### Explicación
+
+La **Transformada Discreta de Fourier (DFT)** toma un bloque finito de \(N\) muestras en el tiempo y calcula su contenido en \(N\) frecuencias discretas. Evaluarla directo cuesta \(O(N^2)\) operaciones; el algoritmo **FFT** (*Fast Fourier Transform*) obtiene exactamente el mismo resultado en \(O(N\log_2 N)\), haciendo posible el análisis espectral en tiempo real.
 
 **Para qué sirve:** ver qué frecuencias hay en una señal medida.
 

@@ -176,4 +176,28 @@ En un capacitor, ¿qué relación hay entre corriente y tensión?
 #### Ejemplos
 
 </details>
+## Autoevaluación del capítulo
 
+```practica
+id: c2m0-omega
+pregunta: Una señal de red eléctrica tiene frecuencia f = 60 Hz. ¿Cuál es su frecuencia angular ω = 2πf aproximada?
+respuesta: 377
+unidad: rad/s
+tolerancia: 1%
+pista: Multiplica 2·π por 60.
+paso: Sustituye f = 60 Hz en ω = 2πf.
+paso: 2 × 3,1416 × 60 ≈ 377 rad/s.
+```
+
+```practica
+id: c2m0-euler
+pregunta: Según la fórmula de Euler, ¿a qué equivale e^(jπ/2)?
+opciones:
+- 1
+- -1
+- [x] j
+- -j
+pista: Evalúa cos(π/2) + j·sen(π/2).
+paso: cos(π/2) = 0 y sen(π/2) = 1.
+paso: Por tanto e^(jπ/2) = 0 + j(1) = j.
+```

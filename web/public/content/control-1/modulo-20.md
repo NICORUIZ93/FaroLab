@@ -264,3 +264,15 @@ pista: \(M_p=100\,e^{-\pi\zeta/\sqrt{1-\zeta^2}}\).
 paso: El exponente es \(-\pi(0.6)/0.8=-2.356\).
 paso: \(100\,e^{-2.356}=9.5\%\).
 ```
+```practica
+id: c1m20-estab
+pregunta: ¿Qué condición debe cumplir el margen de fase (MF) de un sistema de fase mínima para ser estable en lazo cerrado?
+opciones:
+- MF < 0°
+- MF = 0°
+- [x] MF > 0° (en la práctica suele buscarse entre 45° y 60°)
+- El margen de fase no afecta la estabilidad
+pista: Un margen positivo indica distancia segura antes de alcanzar −180°.
+paso: En el cruce de ganancia (0 dB), la fase debe estar por encima de −180°.
+paso: Por eso se requiere MF > 0° para estabilidad y 45°–60° para buen amortiguamiento.
+```

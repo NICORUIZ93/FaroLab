@@ -52,6 +52,8 @@ Para \(y'' - 5y' + 6y = 0\), escribe la característica \(r^{2} - 5r + 6 = 0\). 
 
 #### Explicación
 
+Al resolver una EDO lineal homogénea con coeficientes constantes \(ay'' + by' + cy = 0\), propones \(y = e^{rx}\) y obtienes la ecuación característica \(ar^2 + br + c = 0\). Cuando el discriminante \(b^2 - 4ac > 0\), existen dos raíces reales distintas \(r_1 \neq r_2\) que generan dos exponenciales linealmente independientes.
+
 Si \(b^{2}-4ac > 0\), hay dos raíces reales distintas \(r_1 \ne r_2\), y la solución general es
 
 \[
@@ -76,6 +78,8 @@ Resuelve \(y'' - y = 0\). La característica \(r^{2}-1=0\) da \(r = \pm 1\), as�
 ### Tema 3: Caso 2 — raíz real repetida · Aplicación · 30 min
 
 #### Explicación
+
+Cuando el discriminante \(b^2 - 4ac = 0\), la ecuación característica produce una única raíz real repetida \(r\). Como una EDO de segundo orden necesita dos soluciones linealmente independientes, la segunda se obtiene multiplicando por \(x\): \(y = (C_1 + C_2 x)e^{rx}\), lo que corresponde al amortiguamiento crítico.
 
 Si \(b^{2}-4ac = 0\), hay una sola raíz real \(r\) (doble). Una solución es \(e^{rx}\); la segunda, independiente, se obtiene multiplicando por \(x\):
 
@@ -137,6 +141,8 @@ Resuelve \(y'' + y = 0\): raíces \(\pm i\) (\(\alpha=0,\beta=1\)), solución \(
 ### Tema 5: Problemas con dos condiciones iniciales · Aplicación · 35 min
 
 #### Explicación
+
+Una EDO de segundo orden contiene dos constantes arbitrarias \(C_1\) y \(C_2\), por lo que requiere **dos condiciones iniciales** (típicamente posición \(y(x_0)\) y velocidad \(y'(x_0)\)). Deriva la solución general, evalúa ambas expresiones en \(x_0\) y resuelve el sistema lineal \(2\times 2\) resultante.
 
 Una EDO de segundo orden necesita **dos** condiciones (típicamente \(y(x_0)\) y \(y'(x_0)\)) para fijar \(C_1\) y \(C_2\). Se deriva la solución general, se arma un sistema de dos ecuaciones y se despeja.
 

@@ -115,6 +115,8 @@ paso: \(0{,}05\cdot(1-3)/0{,}01=-10\) V: la bobina se opone a que baje.
 
 #### Explicación
 
+Un inductor almacena energía en su campo magnético proporcional al cuadrado de la corriente: \(w_L = \tfrac{1}{2}Li^2\). Como la energía no puede cambiar de forma instantánea con potencia finita, la corriente \(i_L(t)\) es siempre continua; en corriente continua estable (\(di/dt = 0\)), la tensión es cero y el inductor actúa como un cortocircuito.
+
 **De dónde sale \(w_L = \frac{1}{2} L i^2\)**
 Integramos la potencia instantánea \(p(t) = v_L\,i_L = \left(L\frac{di_L}{dt}\right) i_L\):
 

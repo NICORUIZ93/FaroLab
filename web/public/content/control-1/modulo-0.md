@@ -157,4 +157,30 @@ G(s) &= \frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}
 #### Ejemplos
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), caps. 1–2; Nise, *Sistemas de control moderno*, cap. 1.
+## Autoevaluación del capítulo
 
+```practica
+id: c1m0-lazo
+pregunta: ¿Qué diferencia principal tiene un sistema en lazo cerrado frente a uno en lazo abierto?
+opciones:
+- Usa siempre motores más potentes
+- [x] Mide la salida con un sensor y corrige automáticamente el error respecto a la referencia
+- No necesita actuador
+- Solo funciona en tiempo discreto
+pista: Piensa en cómo sabe el controlador si la salida llegó al valor deseado.
+paso: El lazo abierto aplica una señal fija sin mirar el resultado.
+paso: El lazo cerrado realimenta la salida medida y ajusta la acción según el error.
+```
+
+```practica
+id: c1m0-laplace
+pregunta: ¿En qué dominio algebraico se trabaja la función de transferencia G(s) en Control 1?
+opciones:
+- Dominio del tiempo puro t
+- [x] Dominio de Laplace s
+- Dominio booleano
+- Dominio espacial (x, y)
+pista: La variable de G(s) te da la respuesta.
+paso: La transformada de Laplace convierte derivadas en multiplicaciones por s.
+paso: Así la ecuación diferencial se transforma en la razón algebraica G(s) = Y(s)/U(s).
+```

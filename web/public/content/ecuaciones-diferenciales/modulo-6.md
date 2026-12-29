@@ -72,6 +72,8 @@ Si \(f(x) = 4x^{2}\), propón \(y_p = Ax^{2} + Bx + C\) (polinomio completo de g
 
 #### Explicación
 
+Por superposición lineal, la solución general de una EDO no homogénea es la suma \(y = y_h + y_p\), donde \(y_h\) resuelve el caso homogéneo y \(y_p\) es una solución particular que reproduce el término forzante \(f(x)\). El método de coeficientes indeterminados propone la forma de \(y_p\) según \(f(x)\) y determina sus coeficientes sustituyendo en la ecuación.
+
 Con la solución homogénea ya hallada, se propone \(y_p\) del tipo de \(f(x)\), se sustituye en la ecuación completa y se despejan los coeficientes igualando término a término.
 
 #### Ejemplos

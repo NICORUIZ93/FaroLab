@@ -81,6 +81,8 @@ Resuelve \((3x^{2}y+2)\,dx + (x^{3}+4y)\,dy = 0\). Debes verificar \(M_y = N_x =
 
 #### Explicación
 
+Cuando una ecuación exacta \(M(x,y)\,dx + N(x,y)\,dy = 0\) ya está resuelta como curva de nivel \(F(x,y) = C\), imponer una condición inicial \(y(x_0) = y_0\) consiste simplemente en evaluar \(C = F(x_0, y_0)\). La curva implícita resultante pasa exactamente por ese punto.
+
 Como en los capítulos anteriores, una condición \(y(x_0)=y_0\) fija el valor de \(C\): se sustituye el punto en \(F(x,y)=C\).
 
 #### Ejemplos

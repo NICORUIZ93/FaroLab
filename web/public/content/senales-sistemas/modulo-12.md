@@ -242,3 +242,12 @@ solucion: \(H=H_1 H_2=2\cdot3=6\).
 paso: \(H=H_1 H_2=2\cdot3=6\).
 paso: Resultado comprobado: 6.
 ```
+```practica
+id: ss12-paralelo
+pregunta: Si dos bloques con funciones de transferencia G₁(s) = 3 y G₂(s) = 5 se conectan en paralelo sumando sus salidas, ¿cuál es la transferencia equivalente?
+respuesta: 8
+tolerancia: 0
+pista: En paralelo, las ramas comparten entrada y sus salidas se suman.
+paso: La transferencia equivalente en paralelo es G_eq = G₁ + G₂.
+paso: G_eq = 3 + 5 = 8.
+```

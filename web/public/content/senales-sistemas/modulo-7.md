@@ -265,3 +265,15 @@ solucion: \(a=-2\): da \(e^{-2t}\).
 paso: \(a=-2\): da \(e^{-2t}\).
 paso: Resultado comprobado: -2.
 ```
+```practica
+id: ss7-escalon
+pregunta: ¿Cuál es la transformada inversa de Laplace de 5/s para t ≥ 0?
+opciones:
+- 5t
+- [x] 5 u(t) (escalón de amplitud 5)
+- 5 e^(-t)
+- 5 δ(t)
+pista: Recuerda que ℒ{u(t)} = 1/s.
+paso: Por linealidad, ℒ⁻¹{5/s} = 5 · ℒ⁻¹{1/s}.
+paso: Como ℒ⁻¹{1/s} = u(t), el resultado es 5 u(t).
+```

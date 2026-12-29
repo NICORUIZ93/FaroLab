@@ -349,3 +349,13 @@ solucion: \(\mathcal{F}\{\delta(t)\}=1\).
 paso: \(\mathcal{F}\{\delta(t)\}=1\).
 paso: Resultado comprobado: 1.
 ```
+```practica
+id: ss10-bw
+pregunta: En un filtro pasa-bajas Butterworth de orden n = 2, ¿a qué pendiente cae la magnitud por encima de la frecuencia de corte ω_c?
+respuesta: -40
+unidad: dB/dec
+tolerancia: 1%
+pista: Cada orden añade −20 dB/década de atenuación.
+paso: La caída asintótica de un Butterworth de orden n es −20n dB/década.
+paso: Para n = 2: −20 × 2 = −40 dB/década.
+```

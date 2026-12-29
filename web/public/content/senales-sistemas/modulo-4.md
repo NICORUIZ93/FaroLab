@@ -229,3 +229,15 @@ solucion: \(s=-1,-2\).
 paso: \(s=-1,-2\).
 paso: Resultado comprobado: -2.
 ```
+```practica
+id: ss4-bibo
+pregunta: Un sistema LTI continuo y causal es estable BIBO si y solo si todos sus polos cumplen:
+opciones:
+- Re(p) > 0
+- Re(p) = 0
+- [x] Re(p) < 0 (semiplano izquierdo abierto)
+- Im(p) = 0
+pista: Los modos exponenciales e^(pt) deben decaer a cero cuando t → ∞.
+paso: Para que e^(Re(p)·t) tienda a cero, la parte real debe ser estrictamente negativa.
+paso: Todos los polos deben ubicarse en Re(p) < 0.
+```

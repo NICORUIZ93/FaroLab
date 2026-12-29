@@ -174,4 +174,28 @@ Despeja \(V_o\) de \(\frac{V_i - 0}{R_1} = \frac{0 - V_o}{R_f}\).
 #### Ejemplos
 
 </details>
+## Autoevaluación del capítulo
 
+```practica
+id: el1m0-ohm
+pregunta: Un LED con caída de 2 V se alimenta desde 5 V con una resistencia en serie de 150 Ω. ¿Qué corriente circula?
+respuesta: 20
+unidad: mA
+tolerancia: 2%
+pista: Primero resta la tensión del LED a la fuente y luego aplica I = V/R.
+paso: La tensión en la resistencia es 5 V − 2 V = 3 V.
+paso: I = 3 V / 150 Ω = 0,02 A = 20 mA.
+```
+
+```practica
+id: el1m0-capacitancia
+pregunta: En corriente continua (DC) en estado estacionario, ¿cómo se comporta un capacitor ideal?
+opciones:
+- Como un cortocircuito
+- [x] Como un circuito abierto (i = 0)
+- Como una fuente de corriente
+- Como una resistencia de 1 Ω
+pista: Usa i = C·dv/dt con voltaje constante.
+paso: En DC estable la tensión no cambia, luego dv/dt = 0.
+paso: Por tanto i = C·0 = 0 A: circuito abierto.
+```

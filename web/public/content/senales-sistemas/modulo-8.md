@@ -237,3 +237,15 @@ solucion: \(1/0{,}5=2\), así \(Z_C=2/s\).
 paso: \(1/0{,}5=2\), así \(Z_C=2/s\).
 paso: Resultado comprobado: 2.
 ```
+```practica
+id: ss8-zl
+pregunta: ¿Cuál es la impedancia en el dominio de Laplace de un inductor ideal de inductancia L = 0,2 H?
+opciones:
+- 0,2 / s
+- [x] 0,2 s
+- 5 s
+- 0,2 s²
+pista: Para un inductor, Z_L(s) = sL.
+paso: La relación v = L di/dt en Laplace (c.i. nulas) es V(s) = sL·I(s).
+paso: Sustituyendo L = 0,2 H se obtiene Z_L(s) = 0,2 s.
+```

@@ -283,3 +283,13 @@ solucion: \(8{,}85\times10^{-9}/8{,}85\times10^{-12}=1000\).
 paso: \(8{,}85\times10^{-9}/8{,}85\times10^{-12}=1000\).
 paso: Resultado comprobado: 1000.
 ```
+```practica
+id: fem1-conductor
+pregunta: En equilibrio electrostático, ¿cuánto vale el campo eléctrico en el interior del material de un conductor sólido?
+respuesta: 0
+unidad: N/C
+tolerancia: 0
+pista: Si hubiera campo dentro, las cargas libres seguirían moviéndose.
+paso: En equilibrio no hay corriente neta dentro del conductor.
+paso: Por tanto E = 0 en el interior y toda carga neta reside en la superficie.
+```

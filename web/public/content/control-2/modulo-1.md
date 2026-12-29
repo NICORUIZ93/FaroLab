@@ -139,6 +139,8 @@ Por eso, en discreto, la condición de estabilidad es **todos los polos dentro d
 
 #### Explicación
 
+Para controlar una planta continua desde un microcontrolador necesitas su modelo equivalente en tiempo discreto \(G(z)\) incluyendo el retenedor de orden cero (ZOH). El factor \((1 - z^{-1})\) representa el pulso rectangular del ZOH, mientras \(G_p(s)/s\) corresponde a la respuesta al escalón de la planta muestreada cada \(T_s\) segundos.
+
 **Procedimiento**
 
 \[

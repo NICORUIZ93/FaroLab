@@ -276,3 +276,13 @@ solucion: \(9\times10^9\cdot10^{-6}/1=9000\ \text{V}\).
 paso: \(9\times10^9\cdot10^{-6}/1=9000\ \text{V}\).
 paso: Resultado comprobado: 9000.
 ```
+```practica
+id: fem2-trabajo
+pregunta: ¿Qué trabajo eléctrico se realiza al mover una carga de 2 C a través de una diferencia de potencial de 12 V?
+respuesta: 24
+unidad: J
+tolerancia: 1%
+pista: Usa W = q · ΔV.
+paso: Sustituye q = 2 C y ΔV = 12 V en W = q·ΔV.
+paso: W = 2 × 12 = 24 J.
+```

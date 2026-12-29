@@ -140,6 +140,8 @@ En cada ecuación, identifica un factor que dependa solo de \(x\) y otro solo de
 ### Tema 3: Construir la solución general paso a paso · Aplicación · 45 min
 
 #### Explicación
+En una ecuación separable \(g(y)\,dy = f(x)\,dx\), el objetivo es agrupar todo lo que depende de \(y\) en un miembro y todo lo que depende de \(x\) en el otro antes de integrar ambos lados. Agrega una sola constante \(C\) en el lado de \(x\) y despeja \(y\) de forma explícita cuando sea algebraicamente posible.
+
 Cada nivel agrega **una sola** cosa nueva (marcada con «Lo nuevo»). Los pasos que se repiten se escriben completos.
 
 #### Ejemplos
@@ -240,6 +242,8 @@ Al terminar cada nivel, deriva la solución obtenida y sustituye \(y\) y \(y'\) 
 ### Tema 4: Aplicar condiciones iniciales · Aplicación · 45 min
 
 #### Explicación
+Una condición inicial \(y(x_0) = y_0\) selecciona una única curva dentro de la familia general de soluciones. Sustituye \(x = x_0\) y \(y = y_0\) justo después de integrar (antes o después de despejar \(y\), lo que sea más limpio) para despejar \(C\) y comprobar que el resultado cumple el punto dado.
+
 Escribe funciones así: `2e^(3x)`, `sqrt(x^3 + 4)`, `ln(e^x + 1)`, `tan(sin(x))`. Si te rindes, la solución aparece paso por paso.
 
 #### Ejemplos
@@ -419,6 +423,8 @@ Sustituye el punto inicial en la solución particular y comprueba la ecuación d
 
 #### Explicación
 
+Al separar variables suele ser necesario dividir por una expresión que contiene \(y\), como \(y - 2\) o \(y^2\). Ese paso supone que el divisor no es cero, por lo que puedes perder soluciones constantes (llamadas **soluciones singulares**). Sustituye aparte los ceros del divisor en la ecuación original para confirmar si también son soluciones válidas.
+
 Al dividir por una expresión que contiene \(y\), comprueba aparte los valores que hacen cero esa expresión. Una ecuación puede admitirlos como soluciones aunque no aparezcan en la familia obtenida.
 
 #### Ejemplos
@@ -479,6 +485,8 @@ Para clasificar una ecuación, separa primero los factores que dependen de \(x\)
 ### Tema 6: Practicar con ejercicios de Zill · Aplicación · 60 min
 
 #### Explicación
+Dominar las ecuaciones separables requiere identificar rápido si el lado derecho se factoriza como producto \(f(x)\,h(y)\). Si aparece una suma como \(x + y\) que no se puede factorizar, la ecuación no es separable y necesitarás otro método (como factor integrante lineal).
+
 Resuelve en tu cuaderno y compara con las respuestas de los impares, que empiezan en [PDF 403](libro:zill-edo#403) (Ejercicios 2.2).
 
 #### Ejemplos
