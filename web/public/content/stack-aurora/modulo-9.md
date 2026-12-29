@@ -301,6 +301,122 @@ Con `compra-001` salen 3 líneas de 6: las otras 3 son de la segunda compra, que
 
 **Rompe y comprueba · 2 min:** repite la compra sin la cabecera (`curl -s localhost:3000/comprar`) y filtra el log por `compra-001`: siguen saliendo solo las 3 líneas de antes. Las de la nueva compra llevan un id al azar y ya no puedes unirlas con lo que el cliente vio; por eso el id debe viajar desde quien llama.
 
+### Tema 4: Perfilado en producción: *event loop lag* (`monitorEventLoopDelay`) y memoria · Experto · 45 min
+
+#### Explicación
+
+En un servicio Node.js en producción, la CPU puede parecer baja mientras las peticiones tardan segundos porque un bloque síncrono frena el Event Loop o el recolector de basura (GC) pausa el proceso por una fuga de memoria. El módulo nativo `node:perf_hooks` expone `monitorEventLoopDelay` para medir el retraso p99 del bucle de eventos en milisegundos, y `process.memoryUsage()` reporta `heapUsed` y `rss`.
+
+Monitorizar ambos indicadores en Prometheus permite alertar cuando el `p99` supera los 50 ms o cuando `heapUsed` crece en diente de sierra sin bajar tras el GC.
+
+#### Ejemplos
+
+```animacion
+sa9-event-loop-lag
+```
+
+Crea `diagnostico.mjs` para medir el retraso real provocado por un bloqueo breve de 65 ms:
+
+```javascript
+import { monitorEventLoopDelay } from 'node:perf_hooks';
+
+const h = monitorEventLoopDelay({ resolution: 10 });
+h.enable();
+
+await new Promise(r => setTimeout(r, 15));
+const fin = performance.now() + 65;
+while (performance.now() < fin) {}
+
+await new Promise(r => setTimeout(r, 25));
+h.disable();
+
+const mem = process.memoryUsage();
+console.log('Event loop p99 (ms):', (h.percentile(99) / 1e6).toFixed(1));
+console.log('Heap usado (MB):', (mem.heapUsed / 1024 / 1024).toFixed(2));
+console.log('RSS total (MB):', (mem.rss / 1024 / 1024).toFixed(2));
+```
+
+```bash
+node diagnostico.mjs
+```
+
+```salida
+Event loop p99 (ms): 68.6
+Heap usado (MB): 3.90
+RSS total (MB): 46.67
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node diagnostico.mjs` y comprueba que `Event loop p99` refleja los ~65–70 ms del bloqueo.
+2. **Rompe y comprueba:** comenta el bucle `while` y vuelve a ejecutar. El `p99` caerá por debajo de `15 ms`, confirmando que el bucle era la causa del retraso.
+3. **Si no ves eso:** asegúrate de dividir `h.percentile(99)` entre `1e6` (nanosegundos a milisegundos) y llamar a `h.enable()` antes del tramo medido.
+
+### Tema 5: Cierre limpio (*graceful shutdown*) con `SIGTERM`, drenado y *readiness* · Experto · 40 min
+
+#### Explicación
+
+Cuando Kubernetes o Docker reemplazan un contenedor envían la señal POSIX `SIGTERM` antes de matarlo con `SIGKILL`. Si tu proceso Node.js ignora `SIGTERM` o hace `process.exit(0)` de inmediato, corta a mitad las peticiones en vuelo y devuelve errores `502` al usuario.
+
+Un cierre limpio profesional sigue tres pasos: (1) cambia el endpoint `/ready` a `503` para que el balanceador deje de enviar tráfico nuevo, (2) llama a `server.close()` para drenar las peticiones activas, y (3) cierra pools de base de datos y sale con código `0`.
+
+#### Ejemplos
+
+```animacion
+sa9-graceful-shutdown
+```
+
+Crea `shutdown.mjs` y observa cómo una petición en vuelo de 60 ms termina con `200` después de recibir `SIGTERM`:
+
+```javascript
+import http from 'node:http';
+
+let listo = true;
+const server = http.createServer((req, res) => {
+  if (req.url === '/ready') {
+    res.writeHead(listo ? 200 : 503, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ ready: listo }));
+    return;
+  }
+  setTimeout(() => {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ ok: true }));
+  }, 60);
+});
+
+process.once('SIGTERM', () => {
+  console.log('Señal SIGTERM recibida: /ready=503 y drenando peticiones...');
+  listo = false;
+  server.close(() => console.log('Conexiones drenadas. Salida limpia (code 0).'));
+});
+
+server.listen(0, '127.0.0.1', async () => {
+  const { port } = server.address();
+  const r0 = await fetch(`http://127.0.0.1:${port}/ready`);
+  console.log('Antes de SIGTERM /ready ->', r0.status, await r0.text());
+  const enVuelo = fetch(`http://127.0.0.1:${port}/trabajo`).then(r => r.status);
+  setTimeout(() => process.emit('SIGTERM', 'SIGTERM'), 15);
+  console.log('Petición en vuelo completada con status:', await enVuelo);
+});
+```
+
+```bash
+node shutdown.mjs
+```
+
+```salida
+Antes de SIGTERM /ready -> 200 {"ready":true}
+Señal SIGTERM recibida: /ready=503 y drenando peticiones...
+Petición en vuelo completada con status: 200
+Conexiones drenadas. Salida limpia (code 0).
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node shutdown.mjs` y comprueba que `Petición en vuelo completada con status: 200` aparece antes del mensaje de cierre final.
+2. **Rompe y comprueba:** sustituye `server.close(...)` por `process.exit(0)` dentro del manejador de `SIGTERM`. El proceso morirá al instante sin responder a `/trabajo`.
+3. **Si no ves eso:** mantén el retardo de 15 ms antes de emitir `SIGTERM` para dar tiempo a que la conexión TCP de `/trabajo` entre al servidor antes de cerrar el socket de escucha.
+
 ## Autoevaluación del capítulo
 
 ```practica

@@ -9636,6 +9636,18 @@
       {
         "title": "Documentar y validar contratos HTTP con OpenAPI",
         "fragment": "tema-4-documentar-y-validar-contratos-http-con-openapi"
+      },
+      {
+        "title": "Módulos ESM, fs/promises, path y --env-file nativo",
+        "fragment": "tema-5-modulos-esm-fs-promises-path-y-env-file-nativo"
+      },
+      {
+        "title": "Event Loop y libuv: microtareas, macrotareas y bloqueo del hilo",
+        "fragment": "tema-6-event-loop-y-libuv-microtareas-macrotareas-y-bloqueo-del-hilo"
+      },
+      {
+        "title": "Buffers, Streams y stream.pipeline con contrapresión (backpressure)",
+        "fragment": "tema-7-buffers-streams-y-stream-pipeline-con-contrapresion-backpressure"
       }
     ],
     "2": [
@@ -9654,6 +9666,10 @@
       {
         "title": "Caché rápida con Redis y caducidad (TTL)",
         "fragment": "tema-4-cache-rapida-con-redis-y-caducidad-ttl"
+      },
+      {
+        "title": "Persistencia SQL y consultas parametrizadas con node:sqlite",
+        "fragment": "tema-5-persistencia-sql-y-consultas-parametrizadas-con-node-sqlite"
       }
     ],
     "3": [
@@ -9686,6 +9702,14 @@
       {
         "title": "Capa anticorrupción (ACL)",
         "fragment": "tema-3-capa-anticorrupcion-acl"
+      },
+      {
+        "title": "Concurrencia real: worker_threads, child_process y cluster",
+        "fragment": "tema-4-concurrencia-real-worker-threads-child-process-y-cluster"
+      },
+      {
+        "title": "Servidores HTTP nativos (node:http) y arquitectura de alto rendimiento",
+        "fragment": "tema-5-servidores-http-nativos-node-http-y-arquitectura-de-alto-rendimiento"
       }
     ],
     "5": [
@@ -9760,6 +9784,14 @@
       {
         "title": "Trazas correlacionadas",
         "fragment": "tema-3-trazas-correlacionadas"
+      },
+      {
+        "title": "Perfilado en producción: event loop lag (monitorEventLoopDelay) y memoria",
+        "fragment": "tema-4-perfilado-en-produccion-event-loop-lag-monitoreventloopdelay-y-memoria"
+      },
+      {
+        "title": "Cierre limpio (graceful shutdown) con SIGTERM, drenado y readiness",
+        "fragment": "tema-5-cierre-limpio-graceful-shutdown-con-sigterm-drenado-y-readiness"
       }
     ],
     "10": [

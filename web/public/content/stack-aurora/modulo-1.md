@@ -420,6 +420,163 @@ Invalido faltan: [ 'total' ]
 
 **Si no ves eso:** usa Node.js 22 (que incluye `fetch` global) y guarda el archivo con extensión `.mjs` para habilitar `import`.
 
+### Tema 5: Módulos ESM, `fs/promises`, `path` y `--env-file` nativo · Fundamentos · 35 min
+
+#### Explicación
+
+En Node.js 22 moderno no hace falta instalar librerías externas para leer archivos de forma asíncrona, construir rutas portables ni cargar variables de entorno. Los módulos **ESM** (`.mjs` o `"type": "module"`) usan `import` estándar con el prefijo `node:` (`node:fs/promises`, `node:path`), `import.meta.dirname` resuelve la carpeta del archivo sin `__dirname` y el flag `--env-file=.env` inyecta variables antes de arrancar.
+
+Usar el prefijo `node:` evita colisiones con paquetes npm y deja explícito que la API proviene del núcleo del runtime.
+
+#### Ejemplos
+
+```animacion
+sa1-esm-fs
+```
+
+Crea `.env` y `config.mjs` en una carpeta vacía:
+
+```text
+PORT=4100
+SERVICE_NAME=aurora-orders
+```
+
+```javascript
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
+const port = Number(process.env.PORT ?? 3000);
+const service = process.env.SERVICE_NAME ?? 'desconocido';
+const outFile = path.join(import.meta.dirname, 'estado.json');
+
+await writeFile(outFile, JSON.stringify({ service, port, ok: true }, null, 2));
+const raw = await readFile(outFile, 'utf8');
+console.log('Archivo guardado en:', path.basename(outFile));
+console.log(raw);
+```
+
+```bash
+node --env-file=.env config.mjs
+```
+
+```salida
+Archivo guardado en: estado.json
+{
+  "service": "aurora-orders",
+  "port": 4100,
+  "ok": true
+}
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node --env-file=.env config.mjs` y confirma que `estado.json` aparece en la carpeta con `"port": 4100`.
+2. **Rompe y comprueba:** ejecuta `node config.mjs` sin el flag `--env-file=.env`. Verás `"service": "desconocido"` y `"port": 3000` porque Node no lee `.env` automáticamente salvo que se le indique.
+3. **Si no ves eso:** comprueba con `node -v` que usas Node 20.11+ o Node 22 (donde `import.meta.dirname` y `--env-file` son nativos).
+
+### Tema 6: Event Loop y `libuv`: microtareas, macrotareas y bloqueo del hilo · Aplicación · 40 min
+
+#### Explicación
+
+Node.js ejecuta tu JavaScript en **un solo hilo principal** coordinado por el **Event Loop** de `libuv`. Cada vez que termina una fase de código síncrono, vacía primero las colas de microtareas (`process.nextTick` y `Promise.then`) y después pasa a las fases de macrotareas (`check` con `setImmediate` y `timers` con `setTimeout`).
+
+Si ejecutas un cálculo pesado síncrono (un bucle largo, un JSON gigante o una expresión regular costosa), el Event Loop queda congelado y **todas** las peticiones concurrentes de ese proceso esperan hasta que termine.
+
+#### Ejemplos
+
+```animacion
+sa1-event-loop
+```
+
+Crea `loop.mjs` para observar el orden determinista de fases dentro de un callback del Event Loop:
+
+```javascript
+setTimeout(() => {
+  console.log('1. Síncrono inicio');
+  setTimeout(() => console.log('6. Timer: setTimeout(0)'), 0);
+  setImmediate(() => console.log('5. Check: setImmediate'));
+  Promise.resolve().then(() => console.log('4. Microtarea: Promise.then'));
+  process.nextTick(() => console.log('3. Microtarea prioritaria: nextTick'));
+  console.log('2. Síncrono fin');
+}, 0);
+```
+
+```bash
+node loop.mjs
+```
+
+```salida
+1. Síncrono inicio
+2. Síncrono fin
+3. Microtarea prioritaria: nextTick
+4. Microtarea: Promise.then
+5. Check: setImmediate
+6. Timer: setTimeout(0)
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node loop.mjs` varias veces y verifica que el orden del 1 al 6 es siempre idéntico.
+2. **Rompe y comprueba:** crea `bloqueo.mjs` con un `setTimeout(..., 10)` seguido de `const fin = performance.now() + 120; while (performance.now() < fin) {}` y ejecútalo. El temporizador de 10 ms disparará a los ~120 ms porque el bucle bloqueó el hilo.
+3. **Si no ves eso:** asegúrate de no quitar el `setTimeout` envolvente en `loop.mjs`; en el nivel superior de un módulo ESM el archivo corre dentro de una promesa y `Promise.then` puede vaciarse antes que `nextTick`.
+
+### Tema 7: Buffers, Streams y `stream.pipeline` con contrapresión (*backpressure*) · Aplicación · 40 min
+
+#### Explicación
+
+Leer un archivo de 2 GB con `readFile` lo carga completo en RAM y puede tumbar el contenedor por falta de memoria (OOM). Los **Streams** procesan los datos por fragmentos (`Buffer`) de tamaño acotado (`highWaterMark`), y `pipeline` de `node:stream/promises` conecta origen, transformación y destino gestionando automáticamente la **contrapresión** (*backpressure*) y cerrando descriptores si ocurre un error.
+
+#### Ejemplos
+
+```animacion
+sa1-streams-pipeline
+```
+
+Crea `streams.mjs` para transformar 5.000 líneas CSV en bloques de 4 KB sin cargar el archivo completo en memoria:
+
+```javascript
+import { createReadStream, createWriteStream } from 'node:fs';
+import { writeFile, stat } from 'node:fs/promises';
+import { Transform } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+
+const lineas = Array.from({ length: 5000 }, (_, i) => `pedido-${i + 1},ok`).join('\n') + '\n';
+await writeFile('entrada.csv', lineas);
+
+let procesadas = 0;
+const aMayusculas = new Transform({
+  transform(chunk, _enc, cb) {
+    procesadas += chunk.toString('utf8').split('\n').length - 1;
+    cb(null, Buffer.from(chunk.toString('utf8').toUpperCase(), 'utf8'));
+  },
+});
+
+await pipeline(
+  createReadStream('entrada.csv', { highWaterMark: 4096 }),
+  aMayusculas,
+  createWriteStream('salida.csv'),
+);
+
+const info = await stat('salida.csv');
+console.log('Líneas transformadas:', procesadas);
+console.log('Tamaño salida.csv:', info.size, 'bytes');
+```
+
+```bash
+node streams.mjs
+```
+
+```salida
+Líneas transformadas: 5000
+Tamaño salida.csv: 73893 bytes
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node streams.mjs` y comprueba con `head -n 3 salida.csv` que las líneas quedaron en mayúsculas (`PEDIDO-1,OK`).
+2. **Rompe y comprueba:** cambia `createReadStream('entrada.csv')` por `createReadStream('no-existe.csv')`. `pipeline` rechazará la promesa con `ENOENT` y cerrará `salida.csv` sin dejar fugas de descriptores.
+3. **Si no ves eso:** revisa que importas `pipeline` desde `node:stream/promises` y no desde `node:stream` (que espera callback en lugar de promesa).
+
 ## Autoevaluación del capítulo
 
 ```practica

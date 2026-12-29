@@ -1710,4 +1710,12 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'opamp-simulador': 'Simulador de amplificador operacional: inversor, no inversor, seguidor y saturación en vivo',
   'rlc-bode-simulador': 'Simulador RLC serie y diagrama de Bode: resonancia f0, factor Q, ancho de banda y amortiguamiento',
   'pid-simulador': 'Simulador interactivo PID en lazo cerrado: ajusta Kp, Ki y Kd y observa Mp, ts y error estacionario',
+  'sa1-esm-fs': 'ESM nativo, fs/promises y --env-file en Node 22',
+  'sa1-event-loop': 'Event Loop: orden de síncrono, nextTick, Promise, setImmediate y setTimeout',
+  'sa1-streams-pipeline': 'Streams y pipeline con contrapresión sobre 5.000 líneas CSV',
+  'sa2-node-sqlite': 'SQL parametrizado con node:sqlite: bloqueando inyección SQL',
+  'sa4-worker-threads': 'worker_threads: cálculo paralelo de CPU sin bloquear el Event Loop',
+  'sa4-http-nativo': 'node:http con router Map O(1) y corte temprano 413 Payload Too Large',
+  'sa9-event-loop-lag': 'Diagnóstico en producción: monitorEventLoopDelay y memoryUsage',
+  'sa9-graceful-shutdown': 'Cierre limpio (SIGTERM): /ready=503 y drenado de peticiones en vuelo',
 };

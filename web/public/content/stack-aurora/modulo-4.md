@@ -312,6 +312,158 @@ Un pago traducido y dos errores. Si mañana el proveedor cambia `amt` por `amoun
 
 **Rompe y comprueba · 2 min:** cambia temporalmente el nombre del campo `amt` en la respuesta simulada del proveedor (sin actualizar `aurora/src/acl.ts`) y ejecuta el script. El traductor debe rechazar el payload con error en vez de dejar pasar un monto inválido; luego restáuralo.
 
+### Tema 4: Concurrencia real: `worker_threads`, `child_process` y `cluster` · Integración · 45 min
+
+#### Explicación
+
+Aunque la entrada/salida de Node.js es asíncrona y no bloqueante, cualquier tarea intensiva de CPU (compresión, criptografía pesada, generación de PDFs o cálculos numéricos) satura el único hilo principal. Para aprovechar varios núcleos sin congelar tu API HTTP dispones de tres herramientas nativas:
+
+- **`worker_threads`:** hilos secundarios dentro del mismo proceso con memoria aislada (y `SharedArrayBuffer` opcional) para cálculo paralelo de CPU.
+- **`child_process`:** lanza binarios externos (como `ffmpeg` o `pg_dump`) en procesos independientes del sistema operativo.
+- **`cluster`:** levanta varias copias de tu servidor HTTP compartiendo el mismo puerto TCP entre núcleos.
+
+#### Ejemplos
+
+```animacion
+sa4-worker-threads
+```
+
+Crea `worker.mjs` y `main.mjs` para calcular números primos en paralelo en dos hilos separados:
+
+```javascript
+// worker.mjs
+import { parentPort, workerData } from 'node:worker_threads';
+
+function contarPrimos(limite) {
+  let total = 0;
+  for (let n = 2; n <= limite; n++) {
+    let primo = true;
+    for (let d = 2; d * d <= n; d++) {
+      if (n % d === 0) { primo = false; break; }
+    }
+    if (primo) total++;
+  }
+  return total;
+}
+
+parentPort.postMessage({ limite: workerData.limite, primos: contarPrimos(workerData.limite) });
+```
+
+```javascript
+// main.mjs
+import { Worker } from 'node:worker_threads';
+
+function ejecutarEnWorker(limite) {
+  return new Promise((resolve, reject) => {
+    const w = new Worker(new URL('./worker.mjs', import.meta.url), { workerData: { limite } });
+    w.once('message', resolve);
+    w.once('error', reject);
+  });
+}
+
+const resultados = await Promise.all([ejecutarEnWorker(50000), ejecutarEnWorker(80000)]);
+for (const r of resultados) {
+  console.log(`Primos hasta ${r.limite}: ${r.primos}`);
+}
+```
+
+```bash
+node main.mjs
+```
+
+```salida
+Primos hasta 50000: 5133
+Primos hasta 80000: 7837
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node main.mjs` y verifica ambos conteos exactos (`5133` y `7837`).
+2. **Rompe y comprueba:** lanza un `throw new Error('fallo en worker')` al inicio de `worker.mjs` y vuelve a ejecutar. El manejador `w.once('error', reject)` capturará el error sin dejar la promesa colgada indefinidamente.
+3. **Si no ves eso:** verifica que `worker.mjs` y `main.mjs` estén en la misma carpeta y que la ruta use `new URL('./worker.mjs', import.meta.url)`.
+
+### Tema 5: Servidores HTTP nativos (`node:http`) y arquitectura de alto rendimiento · Integración · 40 min
+
+#### Explicación
+
+Express y Fastify construyen sus rutas sobre el mismo motor `node:http`. Entender cómo trabaja `node:http` directamente —flujo de `req` como *Readable stream*, enrutamiento en tiempo constante `O(1)` con `Map`, y corte temprano cuando el cuerpo excede un límite de bytes (`413 Payload Too Large`)— te permite diagnosticar cuellos de botella y elegir Fastify cuando necesitas máxima velocidad con validación por esquema JSON.
+
+#### Ejemplos
+
+```animacion
+sa4-http-nativo
+```
+
+Crea `server.mjs` con enrutado `Map` y protección contra cuerpos mayores a 1 KB:
+
+```javascript
+import http from 'node:http';
+
+const MAX_BYTES = 1024;
+const rutas = new Map([
+  ['GET /salud', (_req, res) => {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ status: 'ok', runtime: process.version }));
+  }],
+  ['POST /eco', (req, res) => {
+    let bytes = 0;
+    const chunks = [];
+    req.on('data', chunk => {
+      bytes += chunk.length;
+      if (bytes > MAX_BYTES) {
+        res.writeHead(413, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Payload Too Large' }));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      if (res.writableEnded) return;
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ bytes, recibido: Buffer.concat(chunks).toString('utf8') }));
+    });
+  }],
+]);
+
+const server = http.createServer((req, res) => {
+  const handler = rutas.get(`${req.method} ${req.url}`);
+  if (!handler) {
+    res.writeHead(404, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Not Found' }));
+    return;
+  }
+  handler(req, res);
+});
+
+server.listen(0, '127.0.0.1', async () => {
+  const { port } = server.address();
+  const r1 = await fetch(`http://127.0.0.1:${port}/salud`);
+  console.log('GET /salud ->', r1.status, await r1.text());
+  const r2 = await fetch(`http://127.0.0.1:${port}/eco`, { method: 'POST', body: 'hola-aurora' });
+  console.log('POST /eco ->', r2.status, await r2.text());
+  const r3 = await fetch(`http://127.0.0.1:${port}/eco`, { method: 'POST', body: 'x'.repeat(2048) });
+  console.log('POST >1KB ->', r3.status, await r3.text());
+  server.close();
+});
+```
+
+```bash
+node server.mjs
+```
+
+```salida
+GET /salud -> 200 {"status":"ok","runtime":"v22.24.0"}
+POST /eco -> 200 {"bytes":11,"recibido":"hola-aurora"}
+POST >1KB -> 413 {"error":"Payload Too Large"}
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node server.mjs` y verifica que el servidor responde `200` al cuerpo pequeño y `413` al de 2.048 bytes.
+2. **Rompe y comprueba:** añade una petición `GET /no-existe` al final del callback `listen`. Recibirás `404 {"error":"Not Found"}` sin lanzar excepciones no controladas.
+3. **Si no ves eso:** revisa que `server.listen(0, '127.0.0.1')` tenga permiso para enlazar en loopback local.
+
 ## Autoevaluación del capítulo
 
 ```practica

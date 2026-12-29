@@ -127,6 +127,7 @@ import { FLT18_TIENDAS, FLT6_GRAPHQL, FLT9_CUSTOMPAINTER } from './codigo-vivo/f
 import { IOS10_INSTRUMENTS, IOS10_LOCALIZACION, IOS11_CI, IOS11_STOREKIT, IOS12_PUSH, IOS12_SIGN_IN_APPLE, IOS13_CAMARA, IOS13_MAPAS, IOS13_WIDGETS, IOS14_COREML } from './codigo-vivo/ios-temas-v1';
 import { CC10_DDD, CC11_CQRS, CC3_CODE_REVIEW, CC3_SONARQUBE, CC7_CODIGO_HEREDADO } from './codigo-vivo/clean-code-temas-v1';
 import { SA1_OPENAPI, SA2_REDIS, SA3_RATE_LIMIT, SA8_CICD } from './codigo-vivo/stack-aurora-temas-v1';
+import { SA1_ESM_FS, SA1_EVENT_LOOP, SA1_STREAMS_PIPELINE, SA2_NODE_SQLITE, SA4_HTTP_NATIVO, SA4_WORKER_THREADS, SA9_EVENT_LOOP_LAG, SA9_GRACEFUL_SHUTDOWN } from './codigo-vivo/stack-aurora-node-pro';
 import { PC3_WS_GRPC, PC4_LOCUST, PC6_BALANCEADOR, PC6_DISTRIBUIDA } from './codigo-vivo/pruebas-carga-temas-v1';
 import { J03_COLLECTORS, J03_COMPOSICION, J03_LAMBDAS, J03_OPTIONAL, J03_STREAMS } from './codigo-vivo/java-03';
 import { J04_BIGDECIMAL, J04_FILES_LINES, J04_JAVA_TIME, J04_JSON_SEGURO, J04_NIO2, J04_REGEX } from './codigo-vivo/java-04';
@@ -2078,4 +2079,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'opamp-simulador': { title: ANIMATION_TITLES['opamp-simulador'], component: OpAmpSimComponent },
   'rlc-bode-simulador': { title: ANIMATION_TITLES['rlc-bode-simulador'], component: RlcBodeSimComponent },
   'pid-simulador': { title: ANIMATION_TITLES['pid-simulador'], component: PidSimComponent },
+  'sa1-esm-fs': { title: ANIMATION_TITLES['sa1-esm-fs'], component: CodigoVivoComponent, inputs: { config: SA1_ESM_FS } },
+  'sa1-event-loop': { title: ANIMATION_TITLES['sa1-event-loop'], component: CodigoVivoComponent, inputs: { config: SA1_EVENT_LOOP } },
+  'sa1-streams-pipeline': { title: ANIMATION_TITLES['sa1-streams-pipeline'], component: CodigoVivoComponent, inputs: { config: SA1_STREAMS_PIPELINE } },
+  'sa2-node-sqlite': { title: ANIMATION_TITLES['sa2-node-sqlite'], component: CodigoVivoComponent, inputs: { config: SA2_NODE_SQLITE } },
+  'sa4-worker-threads': { title: ANIMATION_TITLES['sa4-worker-threads'], component: CodigoVivoComponent, inputs: { config: SA4_WORKER_THREADS } },
+  'sa4-http-nativo': { title: ANIMATION_TITLES['sa4-http-nativo'], component: CodigoVivoComponent, inputs: { config: SA4_HTTP_NATIVO } },
+  'sa9-event-loop-lag': { title: ANIMATION_TITLES['sa9-event-loop-lag'], component: CodigoVivoComponent, inputs: { config: SA9_EVENT_LOOP_LAG } },
+  'sa9-graceful-shutdown': { title: ANIMATION_TITLES['sa9-graceful-shutdown'], component: CodigoVivoComponent, inputs: { config: SA9_GRACEFUL_SHUTDOWN } },
 };

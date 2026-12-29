@@ -25,7 +25,7 @@
    "id": "1",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 7,
    "topics": [
     {
      "title": "Tu primer servicio en Node.js + TypeScript",
@@ -70,6 +70,39 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Módulos ESM, fs/promises, path y --env-file nativo",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 5,
+      "fragment": "tema-5-modulos-esm-fs-promises-path-y-env-file-nativo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Event Loop y libuv: microtareas, macrotareas y bloqueo del hilo",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 6,
+      "fragment": "tema-6-event-loop-y-libuv-microtareas-macrotareas-y-bloqueo-del-hilo"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Buffers, Streams y stream.pipeline con contrapresión (backpressure)",
+     "status": "actual",
+     "current": {
+      "module": "1",
+      "order": 7,
+      "fragment": "tema-7-buffers-streams-y-stream-pipeline-con-contrapresion-backpressure"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -77,7 +110,7 @@
    "id": "2",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Modelar documentos con Mongoose",
@@ -119,6 +152,17 @@
       "module": "2",
       "order": 4,
       "fragment": "tema-4-cache-rapida-con-redis-y-caducidad-ttl"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Persistencia SQL y consultas parametrizadas con node:sqlite",
+     "status": "actual",
+     "current": {
+      "module": "2",
+      "order": 5,
+      "fragment": "tema-5-persistencia-sql-y-consultas-parametrizadas-con-node-sqlite"
      },
      "sources": [],
      "courseSources": []
@@ -181,7 +225,7 @@
    "id": "4",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Diseño por dominio y comunicación entre servicios",
@@ -212,6 +256,28 @@
       "module": "4",
       "order": 3,
       "fragment": "tema-3-capa-anticorrupcion-acl"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Concurrencia real: worker_threads, child_process y cluster",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 4,
+      "fragment": "tema-4-concurrencia-real-worker-threads-child-process-y-cluster"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Servidores HTTP nativos (node:http) y arquitectura de alto rendimiento",
+     "status": "actual",
+     "current": {
+      "module": "4",
+      "order": 5,
+      "fragment": "tema-5-servidores-http-nativos-node-http-y-arquitectura-de-alto-rendimiento"
      },
      "sources": [],
      "courseSources": []
@@ -397,7 +463,7 @@
    "id": "9",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Logs estructurados",
@@ -428,6 +494,28 @@
       "module": "9",
       "order": 3,
       "fragment": "tema-3-trazas-correlacionadas"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Perfilado en producción: event loop lag (monitorEventLoopDelay) y memoria",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 4,
+      "fragment": "tema-4-perfilado-en-produccion-event-loop-lag-monitoreventloopdelay-y-memoria"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Cierre limpio (graceful shutdown) con SIGTERM, drenado y readiness",
+     "status": "actual",
+     "current": {
+      "module": "9",
+      "order": 5,
+      "fragment": "tema-5-cierre-limpio-graceful-shutdown-con-sigterm-drenado-y-readiness"
      },
      "sources": [],
      "courseSources": []

@@ -364,6 +364,61 @@ OK
 
 **Si no ves eso:** si usas Podman en lugar de Docker, cambia `docker run` por `podman run`.
 
+### Tema 5: Persistencia SQL y consultas parametrizadas con `node:sqlite` · Integración · 40 min
+
+#### Explicación
+
+En producción con Node.js trabajarás tanto con bases documentales (MongoDB) como relacionales (PostgreSQL o SQLite). Node.js 22 incluye el módulo integrado `node:sqlite` (`DatabaseSync`), ideal para practicar transacciones, restricciones `CHECK` y **consultas parametrizadas** (`?`) sin levantar servidores externos.
+
+Concatenar texto del usuario dentro de una consulta SQL abre la puerta a **inyección SQL**; pasar valores como parámetros separados obliga al motor a tratarlos siempre como datos y nunca como código SQL.
+
+#### Ejemplos
+
+```animacion
+sa2-node-sqlite
+```
+
+Crea `sql.mjs` y ejecútalo con Node 22:
+
+```javascript
+import { DatabaseSync } from 'node:sqlite';
+
+const db = new DatabaseSync(':memory:');
+db.exec(`
+  CREATE TABLE pedidos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    cliente TEXT NOT NULL,
+    total_cents INTEGER NOT NULL CHECK (total_cents > 0)
+  );
+`);
+
+const insertar = db.prepare('INSERT INTO pedidos (cliente, total_cents) VALUES (?, ?)');
+insertar.run('Ana', 4500);
+insertar.run('Bruno', 12900);
+
+const buscar = db.prepare('SELECT id, cliente, total_cents FROM pedidos WHERE cliente = ?');
+const seguro = buscar.all("Ana' OR '1'='1");
+const valido = buscar.all('Ana');
+
+console.log('Resultado con intento SQLi:', seguro.length, 'filas');
+console.log('Resultado consulta válida:', JSON.stringify(valido));
+```
+
+```bash
+node sql.mjs
+```
+
+```salida
+Resultado con intento SQLi: 0 filas
+Resultado consulta válida: [{"id":1,"cliente":"Ana","total_cents":4500}]
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node sql.mjs` y confirma que la cadena maliciosa `Ana' OR '1'='1` devuelve `0 filas`.
+2. **Rompe y comprueba:** añade `insertar.run('Carlos', -100)` y ejecuta. SQLite rechazará el registro por la restricción `CHECK (total_cents > 0)`, protegiendo la integridad directamente en la base de datos.
+3. **Si no ves eso:** en Node 22.5–22.12 añade el flag `--experimental-sqlite`; en Node 22.13+ funciona directamente con aviso experimental.
+
 ## Autoevaluación del capítulo
 
 ```practica
