@@ -96,6 +96,8 @@ v(t) = 10 + (0 - 10)e^{-t} = 10\,(1 - e^{-t}).
 
 En \(t = \tau = 1\ \text{s}\): \(v = 10(1 - e^{-1}) = 6{,}32\ \text{V}\) (el \(63{,}2\%\)). En \(t = 2\tau\): \(8{,}65\ \text{V}\).
 
+
+#### Comprueba que funciona
 ```practica
 id: rc-carga-tau
 pregunta: Ese capacitor (carga hacia 10 V, τ = 1 s) empieza en 0 V. ¿Qué tensión tiene en \(t = 1\ \text{s}\)?

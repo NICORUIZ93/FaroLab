@@ -222,6 +222,8 @@ p = \frac{dw}{dt} = \frac{dw}{dq}\cdot\frac{dq}{dt} = \boxed{v\,i} \qquad 1\ \te
 
 > **Error común:** decir que «una fuente siempre entrega potencia». Una batería que se está cargando absorbe potencia: la corriente le entra por el +.
 
+
+#### Comprueba que funciona
 ```practica
 id: potencia-1
 pregunta: A un elemento le entra una corriente de \(3\ \text{A}\) por el terminal positivo y su tensión es \(5\ \text{V}\). ¿Qué potencia absorbe?

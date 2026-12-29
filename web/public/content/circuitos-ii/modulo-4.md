@@ -89,6 +89,8 @@ Una carga balanceada en \(\Delta\) con \(Z_f=10\angle 30^\circ\,\Omega\) se alim
 
 Resuelve y comprueba al instante:
 
+
+#### Comprueba que funciona
 ```practica
 id: tri-iph-delta
 pregunta: Carga en \(\Delta\) balanceada: tensión de fase \(240\ \text{V}\), impedancia de fase \(12\ \Omega\). ¿Cuánto vale \(|I_f|\)?

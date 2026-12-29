@@ -55,6 +55,8 @@ La solución da \(v_1 = v_2 = 12\ \text{V}\): por la resistencia de 2 Ω no pasa
 
 > **Error común:** olvidar el término de la resistencia que va a tierra, o escribir \(v_2 - v_1\) en el nodo 1. En la ecuación del nodo \(k\), siempre va **\(v_k\) menos el otro nodo**.
 
+
+#### Comprueba que funciona
 ```practica
 id: nodal-1
 pregunta: Un nodo \(v\) recibe \(2\ \text{A}\) de una fuente y tiene dos resistencias a tierra, de \(10\ \Omega\) y \(10\ \Omega\). ¿Cuánto vale \(v\)?
@@ -90,6 +92,8 @@ v_a - v_b = 5, \qquad \frac{v_a}{10} + \frac{v_b}{5} = 3 \;\Rightarrow\; v_a \ap
 
 > **Error común:** escribir la LKC en cada nodo del supernodo por separado. La corriente de la fuente es desconocida; por eso se suman los dos nodos y ese término desaparece.
 
+
+#### Comprueba que funciona
 ```practica
 id: supernodo-1
 pregunta: En el ejemplo del supernodo, ¿cuánta corriente baja por la resistencia de \(5\ \Omega\)?
@@ -134,6 +138,8 @@ Por la resistencia de 4 Ω pasa \(i_1 - i_2 \approx 3{,}18\ \text{A}\).
 
 > **Error común:** pensar que una corriente de malla es la corriente «de un cable». Es una variable auxiliar: la corriente real de una rama compartida es la diferencia de dos corrientes de malla.
 
+
+#### Comprueba que funciona
 ```practica
 id: malla-1
 pregunta: Una sola malla tiene una fuente de \(12\ \text{V}\) y resistencias de \(1\ \Omega\), \(2\ \Omega\) y \(3\ \Omega\) en serie. ¿Cuánto vale la corriente de malla?

@@ -56,6 +56,8 @@ RLC serie con \(L = 1\ \text{H}\), \(C = 0{,}25\ \text{F}\): \(\omega_0 = 1/\sqr
 - Con \(R = 4\ \Omega\): \(\alpha = 2 = \omega_0\) → **crítico**. \(s = -2\) (doble).
 - Con \(R = 2\ \Omega\): \(\alpha = 1 < 2\) → **subamortiguado**. \(s = -1 \pm j\sqrt{3}\).
 
+
+#### Comprueba que funciona
 ```practica
 id: rlc-w0
 pregunta: Un RLC tiene \(L = 1\ \text{H}\) y \(C = 0{,}25\ \text{F}\). ¿Frecuencia resonante \(\omega_0\)?
@@ -126,6 +128,8 @@ Para el RLC serie con \(R = 2\), \(L = 1\), \(C = 0{,}25\): \(\alpha = 1\), \(\o
 
 y la respuesta natural tiene la forma \(x(t) = e^{-t}\big(A_1\cos 1{,}732\,t + A_2\sin 1{,}732\,t\big)\), con \(A_1, A_2\) fijados por las condiciones iniciales.
 
+
+#### Comprueba que funciona
 ```practica
 id: rlc-wd
 pregunta: Con \(\alpha = 1\ \text{Np/s}\) y \(\omega_0 = 2\ \text{rad/s}\), ¿frecuencia amortiguada \(\omega_d\)?
@@ -180,6 +184,8 @@ x(t) = x(\infty) + e^{-\alpha t}\big(A_1\cos\omega_d t + A_2\sin\omega_d t\big).
 rlc-bode-simulador
 ```
 
+
+#### Comprueba que funciona
 ```practica
 id: rlc-valor-final
 pregunta: En un RLC serie alimentado por una fuente de CC de 12 V, la tensión del capacitor en estado estable es la de la fuente (el inductor es un corto y no cae tensión en R sin corriente). ¿Cuánto vale \(v_C(\infty)\)?

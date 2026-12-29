@@ -46,6 +46,8 @@ Los teoremas de este capítulo permiten separar las fuentes (superposición), ca
 
 > **Error común:** aplicar superposición a la **potencia**. La potencia no es lineal (\(p = i^2R\)): primero suma las corrientes y después calcula la potencia.
 
+
+#### Comprueba que funciona
 ```practica
 id: superposicion-1
 pregunta: Con una fuente sola, una corriente vale \(0{,}5\ \text{A}\). Con la otra sola, \(-0{,}2\ \text{A}\). ¿Cuánto vale con las dos?
@@ -133,6 +135,8 @@ thevenin-simulador
 
 > **Error común:** calcular \(V_{Th}\) con la carga conectada. La tensión de Thévenin es siempre la de los terminales **abiertos**.
 
+
+#### Comprueba que funciona
 ```practica
 id: thevenin-1
 pregunta: Con el equivalente de Thévenin de la figura (\(5\ \text{V}\), \(4\ \Omega\)), ¿qué corriente pasa por una carga de \(6\ \Omega\)?

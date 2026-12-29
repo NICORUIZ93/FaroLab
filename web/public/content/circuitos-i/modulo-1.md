@@ -154,6 +154,8 @@ Por el resistor de 4 Ω bajan \(6{,}4/4 = 1{,}6\ \text{A}\). Esto lo comprobará
 
 > **Error común:** mezclar convenciones en la misma ecuación (unas corrientes como «entrando» y otras como «saliendo»). Elige una sola y respétala en todo el nodo.
 
+
+#### Comprueba que funciona
 ```practica
 id: lkc-1
 pregunta: A un nodo entran \(3\ \text{A}\) y \(5\ \text{A}\), y salen \(2\ \text{A}\) por una rama y una corriente \(I\) por otra. ¿Cuánto vale \(I\)?

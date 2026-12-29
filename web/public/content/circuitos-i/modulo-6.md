@@ -43,6 +43,8 @@ La regla (1) viene de la impedancia de entrada infinita; la (2) (el «cortocircu
 opamp-simulador
 ```
 
+
+#### Comprueba que funciona
 ```practica
 id: opamp-reglas
 pregunta: En un op-amp ideal con realimentación negativa, ¿cuánta corriente entra por la entrada inversora?

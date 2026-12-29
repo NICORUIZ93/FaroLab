@@ -76,6 +76,8 @@ Reduce \(Z_1=4+j3\,\Omega\) en serie con el paralelo de \(6\,\Omega\) y \(-j8\,\
 
 Resuelve y comprueba al instante:
 
+
+#### Comprueba que funciona
 ```practica
 id: ac-zeq-serie
 pregunta: Dos impedancias en serie, \(Z_1=4+j3\ \Omega\) y \(Z_2=2-j7\ \Omega\). ¿Cuánto vale \(|Z_{eq}|\)?
