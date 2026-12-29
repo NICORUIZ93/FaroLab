@@ -61,5 +61,5 @@
   <!-- Formula callout -->
   <rect x="442" y="192" width="176" height="44" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
   <text x="530" y="211" text-anchor="middle" class="val">R₁C = 0,1 s</text>
-  <text x="530" y="227" text-anchor="middle" class="s">vₒ(0,5 s) = −10 V</text>
+  <text x="530" y="227" text-anchor="middle" class="s">vₒ(0) = 0 V · ¿vₒ(0,5 s)?</text>
 </svg>

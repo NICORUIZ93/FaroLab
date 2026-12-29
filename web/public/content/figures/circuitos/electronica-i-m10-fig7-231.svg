@@ -17,7 +17,7 @@
   <rect x="0.75" y="0.75" width="638.5" height="258.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
 
   <text x="24" y="30" class="t">Derivador ideal con amplificador operacional</text>
-  <text x="24" y="48" class="s">Capacitor C en la entrada y resistencia Rf en la realimentación: vₒ(t) = −Rf · C · (dvᵢ / dt)</text>
+  <text x="24" y="48" class="s">Capacitor C en la entrada y resistencia Rf en la realimentación: deduce vₒ(t)</text>
   <!-- Input source -->
   <circle cx="72" cy="140" r="22" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
   <text x="72" y="144" text-anchor="middle" class="grn">vᵢ(t)</text>
@@ -59,6 +59,6 @@
   <text x="506" y="162" class="red">vₒ(t)</text>
   <!-- Formula callout -->
   <rect x="424" y="192" width="194" height="44" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
-  <text x="521" y="211" text-anchor="middle" class="val">iC = C · dvᵢ/dt = −vₒ/Rf</text>
-  <text x="521" y="227" text-anchor="middle" class="s">En DC (dvᵢ/dt = 0) → vₒ = 0 V</text>
+  <text x="521" y="211" text-anchor="middle" class="val">iC = C · dvᵢ/dt</text>
+  <text x="521" y="227" text-anchor="middle" class="s">¿Cuánto vale vₒ(t)?</text>
 </svg>

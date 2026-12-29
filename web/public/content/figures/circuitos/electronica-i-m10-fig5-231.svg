@@ -17,7 +17,7 @@
   <rect x="0.75" y="0.75" width="778.5" height="273.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
 
   <text x="24" y="30" class="t">Filtro activo pasa-bajas inversor (Rf ∥ Cf) y respuesta en frecuencia</text>
-  <text x="24" y="48" class="s">Ganancia DC: |Av(0)| = Rf/R₁ = 10 (20 dB) · Frecuencia de corte: fc = 1 / (2π Rf Cf) ≈ 159,2 Hz</text>
+  <text x="24" y="48" class="s">Halla la ganancia en continua (en dB) y la frecuencia de corte fc</text>
   <!-- Left: Circuit -->
   <circle cx="52" cy="166" r="18" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
   <text x="52" y="170" text-anchor="middle" class="grn">vᵢ</text>
@@ -68,9 +68,9 @@
   <path d="M 482 118 L 598 118 L 728 206" fill="none" stroke="#1E40AF" stroke-width="2.6"/>
   <circle cx="598" cy="118" r="5" fill="#D97706"/>
   <line x1="598" y1="118" x2="598" y2="222" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="476" y="122" text-anchor="end" class="grn">+20 dB</text>
+  <text x="476" y="122" text-anchor="end" class="grn">|Av(0)|</text>
   <text x="476" y="190" text-anchor="end" class="s">0 dB</text>
   <text x="538" y="110" text-anchor="middle" class="grn">Banda pasante</text>
-  <text x="598" y="238" text-anchor="middle" style="font:700 11px ui-monospace,monospace;fill:#B45309">fc ≈ 159,2 Hz</text>
+  <text x="598" y="238" text-anchor="middle" style="font:700 11px ui-monospace,monospace;fill:#B45309">fc = ?</text>
   <text x="684" y="152" text-anchor="middle" class="red">−20 dB/déc</text>
 </svg>

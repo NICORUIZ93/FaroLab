@@ -62,6 +62,6 @@
   <text x="500" y="166" class="red">u(t)</text>
   <!-- Box -->
   <rect x="444" y="192" width="194" height="50" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
-  <text x="541" y="212" text-anchor="middle" class="val">Kp = 50k/10k = 5</text>
-  <text x="541" y="230" text-anchor="middle" class="val">Ki = 1/(10k·20µ) = 5 s⁻¹</text>
+  <text x="541" y="212" text-anchor="middle" class="val">Kp = ?</text>
+  <text x="541" y="230" text-anchor="middle" class="val">Ki = ?</text>
 </svg>
