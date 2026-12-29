@@ -50,6 +50,10 @@ Si \(x(t)\) es causal y estable, evaluando su Transformada de Laplace \(X(s)\) s
 
 #### Explicación
 
+![Respuesta en frecuencia de filtros Butterworth de orden 1, 2 y 4](/content/figures/eng-editorial/sen-butterworth-bode.svg)
+
+Observa que los tres órdenes pasan por `-3 dB` en `w_c`, pero a mayor orden cae mucho más rápido después del corte.
+
 **Para qué sirve:** dejar pasar unas frecuencias y rechazar otras.
 
 **Tipos.** Pasa-bajas, pasa-altas, pasa-banda y rechaza-banda. El filtro **ideal** corta en seco, pero es imposible: su respuesta al impulso empezaría antes del impulso.

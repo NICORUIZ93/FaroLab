@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-label="Proyección ortogonal de un vector u sobre v">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+  <rect width="720" height="260" rx="14" fill="#0f172a"/>
+  <text x="24" y="32" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Proyección ortogonal de un vector u sobre v</text>
+  <text x="24" y="50" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#94a3b8">Descomponer u en una parte paralela a v y un error perpendicular u − proy</text><line x1="80" y1="205" x2="430" y2="205" stroke="#475569" stroke-width="2" marker-end="url(#arr-cyan)"/><line x1="80" y1="205" x2="290" y2="205" stroke="#2dd4bf" stroke-width="3.5" marker-end="url(#arr-teal)"/><line x1="80" y1="205" x2="290" y2="95" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-cyan)"/><line x1="290" y1="205" x2="290" y2="95" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 4"/><rect x="278" y="193" width="12" height="12" fill="none" stroke="#f59e0b" stroke-width="1.5"/><text x="175" y="138" font-family="Inter, sans-serif" font-size="14" fill="#38bdf8" font-weight="700">u</text><text x="415" y="222" font-family="Inter, sans-serif" font-size="13" fill="#94a3b8">v</text><text x="185" y="225" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#2dd4bf" font-weight="600">proy_v(u)</text><text x="302" y="152" font-family="Inter, sans-serif" font-size="12" fill="#f59e0b">error ⊥ v</text><text x="465" y="122" font-family="Inter, sans-serif" font-size="13" fill="#f8fafc" font-weight="600">Fórmula:</text><text x="465" y="148" font-family="Inter, sans-serif" font-size="13" fill="#2dd4bf">proy_v(u) = ((u·v)/(v·v)) v</text><text x="465" y="178" font-family="Inter, sans-serif" font-size="12" fill="#cbd5e1">El residuo es perpendicular a v:</text><text x="465" y="198" font-family="Inter, sans-serif" font-size="12" fill="#f59e0b">(u − proy_v(u)) · v = 0</text>  <text x="24" y="246" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#38bdf8">Clave: esta misma geometría es la base de Gram-Schmidt y de los mínimos cuadrados.</text>
+</svg>

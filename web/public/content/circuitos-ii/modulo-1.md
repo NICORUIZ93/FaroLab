@@ -24,6 +24,10 @@ La tensión de tu casa sube y baja 60 veces por segundo. Dibujar y sumar esas on
 
 #### Explicación
 
+![Fasor giratorio proyectado sobre una onda cosenoidal](/content/figures/eng-editorial/cii-fasores-euler.svg)
+
+Observa cómo la rotación de una flecha fija en el plano complejo genera la onda en el tiempo.
+
 **Problema de apertura**
 Resolver EDO cada vez que aplicas una senoide en AC es larguísimo. ¿Cómo usas la fórmula de Euler para convertir derivadas en multiplicaciones algebraicas?
 

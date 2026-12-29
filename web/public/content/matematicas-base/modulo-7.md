@@ -53,6 +53,10 @@ Convierte \(120°\) a radianes y \(\frac{3\pi}{2}\) a grados.
 
 #### Explicación
 
+![Círculo unitario con seno, coseno e identidad pitagórica](/content/figures/math-editorial/mb-circulo-trigonometrico.svg)
+
+Observa que `cos(theta)` es la proyección horizontal y `sen(theta)` la vertical sobre el círculo de radio 1.
+
 > 📖 Zill & Dewar 8.2 a 8.4 (PDF 381–401). Estudia los **Ejemplos 8.2.1–8.2.4**, **8.3.2** (valores exactos) y **8.4.6–8.4.7** (ángulo de referencia).
 
 **Para qué sirve:** descomponer una magnitud en dos componentes perpendiculares: una fuerza en horizontal y vertical, o una impedancia en su parte resistiva y su parte reactiva.

@@ -101,6 +101,10 @@ paso: Resultado comprobado: 3.
 
 #### Explicación
 
+![Reducción de una red lineal a su equivalente de Thévenin](/content/figures/eng-editorial/ci-thevenin.svg)
+
+Observa que cualquier red lineal vista desde dos terminales se reemplaza por una sola fuente `V_th` en serie con `R_th`.
+
 > 📖 Alexander y Sadiku 4.5 (PDF 139–143). Estudia los **Ejemplos 4.8 a 4.10** (PDF 140–143). El 4.9 tiene fuente dependiente.
 
 **Para qué sirve:** cuando a dos terminales se conectan distintas cargas (un parlante, un motor, la entrada de un amplificador), no hace falta resolver todo el circuito cada vez. Se reemplaza por una fuente \(V_{Th}\) en serie con \(R_{Th}\) y listo.

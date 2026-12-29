@@ -151,6 +151,10 @@ Al evaluar en \(x = 0\), solo sobrevive \(c_0 = f(0)\). Derivamos término a té
 
 #### Explicación
 
+![Polinomios de Taylor T1 y T3 aproximando sen(x)](/content/figures/math-editorial/calc-serie-taylor.svg)
+
+Observa cómo `T_3(x)` sigue a `sen(x)` en un rango mucho más amplio que la aproximación lineal `T_1(x) = x`.
+
 > 📖 Larson 9.10 (PDF 696–704). Estudia los **Ejemplos 9.10.1–9.10.3**, y la lista de series de potencias de funciones elementales al final de la sección. La fórmula de Euler no está en Larson: la demuestras aquí.
 
 Calculando las derivadas sucesivas en \(x_0 = 0\) (para \(e^x\) todas valen \(1\); para \(\operatorname{sen} x\) alternan \(0, 1, 0, -1\); para \(\cos x\) alternan \(1, 0, -1, 0\)):

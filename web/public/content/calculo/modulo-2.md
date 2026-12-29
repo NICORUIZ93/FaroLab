@@ -100,6 +100,10 @@ El límite es \(1/2\). Antes de cada paso confirmamos que el cociente era indete
 
 #### Explicación
 
+![Linealización local de raíz de x en x=4](/content/figures/math-editorial/calc-linealizacion.svg)
+
+Observa que junto a `x = 4` la tangente y la curva casi se confunden, pero al alejarse el error crece.
+
 Toda función derivable en \(x=a\) es localmente plana cuando haces zoom suficiente: cerca de un punto de operación \(x_0\), la curva \(f(x)\) se confunde con su recta tangente (**linealización**):
 
 \[

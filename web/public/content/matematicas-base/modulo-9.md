@@ -98,6 +98,10 @@ Halla la recta perpendicular a \(y = 2x + 1\) que pasa por \((4, 6)\).
 
 #### Explicación
 
+![Comparación visual de parábola, elipse e hipérbola](/content/figures/math-editorial/mb-conicas.svg)
+
+Observa cómo el signo entre `x^2` y `y^2` cambia completamente la geometría de la curva.
+
 > 📖 Zill & Dewar 11.1 a 11.3 (PDF 498–519). Estudia los **Ejemplos 11.1.2–11.1.4** (parábola), **11.2.1–11.2.3** (elipse) y **11.3.1–11.3.3** (hipérbola).
 
 **Para qué sirve:** la parábola concentra en su **foco** todo lo que llega paralelo (antenas, faros, hornos solares); la elipse aparece en órbitas y en el osciloscopio al comparar dos señales desfasadas; la hipérbola, en sistemas de localización como el GPS.

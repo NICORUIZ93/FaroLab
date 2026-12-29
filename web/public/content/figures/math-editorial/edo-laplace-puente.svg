@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-label="El método de Laplace en cuatro pasos">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+  <rect width="720" height="220" rx="14" fill="#0f172a"/>
+  <text x="24" y="32" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">El método de Laplace en cuatro pasos</text>
+  <text x="24" y="50" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#94a3b8">Convierte una ecuación diferencial con condiciones iniciales en álgebra de fracciones parciales</text><rect x="28" y="76" width="144" height="84" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/><text x="100" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">EDO en tiempo</text><text x="100" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#cbd5e1">y'' + ay' + by = u(t)</text><line x1="174" y1="118" x2="198" y2="118" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arr-cyan)"/><rect x="202" y="76" width="144" height="84" rx="10" fill="#0f766e" stroke="#2dd4bf" stroke-width="2"/><text x="274" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Laplace ℒ{·}</text><text x="274" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#cbd5e1">derivadas → × s</text><line x1="348" y1="118" x2="372" y2="118" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arr-cyan)"/><rect x="376" y="76" width="144" height="84" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/><text x="448" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Álgebra en s</text><text x="448" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#cbd5e1">despejar Y(s)</text><line x1="522" y1="118" x2="546" y2="118" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arr-cyan)"/><rect x="550" y="76" width="144" height="84" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="622" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Inversa ℒ⁻¹{·}</text><text x="622" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#cbd5e1">solución y(t)</text>  <text x="24" y="206" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#38bdf8">Clave: las condiciones iniciales y(0) y y'(0) entran automáticamente en el paso 2, sin constantes C₁, C₂ al final.</text>
+</svg>

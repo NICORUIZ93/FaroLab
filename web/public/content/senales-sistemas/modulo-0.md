@@ -51,6 +51,10 @@ La regla: *continua/discreta* se refiere al **tiempo**; *analógica/digital* se 
 
 #### Explicación
 
+![Comparación visual de una señal par y una señal impar](/content/figures/eng-editorial/sen-par-impar.svg)
+
+Observa la simetría respecto al eje vertical en la señal par (`cos t`) y respecto al origen en la impar (`sen t`).
+
 **Fundamento teórico:** Una señal es periódica si existe \(T>0\) tal que \(x(t+T)=x(t)\) para todo \(t\); el menor \(T>0\) es su periodo fundamental \(T_0\). Además, toda señal admite una descomposición única en parte par (simétrica: \(x_p(t)=\frac{1}{2}[x(t)+x(-t)]\)) y parte impar (antisimétrica: \(x_i(t)=\frac{1}{2}[x(t)-x(-t)]\)), propiedad clave para simplificar integrales y series de Fourier.
 
 Una señal es **periódica** de periodo fundamental \(T > 0\) si \(x(t + T) = x(t)\) para todo \(t\). Toda señal se descompone en parte **par** (\(x_p(-t) = x_p(t)\)) e **impar** (\(x_i(-t) = -x_i(t)\)):

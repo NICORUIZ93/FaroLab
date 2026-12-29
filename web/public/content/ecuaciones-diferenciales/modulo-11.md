@@ -95,6 +95,10 @@ Euler dio \(1{,}1\) y Euler mejorado da \(1{,}105\), frente al exacto \(1{,}1051
 
 #### Explicación
 
+![Comparación numérica entre solución exacta, Euler y Runge-Kutta 4](/content/figures/math-editorial/edo-euler-rk4.svg)
+
+Observa que con el mismo paso `h = 0.5`, Euler se queda corto en `5.06` mientras RK4 casi toca la curva exacta `7.39`.
+
 El método de **Runge-Kutta de cuarto orden (RK4)** es el estándar práctico: combina cuatro pendientes por paso con pesos cuidadosos (Zill, sección 9.2):
 
 \[

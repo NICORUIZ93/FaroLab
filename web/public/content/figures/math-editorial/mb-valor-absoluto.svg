@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" role="img" aria-label="Valor absoluto como distancia y tolerancia">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+  <rect width="720" height="210" rx="14" fill="#0f172a"/>
+  <text x="24" y="32" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Valor absoluto como distancia y tolerancia</text>
+  <text x="24" y="50" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#94a3b8">|x − c| ≤ δ describe todos los valores a distancia máxima δ del centro c</text><line x1="60" y1="120" x2="660" y2="120" stroke="#475569" stroke-width="2.5"/><rect x="210" y="106" width="300" height="28" rx="6" fill="#0f766e" fill-opacity="0.45" stroke="#2dd4bf" stroke-width="2"/><circle cx="360" cy="120" r="6" fill="#f59e0b"/><circle cx="210" cy="120" r="5" fill="#2dd4bf"/><circle cx="510" cy="120" r="5" fill="#2dd4bf"/><text x="360" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#f59e0b" font-weight="700">c (valor nominal)</text><text x="210" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#2dd4bf">c − δ</text><text x="510" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#2dd4bf">c + δ</text><text x="285" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#cbd5e1">← δ →</text><text x="435" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#cbd5e1">← δ →</text>  <text x="24" y="196" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#38bdf8">Ejemplo: una resistencia de 100 Ω ± 5 % cumple |R − 100| ≤ 5, es decir R ∈ [95, 105] Ω.</text>
+</svg>

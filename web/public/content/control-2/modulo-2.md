@@ -42,6 +42,10 @@ En un sistema continuo, estable quiere decir «los polos están a la izquierda»
 
 #### Explicación
 
+![Efecto de la ubicación de polos discretos en el plano z](/content/figures/eng-editorial/ctrl2-polos-z.svg)
+
+Observa cómo cambia la respuesta al cruzar de real positivo a negativo, a complejos o fuera de `|z| = 1`.
+
 **Marco teórico**
 
 La respuesta natural de un polo discreto real \(z = p\) es la secuencia \(y[k] = c\,p^{k}\). Según dónde esté \(p\):

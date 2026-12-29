@@ -164,6 +164,10 @@ Sacando raíz cuadrada a ambos lados:
 
 #### Explicación
 
+![Aproximación del área bajo la curva con cuatro trapecios](/content/figures/math-editorial/calc-trapecios-simpson.svg)
+
+Observa los cuatro trapecios de base igual: al duplicar subintervalos, el error baja 4× en trapecios y 16× en Simpson.
+
 **Para qué sirve:** cuando solo tienes muestras de un sensor, o la función no tiene antiderivada, el área se calcula sumando.
 
 **Trapecios.** Divide \([a,b]\) en \(n\) partes de ancho \(h = (b-a)/n\):

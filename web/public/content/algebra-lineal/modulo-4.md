@@ -237,6 +237,10 @@ Ortogonaliza \(\mathbf{v}_1 = (1,1)\), \(\mathbf{v}_2 = (2,0)\).
 
 #### Explicación
 
+![Ajuste por mínimos cuadrados con residuos verticales](/content/figures/math-editorial/al-minimos-cuadrados.svg)
+
+Observa que la recta óptima minimiza la suma de los cuadrados de los segmentos verticales `e_i`.
+
 **Para qué sirve:** para calibrar un sensor. Tienes más medidas que incógnitas, con ruido, y ninguna recta pasa por todas.
 
 **El problema.** \(A\mathbf{x} = \mathbf{b}\) no tiene solución. Se busca el \(\mathbf{x}\) que hace más pequeña la suma de los errores al cuadrado, \(\|A\mathbf{x} - \mathbf{b}\|^2\).

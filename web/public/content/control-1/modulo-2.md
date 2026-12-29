@@ -59,6 +59,10 @@ El error relativo queda \(e/r = 1/(1+G)\). Con \(G=100\), el error es \(1/101 \a
 
 #### Explicación
 
+![Diagrama de bloques de un lazo cerrado de control](/content/figures/eng-editorial/ctrl1-lazo-cerrado.svg)
+
+Observa cómo el sensor `H(s)` devuelve la salida al sumador para calcular el error `e(s)` en cada instante.
+
 | Elemento | Función | Ejemplo en un tanque |
 |---|---|---|
 | Referencia \(r\) | Valor deseado | Nivel de \(1.5\,\text{m}\) |

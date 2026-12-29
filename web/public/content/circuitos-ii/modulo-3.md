@@ -97,6 +97,10 @@ P_{10\Omega} = \frac{2{,}778^2}{2(10)} = \mathbf{0{,}386\ \text{W}}
 
 #### Explicación
 
+![Triángulo de potencias AC y corrección del factor de potencia](/content/figures/eng-editorial/cii-triangulo-potencias.svg)
+
+Observa que el banco de capacitores reduce `Q` y acorta la hipotenusa `S` sin alterar la potencia útil `P`.
+
 - Para elevar el factor de potencia de \(\theta_1\) a \(\theta_2\) manteniendo \(P\) constante, conectamos un capacitor en paralelo que aporte \(Q_C = P(\tan\theta_1 - \tan\theta_2)\), donde \(C = \frac{Q_C}{\omega V_{\text{rms}}^2}\).
 - **Máxima transferencia en AC:** se logra cuando la carga es el **conjugado** de la impedancia de Thévenin: \(\boxed{\,Z_L = Z_{\text{th}}^*\,}\) (así las partes reactivas se cancelan y queda \(R_L = R_{\text{th}}\)).
 

@@ -58,6 +58,10 @@ Fila 1: \(2 + 0 - 3 = -1\). Fila 2: \(1 + 6 + 6 = 13\). Resultado \(\begin{pmatr
 
 #### Explicación
 
+![Transformación lineal del cuadrado unitario por rotación R(45 grados)](/content/figures/math-editorial/al-transformacion-rotacion.svg)
+
+Observa que las dos columnas de `R(45°)` son exactamente las nuevas posiciones de `e_1` y `e_2`.
+
 > 📖 Lay 1.8 y 1.9 (PDF 80–97). Estudia los **Ejemplos 1.8.4–1.8.5** (contracción y rotación) y **1.9.2–1.9.3** (matriz estándar de una transformación); las tablas de reflexiones y cortes están en PDF 90–93.
 
 **Para qué sirve:** mover piezas en un robot o en una máquina CNC, girar ejes de coordenadas (la transformada de Park de los motores usa exactamente esto) y entender qué hace una matriz con solo mirarla.

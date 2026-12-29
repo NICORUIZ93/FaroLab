@@ -23,6 +23,10 @@ Enciende y apaga una bombilla muy rápido y la verás a media luz. El Buck hace 
 
 #### Explicación
 
+![Corriente triangular en el inductor de un convertidor Buck](/content/figures/eng-editorial/epot-buck-pwm.svg)
+
+Observa cómo `i_L` sube mientras el interruptor conduce (`0..DT`) y baja durante el apagado (`DT..T`).
+
 ![Convertidor Buck síncrono](/content/figures/circuitos/electronica-potencia-m4-buck.svg)
 
 El convertidor **Buck** reduce una tensión continua de entrada \(V_i\) a una tensión regulada \(V_o < V_i\) conmutando un interruptor principal (ciclo útil \(D = t_{\text{on}}/T_s\)) y un diodo o MOSFET síncrono de rueda libre, seguidos de un filtro pasa-bajos \(LC\).

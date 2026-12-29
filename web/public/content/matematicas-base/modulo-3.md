@@ -177,6 +177,10 @@ Resta 4 en las tres partes: \(-6 < 2x \le 6\). Divide entre 2: \(-3 < x \le 3\),
 
 #### Explicación
 
+![Valor absoluto como intervalo de tolerancia en la recta real](/content/figures/math-editorial/mb-valor-absoluto.svg)
+
+Observa en la recta que `|x - c| <= delta` define una banda simétrica de ancho `2*delta` centrada en `c`.
+
 **Para qué sirve:** para escribir tolerancias y errores de medida: «5 V con un error de 0,25 V como máximo».
 
 **Qué es.** \(|x|\) es la distancia de \(x\) al cero, así que nunca es negativo: \(|3| = 3\) y \(|-3| = 3\). La distancia entre \(x\) y \(a\) es \(|x - a|\).

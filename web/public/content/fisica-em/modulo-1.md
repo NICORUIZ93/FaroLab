@@ -49,6 +49,10 @@ Un campo de \(2000\ \text{N/C}\) atraviesa una placa de \(0{,}5\ \text{m}^2\) fo
 
 #### Explicación
 
+![Superficie gaussiana esférica rodeando una carga +Q](/content/figures/eng-editorial/fem-ley-gauss.svg)
+
+Observa que por simetría el campo tiene igual módulo en toda la esfera y sale perpendicular a ella.
+
 > 📖 Serway 2.2 (PDF 48–51).
 
 **La ley.** El flujo total que sale de **cualquier superficie cerrada** solo depende de la carga que queda **adentro**:

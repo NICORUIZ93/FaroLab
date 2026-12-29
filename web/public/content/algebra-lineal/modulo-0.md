@@ -130,6 +130,10 @@ Con \(\mathbf{a} = (2, -1, 2)\), calcula \(3\mathbf{a}\), \(\|\mathbf{a}\|\) y e
 
 #### Explicación
 
+![Proyección ortogonal de u sobre v y residuo perpendicular](/content/figures/math-editorial/al-proyeccion-vector.svg)
+
+Observa en la figura que el vector error cae en ángulo recto sobre `v`: ese es el punto más cercano a `u`.
+
 > 📖 Lay 6.2 (PDF 358–360): proyección ortogonal sobre una recta. Estudia los **Ejemplos 6.2.3** y **6.2.4** (distancia de un punto a una recta).
 
 **Para qué sirve:** la componente de una fuerza a lo largo de una rampa, la parte de una señal que se parece a otra, la mejor aproximación de un dato (mínimos cuadrados, en Métodos Numéricos).

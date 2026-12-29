@@ -157,6 +157,10 @@ Una batería de 9 V con \(r = 0{,}5\ \Omega\) alimenta una resistencia de \(4\ \
 
 #### Explicación
 
+![Curvas de carga de tensión y corriente en un circuito RC](/content/figures/eng-editorial/fem-rc-carga.svg)
+
+Observa que en `t = tau` la tensión alcanza el 63,2 % y la corriente cae al 36,8 %.
+
 > 📖 Serway 6.4 (PDF 166–172). Estudia los **Ejemplos 28.9** (carga) y **28.10** (descarga).
 
 Un capacitor que se carga o descarga a través de una resistencia sigue una exponencial con **constante de tiempo** \(\tau = RC\):

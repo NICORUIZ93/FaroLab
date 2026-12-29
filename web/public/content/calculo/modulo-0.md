@@ -114,6 +114,10 @@ Con \(x = 4{,}001\), \(\frac{\sqrt{4{,}001}-2}{0{,}001} \approx 0{,}24998 \appro
 
 #### Explicación
 
+![Asíntota vertical en x=1 y horizontal en y=2](/content/figures/math-editorial/calc-asintotas-continuidad.svg)
+
+Observa cómo la curva se pega a `y = 2` en los extremos y se dispara a infinito al acercarse a `x = 1`.
+
 Un límite al infinito \(\lim_{x\to\pm\infty} f(x) = L\) responde qué altura estabiliza la gráfica cuando te alejas indefinidamente en el eje horizontal. En funciones racionales \(P(x)/Q(x)\), el término de mayor grado domina cuando \(|x|\) es enorme. Como cualquier fracción \(\frac{c}{x^k}\) (con \(k > 0\)) tiende a \(0\), dividir numerador y denominador entre la mayor potencia de \(x\) del denominador evalúa el cociente al instante y revela asíntotas horizontales.
 
 #### Ejemplos

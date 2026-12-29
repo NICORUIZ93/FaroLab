@@ -66,6 +66,10 @@ Con \(T_s = 0{,}1\,\text{s}\), ¿cuál es la frecuencia de muestreo y la frecuen
 
 #### Explicación
 
+![Señal continua muestreada y retenida con ZOH](/content/figures/eng-editorial/ctrl2-muestreo-zoh.svg)
+
+Observa la escalera del retenedor de orden cero: cada escalón introduce un retardo medio de `T_s / 2`.
+
 **Marco teórico**
 
 El conversor digital-analógico (DAC) no entrega impulsos: mantiene **constante** cada muestra durante todo el periodo \(T_s\). Ese comportamiento es el **retenedor de orden cero** (ZOH), cuya función de transferencia es
@@ -85,6 +89,10 @@ Un estudiante aplica la Transformada Z directamente a \(G_p(s)\) e ignora el ZOH
 ### Tema 3: El mapeo de s a z y la estabilidad · Fundamentos · 45 min
 
 #### Explicación
+
+![Mapeo z = exp(sT) del plano s al plano z](/content/figures/eng-editorial/ctrl2-mapeo-s-z.svg)
+
+Observa que todo el semiplano izquierdo estable `Re(s) < 0` queda encerrado dentro del círculo unitario `|z| < 1`.
 
 **Marco teórico**
 

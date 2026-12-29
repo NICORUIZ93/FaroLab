@@ -22,6 +22,10 @@ Con solo dos leyes, la de Ohm y las de Kirchhoff, se puede analizar cualquier ci
 
 #### Explicación
 
+![Esquema de ley de Ohm y divisor de tensión resistivo](/content/figures/eng-editorial/ci-ohm-divisor.svg)
+
+Observa cómo la misma corriente `I` atraviesa `R_1` y `R_2` y reparte la tensión en proporción a `R_2`.
+
 > 📖 Alexander y Sadiku 2.2 (PDF 48–51). Estudia los **Ejemplos 2.1 a 2.3** (PDF 51–52).
 
 **Para qué sirve:** es la relación que usarás miles de veces: cuánta corriente toma un LED con su resistencia, cuánto cae la tensión en un cable largo.

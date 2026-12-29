@@ -105,6 +105,10 @@ Numerador ×4, denominador ×4: **la fuerza no cambia**.
 
 #### Explicación
 
+![Líneas de campo eléctrico de un dipolo +q y -q](/content/figures/eng-editorial/fem-campo-dipolo.svg)
+
+Observa que las líneas nacen en `+q`, mueren en `-q` y nunca se cruzan.
+
 > 📖 Serway 1.4 a 1.6 (PDF 19–30). Estudia el **Ejemplo 23.6** (campo debido a dos cargas) y mira cómo usa la integral en el **Ejemplo 23.8** (anillo de carga).
 
 **Para qué sirve:** en un circuito no te interesa qué electrón empuja a cuál; te interesa qué fuerza sentiría una carga si la pusieras en un punto. Eso es el campo. Con él se describen condensadores, aislantes que se perforan y la propagación de señales.

@@ -47,6 +47,10 @@ Derivando ambos lados respecto al tiempo \(t\) (como \(C\) es constante y \(i = 
 
 #### Explicación
 
+![Dualidad energética y continuidad entre capacitor e inductor](/content/figures/eng-editorial/elec-capacitor-energia.svg)
+
+Observa la simetría exacta entre capacitor (`v_C` continua) e inductor (`i_L` continua).
+
 **De dónde sale \(w_C = \frac{1}{2}C v^2\)**
 La energía almacenada es la integral de la potencia \(p(t) = v\,i = v\left(C\frac{dv}{dt}\right)\):
 

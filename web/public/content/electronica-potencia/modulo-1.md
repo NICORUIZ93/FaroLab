@@ -24,6 +24,10 @@ Bajar una tensión con una resistencia es como frenar un carro con el freno de m
 
 #### Explicación
 
+![Solapamiento de tensión y corriente en pérdidas de conmutación](/content/figures/eng-editorial/epot-perdidas-conmutacion.svg)
+
+Observa el triángulo rojo: la pérdida de conmutación aparece solo durante el cruce de `v_DS` e `i_D`.
+
 En electrónica de potencia los semiconductores operan como **interruptores** (corte/bloqueo y conducción), nunca en zona lineal continua salvo en arranques suaves o protecciones. La potencia disipada total determina el tamaño del disipador y la eficiencia del convertidor:
 
 $$P_{\text{total}} = P_{\text{cond}} + P_{\text{sw}} + P_{\text{drv}} + P_{\text{bloqueo}}$$

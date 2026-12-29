@@ -24,6 +24,10 @@ Atrasar un audio, ponerlo a doble velocidad, reproducirlo al revés: son las tre
 
 #### Explicación
 
+![Pulso desplazado en el tiempo y comprimido por factor 2](/content/figures/eng-editorial/sen-desplazamiento-escala.svg)
+
+Observa que `x(t - 2.5)` mueve el pulso a la derecha y `x(2t)` lo estrecha a la mitad.
+
 **Fundamento teórico:** Para transformar \(x(t)\) en \(x(at - b)\) sin cometer errores de orden, **desplaza primero y escala después** (o factoriza \(x(a(t - b/a))\)). El parámetro \(b\) traslada en el tiempo (retardo si es \(t - t_0\), adelanto si es \(t + t_0\)), mientras que \(|a|>1\) comprime temporalmente la señal y \(a<0\) la refleja respecto a \(t=0\).
 
 **Problema de apertura**

@@ -28,6 +28,10 @@ Conduces y te sales un poco del carril. **P**: giras según cuánto te saliste. 
 
 #### Explicación
 
+![Respuesta al escalón comparando controladores P, PI y PID](/content/figures/eng-editorial/ctrl1-pid-respuesta.svg)
+
+Observa que `P` se queda corto de la referencia, `PI` la alcanza con mayor sobrepaso y `PID` frena la oscilación.
+
 El controlador PID combina tres miradas sobre el error \(e(t)=r(t)-y(t)\):
 
 \[

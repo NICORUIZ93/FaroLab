@@ -26,6 +26,10 @@ Un diodo es una válvula: deja pasar en un sentido y bloquea en el otro. Para ab
 
 #### Explicación
 
+![Curva característica corriente-tensión de un diodo PN](/content/figures/eng-editorial/elec-diodo-iv.svg)
+
+Observa el codo cerca de `0,7 V`: por debajo apenas circula corriente y por encima sube exponencialmente.
+
 **Problema de apertura**
 Necesitas convertir corriente alterna en directa y mantener fijos \(5.1\,\text{V}\) aunque cambie la carga. ¿Cómo modelas un diodo y un Zener sin resolver exponenciales?
 

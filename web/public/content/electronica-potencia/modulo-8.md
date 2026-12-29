@@ -23,6 +23,10 @@ Un panel solar da continua y tu nevera necesita alterna. El inversor la fabrica 
 
 #### Explicación
 
+![Conmutación diagonal de un inversor monofásico en Puente H](/content/figures/eng-editorial/epot-puente-h.svg)
+
+Observa que alternar los pares diagonales invierte la tensión en la carga entre `+V_dc` y `-V_dc`.
+
 **1.1 Inversor monofásico en Puente H**
 
 Con una fuente de bus \(V_{DC}\) y modulación SPWM en zona lineal (\(m_a \le 1\)):

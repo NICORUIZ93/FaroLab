@@ -22,6 +22,10 @@
 
 #### Explicación
 
+![Método de Laplace en cuatro pasos](/content/figures/math-editorial/edo-laplace-puente.svg)
+
+Observa el recorrido completo: Laplace transforma derivadas en multiplicaciones por `s` y devuelve la solución en tiempo al invertir.
+
 Resolver un problema de valor inicial con Laplace sigue siempre el mismo camino (Zill, sección 7.2):
 
 1. **Transformar** toda la ecuación, usando \(\mathcal{L}\{y'\}=sY-y(0)\) y \(\mathcal{L}\{y''\}=s^2Y-sy(0)-y'(0)\). Las condiciones iniciales entran aquí.

@@ -152,6 +152,10 @@ Cero: tres corrientes de 5 A separadas 120° se cancelan.
 
 #### Explicación
 
+![Transformador ideal con relación de espiras N1 a N2](/content/figures/eng-editorial/cii-transformador.svg)
+
+Observa la relación inversa entre tensión y corriente: si subes el voltaje, baja la corriente en la misma proporción.
+
 **Para qué sirve:** es el principio de los cargadores, las subestaciones y el aislamiento entre circuitos.
 
 **Inductancia mutua.** La corriente de una bobina induce voltaje en otra:

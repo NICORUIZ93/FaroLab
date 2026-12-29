@@ -103,6 +103,10 @@ Con \(\lambda_1=-1\), \(\lambda_2=-2\) y sus autovectores, la solución \(\mathb
 
 #### Explicación
 
+![Plano de fase: foco estable frente a punto silla](/content/figures/math-editorial/edo-plano-fase.svg)
+
+Observa la diferencia visual: el foco estable atrae toda trayectoria al origen; el punto silla expulsa casi todas.
+
 El **plano de fase** dibuja las trayectorias \((x_1,x_2)\) sin el tiempo explícito. El tipo de equilibrio en el origen lo deciden los autovalores de \(A\):
 
 | Autovalores | Equilibrio |

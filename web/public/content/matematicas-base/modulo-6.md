@@ -146,6 +146,10 @@ Con \(\tau = 2\ \text{s}\), ¿qué fracción queda de \(e^{-t/\tau}\) en \(t = 4
 
 #### Explicación
 
+![Gráfica de la exponencial y el logaritmo como funciones inversas](/content/figures/math-editorial/mb-exponentes-log.svg)
+
+Observa en la gráfica cómo `y = 2^x` y `y = log_2(x)` son reflejo exacto respecto a `y = x`.
+
 > 📖 Zill & Dewar 7.2 y 7.3 (PDF 340–353). Estudia los **Ejemplos 7.2.2–7.2.4** (leyes de los logaritmos), **7.3.6** (solución extraña) y **7.3.9** (cambio de base). Los decibeles aparecen en el problema 52 de la sección 7.4.
 
 **Para qué sirve:** el logaritmo «deshace» la exponencial: te dice **cuánto tiempo** tarda un condensador en llegar a cierta tensión. Y los decibeles, que usan logaritmos, son la unidad de los diagramas de Bode de Control.

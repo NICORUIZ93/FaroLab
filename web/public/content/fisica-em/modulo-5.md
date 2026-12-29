@@ -14,6 +14,10 @@ Las cargas en **movimiento** sienten y producen una fuerza nueva: la magnética.
 
 #### Explicación
 
+![Fuerza magnética de Lorentz perpendicular a la velocidad](/content/figures/eng-editorial/fem-fuerza-lorentz.svg)
+
+Observa que `F_B` apunta siempre hacia el centro del círculo, desviando la carga sin acelerar su rapidez.
+
 > 📖 Serway 7.1 y 7.2 (PDF 188–198). Estudia los **Ejemplos 29.1** y **29.2** (protón con movimiento perpendicular a un campo).
 
 **La ley.** Una carga \(q\) que se mueve con velocidad \(\vec v\) en un campo magnético \(\vec B\) siente:

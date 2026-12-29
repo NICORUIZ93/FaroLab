@@ -106,6 +106,10 @@ Si \(A\) tiene autovalores \(0{,}5\) y \(0{,}9\), ¿qué le pasa a \(A^k\mathbf{
 
 #### Explicación
 
+![Regiones estable e inestable de autovalores en el plano complejo](/content/figures/math-editorial/al-autovalores-estabilidad.svg)
+
+Observa que todo autovalor en el semiplano izquierdo decae a cero, mientras que uno a la derecha diverge.
+
 > 📖 Lay 5.7 (PDF 329–336): **aplicaciones a ecuaciones diferenciales**. Estudia los **Ejemplos 5.7.1** y **5.7.3**: son circuitos, igual que en este capítulo.
 
 **Para qué sirve:** es la puerta de entrada a Ogata. Todo sistema lineal se puede escribir como \(\dot{\mathbf{x}} = A\mathbf{x}\) (sin entrada) y su comportamiento queda decidido por los autovalores de \(A\).

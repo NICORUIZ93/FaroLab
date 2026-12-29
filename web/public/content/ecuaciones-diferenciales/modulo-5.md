@@ -102,6 +102,10 @@ Resuelve \(y'' + 6y' + 9y = 0\). La característica \((r+3)^{2}=0\) da \(r=-3\) 
 
 #### Explicación
 
+![Respuestas de EDO de segundo orden: sobreamortiguada, crítica y subamortiguada](/content/figures/math-editorial/edo-casos-raices.svg)
+
+Observa cómo solo las raíces complejas producen oscilaciones amortiguadas alrededor de cero.
+
 Si \(b^{2}-4ac < 0\), las raíces son complejas \(r = \alpha \pm \beta i\). Usando la fórmula de Euler, la solución general se escribe con senos y cosenos reales:
 
 \[
