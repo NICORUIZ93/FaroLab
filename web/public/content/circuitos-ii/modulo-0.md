@@ -35,13 +35,6 @@ El truco de este curso es el **fasor**: un número complejo que guarda el tamañ
 
 **Qué necesitas:** lápiz y una calculadora que pase de forma rectangular a polar.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «De la corriente continua a la alterna»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Prueba de entrada: 10 preguntas · Fundamentos · 40 min
 
 #### Explicación
@@ -170,9 +163,3 @@ En un capacitor, ¿qué relación hay entre corriente y tensión?
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Prueba de entrada: 10 preguntas»:** revisa signos, unidades y cada paso algebraico.

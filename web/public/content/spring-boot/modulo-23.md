@@ -90,9 +90,6 @@ compila bien
 
 1. Lista los archivos. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: un proyecto nuevo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `unzip: command not found` → instala `unzip`. Gradle se queja de la versión de Java → `java -version` debe decir 25; si no, apunta `JAVA_HOME` al JDK 25. Falta la línea de springdoc → generaste sin `springdoc-openapi` en `dependencies`.
 
 ### Tema 2: La API de pedidos, con usuario y contraseña · Aplicación · 25 min

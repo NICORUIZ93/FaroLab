@@ -66,13 +66,6 @@ paso: **Rango.** \(\det\mathcal{C} = (0)(-2)-(1)(1) = -1 \neq 0\): rango 2 = \(n
 paso: **Conclusión.** **Controlable.** ✓
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Controlabilidad»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Observabilidad · Integración · 40 min
 
 #### Explicación
@@ -98,13 +91,6 @@ paso: **Formar \(\mathcal{O}\).** \(\mathcal{O} = \begin{pmatrix}C\\ CA\end{pmat
 paso: **Rango.** \(\det\mathcal{O} = 1 \neq 0\): rango 2.
 paso: **Conclusión.** **Observable.** ✓
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Observabilidad»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Ubicación de polos por realimentación de estados · Integración · 50 min
 
@@ -139,13 +125,6 @@ Si un sistema es **no** controlable, ¿qué modos no puedes mover con \(u=-K\mat
 Los autovalores asociados al subespacio **no controlable**: por el test PBH, si un autovector izquierdo \(\mathbf{v}^T\) cumple \(\mathbf{v}^T B = 0\), entonces \(\mathbf{v}^T(A-BK)=\lambda\mathbf{v}^T\) sin importar \(K\): ese polo no se mueve.
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ubicación de polos por realimentación de estados»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 6: Frenar el motor donde quieres, y lo que cuesta
 

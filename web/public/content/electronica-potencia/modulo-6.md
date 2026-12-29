@@ -43,13 +43,6 @@ Con \(N_r = N_p\), el tiempo de desmagnetización iguala a \(t_{\text{on}}\), im
 
 ---
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Marco teórico y ecuaciones exactas»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Ejemplo resuelto · Integración · 25 min
 
 #### Explicación
@@ -94,13 +87,6 @@ La ferrita tiene una permeabilidad muy alta (\(\mu_r \approx 2000\)) y una densi
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejemplo resuelto»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 6: Diseñar un cargador de 5 V y 2 A
 
@@ -234,13 +220,6 @@ Un Flyback en DCM entrega \(P_o = 25\ \text{W}\) con eficiencia \(\eta = 85\%\),
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## 6. Resumen de fórmulas
 

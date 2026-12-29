@@ -36,6 +36,8 @@ Con \(n\) nodos salen \(n - 1\) ecuaciones.
 
 ![Análisis nodal: fuentes de 3 A y 2 A, resistores de 4 Ω, 2 Ω y 6 Ω](/content/figures/circuitos/c05-nodal.svg)
 
+#### Ejemplos
+
 **Ejemplo con la figura** (corrientes que salen = corrientes que entran):
 
 \[
@@ -53,8 +55,6 @@ La solución da \(v_1 = v_2 = 12\ \text{V}\): por la resistencia de 2 Ω no pasa
 
 > **Error común:** olvidar el término de la resistencia que va a tierra, o escribir \(v_2 - v_1\) en el nodo 1. En la ecuación del nodo \(k\), siempre va **\(v_k\) menos el otro nodo**.
 
-#### Ejemplos
-
 ```practica
 id: nodal-1
 pregunta: Un nodo \(v\) recibe \(2\ \text{A}\) de una fuente y tiene dos resistencias a tierra, de \(10\ \Omega\) y \(10\ \Omega\). ¿Cuánto vale \(v\)?
@@ -65,13 +65,6 @@ solucion: \(\frac{v}{5} = 2\), así que \(v = 10\ \text{V}\).
 paso: \(\frac{v}{5} = 2\), así que \(v = 10\ \text{V}\).
 paso: Resultado comprobado: 10.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Análisis nodal»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Fuentes de tensión entre nodos: el supernodo · Aplicación · 40 min
 
@@ -107,13 +100,6 @@ paso: \(8{,}333/5 \approx 1{,}667\ \text{A}\). Por la de 10 Ω bajan 1,333 A, y 
 paso: Resultado comprobado: 1,6667.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Fuentes de tensión entre nodos: el supernodo»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Análisis de mallas · Aplicación · 50 min
 
 #### Explicación
@@ -128,6 +114,8 @@ paso: Resultado comprobado: 1,6667.
 3. Resuelve el sistema.
 
 ![Análisis de mallas: fuentes de 20 V y 10 V, resistores de 2 Ω, 4 Ω y 6 Ω](/content/figures/circuitos/c06-mallas.svg)
+
+#### Ejemplos
 
 **Ejemplo con la figura:**
 
@@ -144,8 +132,6 @@ Por la resistencia de 4 Ω pasa \(i_1 - i_2 \approx 3{,}18\ \text{A}\).
 
 > **Error común:** pensar que una corriente de malla es la corriente «de un cable». Es una variable auxiliar: la corriente real de una rama compartida es la diferencia de dos corrientes de malla.
 
-#### Ejemplos
-
 ```practica
 id: malla-1
 pregunta: Una sola malla tiene una fuente de \(12\ \text{V}\) y resistencias de \(1\ \Omega\), \(2\ \Omega\) y \(3\ \Omega\) en serie. ¿Cuánto vale la corriente de malla?
@@ -156,13 +142,6 @@ solucion: \(i = 12/6 = 2\ \text{A}\).
 paso: \(i = 12/6 = 2\ \text{A}\).
 paso: Resultado comprobado: 2.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Análisis de mallas»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Fuentes de corriente y la supermalla · Aplicación · 35 min
 
@@ -188,13 +167,6 @@ solucion: \(i_1 = 2 + 3 = 5\ \text{A}\).
 paso: \(i_1 = 2 + 3 = 5\ \text{A}\).
 paso: Resultado comprobado: 5.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Fuentes de corriente y la supermalla»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 5: Por inspección, y cómo elegir el método · Aplicación · 30 min
 
@@ -228,13 +200,6 @@ solucion: Nodal da \(4 - 1 = 3\) ecuaciones; mallas, \(7 - 4 + 1 = 4\). Gana el 
 paso: Nodal da \(4 - 1 = 3\) ecuaciones; mallas, \(7 - 4 + 1 = 4\). Gana el nodal.
 paso: Verifica unidades y consistencia del resultado.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Por inspección, y cómo elegir el método»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 2: Un circuito, dos métodos, una matriz
 

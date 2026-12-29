@@ -116,9 +116,6 @@ Los pedidos viven en el puerto 8081 y los conductores en el 8082: son dos progra
 
 1. Ejecuta `ls src/main/java/co/reparto/api`. Debes ver: entre otras, las carpetas `conductor`, `pedido` y `facturacion`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `./gradlew` dice `Permission denied`, dale permiso con `chmod +x gradlew`. Si no encuentra la carpeta `src`, no estás dentro de `reparto-api`: entra con `cd reparto-api`.
 
 ### Tema 2: Monolito y microservicios · Fundamentos · 15 min
@@ -300,9 +297,6 @@ Los paquetes `pedido` y `conductor` ya son módulos de negocio. La línea `priva
 
 1. En `reparto-api`, ejecuta el comando `unzip -l … | grep -c '\.class$'` del ejemplo 1. Debes ver: `56`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Monolito y microservicios», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `unzip` dice que no encuentra el archivo, primero corre `./gradlew bootJar`. Si `grep` no muestra nada, revisa que copiaste las comillas simples y que estás en `reparto-api`.
 
 ### Tema 3: Bounded Context (contexto delimitado) · Fundamentos · 15 min
@@ -380,9 +374,6 @@ Si los dos estados vivieran en la misma clase, cada cambio de un área tocaría 
 #### Comprueba que funciona
 
 1. Guarda `Contextos.java` y ejecuta `java Contextos.java`. Debes ver: `Pedidos guarda:     Pedido[id=7, cliente=Ana Gómez, direccion=Calle 80 # 15-20, valor=18000, conductorId=1]`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Bounded Context (contexto delimitado)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sale `error: unnamed classes are a preview feature and are disabled by default.`, tu Java es el 21 o anterior: revisa `java -version` y usa el JDK 25. Si sale `file not found`, estás en otra carpeta: usa `ls` para ver dónde guardaste el archivo.
 
@@ -497,9 +488,6 @@ Gradle ve dos servicios. `notificaciones-service` y `gateway` se suman en los ca
 #### Comprueba que funciona
 
 1. En `reparto-api`, ejecuta el `grep` del ejemplo 1. Debes ver: `@RequestMapping("/conductores")` y `@RequestMapping("/pedidos")` en la lista.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Partir reparto-api: el mapa de servicios», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `grep` no encuentra nada, revisa que estás en `reparto-api` y no en `reparto-ms`. Si te faltan `facturas` y `outbox_eventos`, no estás usando el `reparto-api.zip` del punto de partida: descárgalo otra vez.
 
@@ -727,9 +715,6 @@ Cada pedido recibe su número y queda en estado `CREADO`. Si reinicias el servic
 #### Comprueba que funciona
 
 1. En otra terminal, ejecuta `curl -s localhost:8081/actuator/health`. Debes ver: `{"groups":["liveness","readiness"],"status":"UP"}`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El primer servicio: pedidos-service», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si dice `port 8080`, quedó el `application.properties` o el `application.yml` no se guardó en `src/main/resources`. Si el `POST` da 404, el controlador no está dentro de `co.reparto.pedidos` (Spring solo busca clases debajo del paquete de la clase principal).
 
@@ -1007,9 +992,6 @@ Cada servicio solo responde lo suyo: `pedidos-service` no sabe de `/conductores`
 #### Comprueba que funciona
 
 1. Arranca los dos servicios en dos terminales. Debes ver: `Tomcat started on port 8081` en una y `Tomcat started on port 8082` en la otra.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El segundo servicio: conductores-service y el proyecto multiproyecto», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si Gradle dice `project 'conductores-service' not found in root project 'reparto-ms'`, falta el servicio en el `include(...)` del `settings.gradle.kts` de la raíz. Si `./gradlew` no existe en la raíz, no moviste el wrapper: repite el `mv` del ejemplo 1.
 

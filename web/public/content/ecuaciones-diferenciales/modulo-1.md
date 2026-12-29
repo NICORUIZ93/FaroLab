@@ -40,13 +40,6 @@ paso: Resultado comprobado: 2x.
 
 Aplica **Para arrancar** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Para arrancar»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: La idea en pocas palabras · Fundamentos · 10 min
 
 #### Explicación
@@ -66,13 +59,6 @@ y' = f(x) \quad\Longrightarrow\quad y = \int f(x)\,dx + C
 #### Ejemplos
 
 Si al otro lado aparece \(y\) (como en \(y' = xy\)), **no** es integración directa: eso es el capítulo 2.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La idea en pocas palabras»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: La escalera resuelta · Fundamentos · 25 min
 
@@ -115,13 +101,6 @@ La gravedad da \(h'' = -9{,}8\). Integrando: \(h' = -9{,}8t + 20\) (porque \(h'(
 #### Ejemplos
 
 > **Error común:** olvidar la constante y luego no poder cumplir la condición inicial. Escribe \(+\,C\) **justo** al integrar, no al final.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La escalera resuelta»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Tu escalera · Fundamentos · 35 min
 
@@ -259,13 +238,6 @@ paso: \(-9{,}8t + 15 = 0\), así que \(t = 15/9{,}8 \approx 1{,}53\ \text{s}\). 
 paso: Resultado comprobado: 1.531.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Tu escalera»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 5: ¿Qué método es? Y una aplicación real · Aplicación · 15 min
 
 #### Explicación
@@ -317,13 +289,6 @@ solucion: \(q(4) = 0{,}25\cdot 16 = 4\ \text{C}\).
 paso: \(q(4) = 0{,}25\cdot 16 = 4\ \text{C}\).
 paso: Resultado comprobado: 4.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «¿Qué método es? Y una aplicación real»:** revisa signos, unidades y cada paso algebraico.
 
 ## Problemas de tu libro
 

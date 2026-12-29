@@ -48,19 +48,14 @@ La potencia trifásica total es 3 veces la de una fase (\(P_{3\phi} = 3 V_f I_f\
 \boxed{\,P_{3\phi} = \sqrt{3}\,V_L I_L\cos\theta, \qquad Q_{3\phi} = \sqrt{3}\,V_L I_L\operatorname{sen}\theta, \qquad S_{3\phi} = \sqrt{3}\,V_L I_L\,}
 \]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Conexión estrella (Y) y deducción de √3∠30°»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Resolver por fase y potencia trifásica · Integración · 30 min
 
 #### Explicación
 
 **Idea clave**
 Un sistema balanceado se resuelve con **una sola fase** y luego se escala. En Y: \(V_f=V_L/\sqrt3\) e \(I_L=I_f\). En \(\Delta\): \(V_f=V_L\) e \(I_L=\sqrt3\,I_f\). La potencia no depende de la conexión: \(P_{3\phi}=\sqrt3\,V_L I_L\cos\theta\) y \(S_{3\phi}=\sqrt3\,V_L I_L\).
+
+#### Ejemplos
 
 **Ejemplo resuelto — carga en Δ**
 Una carga balanceada en \(\Delta\) con \(Z_f=10\angle 30^\circ\,\Omega\) se alimenta con \(V_L=208\,\text{V}\). Halla \(I_f\), \(I_L\) y la potencia trifásica.
@@ -79,8 +74,6 @@ Una carga balanceada en \(\Delta\) con \(Z_f=10\angle 30^\circ\,\Omega\) se alim
 ![Equivalente monofásico para resolver por fase](/content/figures/circuitos/c17-trifasico-monofasico.svg)
 
 Resuelve y comprueba al instante:
-
-#### Ejemplos
 
 ```practica
 id: tri-iph-delta
@@ -117,13 +110,6 @@ solucion: \(P_{3\phi}=\sqrt3\cdot 208\cdot 10\cdot 0.8=2882\ \text{W}\).
 paso: \(P_{3\phi}=\sqrt3\cdot 208\cdot 10\cdot 0.8=2882\ \text{W}\).
 paso: Resultado comprobado: 2882.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Resolver por fase y potencia trifásica»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Cargas trifásicas desbalanceadas · Integración · 40 min
 
@@ -423,13 +409,6 @@ Falta \(\sqrt3\). Cada fase da \(V_fI_f\cos\theta\) y son tres. En estrella \(V_
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 

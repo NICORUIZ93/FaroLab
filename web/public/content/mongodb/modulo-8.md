@@ -177,9 +177,6 @@ pagado: pedido 2 de Luis
 1. Ejecuta el ejemplo: el cambio de `nota` no aparece.
 2. Cambia el filtro a `operationType: "insert"` e inserta un tercer pedido.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Filtrar y pedir el documento completo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** el campo del filtro va entre comillas porque tiene puntos.
 
 ### Tema 3: Reanudar sin perder eventos · Experto · 45 min

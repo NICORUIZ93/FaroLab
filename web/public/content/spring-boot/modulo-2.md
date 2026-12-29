@@ -64,9 +64,6 @@ Connection: close
 1. Arranca el proyecto del capítulo 1 con `./gradlew bootRun --args='--spring.profiles.active=dev'`. Debes ver: `The following 1 profile is active: "dev"` y `SMS desde 00000 para Ana Gómez: recibimos tu pedido 1`.
 2. En otra terminal, ejecuta `curl -s localhost:8080/pedidos`. Debes ver: dos pedidos de texto con la hora, como `["Pedido 1: Ana Gómez (22:59)","Pedido 2: Luis Peña (22:59)"]`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `curl` responde `[]` → arrancaste sin el perfil `dev`; usa el comando con `--args`. No aparece la línea de SMS → `PedidoService` aún tiene `@Qualifier("notificadorSms")` mal escrito o falta; revisa el capítulo 1, tema 6.
 
 ### Tema 2: @RestController y @RequestMapping · Fundamentos · 20 min
@@ -271,9 +268,6 @@ Date: Wed, 09 Dec 2026 04:08:33 GMT
 #### Comprueba que funciona
 
 1. Guarda `EstadoPedido`, `Pedido`, `CrearPedidoRequest`, el nuevo `PedidoService`, `PedidosDeEjemplo` y `PedidoController`, y arranca con el perfil `dev`. Ejecuta `curl -s localhost:8080/pedidos`. Debes ver: objetos JSON que empiezan con `{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO"`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@RestController y @RequestMapping», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue saliendo `"Pedido 1: Ana Gómez (…)"` como texto → no reiniciaste o el servicio todavía guarda `String`; reemplázalo completo. Responde `404` en `/pedidos` → el `@RequestMapping("/pedidos")` de la clase quedó con otra ruta, o el `@GetMapping` repite `/pedidos` y suma `/pedidos/pedidos`.
 
@@ -545,9 +539,6 @@ Connection: close
 
 1. Agrega `buscar` al servicio y al controlador, reinicia con `dev` y ejecuta `curl -s localhost:8080/pedidos/1`. Debes ver: `{"id":1,"cliente":"Ana Gómez",…}`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@PathVariable y @RequestParam», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** con `?estado=` la terminal se queda esperando o ignora el filtro → olvidaste las comillas simples alrededor de la URL. `?estado=ENTREGADO` devuelve los dos pedidos → el controlador no pasa `estado` al servicio; llama a `listarPorEstado`.
 
 ### Tema 4: @RequestBody con records · Fundamentos · 20 min
@@ -644,9 +635,6 @@ Se creó el pedido 4 sin cliente y gratis. Java solo revisa que los tipos coinci
 
 1. Agrega `crear` con `@PostMapping` al controlador, reinicia con `dev` y manda el `POST` de Marta Ruiz del Ejemplo 1. Debes ver: `HTTP/1.1 200` y `{"id":3,"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000,"estado":"CREADO"`.
 2. Manda el pedido con `"cliente":""` y `"valor":0` del Ejemplo 2. Debes ver: que también se crea, `{"id":4,"cliente":"","direccion":"Calle 13 # 7-40","valor":0,…}`. Eso confirma que todavía no hay validación.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@RequestBody con records», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** responde `415` → olvidaste `-H 'Content-Type: application/json'`. Responde `405` con `Allow: GET` → no reiniciaste después de agregar `@PostMapping`. Los campos llegan en `null` o `0` → los nombres del JSON no coinciden con los del record (`cliente`, `direccion`, `valor`).
 
@@ -838,9 +826,6 @@ El pedido 9 ya no es un `500`: es un `404` sin cuerpo (`Content-Length: 0`). El 
 #### Comprueba que funciona
 
 1. Cambia `crear` para que devuelva `ResponseEntity.created(...)`, reinicia con `dev` y manda el `POST` de Marta Ruiz. Debes ver: `HTTP/1.1 201` y `Location: /pedidos/3`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ResponseEntity y códigos de estado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue saliendo `200` en el `POST` → el método aún devuelve `Pedido`; cambia el tipo a `ResponseEntity<Pedido>`. `/pedidos/3` responde `404` → reiniciaste entre el `POST` y el `GET`: los pedidos viven en memoria y se pierden al reiniciar; crea el pedido otra vez.
 
@@ -1371,9 +1356,6 @@ El cliente ya sabe qué corregir: `cliente` y `valor`, con los mensajes en espa�
 
 1. Agrega `spring.mvc.problemdetails.enabled: true` a `application.yml`, reinicia y manda el pedido inválido. Debes ver: `Content-Type: application/problem+json` y `{"detail":"Invalid request content.","status":400,"title":"Bad Request"}`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@RestControllerAdvice y ProblemDetail (RFC 9457)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `/pedidos/9` sigue respondiendo `404` sin cuerpo → `ManejadorDeErrores` no tiene `@RestControllerAdvice` o quedó fuera de `co.reparto.api`. La respuesta no trae `errores` → el método reemplazado no tiene `@Override` con la firma exacta del ejemplo; cópialo completo.
 
 ### Tema 8: El error más común: 400 por JSON mal formado · Aplicación · 15 min
@@ -1451,9 +1433,6 @@ BUILD SUCCESSFUL in 11s
 #### Comprueba que funciona
 
 1. Manda el `POST` con la coma de más (`32000,}`). Debes ver: `HTTP/1.1 400` y `{"detail":"Failed to read request","status":400,"title":"Bad Request"}`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: 400 por JSON mal formado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en Windows (PowerShell) el JSON llega roto → usa Git Bash, o `curl.exe` con el JSON en un archivo (`-d '@pedido.json'`), como dice el «Para practicar» del capítulo. Sale `Location: /pedidos/4` u otro número → ya habías creado pedidos; reinicia con `dev` para empezar desde el 3.
 

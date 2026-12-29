@@ -53,13 +53,6 @@ Un sistema es **BIBO estable** si toda entrada acotada produce una salida acotad
 
 **Coeficientes positivos no bastan.** \(s^3+s^2+s+6\) tiene todos los coeficientes positivos y es inestable: se factoriza \((s+2)(s^2-s+3)\) y las dos raíces de \(s^2-s+3\) tienen parte real \(+0.5\). Hay que examinar las raíces o usar Routh.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Estabilidad BIBO y polos»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: El arreglo de Routh
 
 #### Explicación
@@ -132,13 +125,6 @@ Sin cambios de signo: estable.
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El arreglo de Routh»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Casos especiales
 
 #### Explicación
@@ -185,13 +171,6 @@ No hay cambios de signo, pero la fila de ceros delata raíces en \(\pm j\sqrt2\)
 - **Comprobación:** En el ejemplo \(s^4+2s^3+3s^2+4s+2\), el polinomio auxiliar \(s^2+2=0\) dio directamente las raíces imaginarias \(s=\pm j\sqrt{2}\). \(\checkmark\)
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Casos especiales»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Rango de K para estabilidad
 
@@ -306,13 +285,6 @@ La primera columna cambia de signo dos veces (\(1,2,1,-6,5\)): dos raíces en el
 #### Ejemplos
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 6.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Rango de K para estabilidad»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 11: Hasta dónde puedes girar la perilla
 

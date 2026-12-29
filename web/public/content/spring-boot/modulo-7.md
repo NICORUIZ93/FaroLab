@@ -82,9 +82,6 @@ HTTP/1.1 404
 
 1. Con Docker abierto, arranca el proyecto del capítulo 6 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y manda el `POST /pedidos` de Ana Gómez del Ejemplo 1. Debes ver: un JSON con `"cliente":"Ana Gómez"` que termina en `"estado":"CREADO","creadoEn":"…","conductor":null}` (tu `id` y tu hora serán otros).
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** la aplicación no arranca y habla de PostgreSQL o de Docker → Docker está cerrado; ábrelo y vuelve a arrancar. El `POST` responde `401` → la clave quedó mal escrita; es `-u operador:operador123`, el usuario del capítulo 6.
 
 ### Tema 2: @ConfigurationProperties con records · Fundamentos · 15 min
@@ -311,9 +308,6 @@ Ahora el tiempo máximo es 60 minutos. No compilaste nada distinto: cambió la c
 1. Guarda `RepartoProperties.java`, `RepartoApiApplication.java`, `TarifaController.java` y el `application.yml` del Ejemplo 1, reinicia y ejecuta `curl -s -u operador:operador123 "localhost:8080/tarifas?km=5"`. Debes ver: `{"km":5,"valor":9000}`.
 2. Agrega el campo `tiempoMaximo` con `@DefaultValue("45m")` (Ejemplo 2), reinicia y repite el `curl`. Debes ver: `{"km":5,"valor":9000,"minutosMaximos":45}`.
 3. Escribe `tiempo-maximo: 1h` dentro de `reparto` en `application.yml`, reinicia y repite. Debes ver: `{"km":5,"valor":9000,"minutosMaximos":60}`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@ConfigurationProperties con records», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la aplicación no arranca porque no encuentra un bean `RepartoProperties` → falta `@ConfigurationPropertiesScan` en la clase principal. Sigue saliendo `45` → no reiniciaste (el YAML se lee al arrancar) o `tiempo-maximo` quedó fuera de `reparto:` por la sangría; debe ir dos espacios a la derecha, como `tarifa-base`.
 
@@ -910,9 +904,6 @@ $ curl -s localhost:8080/actuator/info
 
 2. Con el `info` expuesto y `springBoot { buildInfo() }`, reinicia y ejecuta `curl -s localhost:8080/actuator/info`. Debes ver: `{"app":{"nombre":"Reparto API","descripcion":"Pedidos de la empresa de domicilios"},"build":{"artifact":"reparto-api"` (la hora del build será otra).
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Spring Boot Actuator: /actuator/health e /actuator/info», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `/actuator/health` sigue en `401` → no reiniciaste, o la ruta en `requestMatchers` quedó mal escrita. `/actuator/info` responde `404` → falta `info` en `management.endpoints.web.exposure.include`. El `status` sale `DOWN` → PostgreSQL está apagado; abre Docker y reinicia.
 
 ### Tema 5: Métricas con Micrometer · Aplicación · 15 min
@@ -1122,9 +1113,6 @@ Dos pedidos, `COUNT` 2.0. El contador vive en memoria: al reiniciar la aplicaci�
 #### Comprueba que funciona
 
 1. Agrega `metrics` a `include`, reinicia, crea un pedido y ejecuta `curl -s -u operador:operador123 "localhost:8080/actuator/metrics/http.server.requests?tag=uri:/pedidos&tag=method:POST"`. Debes ver: `{"tag":"status","values":["201"]}` y `{"statistic":"COUNT","value":1.0}`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Métricas con Micrometer», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `/actuator/metrics` responde `404` → falta `metrics` en la lista `include`, o no reiniciaste. El `COUNT` es mayor → ya habías creado pedidos desde el último arranque; el contador vive en memoria, así que reinicia y repite solo los dos `POST`.
 
@@ -1534,9 +1522,6 @@ Sin la variable, el log es texto y dice solo `Pedido creado`: los campos de `add
 
 2. Quita el bloque `logging`, arranca con `LOGGING_STRUCTURED_FORMAT_CONSOLE=ecs ./gradlew bootRun --args='--spring.profiles.active=dev'` y crea un pedido. Debes ver: el JSON con `"pedidoId"`; sin la variable, solo el texto `: Pedido creado`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Logs estructurados (logging.structured.format.console)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** sigue saliendo texto en el paso 1 → no reiniciaste, o `structured` quedó mal sangrado debajo de `logging:`. En el paso 2 sale JSON aun sin la variable → la dejaste con `export` en esa terminal; abre una nueva.
 
 ### Tema 7: El error más común: el endpoint de Actuator no está expuesto · Aplicación · 10 min
@@ -1654,9 +1639,6 @@ Ahora responde. El primer `curl` dice que el nivel efectivo es `INFO`; el `POST`
 
 1. Con el código del tema 6, ejecuta `curl -si -u operador:operador123 localhost:8080/actuator/loggers/co.reparto.api`. Debes ver: `HTTP/1.1 404` y `"detail":"No static resource actuator/loggers/co.reparto.api."`.
 2. Agrega `loggers` a `include`, reinicia y repite sin `-i`. Debes ver: `{"effectiveLevel":"INFO"}`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: el endpoint de Actuator no está expuesto», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue el `404` → escribiste `logger` en vez de `loggers`, o lo pusiste fuera de `management.endpoints.web.exposure.include`. Responde `401` → olvidaste `-u operador:operador123`: `loggers` no es público en `SeguridadConfig`.
 

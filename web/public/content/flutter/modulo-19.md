@@ -334,8 +334,6 @@ No issues found! (ran in 1.7s)
 
 1. **Prueba en caliente · 2 min:** arranca `flutter run -d chrome` y documenta en el README del equipo qué pantallas usan `ProviderScope` (catálogo) y cuáles adoptan `BlocBuilder` (checkout), evitando duplicar la misma fuente de verdad.
 
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Criterio arquitectónico: cuándo elegir Riverpod 3 vs BLoC en equipos grandes», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 ## Autoevaluación del capítulo
 
 ```practica

@@ -51,9 +51,6 @@ $ curl -s localhost:8081/pedidos
 
 1. Arranca los dos servicios y ejecuta `curl -s localhost:8081/pedidos`. Debes ver: la lista de pedidos, sin que te hayan pedido nada.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si responde `Connection refused`, el servicio todavía no terminó de arrancar; espera la línea `Started`. Si falla al arrancar por la base de datos, ejecuta `docker compose up -d`.
 
 ### Tema 2: OAuth2 Resource Server y JWKS en pedidos-service · Aplicación · 35 min
@@ -239,9 +236,6 @@ WWW-Authenticate: Bearer error="insufficient_scope", error_description="The requ
 
 1. Sin cabecera, `curl -s -i localhost:8081/pedidos`. Debes ver: `HTTP/1.1 401`.
 2. Con `$CONSULTA`, intenta crear un pedido. Debes ver: `HTTP/1.1 403` y `insufficient_scope`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «OAuth2 Resource Server y JWKS en pedidos-service», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si con `$ANA` sale 401, el token venció o `auth-service` se reinició (cambia sus llaves): pide otro. Si `echo $ANA` está vacío, `auth-service` no está arrancado.
 
@@ -483,9 +477,6 @@ $ curl -s -X PUT localhost:8081/pedidos/2/entrega -H "Authorization: Bearer $LUI
 
 1. Con `$LUIS`, pide el pedido que creó `ana`. Debes ver: `"status":404` y `No existe el pedido`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Control de propiedad BOLA con jwt.getSubject()», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `luis` lo ve, algún método sigue usando `findById`: todos deben pasar por `findByIdAndDuenio`. Si el arranque dice `Schema validation: missing column`, falta el archivo `V3__duenio.sql`.
 
 ### Tema 4: Token Relay en RestClient hacia conductores-service · Aplicación · 35 min
@@ -634,9 +625,6 @@ $ curl -s localhost:8081/pedidos/2 -H "Authorization: Bearer $ANA"
 
 1. Con `$ANA`, asigna un conductor a tu pedido y consúltalo. Debes ver: `"conductor":"Carlos Ruiz"`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Token Relay en RestClient hacia conductores-service», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si la asignación da 503, el log dirá `401 Unauthorized`: revisa que el grupo del interceptor se llame `conductores`. Si asigna pero el nombre sale `(no disponible)`, falta el `DelegatingSecurityContextExecutor`.
 
 ### Tema 5: mTLS entre servicios con SslBundles y reload-on-update · Integración · 35 min
@@ -772,9 +760,6 @@ El proceso no se reinició y ya entrega el certificado nuevo.
 
 1. Llama a `https://localhost:8082/actuator/health` sin `--cert`. Debes ver: `certificate required`.
 2. Repite con `--cert` y `--key`. Debes ver: `"status":"UP"`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «mTLS entre servicios con SslBundles y reload-on-update», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el arranque no encuentra los archivos, `certs` debe estar en la raíz de `reparto-ms` (la ruta `../certs` sale desde la carpeta del servicio). Si el número de serie no cambia, espera unos segundos más.
 

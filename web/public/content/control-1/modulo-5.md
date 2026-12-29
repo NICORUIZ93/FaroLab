@@ -88,13 +88,6 @@ Para \(m=2\,\text{kg}\), \(b=4\,\text{N·s/m}\), \(k=20\,\text{N/m}\), halla \(\
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Mecánico de traslación»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Mecánico de rotación
 
 #### Explicación
@@ -111,13 +104,6 @@ J\ddot\theta+b\dot\theta+k\theta &= \tau(t) \\
 #### Ejemplos
 
 La estructura es idéntica a la traslación: cambian los nombres, no la matemática.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Mecánico de rotación»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Motor DC
 
@@ -212,13 +198,6 @@ Sin fricción, la única limitación es la contraelectromotriz; la velocidad de 
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Motor DC»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 4: Sistemas térmicos e hidráulicos
 
 #### Explicación
@@ -277,13 +256,6 @@ Tarda unos \(300\,\text{s}\) (\(3\tau\)) en llegar al 95% del aumento de \(20\,\
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Sistemas térmicos e hidráulicos»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 5: Analogías entre dominios
 
 #### Explicación
@@ -320,13 +292,6 @@ G(0) &= \frac{12.5}{7.25} = 1.724\,\text{rad/s por V}
 #### Ejemplos
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 2.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Analogías entre dominios»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 5: ¿Se puede ignorar la bobina del motor?
 

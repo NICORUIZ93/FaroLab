@@ -34,13 +34,6 @@ Todas las leyes de Kirchhoff y teoremas de red que aprendiste en DC (nodos, mall
 
 ![Circuito AC para análisis nodal y de mallas](/content/figures/circuitos/c14-fasor-rlc.svg)
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Nodos, mallas y Thévenin con fasores»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Impedancia equivalente y divisores con fasores · Integración · 30 min
 
 #### Explicación
@@ -92,13 +85,6 @@ solucion: \(Z_{eq}=5-j5\ \Omega\Rightarrow|Z_{eq}|=\sqrt{50}=7.07\ \Omega\).
 paso: \(Z_{eq}=5-j5\ \Omega\Rightarrow|Z_{eq}|=\sqrt{50}=7.07\ \Omega\).
 paso: Resultado comprobado: 7.071.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Impedancia equivalente y divisores con fasores»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 2: Un circuito de dos nodos, con comprobación
 
@@ -318,13 +304,6 @@ Falta invertir también la \(j\). \(\frac{1}{-j20} = \frac{j}{20} = +j0.05\) S, 
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 En régimen senoidal permanente a una sola frecuencia \(\omega\), toda ecuación DC se mantiene reemplazando \(R \to Z(j\omega)\).

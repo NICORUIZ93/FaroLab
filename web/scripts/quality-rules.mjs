@@ -216,7 +216,9 @@ function revisarTemas(md, { disciplina }) {
   if (!lista.length) problemas.push('no tiene temas');
   lista.forEach(({ nombre, cuerpo }) => {
     const partes = [...cuerpo.matchAll(/^#### (.+?)\s*$/gm)].map(m => m[1]);
-    if (partes.join('|') !== PARTES_TEMA.join('|')) {
+    // En matemáticas y electrónica el cierre es opcional: mejor ninguno que uno genérico.
+    const sinCierre = esMatematicas && partes.join('|') === PARTES_TEMA.slice(0, 2).join('|');
+    if (!sinCierre && partes.join('|') !== PARTES_TEMA.join('|')) {
       problemas.push(`el tema «${nombre}» debe tener, en orden: ${PARTES_TEMA.join(', ')} (tiene: ${partes.join(', ') || 'ninguna'})`);
       return;
     }
@@ -240,6 +242,9 @@ function revisarTemas(md, { disciplina }) {
   });
   // Todo debe estar en la página (funciona sin conexión): enlaces externos solo para ir más allá.
   // Dentro de un bloque de código un enlace es texto de ejemplo, no un enlace de la página.
+  if (/modifica o quita temporalmente la pieza central|invierte un signo o cambia el orden de un factor/.test(md)) {
+    problemas.push('tiene ejercicios de plantilla: escribe qué cambiar y qué se debe observar');
+  }
   md.replace(/^```[\s\S]*?^```/gm, '\n').split('\n').forEach(linea => {
     if (/\]\(https?:\/\//.test(linea) && !/^\*\*Para ir más allá:\*\*/.test(linea.trim())) {
       problemas.push(`enlace externo fuera de «Para ir más allá»: «${linea.trim().slice(0, 70)}»`);

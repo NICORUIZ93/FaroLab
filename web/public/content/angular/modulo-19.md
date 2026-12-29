@@ -143,9 +143,6 @@ Funciona igual: si el archivo tiene un `export default`, Angular lo toma solo.
 
 2. Vuelve a Inicio y otra vez a Productos. Debes ver: ninguna descarga nueva en Network.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «loadComponent», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** Network no muestra el chunk nuevo → estaba abierta después de cargar: abre F12 primero, recarga en `/` y luego toca Productos. Si `app.routes.ts` todavía tiene `import { Productos }` arriba, el chunk no se separa: es el error del tema 9.
 
 ### Tema 2: loadChildren con un archivo de rutas · Aplicación · 20 min
@@ -254,9 +251,6 @@ Así se ve en `localhost:4200/cuenta/datos`; en `/cuenta` dice «Tienes 2 pedido
 
 1. Crea `pedidos`, `datos` y `cuenta/cuenta.routes.ts`, y cambia `app.routes.ts` y `app.html` como en el ejemplo. Toca «Mi cuenta». Debes ver: «Tienes 2 pedidos».
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «loadChildren con un archivo de rutas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** la terminal dice que no encuentra `../pedidos/pedidos` → `cuenta.routes.ts` no quedó dentro de la carpeta `src/app/cuenta`. La página queda en blanco al entrar a `/cuenta` → el nombre en `.then(m => m.CUENTA_ROUTES)` no es igual al que exporta `cuenta.routes.ts`.
 
 ### Tema 3: Los Lazy chunks en ng build · Aplicación · 10 min
@@ -323,9 +317,6 @@ Aparece Lazy chunk files, con una fila por cada grupo perezoso. El chunk sin nom
 
 1. Pon el `app.routes.ts` del ejemplo 1 (todo con `component`) y ejecuta `ng build`. Debes ver: solo la tabla `Initial chunk files`, sin `Lazy chunk files`.
 2. Vuelve a los archivos del tema 2 y ejecuta `ng build` otra vez. Debes ver: una tabla `Lazy chunk files` con las filas `cuenta-routes` y `productos`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Los Lazy chunks en ng build», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `ng build` dice que no encuentra el proyecto → ejecútalo en la carpeta que tiene `angular.json`. Falta la fila `productos` en el paso 1 → `app.routes.ts` todavía tiene `import { Productos }` arriba. Los nombres de archivo (`chunk-….js`) y los tamaños no serán idénticos a los del ejemplo: lo que importa son las filas.
 
@@ -446,9 +437,6 @@ Después de tocar «Mi cuenta» sin haber entrado:
 
 1. Crea `sesion.ts`, `sesion-guard.ts` y `entrar`, y cambia `app.routes.ts` (ejemplo 1). Recarga y toca «Mi cuenta». Debes ver: la dirección `/entrar`, el título «Entrar» y el botón «Entrar».
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Guards funcionales: CanActivateFn», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** entras a la cuenta sin sesión → el guard no está en la ruta: revisa `canActivate: [sesionGuard]` en la ruta `cuenta`. El botón «Entrar» no te lleva a `/cuenta` → `entrar.ts` debe activar la sesión antes de `navigateByUrl('/cuenta')`.
 
 ### Tema 5: CanDeactivateFn · Aplicación · 15 min
@@ -538,9 +526,6 @@ Al tocar Inicio el navegador pregunta «Tienes cambios sin guardar. ¿Salir de t
 #### Comprueba que funciona
 
 1. Toca «Guardar» y luego «Inicio». Debes ver: vas a «Bienvenido a La Espiga» sin ninguna pregunta.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CanDeactivateFn», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sales sin pregunta aunque escribiste → falta `canDeactivate: [cambiosGuard]` en la ruta `pedido`, o el `<input>` no tiene `(input)="sinGuardar.set(true)"`. La terminal marca que `sinGuardar` no existe → el guard debe ser `CanDeactivateFn<Pedido>`, con el componente entre `< >`.
 
@@ -951,9 +936,6 @@ El tipo viene como `ResolveFn<boolean>`: cámbialo por lo que traiga, como `Reso
 
 1. Ejecuta `ng g guard admin --implements CanMatch`. Debes ver: `CREATE src/app/admin-guard.spec.ts` y `CREATE src/app/admin-guard.ts`, y en el archivo `export const adminGuard: CanMatchFn = (route, segments) => {`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ng g guard y ng g resolver», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** el comando responde que el archivo ya existe → lo creaste en los temas 6 o 7: bórralo o usa otro nombre, por ejemplo `ng g guard admin2 --implements CanMatch`. Si `ng g guard` se queda esperando una respuesta, olvidaste `--implements`: elige el tipo con las flechas y Enter.
 
 ### Tema 9: El error más común: importar arriba la página perezosa · Aplicación · 10 min
@@ -1073,9 +1055,6 @@ El nombre dentro de `.then(m => m.…)` debe ser igual al de la clase exportada.
 #### Comprueba que funciona
 
 1. Escribe `m.Producto` (sin la s) dentro del `.then` y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2551: Property 'Producto' does not exist on type…` con `Did you mean 'Productos'?`. Vuelve a poner la s.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: importar arriba la página perezosa», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** los tamaños de tu tabla no son 65 y 303 → tu `productos.ts` no es exactamente el del tema 1; lo que importa es que en el ejemplo 1 la fila quede casi vacía y en el ejemplo 2 vuelva a crecer. Sin `ng build`, `npm start` no muestra esta tabla: hay que ejecutar `ng build`.
 

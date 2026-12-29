@@ -43,13 +43,6 @@ Derivando ambos lados respecto al tiempo \(t\) (como \(C\) es constante y \(i = 
 
 ![Circuito RC en corriente continua](/content/figures/circuitos/c10-capacitor.svg)
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «De dónde sale C = εA/d e i = C dv/dt»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Energía w = ½Cv² deducida y continuidad de v_C · Aplicación · 30 min
 
 #### Explicación
@@ -69,13 +62,6 @@ w_C(t) &= \int_{-\infty}^t v(\tau)\,C\frac{dv(\tau)}{d\tau}\,d\tau = C \int_0^{v
 1. **En DC estable:** si \(v_C\) es constante, \(dv_C/dt = 0 \implies i_C = 0\): el capacitor se comporta como un **circuito abierto**.
 2. **Continuidad del voltaje:** si \(v_C\) diera un salto instantáneo, \(dv_C/dt\) sería infinito y exigiría una corriente infinita (imposible en circuitos reales); por tanto \(\boxed{\,v_C(0^+) = v_C(0^-)\,}\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Energía w = ½Cv² deducida y continuidad de v_C»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Capacitores en serie y en paralelo · Aplicación · 20 min
 
 #### Explicación
@@ -86,13 +72,6 @@ w_C(t) &= \int_{-\infty}^t v(\tau)\,C\frac{dv(\tau)}{d\tau}\,d\tau = C \int_0^{v
 #### Ejemplos
 
 Aplica **Capacitores en serie y en paralelo** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Capacitores en serie y en paralelo»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 2: Que no se reinicie cuando parpadea la luz
 
@@ -299,13 +278,6 @@ Los capacitores van al revés que las resistencias: en serie se usa \(\frac{3\cd
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 

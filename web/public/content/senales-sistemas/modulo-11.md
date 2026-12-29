@@ -46,13 +46,6 @@ Como \(z = e^{(\sigma + j\omega)T} = e^{\sigma T} e^{j\omega T}\), el semiplano 
 - Con \(s=-2\) y \(T_s=0{,}1\): \(z=e^{-0{,}2}\approx 0{,}8187\) (dentro del círculo → estable).
 - El semiplano izquierdo estable del plano \(s\) se mapea al interior del círculo unitario del plano \(z\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Nyquist-Shannon, Transformada Z y plano s → plano z»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Ecuaciones en diferencias · Integración · 40 min
 
 #### Explicación
@@ -336,13 +329,6 @@ Hace falta **más del doble**: más de 12 kHz. A 8 kHz las muestras son idéntic
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(f_s > 2f_{\max}\); \(z = e^{sT}\); estabilidad discreta \(\iff \lvert z_k\rvert < 1\).

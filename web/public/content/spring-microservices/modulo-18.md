@@ -195,9 +195,6 @@ La pasarela cobró 18.000 y tu base no tiene nada.
 
 `503`, cero filas en tu base y un cargo en la pasarela.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: el silencio no es un «no»», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si responde `200`, el modo no quedó puesto: repite la línea `m` y comprueba que devuelve `"demora": 6`.
 
 ---
@@ -442,9 +439,6 @@ BUILD SUCCESSFUL in 12s
 #### Comprueba que funciona
 
 Dos pruebas en `PASSED`: ocho peticiones a la vez dejan una fila, y un cobro sin respuesta queda `PENDIENTE` hasta que se aprueba.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Guardar el intento antes de cobrar», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** comprueba que Docker esté encendido: las pruebas levantan su propio PostgreSQL.
 
@@ -708,9 +702,6 @@ El cliente vio un `503`, pero el aviso ya había aprobado el pago. Al reintentar
 
 El pedido 2 queda `APROBADO` aunque la primera llamada fallara.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El aviso firmado de la pasarela», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** mira `docker compose logs pasarela`: `aviso ... fallido` indica que no llegó a `pagos-service`; revisa `AVISOS_URL`.
 
 ---
@@ -821,9 +812,6 @@ BUILD SUCCESSFUL in 12s
 #### Comprueba que funciona
 
 Tres `401`, un `200` y seis pruebas en `PASSED`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Rechazar avisos falsos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el aviso auténtico da `401`, el secreto de `avisar.sh` no es el de `application.yml`.
 

@@ -115,9 +115,6 @@ Como `pan-de-bono.jpg` no existe, el navegador muestra el `alt` en su lugar. Toc
 2. Guarda el `app.html` del ejemplo 2, recarga y presiona Tab una vez y luego Enter y Espacio. Debes ver: el borde de foco en «Agregar» y «Unidades: 2».
 3. Guarda el `app.html` del ejemplo 3 y haz clic en el texto «Correo para avisarte». Debes ver: el texto «Pan de bono recién horneado» donde iría la foto, y el cursor dentro del campo de correo.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «HTML semántico: button, label y alt», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** en el paso 1 Tab sí llega a «Agregar» → guardaste el `<button>` del ejemplo 2 desde el principio; vuelve al `<div>`. En el paso 3 el clic no pone el cursor en el campo → el `<input>` quedó fuera del `<label>`; debe ir dentro de la misma etiqueta.
 
 ### Tema 2: Gestión del foco al cambiar de ruta · Aplicación · 20 min
@@ -262,9 +259,6 @@ Se ve igual, pero ahora, al tocar «Productos», el foco quedó en `<h1 tabindex
 
 1. Guarda los cinco archivos del ejemplo 1, abre la página, llega con Tab al enlace «Productos» y presiona Enter. Debes ver: el título «Productos» y el botón «Agregar pan de bono», pero el borde de foco sigue en el enlace del menú.
 2. Guarda el `app.ts` del ejemplo 2 y repite. Debes ver: la misma página, y en la consola `document.activeElement.outerHTML` da `<h1 tabindex="-1">Productos</h1>`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Gestión del foco al cambiar de ruta», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el foco no se mueve con el ejemplo 2 → al `<h1>` le falta `tabindex="-1"`, o el `<router-outlet />` no está dentro de `<main>` y `main h1` no encuentra nada. El build dice que `filter` no existe → falta `import { filter } from 'rxjs';`.
 
@@ -463,9 +457,6 @@ Lo anunciado no se ve. En F12 (Elementos), al final del `<body>` apareció `<div
 
 1. Guarda el `app.ts` del ejemplo 2, recarga y toca el botón una vez. Debes ver: «Carrito: 1 productos» y, al final del `<body>` en Elementos, un `<div class="cdk-live-announcer-element cdk-visually-hidden" …>` con el texto «Pan de bono agregado al carrito».
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «aria-live y LiveAnnouncer», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** no encuentras el texto del anuncio → no tocaste el botón después de recargar; el texto entra con cada `announce`, y no se ve en la página porque `cdk-visually-hidden` lo esconde. El build dice que no encuentra `@angular/cdk/a11y` → instala el CDK con `npm install @angular/cdk`.
 
 ### Tema 5: Angular Aria · Integración · 20 min
@@ -540,9 +531,6 @@ Tab llegó a la pestaña elegida y la flecha derecha pasó a «Almojábana», qu
 #### Comprueba que funciona
 
 1. Presiona Tab y luego la flecha derecha. Debes ver: «Cuajada y harina de maíz.» Otra flecha derecha vuelve a «Queso costeño y almidón de yuca.»
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Angular Aria», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** no se ve ningún texto de panel → falta `selectedTab="bono"` en el `ngTabList`, o el `value` de la pestaña no coincide con el del panel. Las flechas no cambian de pestaña → falta alguna directiva en el `imports` (`Tabs, TabList, Tab, TabPanel, TabContent`).
 
@@ -680,9 +668,6 @@ El `alt` describe la imagen y `aria-label` le da nombre al botón: axe ya no enc
 1. Instala con `npm install -D @axe-core/playwright`, deja `ng serve` encendido, guarda los archivos del ejemplo 1 y ejecuta `npx playwright test e2e/a11y.spec.ts`. Debes ver: `1 failed` y, en la lista recibida, `"button-name"` e `"image-alt"`.
 2. Guarda el `app.html` del ejemplo 2 y repite el comando. Debes ver: `✓  1 e2e/a11y.spec.ts:4:5 › la página no tiene problemas de accesibilidad` y `1 passed`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Pruebas con axe-core», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** la prueba falla con un error de conexión → `ng serve` no está encendido en `http://localhost:4200`. Sale una regla de más (por ejemplo, de contraste) → tienes estilos o contenido distinto al del ejemplo; quita lo que no está en el `app.html` del tema.
 
 ### Tema 7: Navegación solo con teclado · Integración · 15 min
@@ -756,9 +741,6 @@ Al llegar con Tab, el botón «Agregar» mostró un borde café de 3 px, separad
 #### Comprueba que funciona
 
 1. Guarda los archivos del ejemplo 1, haz clic en la barra de direcciones y presiona Tab varias veces. Debes ver: el foco pasa por «Inicio», «Pedido», «Agregar» y el campo Cantidad, y se salta el título y «Agregar (span)».
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Navegación solo con teclado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el borde no cambia → pusiste la regla en `app.css`, que solo aplica a ese componente; va en `src/styles.css`. En Safari, Tab salta los enlaces → es una opción del navegador (Opción+Tab los incluye).
 
@@ -889,9 +871,6 @@ $ ng test --watch=false
 1. Guarda `boton.ts` y `boton.spec.ts` del ejemplo 1 y ejecuta `ng test --watch=false`. Debes ver: `TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Agregar pan de bono"` y, debajo, `Name "+":`.
 2. Guarda el `boton.ts` del ejemplo 2 (con `aria-label`) y repite. Debes ver: `Tests  1 passed (1)`; la página sigue mostrando «+».
 3. Guarda los dos archivos del ejemplo 3 y repite. Debes ver: `Tests  1 passed (1)`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el build dice que no encuentra `@testing-library/angular` → instálalo con `npm install -D @testing-library/angular`. Corren más pruebas de las esperadas → hay otros `.spec.ts` en el proyecto; fíjate solo en la línea de `boton.spec.ts`.
 

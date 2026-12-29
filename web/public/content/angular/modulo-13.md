@@ -222,9 +222,6 @@ Escribirlo o no da lo mismo en Angular 22.
 2. Toca «Sumar». Debes ver: «Pedido: Listo» y «Clics: 1» al mismo tiempo: el clic hizo revisar el componente.
 3. Cambia al ejemplo 2 (con `ChangeDetectionStrategy.OnPush` escrito), guarda y repite. Debes ver: exactamente lo mismo, «Cargando…» hasta el clic y luego «Pedido: Listo».
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ChangeDetectionStrategy.OnPush», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** aparece «Listo» solo, sin tocar nada → tu proyecto viene de una versión vieja: usa zone.js (`provideZoneChangeDetection()` en `app.config.ts`) y el componente tiene `ChangeDetectionStrategy.Eager`. Crea el proyecto con `ng new` de Angular 22 (revisa la versión con `ng version`). Tocaste antes del segundo → recarga con F5 y espera los 2 segundos completos antes del clic.
 
 ### Tema 3: ChangeDetectionStrategy.Eager · Aplicación · 15 min
@@ -501,9 +498,6 @@ Sin zone.js, Angular sabe qué revisar por los eventos de la plantilla, los sign
 #### Comprueba que funciona
 
 1. Pon `provideZoneChangeDetection()` en `app.config.ts` (ejemplo 1), guarda y abre la página con la consola (F12). Debes ver: la página en blanco y en la consola `RuntimeError: NG0908: In this configuration Angular requires Zone.js`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Por qué zone.js ya no hace falta», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la página no sale en blanco en el paso 1 → tu proyecto sí tiene zone.js (viene de una versión vieja): busca `zone.js` en `package.json`. Sigue en blanco en el ejemplo 2 → quedó la línea en `providers`; también hay que quitarla de ahí, no solo del `import`.
 

@@ -180,9 +180,6 @@ sqlite3 -box aurora.db < grupos.sql
 1. Ejecuta el ejemplo.
 2. Agrupa los pedidos por `estado`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Agrupar con GROUP BY», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** una categoría sin productos no aparece: no hay filas que agrupar.
 
 ### Tema 3: WHERE frente a HAVING · Aplicación · 40 min
@@ -233,9 +230,6 @@ Parse error near line 7: misuse of aggregate: SUM()
 
 1. Ejecuta el ejemplo: el error del final es intencionado.
 2. Lista las categorías con más de un producto.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «WHERE frente a HAVING», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el orden es `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`.
 

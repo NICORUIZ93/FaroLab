@@ -62,13 +62,6 @@ El **error de estimación** \(\mathbf{e} = \mathbf{x} - \hat{\mathbf{x}}\) evolu
 
 así que si los autovalores de \((A-LC)\) tienen parte real negativa, el error tiende a cero: el estimado alcanza al real.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El observador de Luenberger»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Diseñar L · Integración · 45 min
 
 #### Explicación
@@ -94,13 +87,6 @@ paso: **Polinomio deseado.** \((s+10)(s+12) = s^{2} + 22s + 120\).
 paso: **Igualar.** \(l_1 + 2 = 22 \Rightarrow l_1 = 20\); \(2(20) + l_2 = 120 \Rightarrow l_2 = 80\).
 paso: **Resultado.** \(L = \begin{pmatrix}20\\ 80\end{pmatrix}\). ✓
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Diseñar L»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: El principio de separación · Integración · 30 min
 
@@ -128,13 +114,6 @@ Esto es el **principio de separación**: se diseñan \(K\) y \(L\) **por separad
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El principio de separación»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 7: Adivinar la velocidad con un sensor de posición
 

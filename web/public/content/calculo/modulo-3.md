@@ -37,13 +37,6 @@ Una función \(F(x)\) es una **antiderivada** de \(f(x)\) si \(F'(x) = f(x)\). C
 \boxed{\,\int f(x)\,dx = F(x) + C \iff F'(x) = f(x)\,}
 \]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Antiderivada como operación inversa de la derivada»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Tabla de integrales básicas deducida de la tabla de derivadas · Fundamentos · 35 min
 
 #### Explicación
@@ -59,6 +52,8 @@ Cada regla se justifica derivando el lado derecho:
 | \(\int e^{kx}\,dx\) | \(\dfrac{1}{k}e^{kx} + C\) | \(\frac{d}{dx}(\frac{1}{k}e^{kx}) = e^{kx}\) |
 | \(\int \operatorname{sen}(kx)\,dx\) | \(-\dfrac{1}{k}\cos(kx) + C\) | \(\frac{d}{dx}(-\frac{1}{k}\cos kx) = \operatorname{sen} kx\) |
 | \(\int \cos(kx)\,dx\) | \(\dfrac{1}{k}\operatorname{sen}(kx) + C\) | \(\frac{d}{dx}(\frac{1}{k}\operatorname{sen} kx) = \cos kx\) |
+
+#### Ejemplos
 
 **Ejemplo resuelto 2.1: Granville pág. 239, problema 59**
 Calcula la integral indefinida siguiente:
@@ -77,16 +72,7 @@ Calcula la integral indefinida siguiente:
 \end{aligned}
 \]
 
-#### Ejemplos
-
 **Comprobación:** Derivando: \(\frac{2\sqrt{5}}{15}\cdot\frac{3}{2} x^{1/2} + 2\sqrt{5}\cdot\frac{1}{2}x^{-1/2} = \frac{\sqrt{5x}}{5} + \frac{5}{\sqrt{5x}}\). Verificación exacta.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Tabla de integrales básicas deducida de la tabla de derivadas»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Condiciones iniciales: de la aceleración a la posición, de i(t) a q(t) · Aplicación · 30 min
 
@@ -96,12 +82,12 @@ Calcula la integral indefinida siguiente:
 
 **Fundamento teórico:** La familia \(F(x)+C\) describe infinitas trayectorias posibles con la misma dinámica; para seleccionar la única trayectoria física real necesitas una **condición inicial** (como posición inicial \(x(0)\) o carga inicial \(q(0)\) en un condensador). Al integrar la corriente \(i(t)\) desde \(t_0\) hasta \(t\), obtienes \(q(t) = q(t_0) + \int_{t_0}^t i(\tau)\,d\tau\).
 
+#### Ejemplos
+
 **Ejemplo resuelto 3.1: Voltaje en un capacitor a partir de la corriente**
 Un capacitor de \(C = 2\,\text{mF}\) tiene voltaje inicial \(v_C(0) = 3\,\text{V}\) y recibe \(i(t) = 6 e^{-10t}\,\text{mA}\). Halla \(v_C(t)\) usando \(v_C(t) = \frac{1}{C}\int i(t)\,dt\).
 
 **Solución paso a paso:**
-
-#### Ejemplos
 
 \[
 \begin{aligned}
@@ -109,13 +95,6 @@ v_C(t) &= \frac{1}{2\times 10^{-3}} \int 6\times 10^{-3} e^{-10t}\,dt = 3\left(-
 v_C(0) &= -0.3(1) + K = 3 \implies K = 3.3\,\text{V} \implies \mathbf{v_C(t) = 3.3 - 0.3 e^{-10t}\,\text{V}}
 \end{aligned}
 \]
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Condiciones iniciales: de la aceleración a la posición, de i(t) a q(t)»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Área bajo la curva y sumas de Riemann · Aplicación · 25 min
 
@@ -138,13 +117,6 @@ Dividimos \([a, b]\) en \(n\) subintervalos de ancho \(\Delta x = \frac{b-a}{n}\
 \boxed{\,\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{k=1}^n f(x_k)\,\Delta x\,}
 \]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Área bajo la curva y sumas de Riemann»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 5: Teorema Fundamental del Cálculo (justificado) · Aplicación · 35 min
 
 #### Explicación
@@ -161,13 +133,6 @@ Define la función área acumulada \(A(x) = \int_a^x f(t)\,dt\). Cuando \(x\) au
 \[
 \boxed{\,\int_a^b f(x)\,dx = F(b) - F(a)\,}
 \]
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Teorema Fundamental del Cálculo (justificado)»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 6: Área entre curvas, valor medio y valor eficaz (RMS) deducidos · Aplicación · 35 min
 
@@ -194,13 +159,6 @@ Sacando raíz cuadrada a ambos lados:
 \[
 \boxed{\,V_{\text{rms}} = \frac{V_m}{\sqrt{2}} \approx 0.707\,V_m\,}
 \]
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Área entre curvas, valor medio y valor eficaz (RMS) deducidos»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 7: Integración numérica: trapecios y Simpson · Aplicación · 40 min
 

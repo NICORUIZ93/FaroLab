@@ -206,9 +206,6 @@ El valor `audiencia` debe salir de la sesión verificada de la persona, nunca de
 1. Ejecuta el ejemplo.
 2. Cambia la pregunta a «puedo pagar en cuotas» y mira cuál queda primero.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «S3 Vectors: buscar por parecido», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si dice que el índice ya existe, apaga y vuelve a levantar el laboratorio.
 
 ### Tema 3: Responder con contexto usando Bedrock · Experto · 45 min
@@ -355,9 +352,6 @@ apagado
 
 1. Ejecuta los dos ejemplos en orden. Antes de limpiar, agrega `aterriza` y `encomienda` al primer tema de `vector.py`, repite `python3 evaluar.py` y comprueba que pasa a 5 de 5.
 2. Explica por qué añadir palabras a mano no escala.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Antes de ponerlo en producción, y cierre», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sigue fallando, revisa que las palabras nuevas estén entre comillas y separadas por comas.
 

@@ -33,13 +33,6 @@ En Circuitos I todos los elementos eran **pasivos**: gastan o guardan energía, 
 
 **Qué necesitas:** lápiz y calculadora. Si tienes protoboard, mejor: casi todos los circuitos se arman con componentes comunes.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «De los circuitos a la electrónica»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Prueba de entrada: 10 preguntas · Fundamentos · 40 min
 
 #### Explicación
@@ -168,9 +161,3 @@ Despeja \(V_o\) de \(\frac{V_i - 0}{R_1} = \frac{0 - V_o}{R_f}\).
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Prueba de entrada: 10 preguntas»:** revisa signos, unidades y cada paso algebraico.

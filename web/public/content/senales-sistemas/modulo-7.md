@@ -51,13 +51,6 @@ Para volver de \(F(s)\) al tiempo \(f(t) = \mathcal{L}^{-1}\{F(s)\}\), descompon
 - Fracciones parciales: \(\dfrac{1}{s(s+2)}=\dfrac{A}{s}+\dfrac{B}{s+2}\) con \(A=\tfrac12\), \(B=-\tfrac12\).
 - \(f(t)=\mathcal{L}^{-1}\!\left\{\tfrac{1/2}{s}-\tfrac{1/2}{s+2}\right\}=\mathbf{\tfrac{1}{2}\,(1-e^{-2t})\,u(t)}\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Fracciones parciales para Laplace inversa»:** revisa signos, unidades y cada paso algebraico.
-
 ## Taller 7: Los dos casos que más se fallan
 
 > **Qué vas a resolver:** una inversa con polo repetido y otra con polos complejos, sin saltar pasos, y comprobarlas con la computadora.
@@ -239,13 +232,6 @@ Un alumno invirtió \(\frac{1}{(s+2)^2}\) como \(e^{-2t}\). ¿Dónde está el er
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(\frac{1}{(s+a)^n} \leftrightarrow \frac{t^{n-1}}{(n-1)!}e^{-at}u(t)\).

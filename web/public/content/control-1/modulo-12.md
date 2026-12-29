@@ -124,13 +124,6 @@ t_s &\approx \frac{4}{2} = 2\,\text{s}, \qquad t_p = \frac{\pi}{3} = 1.047\,\tex
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Geometría de un polo en el plano s»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Estabilidad según la posición de los polos
 
 #### Explicación
@@ -170,13 +163,6 @@ Clasifica: (a) \(s=-1\pm j2\), (b) \(s=0,\,-3\), (c) \(s=1\pm j\).
 - **Comprobación:** En (b) no hay polos con parte real positiva, pero el polo simple en \(s=0\) actúa como integrador (salida constante ante impulso, no decae a cero). \(\checkmark\)
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Estabilidad según la posición de los polos»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: La zona de diseño
 
@@ -269,13 +255,6 @@ Polos con parte real \(-1<0\): estable, pero con sobrepico alto (30.5%).
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 4.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La zona de diseño»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 12: Dibujar la zona permitida y buscar dentro
 

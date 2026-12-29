@@ -67,13 +67,6 @@ Si se define la desviación \(\Delta x=x-x_0\), el modelo lineal es
 \end{aligned}
 \]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La recta tangente como modelo»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Tanque de Torricelli
 
 #### Explicación
@@ -160,13 +153,6 @@ En \(x=3.1\), el modelo da \(9.6\); el valor real, \(9.61\). El error es \(0.01\
 - **Comprobación:** Además, para \(h<0\) la función \(\sqrt{h}\) ni siquiera está definida en los reales, así que no admite variaciones bilaterales alrededor de \(h_0=0\).
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Tanque de Torricelli»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Péndulo y linealización alrededor de dos equilibrios
 
@@ -266,13 +252,6 @@ Polo en \(s=-3\): estable. Alrededor de \(x_0=1\) el sistema vuelve al equilibri
 #### Ejemplos
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 2.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Péndulo y linealización alrededor de dos equilibrios»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 6: ¿Hasta dónde sirve la recta?
 

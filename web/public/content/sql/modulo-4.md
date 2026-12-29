@@ -115,9 +115,6 @@ sqlite3 -box ancha.db < ancha.sql
 1. Ejecuta el ejemplo: la tabla ancha acaba con dos emails para la misma persona.
 2. Diseña en papel las tablas de una biblioteca: libros, socios y préstamos.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Por qué no una sola tabla gigante (1FN, 2FN y 3FN)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** este ejemplo usa su propia base, `ancha.db`, y la recrea cada vez.
 
 ### Tema 2: Claves foráneas e integridad referencial · Aplicación · 45 min
@@ -229,9 +226,6 @@ Runtime error near line 9: CHECK constraint failed: cantidad > 0 (19)
 
 1. Ejecuta el ejemplo: entran dos filas y fallan dos.
 2. Cambia el precio de un producto y comprueba que `items_pedido` conserva el antiguo.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CHECK, UNIQUE compuesto y DEFAULT», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** borra la tabla `cupones_usados` antes de repetir.
 

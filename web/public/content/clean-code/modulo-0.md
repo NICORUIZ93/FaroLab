@@ -103,9 +103,6 @@ La salida es idéntica a la del ejemplo 1: limpiar no cambió lo que hace el pro
 1. En tu carpeta `reparto`, guarda el código del ejemplo 1 como `Reparto.java` y ejecuta `java Reparto.java`. Debes ver: `6200` y, en la línea de abajo, `21000`.
 2. Borra todo el archivo, pega el ejemplo 2 (el limpio), guarda y ejecuta otra vez `java Reparto.java`. Debes ver: las mismas dos líneas, `6200` y `21000`. Que no cambie nada es justo lo que demuestra que limpiar no alteró el programa.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Código limpio (clean code)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** la terminal no está parada en la carpeta `reparto` → entra con `cd` hasta la carpeta donde guardaste `Reparto.java` y repite. Si salen los números del intento anterior, el archivo no quedó guardado → guarda con Ctrl+S antes de ejecutar.
 
 ### Tema 2: El costo de leer frente a escribir · Fundamentos · 10 min
@@ -191,9 +188,6 @@ Sale 11400 = 7400 + 4000. Con `esExpress` ya no hay número que adivinar: `true`
 
 1. Guarda el ejemplo 1 (el que llama `c(2, 3)`) como `Reparto.java` y ejecuta `java Reparto.java`. Debes ver: `7400`, sin ningún mensaje de error. Ese silencio es el problema: el envío no se cobró como express.
 2. Cambia el archivo por el ejemplo 2, guarda y ejecuta. Debes ver: `11400`. La diferencia, 4000, es el recargo express que el número 3 se había saltado.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El costo de leer frente a escribir», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 2 sigue saliendo `7400`, el archivo todavía tiene el código del ejemplo 1 → pega el ejemplo 2 completo y guarda. Si sale `7400` en los dos pasos, en el ejemplo 2 quedó `false` en vez de `true` → la llamada debe ser `calcularTarifa(2, true)`.
 
@@ -295,9 +289,6 @@ La diferencia es 0. El próximo cambio de tarifa se hace en una sola línea (`TA
 
 1. Guarda el ejemplo 1 como `Reparto.java` y ejecuta `java Reparto.java`. Debes ver: `Envío: 17500`, `Devolución: 17000` y `Diferencia: 500`. Esos 500 son el interés de la deuda.
 2. Reemplaza el archivo por el ejemplo 2, guarda y ejecuta. Debes ver: `Envío: 17500`, `Devolución: 17500` y `Diferencia: 0`. Con la fórmula en un solo método, las dos tarifas ya no pueden separarse.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Deuda técnica», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 2 la diferencia sigue en 500, quedó una fórmula copiada dentro de `tarifaDevolucion` → ese método debe tener solo `return tarifaPorPeso(kilos);`. Si las tildes de «Envío» y «Devolución» salen como símbolos raros, es la codificación de la consola de Windows → los números siguen siendo válidos para comparar.
 
@@ -412,9 +403,6 @@ El envío de 3 kilos sigue en 12600. El de 35 kilos paga 5000 + 42000 + 8000 = 5
 2. Cambia el archivo por el ejemplo 2 (solo renombrado), guarda y ejecuta. Debes ver: otra vez `12600`. Así compruebas que limpiaste sin cambiar el comportamiento.
 3. Cambia por el ejemplo 3 (con el recargo por sobrepeso), guarda y ejecuta. Debes ver: `12600` y debajo `55000`. La primera línea demuestra que lo viejo sigue igual; la segunda, que la regla nueva funciona.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La regla del boy scout», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si en el paso 3 la segunda línea es `47000`, falta la línea del `if (kilos > PESO_MAXIMO_SIN_RECARGO)` → cópiala de nuevo. Si el paso 2 da otro número, cambiaste algo más que los nombres → vuelve a copiar el ejemplo 2 tal cual.
 
 
@@ -483,9 +471,6 @@ Reparto listo para despachar
 #### Comprueba que funciona
 
 1. Abre una terminal nueva y escribe `java -version`. Debes ver: una primera línea con el número 25, como `openjdk version "25.0.5.1"`. Las otras dos líneas cambian según quién empaquetó tu JDK.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Preparar el entorno: JDK 25 y el editor», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si la terminal dice que no reconoce `java`, la abriste antes de instalar → ciérrala y abre una nueva; en Windows, si sigue igual, reinstala marcando la opción que agrega Java al PATH. Si la versión dice 17 o 21, hay un JDK viejo primero en el PATH → desinstálalo o pon el 25 antes.
 

@@ -35,23 +35,16 @@ Si \(F'(u) = f(u)\) y \(u = g(x)\), por la regla de la cadena \(\frac{d}{dx}[F(g
 \boxed{\,\int f(g(x))\,g'(x)\,dx = \int f(u)\,du = F(u) + C\,}
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto 1.1: Sustitución definida**
 Calcula \(\int_0^1 x\,e^{x^2}\,dx\).
 
 **Solución paso a paso:** Sea \(u = x^2 \implies du = 2x\,dx \implies x\,dx = \frac{du}{2}\). Nuevos límites: \(x=0 \to u=0\); \(x=1 \to u=1\):
 
-#### Ejemplos
-
 \[
 \int_0^1 e^u \frac{du}{2} = \frac{1}{2}\bigl[e^u\bigr]_0^1 = \mathbf{\frac{e - 1}{2} \approx 0.859}
 \]
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Sustitución deducida de la regla de la cadena»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Integración por partes deducida de la regla del producto · Aplicación · 35 min
 
@@ -67,6 +60,8 @@ uv &= \int u\,dv + \int v\,du \implies \boxed{\,\int u\,dv = uv - \int v\,du\,}
 \end{aligned}
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto 2.1: Base de la Transformada de Laplace de \(t\)**
 Calcula \(\int t\,e^{-st}\,dt\) (\(s > 0\)).
 
@@ -79,21 +74,12 @@ Calcula \(\int t\,e^{-st}\,dt\) (\(s > 0\)).
 \end{aligned}
 \]
 
-#### Ejemplos
-
 **Guía práctica: cómo elegir \(u\) y \(dv\) (regla ILATE)**
 Cuando aplicas \(\int u\,dv = uv - \int v\,du\), el objetivo es que la nueva integral \(\int v\,du\) sea **más sencilla** que la original.
 
 El orden de prioridad para elegir \(u\) (lo que vas a derivar) es: **I**nversas trigonométricas, **L**ogaritmos (\(\ln x\)), **A**lgebraicas (\(x, t^2\)), **T**rigonométricas (\(\operatorname{sen}, \cos\)), **E**xponenciales (\(e^{at}\)).
 - En \(\int t e^{-st}dt\): Algebraica (\(t\)) gana a Exponencial, así que \(u = t\) (desaparece al derivar).
 - En \(\int \ln x\,dx\): Logaritmo gana a \(1\cdot dx\), así que \(u = \ln x\) y \(dv = dx\).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Integración por partes deducida de la regla del producto»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Integrales cíclicas e^{at} cos(bt) · Aplicación · 35 min
 
@@ -111,13 +97,6 @@ Al integrar \(I = \int e^{at}\cos(bt)\,dt\) por partes dos veces seguidas, reapa
 \boxed{\,\int e^{at}\cos(bt)\,dt = \frac{e^{at}\bigl(a\cos bt + b\operatorname{sen} bt\bigr)}{a^2 + b^2} + C\,}
 \]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Integrales cíclicas e^{at} cos(bt)»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 4: Integrales de potencias de seno y coseno · Aplicación · 25 min
 
 #### Explicación
@@ -130,13 +109,6 @@ Al integrar \(I = \int e^{at}\cos(bt)\,dt\) por partes dos veces seguidas, reapa
 
 Si el exponente es impar (ej. \(\int \operatorname{sen}^3 x\,dx\)), apartamos un factor \(\operatorname{sen} x\,dx\) y cambiamos \(\operatorname{sen}^2 x = 1 - \cos^2 x\) para sustituir \(u = \cos x\). Si ambos son pares, usamos las identidades de ángulo doble: \(\operatorname{sen}^2 x = \frac{1-\cos 2x}{2}\) y \(\cos^2 x = \frac{1+\cos 2x}{2}\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Integrales de potencias de seno y coseno»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 5: Sustitución trigonométrica · Aplicación · 30 min
 
 #### Explicación
@@ -148,13 +120,6 @@ Si el exponente es impar (ej. \(\int \operatorname{sen}^3 x\,dx\)), apartamos un
 #### Ejemplos
 
 Para eliminar \(\sqrt{a^2 - x^2}\), aprovechamos \(1 - \operatorname{sen}^2\theta = \cos^2\theta\) haciendo \(x = a\operatorname{sen}\theta\), \(dx = a\cos\theta\,d\theta\). Para \(\sqrt{a^2 + x^2}\) usamos \(x = a\tan\theta\) (\(1+\tan^2\theta = \sec^2\theta\)).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Sustitución trigonométrica»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 6: Fracciones parciales: factores lineales distintos (método de cubrimiento) · Aplicación · 35 min
 
@@ -176,6 +141,8 @@ Si tenemos una fracción propia \(\frac{P(s)}{(s - p_1)(s - p_2)}\) con raíces 
 
 Es decir: **tapamos** (cubrimos) el factor \((s - p_1)\) en el denominador original y evaluamos lo que queda en \(s = p_1\).
 
+#### Ejemplos
+
 **Ejemplo resuelto 3.1: Descomposición por cubrimiento e integración**
 Calcula \(\int \dfrac{5s + 7}{(s + 1)(s + 3)}\,ds\).
 
@@ -189,20 +156,11 @@ B &= \left.\frac{5s + 7}{s + 1}\right|_{s = -3} = \frac{-15 + 7}{-3 + 1} = \frac
 \end{aligned}
 \]
 
-#### Ejemplos
-
 **Por qué aparecen varios términos en factores repetidos e irreducibles**
 Si el denominador tiene \((s + 1)^2\), no basta poner \(\frac{A}{s+1}\) porque al sumar seguiría teniendo denominador de grado 1.
 
 Necesitas \(\frac{A_1}{s+1} + \frac{A_2}{(s+1)^2}\) para cubrir todos los numeradores posibles de grado 1.
 Y cuando un factor cuadrático \(s^2 + bs + c\) tiene discriminante \(b^2 - 4c < 0\), no tiene raíces reales; por eso su numerador debe ser lineal (\(Ms + N\)), y se resuelve completando el cuadrado ([Matemáticas Base, capítulo 5](/curso/matematicas-base/5)) para separar un término de tipo \(\ln\) y otro de tipo \(\arctan\).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Fracciones parciales: factores lineales distintos (método de cubrimiento)»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 7: Factores repetidos y cuadráticos irreducibles · Aplicación · 30 min
 
@@ -216,13 +174,6 @@ Y cuando un factor cuadrático \(s^2 + bs + c\) tiene discriminante \(b^2 - 4c <
 
 - Por cada factor lineal repetido \((s - p)^m\) incluimos \(m\) términos: \(\frac{A_1}{s-p} + \frac{A_2}{(s-p)^2} + \dots + \frac{A_m}{(s-p)^m}\).
 - Por cada factor cuadrático irreducible \(s^2 + bs + c\) (\(\Delta < 0\)) incluimos \(\frac{Ms + N}{s^2 + bs + c}\), que se integra completando el cuadrado hacia \(\ln\) y \(\arctan\).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Factores repetidos y cuadráticos irreducibles»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 4: Fracciones parciales de funciones de transferencia
 

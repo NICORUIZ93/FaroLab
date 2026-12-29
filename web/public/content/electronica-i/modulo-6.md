@@ -39,13 +39,6 @@ i_D = I_S\left(e^{v_D / (n V_T)} - 1\right), \qquad V_T \approx 25.8\,\text{mV}\
 
 En análisis práctico de circuitos usamos el **modelo de caída constante**: si conduce en directa, \(v_D = 0.7\,\text{V}\); si está en inversa (\(v_D < 0.7\,\text{V}\)), \(i_D = 0\,\text{A}\) (circuito abierto).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Semiconductores, unión PN y modelos del diodo»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Diodo Zener como regulador y rectificadores · Integración · 35 min
 
 #### Explicación
@@ -55,13 +48,6 @@ Un **diodo Zener** está diseñado para trabajar en **ruptura inversa** mantenie
 #### Ejemplos
 
 ![Regulador de voltaje con diodo Zener](/content/figures/circuitos/c19-zener.svg)
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Diodo Zener como regulador y rectificadores»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 6: Una fuente de 12 V desde el tomacorriente
 
@@ -296,13 +282,6 @@ Quedó al revés: en directa se comporta como un diodo común. Para que regule v
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 

@@ -43,13 +43,6 @@ Un NMOS tiene \(V_{th} = 1.5\,\text{V}\), \(k_n = 2\,\text{mA/V}^2\), \(V_{GS} =
 3. Como \(V_{DS} = 4\,\text{V} \ge V_{OV} = 2.0\,\text{V}\), está en **saturación**, luego:
 \[I_D = \frac{1}{2}k_n(V_{GS} - V_{th})^2 = \frac{1}{2}(2\,\text{mA/V}^2)(2.0\,\text{V})^2 = \mathbf{4\,\text{mA}}\]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Regiones de corte, triodo y saturación e interruptor»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Cómo leer una hoja de datos · Integración · 35 min
 
 #### Explicación
@@ -278,13 +271,6 @@ Al apagar, la bobina empuja su corriente como sea y sube la tensión del drenado
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(I_D = \frac{1}{2}k_n(V_{GS}-V_{th})^2\) (saturación), \(g_m = k_n(V_{GS}-V_{th})\).

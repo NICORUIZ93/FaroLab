@@ -121,9 +121,6 @@ salida de curl -f: 22
 1. Ejecuta el ejemplo: con `-f` el 404 produce el código 22.
 2. Mide el tiempo con `-w '%{time_total}\n'`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Depurar APIs, cabeceras, TLS y tiempos de respuesta con curl», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** con HTTPS, un certificado inválido da error; no lo ocultes con `-k` en producción.
 
 ### Tema 3: Resolución DNS (dig, /etc/hosts) y diagnóstico de rutas · Aplicación · 35 min
@@ -169,9 +166,6 @@ no resuelve
 
 1. Ejecuta el ejemplo.
 2. Con internet, compara `getent hosts example.com` y `dig +short example.com`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Resolución DNS (dig, /etc/hosts) y diagnóstico de rutas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `.test` está reservado para pruebas, así que nunca existe en internet.
 

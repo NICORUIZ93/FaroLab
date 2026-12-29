@@ -82,9 +82,6 @@ scripts/17_reporte_aurora.sh: line 8: no_definida: unbound variable
 1. Ejecuta el ejemplo: el guion se corta en la variable no definida.
 2. Pon `set -euo pipefail` en la primera línea y observa dónde se detiene ahora.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Modo estricto (set -euo pipefail) y entrecomillado seguro "$var"», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** revisa la sintaxis con `bash -n archivo.sh`.
 
 ### Tema 2: Bucles seguros, funciones reutilizables y limpieza automática con trap · Integración · 45 min
@@ -186,9 +183,6 @@ código: 3
 
 1. Ejecuta el ejemplo y lee el código final.
 2. Añade un pedido `DEVUELTO` y el código pasa a 0.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Procesar JSON real en terminal con jq y códigos de salida claros», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** instala `jq` con el comando del módulo 0.
 

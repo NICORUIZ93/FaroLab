@@ -116,9 +116,6 @@ solo lectura: attempt to write a readonly database
 1. Ejecuta el ejemplo y lee la consulta que se formó.
 2. Cambia `entrada` a `Mouse`: las dos devuelven una fila.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «SQL Injection y mínimo privilegio», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** en Windows el comando puede ser `python` en vez de `python3`.
 
 ### Tema 2: Backups consistentes y restauración probada · Experto · 50 min
@@ -223,9 +220,6 @@ sqlite3 -box aurora.db < migrar.sql
 
 1. Ejecuta el ejemplo: `pendientes` es 0 antes de contraer.
 2. Explica qué pasaría si borras la columna antes de desplegar la aplicación nueva.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Migraciones sin caída: Expand & Contract», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `DROP COLUMN` necesita SQLite 3.35 o posterior.
 

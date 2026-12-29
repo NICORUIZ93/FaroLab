@@ -247,9 +247,6 @@ s2: 489
 1. Ejecuta el ejemplo y suma las dos cuentas: dan 1000.
 2. Explica por qué buscar por `ciudad` consulta los dos shards: no es la clave de reparto.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Sharding: repartir los datos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `addShard` falla, los `rs.initiate` no respondieron `1`; repite el bloque desde `down`.
 
 ### Tema 3: Proyecto: tienda que no pierde ni duplica · Experto · 60 min

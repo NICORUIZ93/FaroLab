@@ -70,13 +70,6 @@ paso: **Resultado.** \(u[k] = u[k-1] + K_i T_s\,e[k]\): el integrador discreto a
 
 Un desarrollador cambia \(T_s\) en el firmware sin reescalar los coeficientes integral y derivativo. Como \(K_i T_s\) y \(K_d/T_s\) dependen de \(T_s\), el PID queda mal sintonizado.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Euler hacia atrás»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: La transformación bilineal de Tustin · Aplicación · 45 min
 
 #### Explicación
@@ -100,13 +93,6 @@ paso: **Reemplazar en \(1/(s+1)\).** \(G(z) = \dfrac{1}{20\frac{z-1}{z+1} + 1}\)
 paso: **Multiplicar numerador y denominador por \((z+1)\).** \(G(z) = \dfrac{z+1}{20(z-1) + (z+1)} = \dfrac{z+1}{21z - 19}\).
 paso: **Polo.** \(z = 19/21 \approx 0{,}9048\): dentro del círculo, estable (como el continuo en \(s=-1\)). ✓
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La transformación bilineal de Tustin»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: El PID digital · Aplicación · 50 min
 
@@ -139,13 +125,6 @@ paso: **Término derivativo.** \(\dfrac{K_d}{T_s}(e[k]-2e[k-1]+e[k-2]) = 1\cdot(
 paso: **Suma.** \(\Delta u[k] = 1 + 0{,}1 + 0 = 1{,}1\). ✓
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El PID digital»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 4: Anti-windup por clamping · Aplicación · 35 min
 
 #### Explicación
@@ -166,13 +145,6 @@ Para evitar el *windup*: si el integrador siguiera acumulando durante la saturac
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Anti-windup por clamping»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 3: Un PI digital que no se pasa cuando el motor se satura
 

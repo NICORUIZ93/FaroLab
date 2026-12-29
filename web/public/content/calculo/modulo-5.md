@@ -38,13 +38,6 @@ Una integral sobre \([a, \infty)\) se define reemplazando \(\infty\) por una var
 
 Si el límite es finito, la integral **converge**; si es \(\pm\infty\) o no existe, **diverge**.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Límites de integración infinitos»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Integrandos no acotados · Fundamentos · 20 min
 
 #### Explicación
@@ -56,13 +49,6 @@ Si el límite es finito, la integral **converge**; si es \(\pm\infty\) o no exis
 #### Ejemplos
 
 Si \(f(t)\) tiene una asíntota vertical en un extremo (p. ej. \(t = 0\) en \(\int_0^1 \frac{dt}{\sqrt{t}}\)), se reemplaza el extremo conflictivo por \(a \to 0^+\): \(\lim_{a\to 0^+}\bigl[2\sqrt{t}\bigr]_a^1 = 2 - 0 = 2\).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Integrandos no acotados»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Convergencia de ∫₀^∞ e^{-st} f(t) dt (antesala de Laplace) · Aplicación · 40 min
 
@@ -102,13 +88,6 @@ Por L'Hôpital (con \(s > 0\)), \(\lim_{b\to\infty} \frac{b}{e^{sb}} = \lim_{b\t
 \boxed{\,\int_0^\infty t\,e^{-st}\,dt = \frac{1}{s^2} \qquad (s > 0)\,}
 \]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Convergencia de ∫₀^∞ e^{-st} f(t) dt (antesala de Laplace)»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 4: Sucesiones, series y la serie geométrica · Aplicación · 25 min
 
 #### Explicación
@@ -128,13 +107,6 @@ Una **serie geométrica** suma potencias sucesivas de una razón \(r\): \(S_n = 
 \boxed{\,\sum_{k=0}^\infty a\,r^k = \frac{a}{1 - r} \qquad (\lvert r\rvert < 1)\,}
 \]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Sucesiones, series y la serie geométrica»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 5: Criterio de la razón · Aplicación · 20 min
 
 #### Explicación
@@ -146,13 +118,6 @@ Una **serie geométrica** suma potencias sucesivas de una razón \(r\): \(S_n = 
 #### Ejemplos
 
 Si en una serie \(\sum a_k\) el cociente \(\lim_{k\to\infty}\left\lvert\frac{a_{k+1}}{a_k}\right\rvert = L < 1\), la serie converge absolutamente. Con este criterio todas las series de Taylor de \(e^x, \operatorname{sen} x, \cos x\) convergen para todo \(x \in \mathbb{R}\).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Criterio de la razón»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 6: Polinomios y series de Taylor y Maclaurin deducidos · Aplicación · 35 min
 
@@ -182,13 +147,6 @@ Al evaluar en \(x = 0\), solo sobrevive \(c_0 = f(0)\). Derivamos término a té
 
 ![Aproximación de sen(x) mediante polinomios de Taylor](/content/figures/calculo/m10-taylor-seno.svg)
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Polinomios y series de Taylor y Maclaurin deducidos»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 7: Series de e^x, sen x, cos x y demostración de la fórmula de Euler · Aplicación · 35 min
 
 #### Explicación
@@ -217,13 +175,6 @@ e^{j\theta} &= 1 + j\theta + \frac{(j\theta)^2}{2!} + \frac{(j\theta)^3}{3!} + \
 &= \boxed{\,\cos\theta + j\operatorname{sen}\theta\,}
 \end{aligned}
 \]
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Series de e^x, sen x, cos x y demostración de la fórmula de Euler»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 5: Transformadas de Laplace desde la definición y el ángulo pequeño
 

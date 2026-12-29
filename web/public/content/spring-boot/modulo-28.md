@@ -94,9 +94,6 @@ El número de `bytes` depende de tu imagen.
 1. Ejecuta el primer `curl`. Debes ver: un JSON con `nombreOriginal`, `tipo` y `bytes`.
 2. Ejecuta los otros dos. Debes ver: `415` (no mandaste un formulario) y `401` (no mandaste usuario).
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Recibir el archivo con `MultipartFile`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `401` en el primero → falta `-u operador:operador123`. `404` → la clase no está dentro del paquete `co.reparto.api.imagen`. `curl: (26)` → el archivo `comprobante.png` no está en la carpeta donde ejecutas el comando.
 
 ### Tema 2: Validar y guardar con un nombre seguro · Experto · 40 min
@@ -256,9 +253,6 @@ $ ls uploads
 2. Sube `notas.txt`. Debes ver: `Tipo no permitido: text/plain` y el código `400`.
 
 Si usas Git, agrega la línea `uploads/` a `.gitignore` para no subir las fotos al repositorio.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Validar y guardar con un nombre seguro», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `500` al subir el texto → falta `SubidaErrores.java`. La aplicación no arranca con `No qualifying bean` → a `AlmacenImagenes` le falta `@Service`.
 
@@ -512,9 +506,6 @@ $ curl -s -u operador:operador123 -F 'archivos=@comprobante.png' -F 'archivos=@p
 
 El límite `max-request-size` se aplica a la suma de todas las fotos de una petición, no a cada una.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Subir varios archivos a la vez», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** llega una sola URL → las dos opciones `-F` deben llamarse `archivos`, en plural.
 
 ### Tema 5: Límites de tamaño y errores claros · Experto · 25 min
@@ -582,9 +573,6 @@ $ curl -s -w ' %{http_code}' -u operador:operador123 -F 'archivo=@grande.png' lo
 
 1. Sube `grande.png`. Debes ver: el mensaje en español y `413`.
 2. Sube `comprobante.png`. Debes ver: que sigue funcionando.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Límites de tamaño y errores claros», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue el mensaje en inglés → no reiniciaste o falta `@Order`. `curl` muestra `Connection reset` → el servidor cortó la subida antes de responder; prueba con un archivo de 6 MB.
 
@@ -726,9 +714,6 @@ $ curl -s -u operador:operador123 -o /dev/null -w '%{http_code}' localhost:8080/
 
 1. Ejecuta los dos comandos. Debes ver: `200` con las dos cabeceras y luego `404`.
 2. Cambia `inline()` por `attachment()`, reinicia y repite. Debes ver: `Content-Disposition: attachment`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Descargar con el nombre y tipo correctos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `N` queda vacía → ejecuta el comando desde la carpeta `reparto-api`, donde está `uploads`.
 

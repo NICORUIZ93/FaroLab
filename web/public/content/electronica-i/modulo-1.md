@@ -60,13 +60,6 @@ Un op-amp tiene ganancia en lazo abierto \(A = 2\times 10^5\), \(R_i = 2\,\text{
 Como la alimentación máxima es \(+12\,\text{V}\), el op-amp **satura en \(+12\,\text{V}\)** y **NO se cumple** \(v_+ = v_-\).
 - **Caso B (con realimentación negativa, \(V_o = -6\,\text{V}\)):** La diferencia real entre pines vale \(v_+ - v_- = \frac{-6}{2\times 10^5} = -30\,\mu\text{V}\) y la corriente de entrada es \(i_+ = \frac{-30\,\mu\text{V}}{2\,\text{M}\Omega} = -15\,\text{pA} \approx 0\), validando \(v_+ = v_-\) e \(i_+ = i_- = 0\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Modelo del op-amp y por qué v+ = v- e i = 0»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Amplificador inversor y no inversor deducidos · Aplicación · 35 min
 
 #### Explicación
@@ -81,12 +74,12 @@ En el **inversor** de la figura, \(v_+ = 0 \implies v_- = 0\). Aplicando LKC en 
 
 Para el **no inversor** (la señal \(V_i\) entra en \(v_+\) y \(R_1\) va a tierra desde \(v_-\)), \(v_- = V_i\) y \(R_1, R_f\) forman un divisor desde \(V_o\): \(V_i = V_o \frac{R_1}{R_1 + R_f} \implies \boxed{\,\frac{V_o}{V_i} = 1 + \frac{R_f}{R_1}\,}\).
 
+#### Ejemplos
+
 **Ejemplo resuelto 2.1: Problema de examen — Op-Amp inversor con carga \(R_L = 25\,\text{k}\Omega\)**
 Calcula \(I\), \(V_o\), \(I_L\) y \(I_o\) para el amplificador operacional ideal de la figura (\(V_i = 1\,\text{V}\), \(R_1 = 10\,\text{k}\Omega\), \(R_f = 100\,\text{k}\Omega\), \(R_L = 25\,\text{k}\Omega\)):
 
 ![Problema real: Op-Amp inversor con carga RL = 25 kΩ](/content/figures/circuitos/c09-opamp-carga-25k.svg)
-
-#### Ejemplos
 
 **Solución paso a paso:**
 1. Por tierra virtual: \(V_p = V_n = 0\,\text{V}\).
@@ -94,13 +87,6 @@ Calcula \(I\), \(V_o\), \(I_L\) y \(I_o\) para el amplificador operacional ideal
 3. Voltaje de salida: \(V_o = -\frac{100\,\text{k}\Omega}{10\,\text{k}\Omega}(1\,\text{V}) = \mathbf{-10\,\text{V}}\).
 4. Corriente en la carga \(R_L = 25\,\text{k}\Omega\) (con la flecha hacia arriba): \(I_L = \frac{0 - (-10)}{25\,\text{k}\Omega} = \mathbf{0.4\,\text{mA}}\) hacia arriba.
 5. LKC en el nodo de salida \(V_o\): el op-amp **absorbe** ambas corrientes: \(I_o = I + I_L = 0.1 + 0.4 = \mathbf{0.5\,\text{mA}}\).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Amplificador inversor y no inversor deducidos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 1: Adaptar un sensor a un microcontrolador
 
@@ -316,13 +302,6 @@ Esa igualdad no es una propiedad del amplificador: la consigue la realimentació
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 

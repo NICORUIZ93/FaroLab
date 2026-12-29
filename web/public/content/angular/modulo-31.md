@@ -98,9 +98,6 @@ export class App {
 
 1. Guarda los del ejemplo 2 y escribe en el campo `<img src=x onerror=alert(1)>`. Debes ver: «Tu comentario: <img src=x onerror=alert(1)>» escrito como texto, sin alerta.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «XSS e interpolación {{ }}», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** el comentario sale en negrita → en `app.html` usaste `[innerHTML]` en lugar de `{{ }}` (eso es el tema 2). El párrafo no cambia al escribir → falta `(input)="comentario.set($any($event.target).value)"` en el `<input>`.
 
 ### Tema 2: [innerHTML] y el sanitizador · Fundamentos · 15 min
@@ -291,9 +288,6 @@ Lo que se ve es el texto de cada enlace. En F12 (Elementos) solo el último camb
 
 1. Guarda `app.ts` y `app.html` del ejemplo 1 y toca «Ver la oferta». Debes ver: ninguna alerta y, en la consola, `WARNING: sanitizing unsafe URL value javascript:alert(1)`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «URLs peligrosas: unsafe:javascript:», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** el `href` sale sin `unsafe:` → escribiste la dirección fija, sin corchetes, en lugar de `[href]="enlace()"`; solo los enlaces a un dato pasan por la revisión. No sale el aviso → abre la consola antes de cargar la página y recarga.
 
 ### Tema 4: DomSanitizer y bypassSecurityTrust… · Aplicación · 15 min
@@ -376,9 +370,6 @@ Al abrir la página, el navegador mostró una ventana de alerta que dice «pelig
 1. Guarda `app.ts` y `app.html` del ejemplo 1. Debes ver: «**Oferta del día:** 3 almojábanas por 6000», con la negrita.
 2. Guarda el `app.ts` del ejemplo 2 y recarga. Debes ver: una ventana de alerta que dice «peligro» y, en Elementos, el `<img>` con su `onerror`: la protección quedó apagada.
 3. Vuelve al `app.ts` del ejemplo 1 antes de seguir. Debes ver: la oferta otra vez, sin alerta.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «DomSanitizer y bypassSecurityTrust…», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el build marca un error en `oferta()` → va sin paréntesis, `[innerHTML]="oferta"`: no es un signal. No sale la alerta en el paso 2 → `app.ts` no se guardó; el texto debe traer `onerror`. El build dice que `DomSanitizer` no existe → el import es de `'@angular/platform-browser'`.
 
@@ -500,9 +491,6 @@ También sale café. En un servidor real, `espiga123` cambia en cada respuesta: 
 2. Agrega `ngCspNonce="espiga123"` al `<app-root>` de `src/index.html` (ejemplo 2) y recarga. Debes ver: el título café, la consola sin errores y, en Elementos, `<style nonce="">`.
 3. Quita el atributo y agrega `{ provide: CSP_NONCE, useValue: 'espiga123' }` en `app.config.ts` (ejemplo 3). Debes ver: el título café otra vez.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Content Security Policy con ngCspNonce y CSP_NONCE», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** el título sale café desde el paso 1 → la cabecera no está llegando; en F12 → Red, toca la petición de la página y busca `Content-Security-Policy` en los encabezados de respuesta. Sigue negro en el paso 2 → el nonce no coincide letra por letra con el de la cabecera (`espiga123`).
 
 ### Tema 6: Trusted Types · Integración · 20 min
@@ -623,9 +611,6 @@ Los `bypass…` usan la política `angular#unsafe-bypass`. Al agregarla a la cab
 #### Comprueba que funciona
 
 1. Con la cabecera `require-trusted-types-for 'script'; trusted-types angular angular#bundler` puesta, abre el comentario con trampa del tema 2 (ejemplo 2). Debes ver: «¡Buen producto!» en negrita y la imagen rota, igual que sin la cabecera.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Trusted Types», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** «Pintar» sí escribe «Pan de bono» → la cabecera no llega o le falta `require-trusted-types-for 'script'`; revísala en F12 → Red. La caja queda vacía pero no ves el mensaje → abre la consola antes de tocar «Pintar».
 
@@ -791,9 +776,6 @@ Configuration error: found both withXsrfConfiguration() and withNoXsrfProtection
 
 1. Guarda `app.config.ts`, `app.ts` y `app.html` del ejemplo 1, crea la cookie `XSRF-TOKEN=abc123` (en el servidor de prueba, o en la consola con `document.cookie = 'XSRF-TOKEN=abc123'`) y toca «Enviar pedido». Debes ver: en F12 → Red, la petición `pedidos` con el encabezado `X-XSRF-TOKEN: abc123`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CSRF/XSRF con HttpClient», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** ninguna petición lleva la cabecera → la cookie no existe para esa dirección; revisa en F12 → Application → Cookies que esté `XSRF-TOKEN`. La página no dice «Pedido enviado» → tu servidor no tiene `/api/pedidos`; la cabecera se ve igual en Red, aunque la respuesta sea un error.
 
 ### Tema 8: El error más común · Integración · 10 min
@@ -897,9 +879,6 @@ El párrafo es lo que se ve dentro del recuadro del `<iframe>`: cargó `mapa.htm
 #### Comprueba que funciona
 
 1. Guarda `public/mapa.html`, `app.ts` y `app.html` del ejemplo 1. Debes ver: «Dónde estamos», el recuadro vacío y, en la consola, `ERROR RuntimeError: NG0904: unsafe value used in a resource URL context`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el recuadro dice que no encuentra la página → `mapa.html` no está en la carpeta `public` (al lado de `src`). El build marca un error en `mapa()` → el `app.html` del ejemplo 2 va sin paréntesis, `[src]="mapa"`, porque ya no es un signal.
 

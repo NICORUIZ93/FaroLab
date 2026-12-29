@@ -131,6 +131,8 @@ Como columnas forman una matriz triangular con diagonal \((1, 1, 1)\): \(\det = 
 2. La suma de dos de sus elementos sigue dentro.
 3. Un múltiplo de un elemento sigue dentro.
 
+#### Ejemplos
+
 **Ejemplo resuelto 1.** La recta \(y = 2x\) en el plano **sí** es subespacio: contiene \((0,0)\); \((1,2) + (3,6) = (4,8)\) cumple \(y = 2x\); y \(5\cdot(1,2) = (5,10)\) también.
 
 **Ejemplo resuelto 2.** La recta \(y = 2x + 1\) **no** lo es: el punto \((0,0)\) no está.
@@ -138,8 +140,6 @@ Como columnas forman una matriz triangular con diagonal \((1, 1, 1)\): \(\det = 
 **Ejemplo resuelto 3.** Los polinomios de grado 2 o menor forman un espacio de **dimensión 3**, con base \(\{1, x, x^2\}\): tres números describen cada polinomio.
 
 **Por qué importa el cero.** Si multiplicas cualquier elemento por 0 obtienes el vector cero, así que un conjunto cerrado al escalar tiene que contenerlo.
-
-#### Ejemplos
 
 > **Error común:** creer que toda recta es un subespacio. Solo las que pasan por el origen.
 

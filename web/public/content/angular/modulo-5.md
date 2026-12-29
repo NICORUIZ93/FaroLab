@@ -902,9 +902,6 @@ Dentro de un `display: flex` (o `grid`), cada hijo pasa a ser una caja: la tarje
 2. Agrega `display: block;` como en el ejemplo 2 y guarda. Debes ver: un solo borde que rodea título y precio; al repetir el comando de la consola, ya no dice `'inline'`.
 3. Quita `display: block` y pon la tarjeta dentro de `.fila` como en el ejemplo 3. Debes ver: una sola caja otra vez, aunque falte `display: block`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** la consola responde `null` o un error al leer → la etiqueta no está en la página o se llama distinto; revisa `<app-tarjeta-producto />` en `app.html`. Nada cambia en el paso 2 → `tarjeta-producto.css` no se guardó.
 
 ### Tema 9: Angular Material · Integración · 35 min

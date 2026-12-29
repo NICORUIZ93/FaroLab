@@ -146,9 +146,6 @@ Los tres se guardaron, aunque `P-003` tiene un total que es texto. La flexibilid
 1. Ejecuta los dos archivos en orden.
 2. Ejecuta otra vez `flexible.js`: falla con `E11000 duplicate key`, porque `_id` no se puede repetir.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Tu primer documento», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si dice `No such container`, ejecuta `docker compose up -d --wait`.
 
 ### Tema 2: Moverte por mongosh · Fundamentos · 30 min

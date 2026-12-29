@@ -43,13 +43,6 @@ paso: \(y' = 2x\). Ya está: la igualdad \(y' = 2x\) es una ecuación diferencia
 paso: Resultado comprobado: 2x.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Para arrancar»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: La idea en pocas palabras · Fundamentos · 10 min
 
 #### Explicación
@@ -67,13 +60,6 @@ paso: Resultado comprobado: 2x.
 #### Ejemplos
 
 ![Familia de soluciones de y′ = −y y la que pasa por (0, 4)](/content/figures/ecuaciones-diferenciales/familia-soluciones.svg)
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La idea en pocas palabras»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: La escalera resuelta · Fundamentos · 25 min
 
@@ -116,13 +102,6 @@ La derivada más alta es \(y''\). **Orden 2.**
 #### Ejemplos
 
 > **Error común:** comprobar la solución en un solo punto. Que coincida en \(x = 0\) no basta: tiene que coincidir para todo \(x\) del intervalo.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La escalera resuelta»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Tu escalera · Fundamentos · 35 min
 
@@ -252,13 +231,6 @@ paso: \(1/C = 1/2\), así que \(C = 2\) y \(y = \dfrac{1}{2 - x}\). Solo vale pa
 paso: Resultado comprobado: 1/(2 - x).
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Tu escalera»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 5: ¿Es solución o no? Y una aplicación real · Aplicación · 20 min
 
 #### Explicación
@@ -311,13 +283,6 @@ solucion: \(T(10) = 20 + 70e^{-1} \approx 20 + 25{,}75 = 45{,}75\,^\circ\text{C}
 paso: \(T(10) = 20 + 70e^{-1} \approx 20 + 25{,}75 = 45{,}75\,^\circ\text{C}\).
 paso: Resultado comprobado: 45.75.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «¿Es solución o no? Y una aplicación real»:** revisa signos, unidades y cada paso algebraico.
 
 ## Problemas de tu libro
 

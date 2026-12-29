@@ -174,8 +174,6 @@ documentos: 3
 #### Comprueba que funciona
 
 Hay **3** documentos, no 4: el inválido nunca llegó a la base. Si el comando se queda esperando y falla, el contenedor no está arrancado (`docker ps`).
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Modelar documentos con Mongoose», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Consultas y pipelines de agregación · Aplicación · 45 min
 
 #### Explicación
@@ -235,8 +233,6 @@ con índice -> devueltos: 2 · documentos leídos: 2
 #### Comprueba que funciona
 
 Ana suma `120000` en 2 pedidos. Sin índice MongoDB lee los 3 documentos para devolver 2; con índice lee solo 2. Con millones de documentos esa diferencia es la que se nota.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Consultas y pipelines de agregación», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Soft-delete y trazabilidad · Aplicación · 35 min
 
 #### Explicación

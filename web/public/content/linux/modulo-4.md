@@ -131,9 +131,6 @@ overlay         252G   62G   11G  86% /
 1. Ejecuta el ejemplo. Tus cifras serán distintas: lo importante es saber leerlas.
 2. Busca la carpeta más pesada de tu `~` con `du -sh ~/* | sort -h`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Diagnóstico rápido de CPU, memoria RAM y espacio en disco (df, du, uptime)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** un disco al 100 % hace fallar escrituras aunque haya memoria.
 
 ### Tema 3: Sesiones persistentes con tmux y lectura de /proc · Aplicación · 40 min
@@ -180,9 +177,6 @@ State:	S (sleeping)
 
 1. Ejecuta el ejemplo y después repítelo a mano con `tmux new -s practica`.
 2. Sal con `Ctrl+b d` y vuelve con `tmux attach -t practica`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Sesiones persistentes con tmux y lectura de /proc», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** instala `tmux` con el comando del módulo 0.
 

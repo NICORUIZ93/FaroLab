@@ -62,13 +62,6 @@ El curso está ordenado por dependencia matemática, no por capítulos del libro
 
 **Por qué este orden.** No se puede analizar estabilidad sin polos, ni calcular polos sin resolver \(s^2+bs+c=0\), ni obtener \(G(s)\) sin Laplace. Cada módulo usa solo lo anterior.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El mapa del curso»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Cómo está armado cada módulo
 
 #### Explicación
@@ -84,13 +77,6 @@ Cada tema sigue tres pasos:
 #### Ejemplos
 
 **Qué NO hacer.** Copiar la solución y decir "entiendo". El examen pide producir el desarrollo, no reconocerlo. Tapa la solución, resuelve, y solo entonces compara.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Cómo está armado cada módulo»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Plan de estudio y diagnóstico
 
@@ -117,13 +103,6 @@ Cada tema sigue tres pasos:
 #### Ejemplos
 
 **La regla de oro del curso.** Toda respuesta numérica se comprueba con un caso límite: \(s=0\) (continua), \(t\to\infty\) (valor final), \(\omega\to0\) o \(\omega\to\infty\) (Bode). Si el límite no coincide, hay un error antes de seguir.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Plan de estudio y diagnóstico»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Entorno de trabajo (opcional)
 
@@ -179,9 +158,3 @@ G(s) &= \frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), caps. 1–2; Nise, *Sistemas de control moderno*, cap. 1.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Entorno de trabajo (opcional)»:** revisa signos, unidades y cada paso algebraico.

@@ -109,9 +109,6 @@ compila bien
 
 1. Lista los archivos del proyecto. Debes ver: `./src/main/java/co/reparto/api/RepartoApiApplication.java` y `./build.gradle.kts`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: un proyecto nuevo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `unzip: command not found` → instala `unzip` o abre el zip con tu explorador. `curl` baja un archivo vacío o con un error → revisa que tengas internet y que escribiste `bootVersion=4.2.0` sin espacios. Gradle se queja de la versión de Java → ejecuta `java -version`; debe decir 25, y si no, apunta `JAVA_HOME` al JDK 25.
 
 ### Tema 2: `SseEmitter` y la lista de quién está mirando · Aplicación · 25 min

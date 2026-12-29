@@ -62,9 +62,6 @@ Este capítulo todavía no construye el servicio de la salida de arriba: eso lle
 1. En la carpeta `reparto-pruebas` ejecuta `./gradlew test` (en PowerShell, `.\gradlew test`). Debes ver: las siete pruebas de `LiquidadorTest` en `PASSED`, incluida `modalidadDesconocidaSeRechaza() PASSED`, y `BUILD SUCCESSFUL`.
 2. Ejecuta `java -version`. Debes ver: una primera línea con el número 25, por ejemplo `openjdk version "25.0.5.1"`. Los ejemplos de Java puro de este capítulo lo necesitan.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `modalidadDesconocidaSeRechaza()` sale en `FAILED`, quedó sin hacer el paso verde del tema 8 del capítulo 7 → copia `Modalidad.java` y `Liquidador.java` de su ejemplo 2. Si `./gradlew` no existe, estás en otra carpeta → entra a `reparto-pruebas` con `cd`.
 
 ### Tema 2: El problema: el controlador que lo hace todo · Fundamentos · 15 min
@@ -192,9 +189,6 @@ Este controlador es solo para leer: todavía no tienes un proyecto de Spring don
 1. Con la línea `long tarifa = 6000 + 1500L * pesoKg;`, calcula a mano la tarifa de 2 kg. Debes ver: `9000`, el mismo número de la respuesta `{"cliente":"Ana Gómez","tarifa":9000}`.
 
 2. Busca la línea `int pesoKg = (Integer) body.get("pesoKg");`. Debes ver: que convierte el peso a número sin revisar si llegó como texto; por eso `"pesoKg":"2"` termina en `HTTP/1.1 500`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El problema: el controlador que lo hace todo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si tu cuenta del paso 1 da `15000`, sumaste antes de multiplicar → primero `1500 × 2 = 3000` y después `6000 + 3000`. Si no encuentras la regla de los 50 kg, está en el bloque `// 2.`, en la condición `pesoKg > 50`.
 
@@ -329,9 +323,6 @@ Prueba de las reglas: OK
 
 1. En la carpeta `hexagonal-idea`, guarda el ejemplo 1 como `Hexagono.java` y ejecuta `java Hexagono.java`. Debes ver: `2 kg cuestan $9000` y `¿Se aceptan 51 kg? false`. Las reglas funcionan sin HTTP ni base de datos.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La idea del hexágono: adentro y afuera», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si sale `Prueba de las reglas: FALLÓ`, cambiaste un número de `Reglas` al copiar → la tarifa de 2 kg debe dar 9000. Si Java dice que no encuentra la clase principal, la clase `Hexagono` debe ser la primera del archivo, como en el ejemplo.
 
 ### Tema 4: Puertos: los enchufes · Fundamentos · 15 min
@@ -455,9 +446,6 @@ Ahora hay un puerto a cada lado del centro: por `EntregarPedido` entran los pedi
 #### Comprueba que funciona
 
 1. Guarda el ejemplo 1 como `Entregas.java` y ejecuta `java Entregas.java`. Debes ver: `[consola] Ana Gómez: Tu pedido fue entregado`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Puertos: los enchufes», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el compilador dice que `ServicioEntregas` no es abstracta y no sobrescribe `entregar`, al método le falta `public` → los métodos que cumplen una interfaz deben ser `public`. Si sale `NullPointerException`, `main` creó el servicio sin pasarle `new NotificadorConsola()`.
 
@@ -644,9 +632,6 @@ Con el adaptador falso se revisa el centro sin SMS, sin red y en milisegundos. E
 
 1. Guarda el ejemplo 1 (con `NotificadorSms`) como `Entregas.java` y ejecuta `java Entregas.java`. Debes ver: `[SMS a 300 123 4567] Tu pedido fue entregado, Ana Gómez`. Cambió el adaptador; el servicio no.
 2. Cambia por el ejemplo 2, con `NotificadorFalso`, y ejecuta. Debes ver: `Avisos anotados: [Ana Gómez: Tu pedido fue entregado]` y `Prueba: OK`, sin ninguna línea de SMS ni de consola.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Adaptadores: los adaptadores de viaje», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 1 sale todavía `[consola] ...`, en `main` sigue `new NotificadorConsola()` → cámbialo por `new NotificadorSms(...)`. Si en el paso 2 sale `Prueba: FALLÓ` o la lista vacía, al servicio le pasaste otro adaptador en vez de `falso`.
 
@@ -844,9 +829,6 @@ Ahora `adentro` no importa nada y `afuera` importa `adentro`: todas las flechas 
 2. Ejecuta `grep -rn "^import" adentro afuera | sort` (en Windows, usa la terminal de Git Bash). Debes ver: `adentro/ServicioEntregas.java:3:import afuera.NotificadorSms;`, la flecha al revés.
 3. Cambia `enviar` por `mandar` en `afuera/NotificadorSms.java` y ejecuta `java Main.java`. Debes ver: `adentro/ServicioEntregas.java:10: error: cannot find symbol`. Se rompió el centro por un cambio de afuera.
 4. Deja los cuatro archivos del ejemplo 3, ejecuta `java Main.java` y el mismo `grep`. Debes ver: la línea del SMS otra vez y, como único import, `afuera/NotificadorSms.java:3:import adentro.Notificador;`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La regla de dependencias (Dependency Rule)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si Java dice que no encuentra el paquete `adentro`, ejecutaste el comando desde dentro de una subcarpeta → vuelve a la carpeta donde está `Main.java`. Si el paso 4 todavía muestra `import afuera`, quedó la versión vieja de `adentro/ServicioEntregas.java`.
 

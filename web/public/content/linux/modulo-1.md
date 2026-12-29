@@ -178,9 +178,6 @@ wc: enero.csv: No such file or directory
 1. Ejecuta el ejemplo: sin `-print0`, `wc` recibe `datos/ventas` y `enero.csv` por separado y falla.
 2. Busca archivos de más de 0 bytes con `-size +0`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Buscar archivos por nombre, tamaño y antigüedad con find y xargs», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** las comillas en `"*.csv"` evitan que el shell expanda el patrón antes que `find`.
 
 ## Autoevaluación del capítulo

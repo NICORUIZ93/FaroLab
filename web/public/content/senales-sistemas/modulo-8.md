@@ -43,13 +43,6 @@ Las raíces del numerador son los **ceros**, las del denominador son los **polos
 - \(H(s)=\dfrac{1/(sC)}{R+1/(sC)}=\dfrac{1}{1+RCs}\).
 - **Polo** en \(s=-1/(RC)\) (y sin ceros finitos). Con \(R=1\,\text{k}\Omega\), \(C=1\,\mu\text{F}\): polo en \(s=-1000\,\text{rad/s}\), la frecuencia de corte.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Circuitos en s, función de transferencia, polos y ceros»:** revisa signos, unidades y cada paso algebraico.
-
 ## Taller 8: Un RLC con el capacitor ya cargado
 
 > **Qué vas a resolver:** \(R = 6\ \Omega\), \(L = 1\ \text{H}\), \(C = 0{,}125\ \text{F}\) en serie con una fuente de 12 V que se conecta en \(t=0\). El capacitor ya estaba a 4 V.
@@ -210,13 +203,6 @@ Perdió la energía guardada. \(\mathcal{L}\{L\frac{di}{dt}\} = sLI(s)-Li(0^-)\)
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(G(s) = \frac{Y(s)}{U(s)}\) (con condiciones iniciales nulas); estabilidad \(\iff \operatorname{Re}(\text{polos}) < 0\).

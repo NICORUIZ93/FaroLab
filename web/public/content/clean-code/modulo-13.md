@@ -93,9 +93,6 @@ La aplicación crea sus beans (`PedidoService`, los adaptadores), dice `Started`
 1. En la carpeta `reparto` del capítulo 12 ejecuta `./gradlew bootRun`. Debes ver: `Started RepartoApplication in ...` y, enseguida, `BUILD SUCCESSFUL`. La aplicación se apaga sola porque todavía no tiene servidor web.
 2. Ejecuta `./gradlew test`. Debes ver: `RepartoApplicationTests > laAplicacionArranca() PASSED`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si sale `APPLICATION FAILED TO START` con `required a bean of type ... PedidoRepository`, quedó sin hacer el arreglo del tema 6 del capítulo 12 → devuelve el `@Bean` `pedidoRepository()` a `PedidoConfig`. Si aparecen líneas de `Pedido ... tarifa`, no borraste `PedidosDeEjemplo.java`.
 
 ### Tema 2: Spring Web: el servidor que escucha HTTP · Fundamentos · 10 min
@@ -188,9 +185,6 @@ Date: Wed, 09 Dec 2026 03:24:46 GMT
 
 1. Cambia las dos líneas de `dependencies` en `build.gradle`, guarda y ejecuta `./gradlew bootRun`. Debes ver: `Tomcat initialized with port 8080 (http)`, `Tomcat started on port 8080 (http)` y `Started RepartoApplication`. Esta vez la terminal se queda esperando, sin `BUILD SUCCESSFUL`.
 2. Con la aplicación encendida, abre otra terminal y ejecuta `curl -si localhost:8080/pedidos`. Debes ver: `HTTP/1.1 404` y en el cuerpo `"error":"Not Found","path":"/pedidos"`. El servidor responde, aunque aún nadie atiende esa ruta.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Spring Web: el servidor que escucha HTTP», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si la aplicación sigue apagándose sola, Gradle no recargó las dependencias porque el archivo no se guardó → guarda `build.gradle` y vuelve a ejecutar. Si dice `Port 8080 was already in use`, quedó otra aplicación encendida → ciérrala con Ctrl+C en su terminal.
 
@@ -315,9 +309,6 @@ La primera línea ahora dice `201`. El cuerpo sigue mostrando el dominio por den
 #### Comprueba que funciona
 
 1. Guarda `PedidoController.java` del ejemplo 1, detén la aplicación con Ctrl+C, vuelve a ejecutar `./gradlew bootRun` y, en otra terminal, envía el `curl` del ejemplo. Debes ver: `{"id":{"valor":"<un id>"},"tarifa":{"pesos":9000}}`. Spring devolvió los records del dominio tal cual.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@RestController y @PostMapping», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sigues recibiendo `404`, no reiniciaste `bootRun` después de guardar → Ctrl+C y vuelve a arrancar. Si el `curl` responde `415`, falta `-H 'Content-Type: application/json'`. En Windows, si el JSON da error de comillas, ejecuta el `curl` desde Git Bash.
 
@@ -581,9 +572,6 @@ El primer `curl` crea el pedido; el segundo usa su id (el tuyo será otro). `Ped
 1. Guarda `CrearPedidoRequest.java`, `PedidoCreadoResponse.java` y el controlador del ejemplo 1, reinicia y envía el `curl` del ejemplo. Debes ver: `HTTP/1.1 201` y `{"id":"<un id>","tarifa":9000}`, ya sin `valor` ni `pesos`.
 2. Guarda los cuatro archivos del ejemplo 2, reinicia y crea un pedido con el primer `curl`. Debes ver: `{"id":"<un id>","tarifa":9000}`. Copia ese id.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «DTOs de request y response y su mapeo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el GET responde `404` o `500`, usaste un id de antes de reiniciar → el repositorio está en memoria y se vacía en cada arranque; crea el pedido otra vez y usa ese id. Si `PedidoService` no compila, le falta `implements ConsultarPedidoUseCase` o su método `consultar`.
 
 ### Tema 5: Errores del dominio a HTTP con ProblemDetail · Aplicación · 20 min
@@ -731,9 +719,6 @@ Cada excepción del dominio tiene su código HTTP en un solo lugar del adaptador
 #### Comprueba que funciona
 
 1. Con el código del tema 4, envía el pedido de 80 kg y luego el GET al id `00000000-0000-0000-0000-000000000001`. Debes ver: `HTTP/1.1 500` en los dos, y en la terminal de `bootRun` las líneas `ReglaDeNegocioException: El peso debe estar entre 1 y 50 kg: 80` y `PedidoNoEncontradoException: No existe el pedido ...`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Errores del dominio a HTTP con ProblemDetail», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si después de agregar `ErroresWeb` sigue el `500`, a la clase le falta `@RestControllerAdvice` o quedó fuera del paquete `co.reparto.pedidos` → revisa la anotación y la ruta. Si el `Content-Type` no dice `application/problem+json`, el método no devuelve un `ProblemDetail`.
 

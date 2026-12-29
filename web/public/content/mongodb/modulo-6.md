@@ -166,9 +166,6 @@ En la segunda, `luis` ya había recibido el abono dentro de la transacción. Al 
 1. Ejecuta el ejemplo.
 2. Explica qué habría pasado sin transacción: `luis` se quedaría con 500 que nadie pagó.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Transacciones entre documentos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si dice que las transacciones exigen un conjunto de réplicas, usa el Compose de este capítulo.
 
 ### Tema 3: Aislamiento y conflictos · Experto · 40 min
@@ -239,9 +236,6 @@ apagado
 
 1. Ejecuta los ejemplos.
 2. Di quién debe reintentar tras el conflicto: la segunda transacción, desde el principio y leyendo de nuevo.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Aislamiento y conflictos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `withTransaction` reintenta solo; aquí se abre a mano para ver el error.
 

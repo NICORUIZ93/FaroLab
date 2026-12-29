@@ -88,13 +88,6 @@ El LQR produce ganancias \(K\) menores: el actuador se mueve menos (control más
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El costo cuadrático y la ecuación de Riccati»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Robustez del LQR · Experto · 40 min
 
 #### Explicación
@@ -106,13 +99,6 @@ El LQR SISO tiene garantías clásicas de robustez: **margen de fase de al menos
 #### Ejemplos
 
 > **Error común:** elegir \(Q\) o \(R\) no definidas positivas; la ecuación de Riccati deja de tener solución estabilizante.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Robustez del LQR»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Sistemas no lineales y estabilidad de Lyapunov · Experto · 50 min
 

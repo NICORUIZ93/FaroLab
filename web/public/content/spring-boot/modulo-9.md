@@ -136,9 +136,6 @@ En una terminal, `java ServicioZonas.java` lo arranca (desde la carpeta `servici
 2. En otra terminal, pide `curl -s -u operador:operador123 "localhost:8080/tarifas?km=5"`. Debes ver: `{"km":5,"valor":9000,"minutosMaximos":60}`.
 3. En una tercera terminal, desde la carpeta `servicio-zonas`, ejecuta `java ServicioZonas.java` y luego `curl -s localhost:9090/zonas/Chapinero`. Debes ver: `Servicio de zonas escuchando en el puerto 9090 (modo normal)` y `{"barrio":"Chapinero","zona":"NORTE","recargo":2000}`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `java ServicioZonas.java` dice `Address already in use`, otro programa usa el puerto 9090 → ciérralo o detén el servicio anterior con Ctrl+C. Si la tarifa responde `401`, te faltó `-u operador:operador123`.
 
 ### Tema 2: RestClient · Fundamentos · 20 min
@@ -414,9 +411,6 @@ El servicio de zonas respondió `404`; `RestClient` lo convierte en la excepció
 #### Comprueba que funciona
 
 1. Con el servicio de zonas encendido, guarda los archivos del ejemplo 1 y reinicia `reparto-api`. Pide `curl -s -u operador:operador123 "localhost:8080/tarifas?km=5&barrio=Chapinero"`. Debes ver: `"zona":"NORTE","valor":11000`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «RestClient», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `reparto-api` no arranca y dice `Binding to target co.reparto.api.config.RepartoProperties failed` con `zonasUrl`, falta `zonas-url: http://localhost:9090` dentro de `reparto:` en `application.yml`. Si la tarifa da `500` con Chapinero, el servicio de zonas está apagado.
 
@@ -723,9 +717,6 @@ Para Chapinero: el intento original y 3 reintentos (`maxRetries = 3`), y luego `
 
 1. Arranca `java ServicioZonas.java falla 2` y, sin `@Retryable`, pide la tarifa tres veces. Debes ver: dos respuestas `"status":500` y la tercera con `"valor":11000`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Reintentos con @Retryable», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si solo aparece un intento, falta `@EnableResilientMethods` en `RepartoApiApplication` o el `import` de `Retryable` es de otro paquete: debe ser `org.springframework.resilience.annotation.Retryable`.
 
 ### Tema 5: @Cacheable y @CacheEvict · Aplicación · 20 min
@@ -1015,9 +1006,6 @@ Antes de vaciar, una sola petición al servicio; después del `DELETE` (respuest
 2. Pide `curl -si -u operador:operador123 -X DELETE localhost:8080/zonas/cache`. Debes ver: `HTTP/1.1 204`.
 3. Pide la tarifa de Chapinero otra vez. Debes ver: `Petición 2: GET /zonas/Chapinero -> 200` en la terminal del servicio.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@Cacheable y @CacheEvict», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el servicio recibe una petición por cada tarifa, falta `@EnableCaching` (en `CacheConfig`) o `@Cacheable("zonas")` en `ZonaClient.consultar`. Si las pruebas fallan con `No qualifying bean of type 'org.springframework.cache.CacheManager'`, `@EnableCaching` sigue en `RepartoApiApplication`.
 
 ### Tema 6: Caché con Redis en Docker · Integración · 20 min
@@ -1253,9 +1241,6 @@ La terminal del servicio de zonas sigue mostrando una sola petición: después d
 1. Haz que `Zona` implemente `Serializable`, reinicia y pide la tarifa dos veces. Debes ver: `"valor":11000` las dos veces y una sola petición en la terminal del servicio de zonas.
 2. Reinicia `reparto-api` y pide la tarifa otra vez. Debes ver: la respuesta con `"valor":11000` y ninguna petición nueva en el servicio de zonas.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Caché con Redis en Docker», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `docker compose exec` dice `service "redis" is not running`, `reparto-api` está apagada (Spring Boot apaga los contenedores al detenerse) o te falta el servicio `redis` en `compose.yaml`. Si Docker no responde, arráncalo antes de `bootRun`.
 
 ### Tema 7: El error más común: el timeout por defecto · Integración · 10 min
@@ -1431,9 +1416,6 @@ En unos 3 segundos (el límite de lectura de 2 más el arranque de la conexión)
 1. Quita el bloque `spring.http.clients`, vacía Redis con `docker compose exec redis redis-cli flushall`, arranca `java ServicioZonas.java lento 60` y reinicia `reparto-api`. Debes ver: `OK` al vaciar Redis.
 
 2. Vuelve a poner el bloque, reinicia y pide la tarifa con `time curl -si`. Debes ver: `HTTP/1.1 500` en unos 3 segundos.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: el timeout por defecto», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el ejemplo 1 la tarifa responde enseguida con `"valor":11000`, la zona salió de Redis: vacíala con `flushall` antes de pedirla.
 

@@ -89,8 +89,6 @@ CAF-001 -> stock restante: 7
 2. **Si no ves eso:** recuerda que solo la clase que coincide con el nombre del archivo (`DemoProducto`) puede llevar `public`.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Clases, objetos, constructores y encapsulación real», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Modelos inmutables sin boilerplate con `record` · Aplicación · 40 min
 
 #### Explicación
@@ -151,8 +149,6 @@ Subtotal (centavos): 2980
 2. **Si no ves eso:** verifica que tu compilador es JDK 16 o superior (`javac --version`, idealmente JDK 25).
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Modelos inmutables sin boilerplate con `record`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Interfaces, polimorfismo y composición sobre herencia · Aplicación · 45 min
 
 #### Explicación
@@ -231,8 +227,6 @@ VIP 15%: 8500
 1. **Si no ves eso:** revisa que `DescuentoPorcentaje` usa `implements ReglaDescuento` y que `aplicar` es `public`.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Interfaces, polimorfismo y composición sobre herencia», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 4: Jerarquías cerradas con `sealed interface` y `record` · Aplicación · 45 min
 
 #### Explicación
@@ -298,8 +292,6 @@ Transferencia Nequi ref TX-901
 2. **Si no ves eso:** asegúrate de no haber agregado una rama `default` que oculte el chequeo de exhaustividad.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Jerarquías cerradas con `sealed interface` y `record`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 5: Pattern matching con guardas (`when`) y desestructuración de records · Aplicación · 45 min
 
 #### Explicación
@@ -357,8 +349,6 @@ Tarjeta 3 cuotas: 2000
 1. **Si no ves eso:** revisa que usas Java 21+ (en Java 25 incluso puedes usar `_` en lugar de `String f` si no usas la variable).
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Pattern matching con guardas (`when`) y desestructuración de records», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 6: Enums enriquecidos con atributos y reglas de negocio · Aplicación · 35 min
 
 #### Explicación
@@ -424,8 +414,6 @@ ENTREGADO -> cancelable=false, reembolso=false
 1. **Si no ves eso:** revisa que pusiste `;` al final de la lista de constantes (`ENTREGADO(false, false);`) antes de declarar los campos.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Enums enriquecidos con atributos y reglas de negocio», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 7: Inmutabilidad real en records que contienen colecciones · Aplicación · 35 min
 
 #### Explicación
@@ -482,8 +470,6 @@ Pedido protegido: [CAF-001, PAN-002]
 3. **Si no ves eso:** revisa que asignaste `items = List.copyOf(items);` (sin escribir `this.items = ...`, ya que el constructor compacto asigna el parámetro al campo al finalizar).
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Inmutabilidad real en records que contienen colecciones», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 8: Clases anidadas estáticas frente a internas (fuga de `this$0`) · Aplicación · 35 min
 
 #### Explicación

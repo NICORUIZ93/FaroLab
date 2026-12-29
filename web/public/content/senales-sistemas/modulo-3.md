@@ -51,13 +51,6 @@ El error más frecuente al evaluar \(\int_{-\infty}^{\infty} x(\tau) h(t - \tau)
 - \(= e^{-t}\int_0^t e^{\tau}\,d\tau = e^{-t}(e^{t}-1) = \mathbf{(1-e^{-t})\,u(t)}\).
 - Tiende a 1 cuando \(t\to\infty\): el sistema de primer orden carga hacia su valor final.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «De dónde sale la integral de convolución»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Convolución gráfica y estabilidad BIBO · Aplicación · 35 min
 
 #### Explicación
@@ -66,11 +59,11 @@ El error más frecuente al evaluar \(\int_{-\infty}^{\infty} x(\tau) h(t - \tau)
 
 Para evaluar \(\int x(\tau)h(t-\tau)\,d\tau\) gráficamente: (1) dibuja \(x(\tau)\) y \(h(\tau)\); (2) **voltea** \(h(-\tau)\); (3) **desplaza** a \(h(t-\tau)\); (4) **multiplica e integra** el área superpuesta según los intervalos de \(t\). Además, un sistema LTI es BIBO estable si y solo si su respuesta al impulso es absolutamente integrable: \(\boxed{\,\int_{-\infty}^\infty \lvert h(t)\rvert\,dt < \infty\,}\).
 
+#### Ejemplos
+
 **Ejemplo resuelto paso a paso: Convolución gráfica de dos pulsos**
 
 Calcula \(y(t) = x(t) * h(t)\) donde \(x(t) = u(t) - u(t-2)\) (pulso rectangular de ancho 2) y \(h(t) = u(t) - u(t-1)\) (pulso de ancho 1).
-
-#### Ejemplos
 
 - **Paso 1 — Refleja y desplaza \(h(\tau) \to h(t-\tau)\):** El pulso \(h(t-\tau)\) tiene soporte en \([t-1,\, t]\) con altura \(1\).
   - \(t < 0\) o \(t > 3\): sin traslape \(\implies y(t) = 0\).
@@ -78,13 +71,6 @@ Calcula \(y(t) = x(t) * h(t)\) donde \(x(t) = u(t) - u(t-2)\) (pulso rectangular
   - \(1 \le t \le 2\): \(h(t-\tau)\) cae completo dentro de \([0,2]\), área constante \(= 1\).
   - \(2 < t \le 3\): traslape en \([t-1, 2]\), área \(= 3 - t\).
 - **Paso 3 — Resultado y chequeo BIBO:** Forma un trapecio continuo de altura \(1\) y soporte \([0,3]\). Como \(\int_{-\infty}^\infty |h(t)|\,dt = 1 < \infty\), el sistema es **BIBO estable**.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Convolución gráfica y estabilidad BIBO»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 3: Sumar ecos, primero con números y después con integrales
 
@@ -257,13 +243,6 @@ Lo que entró en el instante \(\tau\) lleva actuando \(t-\tau\) segundos, y por 
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(y(t) = \int_{-\infty}^\infty x(\tau)h(t - \tau)\,d\tau\); BIBO \(\iff \int_{-\infty}^\infty \lvert h(t)\rvert\,dt < \infty\).

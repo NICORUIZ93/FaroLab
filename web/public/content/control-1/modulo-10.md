@@ -60,13 +60,6 @@ e_{ss} &= \lim_{t\to\infty}e(t) = \lim_{s\to0}sE(s) = \lim_{s\to0}\frac{sR(s)}{1
 
 **Condición de validez.** Todos los polos de \(sE(s)\) deben estar en el semiplano izquierdo. Si el lazo es inestable, el "error final" no existe: la salida diverge.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Fórmula general del error»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Tipo de sistema y constantes
 
 #### Explicación
@@ -90,6 +83,8 @@ K_a &= \lim_{s\to0}s^2G(s)
 **Por qué un tipo 1 no tiene error ante escalón.** El integrador hace \(G(0)\to\infty\), así que \(1/(1+K_p)=0\). El integrador acumula el error hasta anularlo.
 
 **Por qué el tipo 0 no puede seguir una rampa.** Su salida tiende a un valor constante, pero la rampa crece sin límite: el error crece indefinidamente.
+
+#### Ejemplos
 
 **Ejemplo resuelto 1.** \(G(s)=\dfrac{50}{(s+5)(s+10)}\), realimentación unitaria, escalón unitario.
 
@@ -215,16 +210,7 @@ Hay dos cambios de signo en la primera columna (\(7 \to -61.4 \to 500\)): dos po
 
 </details>
 
-#### Ejemplos
-
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 7.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Tipo de sistema y constantes»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 10: Perseguir un blanco que se mueve
 

@@ -49,9 +49,6 @@ Dos archivos de prueba, los dos en `adapters`. Ni una regla del negocio está pr
 
 1. En el proyecto de tres módulos del capítulo 16 ejecuta `./gradlew :adapters:test --tests '*ArquitecturaTest'`. Debes ver: las cuatro reglas en `PASSED` y `BUILD SUCCESSFUL`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `laWebSoloUsaPuertosDeEntrada` sale en `FAILED`, el controlador quedó pidiendo `PedidoService` del ejemplo 2 del tema 4 del capítulo 16 → vuelve a `ConsultarPedidoUseCase`. Si `find` no lista nada, la terminal no está en la raíz `reparto`, donde está `settings.gradle`.
 
 ### Tema 2: Pruebas del dominio con JUnit puro · Fundamentos · 15 min
@@ -262,9 +259,6 @@ Cinco pruebas fallan y dicen qué esperaban y qué recibieron. Vuelve a `1_500` 
 
 1. Cambia `DineroTest.java` por el del ejemplo 2, agrega `PedidoTest.java` y ejecuta. Debes ver: once líneas en `PASSED`, entre ellas `[4] "50", "81000" PASSED` y `noSeEntregaUnPedidoSinConductor() PASSED`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Pruebas del dominio con JUnit puro», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `:domain:test` no ejecuta ninguna prueba, las guardaste en `domain/src/main/java` en vez de `domain/src/test/java`. Si sale `package org.junit.jupiter.params does not exist`, a `domain/build.gradle` le falta `junit-jupiter` completo, que trae las pruebas parametrizadas.
 
 ### Tema 3: El servicio con adaptadores falsos · Fundamentos · 15 min
@@ -420,9 +414,6 @@ Ni Spring ni Mockito: solo `new`. `entregarAvisaAlCliente` recorre el ciclo comp
 #### Comprueba que funciona
 
 1. Abre `PedidoServiceTest.java` y busca en `entregarAvisaAlCliente` las dos aserciones del final. Debes ver: una que revisa `EstadoPedido.ENTREGADO` y otra que revisa `notificador.enviados`, el texto exacto del aviso. La prueba usa solo `new`, sin Spring ni Mockito.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El servicio con adaptadores falsos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sale `package org.junit.jupiter.api does not exist`, a `application/build.gradle` le faltan las líneas de JUnit del capítulo 16. Si los falsos no compilan con `does not override`, al método `avisar` o `guardar` le falta `public`.
 
@@ -642,9 +633,6 @@ La primera prueba revisa el `201` y el JSON plano; la segunda, que una `ReglaDeN
 1. Guarda `PedidoControllerTest.java` del ejemplo 1 (con tres `@MockitoBean`) y ejecuta `./gradlew :adapters:test --tests '*PedidoControllerTest'`. Debes ver: `FAILED` en las dos pruebas y `No qualifying bean of type 'co.reparto.pedidos.application.port.in.ConsultarPedidoUseCase' available`.
 2. Cambia la prueba por la del ejemplo 2, con el cuarto `@MockitoBean`, y ejecuta lo mismo. Debes ver: `postPedidosResponde201ConElIdYLaTarifa() PASSED`, `unaReglaRotaRespondeConEl422() PASSED` y `BUILD SUCCESSFUL`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El adaptador web con @WebMvcTest», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el error del paso 1 nombra otro caso de uso, el `@MockitoBean` que falta es ese → agrega uno por cada parámetro del constructor de `PedidoController`. Si la prueba del `422` falla con `500`, `ErroresWeb` no está en el paquete `adapter.in.web` y `@WebMvcTest` no lo carga.
 
 
@@ -726,9 +714,6 @@ Sin `em.clear()`, `buscar` devolvería el objeto que JPA ya tenía en memoria y 
 #### Comprueba que funciona
 
 1. Abre la prueba y busca la línea `em.clear()`. Debes ver: que está antes de llamar a `buscar`, y que después vienen las aserciones sobre `leido.estado()`, `leido.destino()` y `leido.conductor()`. Sin ese `clear`, la prueba no pasaría por el mapeo de la tabla.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El adaptador de persistencia con @DataJpaTest», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el compilador dice que `PedidoPersistenceAdapter` no es pública y no se puede usar, la prueba quedó en otro paquete → debe estar en `co.reparto.pedidos.adapter.out.persistence`, igual que el adaptador. Si falla en `leido.conductor()` con `null`, `aEntidad` o `aDominio` no copian el conductor en el mapeo.
 
@@ -825,9 +810,6 @@ La primera prueba falla si cambian la URL, el método o el JSON. La segunda mues
 #### Comprueba que funciona
 
 1. Abre la prueba y busca `siElServicioFallaLanzaUnaExcepcionHttp`. Debes ver: `assertThatThrownBy(() -> notificador.avisar(pedido, "Tu pedido fue entregado"))` y, unas líneas más abajo, `.isInstanceOf(HttpServerErrorException.class)`: eso es lo que recibe quien llama al adaptador cuando el servicio responde `500`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El adaptador HTTP con MockRestServiceServer», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `enviaElMensajeAlServicioExterno` falla con un error de que no se esperaba la petición, la URL o el JSON de la prueba no coinciden con los de `NotificadorRestClient` → copia de la prueba el texto exacto, con `/mensajes` y las mismas tildes. Si la prueba no compila, falta el `import` de `MockRestServiceServer`.
 

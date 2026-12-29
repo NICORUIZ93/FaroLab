@@ -150,8 +150,6 @@ pedidos escuchando en el puerto 3000
 #### Comprueba que funciona
 
 La lista y el pedido 1 responden JSON; el 9 responde `404`. Si ves `EADDRINUSE`, otro programa ocupa el puerto 3000: ciérralo o cambia el número en `server.ts`.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Tu primer servicio en Node.js + TypeScript», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Validación de contratos HTTP · Fundamentos · 40 min
 
 #### Explicación
@@ -239,8 +237,6 @@ kill $SERVIDOR; wait $SERVIDOR 2>/dev/null
 #### Comprueba que funciona
 
 El pedido válido responde `201` y aparece en la lista. El inválido responde `400`, nombra los dos campos y **no** aparece en la lista.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Validación de contratos HTTP», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Manejo centralizado de errores · Fundamentos · 40 min
 
 #### Explicación

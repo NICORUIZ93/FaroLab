@@ -263,9 +263,6 @@ El orden solo se garantiza **dentro de una partición**, no entre pedidos distin
 1. Ejecuta los dos ejemplos.
 2. Lee con un grupo nuevo, por ejemplo `analisis`. Recibe los 4 eventos: el diario no se gastó.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «MSK: un diario que se puede releer», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `publicar.py` dice que el tema ya existe, ya lo ejecutaste; usa solo `leer.py`.
 
 ### Tema 3: Amazon MQ: que ninguna tarea se pierda · Experto · 40 min
@@ -398,9 +395,6 @@ apagado
 
 1. Para estos casos, di el servicio antes de mirar la tabla: miniaturas de fotos, «pedido pagado» para tres equipos, y recalcular las ventas del mes.
 2. Ejecuta la limpieza.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Elegir el mensajero y cerrar», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si queda algún contenedor, búscalo con `docker ps -a` y bórralo por su nombre.
 

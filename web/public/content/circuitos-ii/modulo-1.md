@@ -43,13 +43,6 @@ Al complejo \(\mathbf{V} = V_m \angle \phi\) (que guarda amplitud y fase, sin el
 
 ¡Derivar en el tiempo equivale simplemente a **multiplicar por \(j\omega\)** en el dominio fasorial!
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Por qué funcionan los fasores: Euler y Re{V e^(jωt)}»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Impedancias de R, L y C deducidas · Integración · 30 min
 
 #### Explicación
@@ -64,13 +57,6 @@ Aplicando la regla \(\frac{d}{dt} \leftrightarrow j\omega\) a las leyes de cada 
 #### Ejemplos
 
 ![Diagrama de impedancia Z = R + jX](/content/figures/circuitos/c14-diagrama-z.svg)
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Impedancias de R, L y C deducidas»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 1: Sumar dos ondas sin dibujarlas
 
@@ -304,13 +290,6 @@ Las tensiones de la resistencia y la bobina no llegan al máximo a la vez: está
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 

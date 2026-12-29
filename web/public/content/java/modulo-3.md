@@ -74,8 +74,6 @@ La coma decimal depende del idioma de tu computador: en español sale `$149,00` 
 2. **Si no ves eso:** revisa que importaste todas las interfaces desde `java.util.function.*` (el formato decimal `,` o `.` depende de la configuración regional de tu sistema).
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Lambdas e interfaces funcionales: Predicate, Function, Consumer y Supplier», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Composición funcional con and, negate y andThen · Integración · 35 min
 
 #### Explicación
@@ -133,8 +131,6 @@ compose (primero cupón, luego IVA): 11305
 2. **Si no ves eso:** revisa que usas multiplicación entera `(c * 119) / 100` en centavos antes de redondear.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Composición funcional con and, negate y andThen», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Tuberías Stream: filter, map, sorted y toList · Integración · 45 min
 
 #### Explicación
@@ -216,8 +212,6 @@ Error al reutilizar Stream: stream has already been operated upon or closed
 2. **Si no ves eso:** revisa que `filter` va **antes** de `sorted` y `map` para no ordenar ni transformar elementos descartados.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Tuberías Stream: filter, map, sorted y toList», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 4: Agrupaciones y reportes con Collectors.groupingBy y summarizingLong · Integración · 45 min
 
 #### Explicación
@@ -287,8 +281,6 @@ Panadería -> ventas=2, total=11000 centavos, max=6500
 3. **Si no ves eso:** revisa que pasaste `TreeMap::new` como segundo argumento de `groupingBy`.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Agrupaciones y reportes con Collectors.groupingBy y summarizingLong», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 5: Optional sin abusos: ausencia explícita en retornos · Integración · 40 min
 
 #### Explicación

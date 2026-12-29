@@ -39,6 +39,8 @@ Para una **espira circular** de radio \(r\), todos los elementos \(d\mathbf{l}\)
 B_{\text{espira}} = \frac{\mu_0 i}{4\pi r^2} (2\pi r) = \boxed{\,\frac{\mu_0 i}{2r}\,}
 \]
 
+#### Ejemplos
+
 **Ejemplo resuelto 1.1: Problema de examen — Ley de Biot-Savart en alambre semicircular**
 Calcula la magnitud del campo magnético \(B\) en el punto rojo (centro del semicírculo) para \(i = 12\,\text{A}\) y \(r = 2\,\text{cm} = 0.02\,\text{m}\):
 
@@ -48,18 +50,9 @@ Calcula la magnitud del campo magnético \(B\) en el punto rojo (centro del semi
 1. En los dos tramos rectos horizontales, \(d\mathbf{l}\) apunta sobre la misma línea que pasa por el centro, así que \(d\mathbf{l} \times \hat{\mathbf{r}} = 0\): **los tramos rectos aportan \(0\,\text{T}\)**.
 2. El semicírculo es exactamente la mitad (\(\frac{1}{2}\)) de una espira completa:
 
-#### Ejemplos
-
 \[
 B = \frac{1}{2}\left(\frac{\mu_0 i}{2 r}\right) = \frac{\mu_0 i}{4 r} = \frac{(4\pi\times 10^{-7})(12)}{4(0.02)} = 6\pi\times 10^{-5}\,\text{T} \approx \mathbf{188.5\,\mu\text{T}}
 \]
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Campo magnético de una corriente: ley de Biot-Savart»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Ley de Faraday, Lenz y deducción de v = L di/dt · Aplicación · 35 min
 
@@ -90,13 +83,6 @@ Para un **solenoide** largo de longitud \(\ell\), área \(A\), \(N\) espiras y p
 
 ![Circuito RL con inductor](/content/figures/circuitos/c11-inductor.svg)
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ley de Faraday, Lenz y deducción de v = L di/dt»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Energía w = ½Li², continuidad y DC estable · Aplicación · 25 min
 
 #### Explicación
@@ -113,13 +99,6 @@ w_L(t) = \int_{-\infty}^t \left(L\frac{di_L}{d\tau}\right)i_L\,d\tau = L\int_0^{
 **Consecuencias que se leen directamente de \(v_L = L\,di_L/dt\):**
 1. **En DC estable:** \(i_L\) es constante \(\implies di_L/dt = 0 \implies v_L = 0\): el inductor se comporta como un **cortocircuito**.
 2. **Continuidad de la corriente:** un salto brusco en \(i_L\) haría \(di_L/dt \to \infty\), exigiendo un voltaje infinito; por eso \(\boxed{\,i_L(0^+) = i_L(0^-)\,}\).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Energía w = ½Li², continuidad y DC estable»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 3: Por qué un relé quema transistores
 
@@ -328,13 +307,6 @@ La corriente de una bobina no puede saltar, porque \(v = L\frac{di}{dt}\) sería
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 

@@ -318,9 +318,6 @@ compila
 1. Ejecuta el ejemplo y después `npm run dev` para verlo en el navegador.
 2. Añade una tercera tarjeta sin tocar `Panel.jsx`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Componer componentes», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el panel sale vacío, falta `{children}`.
 
 ### Tema 4: TypeScript en componentes · Integración · 40 min

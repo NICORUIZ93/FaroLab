@@ -184,9 +184,6 @@ sqlite3 -box aurora.db < buscar.sql
 1. Ejecuta el ejemplo: el título pesa 10 veces más que el cuerpo.
 2. Busca `bateria AND optico`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Búsqueda de texto completo con FTS5», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `FTS5` viene activado en las distribuciones habituales de SQLite.
 
 ### Tema 3: Particionamiento y archivado · Experto · 50 min
@@ -271,9 +268,6 @@ apagado
 
 1. Ejecuta el ejemplo y mira qué tabla aparece en el plan.
 2. Quita el `WHERE` del `EXPLAIN`: aparecen las dos particiones.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Particionamiento y archivado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** una fecha sin partición (2027) se rechaza al insertar.
 

@@ -97,9 +97,6 @@ Todo funciona, pero solo mientras conductores viva exactamente en `localhost:808
 
 1. Con Kafka y las bases arriba, arranca los tres servicios del capítulo 3 y crea un pedido. Debes ver: en la terminal de notificaciones, `Aviso a <cliente>: recibimos tu pedido <id> …`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si no llega el aviso, Kafka no está arriba (`docker compose ps`) o notificaciones no tiene su `spring.json.type.mapping`. Si el arranque de pedidos falla con `Connection to localhost:5433 refused`, faltó `docker compose up -d`.
 
 ### Tema 2: Service Discovery (Eureka Server y cliente) · Aplicación · 30 min
@@ -361,9 +358,6 @@ Cada servicio aparece con su nombre, su dirección y `UP`. El identificador empi
 
 1. Ejecuta el `curl` del ejemplo 3. Debes ver: una línea `<instanceId>…:pedidos-service:8081</instanceId>` seguida de `<status>UP</status>`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Service Discovery (Eureka Server y cliente)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el servicio repite `registration failed Cannot execute request on any known server`, Eureka no está arriba o el `defaultZone` está mal escrito (tema 6). Si Gradle no encuentra `spring-cloud-starter-netflix-eureka-client`, falta el bloque `dependencyManagement` con el BOM.
 
 ### Tema 3: Balanceo con @LoadBalanced · Aplicación · 25 min
@@ -594,9 +588,6 @@ Dos llamadas para cada copia: el balanceador las reparte por turnos (round robin
 
 1. Arranca la segunda copia con `--server.port=8092` y ejecuta `curl -s localhost:8761/eureka/apps/CONDUCTORES-SERVICE | grep -E '<instanceId>|<status>'`. Debes ver: dos `<instanceId>`, uno terminado en `:8082` y otro en `:8092`.
 2. Espera 30 segundos, haz cuatro asignaciones y mira las dos terminales de conductores. Debes ver: `Conductor 1 consultado en la instancia del puerto 8082` en una y `… del puerto 8092` en la otra.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Balanceo con @LoadBalanced», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si pedidos responde 503 con `conductores-service no responde`, quedó `http://conductores-service` sin balanceo: usa `lb://` o el builder con `@LoadBalanced`. Si todas las llamadas van a una sola copia, pedidos aún no refrescó el directorio: espera y repite.
 
@@ -849,9 +840,6 @@ Ningún `application.yml` de los servicios dice `info.entorno` ni expone `/actua
 2. Reinicia `pedidos-service`. Debes ver: `Located environment: name=pedidos-service, profiles=[default]`.
 3. Ejecuta `curl -s localhost:8081/actuator/info`. Debes ver: `{"entorno":"desarrollo","soporte":"soporte-pedidos@reparto.co","sistema":"reparto-ms"}`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Spring Cloud Config Server», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el paso 1 devuelve `"propertySources":[]`, arrancaste `config-server` desde otra carpeta y `file:./config` no encontró los archivos: arráncalo desde la raíz. Si `/actuator/info` responde 404, el servicio arrancó antes que el Config Server: reinícialo.
 
 ### Tema 5: Perfiles por entorno · Aplicación · 20 min
@@ -914,9 +902,6 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1
 #### Comprueba que funciona
 
 1. Crea `config/pedidos-service-prod.yml` y ejecuta `curl -s localhost:8888/pedidos-service/prod`. Debes ver: `"profiles":["prod"]` y `"info.entorno":"produccion"`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Perfiles por entorno», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sigue saliendo `desarrollo`, el archivo no se llama exactamente `pedidos-service-prod.yml` o arrancaste sin `--spring.profiles.active=prod`. Vuelve a arrancar pedidos sin el perfil antes de seguir con el tema 6.
 
@@ -1060,9 +1045,6 @@ En el laboratorio, pedidos tardó unos 30 segundos en volver a ver a conductores
 1. Cambia el puerto de `defaultZone` a `8671` en conductores, empaqueta y arráncalo. Debes ver: `registration failed Cannot execute request on any known server`.
 2. Ejecuta `curl -s localhost:8761/eureka/apps | grep -E '<instanceId>|<status>'`. Debes ver: que no hay ninguna línea con `conductores-service`.
 3. Corrige a `8761`, empaqueta, reinicia y repite el `curl`. Debes ver: `<instanceId>…:conductores-service:8082</instanceId>` y `<status>UP</status>`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: el servicio no aparece registrado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si después del arreglo pedidos sigue respondiendo 500, espera 30 segundos y repite: su copia del directorio se refresca sola. Si en el paso 2 conductores sigue apareciendo, Eureka todavía no venció el registro viejo: tarda cerca de un minuto y medio.
 

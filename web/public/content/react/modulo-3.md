@@ -168,9 +168,6 @@ bien: <div></div>
 1. Ejecuta el ejemplo.
 2. Añade el caso de más de 10 productos con otro `if`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Renderizado condicional», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** cada llamada a `render` crea un contenedor nuevo.
 
 ### Tema 2: Listas con map · Aplicación · 35 min
@@ -332,9 +329,6 @@ con id: Teclado = "frágil"
 
 1. Ejecuta el ejemplo: el mismo código, dos resultados.
 2. Explica por qué `Math.random()` como key es peor: cambia en cada render y React recrea todas las filas.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La importancia de key», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `aria-label` se actualiza, pero el texto escrito vive en el elemento que React conservó.
 

@@ -107,9 +107,6 @@ curl -s localhost:8080/productos; echo
 
 Debes ver la lista con `caja` y `sobre`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La tienda que vamos a poner a prueba», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** ejecuta `docker compose logs tienda`. Si dice que el puerto 8080 está ocupado, cierra el programa que lo use. Si no encuentra `Tienda.java`, revisa que estés dentro de `~/labs/carga`.
 
 ---
@@ -172,9 +169,6 @@ Son los dos renglones que importan de cada ejecución. `µs` son millonésimas d
 
 El reporte debe rondar los 100 ms y unos 10 pedidos por segundo: un usuario no puede pedir más rápido si cada respuesta tarda la décima parte de un segundo. Tus cifras exactas serán distintas.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Un solo usuario», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si aparece `connection refused`, la tienda no está encendida; repite el `docker compose up` del tema anterior.
 
 ---
@@ -215,9 +209,6 @@ Y los 39,5 por segundo coinciden con la cuenta de 40.
 #### Comprueba que funciona
 
 Debes ver `✗` en el umbral y cerca de 40 pedidos por segundo.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cincuenta usuarios y el primer atasco», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si salen unos 10 por segundo, faltó `-e USUARIOS=50` antes de la palabra `k6`.
 

@@ -130,9 +130,6 @@ datos/productos.csv.bak
 1. Ejecuta el ejemplo.
 2. Borra la cabecera al vuelo con `sed '1d' datos/productos.csv`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Transformar y limpiar flujos de texto con sed», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** en macOS `sed -i` tiene otra sintaxis; practica en el Ubuntu del curso.
 
 ### Tema 3: Extraer columnas, filtrar y sumar números con awk · Fundamentos · 45 min

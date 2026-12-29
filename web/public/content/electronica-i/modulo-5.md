@@ -75,13 +75,6 @@ En un circuito de 2.º orden tienes dos constantes por hallar (\(A_1, A_2\) o \(
 
 Para hallar \(i_C(0^+)\) o \(v_L(0^+)\), dibuja el circuito en \(t = 0^+\) reemplazando el capacitor por una fuente de voltaje fija \(v_C(0^+)\) y el inductor por una fuente de corriente fija \(i_L(0^+)\), y aplica LKC/LKV.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «RLC serie sin fuente: EDO y deducción de α y ω₀»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Sobreamortiguado, crítico, subamortiguado y RLC paralelo · Integración · 35 min
 
 #### Explicación
@@ -96,13 +89,6 @@ Para hallar \(i_C(0^+)\) o \(v_L(0^+)\), dibuja el circuito en \(t = 0^+\) reemp
 #### Ejemplos
 
 En un **RLC paralelo** (aplicando LKC en el nodo común y derivando respecto al tiempo) se obtiene \(s^2 + \frac{1}{RC}s + \frac{1}{LC} = 0\), de donde \(\boxed{\,\alpha_{\text{paralelo}} = \frac{1}{2RC}\,}\) y la misma \(\omega_0 = \frac{1}{\sqrt{LC}}\).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Sobreamortiguado, crítico, subamortiguado y RLC paralelo»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 5: El rebote en un cable largo
 
@@ -314,13 +300,6 @@ Esa es la del RLC en serie. En paralelo es \(\alpha = \frac{1}{2RC}\). Se recuer
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 

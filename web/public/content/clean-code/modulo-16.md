@@ -161,9 +161,6 @@ Compila sin una advertencia: en un solo módulo, Spring está al alcance del dom
 2. Cambia `Pedido.crear` para usar `StringUtils.hasText` de Spring, como en el ejemplo, y ejecuta `./gradlew compileJava`. Debes ver: `BUILD SUCCESSFUL`, sin ninguna advertencia. Ese silencio es el problema que resuelve este capítulo.
 3. Deshaz el cambio (vuelve a `cliente == null || cliente.isBlank()` y quita el `import`) y ejecuta `./gradlew compileJava`. Debes ver: otra vez `BUILD SUCCESSFUL`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el aviso del paso 1 llega a `mensajes.py` en vez del log, arrancaste con `--args` → arranca sin argumentos. Si el paso 3 falla con `cannot find symbol: variable StringUtils`, borraste el `import` pero dejaste una llamada a `StringUtils`.
 
 
@@ -394,9 +391,6 @@ La aplicación funciona igual que en el capítulo 15: no cambió ni una línea d
 
 1. Ejecuta `./gradlew :adapters:bootRun` y, en otra terminal, crea y consulta un pedido. Debes ver: `Started RepartoApplication` y luego `"estado":"CREADO","conductor":null` en la consulta.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Gradle multimódulo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si Gradle dice `Project 'domain' not found`, `settings.gradle` no incluye ese módulo o la carpeta tiene otro nombre → deben coincidir letra por letra. Si `./gradlew bootRun` sin prefijo no arranca, es normal: la tarea es `:adapters:bootRun`. Si queda una carpeta `src/` en la raíz, faltó mover algo.
 
 ### Tema 3: El compilador vigila las fronteras · Aplicación · 15 min
@@ -532,9 +526,6 @@ BUILD FAILED in 7s
 1. Repite el cambio del tema 1 en `domain/src/main/java/co/reparto/pedidos/domain/Pedido.java` y ejecuta `./gradlew build`. Debes ver: `> Task :domain:compileJava FAILED` y `error: package org.springframework.util does not exist`. Deshaz el cambio.
 
 2. Deshaz ese cambio y ejecuta `./gradlew build`. Debes ver: `BUILD SUCCESSFUL`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El compilador vigila las fronteras», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 1 compila, `domain/build.gradle` tiene Spring entre sus dependencias o hereda una del `build.gradle` de la raíz → en el ejemplo, `domain` solo trae JUnit y AssertJ. Si en el ejemplo 2 compila, `application/build.gradle` tiene `implementation project(':adapters')`, una flecha hacia afuera que no debe estar.
 
@@ -744,9 +735,6 @@ La regla `laWebSoloUsaPuertosDeEntrada` falla y lista cada lugar donde el contro
 1. Agrega la línea de ArchUnit a `adapters/build.gradle`, guarda `ArquitecturaTest.java` y ejecuta `./gradlew :adapters:test --tests '*ArquitecturaTest'`. Debes ver: las cuatro reglas en `PASSED`, de `elDominioNoConoceANadie` a `laWebSoloUsaPuertosDeEntrada`.
 
 2. Vuelve a pedir `ConsultarPedidoUseCase` en el controlador y ejecuta otra vez. Debes ver: las cuatro reglas en `PASSED`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ArchUnit: pruebas que vigilan la arquitectura», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si Gradle dice que ninguna prueba coincide con `*ArquitecturaTest`, la prueba no está en `adapters/src/test/java/...` o en Windows las comillas simples no funcionan → usa comillas dobles: `--tests "*ArquitecturaTest"`. Si sale `package com.tngtech.archunit... does not exist`, falta la línea de `testImplementation` de ArchUnit.
 

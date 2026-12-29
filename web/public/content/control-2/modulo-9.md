@@ -81,13 +81,6 @@ En la **predicción del modelo**: al crecer \(R_k\), \(K_k \to 0\), así que la 
 
 > **Error común:** fijar \(R_k = 0\). La ganancia queda en \(K_k = P/P = 1\) y el filtro copia el ruido del sensor; si además \(P\) llega a 0, el cálculo es \(0/0\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El ciclo predicción-actualización»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: LQG = LQR + Kalman · Experto · 40 min
 
 #### Explicación
@@ -97,13 +90,6 @@ En la **predicción del modelo**: al crecer \(R_k\), \(K_k \to 0\), así que la 
 #### Ejemplos
 
 Juntar un **LQR** (control óptimo, módulo 8) con un **filtro de Kalman** (estimación óptima) da un controlador **LQG**. Por el **principio de separación estocástico**, el diseño de la ganancia de control \(K\) (con \(Q,R\)) y el de la ganancia del filtro \(K_k\) (con \(Q_k,R_k\)) se resuelven por **ecuaciones de Riccati independientes**: es el análogo óptimo del principio de separación del módulo 7.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «LQG = LQR + Kalman»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 9: Tres vueltas del filtro con lápiz
 

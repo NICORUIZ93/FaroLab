@@ -243,6 +243,8 @@ Numerador: \(\frac{3}{6} + \frac{2}{6} = \frac{5}{6}\). Denominador: \(\frac{3}{
 
 **Por qué funciona.** En una proporción directa el cociente es constante, y en una inversa el producto es constante. La regla de tres solo despeja esa constante.
 
+#### Ejemplos
+
 **Ejemplo resuelto 1 (tolerancia).** Una resistencia de \(470\ \Omega\) tiene \(\pm 5\%\).
 
 1. El 5 % de 470 es \(470 \cdot 0{,}05 = 23{,}5\).
@@ -255,8 +257,6 @@ Numerador: \(\frac{3}{6} + \frac{2}{6} = \frac{5}{6}\). Denominador: \(\frac{3}{
 3. Presión: \(0{,}50 \cdot 10 = 5\) bar.
 
 **Ejemplo resuelto 3 (inversa).** Tres bombas llenan un tanque en 40 minutos. Cinco bombas iguales tardan \(x = \dfrac{3\cdot 40}{5} = 24\) minutos.
-
-#### Ejemplos
 
 > **Error común:** tomar 12 mA como \(12/20 = 60\%\). Antes de sacar el porcentaje hay que restar el cero de la escala.
 

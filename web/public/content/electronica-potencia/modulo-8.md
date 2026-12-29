@@ -47,13 +47,6 @@ $$\text{THD}_V = \frac{\sqrt{\sum_{n=2}^{\infty} V_{n,\text{rms}}^2}}{V_{1,\text
 
 ---
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Marco teórico y ecuaciones exactas»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Ejemplo resuelto · Experto · 25 min
 
 #### Explicación
@@ -96,13 +89,6 @@ Un multímetro True-RMS de ancho de banda amplio mide **la fundamental más todo
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejemplo resuelto»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 8: Fabricar 120 V con una fuente continua
 
@@ -230,13 +216,6 @@ Un inversor puente H con SPWM unipolar (\(V_{DC} = 400\ \text{V}\), \(m_a = 0{,}
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## 6. Resumen de fórmulas
 

@@ -136,13 +136,6 @@ Verificación: fase del adelanto \(29.7^\circ\), fase de \(G\) \(-160.7^\circ\),
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Bloque A — Frecuencia, Nyquist y compensación»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Bloque B — Estado y método algebraico
 
 #### Explicación
@@ -256,13 +249,6 @@ Sin cero en el numerador: la respuesta es la del modelo deseado. El integrador e
 
 **Puente a la siguiente unidad**
 Continúa ahora con el curso siguiente: [Control 2 — Módulo 0](/curso/control-2/0).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Bloque B — Estado y método algebraico»:** revisa signos, unidades y cada paso algebraico.
 
 ## Práctica rápida
 

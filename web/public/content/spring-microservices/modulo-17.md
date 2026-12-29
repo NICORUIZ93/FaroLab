@@ -76,9 +76,6 @@ pedidos reiniciado: no
 2. `201` al crear y `503` al confirmar.
 3. `pedidos reiniciado: no`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: ¿son servicios de verdad?», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si dos servicios apuntan a la misma base, ese es el primer arreglo: cada uno con la suya, y lo que necesite del otro, por API o por eventos.
 
 ---
@@ -264,9 +261,6 @@ postgres-conductores   0 filas, huella -
 1. Las 100 lecturas dicen `X-Atendido-Por: monolito`.
 2. La base nueva tiene 0 filas.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El sistema viejo y la fachada», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** un `404` en el puerto 8088 significa que la fachada no leyó su archivo: revisa la línea `volumes` y `SPRING_CONFIG_LOCATION`.
 
 ---
@@ -389,9 +383,6 @@ postgres-conductores   5 filas, huella 78f81b0adefa
 1. Las dos bases dan el mismo número de filas y la misma huella.
 2. Un alta nueva por la fachada aparece en las dos al repetir `bash comparar.sh`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Copiar los datos sin tocar el monolito», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** no te fíes del estado del conector: compara los datos. Si siguen distintos, mira `$DC logs connect`.
 
 ---
@@ -437,9 +428,6 @@ En una migración real subirías por escalones (10, 50, 100) mirando errores y p
 
 1. Con 10 y 90, el servicio nuevo atiende alrededor de 10 de cada 100.
 2. Tras volver, ninguno.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Desviar lecturas poco a poco, y volver», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si ves errores `503` en las del nuevo, comprueba que `conductores-service` esté `healthy`.
 
@@ -503,9 +491,6 @@ El alta 6 solo existe en la base nueva. Desde aquí, volver al monolito perderí
 
 1. El alta responde `201` con `id` 6.
 2. La base vieja se queda en 5 filas.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El corte: cambiar quién escribe», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** un `500` con `duplicate key` en los logs de `conductores-service` indica que no se ajustó el contador. Ejecuta la línea del `setval` del script.
 

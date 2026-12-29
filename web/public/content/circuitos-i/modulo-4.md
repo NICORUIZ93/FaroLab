@@ -74,13 +74,6 @@ paso: \(w = \tfrac{1}{2}\,(2\ \mu\text{F})(10)^2 = 100\ \mu\text{J}\).
 paso: Resultado comprobado: 100.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El capacitor»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: El inductor · Fundamentos · 35 min
 
 #### Explicación
@@ -118,13 +111,6 @@ solucion: \(w = \tfrac{1}{2}\,(5\ \text{mH})(2)^2 = 10\ \text{mJ}\).
 paso: \(w = \tfrac{1}{2}\,(5\ \text{mH})(2)^2 = 10\ \text{mJ}\).
 paso: Resultado comprobado: 10.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El inductor»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Combinaciones en serie y en paralelo · Aplicación · 40 min
 
@@ -176,13 +162,6 @@ solucion: \(L_{eq} = 4 + 12 = 16\ \text{mH}\).
 paso: \(L_{eq} = 4 + 12 = 16\ \text{mH}\).
 paso: Resultado comprobado: 16.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Combinaciones en serie y en paralelo»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 4: Capacitores e inductores
 

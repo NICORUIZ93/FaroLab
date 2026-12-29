@@ -124,6 +124,8 @@ Expande \((3y - 1)^2\) y \((5 + 2t)(5 - 2t)\).
    \(x^2 - x - 12\): \(-4\cdot 3 = -12\) y \(-4 + 3 = -1\) → \((x - 4)(x + 3)\).
 5. **Trinomio \(ax^2 + bx + c\) (método ac).** Busca dos números que multiplicados den \(a\cdot c\) y sumados \(b\); con ellos parte el término del medio y factoriza por grupos.
 
+#### Ejemplos
+
 **Ejemplo resuelto (método ac).** \(6x^2 - x - 2\).
 
 1. \(a\cdot c = 6\cdot(-2) = -12\). Dos números con producto \(-12\) y suma \(-1\): \(-4\) y \(3\).
@@ -138,8 +140,6 @@ Expande \((3y - 1)^2\) y \((5 + 2t)(5 - 2t)\).
 \[
 \frac{x^2 - 9}{x^2 + x - 6} = \frac{(x - 3)(x + 3)}{(x + 3)(x - 2)} = \frac{x - 3}{x - 2} \quad (x \neq -3)
 \]
-
-#### Ejemplos
 
 > **Error común:** cancelar términos sueltos: \(\frac{x^2 + 3}{x^2} = 3\). Solo se cancelan factores que multiplican a **todo** el numerador y a **todo** el denominador.
 

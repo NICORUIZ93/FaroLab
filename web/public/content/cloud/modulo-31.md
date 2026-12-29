@@ -129,9 +129,6 @@ remitente verificado
 1. Ejecuta el ejemplo.
 2. Explica por qué en producción probarías primero con el modo `GOVERNANCE`: un permiso especial permite deshacer un error de configuración.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Los cimientos: datos, archivos y colas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si algo ya existe, ejecuta `docker compose down` y `docker compose up -d`.
 
 ### Tema 2: El flujo: filtrar, encolar y facturar una vez · Experto · 60 min
@@ -242,9 +239,6 @@ El tiempo de la función (10 s) no puede superar el de invisibilidad de la cola.
 
 1. Ejecuta el ejemplo.
 2. Señala en `filtro.json` la línea que cumple el punto 2 del encargo: la que exige `estado` igual a `pagado`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El flujo: filtrar, encolar y facturar una vez», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si la función no llega a activarse, comprueba que el Compose monta el socket de Docker.
 
@@ -429,9 +423,6 @@ En AWS real, la factura en modo `COMPLIANCE` impediría vaciar el bucket hasta v
 1. Ejecuta los dos ejemplos después de la prueba del tema 3.
 2. **Tu reto:** haz que un correo fallido se reintente. Pista: guarda en DynamoDB si el correo ya salió y consulta ese dato, no solo la factura.
 3. Escribe en tres líneas qué probaste, qué no y cómo se apaga.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El accidente, la entrega y el cierre», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** ejecuta `rescate.sh` en la misma terminal donde definiste las variables.
 

@@ -52,13 +52,6 @@ Aplicándolo dos veces: \(\boxed{\,\mathcal{L}\{f''(t)\} = s^2 F(s) - s f(0^-) -
 - Para \(F(s)=\dfrac{1}{s(s+2)}\): \(sF(s)=\dfrac{1}{s+2}\), y en \(s\to 0\) da \(\tfrac{1}{2}\).
 - Así \(f(\infty)=\tfrac{1}{2}\) sin invertir la transformada (coincide con \(f(t)=\tfrac12(1-e^{-2t})\)).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Propiedades demostradas (derivada, integral, desplazamiento y valor final)»:** revisa signos, unidades y cada paso algebraico.
-
 ## Taller 6: Una ecuación diferencial resuelta con álgebra
 
 > **Qué vas a resolver:** \(\ddot y + 5\dot y + 6y = 12\) con \(y(0)=1\) y \(\dot y(0)=2\). La transformas, hallas el valor final sin resolverla y ves cuándo ese atajo miente.
@@ -227,13 +220,6 @@ La cuenta da \(-1\), pero \(x(t) = e^t-1\) crece sin límite. El teorema solo va
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(\mathcal{L}\{f'(t)\} = sF(s) - f(0^-)\), \(\mathcal{L}\{e^{-at}f(t)\} = F(s+a)\), \(f(\infty) = \lim_{s\to 0} sF(s)\).

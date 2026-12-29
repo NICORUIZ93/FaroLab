@@ -37,13 +37,6 @@ La secuencia de ingeniería exige: (1) fijar el presupuesto de potencia de salid
 
 ---
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Arquitectura del proyecto integrador»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Ejemplo resuelto (Prototipo de 60 W) · Experto · 25 min
 
 #### Explicación
@@ -87,13 +80,6 @@ Un lazo de \(50\ \text{Hz}\) no responde a la perturbación de \(100\ \text{Hz}\
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejemplo resuelto (Prototipo de 60 W)»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Ejercicios del Proyecto Integrador (sistema de 240 W) · Experto · 40 min
 
@@ -150,13 +136,6 @@ El bus de \(24\ \text{V}\) alimenta el puente H SPWM entregando \(P_{\text{ac}} 
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios del Proyecto Integrador (sistema de 240 W)»:** revisa signos, unidades y cada paso algebraico.
 
 ## 6. Resumen de fórmulas del curso
 

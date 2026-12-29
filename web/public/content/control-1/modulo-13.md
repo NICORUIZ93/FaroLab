@@ -65,13 +65,6 @@ K &= \frac{1}{|G_0(s)|}
 \end{aligned}
 \]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Las dos condiciones»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Reglas de construcción
 
 #### Explicación
@@ -96,6 +89,8 @@ y centro
 5. **Cruce del eje \(j\omega\).** Se sustituye \(s=j\omega\) o se usa Routh con \(K\) como parámetro.
 
 **Por qué la regla del eje real.** Un punto del eje real tiene ángulo \(0^\circ\) o \(180^\circ\) respecto de cada polo o cero real. La suma alterna \(180^\circ\) por cada polo o cero a la derecha; para que el total sea \((2k+1)180^\circ\), el número a la derecha debe ser impar.
+
+#### Ejemplos
 
 **Ejemplo resuelto 1.** \(G_0=\dfrac{1}{s(s+2)}\).
 
@@ -205,16 +200,7 @@ Verificación por Routh: el polinomio característico es \(s^2+(1+K)s+2K\). Para
 
 </details>
 
-#### Ejemplos
-
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 6; Nise, *Sistemas de control moderno*, Cap. 8.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Reglas de construcción»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 13: Elegir la ganancia sobre el dibujo
 

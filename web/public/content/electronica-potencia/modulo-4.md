@@ -49,13 +49,6 @@ Definiendo el parámetro adimensional \(K = \frac{2 L f_s}{R}\) y \(K_{\text{cri
 
 ---
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Marco teórico y ecuaciones exactas»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Ejemplo resuelto · Aplicación · 25 min
 
 #### Explicación
@@ -101,13 +94,6 @@ Porque en ese punto de diseño el rizado está dominado por \(\Delta V_{o,\text{
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejemplo resuelto»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 4: Un cargador de 12 V a 5 V, de la cuenta a la simulación
 
@@ -247,13 +233,6 @@ Un Buck síncrono con \(V_i = 24\ \text{V}\) entrega \(V_o = 5{,}0\ \text{V}\) a
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## 6. Resumen de fórmulas
 

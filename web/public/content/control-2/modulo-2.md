@@ -69,13 +69,6 @@ Oscila alternando signo cada muestra (frecuencia de Nyquist) mientras decae como
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Qué dice la posición de un polo discreto»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: El criterio de Jury para grado 2 · Aplicación · 50 min
 
 #### Explicación
@@ -114,13 +107,6 @@ paso: **Conclusión.** Falla la primera condición: **inestable**, sin necesidad
 **Práctica guiada**
 
 Antes de calcular raíces, evalúa siempre \(P(1)\) y \(P(-1)\): si cualquiera sale \(\le 0\), ya sabes que no es estable.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El criterio de Jury para grado 2»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 2: ¿Cuánta ganancia aguanta un lazo digital?
 

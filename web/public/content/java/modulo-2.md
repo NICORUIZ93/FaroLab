@@ -87,8 +87,6 @@ Map O(1) CAF-001: 1490 centavos
 2. **Si no ves eso:** revisa que usas `LinkedHashSet` si quieres conservar el orden en que entraron los elementos únicos.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Elegir entre List, Set y Map según el acceso real», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: El contrato equals y hashCode y el peligro de claves mutables · Aplicación · 45 min
 
 #### Explicación
@@ -165,8 +163,6 @@ Con record inmutable: 1490
 1. **Si no ves eso:** revisa que sobrescribiste tanto `equals` como `hashCode` en clases que no sean `record`.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El contrato equals y hashCode y el peligro de claves mutables», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Excepciones, excepciones de dominio y try-with-resources · Aplicación · 45 min
 
 #### Explicación
@@ -253,8 +249,6 @@ Error de dominio capturado: Sin stock para CAF-001: pediste 10, disponible 4
 2. **Si no ves eso:** revisa que `LectorInventario` declara `implements AutoCloseable`.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Excepciones, excepciones de dominio y try-with-resources», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 4: Genéricos seguros: clases, métodos y comodines (? extends / ? super) · Aplicación · 50 min
 
 #### Explicación

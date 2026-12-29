@@ -114,9 +114,6 @@ prod
 1. Ejecuta el ejemplo: producción cobra `11000` por 2 kilos.
 2. Publica dos veces seguidas sin cambiar nada y lista con `aws lambda list-versions-by-function --function-name tarifa --query 'Versions[].Version'`: Lambda no crea una versión nueva si el código es igual.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La aplicación y su puerta de producción», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `ResourceConflictException` significa que la función ya existe de un intento anterior; bórrala con `aws lambda delete-function --function-name tarifa`.
 
 ### Tema 2: CodeBuild: las pruebas deciden · Integración · 35 min
@@ -312,9 +309,6 @@ La segunda línea es el canario: la versión 1 sigue siendo la principal y el 10
 
 1. Ejecuta los dos ejemplos.
 2. Mira el veredicto: `aws deploy get-deployment --deployment-id $(cat despliegue.txt) --query deploymentInfo.status --output text` responde `Succeeded`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CodeDeploy: soltar el cambio a unos pocos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si la segunda línea ya muestra `["2",null]`, pasaron varios segundos antes de mirar; es el tiempo acortado de Floci.
 

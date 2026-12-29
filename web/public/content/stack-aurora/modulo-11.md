@@ -150,8 +150,6 @@ flutter test --no-pub test/tarjeta_test.dart 2>&1 | grep -E '^[0-9]{2}:' | sed -
 #### Comprueba que funciona
 
 Termina en `All tests passed!`. Cambia `'Pagar'` por `'Cobrar'` en el widget y repite: la primera prueba fallará.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Widgets», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Arquitectura limpia · Experto · 45 min
 
 #### Explicación
@@ -252,8 +250,6 @@ flutter test --no-pub test/api_test.dart 2>&1 | grep -E '^[0-9]{2}:' | sed -E 's
 #### Comprueba que funciona
 
 Dos pruebas pasan. `dominio/pedido.dart` no tiene ningún `import`: esa es la señal de que no depende de nadie.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Arquitectura limpia», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Estado reactivo y uso sin conexión · Experto · 40 min
 
 #### Explicación

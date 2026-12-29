@@ -259,9 +259,6 @@ envíos: 1
 1. Ejecuta el ejemplo.
 2. Explica qué haría el navegador sin `preventDefault`: recargar y perder el estado.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Eventos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `{Enter}` dentro del texto simula la tecla.
 
 ### Tema 3: Actualización inmutable · Integración · 40 min
@@ -352,9 +349,6 @@ sin Mouse: Teclado
 
 1. Ejecuta el ejemplo: tras «Mal» la pantalla dice 0, pero el arreglo ya tenía un elemento que aparece con la siguiente copia.
 2. Escribe `renombrar(viejo, nuevo)` con `map`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Actualización inmutable», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** ese «elemento fantasma» es justo el error que causa mutar el estado.
 

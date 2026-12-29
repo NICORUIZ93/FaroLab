@@ -57,13 +57,6 @@ V_{\text{th}} = R_{\text{th}} i_L + L \frac{di_L}{dt} \iff \left(\frac{L}{R_{\te
 - **¿Por qué analizamos tres instantes (\(0^-, 0^+, \infty\))?** Porque en \(t = 0^-\) el circuito ya lleva mucho tiempo quieto (DC estable: \(C\) abierto, \(L\) en corto), en \(t = 0^+\) la energía almacenada no puede cambiar de golpe (\(v_C(0^+) = v_C(0^-)\) e \(i_L(0^+) = i_L(0^-)\)), y en \(t \to \infty\) el nuevo circuito vuelve a estabilizarse en DC.
 - **¿Qué \(R_{\text{th}}\) entra en \(\tau\)?** Siempre la resistencia de Thévenin vista desde los terminales del **capacitor o inductor** en la configuración **después** de que el interruptor se movió (\(t > 0\)), con las fuentes independientes apagadas.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Respuesta natural y de escalón deducidas (RC y RL)»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Circuitos con interruptores: x(0⁻), x(0⁺) y x(∞) · Aplicación · 45 min
 
 #### Explicación
@@ -71,6 +64,8 @@ V_{\text{th}} = R_{\text{th}} i_L + L \frac{di_L}{dt} \iff \left(\frac{L}{R_{\te
 1. **En \(t = 0^-\)** (justo antes de conmutar): supone estado DC estable (\(C\) abierto, \(L\) corto) y halla \(v_C(0^-)\) o \(i_L(0^-)\).
 2. **En \(t = 0^+\)** (justo después): por continuidad, \(v_C(0^+) = v_C(0^-)\) e \(i_L(0^+) = i_L(0^-)\).
 3. **Para \(t > 0\)**: halla \(R_{\text{th}}\) visto por \(C\) o \(L\) y el nuevo estado final \(x(\infty)\) en DC estable; sustituye en la fórmula universal.
+
+#### Ejemplos
 
 **Ejemplo resuelto 2.1: Problema de examen — Transitorio RL con dos bobinas (Enginerdmath #1995)**
 
@@ -108,16 +103,7 @@ i_L(t) = 50 + (40 - 50)e^{-20\,000 t} = 50 - 10 e^{-20\,000 t}\,\text{mA} \quad 
 v_o(t) = (45\times 10^{-3})\frac{di_L}{dt} = (45\times 10^{-3})(-10\times 10^{-3})(-20\,000)e^{-20\,000 t} = \mathbf{9\,e^{-20\,000 t}\,\text{V}} \quad (t > 0)
 \]
 
-#### Ejemplos
-
 **Comprobación en \(t = 0^+\):** en \(t = 0^+\), \(L_{\text{eq}}\) soporta \(V_o^{\text{tot}}(0^+) = (i_L(\infty) - i_L(0^+))R_{\text{th}} = (10\,\text{mA})(1.2\,\text{k}\Omega) = 12\,\text{V}\); por divisor inductivo sobre \(45\,\text{mH}\) de \(60\,\text{mH}\): \(v_o(0^+) = \frac{45}{60}(12\,\text{V}) = \mathbf{9\,\text{V}}\).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Circuitos con interruptores: x(0⁻), x(0⁺) y x(∞)»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 4: Un botón que no rebota
 
@@ -345,13 +331,6 @@ El capacitor se carga a través de todo lo que ve desde sus terminales. Apaga la
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 

@@ -87,8 +87,6 @@ Hola, bienvenido a Tienda Aurora
 2. **Si no ves eso:** cierra y vuelve a abrir la terminal tras instalar Temurin para recargar la variable `PATH`.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Qué es un programa y tu primer saludo en pantalla», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Variables: guardar textos y números en cajas con etiqueta · Fundamentos · 40 min
 
 #### Explicación
@@ -138,8 +136,6 @@ Total: 4470 centavos | Envío gratis: true
 2. **Si no ves eso:** recuerda volver a ejecutar `javac Variables.java` después de cada edición antes de correr `java Variables`.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Variables: guardar textos y números en cajas con etiqueta», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Centavos exactos, textos limpios y leer datos desde teclado · Fundamentos · 45 min
 
 #### Explicación
@@ -190,8 +186,6 @@ Texto limpio: [CAFÉ] | ¿Igual a CAFÉ?: true
 1. **Si no ves eso:** revisa que el archivo esté guardado en codificación UTF-8 para conservar tildes como `É`.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Centavos exactos, textos limpios y leer datos desde teclado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 4: Decisiones claras con if/else y switch expresión · Fundamentos · 45 min
 
 #### Explicación
@@ -253,8 +247,6 @@ Zona: SUR | Envío: 500 | Total: 4700
 2. **Si no ves eso:** revisa que la rama `default -> 800L;` termine con punto y coma después de la llave de cierre `};` del `switch`.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Decisiones claras con if/else y switch expresión», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 5: Bucles (for, while, for-each) y métodos reutilizables · Fundamentos · 50 min
 
 #### Explicación
@@ -320,8 +312,6 @@ Total con 10% dto: $44.82
 2. **Si no ves eso:** revisa que `precios` use el sufijo `L` en los literales `long`.
 
 ---
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Bucles (for, while, for-each) y métodos reutilizables», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 6: Arreglos (arrays): índices, recorrido seguro y copias defensivas · Fundamentos · 45 min
 
 #### Explicación

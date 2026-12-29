@@ -68,13 +68,6 @@ paso: \(\tau = 2/4 = 0{,}5\ \text{s}\).
 paso: Resultado comprobado: 0.5.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La constante de tiempo y la respuesta natural»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: La respuesta al escalón · Aplicación · 45 min
 
 #### Explicación
@@ -125,13 +118,6 @@ paso: \(i(\infty) = 24/4 = 6\ \text{A}\). La corriente sube como \(i(t) = 6(1 - 
 paso: Resultado comprobado: 6.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La respuesta al escalón»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Reconocer y resolver un circuito de primer orden · Aplicación · 30 min
 
 #### Explicación
@@ -160,13 +146,6 @@ paso: Resultado comprobado: 5.
 ```
 
 ![Transitorio de un RL: la corriente del inductor decae exponencialmente en su respuesta natural](/content/figures/circuitos/c12-rl-transitorio-1995.svg)
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Reconocer y resolver un circuito de primer orden»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 5: Transitorios RC y RL
 

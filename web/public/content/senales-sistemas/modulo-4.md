@@ -48,13 +48,6 @@ Para un sistema \(\tau \dot{y} + y = K\,u(t)\) en reposo inicial, si \(u(t) = \d
 - \(h(t)=\mathcal{L}^{-1}\{H(s)\}=\mathbf{(e^{-t}-e^{-2t})\,u(t)}\).
 - La **respuesta a entrada cero** depende de las condiciones iniciales; la de **estado cero** es \(x*h\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Entrada cero, estado cero y respuesta al impulso»:** revisa signos, unidades y cada paso algebraico.
-
 ## Taller 4: La olla tibia
 
 > **Qué vas a resolver:** \(5\dot y + y = 80\) con \(y(0^-) = 30\) (temperatura por encima del ambiente, tiempo en minutos). Calculas las dos partes, las sumas y compruebas que la separación solo vale si el sistema es lineal.
@@ -203,13 +196,6 @@ Sumar efectos por separado es superposición, y solo la cumplen los lineales. Co
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(y_{\text{total}} = y_{zi} + y_{zs}\); \(h(t) = \frac{K}{\tau}e^{-t/\tau}u(t)\).

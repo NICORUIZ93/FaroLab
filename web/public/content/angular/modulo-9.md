@@ -965,9 +965,6 @@ Como la página es corta, el placeholder ya está en pantalla al abrir, así que
 
 1. Agrega el `@placeholder` del ejemplo 2 y guarda. Debes ver: el error desaparece y, al abrir, los comentarios de Ana y Luis.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: @defer sin @placeholder», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** el error sigue → el `@placeholder` no quedó pegado a la llave de cierre del `@defer`: debe ser `} @placeholder {`. Ves arriba un error largo que empieza con `Angular compilation emit failed` → es parte del mismo problema; lee la línea `NG8019`, que dice la causa.
 
 ## Autoevaluación del capítulo

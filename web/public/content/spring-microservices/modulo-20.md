@@ -71,9 +71,6 @@ Hubo un intento fallido, pero la fila no lo cuenta.
 
 Una fila en `ASIGNADO`, sin rastro del error `404`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: el UPDATE borra la historia», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** carga los atajos con punto y espacio: `. ./sesion.sh`.
 
 ---
@@ -352,9 +349,6 @@ PedidoHistoriaTest > elEstadoSaleDeLaHistoria() PASSED
 #### Comprueba que funciona
 
 Dos pruebas en `PASSED`, sin base de datos ni contenedores.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Hechos: el estado se calcula», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si falta un `case` en `aplicar`, Java no compila: `sealed` obliga a tratar todos los hechos.
 
@@ -949,9 +943,6 @@ historia 2
 
 El pedido 1 con un solo hecho `Importado` y el 2 con su intento fallido a la vista.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Guardar la historia en la misma transacción», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** un error `Schema validation: missing column [version]` significa que falta la migración `V5`.
 
 ---
@@ -1073,9 +1064,6 @@ api localhost:8081/pedidos/resumen
 
 Dos pedidos `ASIGNADO` (con un intento sin conductor) y uno `CANCELADO`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CQRS: una vista para el tablero», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si responde `[]`, espera un segundo; si sigue vacío, falta `ProyeccionConfig`.
 
 ---
@@ -1196,9 +1184,6 @@ CONTEXT:  PL/pgSQL function historia_inmutable() line 3 at RAISE
 #### Comprueba que funciona
 
 Tres pruebas en `PASSED` y el `DELETE` rechazado.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dos a la vez: la versión es el candado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** las pruebas necesitan Docker encendido, porque levantan su propio PostgreSQL.
 

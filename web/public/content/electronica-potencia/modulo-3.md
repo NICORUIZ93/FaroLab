@@ -53,13 +53,6 @@ $$\cos(\alpha + u) = \cos\alpha - \frac{2 \omega L_c I_{\text{dc}}}{\sqrt{2} V_{
 
 ---
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Marco teórico y ecuaciones exactas»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Ejemplo resuelto · Aplicación · 25 min
 
 #### Explicación
@@ -113,13 +106,6 @@ Se requiere un termistor NTC o precarga.
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejemplo resuelto»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Corrección del factor de potencia (PFC) · Integración · 45 min
 
@@ -292,13 +278,6 @@ Un puente trifásico controlado de \(400\ \text{V}_{LL,\text{rms}}\) (\(50\ \tex
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## 6. Resumen de fórmulas
 

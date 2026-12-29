@@ -62,13 +62,6 @@ El **SOA** delimita la región \((V_{DS}, I_D)\) sin destrucción por: (1) lími
 
 ---
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Marco teórico: pérdidas de conducción y conmutación»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Ejemplo resuelto y práctica guiada · Aplicación · 25 min
 
 #### Explicación
@@ -113,13 +106,6 @@ Un estudiante calcula las pérdidas de conducción de un MOSFET usando \(R_{DS(\
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejemplo resuelto y práctica guiada»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 1: ¿MOSFET o IGBT?
 
@@ -260,13 +246,6 @@ Calcula las pérdidas totales de ambos a \(25\ \text{kHz}\) y determina la frecu
 #### Ejemplos
 
 ---
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## 6. Resumen de fórmulas
 

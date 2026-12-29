@@ -148,8 +148,6 @@ LOG_LEVEL=error npx tsx src/demo.ts | wc -l
 #### Comprueba que funciona
 
 Los niveles se ven como números: 30 es `info`, 40 `warn`, 50 `error`. Con `debug` salen 4 líneas y con `error`, 1.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Logs estructurados», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Métricas · Experto · 45 min
 
 #### Explicación
@@ -218,8 +216,6 @@ http_duracion_segundos_count 4
 #### Comprueba que funciona
 
 Cuatro peticiones: tres en `200` y una en `404`. El rango `le="0.1"` cuenta 3 y el de `0.5` cuenta 4: la que falta tardó entre ambos (la del id 3).
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Métricas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Trazas correlacionadas · Experto · 40 min
 
 #### Explicación

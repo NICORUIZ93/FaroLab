@@ -43,13 +43,6 @@ En emisor común (con \(R_E\) puenteada por un capacitor en AC), el voltaje de s
 
 ![Amplificador BJT en pequeña señal](/content/figures/circuitos/c20-bjt-divisor.svg)
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Modelo de pequeña señal r_π y g_m deducidos»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Amplificadores de potencia: clases A, B y AB · Integración · 45 min
 
 #### Explicación
@@ -284,13 +277,6 @@ En pequeña señal solo se miran los **cambios**. La fuente es constante: su cam
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(g_m = I_{CQ}/V_T\), \(r_\pi = \beta/g_m\), \(A_v = -g_m(R_C \parallel R_L)\).

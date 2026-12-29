@@ -73,6 +73,8 @@ G(s) &= \frac{Y(s)}{U(s)} = \frac{b_m s^m + \cdots + b_1 s + b_0}{a_n s^n + \cdo
 
 **Respuesta al impulso.** Si \(u(t)=\delta(t)\), \(U(s)=1\), entonces \(Y(s)=G(s)\). La antitransformada de \(G(s)\) es la respuesta al impulso \(g(t)\). Por eso \(G(s)\) y \(g(t)\) contienen la misma información.
 
+#### Ejemplos
+
 **Ejemplo 1: obtener \(G(s)\).** Para \(5\dot y + y = 3u\):
 
 \[
@@ -205,16 +207,7 @@ y(\infty) &= 5 \quad (\text{coincide con }G(0)=10/2=5)
 
 </details>
 
-#### Ejemplos
-
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 2; Nise, *Sistemas de control moderno*, Cap. 2.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Qué es la función de transferencia»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 1: Leer una respuesta antes de calcularla
 

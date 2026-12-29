@@ -198,9 +198,6 @@ Ana no pagó, tiene conductor, y Carlos está en dos pedidos. Además, un «no»
 
 1. Compara las dos tablas. Debes ver: un solo pago y dos pedidos `ASIGNADO` con el conductor 1.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si Ana tiene un pago, sigue corriendo la pasarela anterior: deténla y arranca la nueva.
 
 ### Tema 2: Coreografía vs Orquestación: cuándo usar cada una · Experto · 30 min
@@ -326,9 +323,6 @@ En esos comandos se omite la cabecera del token: usa `auth`. Repetir la reserva 
 #### Comprueba que funciona
 
 1. Reserva el mismo conductor para dos pedidos. Debes ver: `204` y luego `409`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Coreografía vs Orquestación: cuándo usar cada una», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el segundo da `204`, falta `UNIQUE` en `conductor_id`: revisa la migración y empieza limpio.
 
@@ -854,9 +848,6 @@ Si `conductores-service` está caído al entregar, la entrega se guarda igual y 
 
 1. Ejecuta las pruebas. Debes ver: todas en `PASSED`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Implementar `PedidoSagaOrquestador` en `pedidos-service`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `PedidosSecurityTest` falla al arrancar, falta el `@MockitoBean` del orquestador.
 
 ### Tema 4: Prueba en caliente: confirmar y compensar con curl · Experto · 20 min
@@ -931,9 +922,6 @@ Solo queda la reserva del pedido 1. Repetir la confirmación del pedido 2 devuel
 
 1. Consulta `reservas`. Debes ver: una sola fila, la del pedido 1.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Prueba en caliente: confirmar y compensar con curl», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si hay dos, la rama de rechazo no llamó a `liberar`.
 
 ### Tema 5: Aislamiento semántico (estados intermedios visibles) · Experto · 25 min
@@ -983,9 +971,6 @@ Mientras el cobro está en curso, el pedido dice `PENDIENTE_PAGO`, no se puede e
 #### Comprueba que funciona
 
 1. Consulta el pedido durante la demora. Debes ver: `PENDIENTE_PAGO`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Aislamiento semántico (estados intermedios visibles)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si ya dice `ASIGNADO`, la pasarela no tiene la demora, o tardaste más de 2 segundos: pon `DEMORA=2` y repite.
 

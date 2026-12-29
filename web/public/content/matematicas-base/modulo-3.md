@@ -144,6 +144,8 @@ Aísla: \(\sqrt{x + 5} = x - 1\). Eleva: \(x + 5 = x^2 - 2x + 1 \Rightarrow x^2 
 
 **Por qué se invierte.** \(2 < 5\) es verdad. Al multiplicar por \(-1\) quedan \(-2\) y \(-5\), y en la recta \(-2\) está a la derecha: \(-2 > -5\).
 
+#### Ejemplos
+
 **Ejemplo resuelto 1.** \(7 - 3x \le 19\).
 
 1. Resta 7: \(-3x \le 12\).
@@ -157,8 +159,6 @@ Aísla: \(\sqrt{x + 5} = x - 1\). Eleva: \(x + 5 = x^2 - 2x + 1 \Rightarrow x^2 
 3. \(R \ge 150\ \Omega\).
 
 **Intervalos.** El corchete \([\,]\) incluye el extremo y el paréntesis \((\,)\) no lo incluye. El infinito siempre lleva paréntesis.
-
-#### Ejemplos
 
 > **Error común:** multiplicar por una incógnita sin saber su signo. Si puede ser negativa, hay que separar los dos casos.
 
@@ -191,6 +191,8 @@ Resta 4 en las tres partes: \(-6 < 2x \le 6\). Divide entre 2: \(-3 < x \le 3\),
 
 **Por qué.** Estar a distancia \(k\) o menos del cero es quedar entre \(-k\) y \(k\). Estar más lejos es salir por uno de los dos lados.
 
+#### Ejemplos
+
 **Ejemplo resuelto 1.** \(|2x - 3| = 7\).
 
 1. \(2x - 3 = 7 \Rightarrow x = 5\).
@@ -200,8 +202,6 @@ Resta 4 en las tres partes: \(-6 < 2x \le 6\). Divide entre 2: \(-3 < x \le 3\),
 
 1. \(-0{,}25 \le V - 5 \le 0{,}25\).
 2. Suma 5: \(4{,}75 \le V \le 5{,}25\).
-
-#### Ejemplos
 
 > **Error común:** resolver solo el caso positivo y perder la mitad de las soluciones. Y \(|u| = -2\) no tiene solución.
 

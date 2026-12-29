@@ -73,13 +73,6 @@ paso: \(p = 0{,}2^2 \cdot 100 = 4\ \text{W}\). Un resistor de 1/4 W se quemaría
 paso: Resultado comprobado: 4.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La ley de Ohm»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Nodos, ramas y lazos · Fundamentos · 20 min
 
 #### Explicación
@@ -115,13 +108,6 @@ paso: \(\ell = b - n + 1 = 5 - 3 + 1 = 3\).
 paso: Resultado comprobado: 3.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Nodos, ramas y lazos»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Las leyes de Kirchhoff · Fundamentos · 45 min
 
 #### Explicación
@@ -150,6 +136,8 @@ Viene de la **conservación de la energía**: si recorres un camino cerrado y vu
 
 ![Circuito para aplicar las leyes de Kirchhoff: fuentes de 12 V y 4 V con resistores de 2 Ω, 4 Ω y 2 Ω](/content/figures/circuitos/c04-kirchhoff.svg)
 
+#### Ejemplos
+
 **Ejemplo con la figura:** llama \(V_A\) a la tensión del nodo A respecto a tierra. La LKC en A (todo lo que sale suma cero):
 
 \[
@@ -159,8 +147,6 @@ Viene de la **conservación de la energía**: si recorres un camino cerrado y vu
 Por el resistor de 4 Ω bajan \(6{,}4/4 = 1{,}6\ \text{A}\). Esto lo comprobarás en el taller.
 
 > **Error común:** mezclar convenciones en la misma ecuación (unas corrientes como «entrando» y otras como «saliendo»). Elige una sola y respétala en todo el nodo.
-
-#### Ejemplos
 
 ```practica
 id: lkc-1
@@ -183,13 +169,6 @@ solucion: \(-24 + 10 + V = 0\), así que \(V = 14\ \text{V}\).
 paso: \(-24 + 10 + V = 0\), así que \(V = 14\ \text{V}\).
 paso: Resultado comprobado: 14.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Las leyes de Kirchhoff»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Serie, paralelo y divisores · Fundamentos · 45 min
 
@@ -270,13 +249,6 @@ paso: \(10 \cdot \frac{4}{5} = 8\ \text{mA}\). Por la de 4 kΩ van los 2 mA rest
 paso: Resultado comprobado: 8.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Serie, paralelo y divisores»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 5: Reducción de redes y transformación estrella-delta · Aplicación · 45 min
 
 #### Explicación
@@ -330,13 +302,6 @@ solucion: \(18 - 4 \cdot 2{,}25 = 9\ \text{V}\) (o \(2{,}25 \cdot 4\ \Omega\) de
 paso: \(18 - 4 \cdot 2{,}25 = 9\ \text{V}\) (o \(2{,}25 \cdot 4\ \Omega\) del equivalente).
 paso: Resultado comprobado: 9.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Reducción de redes y transformación estrella-delta»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 6: El multímetro y el osciloscopio · Aplicación · 40 min
 

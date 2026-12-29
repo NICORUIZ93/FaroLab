@@ -213,9 +213,6 @@ Compila y funciona como siempre. Lo nuevo empieza en el tema 2: preguntarle a Sp
 
 1. Crea las carpetas `pedido` y `notificacion` con sus cuatro archivos y, al llegar al tema 2, ejecuta `ModulosTest`. Debes ver: `# Notificacion` y `# Pedido`, uno por cada carpeta.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** falta `spring-modulith-events-api` → agrégala a mano; start.spring.io no la incluye y la necesitas en el tema 4. Gradle no resuelve las versiones de Modulith → falta el bloque `mavenBom(...spring-modulith-bom...)` que trae el archivo generado; no lo borres.
 
 ### Tema 2: Spring Modulith: módulos por paquete · Fundamentos · 15 min
@@ -307,9 +304,6 @@ Siguen siendo dos módulos: un subpaquete no crea un módulo nuevo, sino una par
 #### Comprueba que funciona
 
 1. Guarda `ModulosTest.java` en `src/test/java/co/reparto/api` y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `# Notificacion` con `Base package: co.reparto.api.notificacion` y `# Pedido` con `Base package: co.reparto.api.pedido`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Spring Modulith: módulos por paquete», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sale un solo módulo o ninguno → `pedido` y `notificacion` no están directamente debajo de `co/reparto/api`; muévelos ahí. No se imprime nada → falta `testLogging` en `build.gradle.kts`, como en el Ejemplo 1 del tema 1.
 
@@ -447,9 +441,6 @@ Compila y arranca, pero `verify()` encontró el ciclo `notificacion -> pedido ->
 
 1. Agrega la prueba con `modulos.verify()` y ejecuta `./gradlew test --tests co.reparto.api.ModulosTest`. Debes ver: `ModulosTest > verificarModulos() PASSED`.
 2. Cambia `Notificador` para recibir el `Pedido` y `PedidoService` para mandárselo, y ejecuta otra vez. Debes ver: `verificarModulos() FAILED` y `Cycle detected: Slice notificacion ->`, con `Slice pedido` en la lista.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ApplicationModules.verify()», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `verify()` pasa con el ciclo → ejecutaste sin compilar los cambios (no guardaste `Notificador`), o el `Pedido` que usaste no es el de `co.reparto.api.pedido`. Si no compila → el `PedidoService` aún llama a `avisar` con dos textos; usa la versión del Ejemplo 2.
 
@@ -777,9 +768,6 @@ Las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies` salen `
 2. Guarda el `Dockerfile` en la raíz, ejecuta `docker build --progress=plain -t reparto-api:1 .` y después `docker run -d --name reparto-api -p 8080:8080 reparto-api:1`. Crea el pedido de Luis Peña. Debes ver: `{"id":1,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10"}` y en `docker logs reparto-api` la línea `Aviso para Luis Peña: Tu pedido 1 fue creado`.
 3. Cambia el texto del aviso, ejecuta `./gradlew bootJar` y construye `reparto-api:2`. Debes ver: `CACHED` en las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies`, y la capa `application` copiada otra vez.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Imagen Docker por capas (java -Djarmode=tools)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `docker build` falla en `COPY build/libs/…` → no ejecutaste `./gradlew bootJar` antes. `docker run` dice que el nombre `reparto-api` ya existe → borra el contenedor anterior con `docker rm -f reparto-api`. El puerto 8080 está ocupado → detén el `bootRun` que dejaste corriendo.
 
 ### Tema 6: Arranque más rápido con CDS · Integración · 20 min
@@ -881,9 +869,6 @@ cds: Started RepartoApiApplication in 1.824 seconds (process running for 2.032)
 #### Comprueba que funciona
 
 1. Agrega la línea `RUN` y el `ENTRYPOINT` nuevos al `Dockerfile` y construye `reparto-api:cds`. Debes ver: `RUN java -XX:ArchiveClassesAtExit=application.jsa` y `naming to docker.io/library/reparto-api:cds done`. Con el ciclo `for` del ejemplo, las líneas `cds:` deben decir `Started RepartoApiApplication in` menos segundos que las `1:`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Arranque más rápido con CDS», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** no se crea `application.jsa` → ejecutaste el jar original de `build/libs` y no el extraído en `application/`. Con `-XX:SharedArchiveFile` sale una advertencia de que el archivo no coincide → volviste a construir el jar después del entrenamiento; repite la extracción y el entrenamiento.
 
@@ -1111,9 +1096,6 @@ Todo en verde y la tarifa llega al aviso. Regla: entre módulos, comunica con ev
 #### Comprueba que funciona
 
 1. Aplica el arreglo: la tarifa viaja en `PedidoCreado`, `AvisoDePedidos` ya no usa la calculadora y `PedidoModuloTest` llama `crear` con el peso. Ejecuta `./gradlew test`. Debes ver: `verificarModulos() PASSED`, `crearPublicaPedidoCreado(Scenario) PASSED` y `BUILD SUCCESSFUL`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: un módulo usa una clase interna de otro», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue el error de `non-exposed type` → quedó un `import co.reparto.api.pedido.internal…` en `AvisoDePedidos`; bórralo. No compila `PedidoModuloTest` → la llamada a `crear` aún tiene dos argumentos; agrega el peso (`2`).
 

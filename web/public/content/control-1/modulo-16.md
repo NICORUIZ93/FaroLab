@@ -44,13 +44,6 @@ y(t) &= A|G(j\omega)|\sin\left(\omega t+\angle G(j\omega)\right)
 
 \(|G(j\omega)|\) es la ganancia a esa frecuencia y \(\angle G(j\omega)\) el desfase.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Qué es la respuesta en frecuencia»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Decibeles y escala logarítmica
 
 #### Explicación
@@ -76,13 +69,6 @@ La ganancia se expresa en decibeles:
 #### Ejemplos
 
 En fase, una década no cambia la escala: se grafica lineal en grados.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Decibeles y escala logarítmica»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Los bloques básicos del Bode
 
@@ -143,13 +129,6 @@ Convierte a dB: \(|G|=2\), \(0.5\), \(1000\).
 - **Comprobación:** Al multiplicar \(\omega\) por 10, \(|1/(j\omega)^2| = 1/\omega^2\) cae en factor 100, es decir, \(20\log_{10}(1/100) = -40\,\text{dB}\). \(\checkmark\)
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Los bloques básicos del Bode»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Márgenes de estabilidad
 
@@ -254,13 +233,6 @@ Es una estimación para segundo orden; con retardos o polos adicionales, el sobr
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 10.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Márgenes de estabilidad»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 16: Cuánto retardo aguanta tu lazo
 

@@ -84,13 +84,6 @@ Fase aportada en \(\omega_m\): \(37^\circ\). Fase de \(G\): \(-90^\circ-\arctan(
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Adelanto por margen de fase»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Atraso por margen de fase y Kv
 
 #### Explicación
@@ -155,13 +148,6 @@ C(s) &= \frac{s+0.1250}{s+0.01250}
 - **Comprobación:** En continua \(C(0)=0.1250/0.01250=10\), por lo que \(K_v=2\cdot 10=20\), y en \(\omega_{gc}=1.250\) la pérdida de fase es solo \(\arctan(10)-\arctan(100)\approx -5.1^\circ\). \(\checkmark\)
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Atraso por margen de fase y Kv»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Atraso-adelanto y sensibilidad
 
@@ -248,13 +234,6 @@ Porque el polo aporta \(-45^\circ\) exactamente en su frecuencia y más retraso 
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 9.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Atraso-adelanto y sensibilidad»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 18: De frágil a robusto
 

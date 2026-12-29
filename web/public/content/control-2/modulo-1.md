@@ -62,13 +62,6 @@ Con \(T_s = 0{,}1\,\text{s}\), ¿cuál es la frecuencia de muestreo y la frecuen
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Muestreo y el teorema de Nyquist»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: El retenedor de orden cero (ZOH) · Fundamentos · 40 min
 
 #### Explicación
@@ -88,13 +81,6 @@ El ZOH introduce un **retardo promedio de \(T_s/2\)**, que resta margen de fase 
 #### Ejemplos
 
 Un estudiante aplica la Transformada Z directamente a \(G_p(s)\) e ignora el ZOH. El método correcto es: dividir \(G_p(s)\) entre \(s\), antitransformar, aplicar la Transformada Z y multiplicar por \((1 - z^{-1})\).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El retenedor de orden cero (ZOH)»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: El mapeo de s a z y la estabilidad · Fundamentos · 45 min
 
@@ -128,13 +114,6 @@ Por eso, en discreto, la condición de estabilidad es **todos los polos dentro d
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El mapeo de s a z y la estabilidad»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 4: Obtener G(z) paso a paso · Aplicación · 50 min
 
 #### Explicación
@@ -164,13 +143,6 @@ paso: **Transformada Z.** \(\dfrac{z}{z-1} - \dfrac{z}{z - e^{-T_s}}\).
 paso: **Multiplicar por \((1 - z^{-1})\) y simplificar.** \(G(z) = \dfrac{1 - e^{-T_s}}{z - e^{-T_s}}\).
 paso: **Sustituir \(T_s = 0{,}1\).** \(e^{-0{,}1} \approx 0{,}9048\), así \(G(z) = \dfrac{0{,}0952}{z - 0{,}9048}\). El polo \(z = 0{,}9048\) está dentro del círculo: estable. ✓
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Obtener G(z) paso a paso»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 1: De la fórmula continua a una línea de programa
 

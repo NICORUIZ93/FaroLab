@@ -57,9 +57,6 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 1. Manda el `POST /pedidos` de Ana Gómez del Ejemplo 1 y mira la terminal de `bootRun`. Debes ver: en la respuesta, `"estado":"CREADO"`; en el log, `: Pedido creado` y debajo `SMS desde 00000 para Ana Gómez: recibimos tu pedido 12` (con tu número).
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** el log dice `Pedido 7 creado para Ana Gómez` → tu `PedidoService` quedó en el ejemplo 1 del tema 6 del capítulo 7; usa la versión con `addKeyValue`. El log sale en JSON → la variable `LOGGING_STRUCTURED_FORMAT_CONSOLE` sigue en esa terminal; abre una nueva.
 
 ### Tema 2: Los proxies de Spring · Aplicación · 15 min
@@ -199,9 +196,6 @@ Antes de entrar a `PedidoService.crear`, el proxy crea la transacción; cuando e
 #### Comprueba que funciona
 
 1. Borra `MostrarProxies.java`, agrega el log `DEBUG` a `application.yml`, reinicia y crea un pedido. Debes ver: `Creating new transaction with name [co.reparto.api.pedido.PedidoService.crear]`, luego `Initiating transaction commit` y `Committing JPA transaction`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Los proxies de Spring», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** no salen las líneas de `MostrarProxies` → le falta `@Component` o quedó fuera de `co.reparto.api`. No salen líneas `DEBUG` → la clave quedó mal escrita; debe ser `org.springframework.orm.jpa.JpaTransactionManager: debug` dentro de `logging.level`.
 
@@ -583,9 +577,6 @@ Hubo tres peticiones y dos mediciones: `listar` ya no se mide porque no tiene `@
 1. Agrega `spring-boot-starter-aspectj` y `MedirTiempoAspect` (Ejemplo 1), reinicia, crea un pedido y lista los pedidos. Debes ver: `PedidoService.crear(..) tardó` y `PedidoService.listar() tardó`, cada uno con sus `ms`.
 2. Con `@Medido` en `crear` y en `calcular` (Ejemplo 2), reinicia y repite los tres `curl`. Debes ver: solo dos mediciones, `PedidoService.crear(..) tardó` y `TarifaController.calcular(..) tardó`; ninguna de `listar`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@Aspect y @Around», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** no sale ninguna línea `tardó` → al aspecto le falta `@Aspect` o `@Component`, o no reiniciaste después de cambiar `build.gradle.kts`. Se sigue midiendo `listar` → el `@Around` aún tiene la expresión `execution(...)`; cámbiala por `@annotation(co.reparto.api.aop.Medido)`.
 
 ### Tema 4: Eventos con ApplicationEventPublisher y @EventListener · Aplicación · 20 min
@@ -808,9 +799,6 @@ El lote falló en la base de datos y la transacción se deshizo: Marta Díaz no 
 #### Comprueba que funciona
 
 1. Crea `PedidoCreado` y `NotificacionListener`, cambia `PedidoService` (Ejemplo 1), reinicia y crea un pedido. Debes ver: `: Pedido creado` y `SMS desde 00000 para Ana Gómez: recibimos tu pedido 16` (con tu número), los dos con el mismo hilo `nio-8080-exec-…`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Eventos con ApplicationEventPublisher y @EventListener», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** no sale ningún SMS → a `NotificacionListener` le falta `@Component` o su método no recibe `PedidoCreado`. Sale el SMS dos veces → `PedidoService` todavía llama al `Notificador`; quita esa llamada y deja solo `publishEvent`.
 
@@ -1162,9 +1150,6 @@ Ahora revisa cada 5 segundos, y después del pedido de Luis Peña el número sub
 
 1. Pon `@EnableScheduling` en la clase principal, agrega `countByEstado` y `RevisionPedidos`, arranca y espera 20 segundos. Debes ver: `Pedidos sin asignar: 18` (con tu número) cada 10 segundos, en el hilo `scheduling-1`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Tareas programadas con @Scheduled», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** no sale ninguna línea → falta `@EnableScheduling` en la clase principal o `@Component` en `RevisionPedidos`. La aplicación no arranca por `${reparto.revision-cada}` → `revision-cada` quedó fuera de `reparto:` en `application.yml` o con otro nombre.
 
 ### Tema 7: El error más común: la autoinvocación salta el proxy · Aplicación · 15 min
@@ -1474,9 +1459,6 @@ BUILD SUCCESSFUL in 8s
 
 1. Con el código del tema 6, crea un pedido suelto y luego el lote de Marta Díaz y Pedro Ruiz. Debes ver: una sola línea `PedidoService.crear(..) tardó`, aunque salen tres `SMS desde 00000`.
 2. Mueve `crearVarios` a `PedidoLoteService`, cambia `PedidoController`, reinicia y manda el lote otra vez. Debes ver: dos líneas `PedidoService.crear(..) tardó` y los dos SMS.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: la autoinvocación salta el proxy», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sigue saliendo una sola medición → `PedidoLoteService` no llama a `pedidos::crear` (el `PedidoService` que recibe por constructor) o el controlador sigue usando el `crearVarios` viejo. No compila → borraste `crearVarios` de `PedidoService` pero `PedidoController` aún lo llama.
 

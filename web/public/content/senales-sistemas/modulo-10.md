@@ -46,13 +46,6 @@ Si \(x(t)\) es causal y estable, evaluando su Transformada de Laplace \(X(s)\) s
 - \(X(\omega)=\int_{-1/2}^{1/2} e^{-j\omega t}\,dt=\dfrac{e^{j\omega/2}-e^{-j\omega/2}}{j\omega}=\dfrac{2\sin(\omega/2)}{\omega}\).
 - Es \(\operatorname{sinc}(\omega/2)\). La relación con Laplace: \(X(\omega)=X(s)\big|_{s=j\omega}\), evaluar en el eje imaginario.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Del tiempo al espectro y relación s = jω»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Filtros analógicos y el filtro Butterworth · Integración · 45 min
 
 #### Explicación
@@ -319,13 +312,6 @@ La señal crece sin límite y la integral de Fourier no converge: no existe. Lap
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(X(j\omega) = \int_{-\infty}^\infty x(t)e^{-j\omega t}dt\); \(Y(j\omega) = H(j\omega)X(j\omega)\).

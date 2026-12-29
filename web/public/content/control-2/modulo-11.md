@@ -49,6 +49,8 @@ Integrar todo el ciclo cierra la brecha entre la teoría moderna y el firmware r
 - El error de estimación \(\mathbf{x}[k] - \hat{\mathbf{x}}[k]\) converge y queda acotado ante ruido.
 - Hay anti-windup si el actuador llega a saturarse (módulo 3).
 
+#### Ejemplos
+
 **Ejemplo de simulación**
 
 ```python
@@ -74,6 +76,10 @@ for k in range(60):
 print("estado final:", x.ravel(), "| u final:", round(u, 3))
 ```
 
+```salida
+estado final: [ 0.00586577 -0.00136594] | u final: 0.087
+```
+
 **Práctica guiada**
 
 ¿Por qué siempre pruebas con ruido de sensor y perturbación de carga en la simulación final?
@@ -85,16 +91,7 @@ Para comprobar que las ganancias del observador y del controlador no saturan el 
 
 </details>
 
-#### Ejemplos
-
 > **Error común:** validar solo con condiciones iniciales ideales, sin ruido ni límites del actuador. El diseño parece perfecto en simulación y falla al implementarlo.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El ciclo completo de validación»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 11: El programa completo del motor
 

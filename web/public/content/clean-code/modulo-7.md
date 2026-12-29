@@ -214,9 +214,6 @@ Misma salida otra vez. Ahora un cambio en la nómina solo toca `Nomina`, y los m
 2. Cambia por el ejemplo 2 (métodos extraídos) y ejecuta. Debes ver: las mismas cinco líneas, en el mismo orden.
 3. Cambia por el ejemplo 3 (clases `Pedidos`, `Nomina` y `Reportes`) y ejecuta. Debes ver: otra vez las mismas cinco líneas. Si alguna cambia, ese paso alteró el comportamiento.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Olores de código: método largo y clase dios», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si en el paso 3 sale `cannot find symbol: class GestorDeReparto`, el `main` todavía crea el gestor viejo → usa las tres clases nuevas como en el ejemplo. Si sale `has private access`, desde `main` llamas a un método de ayuda `private` → llama solo a `procesar`.
 
 
@@ -347,9 +344,6 @@ Un cambio, un lugar, y los dos resultados se mueven juntos.
 1. Guarda el ejemplo 1 (la fórmula copiada en dos métodos) y ejecuta `java Reparto.java`. Debes ver: `Cotización P-104: 8900` y `Factura P-104: 8600`. Los dos números distintos son el olor.
 2. Cambia por el ejemplo 2, con `calcularTarifa`, y ejecuta. Debes ver: `Cotización P-104: 8900` y `Factura P-104: 8900`.
 3. Cambia por el ejemplo 3, con el kilo en 1400, y ejecuta. Debes ver: `Cotización P-104: 9200` y `Factura P-104: 9200`. Cambiaste una línea y se movieron los dos.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Olor: código duplicado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 2 siguen distintos, uno de los dos métodos todavía tiene su propia cuenta → los dos deben llamar a `calcularTarifa(kilos)`. Si en el paso 3 sigue en 8900, cambiaste un número suelto y no la constante `PRECIO_POR_KILO`.
 
@@ -488,9 +482,6 @@ El envío se registra bien, y `new Kilos(0)` se rechaza: la regla vive en el tip
 2. Cambia por el ejemplo 2, con los records `Kilos` y `Dinero` y el llamado aún cruzado, y ejecuta. Debes ver: `error: method registrarEnvio in class Reparto cannot be applied to given types;` y `reason: argument mismatch; Dinero cannot be converted to Kilos`.
 3. Cambia por el ejemplo 3, con el orden corregido, y ejecuta. Debes ver: `P-104: 3 kg, valor declarado $250000` y luego `java.lang.IllegalArgumentException: El peso debe ser mayor que cero: 0`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Olor: obsesión por los primitivos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el paso 2 compila, los parámetros de `registrarEnvio` siguen siendo `long` → deben ser `Kilos kilos, Dinero valorDeclarado`. Si en el paso 3 no sale la excepción, al record `Kilos` le falta el constructor compacto que revisa el valor.
 
 
@@ -593,9 +584,6 @@ Compiló sin problema y falló en ejecución, en `textoDeGuia`. Con diez método
 
 1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `EXPRESS: recargo 4000, Entrega mañana`.
 2. Cambia por el ejemplo 2, donde `NOCTURNO` solo se agregó a `recargo`, y ejecuta. Debes ver: la línea de `EXPRESS` y luego `java.lang.IllegalArgumentException: Modalidad desconocida: NOCTURNO` con `at Reparto.textoDeGuia`. Compiló bien y falló al ejecutar: ese es el daño del olor.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Olor: condicionales repetidos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 2 no aparece la excepción, agregaste `NOCTURNO` también en `textoDeGuia` → el ejemplo lo deja fuera a propósito. Si la excepción nombra `recargo` en vez de `textoDeGuia`, falta el caso `NOCTURNO` en el `switch` de `recargo`.
 
@@ -779,9 +767,6 @@ Siete casos en verde. El código `X` devuelve 0, aunque parezca un error: la red
 
 1. En `reparto-pruebas`, guarda `Liquidador.java` y la prueba del ejemplo 1 (que espera `0.0`) y ejecuta `./gradlew test`. Debes ver: `normalUrbanoDe3Kilos() FAILED`, `expected: 0.0` y `but was: 8600.0`. Ese `8600.0` es lo que hace hoy el código.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Red de seguridad: pruebas de caracterización», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si sale `expected: 8600` pero `but was: 8600.0` y falla, escribiste `8600` y no `8600.0` → `calc` devuelve `double`. Si Gradle no encuentra `LiquidadorTest`, la prueba no está en `src/test/java/co/reparto/` o le falta `package co.reparto;`.
 
 ### Tema 6: Refactorizaciones seguras: renombrar, extraer método e introducir objeto parámetro · Aplicación · 20 min
@@ -919,9 +904,6 @@ Tres refactorizaciones, la misma salida en cada una. Si una hubiera cambiado un 
 1. Guarda el ejemplo 1 (nombres ya renombrados) y ejecuta `java Reparto.java`. Debes ver: `18100.0` y `8600.0`.
 2. Cambia por el ejemplo 2, con `recargosAdicionales`, y ejecuta. Debes ver: `18100.0` y `8600.0` otra vez.
 3. Cambia por el ejemplo 3, con el record `Envio`, y ejecuta. Debes ver: de nuevo `18100.0` y `8600.0`. Tres refactorizaciones, la misma salida en cada una.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Refactorizaciones seguras: renombrar, extraer método e introducir objeto parámetro», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si la primera línea cambia en el paso 2, los recargos se están sumando dos veces o en una sola rama → copia el método `calcularTarifa` completo del ejemplo. Si en el paso 3 sale `cannot find symbol` con `kilos`, dentro del método se lee `envio.kilos()`, no `kilos`.
 
@@ -1077,9 +1059,6 @@ Agregar una modalidad fue escribir una clase y sumarla a `permits`, sin buscar `
 #### Comprueba que funciona
 
 1. Cambia por el ejemplo 2 (`Nocturno` sin `diasDeEntrega`) y ejecuta. Debes ver: `error: Nocturno is not abstract and does not override abstract method diasDeEntrega() in Modalidad`. El olvido ahora se detecta al compilar.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Reemplazar condicional por polimorfismo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el compilador dice que `Nocturno` no puede implementar una interfaz sellada, falta `Nocturno` en la lista `permits` → agrégalo. Si sale `class, interface, enum, or record expected` con `sealed`, tu Java es anterior al 17 → revisa con `java -version` que sea el 25.
 

@@ -54,13 +54,6 @@ En serie, la corriente del motor pasa por el banco y la tensión se reparte entr
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Corrección del factor de potencia e integración AC»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Comprobar la respuesta en frecuencia con ngspice · Experto · 40 min
 
 #### Explicación

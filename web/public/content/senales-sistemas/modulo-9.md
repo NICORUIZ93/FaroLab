@@ -52,13 +52,6 @@ x(t) = a_0 + \sum_{n=1}^{\infty} \bigl(a_n\cos(n\omega_0 t) + b_n\operatorname{s
 - Para \(n\) impar da \(b_n=\dfrac{4}{\pi n}\); para \(n\) par, \(0\).
 - Así \(x(t)=\dfrac{4}{\pi}\left(\sin t+\tfrac{1}{3}\sin 3t+\tfrac{1}{5}\sin 5t+\dots\right)\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ortogonalidad y deducción de los coeficientes de Fourier»:** revisa signos, unidades y cada paso algebraico.
-
 ## Taller 9: Armar una onda cuadrada y pasarla por un filtro
 
 > **Qué vas a resolver:** los coeficientes de una señal que vale 5 V medio periodo y 0 V el otro medio (la salida de un microcontrolador). Luego calculas cuánto rizado queda después de un filtro RC.
@@ -226,13 +219,6 @@ El término constante es el promedio: \(\frac{5\cdot\frac T2+0}{T} = 2{,}5\) V. 
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(a_0 = \frac{1}{T}\int_0^T x(t)dt\), \(a_n = \frac{2}{T}\int_0^T x(t)\cos(n\omega_0 t)dt\), \(b_n = \frac{2}{T}\int_0^T x(t)\operatorname{sen}(n\omega_0 t)dt\).

@@ -133,9 +133,6 @@ En AWS abres `https://` seguido del dominio. Floci atiende todo en `localhost:45
 1. Ejecuta el ejemplo: el mismo dominio entrega el sitio y el precio.
 2. Predice qué entrega `bash pedir.sh /precio.json`: un `404`, porque sin `/api/` busca en el sitio.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CloudFront: una sola puerta para el sitio y la API», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si aparece `[000]`, el contenedor no está arriba; revisa con `docker ps`.
 
 ### Tema 2: Rutas de una aplicación de una sola página · Integración · 30 min
@@ -250,9 +247,6 @@ En AWS el orden importa: sube primero los archivos nuevos e invalida después. P
 
 1. Ejecuta los dos ejemplos.
 2. Explica por qué `index.html` no puede llevar una caché de un año: es el que apunta a los archivos nuevos, y nadie vería la versión nueva.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cabeceras de seguridad y caché», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si las cabeceras no aparecen, revisa que `actualizar.sh` haya respondido `Deployed`.
 

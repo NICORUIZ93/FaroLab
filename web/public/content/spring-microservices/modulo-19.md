@@ -183,9 +183,6 @@ Lo peor no es el `500`: es el `200`. El pago quedó `APROBADO` **sin recibo**, y
 
 `"recibo":null` con estado `200`, una fila sin recibo y la conciliación con `500`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos: el formato ajeno se cuela», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si sale un recibo `R-1`, la pasarela sigue en formato 1: repite la línea `m` después de `docker compose up`.
 
 ---
@@ -379,9 +376,6 @@ TraductorTest > unEstadoNuevoNoSeAdivina() PASSED
 #### Comprueba que funciona
 
 Cinco pruebas en `PASSED`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El traductor: un solo sitio que sabe», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si no compila, revisa que la primera línea de cada archivo sea `package co.reparto.pagos.pasarela;`.
 
@@ -848,9 +842,6 @@ q
 
 Recibos presentes con el formato 2, y `502` con fila `PENDIENTE` con el formato 1.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La puerta del ACL», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** un `500` al arrancar suele ser una clase que quedó repetida en el paquete viejo: borra la antigua.
 
 ---
@@ -922,9 +913,6 @@ El informe en `build/reports/tests` nombra al culpable: `Field <co.reparto.pagos
 #### Comprueba que funciona
 
 Pasa sin el campo y falla con él. Quítalo al terminar.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Que nadie se salte el ACL», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si pasa con el campo puesto, comprueba el paquete de `@AnalyzeClasses`.
 

@@ -129,9 +129,6 @@ El precio `90` se calculó mirando el `100`, que ya no era el vigente. Sin la co
 1. Ejecuta el ejemplo.
 2. Cambia `if_generation_match=leida` por `if_generation_match=bucket.get_blob("precio.txt").generation`, reinicia con `docker compose restart` y repite. Ahora la escritura pasa y no se imprime el rechazo.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cloud Storage: versiones y escrituras sin pisarse», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el bucket ya existe, reinicia el emulador antes de repetir.
 
 ### Tema 2: Pub/Sub: un aviso, varios receptores · Experto · 45 min
@@ -287,9 +284,6 @@ El segundo intento no cobró otra vez. La base decide, aunque dos programas lleg
 1. Ejecuta el ejemplo.
 2. Cambia `create` por `set` y repite: los dos intentos dicen «cobrado». `set` sobrescribe sin preguntar.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Firestore: documentos que se consultan», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el primer intento ya aparece cobrado, reinicia el emulador.
 
 ### Tema 4: Cuentas de servicio y secretos, y cierre · Experto · 40 min
@@ -396,9 +390,6 @@ apagado
 
 1. Ejecuta los dos ejemplos en orden.
 2. Explica cómo leerías la clave mientras la versión 2 sigue deshabilitada: pidiendo `versions/1` en lugar de `latest`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cuentas de servicio y secretos, y cierre», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si «sin rol» responde `200`, el emulador no arrancó con `PERMISOS=enforce`.
 

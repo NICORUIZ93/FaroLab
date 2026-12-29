@@ -84,9 +84,6 @@ Misma salida, sin un solo comentario. Si mañana cambia `PRECIO_POR_KILO`, no qu
 1. Guarda el ejemplo 1 (con los comentarios que repiten el código) como `Reparto.java` y ejecuta `java Reparto.java`. Debes ver: `8600`.
 2. Cambia por el ejemplo 2, sin comentarios y con nombres claros, y ejecuta. Debes ver: `8600` otra vez. Quitar los comentarios no cambió nada porque los nombres ya dicen lo mismo.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cuándo un comentario sobra», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si sale `cannot find symbol` con `calc`, en el `main` quedó el nombre viejo → cámbialo por `calcularTarifa`. Si sale otro número, cambiaste el valor de una constante al copiar.
 
 ### Tema 2: Comentarios que explican el porqué · Fundamentos · 10 min
@@ -164,9 +161,6 @@ Misma salida. El nombre dice el cómo; el comentario dice algo que el código nu
 #### Comprueba que funciona
 
 1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `8500`, no 8450: el programa redondea.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Comentarios que explican el porqué», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sale `8450`, falta el redondeo (el método o la cuenta que lleva a la centena) → copia el ejemplo completo. Si sale `8400`, escribiste `100` en vez de `100.0` dentro de `Math.round` y la división cortó los decimales → deja `100.0`.
 
@@ -246,9 +240,6 @@ Misma salida. La advertencia dice qué no tocar y por qué; el TODO deja anotado
 
 1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `9350`, que es 8500 más el 10 %.
 2. Cambia por el ejemplo 2, con la advertencia y el TODO, y ejecuta. Debes ver: `9350` otra vez.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Comentarios de advertencia y TODO», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sale `9300`, el 10 % se está sumando antes de redondear, justo lo que la advertencia prohíbe → deja primero el redondeo y después el recargo. Si sale un error en la línea del comentario, se perdieron las dos barras `//` al copiar.
 
@@ -337,9 +328,6 @@ No sale ningún aviso, y la página `docs/Tarifas.html` existe: ábrela en el na
 #### Comprueba que funciona
 
 1. Ejecuta `ls docs/Tarifas.html` (en Windows, `dir docs\Tarifas.html`) y abre ese archivo en el navegador. Debes ver: `docs/Tarifas.html` en la terminal y, en el navegador, la descripción, el parámetro, lo que devuelve y la excepción.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Javadoc para la API pública», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si la terminal no reconoce `javadoc`, tienes un JRE y no el JDK → instala el JDK 25 (módulo 0, tema 5). Si en el ejemplo 2 sigue saliendo un aviso, falta la etiqueta que nombra ese aviso o el comentario no empieza con `/**`.
 
@@ -443,9 +431,6 @@ Ahí está la fórmula vieja completa. Por eso el código comentado no hace falt
 1. Guarda el ejemplo 1 (con la fórmula vieja comentada) y ejecuta `java Reparto.java`. Debes ver: `8600`.
 2. Cambia por el ejemplo 2, sin las líneas comentadas, y ejecuta. Debes ver: `8600` otra vez: lo comentado nunca se ejecutaba.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Código comentado: se borra», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `git` dice `not a git repository`, la carpeta no es un repositorio → ejecuta `git init` y haz los dos commits antes. Si `HEAD~1` falla, solo hay un commit → guarda primero la versión con comentarios y luego la limpia, cada una con su `git commit`.
 
 ### Tema 6: Formato vertical · Aplicación · 10 min
@@ -532,9 +517,6 @@ Misma salida: el orden de los métodos no cambia lo que hace el programa, solo l
 
 1. Guarda el ejemplo 1 (todo pegado y en desorden) y ejecuta `java Reparto.java`. Debes ver: `8500`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Formato vertical», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si aparece `class, interface, enum, or record expected`, al reordenar quedó una llave `}` de más o de menos → cada método debe cerrar su llave antes de que empiece el siguiente. Si la salida cambia, se modificó un número al mover la constante.
 
 ### Tema 7: Formato horizontal · Aplicación · 10 min
@@ -603,9 +585,6 @@ Misma salida. La sangría muestra que `tarifa += 4000;` está dentro del `if`, y
 #### Comprueba que funciona
 
 1. Guarda el ejemplo 1 (el método en una sola línea) y ejecuta `java Reparto.java`. Debes ver: `Ana Torres, express: 12600 pesos`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Formato horizontal», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sale `Ana Torres, express: 8600 pesos`, al separar en líneas el `tarifa += 4000;` quedó fuera del `if` o el `true` se volvió `false` → revisa las llaves del `if`. Si sale `reached end of file while parsing`, falta una llave de cierre.
 

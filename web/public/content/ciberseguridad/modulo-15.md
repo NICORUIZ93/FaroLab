@@ -158,9 +158,6 @@ La versión insegura revela el archivo, la línea y el motor de base de datos. C
 
 1. Recorre la tabla con una aplicación tuya y escribe, por categoría, qué prueba harías. Las que no sepas contestar son por donde conviene empezar.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «La lista vigente y cómo auditar con ella», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `curl` no conecta, arranca `api.py` sin `> /dev/null` para leer el error.
 
 ### Tema 2: A01, control de acceso: la factura de otro · Integración · 45 min

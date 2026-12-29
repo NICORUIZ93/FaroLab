@@ -89,9 +89,6 @@ Un solo `package.json` y un solo `node_modules` para los tres proyectos (`dist/`
 
 1. En una carpeta fuera de tu tienda, ejecuta el `ng new espiga --no-create-application …` del ejemplo 1. Debes ver: `CREATE espiga/angular.json` y `CREATE espiga/package.json`, y ninguna línea con `src/`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Monorepo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** aparece una carpeta `espiga/src` → olvidaste `--no-create-application`; borra la carpeta `espiga` y repite el comando completo. `ng new` se queda haciendo preguntas → faltó `--defaults`.
 
 ### Tema 2: ng generate application · Aplicación · 15 min
@@ -191,9 +188,6 @@ En otra terminal, `ng serve` (sin nombre) sigue sirviendo la tienda en `http://l
 
 1. En la carpeta de la tienda, ejecuta `ng generate application admin`. Debes ver: líneas `CREATE projects/admin/src/…` y, al final, `UPDATE angular.json` y `UPDATE tsconfig.json`.
 2. Ejecuta `ng serve admin --port 4201` y abre `http://localhost:4201/`. Debes ver: «Administración». Con `ng serve` en otra terminal, `http://localhost:4200/` sigue mostrando la tienda.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ng generate application», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `ng serve admin` dice que el puerto está en uso → olvidaste `--port 4201` y la tienda ya ocupa el 4200. La página de `admin` muestra la bienvenida de Angular → guardaste el `app.ts` en `src/app` de la tienda y no en `projects/admin/src/app`.
 
@@ -428,9 +422,6 @@ Dos aplicaciones, un solo componente: lo que cambies en la librería llega a las
 
 1. Ejecuta `ng build ui-espiga` y luego `ng build admin`. Debes ver: `Application bundle generation complete.`; con `ng serve admin --port 4201`, «Administración» y la tarjeta «Pan de bono» con «2500».
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Importar una librería del workspace», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** sigue `Could not resolve "ui-espiga"` después de construirla → en `tsconfig.json` falta el alias `"ui-espiga": ["./dist/ui-espiga"]`, o se llama distinto. Cambiaste la tarjeta y no se ve el cambio → vuelve a correr `ng build ui-espiga`: el alias apunta a lo construido.
 
 ### Tema 5: Nx · Integración · 15 min
@@ -544,9 +535,6 @@ La segunda construcción terminó en milisegundos: nada cambió, así que Nx cop
 #### Comprueba que funciona
 
 1. En una carpeta aparte, ejecuta el `npx create-nx-workspace@24.1.1 espiga-nx …` del ejemplo 1. Debes ver: `✔ Successfully created the workspace: espiga-nx`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Nx», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el import no compila → el alias de la plantilla es `@org/ui-espiga`; míralo en `tsconfig.base.json`. La segunda construcción no usa la caché → cambiaste algún archivo entre las dos; corre el comando una tercera vez sin tocar nada.
 
@@ -689,9 +677,6 @@ La tienda sigue funcionando, pero la ruta `/pedidos` no abre: el clic no lleva a
 
 1. Convierte la tienda en host como en el ejemplo 2 y construye (`ng build`). Sirve `dist/pedidos/browser` en el 4201 con CORS (`npx http-server dist/pedidos/browser -p 4201 --cors`, porque el host lo pide desde otro puerto) y `dist/mi-primera-app/browser` en el 4200. Toca «Ver pedidos». Debes ver: «Pedidos» y «Pan de bono x 2». Apaga el servidor del 4201 y recarga: en la consola, `ERROR NFError: Failed to load module pedidos/./Component`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Microfrontends y Native Federation», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** sale `ERR_CONNECTION_REFUSED` con el remoto encendido → el puerto del manifiesto (`http://localhost:4201/remoteEntry.json`) no es el mismo en que sirves `pedidos`. El host no encuentra `./Component` → el nombre en `loadRemoteModule('pedidos', './Component')` debe ser igual al de `exposes` en `federation.config.mjs`.
 
 ### Tema 7: El error más común · Integración · 10 min
@@ -728,9 +713,6 @@ Las mismas preguntas, aplicadas a la panadería.
 1. En tu proyecto, ejecuta `ls projects` (o abre la sección `projects` de `angular.json`). Debes ver: con la tienda de todo el curso, la carpeta no existe y `angular.json` tiene un solo proyecto: la respuesta a la pregunta 1 es «no» y te quedas en un workspace normal.
 2. En el workspace de este capítulo, repite `ls projects`. Debes ver: `admin` y `ui-espiga`: hay más de una aplicación y comparten código, así que el monorepo con la CLI (temas 2 a 4) es el lugar correcto.
 3. Repasa el ejemplo 3 del tema 6 (remoto apagado). Debes ver: el costo concreto de dividir, `ERROR NFError: Failed to load module pedidos/./Component`, que con un solo equipo no tendrías.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el paso 1 aparece `projects` en tu tienda → ya creaste ahí las aplicaciones de este capítulo; mira tu proyecto original del capítulo anterior. Te cuesta responder la pregunta 4 → si no hay varios equipos con servidores propios, la respuesta es «no».
 

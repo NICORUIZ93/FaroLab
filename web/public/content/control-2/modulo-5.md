@@ -72,13 +72,6 @@ La identidad \(I\): en la serie, todos los términos con \(t^k\) para \(k\ge 1\)
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Qué es la matriz de transición»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Calcular e^(At) · Integración · 50 min
 
 #### Explicación
@@ -113,13 +106,6 @@ paso: **Resultado.** \(e^{At} = \begin{pmatrix}1 & t\\ 0 & 1\end{pmatrix}\). (No
 
 Aplicar la exponencial **elemento por elemento** a una matriz no diagonal. En el doble integrador eso daría \(\begin{pmatrix}1&1\\1&1\end{pmatrix}\), que es falso: lo correcto es \(\begin{pmatrix}1&t\\0&1\end{pmatrix}\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Calcular e^(At)»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: La matriz de transición discreta · Integración · 30 min
 
 #### Explicación
@@ -135,13 +121,6 @@ Para el modelo discreto del módulo 4, la matriz de transición en un periodo es
 #### Ejemplos
 
 y el estado avanza muestra a muestra con \(\mathbf{x}[k+1] = \Phi\,\mathbf{x}[k] + B_d\,\mathbf{u}[k]\). Para \(A\) diagonal, \(\Phi = \operatorname{diag}(e^{\lambda_i T_s})\): cada autovalor continuo \(\lambda_i\) se mapea a \(e^{\lambda_i T_s}\), justo el mapeo \(z = e^{sT_s}\) del módulo 1, ahora para cada modo.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La matriz de transición discreta»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 5: Una matriz de transición completa, sin saltar pasos
 

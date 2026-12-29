@@ -277,9 +277,6 @@ Cuatro cobros para dos pedidos. No hubo ningún error: el código hizo exactamen
 
 1. Cuenta las filas de `pagos` antes y después de reentregar. Debes ver: el doble.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el comando de offsets responde que el grupo está activo (`Stable`), `pagos-service` sigue corriendo: deténlo y espera unos segundos.
 
 ### Tema 2: Diseñar la tabla `eventos_procesados` y restricción `PRIMARY KEY` · Experto · 25 min
@@ -347,9 +344,6 @@ B esperó casi 4 segundos a que A confirmara y después recibió `0`. La base de
 #### Comprueba que funciona
 
 1. Ejecuta las dos sesiones. Debes ver: un `INSERT 0 1` en A y un `INSERT 0 0` en B.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Diseñar la tabla `eventos_procesados` y restricción `PRIMARY KEY`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si B también inserta, `event_id` no quedó como `PRIMARY KEY`: compruébalo con `\d eventos_procesados`.
 
@@ -521,9 +515,6 @@ $ docker compose exec -T postgres-pagos psql -U pagos -d pagos -c "SELECT (SELEC
 
 1. Con `@Transactional` y el fallo puesto, las dos cuentas dan 0. Al quitarlo y reentregar, las dos dan 1.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Deduplicación y efecto de negocio en la misma transacción `@Transactional`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si queda el apunte sin cobro, falta la anotación o importaste otra: debe ser `org.springframework.transaction.annotation.Transactional`.
 
 ### Tema 4: Prueba en caliente: la misma entrega dos veces y una prueba automática · Experto · 25 min
@@ -659,9 +650,6 @@ Falla, como debe. Deja el `if` como estaba.
 #### Comprueba que funciona
 
 1. La prueba pasa con el `if` original y falla sin él.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Prueba en caliente: la misma entrega dos veces y una prueba automática», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si falla al arrancar con un error de Docker, Docker no está encendido: la prueba levanta un PostgreSQL real.
 
@@ -991,9 +979,6 @@ Un cargo y un pago con el mismo recibo, `R-1`. La llamada va dentro de la transa
 #### Comprueba que funciona
 
 1. Consulta `curl -s localhost:8099` con la clave puesta. Debes ver: un solo cargo aunque hubo dos intentos.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Claves de idempotencia (`Idempotency-Key`) hacia pasarelas externas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si hay dos cargos, la clave cambia en cada intento (por ejemplo, un `UUID.randomUUID()`) o la cabecera sigue comentada.
 

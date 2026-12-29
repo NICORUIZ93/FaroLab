@@ -41,13 +41,6 @@ Un sistema \(T\{\cdot\}\) transforma una entrada \(x(t)\) en una salida \(y(t) =
 - **¿Lineal?** No: con \(x=0\) da \(y=1\neq 0\); el término \(+1\) rompe la homogeneidad.
 - En cambio \(y[n]=x[n]+x[n-1]\) **sí** es lineal e invariante en el tiempo, y es **BIBO estable**: si \(|x[n]|\le M\), entonces \(|y[n]|\le 2M\) (acotada).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Linealidad, invarianza temporal, causalidad y estabilidad BIBO»:** revisa signos, unidades y cada paso algebraico.
-
 ## Taller 2: Interrogar cuatro cajas
 
 > **Qué vas a resolver:** aplicar las cuatro preguntas a cuatro sistemas reales, primero con lápiz y después con un programa que busca contraejemplos.
@@ -224,13 +217,6 @@ Son propiedades distintas. Retrasa la entrada 1 s: la salida es \(t\,x(t-1)\). R
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 Sistema **LTI** = Lineal + Invariante en el tiempo.

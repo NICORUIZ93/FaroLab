@@ -102,9 +102,6 @@ styles.css.map
 
 1. Ejecuta `ls dist/mi-primera-app/browser` (en Windows, `dir`). Debes ver: `favicon.ico`, `index.html`, un `main-…js` y un `styles-…css`; las letras después del guion son el hash y pueden ser otras en tu computador.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ng build y la carpeta dist/<app>/browser», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `ls` dice que la carpeta no existe → tu proyecto tiene otro nombre; mira el nombre dentro de `dist/` y úsalo. `ng` no se reconoce → estás fuera de la carpeta del proyecto o no instalaste el CLI; entra con `cd` o usa `npx ng build`.
 
 ### Tema 2: Initial chunk files y Lazy chunk files · Fundamentos · 15 min
@@ -247,9 +244,6 @@ En la pestaña «Red» (F12), al abrir la página se piden `chunk-XOGDBNMN.js` y
 #### Comprueba que funciona
 
 1. Corre `ng serve`, abre F12, pestaña «Red», y toca «Pedido». Debes ver: un `chunk-…js` nuevo que llega en ese momento, y la página con «Tu pedido está vacío.»
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Initial chunk files y Lazy chunk files», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** no aparece `Lazy chunk files` → `app.ts` u otro archivo sigue importando `Pedido` directamente; con un `import { Pedido }` en cualquier parte, viaja en el inicial. `ng build` falla con un error de `then` → revisa que diga `m => m.Pedido`, con la P mayúscula como el nombre de la clase.
 
@@ -462,9 +456,6 @@ Producción no tiene `fileReplacements`, así que usa `environment.ts` tal cual.
 
 1. Ejecuta `ng build` y sirve la carpeta `dist/mi-primera-app/browser` (por ejemplo, con el Nginx del tema 5). Debes ver: «Servidor: https://api.laespiga.co».
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Entornos: ng g environments y fileReplacements», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** con `ng serve` sale `https://api.laespiga.co` → `ng serve` corría desde antes de `ng g environments` y no leyó el `angular.json` nuevo; deténlo con Ctrl+C y arráncalo otra vez. Error de que no encuentra el módulo → la ruta del import en `inicio.ts` debe ser `'../../environments/environment'`.
 
 ### Tema 5: Servir con Nginx: try_files y el respaldo a index.html · Fundamentos · 15 min
@@ -569,9 +560,6 @@ Nginx entregó `index.html` (200); Angular leyó la dirección `/pedido` y mostr
 1. Con Docker abierto, ejecuta el `docker run` del ejemplo 1 y luego `curl -i http://localhost:8080/pedido`. Debes ver: `HTTP/1.1 404 Not Found`.
 2. En el navegador, abre `http://localhost:8080/`, toca «Pedido» y recarga con F5. Debes ver: «404 Not Found» y «nginx/1.27.5».
 3. Cambia la línea de `try_files` como en el ejemplo 2, ejecuta `docker restart espiga` y repite el `curl`. Debes ver: `HTTP/1.1 200 OK`; al recargar en `/pedido`, «Tu pedido está vacío.»
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Servir con Nginx: try_files y el respaldo a index.html», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `docker run` dice que el nombre `espiga` ya está en uso → borra el anterior con `docker rm -f espiga` y vuelve a correrlo. Sigue el 404 después del cambio → no guardaste `nginx.conf` o no corriste `docker restart espiga`. No carga la tienda en ningún caso → no corriste `ng build` antes, o lo corriste en otra carpeta y `dist/mi-primera-app/browser` no existe.
 
@@ -730,9 +718,6 @@ $ act push -P ubuntu-latest=mirror.gcr.io/library/node:22-bookworm-slim
 2. Cambia el título de `app.html` a `<h1>Panadería</h1>` como en el ejemplo 3, guarda y vuelve a correr `act`. Debes ver: `AssertionError: expected 'Panadería' to contain 'Panadería La Espiga'` y `🏁  Job failed`, sin que corra «Construir».
 3. Devuelve el título a «Panadería La Espiga» y corre `act` otra vez. Debes ver: de nuevo `🏁  Job succeeded`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «GitHub Actions: un pipeline de CI», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** falla en «Instalar dependencias» con `npm error code EUSAGE` → falta `package-lock.json` (ejemplo 2); corre `npm install` para crearlo. `act` no encuentra el workflow → el archivo debe estar exactamente en `.github/workflows/`, con el punto inicial. Error de conexión con Docker → Docker Desktop está cerrado; ábrelo y espera a que arranque.
 
 ### Tema 7: Actualizar con ng update · Fundamentos · 15 min
@@ -846,9 +831,6 @@ En Angular 22 los componentes ya no se revisan en cada ciclo por defecto; `Eager
 1. En la tienda de Angular 21, ejecuta `ng update`. Debes ver: una tabla con `@angular/core` y `@angular/cli` y su `Command to update`.
 2. Con un archivo cambiado sin guardar en git, ejecuta `ng update @angular/core @angular/cli`. Debes ver: `Error: Repository is not clean. Please commit or stash any changes before updating.`
 3. Ejecuta `git add -A`, `git commit -m "Antes de actualizar"` y repite el comando. Debes ver: `` ❯ Adds `ChangeDetectionStrategy.Eager` to all components. `` y `Migration completed (1 file modified).`; en `app.ts`, la línea `changeDetection: ChangeDetectionStrategy.Eager`, y en la página, «Panes en el carrito: 0».
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Actualizar con ng update», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `ng update` responde `everything seems to be in order. Good work!` → tu proyecto ya está en la versión nueva; no hay nada que migrar. Sigue el error del paso 2 después del commit → quedan archivos nuevos sin `git add`; mira con `git status`.
 
@@ -1151,9 +1133,6 @@ Sin aviso ni error, y la carpeta `browser` vuelve a tener los archivos.
 1. Con los límites del ejemplo 1 (`"200kB"` y `"205kB"`), ejecuta `ng build` y después `ls dist/mi-primera-app/browser`. Debes ver: el `✘ [ERROR]` del presupuesto y la carpeta vacía.
 
 2. Vuelve a `"500kB"` y `"1MB"`, guarda y ejecuta `ng build`. Debes ver: `Application bundle generation complete.` sin ningún `WARNING` ni `ERROR`, y la carpeta `browser` otra vez con sus archivos.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: bundle initial exceeded maximum budget», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el ejemplo 1 solo sale el `WARNING` → cambiaste el `maximumError` del bloque `anyComponentStyle` y no el del `initial`. En el paso 2 sigue el error → `angular.json` no se guardó; guárdalo y corre `ng build` otra vez.
 

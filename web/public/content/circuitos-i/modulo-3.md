@@ -37,14 +37,14 @@ Los teoremas de este capítulo permiten separar las fuentes (superposición), ca
 
 ![Superposición: fuente de 12 V, resistores de 6 Ω y 3 Ω, fuente de 2 A](/content/figures/circuitos/c07-superposicion.svg)
 
+#### Ejemplos
+
 **Ejemplo con la figura:**
 - Solo la de 12 V (la de 2 A abierta): divisor de tensión, \(v_x' = 12 \cdot \frac{3}{9} = 4\ \text{V}\).
 - Solo la de 2 A (la de 12 V en corto): los 2 A ven 6 Ω en paralelo con 3 Ω, \(v_x'' = 2 \cdot 2 = 4\ \text{V}\).
 - Total: \(v_x = 4 + 4 = 8\ \text{V}\).
 
 > **Error común:** aplicar superposición a la **potencia**. La potencia no es lineal (\(p = i^2R\)): primero suma las corrientes y después calcula la potencia.
-
-#### Ejemplos
 
 ```practica
 id: superposicion-1
@@ -67,13 +67,6 @@ solucion: \(2^2 \cdot 10 = 40\ \text{W}\), no \(10 + 10 = 20\ \text{W}\). La pot
 paso: \(2^2 \cdot 10 = 40\ \text{W}\), no \(10 + 10 = 20\ \text{W}\). La potencia no se superpone.
 paso: Resultado comprobado: 40.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Linealidad y superposición»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Transformación de fuentes · Aplicación · 30 min
 
@@ -104,13 +97,6 @@ paso: \(12/4 = 3\ \text{A}\), en paralelo con 4 Ω.
 paso: Resultado comprobado: 3.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Transformación de fuentes»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Teorema de Thévenin · Aplicación · 50 min
 
 #### Explicación
@@ -127,6 +113,8 @@ paso: Resultado comprobado: 3.
 
 ![Red original: 15 V, 6 Ω, 3 Ω y 2 Ω hacia los terminales a-b](/content/figures/circuitos/c08-thevenin.svg)
 
+#### Ejemplos
+
 **Ejemplo con la figura:**
 - \(V_{Th}\) (a-b abierto, por el 2 Ω no pasa corriente): divisor, \(15 \cdot \frac{3}{9} = 5\ \text{V}\).
 - \(R_{Th}\) (fuente en corto): \(6 \parallel 3 + 2 = 2 + 2 = 4\ \Omega\).
@@ -134,8 +122,6 @@ paso: Resultado comprobado: 3.
 ![Equivalente de Thévenin: 5 V en serie con 4 Ω](/content/figures/circuitos/c08-thevenin-eq.svg)
 
 > **Error común:** calcular \(V_{Th}\) con la carga conectada. La tensión de Thévenin es siempre la de los terminales **abiertos**.
-
-#### Ejemplos
 
 ```practica
 id: thevenin-1
@@ -147,13 +133,6 @@ solucion: \(5/(4 + 6) = 0{,}5\ \text{A}\).
 paso: \(5/(4 + 6) = 0{,}5\ \text{A}\).
 paso: Resultado comprobado: 0,5.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Teorema de Thévenin»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Teorema de Norton · Aplicación · 30 min
 
@@ -183,13 +162,6 @@ solucion: \(9/3 = 3\ \Omega\).
 paso: \(9/3 = 3\ \Omega\).
 paso: Resultado comprobado: 3.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Teorema de Norton»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 5: Máxima transferencia de potencia · Aplicación · 35 min
 
@@ -228,13 +200,6 @@ solucion: \(25/16 = 1{,}5625\ \text{W}\), con \(R_L = 4\ \Omega\).
 paso: \(25/16 = 1{,}5625\ \text{W}\), con \(R_L = 4\ \Omega\).
 paso: Resultado comprobado: 1,5625.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Máxima transferencia de potencia»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 3: El equivalente que lo resume todo
 

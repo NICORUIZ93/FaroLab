@@ -60,9 +60,6 @@ Al final de este capítulo, crear un pedido producirá un aviso en otro servicio
 1. Con `docker compose up -d` y los dos servicios del capítulo 2 arriba, ejecuta `curl -s -X PUT localhost:8081/pedidos/1/conductor/1`. Debes ver: `"estado":"ASIGNADO","conductorId":1`.
 2. Detén `conductores-service` y repite con `-i`. Debes ver: `HTTP/1.1 503`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el paso 2 responde 500, falta el `@ExceptionHandler(ResourceAccessException.class)` del capítulo 2. Si el paso 1 responde 404, el pedido 1 no existe en tu base: créalo con el `POST`.
 
 ### Tema 2: Eventos de dominio · Fundamentos · 20 min
@@ -446,9 +443,6 @@ Un pedido sin conductor no se puede entregar (409). Cada hecho que sí pasó dej
 2. Ejecuta `curl -s -X PUT localhost:8081/pedidos/<id>/entrega` sin haberlo asignado. Debes ver: `"status":409` y `no está asignado a un conductor`.
 3. Asígnale el conductor 1 y repite la entrega. Debes ver: `"estado":"ENTREGADO"` y en el log `Ocurrió: PedidoEntregado[pedidoId=…, conductorId=1]`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Eventos de dominio», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si no aparece ninguna línea `Ocurrió:`, a `RegistroDeEventos` le falta `@Component` o a sus métodos `@EventListener`. Si la entrega sin asignar responde 500, falta el `@ExceptionHandler(PedidoNoAsignadoException.class)`.
 
 ### Tema 3: Publicar con Kafka desde pedidos-service · Aplicación · 25 min
@@ -664,9 +658,6 @@ Los dos eventos del pedido 4 están guardados en Kafka, con la clave `4`, aunque
 
 1. Reinicia `pedidos-service`, crea un pedido y mira su log. Debes ver: `Publicado en Kafka: PedidoCreado[…] (partición …, offset …)`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Publicar con Kafka desde pedidos-service», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el log repite `Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected`, Kafka no está arriba: revisa `docker compose ps`. El `ERROR … TimeoutException` al final del consumidor de consola es normal: es `--timeout-ms` cerrándolo.
 
 ### Tema 4: Consumir en notificaciones-service · Aplicación · 25 min
@@ -824,9 +815,6 @@ $ ./gradlew :notificaciones-service:bootRun
 1. Crea un pedido en `pedidos-service` y mira la terminal de notificaciones. Debes ver: `Aviso a <cliente>: recibimos tu pedido <id> para <dirección>`.
 2. Detén notificaciones, crea otro pedido y vuelve a arrancarlo. Debes ver: el `Aviso a …` del pedido que se creó mientras estaba apagado.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Consumir en notificaciones-service», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si Gradle dice `project 'notificaciones-service' not found`, falta en el `include` de `settings.gradle.kts`. Si arranca pero no llega ningún aviso, revisa que `topics = "pedidos"` esté escrito igual que el tópico de `KafkaConfig`.
 
 ### Tema 5: El contrato del evento (JSON versionado) · Aplicación · 20 min
@@ -894,9 +882,6 @@ El JSON nuevo trae `"version":2` y `"valor":21000`; el consumidor viejo ignora l
 #### Comprueba que funciona
 
 1. Mira el log de notificaciones (sin haberlo reiniciado). Debes ver: `Aviso a <cliente>: recibimos tu pedido <id> para <dirección>`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El contrato del evento (JSON versionado)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `__TypeId__` muestra el nombre completo de la clase, falta `spring.json.type.mapping` en el productor. Si pedidos no compila, quedó el `new PedidoCreado(...)` de tres argumentos en `PedidoService`.
 

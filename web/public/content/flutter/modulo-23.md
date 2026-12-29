@@ -91,8 +91,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m23_imagenes
 
 1. Cierra el selector sin elegir nada. Debes ver: que `elegir(...)` devuelve `null` y la app **no** se cae ni muestra error.
 2. **Si no ves eso:** en Android la cámara da `PlatformException(no_available_camera)` en un emulador sin cámara → pruébalo en un teléfono real o en un emulador con cámara virtual activada. En iOS la app se cierra al abrir la cámara → falta `NSCameraUsageDescription` en `Info.plist`.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Elegir imagen de la cámara o la galería con `image_picker` y permisos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Previsualizar y comprimir antes de subir · Experto · 40 min
 
 #### Explicación
@@ -158,8 +156,6 @@ cd ~/labs/flutter/aurora-app/aurora_app && flutter test test/aurora_m23_imagenes
 
 1. Elige una foto grande (varios MB) y mira el tamaño de los bytes comprimidos: `print('KB: ${(_bytes!.lengthInBytes / 1024).round()}')`. Debes ver: un valor típicamente entre 150 y 500 KB, mucho menor que el original.
 2. **Si no ves eso:** `compressWithFile` devuelve `null` → la ruta del `XFile` no existe (lo elegiste y lo borraste), vuelve a elegir. La imagen sale borrosa → subiste `quality` demasiado bajo; 85 es un buen punto.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Previsualizar y comprimir antes de subir», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Subir la imagen al backend con `MultipartFile` y progreso · Experto · 45 min
 
 #### Explicación

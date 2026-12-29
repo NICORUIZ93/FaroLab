@@ -46,13 +46,6 @@ Si \(\beta I_B\) supera el límite de saturación \(I_{C,\text{sat}} \approx \fr
 
 **Comprueba la hipótesis en la malla colector-emisor:** calcula \(V_{CE} = V_{CC} - I_C R_C - I_E R_E\). Si \(V_{CE} > 0.2\,\text{V}\), la suposición activa es correcta; si sale \(\le 0.2\,\text{V}\) (o negativo), el BJT está **saturado**, fija \(V_{CE,\text{sat}} = 0.2\,\text{V}\) y recalcula \(I_{C,\text{sat}}\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Cómo funciona el BJT, recta de carga y punto Q»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Problemas de polarización resueltos paso a paso · Integración · 50 min
 
 #### Explicación
@@ -113,13 +106,6 @@ I_{C2} &= 25\,200(4.447\,\mu\text{A}) = \mathbf{112.1\,\text{mA}}
 #### Ejemplos
 
 (Coincide exactamente con la **Opción B: \(112.1\,\text{mA}\)**.)
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Problemas de polarización resueltos paso a paso»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 7: Por qué no se diseña con β
 
@@ -339,13 +325,6 @@ Con una sola fuente positiva, \(V_{CE}\) no puede ser negativa. El resultado avi
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 

@@ -109,13 +109,6 @@ paso: \(0{,}000\,035 / 10^{-6} = 35\ \mu\text{A}\).
 paso: Resultado comprobado: 35.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Sistemas de unidades y prefijos»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Carga y corriente · Fundamentos · 30 min
 
 #### Explicación
@@ -162,13 +155,6 @@ paso: \(i = 10t - 2\), y en \(t = 1\) vale \(8\ \text{A}\).
 paso: Resultado comprobado: 8.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Carga y corriente»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Tensión · Fundamentos · 20 min
 
 #### Explicación
@@ -200,13 +186,6 @@ paso: \(v_{ab} = 36 / 3 = 12\ \text{V}\).
 paso: Resultado comprobado: 12.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Tensión»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 4: Potencia, energía y la convención pasiva de signos · Fundamentos · 40 min
 
 #### Explicación
@@ -227,6 +206,8 @@ p = \frac{dw}{dt} = \frac{dw}{dq}\cdot\frac{dq}{dt} = \boxed{v\,i} \qquad 1\ \te
 
 ![Convención pasiva de signos: fuente de 12 V y resistor de 6 Ω con 2 A](/content/figures/circuitos/c00-convencion-pasiva.svg)
 
+#### Ejemplos
+
 **Ejemplo con la figura:** la corriente de 2 A sale por el + de la fuente; es decir, entra por su terminal −, y la fuente tiene \(p = -12 \cdot 2 = -24\ \text{W}\) (entrega). En el resistor entra por el +: \(p = +12 \cdot 2 = +24\ \text{W}\) (absorbe).
 
 **La energía se conserva:** en cualquier circuito, la suma algebraica de las potencias es cero, \(\sum p = 0\). Lo que entregan las fuentes lo absorben los demás elementos.
@@ -234,8 +215,6 @@ p = \frac{dw}{dt} = \frac{dw}{dq}\cdot\frac{dq}{dt} = \boxed{v\,i} \qquad 1\ \te
 **Energía:** es la potencia acumulada en el tiempo, \(w = \int p\,dt\). Con potencia constante, \(w = p\,t\). Las empresas de energía la cobran en **kilovatios-hora**: \(1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s} = 3{,}6 \times 10^{6}\ \text{J}\).
 
 > **Error común:** decir que «una fuente siempre entrega potencia». Una batería que se está cargando absorbe potencia: la corriente le entra por el +.
-
-#### Ejemplos
 
 ```practica
 id: potencia-1
@@ -283,13 +262,6 @@ paso: \(p_3 = 5\ \text{W}\) positivo: el tercer elemento **absorbe** 5 W.
 paso: Verifica unidades y consistencia del resultado.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Potencia, energía y la convención pasiva de signos»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 5: Elementos de circuito y fuentes · Fundamentos · 30 min
 
 #### Explicación
@@ -327,13 +299,6 @@ solucion: \(50 \cdot 20\ \mu\text{A} = 1000\ \mu\text{A} = 1\ \text{mA}\). Así 
 paso: \(50 \cdot 20\ \mu\text{A} = 1000\ \mu\text{A} = 1\ \text{mA}\). Así se modela la ganancia de corriente de un transistor.
 paso: Resultado comprobado: 1.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Elementos de circuito y fuentes»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 0: La conservación de la energía y tu factura de luz
 

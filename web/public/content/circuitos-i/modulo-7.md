@@ -92,13 +92,6 @@ paso: \(\alpha = 1 < \omega_0 = 2\) → subamortiguado (opción 3): raíces comp
 paso: Resultado comprobado: 3.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La ecuación característica y los tres casos»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: La respuesta natural subamortiguada · Aplicación · 40 min
 
 #### Explicación
@@ -157,13 +150,6 @@ paso: \(R = 2\sqrt{L/C} = 2\sqrt{1/0{,}25} = 2\sqrt{4} = 2\cdot 2 = 4\ \Omega\).
 paso: Resultado comprobado: 4.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La respuesta natural subamortiguada»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: La respuesta al escalón · Aplicación · 35 min
 
 #### Explicación
@@ -201,13 +187,6 @@ solucion: \(v_C(\infty) = 12\ \text{V}\): sin corriente no hay caída en R ni en
 paso: \(v_C(\infty) = 12\ \text{V}\): sin corriente no hay caída en R ni en L, así que el capacitor queda con toda la tensión de la fuente.
 paso: Resultado comprobado: 12.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La respuesta al escalón»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Simular antes de armar: ngspice · Aplicación · 45 min
 

@@ -87,9 +87,6 @@ En este capítulo, un interceptor le agregará el token a cada petición sin cam
 1. Enciende el servidor de práctica del capítulo 16 en otra terminal con `node api/servidor.mjs`. Debes ver: `API de La Espiga en http://localhost:4416`.
 2. Copia el ejemplo en `app.ts` y `app.html`, guarda y, con `npm start` encendido, toca «Ver pedidos» en `http://localhost:4200`. Debes ver: «Error 401» en la página y `GET /api/pedidos -> 401` en la terminal del servidor.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Qué es un interceptor», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `node` dice que no encuentra `api/servidor.mjs` → tu servidor del capítulo 16 no tiene esa carpeta o la terminal está en otra carpeta: entra a la del proyecto. Sale otro número en vez de 401 y la terminal del servidor no muestra la petición → el servidor está apagado o cerraste su terminal: vuelve a encenderlo.
 
 ### Tema 2: ng g interceptor · Fundamentos · 10 min
@@ -182,9 +179,6 @@ $ ng test --watch=false --include src/app/auth-interceptor.spec.ts
 #### Comprueba que funciona
 
 1. Ejecuta `ng g interceptor auth` en la carpeta del proyecto. Debes ver: `CREATE src/app/auth-interceptor.spec.ts` y `CREATE src/app/auth-interceptor.ts`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «ng g interceptor», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** se creó una clase con `@Injectable` en vez de una constante → tu Angular CLI es muy viejo: revisa con `ng version`. El archivo quedó en otra carpeta → ejecutaste el comando dentro de una subcarpeta de `src`; hazlo desde la carpeta que tiene `angular.json`.
 
@@ -580,9 +574,6 @@ La consola muestra en amarillo `Lenta: http://localhost:4416/api/productos?esper
 
 1. Toca «Ver pedidos». Debes ver: ninguna línea nueva en la consola, porque esa petición es rápida.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Interceptor de registro (logging)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** sale «Error 401» en el ejemplo 1 → `auth-interceptor.ts` no es el del ejemplo 1 del tema 4, o falta `authInterceptor` en la lista. El aviso amarillo no aparece → el filtro de la consola oculta las advertencias: activa «Warnings».
 
 ### Tema 6: Errores centralizados: catchError y el status 401 · Aplicación · 20 min
@@ -839,9 +830,6 @@ La consola (F12) muestra seis líneas, en este orden: `1 registro: ida`, `2 auth
 
 1. Cambia los tres interceptores y `app.config.ts` por los del ejemplo, abre la consola (F12) y toca «Ver pedidos». Debes ver: «1 pedido, total 7200».
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El orden de los interceptores», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** el orden de ida es otro → revisa el orden dentro de `withInterceptors([...])`: debe ser registro, auth, errores. Faltan líneas → uno de los tres archivos no se guardó o no está en la lista.
 
 ### Tema 8: El error más común: cambiar la petición sin clone · Aplicación · 10 min
@@ -995,9 +983,6 @@ La terminal del servidor ahora dice `GET /api/pedidos -> 200 Bearer espiga-123`.
 1. Cambia `auth-interceptor.ts` por el del ejemplo 1 (con `app.config.ts` del tema 3) y toca «Ver pedidos». Debes ver: «Error 401» y en la terminal del servidor `GET /api/pedidos -> 401`, sin token.
 2. Cambia al ejemplo 2 y ejecuta `ng build`. Debes ver: `✘ [ERROR] TS2540: Cannot assign to 'url' because it is a read-only property.`
 3. Cambia al ejemplo 3, con `req.clone`, y toca «Ver pedidos». Debes ver: «1 pedido, total 7200» y en el servidor `GET /api/pedidos -> 200 Bearer espiga-123`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: cambiar la petición sin clone», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el paso 3 sigue el 401 → `next` recibe `req` en vez de `conToken`: debe ser `return next(conToken)`. `ng build` del paso 2 compila → `req.url = ...` quedó comentado o no guardaste el archivo.
 

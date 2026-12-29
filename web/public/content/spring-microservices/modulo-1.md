@@ -55,9 +55,6 @@ La lista vacía es el problema que resuelve este capítulo.
 
 1. Arranca `pedidos-service` desde la raíz de `reparto-ms` y crea el pedido de Ana Gómez. Debes ver: `{"id":1,"cliente":"Ana Gómez",…,"estado":"CREADO"}`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `curl` dice `Connection refused`, el servicio todavía está arrancando o se detuvo: espera la línea `Started PedidosServiceApplication`. Si después de reiniciar ves el pedido, no reiniciaste ese servicio (revisa la terminal correcta).
 
 ### Tema 2: El patrón Database per Service · Fundamentos · 15 min
@@ -162,9 +159,6 @@ Las dos puertas están cerradas: en el contenedor de pedidos no existe la base `
 #### Comprueba que funciona
 
 1. Desde la raíz de `reparto-ms`, ejecuta `docker compose up -d` y luego el `docker compose ps` del ejemplo 1. Debes ver: `reparto-ms-postgres-pedidos-1` con `0.0.0.0:5433->5432/tcp` y `reparto-ms-postgres-conductores-1` con `0.0.0.0:5434->5432/tcp`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El patrón Database per Service», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si sale `Cannot connect to the Docker daemon`, Docker no está encendido: ábrelo y repite. Si sale `port is already allocated`, otro PostgreSQL usa el 5433 o el 5434: detenlo o cambia el número de la izquierda en `compose.yaml`.
 
@@ -300,9 +294,6 @@ $ curl -s localhost:8082/actuator/health/db
 #### Comprueba que funciona
 
 1. Con `docker compose up -d` hecho, arranca `pedidos-service`. Debes ver: `HikariPool-1 - Start completed.` y `Tomcat started on port 8081`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «PostgreSQL por servicio con Docker Compose», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el arranque dice `Connection to localhost:5433 refused`, los contenedores no están arriba: corre `docker compose up -d`. Si dice `FATAL: password authentication failed for user "pedidos"`, el usuario o la clave del `application.yml` no son los del `compose.yaml`.
 
@@ -766,9 +757,6 @@ El pedido sigue ahí: ya no vive en memoria.
 
 1. Arranca los dos servicios. Debes ver: en cada uno, `Successfully applied 1 migration to schema "public", now at version v1`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Flyway en cada servicio», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el arranque dice `Schema validation: missing table [pedidos]`, Flyway no corrió: falta `spring-boot-starter-flyway` o el archivo no está en `src/main/resources/db/migration`. Si dice `Unsupported Database: PostgreSQL 17.12`, falta `flyway-database-postgresql`.
 
 ### Tema 5: Referencias entre servicios por id · Aplicación · 20 min
@@ -1089,9 +1077,6 @@ La tabla `conductores` está en otra base: no hay forma de enlazarlas. Borra ese
 #### Comprueba que funciona
 
 1. Arranca `pedidos-service` con la `V2`. Debes ver: `Successfully applied 1 migration to schema "public", now at version v2`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Referencias entre servicios por id», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el `PUT` responde `404` con `"path":"/pedidos/1/conductor/1"`, no existe el pedido 1 en tu base: créalo primero. Si el arranque falla con `relation "conductores" does not exist`, quedó el archivo `V3__fk_conductor.sql`: bórralo.
 

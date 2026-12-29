@@ -57,13 +57,6 @@ G(s) &= \frac{4}{2s+1} \implies K=4, \quad \tau=2\,\text{s}, \quad \text{polo en
 \end{aligned}
 \]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Forma estándar: K y τ»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Respuestas al escalón, la rampa y el impulso
 
 #### Explicación
@@ -152,13 +145,6 @@ K=10, \qquad \tau=5\,\text{s}, \qquad \text{polo en } s=-0.2
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Respuestas al escalón, la rampa y el impulso»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Retardo o tiempo muerto
 
 #### Explicación
@@ -216,13 +202,6 @@ y(2.5) &= 1-e^{-3(0.5)} = 1-e^{-1.5} = 1-0.2231 = 0.7769
 - **Comprobación:** Como \(2.5\,\text{s} > T=2\,\text{s}\), han transcurrido \(0.5\,\text{s}=1.5\tau\) desde el arranque, por lo que está por encima del \(63.2\%\). \(\checkmark\)
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Retardo o tiempo muerto»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Identificación desde una gráfica
 
@@ -288,13 +267,6 @@ A los \(35\,\text{s}\) del escalón, no a los \(30\): el retardo se suma.
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 4; Nise, *Sistemas de control moderno*, Cap. 4.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Identificación desde una gráfica»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 7: Sacar el modelo de datos reales
 

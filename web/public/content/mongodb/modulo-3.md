@@ -181,9 +181,6 @@ Todas las líneas `B1` tienen cantidad 1. La primera consulta encontró 10 pedid
 1. Ejecuta el ejemplo.
 2. Cambia `cant: 3` por `cant: 1` en la última línea: ahora encuentra los 30.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Buscar dentro de listas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** las comillas en `"lineas.sku"` son obligatorias.
 
 ### Tema 3: Ordenar y paginar · Aplicación · 35 min
@@ -245,9 +242,6 @@ apagado
 
 1. Ejecuta los ejemplos.
 2. Explica qué campo usarías como clave si ordenas por `total` y hay totales repetidos: `total` y además `_id`, para desempatar.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Ordenar y paginar», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sin `sort`, el orden no está garantizado.
 

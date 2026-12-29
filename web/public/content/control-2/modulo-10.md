@@ -68,13 +68,6 @@ paso: **Igualar coeficientes.** \(2 + k_p = 4 \Rightarrow k_p = 2\); \(k_i = 8\)
 paso: **Controlador.** \(C(s) = \dfrac{2s + 8}{s}\). ✓
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La ecuación diofántica»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Coprimalidad y estabilidad interna · Experto · 40 min
 
 #### Explicación
@@ -95,13 +88,6 @@ El modo inestable desaparece de \(Y/R\) pero sigue vivo en las transferencias in
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Coprimalidad y estabilidad interna»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Control difuso · Experto · 45 min
 

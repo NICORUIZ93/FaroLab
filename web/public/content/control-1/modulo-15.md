@@ -127,13 +127,6 @@ Para el ejemplo, calcula \(K_c\) con \(s_d=-3+j5.196\).
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Compensador de adelanto»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Compensador de atraso
 
 #### Explicación
@@ -190,13 +183,6 @@ En continua, el factor es \(0.2/0.04=5\).
 - **Comprobación:** El polo \(p=0.04\) está más cerca del origen que el cero \(z=0.2\) (\(p<z\)), confirmando un compensador de atraso con ganancia DC \(C(0)=5K_c\). \(\checkmark\)
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Compensador de atraso»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Implementación con RC y op-amps
 
@@ -301,13 +287,6 @@ Un adelanto debe aportar \(30^\circ\) en \(\omega=10\,\text{rad/s}\). Elige \(z=
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 9.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Implementación con RC y op-amps»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 15: Terminar el diseño del Tema 1
 

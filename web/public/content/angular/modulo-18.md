@@ -143,9 +143,6 @@ En `localhost:4200/productos` la pestaña dice «Productos | La Espiga». Si una
 1. Crea `inicio` y `productos` con `ng g c inicio` y `ng g c productos`, deja sus archivos, `app.routes.ts`, `app.ts` y `app.html` como en el ejemplo 1. Con `npm start` encendido, abre `http://localhost:4200/`. Debes ver: «Bienvenido a La Espiga».
 2. Agrega los `title` del ejemplo 2 a `app.routes.ts` y vuelve a `localhost:4200/productos`. Debes ver: la pestaña del navegador dice «Productos | La Espiga».
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «provideRouter y Routes», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** la página sale en blanco y la consola (F12) muestra un error de configuración de ruta → en `app.routes.ts` el path quedó con barra (`'/productos'`): se escribe sin barra, `'productos'`. Sale en blanco sin error → `app.html` no tiene `<router-outlet />`.
 
 ### Tema 2: RouterOutlet · Fundamentos · 10 min
@@ -218,9 +215,6 @@ Lo de arriba y lo de abajo del hueco se queda en todas las páginas; solo cambia
 
 1. Agrega `<router-outlet />` debajo (ejemplo 2). Debes ver: «Panadería La Espiga» y debajo «Productos».
 2. Agrega el pie de página (ejemplo 3) y abre `localhost:4200/`. Debes ver: el encabezado, «Bienvenido a La Espiga» y «La Espiga · Bogotá».
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «RouterOutlet», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la terminal dice que `router-outlet` no es un elemento conocido → falta `RouterOutlet` en los `imports` de `app.ts`. Lo de la página sale encima del encabezado → el `<router-outlet />` quedó antes del `<header>`.
 
@@ -594,9 +588,6 @@ Así se ve en `localhost:4200/productos?q=pan`. Escribe en la barra `localhost:4
 
 1. Cambia `productos.ts` por el del ejemplo 1 y abre `localhost:4200/productos`. Debes ver: «Buscas: todo».
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Parámetros de query (?q=pan)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** dice «Buscas: todo» aunque la dirección tiene `?q=pan` → falta `withComponentInputBinding()` en `app.config.ts` o el input no se llama `q`. La lista sale vacía con `?q=pan` → falta `toLowerCase()` en uno de los dos lados de la comparación.
 
 ### Tema 6: Navegar desde código: Router.navigate y navigateByUrl · Aplicación · 15 min
@@ -704,9 +695,6 @@ Así se ve después de entrar a `localhost:4200/productos/1` y tocar «Ver panes
 #### Comprueba que funciona
 
 1. Cambia `detalle.ts` por el del ejemplo 1, entra a `localhost:4200/productos/1` y toca «Siguiente». Debes ver: la dirección pasa a `/productos/2`, «Almojábana» y «Precio: 2200».
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Navegar desde código: Router.navigate y navigateByUrl», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la dirección pasa a un número equivocado → falta `Number()` alrededor de `this.id()`: sin él, `'1' + 1` pega los textos en vez de sumar. «Ver panes» muestra toda la lista → `productos.ts` no es el del ejemplo 2 del tema 5, que filtra con `q`.
 
@@ -854,9 +842,6 @@ Así se ve al abrir `localhost:4200/cuenta`: la barra cambia sola a `/cuenta/ped
 
 1. Crea `cuenta`, `pedidos` y `datos` con `ng g c`, deja sus archivos y `app.routes.ts` como en el ejemplo 1, y abre `localhost:4200/cuenta/pedidos`. Debes ver: «Mi cuenta» y «Tienes 2 pedidos».
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Rutas hijas (children)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** «Mi cuenta» sale pero la hija no → `cuenta.ts` no tiene su propio `<router-outlet />` o le falta `RouterOutlet` en `imports`. «Mis datos» lleva a una dirección rara → el `routerLink` empieza con `/`: para que sea relativo se escribe `routerLink="datos"`.
 
 ### Tema 8: Redirecciones: redirectTo y pathMatch: 'full' · Aplicación · 15 min
@@ -956,9 +941,6 @@ Abre `localhost:4200/`: la barra cambia sola a `/inicio`. Con `'full'`, la redir
 1. Agrega la ruta `tienda` del ejemplo 1 y abre `localhost:4200/tienda`. Debes ver: la barra cambia sola a `/productos` y se ve la lista con «Pan de bono», «Almojábana» y «Mantecada».
 2. Cambia `app.routes.ts` por el del ejemplo 2 y abre `localhost:4200/` con la consola (F12). Debes ver: la página en blanco y `ERROR RuntimeError: NG04014: Invalid configuration of route '{path: "", redirectTo: "inicio"}': please provide 'pathMatch'.`
 3. Agrega `pathMatch: 'full'` (ejemplo 3) y recarga. Debes ver: la barra cambia a `/inicio` y la página dice «Bienvenido a La Espiga».
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Redirecciones: redirectTo y pathMatch: 'full'», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el paso 1 se ve «Esa página no existe» o nada → la ruta `tienda` debe decir `redirectTo: 'productos'`, con el mismo nombre que la ruta de productos. En el paso 3 sigue en blanco → no guardaste `app.routes.ts` o escribiste `pathmatch` con minúscula.
 
@@ -1088,9 +1070,6 @@ Así se ve en `localhost:4200/productos`: `'**'` coincide con todo y, como es la
 1. Cambia `app.routes.ts` y `app.html` por los del ejemplo 1, abre la consola (F12) y toca «Ofertas». Debes ver: la página no cambia y la consola dice `ERROR RuntimeError: NG04002: Cannot match any routes. URL Segment: 'ofertas'`.
 2. Crea `no-encontrada` y cambia `app.routes.ts` (ejemplo 2). Toca «Ofertas». Debes ver: la dirección `localhost:4200/ofertas`, «Esa página no existe» y la consola sin error.
 3. Pon la ruta `'**'` de primera (ejemplo 3) y abre `localhost:4200/productos`. Debes ver: «Esa página no existe». Vuelve a ponerla de última.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: una ruta que no existe ('**' y NG04002)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en el paso 2 sigue el error → la ruta `'**'` necesita las dos estrellas entre comillas y el `import` de `NoEncontrada`. Todo dice «Esa página no existe» → la ruta `'**'` no quedó de última en la lista.
 

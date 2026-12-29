@@ -26,23 +26,16 @@ Tienes una EDO de 2.º orden \(\ddot{y} + 5\dot{y} + 6y = u\). ¿Cómo la reescr
 
 Definimos **variables de estado** para las derivadas sucesivas: \(x_1 = y\) y \(x_2 = \dot{y}\). Entonces \(\dot{x}_1 = x_2\) y \(\dot{x}_2 = \ddot{y}\), que despejamos directamente de la EDO.
 
+#### Ejemplos
+
 **Ejemplo resuelto 1.1: De EDO de 2.º orden a \(\dot{\mathbf{x}} = A\mathbf{x} + B u\)**
 Convierte \(\ddot{y} + 5\dot{y} + 6y = u(t)\) a forma matricial.
 
 **Solución paso a paso:** Con \(x_1 = y\) y \(x_2 = \dot{y}\), se tiene \(\dot{x}_1 = x_2\) y \(\dot{x}_2 = -6x_1 - 5x_2 + u\):
 
-#### Ejemplos
-
 \[
 \begin{pmatrix} \dot{x}_1 \\ \dot{x}_2 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -6 & -5 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} + \begin{pmatrix} 0 \\ 1 \end{pmatrix} u(t)
 \]
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Convertir una EDO de orden n en un sistema de primer orden»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Solución con autovalores y autovectores (2×2) · Aplicación · 35 min
 
@@ -59,13 +52,6 @@ Proponiendo \(\mathbf{x}(t) = \mathbf{v} e^{\lambda t}\) en \(\dot{\mathbf{x}} =
 \[
 \boxed{\,\mathbf{x}(t) = c_1 \mathbf{v}_1 e^{\lambda_1 t} + c_2 \mathbf{v}_2 e^{\lambda_2 t}\,}
 \]
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Solución con autovalores y autovectores (2×2)»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 8: Un motor de corriente continua en variables de estado
 

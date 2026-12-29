@@ -55,13 +55,6 @@ El error relativo queda \(e/r = 1/(1+G)\). Con \(G=100\), el error es \(1/101 \a
 
 ![Lazo cerrado con referencia, error, controlador, planta y sensor](/content/figures/control-1/lazo-cerrado.svg)
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Lazo abierto y lazo cerrado»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Los elementos de un lazo de control
 
 #### Explicación
@@ -81,13 +74,6 @@ El error relativo queda \(e/r = 1/(1+G)\). Con \(G=100\), el error es \(1/101 \a
 #### Ejemplos
 
 **Sensor no es planta.** El sensor mide; si tiene retardo o ruido, aparece en \(H(s)\), no en \(G_p(s)\).
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Los elementos de un lazo de control»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Álgebra de bloques
 
@@ -236,13 +222,6 @@ Con \(K=4\), polos en \(-1\pm j1.732\). Al crecer \(K\), \(\zeta=1/\sqrt K\) baj
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 2; Nise, *Sistemas de control moderno*, Cap. 2.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Álgebra de bloques»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 2: Abierto contra cerrado cuando algo cambia
 

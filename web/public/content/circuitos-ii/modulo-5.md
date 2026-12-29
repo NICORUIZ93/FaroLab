@@ -42,13 +42,6 @@ En escala de decibeles ([Matemáticas Base, capítulo 6](/curso/matematicas-base
 
 ![Diagrama de Bode de un filtro pasa-bajas RC](/content/figures/circuitos/c18-bode-rc.svg)
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Función de transferencia H(jω) y diagramas de Bode»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Resonancia RLC, factor de calidad Q y ancho de banda · Integración · 30 min
 
 #### Explicación
@@ -60,13 +53,6 @@ En un RLC serie, la reactancia total \(X(\omega) = \omega L - \frac{1}{\omega C}
 \[
 \boxed{\,Q = \frac{\omega_0 L}{R} = \frac{1}{\omega_0 R C}, \qquad B = \frac{R}{L} = \frac{\omega_0}{Q}\,}
 \]
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Resonancia RLC, factor de calidad Q y ancho de banda»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Cuadripolos: parámetros Z, Y y H · Experto · 50 min
 
@@ -364,13 +350,6 @@ Lo que cae a la mitad es la **potencia**. La amplitud queda en \(10^{-3/20} = 0.
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 

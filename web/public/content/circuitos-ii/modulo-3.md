@@ -41,6 +41,8 @@ El segundo término oscila al doble de la frecuencia con promedio cero. Como \(V
 
 ![Triángulo de potencias en AC](/content/figures/circuitos/c16-triangulo-potencia.svg)
 
+#### Ejemplos
+
 **Ejemplo resuelto 1.1: Problema de examen — Potencia en \(10\,\Omega\) con una fuente dependiente**
 Encuentra \(V_o\) y la potencia media absorbida por el resistor de \(10\,\Omega\) en el circuito mostrado:
 
@@ -89,16 +91,7 @@ V_o = \frac{40\angle 20^\circ}{14{,}40\angle 69{,}68^\circ} = \mathbf{2{,}78\ang
 P_{10\Omega} = \frac{2{,}778^2}{2(10)} = \mathbf{0{,}386\ \text{W}}
 \]
 
-#### Ejemplos
-
 **Comprobación:** con \(V_o = 2{,}78\angle -49{,}7^\circ\), la ecuación (2) da \(V_1 = 10{,}11\angle 24{,}4^\circ\ \text{V}\). En (1), \(5V_1 - j4V_o\) devuelve \(40\angle 20^\circ\). \(\checkmark\) Si la fuente viniera en valor eficaz, la potencia sería el doble: no habría que dividir entre 2.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Potencia instantánea, media y triángulo de potencias deducidos»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 2: Corrección del factor de potencia y máxima transferencia AC · Integración · 25 min
 
@@ -110,13 +103,6 @@ P_{10\Omega} = \frac{2{,}778^2}{2(10)} = \mathbf{0{,}386\ \text{W}}
 #### Ejemplos
 
 Aplica **Corrección del factor de potencia y máxima transferencia AC** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Corrección del factor de potencia y máxima transferencia AC»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 3: Medir la potencia de un motor pequeño
 
@@ -323,13 +309,6 @@ La potencia sube y baja entre \(0\) y \(\frac{V_m^2}{R}\), y su promedio es la m
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 

@@ -128,8 +128,6 @@ oyentes: 2
 #### Comprueba que funciona
 
 Reaccionan dos consumidores. Añade un tercer `bus.on` para "avisos": funciona sin tocar la línea del `emit`.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Arquitectura orientada a eventos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Kafka: topics y grupos de consumidores · Integración · 45 min
 
 #### Explicación
@@ -239,8 +237,6 @@ aurora-kafka
 #### Comprueba que funciona
 
 Los dos grupos reciben 4 eventos. La segunda vez `envios` recibe **0**: ya los había confirmado. Cada consumidor tarda unos segundos porque espera 6 antes de informar.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Kafka: topics y grupos de consumidores», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Tiempo real con WebSockets · Integración · 40 min
 
 #### Explicación

@@ -135,9 +135,6 @@ Cada evento trae además la dirección de origen y el programa usado. En AWS tar
 1. Ejecuta los dos ejemplos.
 2. Borra un usuario con `aws iam delete-access-key` y `aws iam delete-user`, y vuelve a consultar. Sus eventos siguen ahí: el registro no depende de que el usuario exista.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «CloudTrail: quién hizo qué», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si la consulta sale vacía, espera unos segundos y repítela.
 
 ### Tema 2: El rastro guardado: investigar semanas después · Experto · 35 min
@@ -387,9 +384,6 @@ apagado
 
 1. Ejecuta los tres ejemplos en orden.
 2. Explica por qué los archivos `claves-*.txt` se borran al final: son credenciales. Nunca se suben a un repositorio.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Config: revisar que todo cumpla, y cierre», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si aparecen otros buckets, son de una práctica anterior que no limpiaste.
 

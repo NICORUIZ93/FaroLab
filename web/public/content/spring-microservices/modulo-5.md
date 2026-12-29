@@ -54,9 +54,6 @@ El cliente tiene que conocer el puerto de cada servicio. Al final del capítulo 
 
 1. Ejecuta `curl -s localhost:8761/eureka/apps | grep -E '<instanceId>|<status>'`. Debes ver: `conductores-service:8082` y `pedidos-service:8081`, los dos con `<status>UP</status>`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si falta un servicio en el directorio, no está corriendo o su `defaultZone` está mal (capítulo 4, tema 6). Si el `PUT` responde 500 con `No instances available`, espera 30 segundos a que pedidos refresque el directorio.
 
 ### Tema 2: Spring Cloud Gateway · Aplicación · 25 min
@@ -137,9 +134,6 @@ El puerto 8080 responde lo mismo que el 8081: el gateway reenvió la petición. 
 
 1. Arranca el gateway. Debes ver: `Netty started on port 8080 (http)`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Spring Cloud Gateway», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el arranque dice `Port 8080 was already in use`, otro programa usa el 8080 (quizá `reparto-api`, el proyecto de partida del capítulo 0): detenlo. Si falla con `Reason: must not be empty` en `predicates`, la ruta quedó sin su lista `predicates` o con otra sangría.
 
 ### Tema 3: Rutas y predicados · Aplicación · 20 min
@@ -206,9 +200,6 @@ El `GET /conductores` pasa. El `POST /conductores` no cumple `Method=GET`, ningu
 #### Comprueba que funciona
 
 1. Empaqueta y reinicia el gateway; ejecuta `curl -s localhost:8080/conductores`. Debes ver: `[{"id":1,"nombre":"Carlos Ruiz","placa":"ABC123"}]`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Rutas y predicados», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el `GET` responde 503, el gateway no encuentra `conductores-service` en Eureka: revisa que el servicio esté registrado y espera 30 segundos. Si el `POST` crea al conductor, falta la línea `- Method=GET` o la llamaste directo al 8082.
 
@@ -325,9 +316,6 @@ La respuesta trae `X-Reparto-Gateway: reparto-ms`. En el log la ruta ya aparece 
 #### Comprueba que funciona
 
 1. Mira la terminal del gateway. Debes ver: `GET /pedidos/1 -> 200 en … ms`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Filtros», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `/api/pedidos/1` responde un 404 que no trae `requestId`, respondió `pedidos-service`: falta `StripPrefix=1` y la petición le llegó con `/api`. Si no sale la línea en el log, a `RegistroDePeticiones` le falta `@Component`.
 
@@ -553,9 +541,6 @@ request_rate_limiter.{pedidos.127.0.0.1}.timestamp
 
 1. Ejecuta `docker compose up -d redis`. Debes ver: `Container reparto-ms-redis-1 Started`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Rate limiting con Redis (429)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si todas responden 200, el filtro `RequestRateLimiter` quedó en otra ruta o con otra sangría. Si el gateway no arranca porque no encuentra el bean `porDireccionIp`, el nombre en `key-resolver: "#{@porDireccionIp}"` no coincide con el del método `@Bean`.
 
 ### Tema 6: El patrón BFF (Backend for Frontend) · Integración · 25 min
@@ -666,9 +651,6 @@ El pedido 1 llega con el nombre del conductor; el 9, que nadie ha asignado, lleg
 #### Comprueba que funciona
 
 1. Empaqueta y reinicia el gateway; ejecuta `curl -s localhost:8080/movil/pedidos/1`. Debes ver: `{"pedido":1,"estado":"ASIGNADO","conductor":"Carlos Ruiz"}`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El patrón BFF (Backend for Frontend)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si responde 500, mira el log del gateway: lo más común es que el servicio aún no esté en Eureka (espera 30 segundos) o que al `WebClient.Builder` le falte `@LoadBalanced` y no pueda resolver el nombre `pedidos-service`.
 

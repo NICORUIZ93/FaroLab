@@ -161,8 +161,6 @@ SIGTERM recibido, cerrando
 #### Comprueba que funciona
 
 `whoami` dice `node`, no `root`. El registro muestra que el programa recibió `SIGTERM` y cerró por las buenas.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Contenedores con Docker», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 2: Configuración por entorno · Integración · 40 min
 
 #### Explicación
@@ -198,8 +196,6 @@ imágenes: aurora-pedidos:1
 #### Comprueba que funciona
 
 Dos respuestas distintas y una sola imagen.
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Configuración por entorno», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 ### Tema 3: Despliegue a escala con Kubernetes · Integración · 45 min
 
 #### Explicación

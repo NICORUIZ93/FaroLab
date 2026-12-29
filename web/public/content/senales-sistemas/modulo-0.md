@@ -47,13 +47,6 @@ Una **señal** es una función que transporta información sobre un fenómeno f�
 
 La regla: *continua/discreta* se refiere al **tiempo**; *analógica/digital* se refiere a la **amplitud**.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Qué es una señal: continua, discreta, analógica y digital»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Señales periódicas, pares e impares · Fundamentos · 20 min
 
 #### Explicación
@@ -77,13 +70,6 @@ Una señal es **periódica** de periodo fundamental \(T > 0\) si \(x(t + T) = x(
 
 Y el periodo de \(\cos(3t)\) es \(T = 2\pi/3\), porque \(T=2\pi/\omega\) con \(\omega=3\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Señales periódicas, pares e impares»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Energía y potencia de una señal · Fundamentos · 30 min
 
 #### Explicación
@@ -104,13 +90,6 @@ Tomando una resistencia unitaria \(R = 1\,\Omega\), la potencia instantánea es 
 - **Energía:** \(E=\int_0^\infty (e^{-2t})^2\,dt = \int_0^\infty e^{-4t}\,dt = \tfrac{1}{4}\) (finita).
 - Como \(0 < E < \infty\), es una **señal de energía** y su potencia media es \(0\).
 - En cambio, \(\cos(\omega t)\) tiene energía infinita pero potencia \(P=\tfrac{A^2}{2}\): es **señal de potencia**.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Energía y potencia de una señal»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 0: ¿Golpe o zumbido? Mide el tamaño de dos señales
 
@@ -276,13 +255,6 @@ El escalón no se apaga en \(t = 1\). La energía hasta \(T\) es \(T\), que crec
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Cómo empezar aquí
 

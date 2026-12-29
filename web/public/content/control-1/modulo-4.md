@@ -58,13 +58,6 @@ Z_R = R, \qquad Z_L = sL, \qquad Z_C = \frac{1}{sC}
 
 **Comprobación física.** En continua (\(s=0\)), el inductor es un cortocircuito (\(Z_L=0\)) y el condensador un circuito abierto (\(Z_C\to\infty\)). En alta frecuencia ocurre al revés. Si tu resultado no cumple esos límites, está mal.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Impedancias de resistencia, bobina y condensador en s»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Divisor de voltaje y circuitos pasivos
 
 #### Explicación
@@ -115,13 +108,6 @@ s &= -\frac{1}{RC} = -1000\,\text{rad/s}
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Divisor de voltaje y circuitos pasivos»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: El op-amp inversor y la tierra virtual
 
 #### Explicación
@@ -148,13 +134,6 @@ El signo menos viene de que la entrada está en el terminal inversor.
 #### Ejemplos
 
 ![Op-amp inversor con \(Z_1\) a la entrada y \(Z_2\) en la realimentación](/content/figures/control-1/opamp-inversor.svg)
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El op-amp inversor y la tierra virtual»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: No inversor y acciones P, I, D
 
@@ -294,13 +273,6 @@ Cada etapa tiene su propia tierra virtual en su nodo de entrada. La segunda etap
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Coughlin & Driscoll, *Amplificadores operacionales*, caps. 1–3.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «No inversor y acciones P, I, D»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 4: Un PI con piezas de cajón
 

@@ -31,13 +31,6 @@ El flujo por una válvula depende de dos variables: \(q(h, u) = K u\sqrt{h}\). �
 **Idea intuitiva**
 Si la altura de un terreno depende de la longitud \(x\) y la latitud \(y\), \(z = f(x, y)\), podemos preguntar: *¿qué pendiente hay si camino solo hacia el este (manteniendo \(y\) fija)?* Esa pendiente es la **derivada parcial** respecto a \(x\), denotada \(\frac{\partial f}{\partial x}\): simplemente derivas respecto a \(x\) tratando a \(y\) como una constante cualquiera.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Funciones de dos variables y derivadas parciales»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Regla de la cadena multivariable y diferencial total · Aplicación · 25 min
 
 #### Explicación
@@ -54,13 +47,6 @@ Si \(z = f(x, y)\) cambia ligeramente en \(\Delta x\) y \(\Delta y\), el cambio 
 \boxed{\,dz = \frac{\partial f}{\partial x}\,dx + \frac{\partial f}{\partial y}\,dy\,}
 \]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Regla de la cadena multivariable y diferencial total»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Linealización de funciones de varias variables (puente a Ogata) · Aplicación · 35 min
 
 #### Explicación
@@ -73,6 +59,8 @@ Alrededor de un punto de equilibrio \((x_0, u_0)\), usando el primer orden del d
 \[
 \boxed{\,f(x, u) \approx f(x_0, u_0) + \left.\frac{\partial f}{\partial x}\right|_{(x_0, u_0)} (x - x_0) + \left.\frac{\partial f}{\partial u}\right|_{(x_0, u_0)} (u - u_0)\,}
 \]
+
+#### Ejemplos
 
 **Ejemplo resuelto 3.1: Válvula de drenaje en un tanque (flujo \(q = c\sqrt{h}\))**
 Un tanque tiene flujo de salida \(q(h, u) = K\,u\sqrt{h}\), donde \(h\) es el nivel y \(u\) es la apertura de la válvula. Linealiza \(q\) alrededor de \((h_0, u_0) = (4\,\text{m}, 0.5)\) con \(K = 2\).
@@ -90,18 +78,9 @@ Un tanque tiene flujo de salida \(q(h, u) = K\,u\sqrt{h}\), donde \(h\) es el ni
 
 3. Modelo lineal incremental (\(\Delta q = q - q_0\)):
 
-#### Ejemplos
-
 \[
 \mathbf{\Delta q \approx 0.25\,\Delta h + 4\,\Delta u}
 \]
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Linealización de funciones de varias variables (puente a Ogata)»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Gradiente y derivada direccional · Integración · 40 min
 
@@ -184,6 +163,8 @@ Halla el mínimo de \(x^2 + y^2\) con \(x + y = 4\).
 
 **Idea.** Se integra una variable cada vez, dejando las otras como constantes.
 
+#### Ejemplos
+
 **Ejemplo resuelto 1.** \(\int_0^2\!\int_0^3 xy\,dy\,dx\).
 
 1. Dentro, respecto a \(y\): \(x\,\dfrac{y^2}{2}\Big|_0^3 = \dfrac{9x}{2}\).
@@ -196,8 +177,6 @@ Halla el mínimo de \(x^2 + y^2\) con \(x + y = 4\).
 \]
 
 **Triples.** Igual, con una integral más: \(\int_0^1\!\int_0^2\!\int_0^3 dz\,dy\,dx = 6\), el volumen de esa caja.
-
-#### Ejemplos
 
 > **Error común:** dejar en la integral de fuera un límite que depende de la variable de dentro.
 

@@ -57,9 +57,6 @@ El pedido se guarda y el SMS sale en otro hilo, pero todo pasa dentro del mismo 
 
 1. Mira la terminal de `bootRun`. Debes ver: `Pedido … recibido; el SMS sale aparte` y luego `SMS desde 00000 para Ana Gómez`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `bootRun` no arranca y nombra un contenedor de Docker, Docker está apagado: arráncalo y repite. Si falta el `SMS desde`, revisa que `AvisoService` del capítulo 10 tenga `@Async` y `@Service`.
 
 ### Tema 2: Colas, exchanges y bindings · Fundamentos · 20 min
@@ -245,9 +242,6 @@ Al arrancar, la lista de colas está vacía: nadie se ha conectado todavía. Al 
 1. Guarda `build.gradle.kts`, `compose.yaml` y `RabbitConfig.java`, y arranca. Debes ver: en el log, el contenedor de `rabbitmq` con `Started`.
 2. Ejecuta `docker compose exec rabbitmq rabbitmqctl list_queues name messages`, luego pide `/actuator/health` con `-u`, y vuelve a listar. Debes ver: `"rabbit":{…"status":"UP"}` y después la línea `pedidos.creados	0`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Colas, exchanges y bindings», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si la cola no aparece, todavía nadie se conectó a RabbitMQ: pide `/actuator/health` con usuario. Si `docker compose exec` dice que el servicio no corre, `reparto-api` está apagada.
 
 ### Tema 3: RabbitTemplate · Fundamentos · 15 min
@@ -409,9 +403,6 @@ Al arrancar, el despacho leyó los 2 mensajes del tema 3 que esperaban en la col
 
 1. Guarda `DespachoListener.java` y reinicia. Debes ver: `Despacho recibió:` con los dos mensajes que esperaban del tema 3.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@RabbitListener», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si no llega nada, el nombre de la cola en `@RabbitListener(queues = …)` no coincide con `pedidos.creados`: usa la constante `RabbitConfig.COLA_PEDIDOS`.
 
 ### Tema 5: Mensajes JSON · Aplicación · 15 min
@@ -569,9 +560,6 @@ El despacho recibe un objeto con sus tres campos. Por dentro, el mensaje viaja c
 #### Comprueba que funciona
 
 1. Agrega el `@Bean` `JacksonJsonMessageConverter` y el `DespachoListener.java` del ejemplo 2, reinicia y crea un pedido. Debes ver: `Despacho recibió el pedido … para Ana Gómez en Calle 80 # 15-20`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Mensajes JSON», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el listener falla al convertir el mensaje, quedaron mensajes de texto de los temas anteriores en la cola: vacíala con `rabbitmqctl purge_queue pedidos.creados` y repite.
 
@@ -746,9 +734,6 @@ Ana Gómez se despachó; el pedido de Sofía Pardo se rechazó y quedó en `pedi
 1. Guarda `RabbitConfig.java` y `DespachoListener.java` del ejemplo 1 y arranca. Debes ver: `PRECONDITION_FAILED` y `inequivalent arg 'x-dead-letter-exchange'` en el log.
 2. Detén la aplicación, ejecuta `rabbitmqctl delete_queue pedidos.creados` (antes enciende los contenedores con `docker compose up -d`) y arranca otra vez. Debes ver: ningún `PRECONDITION_FAILED`.
 3. Crea el pedido de Ana Gómez y el de Soacha, y lista las colas. Debes ver: `Despacho recibió el pedido … para Ana Gómez`, `Fuera de cobertura: Calle 13 # 7-20, Soacha` y `pedidos.creados.dlq	1`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cola de mensajes muertos (DLQ)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si `delete_queue` dice que el servicio no corre, enciende los contenedores con `docker compose up -d`, todos y no solo RabbitMQ, y espera unos 15 segundos. Si el pedido de Soacha no llega a la DLQ, revisa que la excepción sea `AmqpRejectAndDontRequeueException`.
 
@@ -976,9 +961,6 @@ Ahora el pedido de Shakira se despacha. El orden correcto es: siempre un límite
 
 1. Guarda el `DespachoListener.java` del ejemplo 1 y crea el pedido de Shakira. Debes ver: `ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1` repetido sin parar en la terminal de `bootRun`.
 2. Detén la aplicación, enciende los contenedores con `docker compose up -d`, vacía la cola con `rabbitmqctl purge_queue pedidos.creados`, agrega el bloque `retry` y repite. Debes ver: `Retry Policy Exhausted` una vez y, al listar las colas, un mensaje más en `pedidos.creados.dlq`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: el mensaje que se reintenta sin fin», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el error sigue repitiéndose con el bloque `retry`, el bloque quedó bajo `spring.rabbitmq.listener.direct` o con otra sangría: debe ser `spring.rabbitmq.listener.simple.retry`.
 

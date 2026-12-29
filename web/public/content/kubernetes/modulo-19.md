@@ -295,9 +295,6 @@ La copia es un `echo` para centrarnos en el operador. En producción ese contene
 1. Ejecuta los dos ejemplos.
 2. Explica por qué el operador compara antes de escribir: si escribiera siempre, generaría cambios sin parar y cargaría la API.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El operador: hacer real lo que se declaró», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `operador.log` muestra `error:`, comprueba que `kubectl proxy` sigue corriendo en el puerto 8001.
 
 ### Tema 3: Instalarlo en el clúster con permisos mínimos · Experto · 50 min

@@ -90,13 +90,6 @@ M_p &= e^{-\pi(0.141)/\sqrt{0.98}} = e^{-0.447}=0.639=63.9\%
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Polos dominantes»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Efecto de un polo adicional
 
 #### Explicación
@@ -126,13 +119,6 @@ Para \(G_3\), el polo en \(-10\) reduce el sobrepico real a aproximadamente \(49
 - **Comprobación:** Todos los polos siguen en el semiplano izquierdo, pero el polo en \(-2\) ya tiene magnitud comparable a la de los polos dominantes y atenúa la componente derivativa/oscilatoria.
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Efecto de un polo adicional»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Efecto de un cero
 
@@ -195,13 +181,6 @@ Polos en \(-1\) y \(-10\); cero en \(-5\). El polo dominante es \(-1\). El polo 
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 4.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Efecto de un cero»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 9: ¿Cuándo se puede borrar un polo?
 

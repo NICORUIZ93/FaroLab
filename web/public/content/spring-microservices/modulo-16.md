@@ -55,9 +55,6 @@ En total son unos 3,1 GiB en reposo, en una máquina de 8 GiB. Tus cifras serán
 1. Salen 16 contenedores. `registrar-conector` no aparece porque ya terminó.
 2. El límite de cada línea es la memoria de tu máquina o de Docker.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** con menos de 16 líneas, mira `docker compose ps -a` y los logs del que haya salido. En Docker Desktop asigna al menos 6 GB de memoria.
 
 ---
@@ -138,9 +135,6 @@ En reposo parece sobrado: usa menos de la mitad del límite. El tema 4 muestra p
 
 1. El máximo pasa de unos 2.000 MiB a unos 186 y luego a unos 447.
 2. El contenedor muestra `/ 768MiB`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Cuánto heap se reserva la JVM», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el máximo no cambia, comprueba que usaste los dos `-f`. Sin el segundo archivo no hay límite.
 
@@ -259,9 +253,6 @@ Con los mismos usuarios, un pedido cumple y la lista no. `GET /pedidos` devuelve
 1. k6 termina con código 99 cuando no se cumple un objetivo.
 2. El pedido individual es claramente más rápido que la lista. Las cifras exactas dependen de tu máquina: aquí k6 compite por 2 núcleos con el sistema.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Prueba de carga: 1.000 usuarios a la vez», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** un `lookup pedidos-service: no such host` indica que tu red se llama distinto; míralo con `docker network ls` y corrige `carga.sh`.
 
 ---
@@ -337,9 +328,6 @@ OOMKilled=true exit=137
 
 1. Mientras corre la carga, `docker stats` en otra terminal muestra cuánto sube la memoria.
 2. Con 1 GiB termina con `OOMKilled=false`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El límite se decide con la carga, no en reposo», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** en una máquina con más núcleos el pico cambia. Mide el tuyo y deja al menos un 20 % por encima. En Kubernetes esa cifra va en `resources.limits.memory`.
 
@@ -494,9 +482,6 @@ Se guardan los 5 errores, las 3 lentas y unas 12 del resto: de 239 trazas quedan
 1. Los errores y las lentas son los mismos con `100` y con `5`.
 2. El resto baja a cerca de un 5 %; el número exacto cambia en cada prueba.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Guardar solo las trazas que sirven», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** con `total 0`, espera unos segundos más y revisa `docker compose logs otel-collector`: debe decir `Everything is ready`.
 
 ---
@@ -538,9 +523,6 @@ Cada vez hubo 5 errores y 3 peticiones lentas. Se conservaron como mucho 1 error
 
 1. Al quitar la línea y repetir, vuelven los 5 errores y las 3 lentas.
 2. Al terminar, `docker compose -f compose.yaml -f compose.trazas.yaml down` apaga todo.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: muestrear en la aplicación», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** comprueba la variable con `docker compose exec pedidos-service env | grep PROBABILITY`.
 

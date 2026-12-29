@@ -134,9 +134,6 @@ Misma salida. Ahora cada método de cada clase usa todos los campos de su clase.
 1. Guarda el ejemplo 1 (todas las clases van en el mismo `Reparto.java`) y ejecuta `java Reparto.java`. Debes ver: `P-104: 8600` y `Lo lleva Carlos Rojas (KLM-123)`.
 2. Cambia por el ejemplo 2, con la clase `Conductor` aparte, y ejecuta. Debes ver: las mismas dos líneas. Separar la clase no cambió el resultado, solo dónde vive cada dato.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Clases pequeñas y cohesivas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si sale `cannot find symbol` con `describirConductor`, el `main` del paso 2 todavía llama al método viejo → debe ser `pedido.conductor.describir()`. Si sale `NullPointerException`, el `Pedido` se creó sin pasarle el `Conductor`.
 
 
@@ -274,9 +271,6 @@ El primero se crea y se imprime con el `toString` que Java le hace al record. El
 2. Cambia por el ejemplo 2, con `Dinero` como record, y ejecuta. Debes ver: `Base: 5000`, `Con express: 9000` y `true`.
 3. Cambia por el ejemplo 3, con el constructor compacto, y ejecuta. Debes ver: `Dinero[pesos=5000]` y luego `java.lang.IllegalArgumentException: El dinero no puede ser negativo: -400`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Records y objetos de valor inmutables», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si en el paso 2 sale `cannot find symbol: variable pesos`, escribiste `base.pesos` sin paréntesis → en un record se lee `base.pesos()`. Si en el paso 3 no sale la excepción, el `if` del constructor compacto compara al revés (debe ser `pesos < 0`).
 
 
@@ -396,9 +390,6 @@ Misma salida. Si comercial sube el kilo, solo se toca `CalculadoraDeTarifa`; la 
 #### Comprueba que funciona
 
 1. Guarda el ejemplo 1 (la clase `Envio` con tres responsabilidades) y ejecuta `java Reparto.java`. Debes ver: `GUÍA P-104 | 3 kg | $8600` y `INSERT INTO envios VALUES ('P-104', 3)`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Principio de responsabilidad única (SRP)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si la guía sale con `$0` o sin tarifa, en el `main` no se calculó la tarifa antes de pasarla a `ImpresoraDeGuias` → copia el `main` del ejemplo 2. Si sale `envio.codigo` como error, en el record se lee `envio.codigo()` con paréntesis.
 
@@ -554,9 +545,6 @@ Las dos primeras líneas no cambiaron; la nueva modalidad da 8600 + 9000 = 17600
 2. Cambia por el ejemplo 2, con la interfaz `Modalidad`, y ejecuta. Debes ver: `8600` y `12600`.
 3. Cambia por el ejemplo 3, que solo agrega la clase `MismoDia` y una línea en `main`, y ejecuta. Debes ver: `8600`, `12600` y `17600`. Las dos primeras no cambiaron y `calcularTarifa` no se tocó.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Principio abierto/cerrado (OCP)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si en el paso 3 el compilador dice que `MismoDia` no es abstracta y no sobrescribe un método, el nombre del método no coincide con el de la interfaz → cópialo igual que en `Express`. Si sale `17600` pero cambió otra línea, editaste `calcularTarifa` y no hacía falta.
 
 
@@ -687,9 +675,6 @@ Cualquier `Vehiculo` funciona en `despachar` y el programa termina sin excepcion
 
 1. Guarda el ejemplo 1 (`Bicicleta extends Vehiculo`) y ejecuta `java Reparto.java`. Debes ver: `Cargados 40 kg` y luego `java.lang.UnsupportedOperationException: Una bicicleta no carga 40 kg`.
 2. Cambia por el ejemplo 2, con la interfaz que declara la capacidad, y ejecuta. Debes ver: `Camioneta lleva 40 kg`, `Bicicleta no puede: su máximo es 15 kg` y `Bicicleta lleva 5 kg`, sin ninguna excepción.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Principio de sustitución de Liskov (LSP)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 2 el compilador dice que `Bicicleta` no implementa un método, al record le falta `capacidadEnKilos()` o `nombre()` → copia los dos métodos. Si la bicicleta acepta los 40 kg, el `if` de `despachar` compara al revés: debe rechazar cuando `kilos` es mayor que la capacidad.
 
@@ -829,9 +814,6 @@ Ya no hay métodos falsos: solo se tanquea lo que sí es motorizado.
 #### Comprueba que funciona
 
 1. Guarda el ejemplo 1 (la interfaz `Transporte` con `tanquear`) y ejecuta `java Reparto.java`. Debes ver: tres líneas normales y luego `java.lang.UnsupportedOperationException: Una bicicleta no se tanquea`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Principio de segregación de interfaces (ISP)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el compilador dice que `Bicicleta` debe implementar `tanquear()`, sigue escrito `implements Transporte, Motorizado` en la bicicleta → déjale solo `Transporte`. Si dice que no encuentra `tanquear` en un `Transporte`, en el `main` se llama `tanquear` sobre una variable de tipo `Transporte`: declárala como `Moto` o `Motorizado`.
 
@@ -995,9 +977,6 @@ No salió ningún «SMS:»; el mensaje quedó guardado para revisarlo. Así se p
 1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `SMS: Tu pedido P-104 fue entregado`.
 2. Cambia por el ejemplo 2, con la interfaz `Notificador`, y ejecuta. Debes ver: `SMS: Tu pedido P-104 fue entregado` y `WhatsApp: Tu pedido P-105 fue entregado`.
 3. Cambia por el ejemplo 3, con `NotificadorFalso`, y ejecuta. Debes ver: `Mensajes guardados: [Tu pedido P-104 fue entregado]` y ninguna línea que empiece con `SMS:`. Esa es la prueba de que el servicio ya no depende del SMS.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Principio de inversión de dependencias (DIP)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 3 aparece `SMS:`, en el `main` le pasaste al servicio un `NotificadorSms` en vez del falso → crea el servicio con `falso`. Si la lista sale vacía (`[]`), el `main` no llamó a `entregar` antes de imprimir.
 

@@ -89,9 +89,6 @@ La aplicación arranca igual que en el capítulo 14 y `PedidoConfig` ya entrega 
 1. Con el proyecto del capítulo 14 (con `PedidoPersistenceAdapter` y sin el `@Bean` del repositorio en memoria), ejecuta `./gradlew bootRun`. Debes ver: `Tomcat started on port 8080 (http)` y `Started RepartoApplication`.
 2. Crea un pedido con el `curl` de siempre y revisa la terminal de `bootRun`. Debes ver: `{"id":"<un id>","tarifa":9000}` en el `curl` y ninguna línea `Aviso para` en el log, porque todavía nadie llama a `avisar`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si sale `required a single bean, but 2 were found`, quedó el error del tema 5 del capítulo 14 → quita el `@Bean pedidoRepository()` de `PedidoConfig`. Si `bootRun` falla con `Port 8080 was already in use`, apaga la otra aplicación con Ctrl+C.
 
 ### Tema 2: El servicio usa el puerto: asignar conductor y marcar entregado · Aplicación · 20 min
@@ -481,9 +478,6 @@ La tercera petición dejó el pedido `ENTREGADO` y en la terminal de `bootRun` a
 1. Guarda los cinco archivos del ejemplo 1, reinicia, crea un pedido y asígnale conductor con el `curl -X PUT .../conductor`. Debes ver: `"estado":"ASIGNADO","conductor":"Carlos Ruiz"`.
 2. Guarda los archivos del ejemplo 2, reinicia y repite los tres `curl`: crear, asignar y `POST .../entrega`. Debes ver: en la última respuesta `"estado":"ENTREGADO"` y, en la terminal de `bootRun`, `Aviso para Ana Gómez: Tu pedido fue entregado en Calle 80 # 15-20, Bogotá`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El servicio usa el puerto: asignar conductor y marcar entregado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el `PUT` responde `404`, usaste el id de un pedido creado antes de reiniciar → crea uno nuevo y usa su id. Si el pedido queda `ENTREGADO` pero no sale el aviso, `marcarEntregado` del servicio no llama a `notificador.avisar(...)` después de guardar.
 
 ### Tema 3: Un adaptador HTTP con RestClient: NotificadorRestClient · Aplicación · 20 min
@@ -627,9 +621,6 @@ El aviso viajó por HTTP: `POST /mensajes` con un JSON que armó `RestClient` de
 
 1. Guarda `mensajes.py` fuera del proyecto y, en una terminal aparte, ejecuta `python3 mensajes.py 9090`. Debes ver: que la terminal se queda esperando, sin imprimir nada.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Un adaptador HTTP con RestClient: NotificadorRestClient», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `python3` no se reconoce, en Windows usa `python mensajes.py 9090` o instala Python 3. Si la entrega responde `500`, `mensajes.py` no está corriendo o lo arrancaste con otro puerto → debe ser `9090`, el mismo de la URL del adaptador.
 
 ### Tema 4: Elegir el adaptador con @Bean y una propiedad · Aplicación · 15 min
@@ -724,9 +715,6 @@ El mismo código, otro adaptador. En un servidor, la propiedad se pone en `appli
 #### Comprueba que funciona
 
 1. Con `mensajes.py 9090` corriendo, apaga y arranca con `./gradlew bootRun --args='--reparto.notificaciones.url=http://localhost:9090'`. Crea, asigna y entrega otro pedido. Debes ver: el mensaje `POST /mensajes application/json {...}` en la terminal de `mensajes.py` y ningún `Aviso para` en el log.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Elegir el adaptador con @Bean y una propiedad», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 1 el aviso sigue saliendo en el log, la propiedad no llegó → revisa que el nombre sea exactamente `reparto.notificaciones.url` y que esté dentro de `--args='...'`. Si en el ejemplo 1 la aplicación no arranca, quitaste los dos puntos de `${reparto.notificaciones.url:}`.
 

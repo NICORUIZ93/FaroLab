@@ -56,13 +56,6 @@ El cruce del eje real negativo está en \(-K/60\).
 
 ![Nyquist de \(K/((s+1)(s+2)(s+3))\) para dos ganancias](/content/figures/control-1/nyquist-tercer-orden.svg)
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Del Bode al diagrama polar»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: El criterio Z = N + P
 
 #### Explicación
@@ -91,18 +84,13 @@ N &= -P
 - Planta estable (\(P=0\)): no debe haber vueltas. \(N=0\).
 - Planta con un polo inestable (\(P=1\)): hace falta **una** vuelta antihoraria. \(N=-1\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El criterio Z = N + P»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Polos en el origen y estabilidad relativa
 
 #### Explicación
 
 Un polo en \(s=0\) no está dentro del semiplano derecho, pero el contorno lo rodea con un semicírculo de radio \(\varepsilon\). Ese rodeo se traduce en un arco de radio infinito en \(L(j\omega)\), que se recorre en sentido horario. Por eso los integradores aportan \(-90^\circ\) por cada uno y el diagrama se cierra por el infinito.
+
+#### Ejemplos
 
 **Ejemplo resuelto 1.** \(L(s)=\dfrac{K}{(s+1)(s+2)(s+3)}\), \(P=0\). El cruce está en \(-K/60\). Para \(K<60\), \(-1\) queda fuera del lazo y \(N=0\): estable. Para \(K>60\), el diagrama rodea a \(-1\) dos veces en sentido horario: \(N=2\), y \(Z=N+P=2\). Hay dos polos inestables. El límite es \(K=60\). \(\checkmark\)
 
@@ -192,16 +180,7 @@ Subir \(K\) agranda el círculo y obliga a que \(-1\) quede dentro. Físicamente
 
 </details>
 
-#### Ejemplos
-
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 7; Nise, *Sistemas de control moderno*, Cap. 10.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Polos en el origen y estabilidad relativa»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 17: Contar vueltas con un programa
 

@@ -61,9 +61,6 @@ El perfil `dev` está activo, los pedidos de ejemplo se crearon al arrancar y ca
 2. En otra terminal, ejecuta `curl -s localhost:8080/pedidos`. Debes ver: `["Pedido 1: Ana Gómez","Pedido 2: Luis Peña"]`, la lista escrita a mano del capítulo 0.
 3. Detén la aplicación con `Ctrl+C`. Al final del capítulo, ejecuta `./gradlew bootRun --args='--spring.profiles.active=dev'`. Debes ver: `The following 1 profile is active: "dev"` y `SMS desde 00000 para Ana Gómez: recibimos tu pedido 1`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** sale «Port 8080 was already in use» → quedó otra copia corriendo; detenla con `Ctrl+C` (capítulo 0, tema 8). Responde `404` en `/pedidos` → falta `PedidoController` del capítulo 0 en la carpeta `pedido`; créalo y vuelve a arrancar.
 
 ### Tema 2: El contenedor de Spring (ApplicationContext) · Fundamentos · 15 min
@@ -176,9 +173,6 @@ El controlador responde: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]
 #### Comprueba que funciona
 
 1. Agrega las líneas de `getBean` del Ejemplo 2 y vuelve a arrancar. Debes ver: `El controlador responde: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El contenedor de Spring (ApplicationContext)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** sale `¿Hay un pedidoController? false` → escribiste el nombre con mayúscula inicial (`PedidoController`); el nombre del bean empieza en minúscula. No compila en `IO.println` → tu JDK no es el 25; revisa el capítulo 0, tema 2.
 
@@ -338,9 +332,6 @@ Spring creó `pedidoService` por su `@Service`, igual que con `@Component`. `lis
 #### Comprueba que funciona
 
 1. Guarda `NotificadorCorreo.java` en la carpeta `notificacion`, cambia la clase principal como en el Ejemplo 1 y arranca. Debes ver: `¿Hay un notificadorCorreo? true` y `Correo para Ana Gómez: tu pedido va en camino`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@Component y @Service», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** dice `false` aunque la anotación está → la clase quedó en un paquete fuera de `co.reparto.api` (revisa la línea `package`). No aparece la línea del correo → falta el `import org.springframework.stereotype.Component`, o no guardaste el archivo.
 
@@ -515,9 +506,6 @@ El controlador muestra los pedidos que creó `PedidosDeEjemplo`: los dos recibie
 1. Deja la clase principal como en el capítulo 0, guarda `PedidoService` y `PedidoController` con sus constructores y arranca. En otra terminal, ejecuta `curl -s localhost:8080/pedidos`. Debes ver: `[]`.
 2. Repite `curl -s localhost:8080/pedidos`. Debes ver: `["Pedido 1: Ana Gómez","Pedido 2: Luis Peña"]`: el controlador y el runner comparten el mismo servicio.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Inyección de dependencias por constructor», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** sigue saliendo la lista vieja → no reiniciaste o el controlador aún tiene `List.of(...)` escrito a mano; cámbialo por `servicio.listar()`. Sale `[]` después del Ejemplo 2 → `PedidosDeEjemplo` no tiene `@Component`; agrégalo y reinicia.
 
 ### Tema 5: @Configuration y @Bean · Aplicación · 15 min
@@ -669,9 +657,6 @@ $ curl -s localhost:8080/pedidos
 1. Guarda `RelojConfig.java` en la carpeta `config` y el nuevo `PedidoService`. Arranca y ejecuta `curl -s localhost:8080/pedidos`. Debes ver: los pedidos con la hora de Bogotá entre paréntesis, como `"Pedido 1: Ana Gómez (22:57)"` pero con la hora de tu reloj.
 2. Cambia `reloj()` por el `Clock.fixed` del Ejemplo 2, reinicia y repite el `curl`. Debes ver: `["Pedido 1: Ana Gómez (12:30)","Pedido 2: Luis Peña (12:30)"]`.
 3. Deja `RelojConfig` como en el Ejemplo 1 y reinicia. Debes ver: otra vez tu hora actual en los pedidos.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «@Configuration y @Bean», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la aplicación no arranca porque no hay un bean de tipo `Clock` → falta `@Configuration` o `@Bean` en `RelojConfig`; agrégalos. Sigue diciendo `12:30` → no guardaste `RelojConfig` o no reiniciaste.
 
@@ -1091,9 +1076,6 @@ $ curl -s localhost:8080/pedidos
 1. Borra `application.properties`, guarda `application.yml` y el nuevo `NotificadorSms`, y arranca. Debes ver: `SMS desde 85432 para Ana Gómez: recibimos tu pedido 1`.
 2. Marca `PedidosDeEjemplo` con `@Profile("dev")`, guarda `application-dev.yml` y arranca sin argumentos. Debes ver: `No active profile set` y luego `curl -s localhost:8080/pedidos` responde `[]`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «application.yml y perfiles (@Profile, spring.profiles.active)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** la aplicación falla porque no resuelve `${reparto.sms.remitente}` → la sangría del YAML está mal; usa dos espacios por nivel, nunca tabulaciones. Con `dev` sigue saliendo `85432` → el archivo no se llama exactamente `application-dev.yml` o no está en `src/main/resources`.
 
 ### Tema 8: El error más común: NoSuchBeanDefinitionException · Aplicación · 15 min
@@ -1259,9 +1241,6 @@ La prueba pasa y la aplicación arranca con el perfil `dev`. Este es el proyecto
 
 1. Quita `@Service` de `PedidoService`, guarda y arranca. Debes ver: `APPLICATION FAILED TO START` y `required a bean of type 'co.reparto.api.pedido.PedidoService' that could not be found.`
 2. Agrega `testLogging` a `build.gradle.kts` y ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() FAILED` y `NoSuchBeanDefinitionException`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El error más común: NoSuchBeanDefinitionException», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** la prueba no muestra `PASSED` ni `FAILED` → falta el bloque `testLogging` dentro de `tasks.withType<Test>`. Con `@Service` puesto sigue fallando → falta `import org.springframework.stereotype.Service`; sin él la clase no compila.
 

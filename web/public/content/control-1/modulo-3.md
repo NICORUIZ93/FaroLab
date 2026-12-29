@@ -54,13 +54,6 @@ G(X+Z) &= GX+GZ
 
 ![Diagrama de bloques de un lazo cerrado](/content/figures/control-1/lazo-cerrado.svg)
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Reglas para mover bloques»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Grafos de flujo de señal
 
 #### Explicación
@@ -74,13 +67,6 @@ Un grafo de flujo representa las mismas ecuaciones que el diagrama, pero sin blo
 #### Ejemplos
 
 **Ejemplo.** Un lazo \(L_1=-G_2H_1\) alrededor de \(G_2\) y un lazo \(L_2=-G_1G_2H_2\) alrededor de toda la cadena comparten el nodo de salida de \(G_2\): se tocan.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Grafos de flujo de señal»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Regla de Mason
 
@@ -214,13 +200,6 @@ T &= \frac{G_1G_2G_3}{\Delta}
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 3; Nise, *Sistemas de control moderno*, Cap. 5.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Regla de Mason»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 3: Un diagrama con dos lazos que no se tocan
 

@@ -126,9 +126,6 @@ INSERT 0 5
 1. Arranca y busca la línea de la migración. Debes ver: `version "8 - conductores ubicacion"`.
 2. Carga los datos. Debes ver: `INSERT 0 5` y cinco puntos.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «PostGIS y la columna `geography(Point)`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `type "geography" does not exist` → el contenedor sigue con la imagen anterior; repite `docker compose down -v`. La aplicación dice que no sabe qué base usar (`Failed to determine a suitable driver class`) → falta la etiqueta `service-connection`.
 
 ### Tema 2: Medir la distancia real entre dos puntos · Experto · 35 min
@@ -171,9 +168,6 @@ $ docker compose exec -T postgres psql -U reparto -d reparto < sql/distancias.sq
 #### Comprueba que funciona
 
 1. Ejecuta la consulta. Debes ver: Luis Mesa a `0` metros y Carlos Rojas a `1446`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Medir la distancia real entre dos puntos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** cifras de miles de kilómetros → escribiste la latitud antes que la longitud.
 
@@ -341,9 +335,6 @@ El primer plan usa el índice. El segundo, sin él, descarta 19.985 filas una po
 1. Ejecuta el archivo. Debes ver: `Bitmap Index Scan` en el primer plan y `Seq Scan` en el segundo.
 2. Ejecuta después `sql/distancias.sql`. Debes ver: otra vez solo los cinco conductores, porque el `rollback` deshizo todo, también el `drop index`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «El índice GIST y por qué acelera», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** quedaron miles de filas → no se ejecutó el `rollback`; repite la carga desde el tema 1 borrando antes las placas que empiezan por `P`.
 
 ### Tema 5: Filtrar por un área, no solo por radio · Experto · 30 min
@@ -384,9 +375,6 @@ $ docker compose exec -T postgres psql -U reparto -d reparto < sql/zona.sql
 
 1. Ejecuta la consulta. Debes ver: tres nombres.
 2. Cambia los dos `4.63` por `4.62` y repite. Debes ver: que Diego Peña (latitud `4.6254`) ya no aparece.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Filtrar por un área, no solo por radio», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `geometries must be closed` → el primer y el último vértice no son iguales.
 
@@ -438,9 +426,6 @@ $ docker compose exec -T postgres psql -U reparto -d reparto < sql/knn.sql
 #### Comprueba que funciona
 
 1. Ejecuta el archivo. Debes ver: tres nombres y un plan con `Index Scan` y `Order By`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Los N más cercanos con el operador `<->` (KNN)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el plan dice `Seq Scan` → la tabla es muy pequeña para que PostgreSQL prefiera el índice; la lista de nombres sigue siendo correcta.
 

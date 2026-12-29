@@ -52,13 +52,6 @@ con \(T_i=K_p/K_i\) (tiempo integral) y \(T_d=K_d/K_p\) (tiempo derivativo).
 - **I** mira el pasado: acumula el error y lo elimina en régimen.
 - **D** mira la tendencia: frena si el error cambia rápido.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «La idea: presente, pasado y tendencia»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Error en estado estacionario
 
 #### Explicación
@@ -111,13 +104,6 @@ Con \(K_p=9\), \(e_{ss}=1/19=0.0526\); con \(K_p=49\), \(0.0101\). Se reduce, no
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Error en estado estacionario»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: Cada acción, con números
 
 #### Explicación
@@ -137,13 +123,6 @@ Con P, \(K_p=4\): lazo \(s^2+s+4\), \(\zeta=0.25\), \(M_p=44.4\%\). Ante escaló
 Con PI, \(C=K_p(1+1/(T_i s))\): el lazo pasa a tipo 2 y anula el error de rampa, pero agrega fase negativa y reduce el margen.
 
 Con PD, \(C=K_p(1+T_d s)\): el cero en \(-1/T_d\) atrae el lugar hacia la izquierda y permite más \(K_p\) antes de oscilar.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Cada acción, con números»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Sintonía de Ziegler-Nichols
 
@@ -223,13 +202,6 @@ K_i &= \frac{2.4}{3}=0.8, \qquad K_d=2.4(0.75)=1.8
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Sintonía de Ziegler-Nichols»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 5: Ventajas y desventajas (punto de examen)
 
 #### Explicación
@@ -289,13 +261,6 @@ El discriminante es negativo (\((-1.92)^2-4=-0.3136<0\)): la desigualdad se cump
 #### Ejemplos
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 8; Nise, *Sistemas de control moderno*, Cap. 9.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ventajas y desventajas (punto de examen)»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 14: Las tres acciones, una por una
 

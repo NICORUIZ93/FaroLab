@@ -156,9 +156,6 @@ enlace vencido: 404
 1. Ejecuta el ejemplo.
 2. Cambia `seconds=2` por `seconds=60`, ejecuta `docker compose down` y `docker compose up -d`, y repite. El enlace sigue vivo tras la pausa y no se imprime «vencido».
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Compartimentos y Object Storage», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el compartimento o el bucket ya existen, reinicia con esos dos comandos.
 
 ### Tema 2: Queue: reintentos y mensajes muertos · Experto · 35 min
@@ -295,9 +292,6 @@ El total de `p1` sigue en `50000`: la segunda escritura no hizo nada y **no lanz
 1. Ejecuta el ejemplo.
 2. Quita `option="IF_ABSENT"`, reinicia el emulador y repite. Ahora dice «guardado» y la consulta ya no devuelve a `ana`: su total quedó en `1`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «NoSQL Database: tablas con SQL», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si dice que la tabla ya existe, reinicia el emulador y vuelve a ejecutar.
 
 ### Tema 4: Políticas: prohibir el borrado, y cierre · Experto · 35 min
@@ -370,9 +364,6 @@ apagado
 
 1. Ejecuta los dos ejemplos en orden. El primero necesita el archivo creado en el tema 1.
 2. Explica por qué la frase `Deny` se escribe sobre el grupo `apps` y no sobre el usuario `app`: un usuario nuevo del grupo queda protegido sin tocar la política.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Políticas: prohibir el borrado, y cierre», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si no encuentra el archivo al leer, ejecuta antes `archivos.py`.
 

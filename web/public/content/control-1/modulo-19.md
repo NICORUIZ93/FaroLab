@@ -123,13 +123,6 @@ Queda un \(11.1\%\) del escalón sin corregir.
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Parcial 1 resuelto paso a paso»:** revisa signos, unidades y cada paso algebraico.
-
 ## Parcial 2
 
 ### Tema 2: Parcial 2 resuelto paso a paso
@@ -234,13 +227,6 @@ Verificación: \(C(-A)^{-1}B=1/2\). \(\checkmark\)
 #### Ejemplos
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), caps. 2–8; los módulos 1–20 de este curso.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Parcial 2 resuelto paso a paso»:** revisa signos, unidades y cada paso algebraico.
 
 ## Práctica rápida
 

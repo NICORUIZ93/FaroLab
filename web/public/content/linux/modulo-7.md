@@ -153,9 +153,6 @@ send ./
 1. Ejecuta el ejemplo: la última orden solo **simula** el borrado.
 2. Quita la `n` y vuelve a listar `/tmp/copia`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Sincronización incremental ultrarrápida con rsync», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** `rsync` debe estar instalado en los dos extremos.
 
 ### Tema 3: Túneles SSH (Local Port Forwarding) para bases de datos privadas · Experto · 40 min
@@ -211,9 +208,6 @@ túnel cerrado
 
 1. Ejecuta el ejemplo.
 2. Explica qué viaja cifrado y en qué tramo no hay cifrado añadido.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Túneles SSH (Local Port Forwarding) para bases de datos privadas», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** el puerto local 9000 debe estar libre.
 

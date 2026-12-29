@@ -57,13 +57,6 @@ Usando las integrales impropias que demostramos en [Cálculo, capítulo 5](/curs
 - Para \(\operatorname{Re}(s)>-a\): \(F(s)=\mathbf{\dfrac{1}{s+a}}\).
 - Igual se obtiene \(\mathcal{L}\{t\}=1/s^2\) y \(\mathcal{L}\{\cos\omega t\}=s/(s^2+\omega^2)\).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Definición F(s) = ∫₀^∞ f(t)e^{-st} dt y pares deducidos»:** revisa signos, unidades y cada paso algebraico.
-
 ## Taller 5: Transformar desde cero y armar señales compuestas
 
 > **Qué vas a resolver:** la transformada de \(e^{-3t}u(t)\) desde la definición, sin saltos. Luego la de una señal compuesta con la tabla, y la compruebas integrando con la computadora.
@@ -227,13 +220,6 @@ Esa es la del seno. La del coseno es \(\frac{s}{s^2+\omega^2}\). Para no dudar u
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ejercicios propuestos»:** revisa signos, unidades y cada paso algebraico.
 
 ## Resumen de fórmulas
 \(1 \leftrightarrow \frac{1}{s}\), \(e^{-at} \leftrightarrow \frac{1}{s+a}\), \(t \leftrightarrow \frac{1}{s^2}\), \(\cos\omega t \leftrightarrow \frac{s}{s^2+\omega^2}\), \(\operatorname{sen}\omega t \leftrightarrow \frac{\omega}{s^2+\omega^2}\).

@@ -22,9 +22,9 @@
 
 **El método en cuatro pasos:** (1) escribe lo que te dan y lo que piden, con unidades; (2) dibuja; (3) elige la herramienta que conecta dato con incógnita (¿triángulo? → leyes de seno/coseno; ¿algo que crece o decae? → exponencial; ¿proporción enorme? → logaritmo); (4) resuelve y **verifica el orden de magnitud**.
 
-**Ejemplo encadenado.** Un triángulo tiene lados \(a=5\) y \(b=7\) con ángulo \(C=60°\) entre ellos. ¿Cuánto mide el tercer lado?
-
 #### Ejemplos
+
+**Ejemplo encadenado.** Un triángulo tiene lados \(a=5\) y \(b=7\) con ángulo \(C=60°\) entre ellos. ¿Cuánto mide el tercer lado?
 
 Dato + incógnita ⇒ dos lados y el ángulo entre ellos ⇒ **ley de cosenos**: \(c^2 = a^2+b^2-2ab\cos C = 25+49-2(5)(7)\cos 60° = 74-35 = 39\), así que \(c=\sqrt{39}\approx 6{,}24\). Verificación de magnitud: entre 7 y 2 (la diferencia y la suma), ✓.
 

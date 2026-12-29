@@ -51,13 +51,6 @@ paso: \(i_- = 0\): no entra corriente por las entradas del op-amp ideal.
 paso: Resultado comprobado: 0.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El op-amp ideal y sus dos reglas»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Amplificador inversor · Fundamentos · 35 min
 
 #### Explicación
@@ -87,13 +80,6 @@ solucion: Ganancia \(-100/10 = -10\); \(V_{out} = -10 \times 0{,}5 = -5\ \text{V
 paso: Ganancia \(-100/10 = -10\); \(V_{out} = -10 \times 0{,}5 = -5\ \text{V}\).
 paso: Resultado comprobado: -5.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Amplificador inversor»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Amplificador no inversor y seguidor · Fundamentos · 35 min
 
@@ -136,13 +122,6 @@ solucion: \(V_{out} = V_{in} = 2{,}5\ \text{V}\); sirve para aislar, no para amp
 paso: \(V_{out} = V_{in} = 2{,}5\ \text{V}\); sirve para aislar, no para amplificar.
 paso: Resultado comprobado: 2.5.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Amplificador no inversor y seguidor»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 4: Sumador y amplificador de diferencia · Aplicación · 40 min
 
@@ -189,13 +168,6 @@ solucion: \(V_{out} = 2\,(3 - 1) = 4\ \text{V}\).
 paso: \(V_{out} = 2\,(3 - 1) = 4\ \text{V}\).
 paso: Resultado comprobado: 4.
 ```
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Sumador y amplificador de diferencia»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 6: Las cuatro configuraciones básicas
 

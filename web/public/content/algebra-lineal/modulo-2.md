@@ -122,6 +122,8 @@ Ambas anulan el 1 de la columna 2 (la segunda da \(1 - 1 = 0\)), pero la primera
 | aparece una fila \([0\ 0\ 0 \mid c]\) con \(c \neq 0\) | **ninguna** (\(0 = c\) es imposible) |
 | sin contradicciones, pero faltan pivotes | **infinitas**: las columnas sin pivote son variables libres |
 
+#### Ejemplos
+
 **Ejemplo sin solución.** \(x + 2y = 3\), \(2x + 4y = 7\). \(F_2 \leftarrow F_2 - 2F_1\) da \([0\ 0 \mid 1]\): \(0 = 1\). Las rectas son paralelas.
 
 **Ejemplo con infinitas.**
@@ -131,8 +133,6 @@ Ambas anulan el 1 de la columna 2 (la segunda da \(1 - 1 = 0\)), pero la primera
 \]
 
 La fila 2 es el doble de la 1: al eliminar, queda una fila de ceros. Terminando la eliminación sale \(x = 1 - \frac{z}{3}\), \(y = 1 + \frac{2z}{3}\), con \(z\) **libre**: cada valor de \(z\) da una solución distinta. En un circuito, esto indicaría que te falta una ecuación independiente (por ejemplo, olvidaste fijar la tierra).
-
-#### Ejemplos
 
 > **Error común:** concluir «no hay solución» al ver una fila de ceros completa \([0\ 0\ 0 \mid 0]\). Esa fila es \(0 = 0\), siempre verdadera: indica infinitas soluciones, no ninguna.
 

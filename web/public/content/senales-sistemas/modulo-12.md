@@ -49,13 +49,6 @@ Y(s)\bigl[1 + G(s)H(s)\bigr] &= G(s)R(s) \implies \boxed{\,\frac{Y(s)}{R(s)} = \
 - \((ms^2+bs+k)X(s)=F(s)\Rightarrow H(s)=\dfrac{X(s)}{F(s)}=\dfrac{1}{ms^2+bs+k}\).
 - Es un sistema de segundo orden; sus polos (raíces de \(ms^2+bs+k\)) fijan la frecuencia natural \(\omega_n=\sqrt{k/m}\) y el amortiguamiento. Este \(H(s)\) es la puerta de entrada a Control 1 (Ogata).
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Sistemas mecánicos, motor DC y lazo cerrado deducido»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: Simulacro integrador y paso a Control 1 (Ogata) · Experto · 60 min
 
 #### Explicación
@@ -136,13 +129,6 @@ Sigue las señales: \(E = R-HY\) y \(Y = GE\). Entonces \(Y = GR-GHY\), \(Y(1+GH
 #### Ejemplos
 
 </details>
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Simulacro integrador y paso a Control 1 (Ogata)»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 12: Del amortiguador al lazo cerrado
 

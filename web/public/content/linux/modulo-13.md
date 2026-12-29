@@ -128,9 +128,6 @@ aurora.tar.gz: OK
 1. Ejecuta el ejemplo: la primera vez termina en `OK` y la segunda se corta en la auditoría.
 2. Añade un paso de puertos con `ss -ltn`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Construir el tablero operativo maestro scripts/23_ops_master.sh», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** ejecuta los guiones desde la raíz del proyecto.
 
 ### Tema 2: Documentación operativa (Runbook) y verificación de portafolio · Experto · 45 min
@@ -178,9 +175,6 @@ restauración idéntica
 
 1. Ejecuta el ejemplo.
 2. Pide a otra persona que siga tu README y anota dónde se atasca.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Documentación operativa (Runbook) y verificación de portafolio», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** este tema usa lo creado en el tema 1.
 

@@ -70,13 +70,6 @@ paso: **Escribir las matrices.** \(A = \begin{pmatrix}0 & 1\\ -6 & -5\end{pmatri
 paso: **Reconocer.** Es la **forma canónica controlable**: la última fila de \(A\) lleva los coeficientes de la EDO con signo cambiado.
 ```
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Variables de estado»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: De (A,B,C,D) a G(s) y los autovalores · Aplicación · 45 min
 
 #### Explicación
@@ -115,13 +108,6 @@ Exactamente la ecuación característica \(\det(sI-A)=0\), cuyo polinomio es el 
 
 </details>
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «De (A,B,C,D) a G(s) y los autovalores»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 3: El modelo discreto · Aplicación · 40 min
 
 #### Explicación
@@ -141,13 +127,6 @@ y el modelo discreto es \(\mathbf{x}[k+1] = A_d\,\mathbf{x}[k] + B_d\,\mathbf{u}
 #### Ejemplos
 
 Un estudiante discretiza aplicando \(e^{A T_s}\) **elemento por elemento**. La exponencial matricial no es la exponencial de cada entrada (salvo que \(A\) sea diagonal); se calcula como en el módulo 5.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «El modelo discreto»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 4: El motor en espacio de estados, de la ecuación al programa
 

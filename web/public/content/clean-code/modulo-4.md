@@ -128,9 +128,6 @@ Si la línea 11 lanza la excepción, la 12 nunca se ejecuta y el programa salta 
 2. Cambia por el ejemplo 2, que lanza la excepción, y ejecuta. Debes ver: `Exception in thread "main" java.lang.IllegalArgumentException: El peso debe ser mayor que cero: -3 kg` y ninguna línea de factura.
 3. Cambia por el ejemplo 3, con `try/catch`, y ejecuta. Debes ver: `No se registró: El peso debe ser mayor que cero: -3 kg`, y tampoco la factura.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Excepciones en vez de códigos de error», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si en el paso 2 sale la factura, el `main` todavía tiene el `if` del código de error y no llama al método nuevo → copia el ejemplo 2 entero. Si en el paso 3 sale la traza completa, falta el bloque `catch (IllegalArgumentException e)`.
 
 
@@ -239,9 +236,6 @@ Otros errores (un `NullPointerException`, por ejemplo) no entran en ese `catch`:
 #### Comprueba que funciona
 
 1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `P-104 despachado en moto` y después `Exception in thread "main" PesoExcedidoException: El pedido P-105 pesa 80 kg y el máximo es 50 kg`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Excepciones propias del dominio», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el compilador dice que no encuentra `PesoExcedidoException`, falta la clase al principio del archivo → cópiala arriba de `Reparto`. Si el mensaje sale vacío (`null`), el constructor de la excepción no le pasa el texto a `super(...)`.
 
@@ -374,9 +368,6 @@ El error sale con un mensaje que dice qué faltó, en vez de un `NullPointerExce
 2. Cambia por el ejemplo 2, con `Optional`, `map` y `orElse`, y ejecuta. Debes ver: `Carlos Rojas` y `Sin conductor`, sin ninguna excepción.
 3. Cambia por el ejemplo 3, con `orElseThrow`, y ejecuta. Debes ver: `java.lang.IllegalArgumentException: No existe el conductor C-9`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «No devolver null: Optional», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si sale `cannot find symbol: class Optional`, falta la línea `import java.util.Optional;` arriba del archivo → cópiala del ejemplo. Si en el paso 2 sigue la `NullPointerException`, el método devuelve el `get` del mapa sin envolverlo en `Optional.ofNullable(...)`.
 
 
@@ -497,9 +488,6 @@ Una entrega que existe siempre está completa.
 1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `Creada: Entrega[pedido=P-104, direccion=null]` y una `NullPointerException` que apunta a la línea 7, lejos de donde nació el problema.
 2. Cambia por el ejemplo 2, con `requireNonNull` en el constructor del record, y ejecuta. Debes ver: `java.lang.NullPointerException: La dirección es obligatoria` y la línea `at Entrega.<init>(Reparto.java:6)`. La entrega ya no se alcanza a crear.
 3. Cambia por el ejemplo 3, con la dirección completa, y ejecuta. Debes ver: `Creada: Entrega[pedido=P-104, direccion=Calle 26 # 68-35]` y `CALLE 26 # 68-35`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «No pasar null: Objects.requireNonNull», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 2 sigue saliendo `Creada: ...direccion=null`, el constructor compacto no quedó dentro de las llaves del record → copia el record completo. Si sale `cannot find symbol: variable Objects`, falta `import java.util.Objects;`.
 
@@ -624,9 +612,6 @@ Fíjate en el orden: primero «Registro cerrado» y después «Error». Java cie
 1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `Registro abierto`, `Anotado: Salida de bodega` y la excepción `Anotación vacía`, pero nunca `Registro cerrado`.
 2. Cambia por el ejemplo 2, con try-with-resources, y ejecuta. Debes ver: `Registro abierto`, `Anotado: Salida de bodega`, `Registro cerrado` y `Error: Anotación vacía`, en ese orden. Que «cerrado» salga antes que «Error» es la prueba de que Java cerró el recurso.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «try-with-resources», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si en el paso 2 no sale `Registro cerrado`, el registro se creó dentro de las llaves del `try` y no dentro de sus paréntesis → debe ser `try (RegistroDeRuta registro = new RegistroDeRuta())`. Si el compilador se queja del `try`, falta `implements AutoCloseable` en la clase.
 
 
@@ -749,9 +734,6 @@ La traza muestra primero tu mensaje y, después de `Caused by`, el error origina
 1. Guarda el ejemplo 1 y ejecuta `java Reparto.java`. Debes ver: `java.lang.IllegalStateException: Error`, un mensaje que no dice nada.
 2. Cambia por el ejemplo 2 y ejecuta. Debes ver: `No se puede asignar P-104 a C-7: ya tiene 12 entregas (máximo 12)`.
 3. Cambia por el ejemplo 3 y ejecuta. Debes ver: `El peso del pedido P-104 no es un número: tres` y, más abajo, `Caused by: java.lang.NumberFormatException: For input string: "tres"`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Mensajes de error útiles», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si en el paso 2 sale literalmente `%s` en el mensaje, falta llamar `.formatted(...)` con los datos → agrégalo al final del texto. Si en el paso 3 no aparece `Caused by`, al lanzar la excepción nueva no pasaste `e` como segundo argumento.
 

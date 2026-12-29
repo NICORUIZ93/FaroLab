@@ -135,9 +135,6 @@ otra base: Unauthorized
 1. Ejecuta los dos ejemplos.
 2. Explica por qué `app` no puede leer `nomina`: su rol nombra solo `tienda`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Autenticación y usuarios», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `crear.js` dice que el usuario ya existe, recrea el laboratorio con el primer bloque.
 
 ### Tema 2: Roles propios con privilegios acotados · Integración · 45 min
@@ -266,9 +263,6 @@ apagado
 
 1. Ejecuta los ejemplos.
 2. Di qué harías si la clave de `app` aparece en un repositorio: rotarla ya, porque borrar el texto no la invalida.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Rotar claves y quitar accesos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** `CLAVE=` va en la misma línea, delante del comando.
 

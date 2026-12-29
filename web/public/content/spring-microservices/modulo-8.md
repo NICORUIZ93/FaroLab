@@ -162,9 +162,6 @@ Nada dice qué líneas son de la misma petición. Con mil peticiones a la vez, s
 
 1. Ejecuta los tres `curl`. Debes ver: el pedido creado, luego `ASIGNADO` y la respuesta corta de `/movil`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el `gateway` responde 503, todavía no conoce al servicio: espera 30 segundos. Si responde 429, el límite de peticiones del capítulo 2 está actuando: espera unos segundos.
 
 ### Tema 2: Trazas distribuidas con Micrometer Tracing y `traceparent` W3C · Integración · 40 min
@@ -321,9 +318,6 @@ Las duraciones indican dónde se va el tiempo: cada línea incluye a las que tie
 
 1. Consulta un pedido asignado y ejecuta `python3 trazas.py`. Debes ver: una traza que empieza en `gateway` y termina en `conductores-service: http get /conductores/{id}`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Trazas distribuidas con Micrometer Tracing y `traceparent` W3C», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `trazas.py` no imprime nada, espera 10 segundos: los spans se envían en grupos. Si dice `Connection refused`, falta el contenedor de Jaeger.
 
 ### Tema 3: Métricas RED con Micrometer y Prometheus (`/actuator/prometheus`) · Integración · 40 min
@@ -451,9 +445,6 @@ $ curl -s localhost:9090/api/v1/query --data-urlencode 'query=histogram_quantile
 1. Abre `curl -s localhost:8081/actuator/prometheus | grep http_server`. Debes ver: líneas con `uri`, `status` y un número.
 2. Pregunta `up`. Debes ver: tres series con valor `1`.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Métricas RED con Micrometer y Prometheus (`/actuator/prometheus`)», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si `up` vale 0, Prometheus no llega a tu equipo: revisa `extra_hosts` y que el cortafuegos permita Docker. Si la ruta responde 401, falta el `permitAll`.
 
 ### Tema 4: Métricas de negocio con `MeterRegistry` y cardinalidad acotada · Integración · 30 min
@@ -536,9 +527,6 @@ Micrometer cambia los puntos por guiones bajos y agrega `_total`. «Transversal�
 #### Comprueba que funciona
 
 1. Crea pedidos con direcciones distintas y filtra `reparto_pedidos`. Debes ver: como máximo cuatro series.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Métricas de negocio con `MeterRegistry` y cardinalidad acotada», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si no aparece la métrica, todavía no se creó ningún pedido desde que arrancó, o `PedidosMetricas` no está dentro de `co.reparto.pedidos`.
 
@@ -681,9 +669,6 @@ Arranca de nuevo `conductores-service`: la consulta vuelve a traer `Carlos Ruiz`
 #### Comprueba que funciona
 
 1. Con `conductores-service` detenido, repite el `for` y consulta `localhost:9090/alerts` en el navegador. Debes ver: `PedidosQuemaPresupuesto` en `PENDING` y después en `FIRING`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Logs JSON estructurados (ECS) y alertas basadas en SLO», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si la alerta no existe, Prometheus no cargó la regla: mira `docker compose logs prometheus`. Si no llega a `FIRING`, el tráfico paró antes de los 30 segundos. Si consultar responde 500, el `fallbackMethod` de `nombre` debe estar en `@CircuitBreaker`.
 

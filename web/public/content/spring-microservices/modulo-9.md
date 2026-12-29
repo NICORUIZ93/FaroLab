@@ -80,9 +80,6 @@ $ docker compose exec -T postgres-pedidos psql -U pedidos -d pedidos -c "SELECT 
 
 1. Repite la prueba y mira la terminal de `notificaciones-service`. Debes ver: `Aviso a Ana Gómez` y ningún aviso para Luis.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Dónde estamos», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si el segundo pedido respondió al instante, Kafka seguía encendido. Si no aparece ningún aviso, `notificaciones-service` no está arrancado.
 
 ### Tema 2: Diseñar la tabla y entidad `OutboxEvent` en `pedidos-service` · Experto · 25 min
@@ -203,9 +200,6 @@ Indexes:
 
 1. Ejecuta el `psql` anterior. Debes ver: las seis columnas y la clave primaria.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Diseñar la tabla y entidad `OutboxEvent` en `pedidos-service`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si dice `Did not find any relation`, la migración no corrió: revisa que el archivo se llame `V4__outbox.sql`, con dos guiones bajos.
 
 ### Tema 3: Atomicidad local con `@Transactional` en `PedidoService` · Experto · 25 min
@@ -304,9 +298,6 @@ El pedido tiene `id` 2: PostgreSQL no devuelve a la secuencia los números de un
 
 1. Con el fallo puesto, las dos cuentas dan 0; sin él, las dos dan 1.
 
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Atomicidad local con `@Transactional` en `PedidoService`», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
-
 **Si no ves eso:** si queda un pedido sin evento, el listener usa `@TransactionalEventListener`, que corre **después** de confirmar: debe ser `@EventListener`.
 
 ### Tema 4: Prueba en caliente: `bootRun` y la tabla `outbox_events` con Kafka apagado · Experto · 20 min
@@ -342,9 +333,6 @@ Respondió en milisegundos, no en dos minutos, y el evento está guardado. Los a
 #### Comprueba que funciona
 
 1. Con Kafka apagado, crea un pedido y consulta `outbox_events`. Debes ver: respuesta inmediata y una fila nueva.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Prueba en caliente: `bootRun` y la tabla `outbox_events` con Kafka apagado», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si tarda, `PublicadorKafka` sigue en el proyecto.
 
@@ -537,9 +525,6 @@ Marta llegó: el evento nunca se perdió. Y Ana llegó **otra vez**, porque Debe
 #### Comprueba que funciona
 
 1. Crea un pedido con todo arrancado. Debes ver: su aviso en `notificaciones-service` en pocos segundos y el slot con `active = t`.
-
-
-**Rompe y comprueba · 2 min:** modifica o quita temporalmente la pieza central de «Debezium CDC Outbox EventRouter sobre el WAL de PostgreSQL», vuelve a ejecutar la verificación y observa el error exacto antes de restaurarla.
 
 **Si no ves eso:** si el estado muestra `FAILED`, el campo `trace` dice la causa. `wal_level` distinto de `logical` se corrige recreando el contenedor con `docker compose up -d`. Si el estado es `RUNNING` y no llega nada, reinicia `connect`.
 

@@ -33,13 +33,6 @@ En un circuito RC o un tanque térmico aparece \(\tau \frac{dx}{dt} + x = K\). �
 
 Una **ecuación diferencial ordinaria (EDO)** relaciona una función desconocida \(y(t)\) con sus derivadas. Si puede escribirse separando las variables a lados opuestos, \(g(y)\,dy = f(t)\,dt\), se resuelve integrando directamente ambos lados.
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Qué es una ecuación diferencial y ecuaciones separables»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 2: EDO lineales: factor integrante deducido · Aplicación · 35 min
 
 #### Explicación
@@ -62,13 +55,6 @@ Para que coincida con \(\mu y' + \mu' y\), exigimos \(\mu' = \mu P(t) \implies \
 \[
 \boxed{\,\mu(t) = e^{\int P(t)\,dt}, \qquad (\mu y)' = \mu Q(t) \implies y(t) = \frac{1}{\mu(t)}\left[\int \mu(t) Q(t)\,dt + C\right]\,}
 \]
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «EDO lineales: factor integrante deducido»:** revisa signos, unidades y cada paso algebraico.
 
 ### Tema 3: Deducción de x(t) = x(∞) + [x(0) - x(∞)] e^{-t/τ} · Aplicación · 35 min
 
@@ -104,13 +90,6 @@ Observa que cuando \(t \to \infty\), \(e^{-t/\tau} \to 0\), por lo que \(K = x(\
 
 ![Respuesta de primer orden](/content/figures/calculo/m12-edo-primer-orden.svg)
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Deducción de x(t) = x(∞) + [x(0) - x(∞)] e^{-t/τ}»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 4: Ecuación homogénea y de dónde sale la ecuación característica · Aplicación · 30 min
 
 #### Explicación
@@ -139,13 +118,6 @@ Como \(e^{rt} \neq 0\) siempre, la exponencial se cancela y queda la **ecuación
 \boxed{\,a r^2 + b r + c = 0\,}
 \]
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ecuación homogénea y de dónde sale la ecuación característica»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 5: Tres casos: raíces reales distintas, repetidas y complejas · Aplicación · 40 min
 
 #### Explicación
@@ -172,13 +144,6 @@ Al sustituir \(e^{(\sigma \pm j\omega)t} = e^{\sigma t} e^{\pm j\omega t}\) y ap
 
 ![Tres casos de la EDO de 2.º orden](/content/figures/calculo/m13-edo-segundo-orden.svg)
 
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Tres casos: raíces reales distintas, repetidas y complejas»:** revisa signos, unidades y cada paso algebraico.
-
 ### Tema 6: Ecuación no homogénea: coeficientes indeterminados · Aplicación · 30 min
 
 #### Explicación
@@ -190,13 +155,6 @@ Al sustituir \(e^{(\sigma \pm j\omega)t} = e^{\sigma t} e^{\pm j\omega t}\) y ap
 #### Ejemplos
 
 La solución total de \(a y'' + b y' + c y = g(t)\) es \(y(t) = y_h(t) + y_p(t)\), donde \(y_h\) resuelve la homogénea y \(y_p\) es una solución particular con la forma de \(g(t)\) (constante si \(g\) es constante, exponencial si \(g\) es exponencial, etc.). **Ojo:** las condiciones iniciales \(y(0), y'(0)\) se aplican al final, sobre \(y_h + y_p\) completa.
-
-#### Comprueba que funciona
-
-1. Repite el cálculo anterior cambiando un dato de entrada y comprueba que las unidades y el signo siguen siendo coherentes.
-2. **Rompe y comprueba · 2 min:** invierte un signo o cambia el orden de un factor en el ejemplo y verifica cómo se altera el resultado final.
-
-**Si no ves eso en «Ecuación no homogénea: coeficientes indeterminados»:** revisa signos, unidades y cada paso algebraico.
 
 ## Taller 7: Carga de un RC y respuesta al escalón de un RLC
 
