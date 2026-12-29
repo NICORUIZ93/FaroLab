@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Mapa diagnóstico: cuatro pilares antes de iniciar Control 2">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -29,7 +28,7 @@
   <text x="123" y="148.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Estabilidad y damping</text>
   <text x="123" y="165.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Función G(s)</text>
   <rect x="228" y="76" width="174" height="118" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
-  <text x="315" y="114.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Respuesta en frecuencia</text>
+  <text x="315" y="114.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.7" font-weight="700" fill="#0f172a">2. Respuesta en frecuencia</text>
   <text x="315" y="131.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Bode y margen de fase</text>
   <text x="315" y="148.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Frecuencia de cruce</text>
   <text x="315" y="165.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Ancho de banda</text>
@@ -39,7 +38,7 @@
   <text x="507" y="148.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Autovalores y rango</text>
   <text x="507" y="165.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Sistemas Ax = b</text>
   <rect x="612" y="76" width="174" height="118" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
-  <text x="699" y="114.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">4. Ecuaciones diferenciales</text>
+  <text x="699" y="114.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.6" font-weight="700" fill="#0f172a">4. Ecuaciones diferenciales</text>
   <text x="699" y="131.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Laplace y convolución</text>
   <text x="699" y="148.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Soluciones exponenciales</text>
   <text x="699" y="165.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Condiciones iniciales</text>
