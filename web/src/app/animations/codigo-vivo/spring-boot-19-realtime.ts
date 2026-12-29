@@ -87,10 +87,10 @@ export const SB18_RT_TELEMETRIA: LiveCodeConfig = {
       },
     },
     {
-      caption: 'Solución: @MessageMapping recibe en /app/pedidos/{id}/ubicacion, publica en /topic/pedidos/{id} y el test usa JacksonJsonMessageConverter.',
+      caption: 'Solución: @MessageMapping recibe en /app/pedidos/{id}/ubicacion, publica en /topic/pedidos.{id} y el test usa JacksonJsonMessageConverter.',
       files: [{
         name: 'TelemetriaController.java',
-        code: '@Controller\npublic class TelemetriaController {\n\n    @MessageMapping("/pedidos/{id}/ubicacion")\n    @SendTo("/topic/pedidos/{id}")\n    public UbicacionEvento actualizarUbicacion(\n            @DestinationVariable Long id,\n            UbicacionDriver entrada) {\n        return new UbicacionEvento(\n                id, entrada.latitud(), entrada.longitud(),\n                entrada.conductor(), Instant.now());\n    }\n}',
+        code: '@Controller\npublic class TelemetriaController {\n\n    @MessageMapping("/pedidos/{id}/ubicacion")\n    @SendTo("/topic/pedidos.{id}")\n    public UbicacionEvento actualizarUbicacion(\n            @DestinationVariable Long id,\n            UbicacionDriver entrada) {\n        return new UbicacionEvento(\n                id, entrada.latitud(), entrada.longitud(),\n                entrada.conductor(), Instant.now());\n    }\n}',
       }],
       active: 'TelemetriaController.java',
       output: {
@@ -230,14 +230,14 @@ export const SB16_WS_VIVO: LiveCodeConfig = {
       caption: 'Solución: arrancar ./gradlew bootRun y abrir static/mapa-en-vivo.html en dos pestañas para enviar y recibir coordenadas GPS en vivo.',
       files: [{
         name: 'src/main/resources/static/mapa-en-vivo.html',
-        code: '// Al hacer clic en "Enviar GPS" envía trama STOMP a /app/pedidos/42/ubicacion\n// Todas las pestañas suscritas a /topic/pedidos/42 reciben el JSON al instante',
+        code: '// Al hacer clic en "Enviar GPS" envía trama STOMP a /app/pedidos/42/ubicacion\n// Todas las pestañas suscritas a /topic/pedidos.42 reciben el JSON al instante',
       }],
       active: 'src/main/resources/static/mapa-en-vivo.html',
       output: {
         cmd: './gradlew bootRun -> http://localhost:8080/mapa-en-vivo.html',
         lines: [
           'CONNECTED ws://localhost:8080/ws-reparto',
-          'PUSH /topic/pedidos/42 -> {"pedidoId":42,"latitud":4.6533,"longitud":-74.0836,"conductor":"Carlos Rojas"}',
+          'PUSH /topic/pedidos.42 -> {"pedidoId":42,"latitud":4.6533,"longitud":-74.0836,"conductor":"Carlos Rojas"}',
         ],
       },
     },
@@ -308,7 +308,7 @@ export const SB16_WS_BROKER: LiveCodeConfig = {
         cmd: 'copia A :8081 + copia B :8082 -> rabbitmq-stomp :61613',
         lines: [
           'conductor envía a /app/gps/7 en :8082 -> relay STOMP :61613',
-          'broker replica /topic/pedidos/7 hacia la copia :8081',
+          'broker replica /topic/pedidos.7 hacia la copia :8081',
           'observador en :8081 recibe {"pedidoId":7,"lat":4.711,"lng":-74.0721}',
         ],
       },

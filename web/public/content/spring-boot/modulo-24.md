@@ -342,6 +342,7 @@ nohup ./gradlew -q bootRun > ../app.log 2>&1 &
 until grep -q "Started RepartoApi\|BUILD FAILED" ../app.log; do sleep 2; done; echo "arrancó"
 curl -s 'localhost:8080/cotizar?destino=Cali&peso=3'; echo
 curl -s 'localhost:8080/cotizar?destino=Pasto&peso=2'; echo
+sleep 2
 grep -o 'Cotizando.*' ../app.log
 ```
 
@@ -350,6 +351,7 @@ arrancó
 {"destino":"Cali","moneda":"COP","pesoKg":3,"valor":13500}
 {"destino":"Pasto","moneda":"COP","pesoKg":2,"valor":6000}
 Cotizando destino=Cali peso=3
+Cotizando destino=Pasto peso=2
 ```
 
 **Ejemplo 4 · Un campo que no es `final`: la trampa**

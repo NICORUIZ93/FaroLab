@@ -1004,12 +1004,13 @@ Se agrega un índice al final de `V1__crear_pedidos.sql` (un **índice** acelera
 `src/main/resources/db/migration/V1__crear_pedidos.sql`
 
 ```sql
+/* Esquema inicial administrado por Flyway: nunca debe editarse una vez aplicado */
 create table pedidos (
-    /* Secuencia gestionada por PostgreSQL para asegurar unicidad entre peticiones */
+    /* La base asigna el id automáticamente para evitar colisiones entre instancias */
     id         bigint generated always as identity primary key,
     cliente    varchar(100) not null,
     direccion  varchar(200) not null,
-    /* Protege la invariante de negocio directamente en el motor relacional */
+    /* Regla de integridad en BD como última defensa si falla la validación HTTP */
     valor      integer      not null check (valor > 0),
     estado     varchar(20)  not null,
     creado_en  timestamp    not null

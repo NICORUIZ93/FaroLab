@@ -173,7 +173,7 @@ arrancó
 
 Ya hay puerta; falta quién atienda lo que llegue por ella. Con `@MessageMapping` un método recibe lo que el cliente envía a un destino `/app/...`, y con `@SendTo` lo que devuelve se reenvía a todos los suscritos a un canal `/topic/...`. Es como un controlador REST, pero para mensajes.
 
-**Para qué sirve:** el conductor envía `{"lat":4.711,"lng":-74.0721}` a `/app/gps/7`; el método lo recibe, le agrega el número de pedido y lo publica en `/topic/pedidos/7`. Todos los que escuchan el pedido 7 lo reciben; los que escuchan el 8, no.
+**Para qué sirve:** el conductor envía `{"lat":4.711,"lng":-74.0721}` a `/app/gps/7`; el método lo recibe, le agrega el número de pedido y lo publica en `/topic/pedidos.7`. Todos los que escuchan el pedido 7 lo reciben; los que escuchan el 8, no. El número va separado con punto y no con barra porque en el tema 7 estos destinos pasan por RabbitMQ, que rechaza `/topic/pedidos/7` con `Invalid destination`.
 
 **Cómo se hace:** `{pedidoId}` en la ruta es una variable (como en REST), que se lee con `@DestinationVariable`. El cuerpo JSON se convierte solo en un `record`.
 
@@ -209,9 +209,9 @@ public class TelemetriaController {
 	public record Telemetria(long pedidoId, double lat, double lng) {
 	}
 
-	// El conductor envía a /app/gps/7 (el prefijo /app lo quita Spring); el resultado va a /topic/pedidos/7.
+	// El conductor envía a /app/gps/7 (el prefijo /app lo quita Spring); el resultado va a /topic/pedidos.7.
 	@MessageMapping("/gps/{pedidoId}")
-	@SendTo("/topic/pedidos/{pedidoId}")
+	@SendTo("/topic/pedidos.{pedidoId}")
 	public Telemetria recibir(@DestinationVariable long pedidoId, @Payload Posicion posicion) {
 		return new Telemetria(pedidoId, posicion.lat(), posicion.lng());
 	}
@@ -236,7 +236,7 @@ compila bien
 #### Comprueba que funciona
 
 1. Crea `TelemetriaController.java` junto a la configuración. Compila. Debes ver: `compila bien`.
-2. Rompe y comprueba: cambia `@SendTo("/topic/pedidos/{pedidoId}")` por `@SendTo("/queue/pedidos/{pedidoId}")` y arranca otra vez; en el tema 4 los observadores no recibirán nada (el broker solo conoce `/topic`). Vuelve a ponerlo.
+2. Rompe y comprueba: cambia `@SendTo("/topic/pedidos.{pedidoId}")` por `@SendTo("/queue/pedidos.{pedidoId}")` y arranca otra vez; en el tema 4 los observadores no recibirán nada (el broker solo conoce `/topic`). Vuelve a ponerlo.
 
 **Si no ves eso:** `cannot find symbol` en `DestinationVariable` → falta el `import` del paquete `org.springframework.messaging.handler.annotation`. El tema 4 mostrará los mensajes de verdad; aquí solo se compila.
 
@@ -276,7 +276,7 @@ ws.onmessage = (evento) => {
   const [cabecera, cuerpo] = String(evento.data).split('\n\n');
   const comando = cabecera.split('\n')[0];
   if (comando === 'CONNECTED') {
-    ws.send(trama('SUBSCRIBE', { id: 'sub-0', destination: `/topic/pedidos/${pedido}` }));
+    ws.send(trama('SUBSCRIBE', { id: 'sub-0', destination: `/topic/pedidos.${pedido}` }));
     console.log('suscrito al pedido', pedido);
   } else if (comando === 'MESSAGE') {
     console.log('recibido:', cuerpo.replace('\0', ''));
@@ -366,7 +366,7 @@ Probar a mano sirve para entender; una prueba automática sirve para que, dentro
 
 **Para qué sirve:** la prueba arranca la aplicación entera en un puerto libre, se conecta como lo haría un observador, envía una posición y comprueba que llega.
 
-**Cómo se hace:** `@SpringBootTest(webEnvironment = RANDOM_PORT)` arranca el servidor; el cliente se suscribe a `/topic/pedidos/7`, envía a `/app/gps/7` y espera el mensaje en una cola con límite de 5 segundos.
+**Cómo se hace:** `@SpringBootTest(webEnvironment = RANDOM_PORT)` arranca el servidor; el cliente se suscribe a `/topic/pedidos.7`, envía a `/app/gps/7` y espera el mensaje en una cola con límite de 5 segundos.
 
 **Por qué funciona:** la cola (`LinkedBlockingQueue`) conecta el hilo del cliente con el hilo de la prueba; si el mensaje no llega, `poll` devuelve `null` y la prueba falla en vez de quedarse esperando para siempre.
 
@@ -418,7 +418,7 @@ class TelemetriaWebSocketTests {
 				new StompSessionHandlerAdapter() { }).get(5, TimeUnit.SECONDS);
 
 		BlockingQueue<TelemetriaController.Telemetria> recibidos = new LinkedBlockingQueue<>();
-		sesion.subscribe("/topic/pedidos/7", new StompFrameHandler() {
+		sesion.subscribe("/topic/pedidos.7", new StompFrameHandler() {
 			@Override
 			public Type getPayloadType(StompHeaders cabeceras) {
 				return TelemetriaController.Telemetria.class;
@@ -587,16 +587,24 @@ sb16-ws-broker
 
 **Ejemplo 1 · Reproducir el fallo con dos copias en vivo**
 
-Si pasas el puerto como tercer argumento (`const puerto = process.argv[3] || 8080`) en `observador.mjs` y `conductor.mjs` y levantas dos copias del mismo `jar` en `:18081` y `:18082`, el observador conectado a la copia A no recibe lo enviado a la copia B:
+Los dos clientes solo saben conectarse al puerto 8080. Primero se les agrega un tercer argumento, el puerto, y se muestra en sus mensajes. Después se construye el `jar` (con `./gradlew bootJar`), se levantan dos copias en `:18081` y `:18082` y se espera a que respondan. El observador se conecta a una copia y el conductor envía a la otra:
 
 ```bash
-java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18081 &
-java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18082 &
+pkill -f '[R]epartoApiApplication'; sleep 2
+sed -i -e 's|^const pedido = process.argv\[2\];|&\nconst puerto = process.argv[3] \|\| 8080;|' \
+  -e "s|'ws://localhost:8080/ws-reparto'|\`ws://localhost:\${puerto}/ws-reparto\`|" \
+  -e "s|al pedido', pedido)|al pedido', pedido, 'en :' + puerto)|" clientes/observador.mjs clientes/conductor.mjs
+./gradlew -q bootJar
+java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18081 > ../copia1.log 2>&1 &
+java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18082 > ../copia2.log 2>&1 &
+until curl -s -o /dev/null localhost:18081/ && curl -s -o /dev/null localhost:18082/; do sleep 2; done
 node clientes/observador.mjs 7 18081 > obs-18081.txt 2>&1 &
 sleep 1
 node clientes/conductor.mjs 7 18082
+sleep 1
 cat obs-18081.txt
 grep -c recibido obs-18081.txt
+pkill -f '[r]eparto-api-0.0.1'; sleep 3
 ```
 
 ```salida
@@ -605,9 +613,11 @@ suscrito al pedido 7 en :18081
 0
 ```
 
+El `0` es el fallo: cada copia solo conoce a sus propios suscriptores, así que la posición que llegó a `:18082` nunca salió hacia el cliente de `:18081`.
+
 **Ejemplo 2 · Activar `enableStompBrokerRelay` con Reactor Netty**
 
-Spring necesita un cliente TCP para hablar con el broker externo. En `build.gradle.kts` se añade `reactor-netty`:
+Spring necesita un cliente TCP para hablar con el broker externo. En `build.gradle.kts` se añade `reactor-netty`. Abajo está solo el bloque `dependencies`: reemplaza ese bloque y deja igual el resto del archivo.
 
 `reparto-api/build.gradle.kts`
 
@@ -705,10 +715,31 @@ services:
     command: sh -c "rabbitmq-plugins enable --offline rabbitmq_stomp && exec rabbitmq-server"
 ```
 
+Con el código ya cambiado se construye otra vez el `jar`, se levanta RabbitMQ y se repite la misma prueba con `--reparto.ws.broker=relay`:
+
 ```bash
 docker compose up -d
-java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18081 --reparto.ws.broker=relay &
-java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18082 --reparto.ws.broker=relay &
+sleep 15
+./gradlew -q bootJar
+java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18081 --reparto.ws.broker=relay > ../copia1.log 2>&1 &
+java -jar build/libs/reparto-api-0.0.1-SNAPSHOT.jar --server.port=18082 --reparto.ws.broker=relay > ../copia2.log 2>&1 &
+until curl -s -o /dev/null localhost:18081/ && curl -s -o /dev/null localhost:18082/; do sleep 2; done
+sleep 3
+node clientes/observador.mjs 7 18081 > obs-18081.txt 2>&1 &
+sleep 1
+node clientes/conductor.mjs 7 18082
+sleep 1
+cat obs-18081.txt
+grep -c recibido obs-18081.txt
+pkill -f '[r]eparto-api-0.0.1'; sleep 3
+docker compose down
+```
+
+```salida
+posición enviada al pedido 7 en :18082
+suscrito al pedido 7 en :18081
+recibido: {"pedidoId":7,"lat":4.711,"lng":-74.0721}
+1
 ```
 
 *(En producción, reemplaza `guest`/`guest` por credenciales dedicadas leídas desde variables de entorno y cifra el canal interno con TLS.)*
