@@ -82,6 +82,10 @@ La fuerza va **sobre la recta que une las cargas**: hacia afuera si se repelen (
 
 ![Ley de Coulomb y principio de superposición vectorial sobre una carga de prueba q0](/content/figures/eng-editorial/em-m0-coulomb-superposicion.svg)
 
+```animacion
+campos-em-simulador
+```
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(q_1 = +6\ \mu\text{C}\) en el origen y \(q_3 = +2\ \mu\text{C}\) en \((0;\ 0{,}4\ \text{m})\). Fuerza de \(q_1\) sobre \(q_3\):

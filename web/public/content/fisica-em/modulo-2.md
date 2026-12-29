@@ -77,6 +77,10 @@ Ahora **sí** se usa el signo de la carga: cerca de una carga negativa el potenc
 
 ![Gráfica del potencial eléctrico V(r) = ke q / r frente a la distancia r para carga positiva y negativa](/content/figures/eng-editorial/em-m2-potencial-carga-puntual.svg)
 
+```animacion
+campos-em-simulador
+```
+
 #### Ejemplos
 
 > **Error común:** escribir \(V = k_e\frac{q}{r^2}\). El potencial va como \(\frac{1}{r}\); el campo, como \(\frac{1}{r^2}\).

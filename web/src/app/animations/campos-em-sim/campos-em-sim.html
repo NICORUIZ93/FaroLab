@@ -1,0 +1,80 @@
+<div class="em-card" role="region" aria-label="Simulador interactivo de campo eléctrico y potencial de dos cargas puntuales">
+  <div class="em-presets" aria-label="Configuraciones de carga">
+    <button type="button" (click)="preset('dipole')">Dipolo (+q, −q)</button>
+    <button type="button" (click)="preset('same')">Dos positivas (+q, +q)</button>
+    <button type="button" (click)="preset('asym')">Asimétricas (+4, −1)</button>
+  </div>
+
+  <div class="em-grid">
+    <div class="em-controls">
+      <label class="ctrl">
+        <span>Carga q₁: <strong>{{ q1() > 0 ? '+' : '' }}{{ fmt(q1(), 0) }} µC</strong></span>
+        <input type="range" min="-5" max="5" step="1" [value]="q1()" (input)="onSlide('q1', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Carga q₂: <strong>{{ q2() > 0 ? '+' : '' }}{{ fmt(q2(), 0) }} µC</strong></span>
+        <input type="range" min="-5" max="5" step="1" [value]="q2()" (input)="onSlide('q2', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Separación d: <strong>{{ fmt(d(), 1) }} m</strong></span>
+        <input type="range" min="1" max="3.6" step="0.2" [value]="d()" (input)="onSlide('d', $event)" />
+      </label>
+
+      <div class="readouts">
+        <div class="metric">
+          <span class="k">Fuerza de Coulomb</span>
+          <span class="v">{{ fmt(sim().forceMn, 1) }} mN ({{ sim().forceType }})</span>
+        </div>
+        <div class="metric">
+          <span class="k">Campo E en el centro</span>
+          <span class="v">{{ fmt(sim().eMidKvM, 1) }} kV/m</span>
+        </div>
+        <div class="metric">
+          <span class="k">Potencial V en el centro</span>
+          <span class="v">{{ fmt(sim().vMidKv, 1) }} kV</span>
+        </div>
+        <div class="metric">
+          <span class="k">Punto de campo nulo</span>
+          <span class="v">{{ sim().nullPointX !== null ? 'x = ' + fmt(sim().nullPointX!, 2) + ' m' : 'Ninguno (simétrico)' }}</span>
+        </div>
+      </div>
+
+      <p class="nota">
+        En el dipolo (+q, −q), el potencial V en el centro es 0 kV por cancelación escalar, pero el campo E NO es cero porque ambos vectores apuntan en la misma dirección.
+      </p>
+    </div>
+
+    <div class="em-plot">
+      <svg viewBox="0 0 300 216" role="img" aria-label="Mapa de vectores de campo eléctrico E alrededor de las cargas q1 y q2">
+        <defs>
+          <marker id="em-arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M1,1 L7,4 L1,7 Z" fill="context-stroke"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="300" height="216" rx="10" fill="#0f172a"/>
+        <line x1="16" y1="108" x2="284" y2="108" stroke="#334155" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="150" y1="20" x2="150" y2="196" stroke="#334155" stroke-width="1" stroke-dasharray="4 3"/>
+
+        @for (a of svgArrows(); track $index) {
+          <line [attr.x1]="a.x1" [attr.y1]="a.y1" [attr.x2]="a.x2" [attr.y2]="a.y2" [attr.stroke]="a.color" stroke-width="1.6" marker-end="url(#em-arr)"/>
+        }
+
+        @if (nullPos(); as np) {
+          <circle [attr.cx]="np.x" [attr.cy]="np.y" r="5" fill="none" stroke="#22c55e" stroke-width="2"/>
+          <text [attr.x]="np.x" [attr.y]="np.y - 8" text-anchor="middle" font-size="8.5" fill="#4ade80">E=0</text>
+        }
+
+        <!-- Charge q1 -->
+        <circle [attr.cx]="q1Pos().x" [attr.cy]="q1Pos().y" r="11" [attr.fill]="q1() > 0 ? '#ef4444' : q1() < 0 ? '#3b82f6' : '#64748b'" stroke="#ffffff" stroke-width="1.6"/>
+        <text [attr.x]="q1Pos().x" [attr.y]="q1Pos().y + 4" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">{{ q1() > 0 ? '+' : q1() < 0 ? '−' : '0' }}</text>
+
+        <!-- Charge q2 -->
+        <circle [attr.cx]="q2Pos().x" [attr.cy]="q2Pos().y" r="11" [attr.fill]="q2() > 0 ? '#ef4444' : q2() < 0 ? '#3b82f6' : '#64748b'" stroke="#ffffff" stroke-width="1.6"/>
+        <text [attr.x]="q2Pos().x" [attr.y]="q2Pos().y + 4" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">{{ q2() > 0 ? '+' : q2() < 0 ? '−' : '0' }}</text>
+
+        <text x="150" y="14" text-anchor="middle" font-size="9" fill="#cbd5e1">Dirección e intensidad del campo eléctrico E(x, y)</text>
+        <text x="150" y="208" text-anchor="middle" font-size="8.5" fill="#94a3b8">Rojo: +q   |   Azul: −q   |   Ámbar: campo intenso</text>
+      </svg>
+    </div>
+  </div>
+</div>
