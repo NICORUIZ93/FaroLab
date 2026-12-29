@@ -1,23 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" width="560" height="252">
-  <rect width="560" height="252" rx="10" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 275" width="780" height="275" role="img" aria-label="Filtro activo pasa-bajas inversor con R1 = 10 kΩ, Rf = 100 kΩ en paralelo con Cf = 10 nF y su diagrama de Bode">
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .lbl { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .val { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .red { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #DC2626; }
+      .grn { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #059669; }
+      .wire { fill: none; stroke: #334155; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+      .comp { fill: none; stroke: #1E40AF; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+      .fb { fill: none; stroke: #DC2626; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="780" height="275" rx="12"/>
+  <rect x="0.75" y="0.75" width="778.5" height="273.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
 
-  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" font-family="sans-serif" fill="#7c3aed">Filtro activo pasa-bajas</text>
-  <line x1="75" y1="175" x2="490" y2="175" stroke="#64748b" stroke-width="2"/>
-  <line x1="75" y1="45" x2="75" y2="175" stroke="#64748b" stroke-width="2"/>
-  <path d="M 75 75 L 235 75 L 470 160" stroke="#2563eb" stroke-width="2.8" fill="none"/>
-  <circle cx="235" cy="75" r="5.5" fill="#ea580c"/>
-  <line x1="235" y1="75" x2="235" y2="175" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <text x="235" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">fc / ωc (ωc)</text>
-  <text x="150" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">Banda pasante (0 dB)</text>
-  <text x="375" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">−20 dB/déc (10 kΩ, 10 nF)</text>
+  <text x="24" y="30" class="t">Filtro activo pasa-bajas inversor (Rf ∥ Cf) y respuesta en frecuencia</text>
+  <text x="24" y="48" class="s">Ganancia DC: |Av(0)| = Rf/R₁ = 10 (20 dB) · Frecuencia de corte: fc = 1 / (2π Rf Cf) ≈ 159,2 Hz</text>
+  <!-- Left: Circuit -->
+  <circle cx="52" cy="166" r="18" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="52" y="170" text-anchor="middle" class="grn">vᵢ</text>
+  <line x1="52" y1="184" x2="52" y2="210" class="wire"/>
+  <line x1="52" y1="210" x2="52" y2="224" class="wire"/>
+  <line x1="39" y1="224" x2="65" y2="224" class="wire"/>
+  <line x1="44" y1="230" x2="60" y2="230" class="wire"/>
+  <line x1="49" y1="236" x2="55" y2="236" class="wire"/>
+  <line x1="70" y1="166" x2="94" y2="166" class="wire"/>
+  <path d="M 94 166 l 6 0 l 4 -9 l 8 18 l 8 -18 l 8 18 l 8 -18 l 8 18 l 4 -9 l 6 0" class="comp"/>
+  <text x="124" y="150" text-anchor="middle" class="val">R₁=10 kΩ</text>
+  <line x1="154" y1="166" x2="216" y2="166" class="wire"/>
+  <circle cx="186" cy="166" r="4" fill="#1E40AF"/>
+  <polygon points="216,140 216,228 312,184" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="231" y="170" text-anchor="middle" style="font:700 16px sans-serif;fill:#B45309">−</text>
+  <text x="231" y="210" text-anchor="middle" style="font:700 16px sans-serif;fill:#B45309">+</text>
+  <line x1="216" y1="204" x2="186" y2="204" class="wire"/>
+  <line x1="186" y1="204" x2="186" y2="216" class="wire"/>
+  <line x1="186" y1="216" x2="186" y2="230" class="wire"/>
+  <line x1="173" y1="230" x2="199" y2="230" class="wire"/>
+  <line x1="178" y1="236" x2="194" y2="236" class="wire"/>
+  <line x1="183" y1="242" x2="189" y2="242" class="wire"/>
+  <!-- Parallel Rf || Cf -->
+  <path d="M 186 166 L 186 78 L 234 78" class="fb"/>
+  <line x1="234" y1="78" x2="249" y2="78" class="fb"/>
+  <line x1="249" y1="64" x2="249" y2="92" class="fb" stroke-width="2.8"/>
+  <line x1="259" y1="64" x2="259" y2="92" class="fb" stroke-width="2.8"/>
+  <line x1="259" y1="78" x2="274" y2="78" class="fb"/>
+  <text x="254" y="64" text-anchor="middle" class="red">Cf = 10 nF</text>
+  <path d="M 274 78 L 352 78 L 352 184" class="fb"/>
+  <path d="M 186 122 L 224 122" class="fb"/>
+  <path d="M 224 122 l 6 0 l 4 -9 l 8 18 l 8 -18 l 8 18 l 8 -18 l 8 18 l 4 -9 l 6 0" class="fb"/>
+  <text x="254" y="108" text-anchor="middle" class="red">Rf = 100 kΩ</text>
+  <line x1="284" y1="122" x2="352" y2="122" class="fb"/>
+  <circle cx="186" cy="122" r="3.5" fill="#DC2626"/>
+  <circle cx="352" cy="122" r="3.5" fill="#DC2626"/>
+  <line x1="312" y1="184" x2="386" y2="184" class="wire"/>
+  <circle cx="352" cy="184" r="4" fill="#DC2626"/>
+  <circle cx="386" cy="184" r="4" fill="#DC2626"/>
+  <text x="396" y="188" class="red">vₒ</text>
 
-
-  <rect x="8" y="218" width="544" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <circle cx="24" cy="231" r="4.5" fill="#16a34a"/><text x="33" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Entrada</text>
-  <circle cx="96" cy="231" r="4.5" fill="#ea580c"/><text x="105" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">C / L / Activo</text>
-  <circle cx="192" cy="231" r="4.5" fill="#2563eb"/><text x="201" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Nodo LCK</text>
-  <circle cx="268" cy="231" r="4.5" fill="#7c3aed"/><text x="277" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Malla LVK</text>
-  <circle cx="352" cy="231" r="4.5" fill="#dc2626"/><text x="361" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Salida / Carga</text>
-  <circle cx="458" cy="231" r="4.5" fill="#64748b"/><text x="467" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Ref.</text>
-
+  <!-- Right: Bode plot -->
+  <rect x="444" y="64" width="314" height="190" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="601" y="84" text-anchor="middle" class="lbl">Diagrama de Bode |H(jω)| [dB]</text>
+  <line x1="482" y1="222" x2="740" y2="222" stroke="#64748B" stroke-width="1.6"/>
+  <line x1="482" y1="98" x2="482" y2="222" stroke="#64748B" stroke-width="1.6"/>
+  <!-- 20 dB flat then -20 dB/dec -->
+  <path d="M 482 118 L 598 118 L 728 206" fill="none" stroke="#1E40AF" stroke-width="2.6"/>
+  <circle cx="598" cy="118" r="5" fill="#D97706"/>
+  <line x1="598" y1="118" x2="598" y2="222" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="476" y="122" text-anchor="end" class="grn">+20 dB</text>
+  <text x="476" y="190" text-anchor="end" class="s">0 dB</text>
+  <text x="538" y="110" text-anchor="middle" class="grn">Banda pasante</text>
+  <text x="598" y="238" text-anchor="middle" style="font:700 11px ui-monospace,monospace;fill:#B45309">fc ≈ 159,2 Hz</text>
+  <text x="684" y="152" text-anchor="middle" class="red">−20 dB/déc</text>
 </svg>

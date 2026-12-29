@@ -1,32 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" width="560" height="252">
-  <rect width="560" height="252" rx="10" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="Integrador ideal con op-amp, R1 = 10 kΩ y C = 10 µF en realimentación">
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .lbl { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .val { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .red { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #DC2626; }
+      .grn { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #059669; }
+      .wire { fill: none; stroke: #334155; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+      .comp { fill: none; stroke: #1E40AF; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+      .fb { fill: none; stroke: #DC2626; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="640" height="260" rx="12"/>
+  <rect x="0.75" y="0.75" width="638.5" height="258.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
 
-  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" font-family="sans-serif" fill="#7c3aed">Integrador ante entrada constante</text>
-  <circle cx="75" cy="115" r="20" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
-  <text x="75" y="119" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">2 V</text>
-  <path d="M 95 115 L 130 115 L 137 103 L 149 127 L 161 103 L 173 127 L 185 115 L 225 115" stroke="#7c3aed" stroke-width="2.2" fill="none"/>
-  <text x="160" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">10 kΩ</text>
-  <circle cx="225" cy="115" r="4.5" fill="#2563eb"/>
-  <polygon points="245,82 245,162 340,122" fill="#fff7ed" stroke="#ea580c" stroke-width="2.4"/>
-  <text x="256" y="116" font-size="14" font-weight="700" fill="#ea580c">−</text>
-  <text x="256" y="143" font-size="14" font-weight="700" fill="#ea580c">+</text>
-  <line x1="225" y1="115" x2="245" y2="115" stroke="#2563eb" stroke-width="2"/>
-  <line x1="225" y1="140" x2="245" y2="140" stroke="#64748b" stroke-width="2"/>
-  <line x1="225" y1="140" x2="225" y2="178" stroke="#64748b" stroke-width="2"/>
-  <line x1="210" y1="178" x2="240" y2="178" stroke="#64748b" stroke-width="2"/>
-  <path d="M 225 115 L 225 58 L 265 58 L 272 46 L 284 70 L 296 46 L 308 70 L 320 58 L 370 58 L 370 122" stroke="#dc2626" stroke-width="2.2" fill="none"/>
-  <text x="295" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Zf (10 µF)</text>
-  <line x1="340" y1="122" x2="455" y2="122" stroke="#dc2626" stroke-width="2.4"/>
-  <circle cx="455" cy="122" r="4.5" fill="#dc2626"/>
-  <text x="470" y="126" font-size="11.5" font-weight="700" fill="#dc2626">Vo</text>
-
-
-  <rect x="8" y="218" width="544" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <circle cx="24" cy="231" r="4.5" fill="#16a34a"/><text x="33" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Entrada</text>
-  <circle cx="96" cy="231" r="4.5" fill="#ea580c"/><text x="105" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">C / L / Activo</text>
-  <circle cx="192" cy="231" r="4.5" fill="#2563eb"/><text x="201" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Nodo LCK</text>
-  <circle cx="268" cy="231" r="4.5" fill="#7c3aed"/><text x="277" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Malla LVK</text>
-  <circle cx="352" cy="231" r="4.5" fill="#dc2626"/><text x="361" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Salida / Carga</text>
-  <circle cx="458" cy="231" r="4.5" fill="#64748b"/><text x="467" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Ref.</text>
-
+  <text x="24" y="30" class="t">Integrador ideal con amplificador operacional</text>
+  <text x="24" y="48" class="s">R₁ en entrada y capacitor C en la realimentación: vₒ(t) = −(1 / R₁C) ∫ vᵢ(τ) dτ + vₒ(0)</text>
+  <!-- Input source -->
+  <circle cx="72" cy="140" r="22" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+  <text x="72" y="144" text-anchor="middle" class="grn">2 V</text>
+  <text x="72" y="110" text-anchor="middle" class="lbl">vᵢ (DC)</text>
+  <line x1="72" y1="162" x2="72" y2="196" class="wire"/>
+  <line x1="72" y1="196" x2="72" y2="210" class="wire"/>
+  <line x1="59" y1="210" x2="85" y2="210" class="wire"/>
+  <line x1="64" y1="216" x2="80" y2="216" class="wire"/>
+  <line x1="69" y1="222" x2="75" y2="222" class="wire"/>
+  <!-- R1 -->
+  <line x1="94" y1="140" x2="132" y2="140" class="wire"/>
+  <path d="M 132 140 l 6 0 l 4 -9 l 8 18 l 8 -18 l 8 18 l 8 -18 l 8 18 l 4 -9 l 6 0" class="comp"/>
+  <text x="162" y="122" text-anchor="middle" class="val">R₁ = 10 kΩ</text>
+  <line x1="192" y1="140" x2="264" y2="140" class="wire"/>
+  <circle cx="228" cy="140" r="4.5" fill="#1E40AF"/>
+  <text x="228" y="160" text-anchor="middle" class="s">v₋ = 0 V</text>
+  <!-- Op-Amp -->
+  <polygon points="264,114 264,202 360,158" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="279" y="144" text-anchor="middle" style="font:700 16px sans-serif;fill:#B45309">−</text>
+  <text x="279" y="184" text-anchor="middle" style="font:700 16px sans-serif;fill:#B45309">+</text>
+  <!-- v+ to GND -->
+  <line x1="264" y1="178" x2="228" y2="178" class="wire"/>
+  <line x1="228" y1="178" x2="228" y2="196" class="wire"/>
+  <line x1="228" y1="196" x2="228" y2="210" class="wire"/>
+  <line x1="215" y1="210" x2="241" y2="210" class="wire"/>
+  <line x1="220" y1="216" x2="236" y2="216" class="wire"/>
+  <line x1="225" y1="222" x2="231" y2="222" class="wire"/>
+  <!-- Feedback capacitor C -->
+  <path d="M 228 140 L 228 84 L 292 84" class="fb"/>
+  <line x1="292" y1="84" x2="307" y2="84" class="fb"/>
+  <line x1="307" y1="70" x2="307" y2="98" class="fb" stroke-width="2.8"/>
+  <line x1="317" y1="70" x2="317" y2="98" class="fb" stroke-width="2.8"/>
+  <line x1="317" y1="84" x2="332" y2="84" class="fb"/>
+  <text x="312" y="66" text-anchor="middle" class="red">C = 10 µF</text>
+  <path d="M 332 84 L 414 84 L 414 158" class="fb"/>
+  <!-- Output -->
+  <line x1="360" y1="158" x2="490" y2="158" class="wire"/>
+  <circle cx="414" cy="158" r="4" fill="#DC2626"/>
+  <circle cx="490" cy="158" r="4.5" fill="#DC2626"/>
+  <text x="506" y="162" class="red">vₒ(t)</text>
+  <!-- Formula callout -->
+  <rect x="442" y="192" width="176" height="44" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="530" y="211" text-anchor="middle" class="val">R₁C = 0,1 s</text>
+  <text x="530" y="227" text-anchor="middle" class="s">vₒ(0,5 s) = −10 V</text>
 </svg>

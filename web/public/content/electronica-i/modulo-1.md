@@ -35,10 +35,10 @@ El comportamiento eléctrico del op-amp en su zona lineal se representa mediante
 ![Modelo equivalente interno del amplificador operacional](/content/figures/circuitos/c09-modelo-equivalente.svg)
 
 De este modelo físico nacen las dos propiedades ideales cuando pasamos al límite de un op-amp ideal (\(R_i \to \infty,\; R_o \to 0,\; A \to \infty\)):
-1. **Corrientes de entrada nulas (\(i_+ = i_- = 0\)):** como \(R_i\) entre los terminales \(v_+\) y \(v_-\) es del orden de megaohmios o teraohmios (en JFET/CMOS), la corriente que entra por ambos pines es despreciable (\(i_+ = \frac{v_+ - v_-}{R_i} \approx 0\)).
-2.
 
-**Ecuación de la fuente controlada (\(V_o = A(v_+ - v_-)\)):** la salida amplifica únicamente la *diferencia* entre la entrada no inversora (\(+\)) y la inversora (\(-\)), acotada siempre por las fuentes de alimentación (\(-V_{EE} \le V_o \le +V_{CC}\)).
+1. **Corrientes de entrada nulas (\(i_+ = i_- = 0\)):** como \(R_i\) entre los terminales \(v_+\) y \(v_-\) es del orden de megaohmios o teraohmios (en JFET/CMOS), la corriente que entra por ambos pines es despreciable (\(i_+ = \frac{v_+ - v_-}{R_i} \approx 0\)).
+
+2. **Ecuación de la fuente controlada (\(V_o = A(v_+ - v_-)\)):** la salida amplifica únicamente la *diferencia* entre la entrada no inversora (\(+\)) y la inversora (\(-\)), acotada siempre por las fuentes de alimentación (\(-V_{EE} \le V_o \le +V_{CC}\)).
 
 **Por qué la realimentación negativa fuerza \(v_+ = v_-\) (deducción numérica)**
 Supón un op-amp con \(A = 10^5\) y alimentación \(\pm 15\,\text{V}\). Si conectas una trayectoria desde \(V_o\) hacia el pin inversor \(v_-\) (**realimentación negativa**) y el circuito fija \(V_o = 5\,\text{V}\) en la zona lineal:
@@ -87,6 +87,16 @@ En el **inversor** de la figura, \(v_+ = 0 \implies v_- = 0\). Aplicando LKC en 
 ![Amplificador operacional inversor](/content/figures/circuitos/c09-opamp-inversor.svg)
 
 Para el **no inversor** (la señal \(V_i\) entra en \(v_+\) y \(R_1\) va a tierra desde \(v_-\)), \(v_- = V_i\) y \(R_1, R_f\) forman un divisor desde \(V_o\): \(V_i = V_o \frac{R_1}{R_1 + R_f} \implies \boxed{\,\frac{V_o}{V_i} = 1 + \frac{R_f}{R_1}\,}\).
+
+A partir de las mismas dos reglas (\(v_+ = v_-\) e \(i_+ = i_- = 0\)) se deducen las topologías clásicas restantes:
+
+- **Seguidor de voltaje (buffer):** caso límite del no inversor con \(R_f = 0\) y \(R_1 = \infty\), donde \(V_o = V_i\). Aísla etapas porque no absorbe corriente (\(i_+ = 0\)) y entrega corriente desde su salida de baja impedancia.
+
+- **Sumador inversor:** conecta varias entradas \(V_1, V_2, \dots\) a la tierra virtual \(v_- = 0\) mediante \(R_1, R_2, \dots\); por LKC en \(v_-\), \(V_o = -R_f\!\left(\frac{V_1}{R_1} + \frac{V_2}{R_2} + \dots\right)\).
+
+- **Amplificador diferencial (restador):** combina un divisor en \(v_+\) con LKC en \(v_-\); con las cuatro resistencias iguales \(R\), entrega \(V_o = V_2 - V_1\).
+
+- **Cascada y saturación:** en etapas encadenadas la ganancia ideal se multiplica si la segunda etapa no carga a la primera, siempre dentro de los rieles \(-V_{EE} \le V_o \le +V_{CC}\) (al saturar se pierde \(v_+ = v_-\)).
 
 #### Ejemplos
 
@@ -177,6 +187,10 @@ sensor 150 mV -> 5.00 V   lectura de 10 bits: 1023
 ### Tema 3: Práctica de amplificador inversor, no inversor y sumador · Aplicación · 60 min
 
 #### Explicación
+
+Para resolver cualquier circuito lineal con amplificadores operacionales sigue siempre el mismo orden: (1) confirma que existe realimentación negativa hacia \(v_-\), (2) fija \(i_+ = i_- = 0\) y \(v_- = v_+\), (3) escribe LKC en los nodos de entrada para despejar \(V_o\), y (4) verifica que \(V_o\) no supere los rieles \(\pm V_{\text{sat}}\) antes de calcular la corriente de salida \(I_o\).
+
+#### Ejemplos
 
 **Ejercicio 1 (Nivel 1 · Básico)**
 
@@ -308,6 +322,8 @@ En el circuito inversor con \(V_i = 2\,\text{V}, R_1 = 4\,\text{k}\Omega, R_f = 
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice la diferencia \(v_+ - v_-\) cuando el op-amp no está saturado.
 
@@ -327,16 +343,17 @@ Un alumno usó \(v_+ = v_-\) en un circuito donde la salida regresa a la entrada
 
 Esa igualdad no es una propiedad del amplificador: la consigue la realimentación negativa, que corrige cada diferencia. Con realimentación positiva la diferencia se **refuerza** y la salida se va a un extremo. Ese circuito es un comparador con histéresis: se analiza preguntando cuánto vale \(v_+\) con la salida arriba y con la salida abajo.
 
-#### Ejemplos
-
 </details>
 
 ## Resumen de fórmulas
 
-| Configuración | Ganancia | Dónde se dedujo |
+| Configuración | Relación entrada-salida | Dónde se dedujo |
 |---|---|---|
 | Inversor | \(V_o/V_i = -R_f/R_1\) | Tema 2 |
 | No inversor | \(V_o/V_i = 1 + R_f/R_1\) | Tema 2 |
+| Seguidor (buffer) | \(V_o = V_i\) | Tema 2 |
+| Sumador inversor | \(V_o = -R_f(V_1/R_1 + V_2/R_2)\) | Tema 2 |
+| Diferencial (\(R\) iguales) | \(V_o = V_2 - V_1\) | Tema 2 |
 
 ## Bibliografía
 - Sadiku, M. *Fundamentos de circuitos eléctricos*, McGraw-Hill, Cap. 5.

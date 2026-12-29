@@ -29,6 +29,14 @@ Si en el amplificador inversor del [Módulo 1](/curso/electronica-i/1) reemplaza
 \boxed{\,v_o(t) = -\frac{1}{R_1 C}\int_0^t v_i(\tau)\,d\tau + v_o(0)\,}
 \]
 
+Si invertimos los componentes —**capacitor \(C\) en la entrada** y **resistencia \(R_f\) en la realimentación**— toda la corriente \(i_C = C\frac{dv_i}{dt}\) fluye por \(R_f\) hacia \(v_o\), obteniendo un **derivador ideal**:
+
+\[
+\boxed{\,v_o(t) = -R_f C\frac{dv_i}{dt}\,}
+\]
+
+Si colocamos \(R_f\) y \(C_f\) en **paralelo** en la realimentación (\(Z_f(s) = R_f \parallel \frac{1}{sC_f} = \frac{R_f}{1 + sR_f C_f}\)), se obtiene un **filtro activo pasa-bajas** con ganancia en continua \(-R_f/R_1\) y frecuencia de corte \(\omega_c = \frac{1}{R_f C_f}\).
+
 Si ponemos \(R_f\) y \(C_f\) en **serie** en la realimentación (ver figura) con \(R_1\) en la entrada de error \(e(t)\), la caída total sobre \(R_f + C_f\) da la ley exacta de un **controlador Proporcional-Integral (PI)** analógico:
 
 \[
@@ -38,6 +46,12 @@ u(t) = -\left[\frac{R_f}{R_1}\,e(t) + \frac{1}{R_1 C_f}\int_0^t e(\tau)\,d\tau\r
 #### Ejemplos
 
 ![Controlador analógico PI con amplificador operacional](/content/figures/circuitos/c23-opamp-pi.svg)
+
+**Ejemplo resuelto 1.1: Dimensionamiento de un controlador PI analógico**
+Con \(R_1 = 10\,\text{k}\Omega\), \(R_f = 47\,\text{k}\Omega\) y \(C_f = 10\,\mu\text{F}\):
+1. Ganancia proporcional: \(K_p = \frac{R_f}{R_1} = \frac{47\,\text{k}\Omega}{10\,\text{k}\Omega} = \mathbf{4{,}7}\).
+2. Ganancia integral: \(K_i = \frac{1}{R_1 C_f} = \frac{1}{(10^4)(10^{-5})} = \mathbf{10\,\text{s}^{-1}}\).
+3. Ante un error constante \(e(t) = 0{,}2\,\text{V}\), la salida arranca en \(-0{,}94\,\text{V}\) y desciende \(-2\,\text{V/s}\) hasta eliminar el error estacionario.
 
 #### Comprueba que funciona
 
@@ -285,6 +299,10 @@ Es un trato: aceptas que la temperatura suba y baje un poco, a cambio de que el 
 
 #### Explicación
 
+En estos seis ejercicios aplicas las mismas reglas de realimentación negativa (\(v_+ = v_-\), \(i_+ = i_- = 0\)) con impedancias reactivas \(Z_C(s) = \frac{1}{sC}\), y la realimentación positiva del comparador Schmitt para fijar umbrales de histéresis inmunes al ruido.
+
+#### Ejemplos
+
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Integrador ante entrada constante](/content/figures/circuitos/electronica-i-m10-fig2-231.svg)
@@ -340,9 +358,9 @@ Un inversor con \(R_1 = 10\,\text{k}\Omega\) y paralelo \(R_f = 100\,\text{k}\Om
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué (teoría):** Con realimentación negativa, el Op-Amp ideal cumple dos reglas físicas: no entra corriente por sus entradas (\(i_+ = i_- = 0\)) y las iguala en tensión (\(v_+ = v_-\), cortocircuito virtual). En Op-Amp reales se añaden límites de rieles (\(\pm V_{CC}\)), ancho de banda (\(f_c = \text{GBWP}/|A_v|\)) y Slew Rate.
-- **Paso 2 · Planteamiento y cálculo:** Ganancia DC \(= -10 \implies \mathbf{20\,\text{dB}}\). \(\omega_c = \frac{1}{R_f C_f} = 1000\,\text{rad/s} \implies f_c \approx \mathbf{159.2\,\text{Hz}}\).
-- **Comprobación:** Comprueba \(|V_o| < V_{\text{sat}}\) (sin recorte contra rieles) y la LKC en el nodo inversor.
+- **Regla aplicada y por qué (teoría):** La impedancia de realimentación en paralelo es \(Z_f(s) = R_f \parallel \frac{1}{sC_f} = \frac{R_f}{1 + s R_f C_f}\). Por tanto \(H(s) = -\frac{Z_f(s)}{R_1} = -\frac{R_f/R_1}{1 + s R_f C_f}\): en DC (\(s=0\)) el capacitor está abierto y la ganancia es \(-R_f/R_1\); la frecuencia de corte la fija el polo \(\omega_c = \frac{1}{R_f C_f}\).
+- **Paso 2 · Planteamiento y cálculo:** Ganancia DC \(= -\frac{100\,\text{k}}{10\,\text{k}} = -10 \implies 20\log_{10}(10) = \mathbf{20\,\text{dB}}\). Polo: \(\omega_c = \frac{1}{(10^5)(10^{-8})} = 1000\,\text{rad/s} \implies f_c = \frac{1000}{2\pi} \approx \mathbf{159.2\,\text{Hz}}\).
+- **Comprobación:** Por encima de \(159.2\,\text{Hz}\) la reactancia de \(C_f\) cae y la magnitud decrece a \(-20\,\text{dB/década}\).
 
 </details>
 
@@ -376,6 +394,8 @@ Si ponemos \(C\) en la entrada y \(R_f\) en la realimentación, deduce la ecuaci
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice qué función cumple el capacitor \(C_f\) en serie con \(R_f\) en la realimentación.
 
@@ -395,12 +415,17 @@ Un compañero construyó un integrador sin resistencia en paralelo con el capaci
 
 El *offset* del amplificador es una pequeña tensión continua, y el integrador la acumula sin fin. Con 1 mV, 10 kΩ y 100 nF, sube \(\frac{0.001}{10^4\cdot10^{-7}} = 1\) V cada segundo. Una resistencia grande en paralelo con el capacitor limita la ganancia en continua.
 
-#### Ejemplos
-
 </details>
 
 ## Resumen de fórmulas
-Integrador: \(v_o = -\frac{1}{RC}\int v_i\,dt\); Controlador PI: \(K_p = R_f/R_1,\; K_i = 1/(R_1 C_f)\).
+
+| Circuito | Ecuación principal |
+|---|---|
+| Integrador | \(v_o(t) = -\frac{1}{R_1 C}\int_0^t v_i(\tau)\,d\tau + v_o(0)\) |
+| Derivador | \(v_o(t) = -R_f C \frac{dv_i}{dt}\) |
+| Filtro activo pasa-bajas | \(|A_v(0)| = R_f/R_1,\quad f_c = \frac{1}{2\pi R_f C_f}\) |
+| Controlador PI | \(K_p = R_f/R_1,\quad K_i = \frac{1}{R_1 C_f}\) |
+| Comparador Schmitt | \(V_{\text{umbral}} = \pm V_{\text{sat}}\frac{R_1}{R_1 + R_2}\) |
 
 ## Bibliografía
 - Ogata, K. *Ingeniería de control moderna*, Pearson, Cap. 2.4 (Circuitos con op-amps).

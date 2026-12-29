@@ -1,36 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" width="560" height="252">
-  <rect width="560" height="252" rx="10" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 285" width="680" height="285" role="img" aria-label="Fuente regulada serie con referencia Zener 5.0 V, op-amp no inversor, transistor BJT de paso y divisor 14 kΩ / 10 kΩ">
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .lbl { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .val { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .red { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #DC2626; }
+      .grn { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #059669; }
+      .wire { fill: none; stroke: #334155; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+      .comp { fill: none; stroke: #1E40AF; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+      .fb { fill: none; stroke: #DC2626; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="680" height="285" rx="12"/>
+  <rect x="0.75" y="0.75" width="678.5" height="283.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
 
-  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" font-family="sans-serif" fill="#7c3aed">Fuente regulada Zener + Op-Amp + BJT</text>
-  <circle cx="80" cy="115" r="22" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
-  <text x="80" y="119" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">5.0 V</text>
-  <line x1="80" y1="60" x2="80" y2="93" stroke="#16a34a" stroke-width="2.2"/>
-  <line x1="80" y1="137" x2="80" y2="175" stroke="#64748b" stroke-width="2"/>
-  <path d="M 80 60 L 145 60 L 152 48 L 164 72 L 176 48 L 188 72 L 200 60 L 240 60" stroke="#7c3aed" stroke-width="2.2" fill="none"/>
-  <text x="172" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">10 kΩ</text>
-  <circle cx="295" cy="112" r="28" fill="#fff7ed" stroke="#ea580c" stroke-width="2.4"/>
-  <line x1="284" y1="96" x2="284" y2="128" stroke="#ea580c" stroke-width="3"/>
-  <line x1="240" y1="60" x2="240" y2="112" stroke="#2563eb" stroke-width="2"/>
-  <line x1="240" y1="112" x2="284" y2="112" stroke="#2563eb" stroke-width="2"/>
-  <circle cx="240" cy="112" r="4.5" fill="#2563eb"/>
-  <line x1="284" y1="104" x2="310" y2="88" stroke="#ea580c" stroke-width="2.2"/>
-  <line x1="284" y1="120" x2="310" y2="136" stroke="#ea580c" stroke-width="2.2"/>
-  <line x1="310" y1="55" x2="310" y2="88" stroke="#dc2626" stroke-width="2.2"/>
-  <line x1="310" y1="136" x2="310" y2="175" stroke="#64748b" stroke-width="2"/>
-  <text x="335" y="114" font-size="11.5" font-weight="700" fill="#ea580c">BJT</text>
-  <circle cx="310" cy="70" r="4.5" fill="#dc2626"/>
-  <line x1="310" y1="70" x2="440" y2="70" stroke="#dc2626" stroke-width="2.2"/>
-  <path d="M 440 70 L 440 92 L 450 98 L 430 108 L 450 118 L 430 128 L 440 134 L 440 175" stroke="#dc2626" stroke-width="2.2" fill="none"/>
-  <text x="458" y="115" font-size="11" font-weight="700" fill="#dc2626">14 kΩ / Vo</text>
-  <line x1="80" y1="175" x2="440" y2="175" stroke="#64748b" stroke-width="2"/>
-
-
-  <rect x="8" y="218" width="544" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <circle cx="24" cy="231" r="4.5" fill="#16a34a"/><text x="33" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Entrada</text>
-  <circle cx="96" cy="231" r="4.5" fill="#ea580c"/><text x="105" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">C / L / Activo</text>
-  <circle cx="192" cy="231" r="4.5" fill="#2563eb"/><text x="201" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Nodo LCK</text>
-  <circle cx="268" cy="231" r="4.5" fill="#7c3aed"/><text x="277" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Malla LVK</text>
-  <circle cx="352" cy="231" r="4.5" fill="#dc2626"/><text x="361" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Salida / Carga</text>
-  <circle cx="458" cy="231" r="4.5" fill="#64748b"/><text x="467" y="235" font-size="10.5" font-family="sans-serif" fill="#0f172a">Ref.</text>
-
+  <text x="24" y="30" class="t">Fuente de voltaje regulada: Zener + Op-Amp + BJT de paso</text>
+  <text x="24" y="48" class="s">El BJT queda dentro del lazo negativo: el op-amp compensa VBE y fija Vₒ = Vz(1 + Rb/Ra) = 12 V</text>
+  <!-- Vin rail -->
+  <text x="456" y="72" text-anchor="middle" class="lbl">+Vᵢₙ (ej. 18 V)</text>
+  <line x1="456" y1="78" x2="456" y2="112" class="wire"/>
+  <!-- Zener reference at v+ -->
+  <circle cx="88" cy="144" r="22" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+  <text x="88" y="148" text-anchor="middle" class="grn">5,0 V</text>
+  <text x="88" y="114" text-anchor="middle" class="lbl">Ref. Zener Vz</text>
+  <line x1="88" y1="166" x2="88" y2="232" class="wire"/>
+  <line x1="88" y1="232" x2="88" y2="246" class="wire"/>
+  <line x1="75" y1="246" x2="101" y2="246" class="wire"/>
+  <line x1="80" y1="252" x2="96" y2="252" class="wire"/>
+  <line x1="85" y1="258" x2="91" y2="258" class="wire"/>
+  <line x1="110" y1="144" x2="210" y2="144" class="wire"/>
+  <!-- Op-Amp (+ on top, - on bottom) -->
+  <polygon points="210,118 210,206 306,162" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="225" y="148" text-anchor="middle" style="font:700 16px sans-serif;fill:#B45309">+</text>
+  <text x="225" y="188" text-anchor="middle" style="font:700 16px sans-serif;fill:#B45309">−</text>
+  <!-- Op-amp output to BJT base -->
+  <line x1="306" y1="162" x2="412" y2="162" class="wire"/>
+  <!-- BJT NPN pass transistor -->
+  <circle cx="446" cy="142" r="26" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2"/>
+  <line x1="412" y1="162" x2="434" y2="162" class="wire"/>
+  <line x1="434" y1="126" x2="434" y2="158" stroke="#0F172A" stroke-width="3"/>
+  <line x1="434" y1="134" x2="456" y2="112" class="wire"/>
+  <line x1="434" y1="150" x2="456" y2="168" class="wire"/>
+  <polygon points="456,168 446,164 451,158" fill="#0F172A"/>
+  <text x="488" y="128" class="lbl">BJT NPN</text>
+  <text x="488" y="143" class="s">(paso)</text>
+  <!-- Emitter -> Vo node -->
+  <line x1="456" y1="168" x2="554" y2="168" class="wire"/>
+  <circle cx="554" cy="168" r="4.5" fill="#DC2626"/>
+  <text x="568" y="164" class="red">Vₒ = 12 V</text>
+  <!-- Divider Rb (14k) and Ra (10k) -->
+  <circle cx="520" cy="168" r="4" fill="#1E40AF"/>
+  <line x1="520" y1="168" x2="520" y2="176" class="wire"/>
+  <path d="M 520 174 l 0 6 l -8 4 l 16 7 l -16 7 l 16 7 l -16 7 l 8 4 l 0 10" class="fb"/>
+  <text x="542" y="204" class="red">Rb = 14 kΩ</text>
+  <circle cx="520" cy="230" r="4" fill="#1E40AF"/>
+  <!-- Feedback wire to v- -->
+  <path d="M 520 230 L 176 230 L 176 182 L 210 182" class="fb"/>
+  <text x="345" y="222" text-anchor="middle" class="s">v₋ = Vₒ · Ra/(Ra+Rb) = 5,0 V</text>
+  <!-- Ra to GND -->
+  <line x1="520" y1="230" x2="608" y2="230" class="wire"/>
+  <text x="616" y="226" class="val">Ra = 10 kΩ</text>
+  <text x="616" y="242" class="s">(a tierra)</text>
+  <line x1="608" y1="232" x2="608" y2="246" class="wire"/>
+  <line x1="595" y1="246" x2="621" y2="246" class="wire"/>
+  <line x1="600" y1="252" x2="616" y2="252" class="wire"/>
+  <line x1="605" y1="258" x2="611" y2="258" class="wire"/>
 </svg>
