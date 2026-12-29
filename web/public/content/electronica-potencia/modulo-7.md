@@ -69,7 +69,7 @@ paso: \(4\cdot200/(\pi\sqrt2)\approx180{,}1\) V.
 
 ---
 
-### Tema 2: Ajuste de ganancia PWM y compensación de lazo cerrado · Integración · 25 min
+### Tema 2: Cálculo de ganancia PWM y compensación · Integración · 25 min
 
 #### Explicación
 
@@ -221,7 +221,7 @@ El promedio de salida apenas cambia, así que un multímetro no lo delata. Se no
 | La rampa «arregla» pero responde lento | Pusiste demasiada | Con \(m_a\) muy grande se vuelve control por tensión: usa entre 0,5 y 1 vez \(m_2\). |
 | Con \(D = 0{,}3\) no ves el problema | Ahí \(m_2<m_1\) | Solo aparece con \(D>0{,}5\). |
 
-### Tema 4: Práctica de modulación PWM, control y mitigación EMI · Integración · 40 min
+### Tema 4: Práctica de modulación PWM y control del convertidor · Integración · 40 min
 
 #### Explicación
 

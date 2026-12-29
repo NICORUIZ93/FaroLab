@@ -2138,8 +2138,8 @@
         "fragment": "tema-4-inductancia-mutua-y-el-transformador-ideal"
       },
       {
-        "title": "Práctica de sistemas trifásicos estrella, delta y transformadores",
-        "fragment": "tema-5-practica-de-sistemas-trifasicos-estrella-delta-y-transformadores"
+        "title": "Práctica de sistemas trifásicos en estrella y delta",
+        "fragment": "tema-5-practica-de-sistemas-trifasicos-en-estrella-y-delta"
       }
     ],
     "5": [
@@ -4681,8 +4681,8 @@
         "fragment": "tema-1-modelo-termico-r-ja-disipadores-y-gate-drivers-bootstrap"
       },
       {
-        "title": "Dimensionamiento térmico de disipador y resistencia de puerta",
-        "fragment": "tema-2-dimensionamiento-termico-de-disipador-y-resistencia-de-puerta"
+        "title": "Dimensionamiento térmico del disipador de un MOSFET",
+        "fragment": "tema-2-dimensionamiento-termico-del-disipador-de-un-mosfet"
       },
       {
         "title": "Práctica de cálculo térmico y circuitos de disparo",
@@ -4695,8 +4695,8 @@
         "fragment": "tema-1-rectificacion-no-controlada-filtrado-capacitivo-y-angulo-en-scr"
       },
       {
-        "title": "Cálculo de rizado y tensión media en puente rectificador",
-        "fragment": "tema-2-calculo-de-rizado-y-tension-media-en-puente-rectificador"
+        "title": "Tensión media y factor de potencia en puente trifásico",
+        "fragment": "tema-2-tension-media-y-factor-de-potencia-en-puente-trifasico"
       },
       {
         "title": "Corrección del factor de potencia (PFC)",
@@ -4723,8 +4723,8 @@
     ],
     "5": [
       {
-        "title": "Ganancia, polo RHP y límites de eficiencia en Boost y Buck-Boost",
-        "fragment": "tema-1-ganancia-polo-rhp-y-limites-de-eficiencia-en-boost-y-buck-boost"
+        "title": "Ganancia, cero RHP y límites de eficiencia en Boost y Buck-Boost",
+        "fragment": "tema-1-ganancia-cero-rhp-y-limites-de-eficiencia-en-boost-y-buck-boost"
       },
       {
         "title": "Dimensionamiento de un convertidor Boost elevador",
@@ -4735,8 +4735,8 @@
         "fragment": "tema-3-seguimiento-del-punto-de-maxima-potencia-mppt"
       },
       {
-        "title": "Práctica de convertidores Boost, Buck-Boost y MPPT",
-        "fragment": "tema-4-practica-de-convertidores-boost-buck-boost-y-mppt"
+        "title": "Práctica de convertidores Boost y Buck-Boost",
+        "fragment": "tema-4-practica-de-convertidores-boost-y-buck-boost"
       }
     ],
     "6": [
@@ -4759,16 +4759,16 @@
         "fragment": "tema-1-modulacion-pwm-portadora-triangular-y-lazo-modo-voltaje-corriente"
       },
       {
-        "title": "Ajuste de ganancia PWM y compensación de lazo cerrado",
-        "fragment": "tema-2-ajuste-de-ganancia-pwm-y-compensacion-de-lazo-cerrado"
+        "title": "Cálculo de ganancia PWM y compensación",
+        "fragment": "tema-2-calculo-de-ganancia-pwm-y-compensacion"
       },
       {
         "title": "Interferencia electromagnética (EMI)",
         "fragment": "tema-3-interferencia-electromagnetica-emi"
       },
       {
-        "title": "Práctica de modulación PWM, control y mitigación EMI",
-        "fragment": "tema-4-practica-de-modulacion-pwm-control-y-mitigacion-emi"
+        "title": "Práctica de modulación PWM y control del convertidor",
+        "fragment": "tema-4-practica-de-modulacion-pwm-y-control-del-convertidor"
       }
     ],
     "8": [
@@ -7753,8 +7753,8 @@
         "fragment": "tema-1-circuitos-en-s-funcion-de-transferencia-polos-y-ceros"
       },
       {
-        "title": "Práctica de circuitos en el dominio s, polos y ceros",
-        "fragment": "tema-2-practica-de-circuitos-en-el-dominio-s-polos-y-ceros"
+        "title": "Práctica de circuitos en el dominio s y polos",
+        "fragment": "tema-2-practica-de-circuitos-en-el-dominio-s-y-polos"
       }
     ],
     "9": [
@@ -7785,8 +7785,8 @@
         "fragment": "tema-4-ventanas-mirar-solo-un-trozo-de-la-senal"
       },
       {
-        "title": "Práctica de Transformada de Fourier, filtros y modulación",
-        "fragment": "tema-5-practica-de-transformada-de-fourier-filtros-y-modulacion"
+        "title": "Práctica de Transformada de Fourier y filtros",
+        "fragment": "tema-5-practica-de-transformada-de-fourier-y-filtros"
       }
     ],
     "11": [

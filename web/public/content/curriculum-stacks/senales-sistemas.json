@@ -304,12 +304,12 @@
      "courseSources": []
     },
     {
-     "title": "Práctica de circuitos en el dominio s, polos y ceros",
+     "title": "Práctica de circuitos en el dominio s y polos",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-practica-de-circuitos-en-el-dominio-s-polos-y-ceros"
+      "fragment": "tema-2-practica-de-circuitos-en-el-dominio-s-y-polos"
      },
      "sources": [],
      "courseSources": []
@@ -397,12 +397,12 @@
      "courseSources": []
     },
     {
-     "title": "Práctica de Transformada de Fourier, filtros y modulación",
+     "title": "Práctica de Transformada de Fourier y filtros",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 5,
-      "fragment": "tema-5-practica-de-transformada-de-fourier-filtros-y-modulacion"
+      "fragment": "tema-5-practica-de-transformada-de-fourier-y-filtros"
      },
      "sources": [],
      "courseSources": []

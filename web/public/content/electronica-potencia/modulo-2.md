@@ -72,7 +72,7 @@ paso: \(40+10\cdot5{,}5=95\) °C.
 
 ---
 
-### Tema 2: Dimensionamiento térmico de disipador y resistencia de puerta · Aplicación · 25 min
+### Tema 2: Dimensionamiento térmico del disipador de un MOSFET · Aplicación · 25 min
 
 #### Explicación
 

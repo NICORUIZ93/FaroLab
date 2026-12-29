@@ -73,7 +73,7 @@ paso: \(V_m=169{,}7\) V y \(V_{dc}\approx108\) V.
 
 ---
 
-### Tema 2: Cálculo de rizado y tensión media en puente rectificador · Aplicación · 25 min
+### Tema 2: Tensión media y factor de potencia en puente trifásico · Aplicación · 25 min
 
 #### Explicación
 

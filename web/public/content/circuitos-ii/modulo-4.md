@@ -281,7 +281,7 @@ potencia total en el tiempo: entre 2596 y 2596 W
 | Corriente de línea 20.8 A en Δ | Diste la de fase | En Δ la de línea es \(\sqrt3\) veces mayor. |
 | \(P = 1499\) W en estrella | Multiplicaste por \(\sqrt3\) la potencia de una fase | Son **3** cargas: \(3P_f\). El \(\sqrt3\) va con \(V_LI_L\). |
 
-### Tema 5: Práctica de sistemas trifásicos estrella, delta y transformadores · Integración · 60 min
+### Tema 5: Práctica de sistemas trifásicos en estrella y delta · Integración · 60 min
 
 #### Explicación
 

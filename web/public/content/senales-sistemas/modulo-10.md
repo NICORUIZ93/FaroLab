@@ -249,7 +249,7 @@ Por eso una conexión rápida necesita más ancho de banda: mandar más datos po
 | Queda una \(j\) en el resultado | No la cancelaste | \(\frac{2j\operatorname{sen}}{j\omega}\): la \(j\) se va. |
 | Primer cero en \(\frac{\pi}{a}\) | Igualaste \(\omega a = \pi\) | El argumento es \(\omega a/2\): el cero está en \(\frac{2\pi}{a}\). |
 
-### Tema 5: Práctica de Transformada de Fourier, filtros y modulación · Integración · 60 min
+### Tema 5: Práctica de Transformada de Fourier y filtros · Integración · 60 min
 
 #### Explicación
 

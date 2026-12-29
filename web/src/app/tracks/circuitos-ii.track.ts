@@ -37,7 +37,7 @@ export const CIRCUITOS_II_MODULES: CourseModule[] = [
   ),
   m(4, 'Circuitos trifásicos balanceados', 'Circuitos trifásicos', 'Integración', '2,5 h', '#0284c7',
     'Conexión estrella (Y), deducción de √3∠30°, equivalente monofásico por fase y potencia trifásica total.',
-    ['Conexión estrella (Y) y deducción de √3∠30°', 'Resolver por fase y potencia trifásica', 'Cargas trifásicas desbalanceadas', 'Inductancia mutua y el transformador ideal', 'Práctica de sistemas trifásicos estrella, delta y transformadores'],
+    ['Conexión estrella (Y) y deducción de √3∠30°', 'Resolver por fase y potencia trifásica', 'Cargas trifásicas desbalanceadas', 'Inductancia mutua y el transformador ideal', 'Práctica de sistemas trifásicos en estrella y delta'],
     ['Convierte entre voltajes/corrientes de fase y de línea en sistemas balanceados', 'Calcula P, Q y S trifásicos mediante equivalente por fase'],
     ['¿Por qué en una conexión estrella balanceada la corriente de neutro es cero?'],
     ['Cuaderno', 'Calculadora científica', 'Python 3'],

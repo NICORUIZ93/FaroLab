@@ -132,7 +132,7 @@ corriente máxima: 1.000 A en t = 0.35 s   (a mano: ln(2)/2 = 0.347 s)
 | \(I = \frac{12}{(s+2)(s+4)}\) | No restaste la carga previa | La tensión que empuja es \(12-4 = 8\) V. |
 | \(i(0) \ne 0\) | Pusiste \(\frac1{sL}\) para la bobina | La bobina es \(sL\); el capacitor es \(\frac{1}{sC}\). |
 
-### Tema 2: Práctica de circuitos en el dominio s, polos y ceros · Integración · 60 min
+### Tema 2: Práctica de circuitos en el dominio s y polos · Integración · 60 min
 
 #### Explicación
 

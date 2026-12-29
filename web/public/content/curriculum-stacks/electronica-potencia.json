@@ -68,12 +68,12 @@
      "courseSources": []
     },
     {
-     "title": "Dimensionamiento térmico de disipador y resistencia de puerta",
+     "title": "Dimensionamiento térmico del disipador de un MOSFET",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 2,
-      "fragment": "tema-2-dimensionamiento-termico-de-disipador-y-resistencia-de-puerta"
+      "fragment": "tema-2-dimensionamiento-termico-del-disipador-de-un-mosfet"
      },
      "sources": [],
      "courseSources": []
@@ -109,12 +109,12 @@
      "courseSources": []
     },
     {
-     "title": "Cálculo de rizado y tensión media en puente rectificador",
+     "title": "Tensión media y factor de potencia en puente trifásico",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 2,
-      "fragment": "tema-2-calculo-de-rizado-y-tension-media-en-puente-rectificador"
+      "fragment": "tema-2-tension-media-y-factor-de-potencia-en-puente-trifasico"
      },
      "sources": [],
      "courseSources": []
@@ -191,12 +191,12 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Ganancia, polo RHP y límites de eficiencia en Boost y Buck-Boost",
+     "title": "Ganancia, cero RHP y límites de eficiencia en Boost y Buck-Boost",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 1,
-      "fragment": "tema-1-ganancia-polo-rhp-y-limites-de-eficiencia-en-boost-y-buck-boost"
+      "fragment": "tema-1-ganancia-cero-rhp-y-limites-de-eficiencia-en-boost-y-buck-boost"
      },
      "sources": [],
      "courseSources": []
@@ -224,12 +224,12 @@
      "courseSources": []
     },
     {
-     "title": "Práctica de convertidores Boost, Buck-Boost y MPPT",
+     "title": "Práctica de convertidores Boost y Buck-Boost",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 4,
-      "fragment": "tema-4-practica-de-convertidores-boost-buck-boost-y-mppt"
+      "fragment": "tema-4-practica-de-convertidores-boost-y-buck-boost"
      },
      "sources": [],
      "courseSources": []
@@ -295,12 +295,12 @@
      "courseSources": []
     },
     {
-     "title": "Ajuste de ganancia PWM y compensación de lazo cerrado",
+     "title": "Cálculo de ganancia PWM y compensación",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 2,
-      "fragment": "tema-2-ajuste-de-ganancia-pwm-y-compensacion-de-lazo-cerrado"
+      "fragment": "tema-2-calculo-de-ganancia-pwm-y-compensacion"
      },
      "sources": [],
      "courseSources": []
@@ -317,12 +317,12 @@
      "courseSources": []
     },
     {
-     "title": "Práctica de modulación PWM, control y mitigación EMI",
+     "title": "Práctica de modulación PWM y control del convertidor",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 4,
-      "fragment": "tema-4-practica-de-modulacion-pwm-control-y-mitigacion-emi"
+      "fragment": "tema-4-practica-de-modulacion-pwm-y-control-del-convertidor"
      },
      "sources": [],
      "courseSources": []

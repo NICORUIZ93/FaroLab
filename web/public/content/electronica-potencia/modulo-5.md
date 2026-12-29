@@ -19,7 +19,7 @@
 | \(\eta\) | Eficiencia: lo que sale entre lo que entra |
 | RHPZ | Cero en el lado derecho: la salida baja un instante antes de subir |
 
-### Tema 1: Ganancia, polo RHP y límites de eficiencia en Boost y Buck-Boost · Integración · 30 min
+### Tema 1: Ganancia, cero RHP y límites de eficiencia en Boost y Buck-Boost · Integración · 30 min
 
 #### Explicación
 
@@ -220,7 +220,7 @@ Un control que ve la salida baja y sube \(D\) sin límite puede pasar al otro la
 | Bobina elegida para 0,5 A | Usaste la corriente de salida | Por la bobina pasan 1,7 A más el rizado. |
 | Sin carga la tensión sube hasta dañar algo | Cada ciclo empuja energía y nadie la gasta | Un Boost nunca se deja sin carga ni sin control. |
 
-### Tema 4: Práctica de convertidores Boost, Buck-Boost y MPPT · Integración · 40 min
+### Tema 4: Práctica de convertidores Boost y Buck-Boost · Integración · 40 min
 
 #### Explicación
 
