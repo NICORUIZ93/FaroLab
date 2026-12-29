@@ -29,11 +29,15 @@
         </div>
         <div class="metric">
           <span class="k">Polinomio P(z)</span>
-          <span class="v">z² {{ sim().a1 >= 0 ? '+' : '−' }} {{ fmt(Math.abs(sim().a1), 2) }}z + {{ fmt(sim().a0, 2) }}</span>
+          @if (sim().isComplexPair) {
+            <span class="v">z² {{ sim().a1 >= 0 ? '+' : '−' }} {{ fmt(Math.abs(sim().a1), 2) }}z + {{ fmt(sim().a0, 2) }}</span>
+          } @else {
+            <span class="v">z {{ sim().a1 >= 0 ? '+' : '−' }} {{ fmt(Math.abs(sim().a1), 2) }}</span>
+          }
         </div>
         <div class="metric">
           <span class="k">Criterio de Jury</span>
-          <span class="v">{{ sim().juryOk ? 'Cumple (|a₀| < 1)' : 'No cumple' }}</span>
+          <span class="v">{{ sim().juryOk ? (sim().isComplexPair ? 'Cumple' : 'Cumple (|polo| < 1)') : 'No cumple' }}</span>
         </div>
       </div>
 

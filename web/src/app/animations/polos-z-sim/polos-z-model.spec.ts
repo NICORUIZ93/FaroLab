@@ -29,11 +29,19 @@ describe('polos-z-model', () => {
     expect(res.y[4]).toBeCloseTo(1, 6);
   });
 
+  it('con un polo real en z = 1 usa un polinomio de primer orden y la respuesta es constante', () => {
+    const res = simulatePolosZ({ r: 1, thetaDeg: 0 });
+    expect(res.status).toBe('marginal');
+    expect(res.a1).toBeCloseTo(-1, 6);
+    expect(res.y.every((v) => Math.abs(v - 1) < 1e-9)).toBe(true);
+  });
+
   it('detecta inestabilidad fuera del círculo unitario |z| > 1 y falla Jury', () => {
     const res = simulatePolosZ({ r: 1.2, thetaDeg: 0 });
     expect(res.status).toBe('inestable');
     expect(res.juryOk).toBe(false);
-    expect(res.a0).toBeCloseTo(1.44, 6);
+    expect(res.a1).toBeCloseTo(-1.2, 6);
+    expect(res.a0).toBe(0);
     expect(res.y[5]).toBeGreaterThan(res.y[0]);
   });
 });

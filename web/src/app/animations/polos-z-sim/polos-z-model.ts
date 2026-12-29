@@ -38,12 +38,13 @@ export function simulatePolosZ(input: PolosZInput): PolosZResult {
   if (Math.abs(r - 1) <= 0.005) status = 'marginal';
   else if (r > 1.005) status = 'inestable';
 
-  // Polinomio de 2º orden para el par conjugado (o raíz doble si es real)
-  const a1 = -2 * r * Math.cos(thetaRad);
-  const a0 = r * r;
-  const p1 = 1 + a1 + a0;
-  const pm1 = 1 - a1 + a0;
-  const juryOk = p1 > 1e-6 && pm1 > 1e-6 && Math.abs(a0) < 1 - 1e-6;
+  // Par conjugado: z^2 + a1*z + a0. Polo real (θ = 0° o 180°): un solo polo, z + a1.
+  const a1 = isComplexPair ? -2 * re : -re;
+  const a0 = isComplexPair ? r * r : 0;
+  // Segundo orden: Jury. Primer orden: basta con |polo| < 1.
+  const juryOk = isComplexPair
+    ? 1 + a1 + a0 > 1e-6 && 1 - a1 + a0 > 1e-6 && a0 < 1 - 1e-6
+    : r < 1 - 1e-6;
 
   const y: number[] = [];
   let maxAbsY = 1;
