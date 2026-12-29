@@ -137,7 +137,59 @@ test.describe('simuladores interactivos de ingeniería y matemáticas', () => {
       await page.getByRole('button', { name: theme, exact: true }).click();
       await expect(host).toBeVisible();
       await expect(host.locator('svg').first()).toBeVisible();
+
+      const lowContrast = await page.evaluate(() => {
+        const cs = getComputedStyle(document.documentElement);
+        const parseHex = (raw: string): [number, number, number] | null => {
+          const h = raw.trim().replace('#', '');
+          if (h.length !== 6) return null;
+          return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+        };
+        const lum = ([r, g, b]: [number, number, number]) => {
+          const ch = (v: number) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+          };
+          return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b);
+        };
+        const ratio = (a: string, b: string) => {
+          const ra = parseHex(a);
+          const rb = parseHex(b);
+          if (!ra || !rb) return 21;
+          const la = lum(ra);
+          const lb = lum(rb);
+          return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+        };
+        const bgs = ['--bg', '--bg-elevated', '--bg-subtle'];
+        const fgs = ['--text', '--text-secondary', '--text-faint', '--accent', '--success', '--warning', '--error'];
+        const issues: string[] = [];
+        for (const bg of bgs) {
+          for (const fg of fgs) {
+            const r = ratio(cs.getPropertyValue(fg), cs.getPropertyValue(bg));
+            if (r < 4.5) issues.push(`${fg} on ${bg} = ${r.toFixed(2)}`);
+          }
+        }
+        return issues;
+      });
+      expect(lowContrast, `Contraste WCAG AA en tema ${theme}`).toEqual([]);
     }
+  });
+
+  test('simuladores son operables solo con teclado (focus, flechas y Enter)', async ({ page }) => {
+    await page.goto('/curso/circuitos-i/3');
+    const host = page.locator('.thevenin-sim').first();
+    await expect(host).toBeVisible();
+
+    const vsSlider = host.locator('input[type="range"]').first();
+    const initialVal = await vsSlider.inputValue();
+    await vsSlider.focus();
+    await page.keyboard.press('ArrowRight');
+    expect(await vsSlider.inputValue()).not.toBe(initialVal);
+
+    const shortBtn = host.getByRole('button', { name: /Casi cortocircuito/i });
+    await shortBtn.focus();
+    await page.keyboard.press('Enter');
+    await expect(host).toContainText('0,5 Ω');
   });
 
   test('prácticas interactivas califican respuesta incorrecta y correcta en tiempo real', async ({ page }) => {
