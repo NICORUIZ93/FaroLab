@@ -927,6 +927,170 @@ La lista sale vacía porque `down` descartó la base anterior. Antes de consulta
 
 **Si no ves eso:** si el servicio no se cae, no hiciste `docker compose down` y la base seguía encendida. Si sigue en `Exited` tras el arreglo, revisa el sangrado de `condition:`.
 
+### Tema 7: Llevar un servicio a Kubernetes · Experto · 60 min
+
+#### Explicación
+
+Compose sirve en una máquina. En **Kubernetes** declaras cuántas copias quieres y él las mantiene y las actualiza sin cortes. El nombre del **Service** reemplaza a Eureka (el DNS del clúster) y los **ConfigMap** y Secrets cubren buena parte de Config Server.
+
+Spring Boot ofrece `/actuator/health/readiness` y `/liveness` cuando detecta Kubernetes: la primera decide si recibe tráfico y la segunda si hay que reiniciarlo. No hagas que `liveness` dependa de la base de datos.
+
+#### Ejemplos
+
+```animacion
+msx-k8s
+```
+
+**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-ms`)
+
+```bash
+mkdir -p ~/ms-extra/k8sapp/src ~/ms-extra/k8sapp/k8s && cd ~/ms-extra/k8sapp
+cp -r ~/reparto-ms/gradle ~/reparto-ms/gradlew .
+```
+
+Necesitas el clúster local de k3d del curso de Kubernetes.
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "conductores"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { showStandardStreams = false; events("passed", "failed") }
+}
+
+tasks.bootJar { archiveFileName = "conductores.jar" }
+```
+
+`src/main/java/demo/App.java`
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) { SpringApplication.run(App.class, args); }
+}
+```
+
+`src/main/java/demo/ConductorController.java`
+
+```java
+package demo;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+class ConductorController {
+    private final String sede;
+
+    ConductorController(@Value("${SEDE:sin-sede}") String sede) { this.sede = sede; }
+
+    @GetMapping("/conductores/7")
+    String buscar() { return "Lucía de " + sede; }
+}
+```
+
+`src/main/resources/application.properties`
+
+```properties
+server.shutdown=graceful
+```
+
+`Dockerfile`
+
+```dockerfile
+FROM eclipse-temurin:25-jre
+COPY build/libs/conductores.jar /app.jar
+USER 1000
+ENTRYPOINT ["java", "-jar", "/app.jar"]
+```
+
+`k8s/conductores.yaml`
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: conductores }
+data: { SEDE: "Bosa" }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: conductores }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: conductores } }
+  template:
+    metadata: { labels: { app: conductores } }
+    spec:
+      containers:
+        - name: app
+          image: conductores:1
+          imagePullPolicy: IfNotPresent
+          envFrom: [{ configMapRef: { name: conductores } }]
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /actuator/health/readiness, port: 8080 } }
+          livenessProbe: { httpGet: { path: /actuator/health/liveness, port: 8080 }, initialDelaySeconds: 20 }
+          resources: { requests: { cpu: 100m, memory: 256Mi }, limits: { memory: 384Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: conductores }
+spec:
+  selector: { app: conductores }
+  ports: [{ port: 80, targetPort: 8080 }]
+```
+
+```bash
+./gradlew bootJar
+docker build -t conductores:1 .
+k3d cluster create ms
+k3d image import conductores:1 -c ms
+kubectl apply -f k8s/
+kubectl rollout status deploy/conductores
+kubectl run prueba --image=alpine:3.25 --restart=Never --rm -i -q -- wget -qO- http://conductores/conductores/7
+```
+
+```salida
+deployment "conductores" successfully rolled out
+Lucía de Bosa
+```
+
+Al terminar: `k3d cluster delete ms`. La comprobación se hizo en un clúster k3s, el mismo Kubernetes que usa k3d; los comandos propios de k3d no se ejecutaron.
+
+#### Comprueba que funciona
+
+1. Responde `Lucía de Bosa` por el nombre del Service.
+2. **Rompe y comprueba · 3 min:** cambia la ruta de `readinessProbe` a `/actuator/no-existe` y aplica: el despliegue se queda a medias (`0/1`), y las copias viejas **siguen respondiendo**.
+
+**Si no ves eso:** `ImagePullBackOff`: falta `k3d image import`.
+
 ## Autoevaluación del capítulo
 
 ```practica

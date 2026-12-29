@@ -8841,6 +8841,10 @@
       {
         "title": "El error más común: Connection refused con el otro servicio apagado",
         "fragment": "tema-6-el-error-mas-comun-connection-refused-con-el-otro-servicio-apagado"
+      },
+      {
+        "title": "gRPC entre servicios",
+        "fragment": "tema-7-grpc-entre-servicios"
       }
     ],
     "3": [
@@ -8867,6 +8871,10 @@
       {
         "title": "El error más común: el consumidor no conoce el tipo del mensaje",
         "fragment": "tema-6-el-error-mas-comun-el-consumidor-no-conoce-el-tipo-del-mensaje"
+      },
+      {
+        "title": "Schema Registry: eventos que no rompen consumidores",
+        "fragment": "tema-7-schema-registry-eventos-que-no-rompen-consumidores"
       }
     ],
     "4": [
@@ -8897,6 +8905,10 @@
       {
         "title": "Elegir a qué copia llamar: salud y pesos",
         "fragment": "tema-7-elegir-a-que-copia-llamar-salud-y-pesos"
+      },
+      {
+        "title": "Feature flags: activar sin desplegar",
+        "fragment": "tema-8-feature-flags-activar-sin-desplegar"
       }
     ],
     "5": [
@@ -9113,6 +9125,10 @@
       {
         "title": "El error más común: reprocesar antes de arreglar",
         "fragment": "tema-6-el-error-mas-comun-reprocesar-antes-de-arreglar"
+      },
+      {
+        "title": "Pruebas de contrato con Pact",
+        "fragment": "tema-7-pruebas-de-contrato-con-pact"
       }
     ],
     "13": [
@@ -9139,6 +9155,10 @@
       {
         "title": "El error más común: el servicio arranca antes que su base de datos",
         "fragment": "tema-6-el-error-mas-comun-el-servicio-arranca-antes-que-su-base-de-datos"
+      },
+      {
+        "title": "Llevar un servicio a Kubernetes",
+        "fragment": "tema-7-llevar-un-servicio-a-kubernetes"
       }
     ],
     "14": [
@@ -9247,6 +9267,10 @@
       {
         "title": "El error más común: grupos Weight distintos",
         "fragment": "tema-6-el-error-mas-comun-grupos-weight-distintos"
+      },
+      {
+        "title": "Canary y blue-green: publicar sin riesgo",
+        "fragment": "tema-7-canary-y-blue-green-publicar-sin-riesgo"
       }
     ],
     "18": [

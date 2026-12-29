@@ -1319,6 +1319,70 @@ Los pesos 9 y 1 dan 90 y 10 llamadas. Para subir el canario cambias los pesos, n
 
 **Para ir más allá:** [Spring Cloud LoadBalancer](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html)
 
+### Tema 8: Feature flags: activar sin desplegar · Experto · 40 min
+
+#### Explicación
+
+Desplegar y **activar** pueden ser momentos distintos. Una **feature flag** es un interruptor que se lee al ejecutar: publicas el código apagado, lo enciendes para un grupo y lo apagas en segundos si falla, sin volver a desplegar.
+
+**OpenFeature** es el estándar para consultarlas y **flagd** un servidor sencillo que lee las reglas de un archivo. Cada flag temporal deja código con dos caminos: bórrala cuando la función quede definitiva.
+
+#### Ejemplos
+
+```animacion
+msx-flags
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/ms-extra/flags && cd ~/ms-extra/flags
+```
+
+`flags.json`
+
+```json
+{
+  "$schema": "https://flagd.dev/schema/v0/flags.json",
+  "flags": {
+    "pago-nuevo": {
+      "state": "ENABLED",
+      "variants": { "si": true, "no": false },
+      "defaultVariant": "no",
+      "targeting": {
+        "if": [ { "==": [ { "var": "ciudad" }, "Bogota" ] }, "si", "no" ]
+      }
+    }
+  }
+}
+```
+
+```bash
+docker run -d --name flagd -p 8016:8016 -v $PWD:/etc/flagd ghcr.io/open-feature/flagd:latest start --uri file:/etc/flagd/flags.json
+sleep 6
+preguntar(){ curl -s -X POST localhost:8016/ofrep/v1/evaluate/flags/pago-nuevo -H 'Content-Type: application/json' -d "{\"context\":{\"ciudad\":\"$1\"}}"; echo; }
+preguntar Bogota
+preguntar Cali
+sed 's/"ENABLED"/"DISABLED"/' flags.json > tmp && cat tmp > flags.json
+sleep 3
+preguntar Bogota
+```
+
+```salida
+{"value":true,"key":"pago-nuevo","reason":"TARGETING_MATCH","variant":"si","metadata":{}}
+{"value":false,"key":"pago-nuevo","reason":"TARGETING_MATCH","variant":"no","metadata":{}}
+{"key":"pago-nuevo","reason":"DISABLED","metadata":{}}
+```
+
+En Spring se consulta con el SDK de OpenFeature (`client.getBooleanValue("pago-nuevo", false, contexto)`); el segundo argumento es el valor si el servidor no responde. Al terminar: `docker rm -f flagd`.
+
+#### Comprueba que funciona
+
+1. Bogotá recibe `true`, Cali `false`, y al deshabilitar ya no hay valor.
+2. **Rompe y comprueba · 3 min:** pregunta con `Bogotá` (con tilde): responde `false`. La comparación es exacta, así que normaliza los datos del contexto.
+
+**Si no ves eso:** si no cambia al editar, confirma que montaste la carpeta, no un solo archivo.
+
 ## Autoevaluación del capítulo
 
 ```practica

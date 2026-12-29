@@ -551,6 +551,84 @@ Pediste un 10 % y el servicio nuevo recibió todo.
 
 **Para ir más allá:** [Strangler Fig Application, de Martin Fowler](https://martinfowler.com/bliki/StranglerFigApplication.html).
 
+### Tema 7: Canary y blue-green: publicar sin riesgo · Experto · 40 min
+
+#### Explicación
+
+Reemplazar de golpe la versión vieja expone a todos a un error. En **canary** la nueva recibe un porcentaje pequeño y se aumenta si las métricas están bien. En **blue-green** hay dos entornos completos y el tráfico cambia de uno a otro de una vez, con vuelta atrás inmediata.
+
+Las dos versiones conviven: la base de datos y los eventos deben servir a ambas (expand & contract). Aquí la puerta es nginx con pesos; un gateway o un service mesh hacen lo mismo.
+
+#### Ejemplos
+
+```animacion
+msx-canary
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/ms-extra/canary && cd ~/ms-extra/canary
+mkdir -p conf
+```
+
+`compose.yaml`
+
+```yaml
+services:
+  azul:
+    image: hashicorp/http-echo:1.0
+    command: ["-text=v1"]
+  verde:
+    image: hashicorp/http-echo:1.0
+    command: ["-text=v2"]
+  puerta:
+    image: nginx:1.30-alpine
+    ports: ["8090:80"]
+    volumes: ["./conf:/etc/nginx/conf.d:ro"]
+    depends_on: [azul, verde]
+```
+
+`conf/default.conf`
+
+```nginx
+upstream app {
+    server azul:5678 weight=9;
+    server verde:5678 weight=1;
+}
+server {
+    listen 80;
+    location / { proxy_pass http://app; }
+}
+```
+
+```bash
+docker compose up -d
+sleep 3
+contar(){ for i in $(seq 100); do curl -s localhost:8090; done | sort | uniq -c; }
+contar
+sed 's/azul:5678 weight=9;/azul:5678 down;/' conf/default.conf > tmp && cat tmp > conf/default.conf
+docker compose exec -T puerta nginx -s reload
+sleep 2
+contar
+```
+
+```salida
+     90 v1
+     10 v2
+...
+    100 v2
+```
+
+Al terminar: `docker compose down`.
+
+#### Comprueba que funciona
+
+1. El reparto es exacto 90/10 y luego todo va a `v2`.
+2. **Rompe y comprueba · 3 min:** pon `weight=0` en `verde` y recarga: nginx responde `invalid parameter` y **sigue con la configuración anterior**.
+
+**Si no ves eso:** si salen 100 `v1`, comprueba con `docker compose ps` que `verde` está arriba: nginx lo saca solo cuando falla.
+
 ## Autoevaluación del capítulo
 
 ```practica

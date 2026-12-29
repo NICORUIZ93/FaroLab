@@ -621,6 +621,171 @@ docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap
 
 **Para ir más allá:** [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html), el nombre que da Martin Fowler a Expand & Contract.
 
+### Tema 7: Pruebas de contrato con Pact · Experto · 50 min
+
+#### Explicación
+
+Probar dos servicios juntos es lento y frágil; probarlos por separado con datos inventados deja pasar un campo renombrado. Una **prueba de contrato** lo resuelve: el **consumidor** escribe qué espera, eso genera un archivo (el *pact*), y el **proveedor** comprueba que lo cumple.
+
+Cada uno prueba solo, sin levantar al otro. En equipos reales el archivo se comparte con un **Pact Broker**; aquí ambos lados viven en el mismo proyecto.
+
+#### Ejemplos
+
+```animacion
+msx-pact
+```
+
+**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-ms`)
+
+```bash
+mkdir -p ~/ms-extra/pact/src && cd ~/ms-extra/pact
+cp -r ~/reparto-ms/gradle ~/reparto-ms/gradlew .
+```
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "pact"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins { java }
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencies {
+    testImplementation(platform("org.junit:junit-bom:5.13.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testImplementation("au.com.dius.pact.consumer:junit5:4.6.17")
+    testImplementation("au.com.dius.pact.provider:junit5:4.6.17")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    systemProperty("pact.rootDir", "build/pacts")
+    testLogging { events("passed", "failed") }
+}
+```
+
+`src/test/java/demo/ConsumidorTest.java`
+
+```java
+package demo;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import au.com.dius.pact.consumer.MockServer;
+import au.com.dius.pact.consumer.dsl.PactDslJsonBody;
+import au.com.dius.pact.consumer.dsl.PactDslWithProvider;
+import au.com.dius.pact.consumer.junit5.PactConsumerTestExt;
+import au.com.dius.pact.consumer.junit5.PactTestFor;
+import au.com.dius.pact.core.model.PactSpecVersion;
+import au.com.dius.pact.core.model.RequestResponsePact;
+import au.com.dius.pact.core.model.annotations.Pact;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse.BodyHandlers;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+@ExtendWith(PactConsumerTestExt.class)
+@PactTestFor(providerName = "conductores", pactVersion = PactSpecVersion.V3)
+class ConsumidorTest {
+    @Pact(consumer = "pedidos")
+    RequestResponsePact contrato(PactDslWithProvider builder) {
+        return builder.given("existe el conductor 7")
+                .uponReceiving("buscar un conductor")
+                .path("/conductores/7").method("GET")
+                .willRespondWith().status(200)
+                .body(new PactDslJsonBody().integerType("id", 7).stringType("nombre", "Lucía"))
+                .toPact();
+    }
+
+    @Test
+    void pedidosLeeElNombre(MockServer servidor) throws Exception {
+        var peticion = HttpRequest.newBuilder(URI.create(servidor.getUrl() + "/conductores/7")).build();
+        var cuerpo = HttpClient.newHttpClient().send(peticion, BodyHandlers.ofString()).body();
+        assertTrue(cuerpo.contains("\"nombre\""));
+    }
+}
+```
+
+`src/test/java/demo/ProveedorTest.java`
+
+```java
+package demo;
+
+import au.com.dius.pact.provider.junit5.HttpTestTarget;
+import au.com.dius.pact.provider.junit5.PactVerificationContext;
+import au.com.dius.pact.provider.junit5.PactVerificationInvocationContextProvider;
+import au.com.dius.pact.provider.junitsupport.Provider;
+import au.com.dius.pact.provider.junitsupport.State;
+import au.com.dius.pact.provider.junitsupport.loader.PactFolder;
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.TestTemplate;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+@Provider("conductores")
+@PactFolder("build/pacts")
+class ProveedorTest {
+    static final String RESPUESTA = "{\"id\":7,\"nombre\":\"Lucía\"}";
+    static HttpServer servidor;
+
+    @BeforeAll
+    static void arrancar() throws IOException {
+        servidor = HttpServer.create(new InetSocketAddress(9100), 0);
+        servidor.createContext("/conductores/7", intercambio -> {
+            var datos = RESPUESTA.getBytes(StandardCharsets.UTF_8);
+            intercambio.getResponseHeaders().add("Content-Type", "application/json; charset=UTF-8");
+            intercambio.sendResponseHeaders(200, datos.length);
+            intercambio.getResponseBody().write(datos);
+            intercambio.close();
+        });
+        servidor.start();
+    }
+
+    @AfterAll
+    static void apagar() { servidor.stop(0); }
+
+    @BeforeEach
+    void destino(PactVerificationContext contexto) { contexto.setTarget(new HttpTestTarget("localhost", 9100)); }
+
+    @State("existe el conductor 7")
+    void existe() {}
+
+    @TestTemplate
+    @ExtendWith(PactVerificationInvocationContextProvider.class)
+    void cumple(PactVerificationContext contexto) { contexto.verifyInteraction(); }
+}
+```
+
+```bash
+./gradlew test
+```
+
+```salida
+ConsumidorTest > pedidosLeeElNombre(MockServer) PASSED
+ProveedorTest > cumple(PactVerificationContext) > pedidos - buscar un conductor PASSED
+```
+
+#### Comprueba que funciona
+
+1. Las dos pruebas pasan sin levantar ambos servicios a la vez.
+2. **Rompe y comprueba · 3 min:** en `ProveedorTest` renombra el campo de la respuesta a `nombreCompleto`: la verificación falla, aunque el proveedor «funcione».
+
+**Si no ves eso:** `ProveedorTest` necesita el archivo que crea `ConsumidorTest`: ejecuta las dos juntas.
+
 ## Autoevaluación del capítulo
 
 ```practica

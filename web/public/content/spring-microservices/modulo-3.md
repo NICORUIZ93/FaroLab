@@ -992,6 +992,55 @@ El pedido 8, que estaba atascado, recibe su aviso: Kafka lo guardó hasta que el
 
 **Si no ves eso:** si después del arreglo sigue el error, el nombre corto del consumidor no es igual al del productor (`pedidoCreado`, con la misma mayúscula) o la clase de la derecha no existe en `co.reparto.notificaciones.evento`.
 
+### Tema 7: Schema Registry: eventos que no rompen consumidores · Experto · 45 min
+
+#### Explicación
+
+Un evento de Kafka es solo bytes: si el productor cambia su forma, los consumidores fallan al leerlo, quizá horas después. Un **Schema Registry** guarda cada versión del esquema (Avro, Protobuf o JSON Schema) y **rechaza** las incompatibles antes de publicarlas.
+
+Con compatibilidad **BACKWARD** (la habitual) el consumidor nuevo puede leer datos viejos: se pueden agregar campos **con valor por defecto**, no obligatorios. Aquí usas Redpanda, que habla el protocolo de Kafka e incluye el registro.
+
+#### Ejemplos
+
+```animacion
+msx-schema
+```
+
+**Preparación**
+
+```bash
+mkdir -p ~/ms-extra/schema && cd ~/ms-extra/schema
+docker run -d --name rp -p 8081:8081 docker.redpanda.com/redpandadata/redpanda:v25.3.1 redpanda start --mode dev-container --smp 1
+sleep 20
+```
+
+Crea tres versiones del esquema y envíalas:
+
+```bash
+mk(){ python3 -c 'import json,sys;print(json.dumps({"schema":json.dumps({"type":"record","name":"Pedido","fields":json.loads(sys.argv[1])})}))' "$1" > $2; }
+mk '[{"name":"id","type":"long"}]' v1.json
+mk '[{"name":"id","type":"long"},{"name":"nota","type":"string","default":""}]' v2.json
+mk '[{"name":"id","type":"long"},{"name":"total","type":"long"}]' v3.json
+for f in v1 v2 v3; do curl -s -X POST localhost:8081/subjects/pedidos-value/versions -H 'Content-Type: application/vnd.schemaregistry.v1+json' -d @$f.json | cut -c1-120; echo; done
+curl -s localhost:8081/subjects/pedidos-value/versions
+```
+
+```salida
+{"id":1}
+{"id":2}
+{"error_code":409,"message":"Schema being registered is incompatible ...
+[1,2]
+```
+
+Al terminar: `docker rm -f rp`.
+
+#### Comprueba que funciona
+
+1. Quedan las versiones `[1,2]`: la incompatible nunca entró.
+2. **Rompe y comprueba · 3 min:** lee el mensaje de `v3`: `READER_FIELD_MISSING_DEFAULT_VALUE`. Añade `"default":0` a `total` y se acepta como versión 3.
+
+**Si no ves eso:** `Connection refused`: Redpanda aún está arrancando; espera y repite.
+
 ## Autoevaluación del capítulo
 
 ```practica

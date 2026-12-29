@@ -234,6 +234,7 @@ import { MGX_ATLAS, MGX_SEARCH, MGX_GEO, MGX_TS, MGX_PROF, MGX_GRID, MGX_DUMP } 
 import { DKX_DLESS, DKX_TC, DKX_SWARM, DKX_DEVC, DKX_POD } from './codigo-vivo/docker-temas-v1';
 import { K8X_VPA, K8X_KEDA, K8X_NODOS, K8X_LOKI, K8X_MESH, K8X_VELERO, K8X_KUBEADM } from './codigo-vivo/kubernetes-temas-v1';
 import { CLX_DISCOS, CLX_SPOT, CLX_ORG, CLX_TGW, CLX_TERRAFORM, CLX_CDK, CLX_XRAY, CLX_WA } from './codigo-vivo/cloud-temas-v1';
+import { MSX_GRPC, MSX_PACT, MSX_SCHEMA, MSX_FLAGS, MSX_CANARY, MSX_K8S } from './codigo-vivo/microservicios-temas-v1';
 import { RX04_EFECTO, RX04_FETCH, RX04_CARRERA } from './codigo-vivo/react-m04-v4';
 import { RX05_STORE, RX05_ACCIONES, RX05_COMPONENTES } from './codigo-vivo/react-m05-v4';
 import { RX06_RUTAS, RX06_PARAMS, RX06_FORMULARIO } from './codigo-vivo/react-m06-v4';
@@ -1711,6 +1712,12 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'clx-cdk': { title: ANIMATION_TITLES['clx-cdk'], component: CodigoVivoComponent, inputs: { config: CLX_CDK } },
   'clx-xray': { title: ANIMATION_TITLES['clx-xray'], component: CodigoVivoComponent, inputs: { config: CLX_XRAY } },
   'clx-wa': { title: ANIMATION_TITLES['clx-wa'], component: CodigoVivoComponent, inputs: { config: CLX_WA } },
+  'msx-grpc': { title: ANIMATION_TITLES['msx-grpc'], component: CodigoVivoComponent, inputs: { config: MSX_GRPC } },
+  'msx-pact': { title: ANIMATION_TITLES['msx-pact'], component: CodigoVivoComponent, inputs: { config: MSX_PACT } },
+  'msx-schema': { title: ANIMATION_TITLES['msx-schema'], component: CodigoVivoComponent, inputs: { config: MSX_SCHEMA } },
+  'msx-flags': { title: ANIMATION_TITLES['msx-flags'], component: CodigoVivoComponent, inputs: { config: MSX_FLAGS } },
+  'msx-canary': { title: ANIMATION_TITLES['msx-canary'], component: CodigoVivoComponent, inputs: { config: MSX_CANARY } },
+  'msx-k8s': { title: ANIMATION_TITLES['msx-k8s'], component: CodigoVivoComponent, inputs: { config: MSX_K8S } },
   'rx04-efecto': { title: ANIMATION_TITLES['rx04-efecto'], component: CodigoVivoComponent, inputs: { config: RX04_EFECTO } },
   'rx04-fetch': { title: ANIMATION_TITLES['rx04-fetch'], component: CodigoVivoComponent, inputs: { config: RX04_FETCH } },
   'rx04-carrera': { title: ANIMATION_TITLES['rx04-carrera'], component: CodigoVivoComponent, inputs: { config: RX04_CARRERA } },

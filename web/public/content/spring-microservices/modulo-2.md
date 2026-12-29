@@ -850,6 +850,162 @@ $ curl -s -X PUT localhost:8081/pedidos/1/conductor/1
 
 **Si no ves eso:** si en el paso 1 la asignación funciona, `conductores-service` sigue corriendo en alguna terminal. Si en el paso 3 sigue el 503, espera a que conductores muestre `Started ConductoresServiceApplication` y revisa que arrancó en el puerto 8082.
 
+### Tema 7: gRPC entre servicios · Experto · 50 min
+
+#### Explicación
+
+REST envía texto JSON y el contrato suele quedar en la documentación. **gRPC** define el contrato en un archivo `.proto`, genera el código de cliente y servidor y envía datos **binarios** sobre HTTP/2.
+
+Conviene para llamadas internas frecuentes. Para exponer a navegadores o terceros, REST sigue siendo más cómodo. Los errores viajan como **estados** (`NOT_FOUND`, `UNAVAILABLE`…), y en el `.proto` los números de campo no se reutilizan nunca.
+
+#### Ejemplos
+
+```animacion
+msx-grpc
+```
+
+**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-ms`)
+
+```bash
+mkdir -p ~/ms-extra/grpc/src && cd ~/ms-extra/grpc
+cp -r ~/reparto-ms/gradle ~/reparto-ms/gradlew .
+```
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "grpc"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+    id("io.spring.dependency-management") version "1.1.7"
+    id("com.google.protobuf") version "0.9.5"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-grpc-server")
+    testImplementation("org.springframework.boot:spring-boot-starter-grpc-server-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-grpc-client")
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { events("passed", "failed") }
+}
+
+protobuf {
+    protoc { artifact = "com.google.protobuf:protoc:4.36.2" }
+    plugins { register("grpc") { artifact = "io.grpc:protoc-gen-grpc-java:1.84.1" } }
+    generateProtoTasks { all().configureEach { plugins { register("grpc") } } }
+}
+```
+
+`src/main/proto/conductores.proto`
+
+```protobuf
+syntax = "proto3";
+option java_package = "demo";
+option java_multiple_files = true;
+
+service Conductores {
+  rpc Buscar (BuscarRequest) returns (Conductor);
+}
+
+message BuscarRequest { int64 id = 1; }
+message Conductor { int64 id = 1; string nombre = 2; }
+```
+
+`src/main/java/demo/App.java`
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) { SpringApplication.run(App.class, args); }
+}
+```
+
+`src/main/java/demo/ConductoresServicio.java`
+
+```java
+package demo;
+
+import io.grpc.Status;
+import io.grpc.stub.StreamObserver;
+import org.springframework.stereotype.Service;
+
+@Service
+class ConductoresServicio extends ConductoresGrpc.ConductoresImplBase {
+    @Override
+    public void buscar(BuscarRequest req, StreamObserver<Conductor> salida) {
+        if (req.getId() != 7) {
+            salida.onError(Status.NOT_FOUND.withDescription("no existe").asRuntimeException());
+            return;
+        }
+        salida.onNext(Conductor.newBuilder().setId(7).setNombre("Lucía").build());
+        salida.onCompleted();
+    }
+}
+```
+
+`src/test/java/demo/GrpcTest.java`
+
+```java
+package demo;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import io.grpc.ManagedChannel;
+import io.grpc.ManagedChannelBuilder;
+import io.grpc.StatusRuntimeException;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest(properties = "spring.grpc.server.port=9099")
+class GrpcTest {
+    @Test
+    void respondeYAvisaCuandoNoExiste() {
+        ManagedChannel canal = ManagedChannelBuilder.forAddress("localhost", 9099).usePlaintext().build();
+        var cliente = ConductoresGrpc.newBlockingStub(canal);
+        assertEquals("Lucía", cliente.buscar(BuscarRequest.newBuilder().setId(7).build()).getNombre());
+        var error = assertThrows(StatusRuntimeException.class,
+                () -> cliente.buscar(BuscarRequest.newBuilder().setId(8).build()));
+        assertEquals("NOT_FOUND", error.getStatus().getCode().name());
+        canal.shutdownNow();
+    }
+}
+```
+
+```bash
+./gradlew test
+```
+
+```salida
+GrpcTest > respondeYAvisaCuandoNoExiste() PASSED
+
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. El cliente generado recibe `Lucía` y, para un id inexistente, el estado `NOT_FOUND`.
+2. **Rompe y comprueba · 3 min:** comenta `@Service` en `ConductoresServicio`: sin ningún servicio no se levanta el servidor y la prueba falla con `ConnectException`.
+
+**Si no ves eso:** si el puerto 9099 está ocupado, cámbialo en los dos sitios de `GrpcTest`.
 
 ## Autoevaluación del capítulo
 
