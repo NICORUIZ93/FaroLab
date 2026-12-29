@@ -1220,7 +1220,7 @@ hola desde nativo
 
 #### Comprueba que funciona
 
-1. El registro muestra un arranque de centésimas (la cifra exacta cambia según tu equipo). La compilación tarda unos 5 minutos y Docker necesita 6 GB de memoria.
+1. El registro muestra un arranque de centésimas (la cifra exacta cambia según tu equipo). La compilación tarda entre 5 y 10 minutos según tu equipo y Docker necesita 6 GB de memoria.
 2. **Rompe y comprueba · 3 min:** quita `&& rm -rf org META-INF/services` del `Dockerfile`: `native-image` se detiene con un error sobre `NestedFileSystemProvider`, una pieza que solo sirve para leer un `.jar`.
 
 **Si no ves eso:** si el proceso muere sin error claro, casi siempre es memoria: súbela en Docker Desktop → Settings → Resources.

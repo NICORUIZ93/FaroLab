@@ -283,8 +283,12 @@ Tarda unos \(300\,\text{s}\) (\(3\tau\)) en llegar al 95% del aumento de \(20\,\
 |---|---|---|---|---|
 | Variable de flujo | Corriente \(i\) | Fuerza \(F\) | Calor \(q\) | Caudal \(q\) |
 | Variable de esfuerzo | Voltaje \(v\) | Velocidad \(\dot x\) | Temperatura \(T\) | Nivel \(h\) |
-| Almacenamiento | \(C\), \(L\) | \(m\), \(k\) | \(C_t\) | \(A\) |
-| Disipación | \(R\) | \(b\) | \(R_t\) | \(R\) |
+| Almacenamiento | \(C\), \(L\) | \(m\), \(1/k\) | \(C_t\) | \(A\) |
+| Disipación | \(R\) | \(1/b\) | \(R_t\) | \(R\) |
+
+Cada columna se lee en el mismo orden: \(C\) hace el papel de \(m\) y \(L\) el de \(1/k\). Esta es la analogía **fuerza-corriente** (la fuerza se comporta como la corriente). Sale de comparar \(i = v/R\) con \(F = b\,\dot x\): como \(\dot x\) está en el lugar de \(v\), la resistencia equivale a \(1/b\).
+
+Muchos libros usan también la analogía **fuerza-tensión** (la fuerza se comporta como el voltaje): entonces \(m \leftrightarrow L\), \(k \leftrightarrow 1/C\) y \(b \leftrightarrow R\). Las dos son correctas; antes de responder un ejercicio, mira cuál te piden.
 
 La analogía permite reutilizar la intuición: un tanque grande es un condensador grande; una válvula estrecha es una resistencia grande.
 

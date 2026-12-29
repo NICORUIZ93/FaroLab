@@ -18,17 +18,17 @@
   <rect x="34" y="102" width="752" height="43" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
       <text x="114" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Esfuerzo</text>
       <text x="258" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2563eb">Voltaje v</text>
-      <text x="416" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0d9488">Velocidad v (o F)</text>
+      <text x="416" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0d9488">Velocidad ẋ</text>
       <text x="576" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#dc2626">Temperatura ΔT</text>
       <text x="716" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#7c3aed">Presión P / altura h</text><rect x="34" y="145" width="752" height="43" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
       <text x="114" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Flujo</text>
       <text x="258" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2563eb">Corriente i</text>
-      <text x="416" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0d9488">Fuerza F (o v)</text>
+      <text x="416" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0d9488">Fuerza F</text>
       <text x="576" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#dc2626">Flujo calor q</text>
       <text x="716" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#7c3aed">Caudal Q</text><rect x="34" y="188" width="752" height="43" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
       <text x="114" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Disipación</text>
       <text x="258" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2563eb">Resistor R</text>
-      <text x="416" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0d9488">Amortiguador b</text>
+      <text x="416" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0d9488">Amortiguador 1/b</text>
       <text x="576" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#dc2626">Resist. térmica R_t</text>
       <text x="716" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#7c3aed">Válvula R_h</text><rect x="34" y="231" width="752" height="43" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
       <text x="114" y="257" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Almacén 1</text>
