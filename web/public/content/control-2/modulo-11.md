@@ -41,6 +41,8 @@ Integrar todo el ciclo cierra la brecha entre la teoría moderna y el firmware r
 - El error de estimación \(\mathbf{x}[k] - \hat{\mathbf{x}}[k]\) converge y queda acotado ante ruido.
 - Hay anti-windup si el actuador llega a saturarse (módulo 3).
 
+![Ciclo completo de ingeniería de control moderno: modelado y discretización ZOH, diseño LQR/Kalman, simulación HIL y firmware real](/content/figures/eng-editorial/c2-m11-ciclo-validacion-firmware.svg)
+
 #### Ejemplos
 
 **Ejemplo de simulación**

@@ -52,6 +52,7 @@ e^{At} = \sum_{k=0}^{\infty} \frac{(At)^k}{k!} = I + At + \frac{(At)^2}{2!} + \d
 
 **Propiedades clave:** \(\Phi(0) = I\); \(\Phi(t_1+t_2) = \Phi(t_1)\Phi(t_2)\); \(\Phi(t)^{-1} = \Phi(-t)\); y \(\dfrac{d}{dt}\Phi(t) = A\,\Phi(t)\).
 
+![Propagación del estado x(t) mediante la matriz de transición Φ(t) = e^(At): respuesta libre más forzada](/content/figures/eng-editorial/c2-m5-matriz-transicion.svg)
 
 #### Ejemplos
 
@@ -84,6 +85,8 @@ Dos caminos habituales:
 2. **Por serie (si se trunca o si \(A^k=0\)):** útil cuando \(A\) es nilpotente.
 
 Si \(A\) es **diagonal**, la exponencial se aplica a cada elemento de la diagonal; si **no** lo es, no se puede ir elemento por elemento.
+
+![Tres métodos para calcular e^(At): Laplace, diagonalización espectral y serie de potencias](/content/figures/eng-editorial/c2-m5-calcular-eat.svg)
 
 #### Ejemplos
 
@@ -133,6 +136,8 @@ Para el modelo discreto del módulo 4, la matriz de transición en un periodo es
 \[
 \boxed{\Phi = A_d = e^{A T_s}}
 \]
+
+![Evolución paso a paso del estado discreto x(k) = Ad^k x(0) en cada muestra k](/content/figures/eng-editorial/c2-m5-transicion-discreta.svg)
 
 #### Ejemplos
 

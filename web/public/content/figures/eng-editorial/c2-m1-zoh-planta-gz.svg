@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Obtención de G(z) = (1 − z⁻¹) · Z{ G(s) / s } paso a paso">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Obtención de G(z) = (1 − z⁻¹) · Z{ G(s) / s } paso a paso</text>
+
+  <rect x="36" y="76" width="160" height="64" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="116" y="96" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Paso 1: ZOH + Planta</text>
+  <text x="116" y="113" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">H_zoh(s) · G(s)</text>
+  <text x="116" y="130" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">(1 − e^(−sTs)) · G(s)/s</text>
+  <rect x="232" y="76" width="174" height="64" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="319" y="96" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Paso 2: Fracciones</text>
+  <text x="319" y="113" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Expandir G(s)/s</text>
+  <text x="319" y="130" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">A/s + B/(s + a)</text>
+  <rect x="442" y="76" width="164" height="64" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="524" y="96" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Paso 3: Tabla Z</text>
+  <text x="524" y="113" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1/s → z/(z − 1)</text>
+  <text x="524" y="130" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1/(s+a) → z/(z−e^(−aTs))</text>
+  <rect x="642" y="76" width="144" height="64" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="714" y="96" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Paso 4: Factor ZOH</text>
+  <text x="714" y="113" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Multiplicar por</text>
+  <text x="714" y="130" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">(1 − z⁻¹) = (z−1)/z</text>
+  <line x1="196" y1="108" x2="230" y2="108" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="406" y1="108" x2="440" y2="108" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="606" y1="108" x2="640" y2="108" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- Signal comparison at bottom -->
+  <rect x="36" y="172" width="750" height="162" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="56" y="198" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Equivalencia en los instantes de muestreo t = k·Ts</text>
+  <!-- Left plot: ZOH staircase u(t) -->
+  <line x1="70" y1="304" x2="360" y2="304" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="70" y1="304" x2="70" y2="216" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <polyline points="70,280 120,280 120,242 170,242 170,256 220,256 220,232 270,232 270,264 320,264" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <text x="210" y="324" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">Entrada escalonada u(t) del ZOH</text>
+  <!-- Right plot: continuous y(t) and sampled y[k] -->
+  <line x1="440" y1="304" x2="750" y2="304" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="440" y1="304" x2="440" y2="216" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <polyline points="440.0,304.0 446.2,295.7 452.4,288.4 458.6,281.8 464.8,276.0 471.0,270.8 477.2,266.1 483.4,262.0 489.6,258.3 495.8,255.0 502.0,252.1 508.2,249.5 514.4,247.1 520.6,245.0 526.8,243.2 533.0,241.5 539.2,240.1 545.4,238.8 551.6,237.6 557.8,236.5 564.0,235.6 570.2,234.8 576.4,234.1 582.6,233.4 588.8,232.8 595.0,232.3 601.2,231.8 607.4,231.4 613.6,231.0 619.8,230.7 626.0,230.4 632.2,230.2 638.4,229.9 644.6,229.7 650.8,229.5 657.0,229.4 663.2,229.2 669.4,229.1 675.6,229.0 681.8,228.9 688.0,228.8 694.2,228.7 700.4,228.6 706.6,228.5 712.8,228.5 719.0,228.4" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="440.0" y1="304" x2="440.0" y2="304.0" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3,2"/><circle cx="440.0" cy="304.0" r="4.2" fill="#0d9488"/>
+  <line x1="486.5" y1="304" x2="486.5" y2="260.1" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3,2"/><circle cx="486.5" cy="260.1" r="4.2" fill="#0d9488"/>
+  <line x1="533.0" y1="304" x2="533.0" y2="241.5" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3,2"/><circle cx="533.0" cy="241.5" r="4.2" fill="#0d9488"/>
+  <line x1="579.5" y1="304" x2="579.5" y2="233.7" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3,2"/><circle cx="579.5" cy="233.7" r="4.2" fill="#0d9488"/>
+  <line x1="626.0" y1="304" x2="626.0" y2="230.4" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3,2"/><circle cx="626.0" cy="230.4" r="4.2" fill="#0d9488"/>
+  <line x1="672.5" y1="304" x2="672.5" y2="229.0" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3,2"/><circle cx="672.5" cy="229.0" r="4.2" fill="#0d9488"/>
+  <text x="595" y="324" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">Salida continua y(t) y muestras exactas y[k] de G(z)</text>
+</svg>

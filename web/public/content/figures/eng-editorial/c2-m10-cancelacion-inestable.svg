@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Coprimalidad y trampa de estabilidad interna: nunca cancelar polos inestables">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Coprimalidad y trampa de estabilidad interna: nunca cancelar polos inestables</text>
+
+  <!-- Top: tempting cancellation -->
+  <rect x="36" y="70" width="210" height="62" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="141" y="89" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Controlador «tramposo»</text>
+  <text x="141" y="106" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">C(s) = (s − 2) / (s + 5)</text>
+  <text x="141" y="123" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">pone cero en s = +2</text>
+  <rect x="296" y="70" width="210" height="62" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="401" y="89" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Planta inestable</text>
+  <text x="401" y="106" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">G(s) = 1 / ((s − 2)(s + 1))</text>
+  <text x="401" y="123" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">tiene polo en s = +2</text>
+  <rect x="560" y="70" width="224" height="62" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="672" y="89" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Apariencia en y/r</text>
+  <text x="672" y="106" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Se cancela (s − 2)</text>
+  <text x="672" y="123" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">¡Parece estable! (engaño)</text>
+  <line x1="246" y1="101" x2="294" y2="101" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/>
+  <line x1="506" y1="101" x2="558" y2="101" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- Bottom: internal signal diverges -->
+  <rect x="36" y="160" width="374" height="172" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="223" y="184" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#b91c1c">Ante mínima perturbación d(t) en la planta:</text>
+  <line x1="68" y1="308" x2="386" y2="308" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="68" y1="308" x2="68" y2="196" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"/>
+  <polyline points="68.0,303.9 75.1,303.6 82.2,303.2 89.2,302.8 96.3,302.4 103.4,301.9 110.5,301.4 117.6,300.8 124.6,300.2 131.7,299.5 138.8,298.8 145.9,298.0 153.0,297.2 160.0,296.3 167.1,295.3 174.2,294.2 181.3,293.1 188.4,291.8 195.4,290.4 202.5,288.9 209.6,287.3 216.7,285.6 223.8,283.7 230.8,281.6 237.9,279.4 245.0,277.0 252.1,274.4 259.2,271.5 266.2,268.4 273.3,265.1 280.4,261.5 287.5,257.6 294.6,253.3 301.6,248.7 308.7,243.6 315.8,238.2 322.9,232.3 330.0,225.9 337.0,219.0 344.1,211.5 351.2,206.0" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+  <text x="240" y="246" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">Modo e^(+2t) → ∞</text>
+  <text x="240" y="264" font-family="system-ui,sans-serif" font-size="11" fill="#991b1b">Satura y destruye el sistema</text>
+  <!-- Right rule -->
+  <rect x="436" y="160" width="348" height="172" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="610" y="200" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Regla de oro de estabilidad interna</text>
+  <text x="610" y="217" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1. A(s) y B(s) deben ser coprimos</text>
+  <text x="610" y="234" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">   (sin factores comunes).</text>
+  <text x="610" y="251" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">2. Jamás cancelar polos ni ceros en</text>
+  <text x="610" y="268" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">   el semiplano derecho (Re ≥ 0).</text>
+  <text x="610" y="285" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">3. Verificar las 4 transferencias del</text>
+  <text x="610" y="302" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">   lazo cerrado (r, d → u, y).</text>
+</svg>

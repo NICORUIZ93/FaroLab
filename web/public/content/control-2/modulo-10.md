@@ -46,6 +46,8 @@ Para una planta \(G(s) = B(s)/A(s)\) y un controlador \(C(s)=B_c(s)/A_c(s)\) en 
 
 Esta **ecuación diofántica** (o de Bézout) tiene solución siempre que \(A(s)\) y \(B(s)\) sean **coprimos** (sin raíces comunes). Se resuelve igualando coeficientes de cada potencia de \(s\).
 
+![Diseño polinomial mediante la ecuación diofántica A(s)Ac(s) + B(s)Bc(s) = A_cl(s)](/content/figures/eng-editorial/c2-m10-ecuacion-diofantica.svg)
+
 #### Ejemplos
 
 **Ejemplos**
@@ -81,6 +83,7 @@ paso: El deseado es \(s^2+6s+18\), así que \(2+k_p=6\) y \(k_p=4\) (con \(k_i=1
 
 La solución existe solo si el numerador \(B(s)\) y el denominador \(A(s)\) de la planta no comparten factores. Y hay una trampa: **nunca** cancelar un polo inestable de la planta con un cero del controlador. Aunque la transferencia entrada-salida \(Y/R\) parezca estable, el modo inestable queda **oculto** y diverge ante cualquier perturbación o ruido (inestabilidad interna).
 
+![Peligro de cancelar un polo inestable en el semiplano derecho: entrada-salida parece estable pero señal interna diverge](/content/figures/eng-editorial/c2-m10-cancelacion-inestable.svg)
 
 #### Ejemplos
 
@@ -112,6 +115,8 @@ El modo inestable desaparece de \(Y/R\) pero sigue vivo en las transferencias in
 1. **Difuminar:** cuánto pertenece la medida a cada etiqueta, de 0 a 1.
 2. **Reglas:** «si el error es pequeño, potencia baja».
 3. **Concretar:** promediar las salidas según esos pesos.
+
+![Flujo de un controlador difuso: difuminar con funciones de pertenencia, base de reglas Si-Entonces y desdifuminar](/content/figures/eng-editorial/c2-m10-control-difuso.svg)
 
 #### Ejemplos
 

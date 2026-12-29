@@ -92,6 +92,8 @@ paso: \(u[k]=2+4\cdot0{,}1\cdot5=4\).
 \boxed{s \approx \frac{2}{T_s}\,\frac{z-1}{z+1}}
 \]
 
+![Mapeo bilineal de Tustin del semiplano izquierdo estable en s al interior exacto del círculo unitario en z](/content/figures/eng-editorial/c2-m3-mapeo-tustin.svg)
+
 #### Ejemplos
 
 **Ejemplos**
@@ -135,6 +137,8 @@ El **PID incremental** (de velocidad) calcula solo el **cambio** \(\Delta u[k] =
 \boxed{\Delta u[k] = K_p\big(e[k]-e[k-1]\big) + K_i T_s\,e[k] + \frac{K_d}{T_s}\big(e[k] - 2e[k-1] + e[k-2]\big)}
 \]
 
+![Arquitectura del PID digital en tres ramas paralelas: proporcional, integral acumulada y derivativa con filtro](/content/figures/eng-editorial/c2-m3-pid-digital-ramas.svg)
+
 #### Ejemplos
 
 **Ejemplos**
@@ -169,6 +173,7 @@ paso: \(0{,}2\cdot 1/0{,}1=2\).
 
 Cuando el actuador **se satura** (llega a su límite físico), el integrador sigue acumulando error aunque la salida ya no pueda crecer: eso es **windup integral**, y provoca un sobrepico grande al desaturar. El **anti-windup por *clamping*** congela la suma integral mientras el actuador esté saturado.
 
+![Comparación de respuesta al escalón con saturación del actuador: windup integral frente a anti-windup por clamping](/content/figures/eng-editorial/c2-m3-antiwindup-clamping.svg)
 
 #### Ejemplos
 

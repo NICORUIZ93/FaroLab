@@ -91,6 +91,8 @@ Son el equivalente discreto del criterio de Routh del mundo continuo. La tercera
 
 > **Error común:** aplicar Routh-Hurwitz directamente sobre un polinomio en \(z\). Routh es para el plano \(s\); en \(z\) se usa Jury (o primero la transformación bilineal y luego Routh).
 
+![Triángulo de estabilidad de Jury en el plano (a1, a0) para polinomio cuadrático P(z) = z² + a1 z + a0](/content/figures/eng-editorial/c2-m2-triangulo-jury.svg)
+
 #### Ejemplos
 
 **Ejemplos**

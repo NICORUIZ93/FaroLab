@@ -47,6 +47,8 @@ Mientras \(G(s)\) solo describe entrada-salida con condiciones iniciales nulas, 
 
 El **estado** \(\mathbf{x}\) es el conjunto mínimo de variables (posiciones, velocidades, cargas…) que, junto con la entrada futura, determina todo el comportamiento. Para una EDO de orden \(n\) se eligen \(n\) estados, típicamente la salida y sus derivadas. Esta forma sirve también para sistemas con varias entradas y salidas (MIMO).
 
+![Diagrama de bloques en espacio de estados (A, B, C, D) con integrador vectorial](/content/figures/eng-editorial/c2-m4-diagrama-estados.svg)
+
 #### Ejemplos
 
 **Ejemplos**
@@ -89,6 +91,8 @@ El denominador de \(G(s)\) es \(\det(sI - A)\), la **ecuación característica**
 
 > **Error común:** usar \((sI + A)^{-1}\) en vez de \((sI - A)^{-1}\). El signo correcto sale de despejar \(\mathbf{x}\) en \(s\mathbf{x} = A\mathbf{x} + B\mathbf{u}\).
 
+![Puente entre el espacio de estados (A,B,C,D), los autovalores de A y los polos de G(s)](/content/figures/eng-editorial/c2-m4-abcd-a-gs.svg)
+
 #### Ejemplos
 
 **Ejemplos**
@@ -126,6 +130,8 @@ Para controlar por computadora se discretiza el modelo con el periodo \(T_s\). L
 y el modelo discreto es \(\mathbf{x}[k+1] = A_d\,\mathbf{x}[k] + B_d\,\mathbf{u}[k]\). (El cálculo de \(e^{A T_s}\) es el tema del próximo módulo.) Si \(A\) es invertible, \(B_d = A^{-1}(A_d - I)B\).
 
 **Detecta el error**
+
+![Discretización exacta con ZOH de un modelo en espacio de estados continuo a discreto (Ad, Bd)](/content/figures/eng-editorial/c2-m4-discretizacion-estados.svg)
 
 #### Ejemplos
 

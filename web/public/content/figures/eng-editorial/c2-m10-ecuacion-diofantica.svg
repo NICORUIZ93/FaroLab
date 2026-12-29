@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Diseño polinomial: la ecuación diofántica A(s)Ac(s) + B(s)Bc(s) = A_cl(s)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Diseño polinomial: la ecuación diofántica A(s)Ac(s) + B(s)Bc(s) = A_cl(s)</text>
+
+  <!-- Closed-loop polynomial diagram -->
+  <rect x="36" y="80" width="74" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="73" y="109" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">r(s)</text>
+  <circle cx="152" cy="104" r="16" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="152" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Σ</text>
+  <rect x="208" y="74" width="170" height="60" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="293" y="100.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Controlador C(s)</text>
+  <text x="293" y="117.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Bc(s) / Ac(s)</text>
+  <rect x="430" y="74" width="170" height="60" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="515" y="100.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Planta G(s)</text>
+  <text x="515" y="117.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">B(s) / A(s)</text>
+  <rect x="666" y="80" width="114" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="723" y="109" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Salida y(s)</text>
+  <line x1="110" y1="104" x2="134" y2="104" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="168" y1="104" x2="206" y2="104" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="378" y1="104" x2="428" y2="104" stroke="#d97706" stroke-width="2" marker-end="url(#arrA)"/>
+  <line x1="600" y1="104" x2="664" y2="104" stroke="#0d9488" stroke-width="2" marker-end="url(#arrT)"/>
+  <polyline points="632,104 632,166 152,166 152,122" fill="none" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr)"/>
+  <!-- Diophantine equation highlight -->
+  <rect x="36" y="198" width="748" height="122" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="410" y="238.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Denominador de lazo cerrado = polinomio deseado A_cl(s):</text>
+  <text x="410" y="255.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">A(s)·Ac(s)  +  B(s)·Bc(s)  =  A_cl(s)</text>
+  <text x="410" y="272.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Igualar coeficientes de cada potencia sᵏ produce un sistema lineal M · θ = a_cl</text>
+  <text x="410" y="289.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">que entrega directamente los coeficientes del controlador (Ac, Bc)</text>
+</svg>

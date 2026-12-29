@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Matriz de transición discreta Φ[k] = Adᵏ: saltos de muestra en muestra">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Matriz de transición discreta Φ[k] = Adᵏ: saltos de muestra en muestra</text>
+
+  <rect x="40" y="88" width="128" height="66" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="104" y="117.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Estado inicial</text>
+  <text x="104" y="134.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">x[0]</text>
+  <rect x="228" y="88" width="128" height="66" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="292" y="117.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Muestra k = 1</text>
+  <text x="292" y="134.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">x[1] = Ad·x[0]</text>
+  <rect x="416" y="88" width="138" height="66" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="485" y="117.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Muestra k = 2</text>
+  <text x="485" y="134.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">x[2] = Ad²·x[0]</text>
+  <rect x="614" y="88" width="166" height="66" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="697" y="117.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Muestra k</text>
+  <text x="697" y="134.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">x[k] = Adᵏ·x[0] + Σ</text>
+  <line x1="168" y1="121" x2="226" y2="121" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="356" y1="121" x2="414" y2="121" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="554" y1="121" x2="612" y2="121" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)" stroke-dasharray="5,3"/>
+  <text x="197" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">× Ad</text>
+  <text x="385" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">× Ad</text>
+  <text x="583" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed">× Adᵏ⁻²</text>
+  <!-- Bottom formula card -->
+  <rect x="40" y="196" width="740" height="122" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="410" y="245" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Solución discreta completa (sin integrales, solo suma finita):</text>
+  <text x="410" y="262" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">x[k] = Adᵏ · x[0]  +  Σ(j = 0 → k−1)  Ad^(k−1−j) · Bd · u[j]</text>
+  <text x="410" y="279" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Estabilidad asintótica ⇔ todos los autovalores de Ad cumplen |λᵢ(Ad)| &lt; 1</text>
+</svg>

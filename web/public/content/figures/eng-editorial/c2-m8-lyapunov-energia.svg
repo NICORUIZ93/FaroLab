@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" width="820" height="370" role="img" aria-label="Estabilidad de Lyapunov: si la «energía» V(x) solo decrece, el sistema converge">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="370" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Estabilidad de Lyapunov: si la «energía» V(x) solo decrece, el sistema converge</text>
+
+  <!-- Contour plot left -->
+  <rect x="34" y="60" width="390" height="286" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <ellipse cx="229" cy="204" rx="145" ry="105" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <ellipse cx="229" cy="204" rx="100" ry="72" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.6"/>
+  <ellipse cx="229" cy="204" rx="56" ry="40" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="60" y1="204" x2="398" y2="204" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="229" y1="330" x2="229" y2="76" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr)"/>
+  <!-- Trajectory crossing contours inward -->
+  <path d="M 358,150 C 330,120 278,130 264,162 C 254,186 244,196 232,202" fill="none" stroke="#0d9488" stroke-width="2.8" marker-end="url(#arrT)"/>
+  <circle cx="229" cy="204" r="5" fill="#0f172a"/>
+  <text x="238" y="220" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">x = 0</text>
+  <text x="116" y="128" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600" fill="#1d4ed8">V(x) = c₃</text>
+  <text x="150" y="158" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600" fill="#1d4ed8">c₂</text>
+  <text x="186" y="182" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600" fill="#1d4ed8">c₁</text>
+  <text x="344" y="138" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">V̇(x) &lt; 0</text>
+  <!-- Right criteria -->
+  <rect x="448" y="68" width="338" height="86" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="617" y="99" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Energía positiva definida</text>
+  <text x="617" y="116" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">V(0) = 0   y   V(x) &gt; 0  para todo x ≠ 0</text>
+  <text x="617" y="133" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Forma un «cuenco» con mínimo en 0</text>
+  <rect x="448" y="170" width="338" height="86" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="617" y="201" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Derivada a lo largo de la dinámica</text>
+  <text x="617" y="218" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">V̇(x) = ∇V(x) · f(x) ≤ 0  →  Estable</text>
+  <text x="617" y="235" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">V̇(x) &lt; 0  (x ≠ 0)  →  Asintóticamente estable</text>
+  <rect x="448" y="272" width="338" height="68" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="617" y="302.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Ventaja clave en no lineales</text>
+  <text x="617" y="319.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Certifica estabilidad SIN resolver ẋ = f(x)</text>
+</svg>

@@ -46,6 +46,8 @@ Un sistema es **controlable** si la entrada puede llevar el estado desde cualqui
 
 y el sistema es controlable **si y solo si \(\mathcal{C}\) tiene rango completo \(n\)** (para una entrada, equivale a \(\det\mathcal{C}\neq 0\)).
 
+![Criterio de controlabilidad de Kalman: matriz C = (B AB ... A^(n-1)B) de rango completo vs modo incontrolable](/content/figures/eng-editorial/c2-m6-controlabilidad-kalman.svg)
+
 #### Ejemplos
 
 **Ejemplos**
@@ -85,6 +87,8 @@ Un sistema es **observable** si, midiendo solo la salida \(y\) durante un rato, 
 
 y el sistema es observable si y solo si \(\mathcal{O}\) tiene rango completo \(n\). Es el concepto **dual** de la controlabilidad (cambiando \(A\to A^T\), \(B\to C^T\)).
 
+![Observabilidad: reconstrucción del estado interno x(0) desde y(t) mediante la matriz O y dualidad con controlabilidad](/content/figures/eng-editorial/c2-m6-observabilidad-dualidad.svg)
+
 #### Ejemplos
 
 **Ejemplos**
@@ -119,6 +123,8 @@ paso: \(\begin{bmatrix}1&0\\-1&0\end{bmatrix}\) tiene rango 1: no es observable.
 Si el sistema es controlable, la realimentación \(u = -K\mathbf{x}\) cambia la dinámica a \(\dot{\mathbf{x}} = (A - BK)\mathbf{x}\), y se pueden poner los polos de \((A-BK)\) **donde se quiera**. El método: igualar \(\det(sI - (A-BK))\) al polinomio deseado y despejar \(K\) (fórmula de Ackermann para el caso general).
 
 > **Error común:** pedir polos extremadamente rápidos (p. ej. \(s=-200\)). El actuador real se satura de inmediato; hay que elegir polos realistas según el ancho de banda físico.
+
+![Realimentación de estados u = -Kx que traslada los autovalores de A a los polos deseados de A - BK](/content/figures/eng-editorial/c2-m6-ubicacion-polos-kx.svg)
 
 #### Ejemplos
 

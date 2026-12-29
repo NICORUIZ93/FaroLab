@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Control LQG = Regulador LQR + Filtro de Kalman (certeza equivalente)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Control LQG = Regulador LQR + Filtro de Kalman (certeza equivalente)</text>
+
+  <rect x="290" y="74" width="240" height="68" rx="9" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+  <text x="410" y="96" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Planta estocástica</text>
+  <text x="410" y="113" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">x[k+1] = Ax[k] + Bu[k] + w[k]</text>
+  <text x="410" y="130" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">y[k] = Cx[k] + v[k]</text>
+  <!-- Noise inputs -->
+  <text x="410" y="56" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">Ruido de proceso w[k] ~ N(0, Q_w)</text>
+  <line x1="410" y1="60" x2="410" y2="72" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrR)"/>
+  <text x="642" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">Ruido sensor v[k] ~ N(0, R_v)</text>
+  <!-- Kalman filter -->
+  <rect x="482" y="206" width="260" height="74" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="612" y="231" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Filtro de Kalman (óptimo)</text>
+  <text x="612" y="248" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Minimiza E{‖x − x̂‖²}</text>
+  <text x="612" y="265" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Entrega estado limpio x̂[k]</text>
+  <!-- LQR -->
+  <rect x="78" y="206" width="246" height="74" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="201" y="231" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Ganancia LQR (óptima)</text>
+  <text x="201" y="248" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">u[k] = −K_lqr · x̂[k]</text>
+  <text x="201" y="265" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Minimiza E{Σ xᵀQx + uᵀRu}</text>
+  <!-- Arrows -->
+  <polyline points="530,108 612,108 612,204" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="624" y="160" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">y[k]</text>
+  <line x1="482" y1="243" x2="326" y2="243" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arrT)"/>
+  <text x="404" y="233" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0d9488">x̂[k]</text>
+  <polyline points="201,206 201,108 288,108" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrB)"/>
+  <text x="174" y="160" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">u[k]</text>
+  <!-- u[k] copy into Kalman -->
+  <polyline points="201,172 560,172 560,204" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrB)"/>
+  <text x="382" y="166" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#2563eb">copia de u[k] para predicción</text>
+  <text x="410" y="330" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#475569">Separación estocástica: LQR y Kalman se diseñan independientemente (pero verifica siempre márgenes de robustez)</text>
+</svg>

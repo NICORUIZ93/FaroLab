@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="Control Predictivo (MPC): horizonte deslizante con restricciones">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="380" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Control Predictivo (MPC): horizonte deslizante con restricciones</text>
+
+  <rect x="34" y="58" width="752" height="296" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Vertical present line k -->
+  <rect x="330" y="72" width="380" height="252" fill="#f8fafc"/>
+  <line x1="330" y1="72" x2="330" y2="332" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="330" y="346" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Ahora (k)</text>
+  <text x="190" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#64748b">Pasado (medido)</text>
+  <text x="520" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">Horizonte de predicción N_p</text>
+  <!-- Top half: output y(k) and reference -->
+  <line x1="60" y1="204" x2="754" y2="204" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="60" y1="126" x2="740" y2="126" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="744" y="130" font-family="system-ui,sans-serif" font-size="11" fill="#475569">r</text>
+  <!-- Past y -->
+  <polyline points="72,190 130,188 190,180 250,170 330,156" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+  <!-- Predicted y -->
+  <polyline points="330,156 400,140 470,131 540,127 610,126 680,126" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="6,3"/>
+  <text x="515" y="118" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">Salida predicha ŷ(k+j|k)</text>
+  <!-- Bottom half: control u(k) with u_max -->
+  <line x1="60" y1="234" x2="740" y2="234" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="744" y="238" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#dc2626">u_max</text>
+  <!-- Past u -->
+  <polyline points="72,302 150,302 150,278 240,278 240,256 330,256" fill="none" stroke="#475569" stroke-width="2.2"/>
+  <!-- Optimal u* sequence (first step highlighted) -->
+  <polyline points="330,238 400,238" fill="none" stroke="#0d9488" stroke-width="4"/>
+  <polyline points="400,238 400,260 470,260 470,276 540,276 540,282 610,282" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4,3"/>
+  <rect x="332" y="242" width="66" height="46" rx="6" fill="#dcfce7" stroke="#0d9488"/>
+  <text x="365" y="261" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#166534">Aplica</text>
+  <text x="365" y="276" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#166534">u*[k]</text>
+  <text x="530" y="306" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#b45309">Resto de la secuencia se descarta y se recalcula en k+1</text>
+</svg>

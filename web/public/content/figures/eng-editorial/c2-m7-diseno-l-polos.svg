@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Diseño de L: polos del observador 2× a 5× más rápidos que el controlador">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Diseño de L: polos del observador 2× a 5× más rápidos que el controlador</text>
+
+  <!-- s-plane -->
+  <rect x="34" y="60" width="440" height="276" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Shaded observer band -->
+  <rect x="76" y="84" width="140" height="236" fill="#fef3c7" opacity="0.65"/>
+  <!-- Shaded controller band -->
+  <rect x="278" y="84" width="110" height="236" fill="#dbeafe" opacity="0.6"/>
+  <line x1="56" y1="202" x2="458" y2="202" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="422" y1="326" x2="422" y2="78" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="452" y="194" font-family="system-ui,sans-serif" font-size="12" fill="#0f172a">σ</text>
+  <text x="430" y="92" font-family="system-ui,sans-serif" font-size="12" fill="#0f172a">jω</text>
+  <!-- Controller poles -->
+  <text x="330" y="154" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#2563eb">×</text>
+  <text x="330" y="258" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#2563eb">×</text>
+  <text x="333" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">Controlador</text>
+  <text x="333" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#1d4ed8">A − BK</text>
+  <!-- Observer poles -->
+  <text x="150" y="168" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#d97706">×</text>
+  <text x="150" y="244" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#d97706">×</text>
+  <text x="146" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#b45309">Observador</text>
+  <text x="146" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#b45309">A − LC (2×–5×)</text>
+  <text x="146" y="308" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#dc2626">← Muy rápido = amplifica ruido</text>
+  <!-- Right recipe -->
+  <rect x="496" y="68" width="294" height="118" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="643" y="106.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Receta dual para hallar L</text>
+  <text x="643" y="123.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1. Usa (Aᵀ, Cᵀ) como si fuera (A, B)</text>
+  <text x="643" y="140.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">2. Halla K_dual para los polos de obs.</text>
+  <text x="643" y="157.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">3. Transpón:  L = K_dualᵀ</text>
+  <rect x="496" y="206" width="294" height="124" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="643" y="239" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Compromiso de ingeniería</text>
+  <text x="643" y="256" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• Lento (&lt; 2×): x̂ llega tarde al control</text>
+  <text x="643" y="273" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• Ideal (2×–5×): error e→0 antes que x</text>
+  <text x="643" y="290" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• Extremo (&gt; 10×): L grande inyecta</text>
+  <text x="643" y="307" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">  ruido del sensor en u = −Kx̂</text>
+</svg>

@@ -49,6 +49,8 @@ En forma escalar, la ganancia es
 \boxed{K_k = \frac{P}{P + R_k}}
 \]
 
+![Ciclo predicción-actualización del filtro de Kalman y reducción de incertidumbre gaussiana al fusionar modelo y sensor](/content/figures/eng-editorial/c2-m9-kalman-ciclo.svg)
+
 #### Ejemplos
 
 **Ejemplos**
@@ -81,6 +83,8 @@ En la **predicción del modelo**: al crecer \(R_k\), \(K_k \to 0\), así que la 
 En la práctica nunca mides todos los estados sin ruido. El control **LQG** combina dos piezas óptimas: un **filtro de Kalman** estima el vector de estado \(\hat{x}[k]\) minimizando la varianza del error ante ruido de proceso y sensor, y un regulador **LQR** calcula la acción de control \(u[k] = -K\hat{x}[k]\). Gracias al principio de separación, ambos diseños pueden hacerse de forma independiente.
 
 **Marco teórico**
+
+![Arquitectura completa LQG: planta con ruido de proceso y medición conectada a filtro de Kalman y regulador LQR](/content/figures/eng-editorial/c2-m9-arquitectura-lqg.svg)
 
 #### Ejemplos
 

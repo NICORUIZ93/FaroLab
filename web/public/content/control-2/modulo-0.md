@@ -34,6 +34,8 @@ El curso tiene dos partes y un proyecto. En casi todos los módulos usas el **mi
 | 8 a 10 | Control óptimo y polinomial | ¿Cuál es la mejor ganancia? ¿Y si el sensor tiene ruido? |
 | 11 | Proyecto | ¿Funciona todo junto, con ruido, carga y límites? |
 
+![Lazo de control digital completo: referencia, microcontrolador, DAC/ZOH, planta continua y ADC cada Ts](/content/figures/eng-editorial/c2-m0-lazo-digital-mcu.svg)
+
 #### Ejemplos
 
 **Qué necesitas:** lápiz, calculadora y Python con NumPy, SciPy y Matplotlib. Los programas solo comprueban lo que ya hiciste a mano. Instálalos con `python3 -m pip install numpy scipy matplotlib`.
@@ -58,6 +60,7 @@ paso: \(1/0{,}02=50\) Hz.
 
 Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empieza el módulo 1. Si fallas alguna, el enlace te lleva justo al tema que te falta: repásalo y vuelve.
 
+![Mapa de diagnóstico de prerrequisitos para control moderno: 4 bloques de habilidades y umbral de entrada](/content/figures/eng-editorial/c2-m0-mapa-diagnostico.svg)
 
 #### Ejemplos
 **Pregunta 1**

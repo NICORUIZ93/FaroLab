@@ -58,6 +58,8 @@ A^T P + P A - P B R^{-1} B^T P + Q = 0 .
 
 \(Q\) debe ser semidefinida positiva y \(R\) definida positiva; si no, Riccati no converge.
 
+![Compromiso del costo cuadrático LQR entre Q (precisión del estado) y R (esfuerzo del actuador) vía Riccati](/content/figures/eng-editorial/c2-m8-lqr-compromiso-qr.svg)
+
 #### Ejemplos
 
 **Ejemplos**
@@ -90,6 +92,8 @@ El LQR produce ganancias \(K\) menores: el actuador se mueve menos (control más
 
 El LQR SISO tiene garantías clásicas de robustez: **margen de fase de al menos \(60^\circ\)** y **margen de ganancia infinito** hacia arriba (y hasta \(-6\,\text{dB}\) hacia abajo). Geométricamente, el Nyquist de \(K(sI-A)^{-1}B\) nunca entra en el círculo unitario centrado en \(-1\).
 
+![Garantía geométrica de robustez del LQR en el plano de Nyquist: disco prohibido de radio 1 centrado en (-1, 0)](/content/figures/eng-editorial/c2-m8-lqr-robustez-nyquist.svg)
+
 #### Ejemplos
 
 > **Error común:** elegir \(Q\) o \(R\) no definidas positivas; la ecuación de Riccati deja de tener solución estabilizante.
@@ -118,6 +122,8 @@ paso: El lazo sigue estable si la ganancia se multiplica por cualquier valor may
 1. \(V(0) = 0\) y \(V(x) > 0\) en cualquier otro punto.
 2. \(\dot V \le 0\) sobre las trayectorias. Entonces es estable.
 3. Si \(\dot V < 0\) fuera del origen, además vuelve al origen.
+
+![Estabilidad de Lyapunov: curvas de nivel de la función de energía V(x) y trayectorias entrando hacia el origen con V̇(x) < 0](/content/figures/eng-editorial/c2-m8-lyapunov-energia.svg)
 
 #### Ejemplos
 
@@ -154,6 +160,8 @@ Analiza \(\dot x = -2x\) con \(V = x^2\).
 2. Elige las acciones que minimizan el costo sin violar los límites.
 3. Aplica **solo la primera**.
 4. Mide y repite.
+
+![Control predictivo MPC con horizonte deslizante: predicción de salida, restricciones u_max y aplicación solo del primer paso](/content/figures/eng-editorial/c2-m8-mpc-horizonte-deslizante.svg)
 
 #### Ejemplos
 

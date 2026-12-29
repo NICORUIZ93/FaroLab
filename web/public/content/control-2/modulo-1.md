@@ -163,6 +163,8 @@ Para controlar una planta continua desde un microcontrolador necesitas su modelo
 G(z) = (1 - z^{-1})\,\mathcal{Z}\!\left\{\mathcal{L}^{-1}\!\left\{\frac{G_p(s)}{s}\right\}\right\}
 \]
 
+![Obtención paso a paso de G(z) con retenedor de orden cero ZOH y planta G(s)](/content/figures/eng-editorial/c2-m1-zoh-planta-gz.svg)
+
 #### Ejemplos
 
 ```pasos

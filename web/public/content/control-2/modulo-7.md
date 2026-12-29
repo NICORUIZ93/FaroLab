@@ -49,6 +49,8 @@ El **error de estimación** \(\mathbf{e} = \mathbf{x} - \hat{\mathbf{x}}\) evolu
 \boxed{\dot{\mathbf{e}} = (A - LC)\,\mathbf{e}}
 \]
 
+![Observador de Luenberger: copia del modelo interno corregida por la ganancia L y el error de salida y - ŷ](/content/figures/eng-editorial/c2-m7-observador-luenberger.svg)
+
 #### Ejemplos
 
 así que si los autovalores de \((A-LC)\) tienen parte real negativa, el error tiende a cero: el estimado alcanza al real.
@@ -77,6 +79,8 @@ Ubicar los polos de \((A-LC)\) es el **dual** de ubicar los de \((A-BK)\): mismo
 **Qué tan rápido:** el observador se elige **de 2 a 5 veces más rápido** (polos más a la izquierda) que el controlador, para que el error se extinga pronto sin amplificar demasiado el ruido de medición.
 
 > **Error común:** diseñar el observador más lento que el controlador. Entonces el control actúa sobre un estado estimado que aún no ha convergido, y el desempeño se degrada.
+
+![Ubicación de polos del observador (A - LC) entre 2 y 5 veces más rápidos que los polos del controlador (A - BK)](/content/figures/eng-editorial/c2-m7-diseno-l-polos.svg)
 
 #### Ejemplos
 
@@ -119,6 +123,7 @@ Al unir controlador y observador (se usa \(u = -K\hat{\mathbf{x}}\) con el estad
 
 Esto es el **principio de separación**: se diseñan \(K\) y \(L\) **por separado** y al juntarlos cada uno conserva sus polos.
 
+![Principio de separación: matriz aumentada triangular por bloques cuyos polos son la unión de A-BK y A-LC](/content/figures/eng-editorial/c2-m7-principio-separacion.svg)
 
 #### Ejemplos
 
