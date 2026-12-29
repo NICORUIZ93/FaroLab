@@ -1662,6 +1662,29 @@ ios14-coreml
 
 Entrenar y compilar un archivo `.mlpackage` requiere Create ML / Xcode; la creación de `MLMultiArray` de `CoreML` y el cálculo acotado en `[0, 1]` se ejecutan realmente en macOS con `swift test`.
 
+**Antes de empezar (una sola vez).** Este tema usa un paquete de práctica llamado `ruta-extra`. Créalo así y guarda dentro los archivos de abajo:
+
+```bash
+mkdir -p ruta-extra/Sources/RutaExtra ruta-extra/Tests/RutaExtraTests
+cd ruta-extra
+```
+
+`Package.swift`
+
+```swift
+// swift-tools-version: 6.0
+import PackageDescription
+
+let package = Package(
+    name: "RutaExtra",
+    platforms: [.macOS(.v14)],
+    targets: [
+        .target(name: "RutaExtra"),
+        .testTarget(name: "RutaExtraTests", dependencies: ["RutaExtra"]),
+    ]
+)
+```
+
 `Sources/RutaExtra/CoreMLRiesgo.swift`
 
 ```swift

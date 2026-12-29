@@ -690,6 +690,19 @@ pc4-locust
 
 Instala Locust en un entorno virtual (`python3 -m venv .venv && .venv/bin/pip install locust`), define `locustfile.py` y ejecútalo en modo `--headless` contra tu servicio local en `/productos`.
 
+Para tener algo que medir, crea este servidor mínimo (o usa tu propia API) y déjalo corriendo en **otra terminal** con `python3 servidor.py`:
+
+`servidor.py`
+
+```python
+import http.server
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self,*a): pass
+    def do_GET(self):
+        self.send_response(200 if self.path=='/productos' else 404); self.send_header('Content-Length','2'); self.end_headers(); self.wfile.write(b'ok')
+http.server.ThreadingHTTPServer(('127.0.0.1',8080),H).serve_forever()
+```
+
 `locustfile.py`
 
 ```python

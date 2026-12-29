@@ -731,7 +731,7 @@ nm muestra_lab | grep verificar_licencia | awk '{print $3}'
 
 ```salida
 http://c2.laboratorio.invalid/ping
-_verificar_licencia
+verificar_licencia
 ```
 
 #### Comprueba que funciona

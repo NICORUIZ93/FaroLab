@@ -667,6 +667,29 @@ ios11-storekit
 
 Las compras reales contra App Store Sandbox exigen Xcode con un archivo `.storekit` y cuenta Apple Developer; esta regla pura de verificación de estado de suscripción sí se ejecuta y prueba con `swift test`.
 
+**Antes de empezar (una sola vez).** Este tema usa un paquete de práctica llamado `ruta-extra`. Créalo así y guarda dentro los archivos de abajo:
+
+```bash
+mkdir -p ruta-extra/Sources/RutaExtra ruta-extra/Tests/RutaExtraTests
+cd ruta-extra
+```
+
+`Package.swift`
+
+```swift
+// swift-tools-version: 6.0
+import PackageDescription
+
+let package = Package(
+    name: "RutaExtra",
+    platforms: [.macOS(.v14)],
+    targets: [
+        .target(name: "RutaExtra"),
+        .testTarget(name: "RutaExtraTests", dependencies: ["RutaExtra"]),
+    ]
+)
+```
+
 `Sources/RutaExtra/StoreKitRegla.swift`
 
 ```swift
@@ -734,6 +757,8 @@ ios11-ci
 ```
 
 El disparo remoto del pipeline ocurre en GitHub o Xcode Cloud (no en local), pero puedes validar en una prueba Swift que tu archivo de workflow incluya runner macOS, `swift test` y `xcodebuild`.
+
+Sigue en el paquete `ruta-extra` que creaste en el tema «Compras dentro de la app y suscripciones con StoreKit 2», dentro de este módulo.
 
 `Sources/RutaExtra/ValidadorCI.swift`
 

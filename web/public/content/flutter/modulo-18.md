@@ -279,6 +279,13 @@ Subir binarios a ambas tiendas exige cuentas de desarrollador de pago (no ejecut
 flt18-tiendas
 ```
 
+**Antes de empezar (una sola vez).** Este tema usa un paquete de práctica llamado `aurora_extra`. Créalo así y guarda dentro los archivos de abajo:
+
+```bash
+flutter create --template=package aurora_extra
+cd aurora_extra
+```
+
 `lib/validador_tienda.dart`
 
 ```dart

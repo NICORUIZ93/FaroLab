@@ -1236,6 +1236,29 @@ ios13-widgets
 
 La extensión de widget exige un target `Widget Extension` en Xcode; la generación de entradas horarias de la línea de tiempo se prueba en Swift puro con `swift test`.
 
+**Antes de empezar (una sola vez).** Este tema usa un paquete de práctica llamado `ruta-extra`. Créalo así y guarda dentro los archivos de abajo:
+
+```bash
+mkdir -p ruta-extra/Sources/RutaExtra ruta-extra/Tests/RutaExtraTests
+cd ruta-extra
+```
+
+`Package.swift`
+
+```swift
+// swift-tools-version: 6.0
+import PackageDescription
+
+let package = Package(
+    name: "RutaExtra",
+    platforms: [.macOS(.v14)],
+    targets: [
+        .target(name: "RutaExtra"),
+        .testTarget(name: "RutaExtraTests", dependencies: ["RutaExtra"]),
+    ]
+)
+```
+
 `Sources/RutaExtra/WidgetTimeline.swift`
 
 ```swift
@@ -1299,6 +1322,8 @@ ios13-mapas
 
 El GPS físico y el diálogo de permiso del sistema requieren simulador o iPhone; `CLLocation.distance(from:)` de `CoreLocation` sí corre de verdad en macOS con `swift test`.
 
+Sigue en el paquete `ruta-extra` que creaste en el tema «Widgets de pantalla de inicio con WidgetKit y TimelineProvider», dentro de este módulo.
+
 `Sources/RutaExtra/MapasUbicacion.swift`
 
 ```swift
@@ -1356,6 +1381,8 @@ ios13-camara
 ```
 
 El sensor físico de cámara no existe en el simulador de iPhone; la máquina de estados de permisos se verifica con `swift test`.
+
+Sigue en el paquete `ruta-extra` que creaste en el tema «Mapas con MapKit y ubicación responsable con CoreLocation», dentro de este módulo.
 
 `Sources/RutaExtra/CamaraPermiso.swift`
 

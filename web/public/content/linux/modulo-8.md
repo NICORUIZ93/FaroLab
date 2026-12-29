@@ -227,6 +227,8 @@ dc6036d cambiar puerto a 9090
 c54f48c config inicial
 ```
 
+Los códigos de la izquierda (*hashes*) dependen de la fecha y el autor: los tuyos serán distintos.
+
 #### Comprueba que funciona
 
 1. Ejecuta `bash scripts/16d_git_flujo.sh` y comprueba los dos commits en `git log --oneline` (los hashes cortos cambian según la hora).

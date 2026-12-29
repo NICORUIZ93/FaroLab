@@ -399,6 +399,13 @@ Una trampa clásica en Flutter: GraphQL devuelve **HTTP 200** incluso cuando fal
 flt6-graphql
 ```
 
+**Antes de empezar (una sola vez).** Este tema usa un paquete de práctica llamado `aurora_extra`. Créalo así y guarda dentro los archivos de abajo:
+
+```bash
+flutter create --template=package aurora_extra
+cd aurora_extra
+```
+
 `lib/graphql_client.dart`
 
 ```dart

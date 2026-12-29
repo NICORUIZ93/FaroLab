@@ -1074,6 +1074,29 @@ Para números, fechas y monedas nunca concatenes símbolos a mano; usa `FormatSt
 ios10-localizacion
 ```
 
+**Antes de empezar (una sola vez).** Este tema usa un paquete de práctica llamado `ruta-extra`. Créalo así y guarda dentro los archivos de abajo:
+
+```bash
+mkdir -p ruta-extra/Sources/RutaExtra ruta-extra/Tests/RutaExtraTests
+cd ruta-extra
+```
+
+`Package.swift`
+
+```swift
+// swift-tools-version: 6.0
+import PackageDescription
+
+let package = Package(
+    name: "RutaExtra",
+    platforms: [.macOS(.v14)],
+    targets: [
+        .target(name: "RutaExtra"),
+        .testTarget(name: "RutaExtraTests", dependencies: ["RutaExtra"]),
+    ]
+)
+```
+
 `Sources/RutaExtra/Localizacion.swift`
 
 ```swift
@@ -1129,6 +1152,8 @@ ios10-instruments
 ```
 
 La interfaz gráfica de Instruments requiere abrir el proyecto en Xcode (`Product > Profile`); en terminal puedes probar la instrumentación con `OSSignposter` directamente con `swift test`.
+
+Sigue en el paquete `ruta-extra` que creaste en el tema «Localización e internacionalización con String Catalogs y Locale», dentro de este módulo.
 
 `Sources/RutaExtra/Rendimiento.swift`
 

@@ -322,6 +322,13 @@ El método **`shouldRepaint`** decide si Flutter debe volver a ejecutar `paint`:
 flt9-custompainter
 ```
 
+**Antes de empezar (una sola vez).** Este tema usa un paquete de práctica llamado `aurora_extra`. Créalo así y guarda dentro los archivos de abajo:
+
+```bash
+flutter create --template=package aurora_extra
+cd aurora_extra
+```
+
 `lib/anillo_progreso.dart`
 
 <details>

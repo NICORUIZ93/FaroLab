@@ -1033,6 +1033,29 @@ ios12-sign-in-apple
 
 El diálogo nativo `SignInWithAppleButton` requiere capacidad firmada con cuenta Apple Developer; la lógica de conservación de perfil ante valores `nil` se comprueba con `swift test`.
 
+**Antes de empezar (una sola vez).** Este tema usa un paquete de práctica llamado `ruta-extra`. Créalo así y guarda dentro los archivos de abajo:
+
+```bash
+mkdir -p ruta-extra/Sources/RutaExtra ruta-extra/Tests/RutaExtraTests
+cd ruta-extra
+```
+
+`Package.swift`
+
+```swift
+// swift-tools-version: 6.0
+import PackageDescription
+
+let package = Package(
+    name: "RutaExtra",
+    platforms: [.macOS(.v14)],
+    targets: [
+        .target(name: "RutaExtra"),
+        .testTarget(name: "RutaExtraTests", dependencies: ["RutaExtra"]),
+    ]
+)
+```
+
 `Sources/RutaExtra/SignInApple.swift`
 
 ```swift
@@ -1103,6 +1126,8 @@ ios12-push
 ```
 
 El envío real por APNs requiere llave `.p8` de cuenta Apple Developer y un iPhone físico (o archivo `.apns` arrastrado al simulador); el formateo del token y la decodificación del payload se verifican con `swift test`.
+
+Sigue en el paquete `ruta-extra` que creaste en el tema «Autenticación con Sign in with Apple (AuthenticationServices)», dentro de este módulo.
 
 `Sources/RutaExtra/PushAPNs.swift`
 

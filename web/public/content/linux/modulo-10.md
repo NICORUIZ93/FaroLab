@@ -242,6 +242,7 @@ Instala `logrotate` (`sudo apt-get install -y logrotate`). El guion crea un regi
 
 ```bash
 mkdir -p /tmp/aurora-sys/logs-rotar
+chmod 755 /tmp/aurora-sys/logs-rotar   # logrotate rechaza carpetas que el grupo puede escribir
 dd if=/dev/zero bs=1024 count=4 2>/dev/null | tr '\0' 'A' > /tmp/aurora-sys/logs-rotar/aurora.log
 logrotate -f -s /tmp/lr.state docs/logrotate-aurora.conf
 ls -la /tmp/aurora-sys/logs-rotar | awk '{print $5, $9}' | grep aurora

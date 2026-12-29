@@ -218,9 +218,13 @@ sudo bash scripts/13d_lvm_raid.sh
 Para crear un espejo RAID 1 en dos discos de prueba (`L3` y `L4`) y revisar su estado en `/proc/mdstat`:
 
 ```bash
+truncate -s 64M r1.img r2.img
+L3=$(sudo losetup --find --show r1.img)
+L4=$(sudo losetup --find --show r2.img)
 sudo mdadm --create /dev/md0 --level=1 --raid-devices=2 "$L3" "$L4"
 cat /proc/mdstat
 sudo mdadm --stop /dev/md0
+sudo losetup -d "$L3" "$L4" && rm r1.img r2.img
 ```
 
 ```salida
