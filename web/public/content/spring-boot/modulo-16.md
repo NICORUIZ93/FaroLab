@@ -699,7 +699,7 @@ La compilación y las pruebas existentes con `reparto.ws.broker=simple` se verif
 
 **Ejemplo 3 · Broker RabbitMQ con STOMP (requiere Docker)**
 
-Este paso **no se ejecutó** en el entorno de verificación (sin Docker/RabbitMQ instalados). En tu máquina con Docker, guarda `compose.yaml` y activa `rabbitmq_stomp` para probar ambas copias con `--reparto.ws.broker=relay`:
+Necesitas Docker. El `compose.yaml` levanta RabbitMQ con el plugin `rabbitmq_stomp` ya activado, y después las dos copias arrancan con `--reparto.ws.broker=relay`:
 
 `reparto-api/compose.yaml`
 

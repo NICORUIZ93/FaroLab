@@ -17,7 +17,7 @@
   <circle cx="176" cy="212" r="76" fill="none" stroke="#2563eb" stroke-width="2.2"/>
   <circle cx="176" cy="212" r="40" fill="none" stroke="#93c5fd" stroke-width="1.6"/>
   <!-- Constraint curve g(x,y) = c tangent to middle circle at (230, 158) -->
-  <path d="M 150,96 Q 226,154 360,260" fill="none" stroke="#d97706" stroke-width="3"/>
+  <path d="M 166,94 L 330,258" fill="none" stroke="#d97706" stroke-width="3"/>
   <circle cx="230" cy="158" r="6" fill="#0f172a"/>
   <!-- Collinear gradients at tangency -->
   <line x1="230" y1="158" x2="276" y2="112" stroke="#2563eb" stroke-width="2.8" marker-end="url(#arrB)"/>

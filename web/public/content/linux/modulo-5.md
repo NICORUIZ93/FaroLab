@@ -221,7 +221,7 @@ Para crear un espejo RAID 1 en dos discos de prueba (`L3` y `L4`) y revisar su e
 truncate -s 64M r1.img r2.img
 L3=$(sudo losetup --find --show r1.img)
 L4=$(sudo losetup --find --show r2.img)
-sudo mdadm --create /dev/md0 --level=1 --raid-devices=2 "$L3" "$L4"
+sudo mdadm --create /dev/md0 --run --level=1 --raid-devices=2 "$L3" "$L4"
 cat /proc/mdstat
 sudo mdadm --stop /dev/md0
 sudo losetup -d "$L3" "$L4" && rm r1.img r2.img
@@ -230,8 +230,10 @@ sudo losetup -d "$L3" "$L4" && rm r1.img r2.img
 ```salida
 Personalities : [raid1]
 md0 : active raid1 loop3[1] loop2[0]
-      63424 blocks super 1.2 [2/2] [UU]
+      64512 blocks super 1.2 [2/2] [UU]
 ```
+
+`--run` hace que `mdadm` cree el espejo sin detenerse a preguntar `Continue creating array?`. Los nombres `loopN` cambian según tu equipo, y justo después de crearlo puede salir una línea `resync`: los dos discos se están igualando.
 
 #### Comprueba que funciona
 
