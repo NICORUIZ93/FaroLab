@@ -12,9 +12,13 @@ export interface PidSample {
 }
 
 export interface PidMetrics {
-  overshootPct: number;
+  /** Sobre el valor final teórico; null si el lazo es inestable. */
+  overshootPct: number | null;
   settlingTimeS: number | null;
-  steadyError: number;
+  /** e(∞) = 1 − y(∞); null si el lazo es inestable (no hay valor final). */
+  steadyError: number | null;
+  /** y(∞) teórico: 1 con integral; Kp/(1+Kp) sin ella; null si es inestable. */
+  finalValue: number | null;
   peakY: number;
   peakT: number;
   unstable: boolean;
@@ -34,7 +38,10 @@ export function simulatePidStep(p: PidParams, tMax = 10, dt = 0.01): { samples: 
   const samples: PidSample[] = [{ t: 0, y: 0 }];
   let peakY = 0;
   let peakT = 0;
-  let unstable = false;
+  // Lazo cerrado: s³ + (2+Kd)s² + (1+Kp)s + Ki = 0. Routh-Hurwitz: estable si (2+Kd)(1+Kp) > Ki.
+  // Se decide con la ecuación, no mirando 10 s de curva: una inestabilidad lenta tarda más en verse.
+  const unstable = (2 + p.kd) * (1 + p.kp) <= p.ki;
+  const finalValue = unstable ? null : p.ki > 0 ? 1 : p.kp / (1 + p.kp);
 
   const deriv = (sy: number, sdy: number, sie: number): [number, number, number] => {
     const e = 1 - sy;
@@ -54,10 +61,7 @@ export function simulatePidStep(p: PidParams, tMax = 10, dt = 0.01): { samples: 
     dy += (dt / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
     ie += (dt / 6) * (k1i + 2 * k2i + 2 * k3i + k4i);
 
-    if (!Number.isFinite(y) || Math.abs(y) > 20) {
-      unstable = true;
-      break;
-    }
+    if (!Number.isFinite(y) || Math.abs(y) > 20) break; // ya se salió por mucho de la gráfica
     const t = i * dt;
     if (i % 5 === 0) samples.push({ t, y });
     if (y > peakY) {
@@ -66,24 +70,23 @@ export function simulatePidStep(p: PidParams, tMax = 10, dt = 0.01): { samples: 
     }
   }
 
-  const finalY = samples[samples.length - 1]?.y ?? 0;
-  const steadyError = 1 - finalY;
-  const overshootPct = finalY > 0.05 ? Math.max(0, ((peakY - finalY) / finalY) * 100) : 0;
-
+  const steadyError = finalValue === null ? null : 1 - finalValue;
+  let overshootPct: number | null = null;
   let settlingTimeS: number | null = null;
-  if (!unstable && finalY > 0.05) {
-    const tol = 0.02 * Math.max(1, Math.abs(finalY));
-    let lastOut = -1;
-    for (let i = 0; i < samples.length; i++) {
-      if (Math.abs(samples[i].y - finalY) > tol) lastOut = i;
-    }
-    if (lastOut < samples.length - 1) {
-      settlingTimeS = samples[lastOut + 1].t;
+  if (finalValue !== null) {
+    overshootPct = finalValue > 0 ? Math.max(0, ((peakY - finalValue) / finalValue) * 100) : 0;
+    if (finalValue > 0) {
+      const tol = 0.02 * finalValue;
+      let lastOut = -1;
+      for (let i = 0; i < samples.length; i++) {
+        if (Math.abs(samples[i].y - finalValue) > tol) lastOut = i;
+      }
+      if (lastOut < samples.length - 1) settlingTimeS = samples[lastOut + 1].t;
     }
   }
 
   return {
     samples,
-    metrics: { overshootPct, settlingTimeS, steadyError, peakY, peakT, unstable },
+    metrics: { overshootPct, settlingTimeS, steadyError, finalValue, peakY, peakT, unstable },
   };
 }

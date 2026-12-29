@@ -21,8 +21,9 @@ export class PidSimComponent {
   });
 
   readonly refY = computed(() => this.yy(1));
-  readonly bandTopY = computed(() => this.yy(1.02));
-  readonly bandBotY = computed(() => this.yy(0.98));
+  /** Banda de ±2 % alrededor del valor final (con solo P no es 1). */
+  readonly bandTopY = computed(() => this.yy((this.sim().metrics.finalValue ?? 1) * 1.02));
+  readonly bandBotY = computed(() => this.yy((this.sim().metrics.finalValue ?? 1) * 0.98));
 
   readonly peakPoint = computed(() => {
     const m = this.sim().metrics;

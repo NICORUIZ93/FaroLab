@@ -24,21 +24,26 @@
       <div class="readouts">
         <div class="metric">
           <span class="k">Sobreimpulso Mp</span>
-          <span class="v">{{ fmt(sim().metrics.overshootPct, 1) }} %</span>
+          <span class="v">{{ sim().metrics.overshootPct !== null ? fmt(sim().metrics.overshootPct!, 1) + ' %' : '—' }}</span>
         </div>
         <div class="metric">
           <span class="k">Error final e(∞)</span>
-          <span class="v">{{ fmt(sim().metrics.steadyError, 3) }}</span>
+          <span class="v">{{ sim().metrics.steadyError !== null ? fmt(sim().metrics.steadyError!, 3) : '—' }}</span>
         </div>
         <div class="metric">
           <span class="k">Establecimiento ts (±2 %)</span>
-          <span class="v">{{ sim().metrics.settlingTimeS !== null ? fmt(sim().metrics.settlingTimeS!, 2) + ' s' : '> 10 s' }}</span>
+          <span class="v">{{ sim().metrics.unstable ? '—' : sim().metrics.settlingTimeS !== null ? fmt(sim().metrics.settlingTimeS!, 2) + ' s' : sim().metrics.finalValue ? '> 10 s' : '—' }}</span>
         </div>
         <div class="metric">
           <span class="k">Planta controlada</span>
           <span class="v">1 / (s² + 2s + 1)</span>
         </div>
       </div>
+
+      @if (sim().metrics.unstable) {
+        <p class="inestable" role="status">Lazo inestable: Ki ≥ (2 + Kd)(1 + Kp). La salida no se estabiliza; baja Ki o sube Kp o Kd.</p>
+      }
+      <p class="nota">La acción D se calcula sobre la salida (−Kd·dy/dt) para evitar el salto al cambiar la referencia.</p>
     </div>
 
     <div class="pid-plot">
@@ -56,7 +61,7 @@
         <!-- Response curve -->
         <path [attr.d]="pathD()" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
         <!-- Peak marker -->
-        @if (sim().metrics.overshootPct > 1) {
+        @if ((sim().metrics.overshootPct ?? 0) > 1) {
           <circle [attr.cx]="peakPoint().x" [attr.cy]="peakPoint().y" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
         }
         <text x="160" y="15" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Respuesta al escalón y(t) vs. referencia r = 1</text>
