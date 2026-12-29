@@ -295,6 +295,72 @@ Un identificador en cada grupo. Los montos son enteros en pesos: nunca guardes d
 
 **Rompe y comprueba · 2 min:** cambia un solo carácter de la firma antes de ejecutar `aurora/src/probar-firma.ts`. La verificación debe rechazar el mensaje alterado (evitando webhooks falsificados); vuelve a poner la firma válida para verlo aprobar.
 
+### Tema 4: Reintentos con *backoff* exponencial y cola de fallos (DLQ) en Node.js · Integración · 40 min
+
+#### Explicación
+
+Reintentar inmediatamente en bucle contra una pasarela saturada empeora la caída (*retry storm*). El patrón profesional aplica **espera exponencial** (`base * 2^(intento-1)`) entre intentos y, si se agotan los reintentos sin éxito, deriva el mensaje a una **cola de mensajes fallidos (DLQ)** con el motivo y el número de intentos para inspeccionarlo y reprocesarlo después sin perder ningún cobro.
+
+#### Ejemplos
+
+```animacion
+sa6-backoff-dlq
+```
+
+Crea `backoff-dlq.mjs` para ver una operación que se recupera en el tercer intento y otra que termina aislada en la DLQ:
+
+```javascript
+import { setTimeout as delay } from 'node:timers/promises';
+
+const dlq = [];
+
+async function conReintentos(tarea, maxIntentos = 3, baseMs = 15) {
+  for (let intento = 1; intento <= maxIntentos; intento++) {
+    try {
+      return await tarea(intento);
+    } catch (err) {
+      if (intento === maxIntentos) {
+        dlq.push({ error: err.message, intentos: intento });
+        return null;
+      }
+      const espera = baseMs * 2 ** (intento - 1);
+      console.log(`Intento ${intento} falló (${err.message}); reintento en ${espera} ms`);
+      await delay(espera);
+    }
+  }
+}
+
+const ok = await conReintentos(async n => {
+  if (n < 3) throw new Error('503 Pasarela ocupada');
+  return 'COBRO-OK';
+});
+console.log('Resultado operación recuperada:', ok);
+
+await conReintentos(async () => {
+  throw new Error('402 Tarjeta rechazada');
+});
+console.log('Mensajes en DLQ:', JSON.stringify(dlq));
+```
+
+```bash
+node backoff-dlq.mjs
+```
+
+```salida
+Intento 1 falló (503 Pasarela ocupada); reintento en 15 ms
+Intento 2 falló (503 Pasarela ocupada); reintento en 30 ms
+Resultado operación recuperada: COBRO-OK
+Intento 1 falló (402 Tarjeta rechazada); reintento en 15 ms
+Intento 2 falló (402 Tarjeta rechazada); reintento en 30 ms
+Mensajes en DLQ: [{"error":"402 Tarjeta rechazada","intentos":3}]
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node backoff-dlq.mjs` y comprueba que la espera se duplica (`15 ms` → `30 ms`) y el fallo permanente queda registrado en `dlq`.
+2. **Rompe y comprueba:** cambia `maxIntentos` a `2` en la primera llamada. La pasarela que solo responde en el intento 3 dejará de recuperarse y acabará en la DLQ.
+3. **Si no ves eso:** revisa que la función pasada a `conReintentos` sea `async` o devuelva una promesa para que `await` capture sus rechazos.
+
 ## Autoevaluación del capítulo
 
 ```practica

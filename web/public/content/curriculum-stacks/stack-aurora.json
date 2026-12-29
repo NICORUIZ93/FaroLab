@@ -173,7 +173,7 @@
    "id": "3",
    "kind": "current",
    "title": null,
-   "topicCount": 4,
+   "topicCount": 5,
    "topics": [
     {
      "title": "Autenticación con JWT",
@@ -215,6 +215,17 @@
       "module": "3",
       "order": 4,
       "fragment": "tema-4-limite-de-peticiones-rate-limiting-con-ventana-fija-y-429"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Contraseñas seguras con node:crypto (scrypt + sal + timingSafeEqual)",
+     "status": "actual",
+     "current": {
+      "module": "3",
+      "order": 5,
+      "fragment": "tema-5-contrasenas-seguras-con-node-crypto-scrypt-sal-timingsafeequal"
      },
      "sources": [],
      "courseSources": []
@@ -288,7 +299,7 @@
    "id": "5",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Arquitectura orientada a eventos",
@@ -322,6 +333,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "EventEmitter y AbortController: cancelación asíncrona y fugas de listeners",
+     "status": "actual",
+     "current": {
+      "module": "5",
+      "order": 4,
+      "fragment": "tema-4-eventemitter-y-abortcontroller-cancelacion-asincrona-y-fugas-de-listeners"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -329,7 +351,7 @@
    "id": "6",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Idempotencia: nunca cobrar dos veces",
@@ -363,6 +385,17 @@
      },
      "sources": [],
      "courseSources": []
+    },
+    {
+     "title": "Reintentos con backoff exponencial y cola de fallos (DLQ) en Node.js",
+     "status": "actual",
+     "current": {
+      "module": "6",
+      "order": 4,
+      "fragment": "tema-4-reintentos-con-backoff-exponencial-y-cola-de-fallos-dlq-en-node-js"
+     },
+     "sources": [],
+     "courseSources": []
     }
    ]
   },
@@ -370,7 +403,7 @@
    "id": "7",
    "kind": "current",
    "title": null,
-   "topicCount": 3,
+   "topicCount": 4,
    "topics": [
     {
      "title": "Pruebas unitarias",
@@ -401,6 +434,17 @@
       "module": "7",
       "order": 3,
       "fragment": "tema-3-regresiones-y-cobertura"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "Pruebas nativas con node:test, mock.fn y temporizadores simulados",
+     "status": "actual",
+     "current": {
+      "module": "7",
+      "order": 4,
+      "fragment": "tema-4-pruebas-nativas-con-node-test-mock-fn-y-temporizadores-simulados"
      },
      "sources": [],
      "courseSources": []

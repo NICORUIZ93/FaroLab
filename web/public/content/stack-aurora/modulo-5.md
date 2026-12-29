@@ -314,6 +314,53 @@ Luis sigue el pedido 8 y no recibe nada, aunque está conectado. Este ejemplo no
 
 **Rompe y comprueba · 2 min:** publica un evento con un `pedidoId` distinto al que escucha Luis y observa su conexión. Confirmarás que el filtro aísla el mensaje y Luis no recibe notificaciones ajenas; restaura el `pedidoId` original para verificar la entrega.
 
+### Tema 4: `EventEmitter` y `AbortController`: cancelación asíncrona y fugas de listeners · Integración · 40 min
+
+#### Explicación
+
+En sistemas reactivos de Node.js, registrar listeners con `.on()` sin retirarlos provoca **fugas de memoria** (`MaxListenersExceededWarning`). Usar `.once()` para eventos de un solo disparo limpia el listener automáticamente, y combinar operaciones asíncronas con **`AbortSignal.timeout(ms)`** garantiza que ninguna promesa o petición externa quede colgada para siempre.
+
+#### Ejemplos
+
+```animacion
+sa5-abort-events
+```
+
+Crea `cancelacion.mjs` para comprobar la limpieza automática con `once` y la cancelación por tiempo límite:
+
+```javascript
+import { EventEmitter } from 'node:events';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const bus = new EventEmitter();
+bus.once('pedido.creado', id => console.log('Evento recibido una sola vez:', id));
+bus.emit('pedido.creado', 'PED-901');
+bus.emit('pedido.creado', 'PED-902');
+console.log('Listeners restantes tras once:', bus.listenerCount('pedido.creado'));
+
+try {
+  await delay(200, 'nunca-llega', { signal: AbortSignal.timeout(40) });
+} catch (err) {
+  console.log('Cancelación por timeout:', err.name);
+}
+```
+
+```bash
+node cancelacion.mjs
+```
+
+```salida
+Evento recibido una sola vez: PED-901
+Listeners restantes tras once: 0
+Cancelación por timeout: AbortError
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node cancelacion.mjs` y comprueba que `PED-902` no se procesa y el contador queda en `0`.
+2. **Rompe y comprueba:** cambia `AbortSignal.timeout(40)` a `AbortSignal.timeout(500)`. La promesa se resolverá con `'nunca-llega'` sin entrar al `catch`.
+3. **Si no ves eso:** confirma que importas `setTimeout` desde `node:timers/promises` (la versión global con callback no acepta `{ signal }`).
+
 ## Autoevaluación del capítulo
 
 ```practica

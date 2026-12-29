@@ -109,3 +109,51 @@ export const SA9_GRACEFUL_SHUTDOWN: LiveCodeConfig = {
     },
   ],
 };
+
+export const SA3_CRYPTO_SCRYPT: LiveCodeConfig = {
+  title: 'node:crypto: contraseñas seguras con scrypt, sal aleatoria y timingSafeEqual',
+  steps: [
+    {
+      caption: 'Dos hashes de la misma contraseña salen distintos por la sal aleatoria y timingSafeEqual valida en tiempo constante.',
+      files: [{ name: 'passwords.mjs', code: "const salt = randomBytes(16).toString('hex');\nconst hash = scryptSync(plain, salt, 32).toString('hex');\nreturn timingSafeEqual(derived, expected);" }],
+      active: 'passwords.mjs',
+      output: { cmd: 'node passwords.mjs', lines: ['Hashes distintos por sal aleatoria: true', 'Verificación correcta: true', 'Verificación incorrecta: false'] },
+    },
+  ],
+};
+
+export const SA5_ABORT_EVENTS: LiveCodeConfig = {
+  title: 'EventEmitter.once y AbortSignal.timeout para evitar fugas y promesas colgadas',
+  steps: [
+    {
+      caption: 'once retira el listener tras el primer evento y AbortSignal.timeout(40) cancela la espera con AbortError.',
+      files: [{ name: 'cancelacion.mjs', code: "bus.once('pedido.creado', id => console.log(id));\nawait delay(200, 'nunca-llega', { signal: AbortSignal.timeout(40) });" }],
+      active: 'cancelacion.mjs',
+      output: { cmd: 'node cancelacion.mjs', lines: ['Evento recibido una sola vez: PED-901', 'Listeners restantes tras once: 0', 'Cancelación por timeout: AbortError'] },
+    },
+  ],
+};
+
+export const SA6_BACKOFF_DLQ: LiveCodeConfig = {
+  title: 'Backoff exponencial y cola de mensajes fallidos (DLQ) en Node.js',
+  steps: [
+    {
+      caption: 'La primera operación se recupera al tercer intento (15 ms, 30 ms); el fallo permanente se aísla en la DLQ.',
+      files: [{ name: 'backoff-dlq.mjs', code: 'const espera = baseMs * 2 ** (intento - 1);\nawait delay(espera);\n// al agotar maxIntentos: dlq.push({ error, intentos });' }],
+      active: 'backoff-dlq.mjs',
+      output: { cmd: 'node backoff-dlq.mjs', lines: ['Intento 1 falló (503 Pasarela ocupada); reintento en 15 ms', 'Intento 2 falló (503 Pasarela ocupada); reintento en 30 ms', 'Resultado operación recuperada: COBRO-OK', 'Mensajes en DLQ: [{"error":"402 Tarjeta rechazada","intentos":3}]'] },
+    },
+  ],
+};
+
+export const SA7_NODE_TEST_MOCKS: LiveCodeConfig = {
+  title: 'node:test con mock.fn y mock.timers: probar 5 minutos en menos de 1 ms',
+  steps: [
+    {
+      caption: 't.mock.timers.tick(5 * 60 * 1000) avanza el reloj simulado y verifica que el doble fue invocado una vez.',
+      files: [{ name: 'recordatorio.test.mjs', code: "t.mock.timers.enable({ apis: ['setTimeout'] });\nconst enviar = t.mock.fn();\nsetTimeout(() => enviar('PED-77'), 5 * 60 * 1000);\nt.mock.timers.tick(5 * 60 * 1000);" }],
+      active: 'recordatorio.test.mjs',
+      output: { cmd: 'node --test recordatorio.test.mjs', lines: ['ok 1 - dispara el recordatorio a los 5 minutos sin esperar tiempo real', '# tests 1', '# pass 1', '# fail 0'] },
+    },
+  ],
+};

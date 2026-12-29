@@ -1718,4 +1718,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'sa4-http-nativo': 'node:http con router Map O(1) y corte temprano 413 Payload Too Large',
   'sa9-event-loop-lag': 'Diagnóstico en producción: monitorEventLoopDelay y memoryUsage',
   'sa9-graceful-shutdown': 'Cierre limpio (SIGTERM): /ready=503 y drenado de peticiones en vuelo',
+  'sa3-crypto-scrypt': 'node:crypto: contraseñas seguras con scrypt, sal aleatoria y timingSafeEqual',
+  'sa5-abort-events': 'EventEmitter.once y AbortSignal.timeout para evitar fugas y promesas colgadas',
+  'sa6-backoff-dlq': 'Backoff exponencial y cola de mensajes fallidos (DLQ) en Node.js',
+  'sa7-node-test-mocks': 'node:test con mock.fn y mock.timers: probar 5 minutos en menos de 1 ms',
 };

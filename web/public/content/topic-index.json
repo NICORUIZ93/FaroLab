@@ -9688,6 +9688,10 @@
       {
         "title": "Límite de peticiones (Rate Limiting) con ventana fija y 429",
         "fragment": "tema-4-limite-de-peticiones-rate-limiting-con-ventana-fija-y-429"
+      },
+      {
+        "title": "Contraseñas seguras con node:crypto (scrypt + sal + timingSafeEqual)",
+        "fragment": "tema-5-contrasenas-seguras-con-node-crypto-scrypt-sal-timingsafeequal"
       }
     ],
     "4": [
@@ -9724,6 +9728,10 @@
       {
         "title": "Tiempo real con WebSockets",
         "fragment": "tema-3-tiempo-real-con-websockets"
+      },
+      {
+        "title": "EventEmitter y AbortController: cancelación asíncrona y fugas de listeners",
+        "fragment": "tema-4-eventemitter-y-abortcontroller-cancelacion-asincrona-y-fugas-de-listeners"
       }
     ],
     "6": [
@@ -9738,6 +9746,10 @@
       {
         "title": "Conciliación",
         "fragment": "tema-3-conciliacion"
+      },
+      {
+        "title": "Reintentos con backoff exponencial y cola de fallos (DLQ) en Node.js",
+        "fragment": "tema-4-reintentos-con-backoff-exponencial-y-cola-de-fallos-dlq-en-node-js"
       }
     ],
     "7": [
@@ -9752,6 +9764,10 @@
       {
         "title": "Regresiones y cobertura",
         "fragment": "tema-3-regresiones-y-cobertura"
+      },
+      {
+        "title": "Pruebas nativas con node:test, mock.fn y temporizadores simulados",
+        "fragment": "tema-4-pruebas-nativas-con-node-test-mock-fn-y-temporizadores-simulados"
       }
     ],
     "8": [

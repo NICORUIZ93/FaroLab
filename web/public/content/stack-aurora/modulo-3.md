@@ -414,6 +414,59 @@ Respuestas: 200, 200, 200, 429, 429
 
 **Si no ves eso:** comprueba que el servidor escucha en `127.0.0.1` y que no cerraste `srv.close()` antes de terminar el bucle `for`.
 
+### Tema 5: Contraseñas seguras con `node:crypto` (`scrypt` + sal + `timingSafeEqual`) · Aplicación · 40 min
+
+#### Explicación
+
+Nunca guardes contraseñas en texto plano ni con un hash rápido como SHA-256: un atacante con GPU prueba miles de millones de combinaciones por segundo. El módulo nativo `node:crypto` ofrece **`scryptSync`** (función lenta en memoria y CPU), combinada con una **sal aleatoria de 16 bytes** por usuario (`randomBytes(16)`) para que dos contraseñas iguales generen hashes distintos, y **`timingSafeEqual`** para comparar en tiempo constante sin filtrar información por temporización.
+
+#### Ejemplos
+
+```animacion
+sa3-crypto-scrypt
+```
+
+Crea `passwords.mjs` y ejecútalo en Node 22:
+
+```javascript
+import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+
+function hashPassword(plain) {
+  const salt = randomBytes(16).toString('hex');
+  const hash = scryptSync(plain, salt, 32).toString('hex');
+  return `${salt}:${hash}`;
+}
+
+function verifyPassword(plain, stored) {
+  const [salt, keyHex] = stored.split(':');
+  const derived = scryptSync(plain, salt, 32);
+  const expected = Buffer.from(keyHex, 'hex');
+  return derived.length === expected.length && timingSafeEqual(derived, expected);
+}
+
+const h1 = hashPassword('ClaveFuerte!2026');
+const h2 = hashPassword('ClaveFuerte!2026');
+console.log('Hashes distintos por sal aleatoria:', h1 !== h2);
+console.log('Verificación correcta:', verifyPassword('ClaveFuerte!2026', h1));
+console.log('Verificación incorrecta:', verifyPassword('otra-clave', h1));
+```
+
+```bash
+node passwords.mjs
+```
+
+```salida
+Hashes distintos por sal aleatoria: true
+Verificación correcta: true
+Verificación incorrecta: false
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node passwords.mjs` y verifica que dos llamadas con la misma contraseña generan hashes distintos (`true`).
+2. **Rompe y comprueba:** altera un carácter de `h1` antes de llamar a `verifyPassword`. Devolverá `false` sin lanzar error mientras la longitud en bytes coincida.
+3. **Si no ves eso:** comprueba que verificas `derived.length === expected.length` antes de llamar a `timingSafeEqual`, que lanza `RangeError` si los buffers tienen distinta longitud.
+
 ## Autoevaluación del capítulo
 
 ```practica

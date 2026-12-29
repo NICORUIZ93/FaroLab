@@ -292,6 +292,54 @@ Con el error, salida `1` y una prueba en rojo. Reparado, vuelve a verde. En la t
 
 **Rompe y comprueba · 2 min:** rompe intencionalmente el cálculo en `aurora/src/total.ts` y ejecuta las pruebas de `aurora/pruebas/total.test.ts`. El comando saldrá con código distinto de `0` y la prueba en rojo; restaura la fórmula y vuelve a correrlo para verlo en verde.
 
+### Tema 4: Pruebas nativas con `node:test`, `mock.fn` y temporizadores simulados · Integración · 40 min
+
+#### Explicación
+
+Node.js 22 trae un corredor de pruebas completo (`node:test`) con **dobles de prueba (`t.mock.fn()`)** y **reloj simulado (`t.mock.timers`)**, sin instalar Jest ni Mocha. Simular el reloj te permite verificar recordatorios, expiraciones de tokens o reintentos de 5 minutos en menos de un milisegundo y con resultados 100 % deterministas en CI.
+
+#### Ejemplos
+
+```animacion
+sa7-node-test-mocks
+```
+
+Crea `recordatorio.test.mjs` y ejecútalo con `node --test`:
+
+```javascript
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+test('dispara el recordatorio a los 5 minutos sin esperar tiempo real', t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const enviar = t.mock.fn();
+
+  setTimeout(() => enviar('PED-77'), 5 * 60 * 1000);
+  assert.equal(enviar.mock.callCount(), 0);
+
+  t.mock.timers.tick(5 * 60 * 1000);
+  assert.equal(enviar.mock.callCount(), 1);
+  assert.deepEqual(enviar.mock.calls[0].arguments, ['PED-77']);
+});
+```
+
+```bash
+node --test recordatorio.test.mjs
+```
+
+```salida
+ok 1 - dispara el recordatorio a los 5 minutos sin esperar tiempo real
+# tests 1
+# pass 1
+# fail 0
+```
+
+#### Comprueba que funciona
+
+1. Ejecuta `node --test recordatorio.test.mjs` y observa que el test de 5 minutos termina en milisegundos con `# pass 1`.
+2. **Rompe y comprueba:** cambia `t.mock.timers.tick(5 * 60 * 1000)` a `t.mock.timers.tick(4 * 60 * 1000)`. La aserción fallará con `0 !== 1`, demostrando que el temporizador aún no vencía.
+3. **Si no ves eso:** verifica que el nombre del archivo termine en `.test.mjs` y que pases `{ apis: ['setTimeout'] }` a `t.mock.timers.enable`.
+
 ## Autoevaluación del capítulo
 
 ```practica
