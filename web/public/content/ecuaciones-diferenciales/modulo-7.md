@@ -32,6 +32,8 @@ La **transformada de Laplace** convierte una función del tiempo \(f(t)\) en una
 
 El truco está en que \(e^{-st}\) decae tan rápido que la integral converge para muchísimas funciones.
 
+![Esquema del método de la transformada de Laplace: del dominio del tiempo al álgebra en s y regreso mediante antitransformada](/content/figures/math-editorial/ed-m7-puente-laplace.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -73,6 +75,8 @@ La tabla básica que debes conocer:
 | \(\sin k t\) | \(\dfrac{k}{s^2+k^2}\) |
 | \(\cos k t\) | \(\dfrac{s}{s^2+k^2}\) |
 
+![Tabla visual de las seis transformadas de Laplace fundamentales y propiedad de linealidad](/content/figures/math-editorial/ed-m7-tabla-laplace-basica.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -111,6 +115,8 @@ Esta es **la propiedad que hace todo el trabajo** al resolver EDO. Transformar u
 
 Aquí está la magia: la operación «derivar» (difícil) se vuelve «multiplicar por \(s\)» (fácil), y **las condiciones iniciales entran solas** en la ecuación. Por eso con Laplace no hay que hallar primero la solución general y luego despejar constantes: todo sale de una vez.
 
+![Transformada de Laplace de la primera y segunda derivada incorporando automáticamente las condiciones iniciales y(0) y y′(0)](/content/figures/math-editorial/ed-m7-laplace-derivadas.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -135,6 +141,8 @@ Resolver una EDO con Laplace termina con una \(F(s)\) a la que hay que **deshace
 \]
 
 Si reconoces la forma de \(F(s)\) en la tabla, lees directamente \(f(t)\). Cuando \(F(s)\) es un cociente de polinomios que no está en la tabla, primero se descompone en **fracciones parciales** (capítulo 8) hasta que cada trozo sí esté en la tabla.
+
+![Estrategias para calcular la transformada inversa de Laplace L⁻¹{F(s)}: ajuste de constantes y completación de cuadrados](/content/figures/math-editorial/ed-m7-transformada-inversa.svg)
 
 #### Ejemplos
 

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="EDO homogéneas dy/dx = F(y/x): la sustitución y = u·x las vuelve separables">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">EDO homogéneas dy/dx = F(y/x): la sustitución y = u·x las vuelve separables</text>
+
+  <rect x="36" y="74" width="210" height="124" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="141" y="115.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Reconocer grado 0</text>
+  <text x="141" y="132.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Todo término de M y N</text>
+  <text x="141" y="149.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">tiene el mismo grado</text>
+  <text x="141" y="166.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">o se escribe F(y/x)</text>
+  <rect x="278" y="74" width="232" height="124" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="394" y="115.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Sustituir y = u·x</text>
+  <text x="394" y="132.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">dy/dx = u + x·du/dx</text>
+  <text x="394" y="149.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">(regla del producto)</text>
+  <text x="394" y="166.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Sustituye en la EDO</text>
+  <rect x="542" y="74" width="244" height="124" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="664" y="115.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">3. Separar u y x</text>
+  <text x="664" y="132.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">x·du/dx = F(u) − u</text>
+  <text x="664" y="149.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">du / (F(u) − u) = dx / x</text>
+  <text x="664" y="166.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Integra y vuelve u = y/x</text>
+  <line x1="246" y1="136" x2="276" y2="136" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="510" y1="136" x2="540" y2="136" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="36" y="224" width="750" height="82" rx="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="411" y="270" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Alternativa cuando es más fácil integrar en x: usa x = v·y con dx = v·dy + y·dv</text>
+</svg>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="PVI en ecuaciones exactas: (x₀, y₀) selecciona una sola curva de nivel">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">PVI en ecuaciones exactas: (x₀, y₀) selecciona una sola curva de nivel</text>
+
+  <rect x="36" y="60" width="400" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <ellipse cx="236" cy="192" rx="142" ry="92" fill="none" stroke="#cbd5e1" stroke-width="1.8"/>
+  <ellipse cx="236" cy="192" rx="100" ry="64" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <ellipse cx="236" cy="192" rx="56" ry="36" fill="none" stroke="#cbd5e1" stroke-width="1.8"/>
+  <circle cx="318" cy="156" r="6" fill="#dc2626"/>
+  <text x="330" y="152" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">(x₀, y₀)</text>
+  <text x="236" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">F(x, y) = F(x₀, y₀)</text>
+  <rect x="460" y="68" width="326" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="623" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Paso directo para el PVI</text>
+  <text x="623" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Una vez hallada F(x, y) = C:</text>
+  <text x="623" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">sustituye x = x₀, y = y₀</text>
+  <text x="623" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">para obtener C = F(x₀, y₀)</text>
+  <rect x="460" y="200" width="326" height="116" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="623" y="246" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Rama explícita (si hay ±√)</text>
+  <text x="623" y="263" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Si despejas y = ±√(…), elige el signo</text>
+  <text x="623" y="280" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">que realmente pasa por y₀</text>
+</svg>

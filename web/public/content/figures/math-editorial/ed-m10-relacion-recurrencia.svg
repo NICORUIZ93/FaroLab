@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Relación de recurrencia: dos ramas independientes nacen de c₀ y c₁">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Relación de recurrencia: dos ramas independientes nacen de c₀ y c₁</text>
+
+  <!-- Even branch -->
+  <rect x="40" y="76" width="94" height="52" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="87" y="107" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">c₀ (libre)</text>
+  <line x1="134" y1="102" x2="198" y2="102" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB)"/>
+  <rect x="200" y="76" width="134" height="52" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="267" y="107" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">c₂ = f(c₀)</text>
+  <line x1="334" y1="102" x2="398" y2="102" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB)"/>
+  <rect x="400" y="76" width="134" height="52" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="467" y="107" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">c₄ = f(c₂)</text>
+  <line x1="534" y1="102" x2="598" y2="102" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB)" stroke-dasharray="4,3"/>
+  <rect x="600" y="76" width="180" height="52" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="690" y="107" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">c₀ · y₁(x) (par)</text>
+
+  <!-- Odd branch -->
+  <rect x="40" y="158" width="94" height="52" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="87" y="189" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">c₁ (libre)</text>
+  <line x1="134" y1="184" x2="198" y2="184" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/>
+  <rect x="200" y="158" width="134" height="52" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="267" y="189" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">c₃ = f(c₁)</text>
+  <line x1="334" y1="184" x2="398" y2="184" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/>
+  <rect x="400" y="158" width="134" height="52" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="467" y="189" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">c₅ = f(c₃)</text>
+  <line x1="534" y1="184" x2="598" y2="184" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)" stroke-dasharray="4,3"/>
+  <rect x="600" y="158" width="180" height="52" rx="9" fill="#dcfce7" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="690" y="189" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">c₁ · y₂(x) (impar)</text>
+
+  <rect x="40" y="238" width="740" height="70" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="410" y="278" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Solución general:  y(x) = c₀ · y₁(x) + c₁ · y₂(x)   (la recurrencia de paso 2 separa automáticamente pares e impares)</text>
+</svg>

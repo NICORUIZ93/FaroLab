@@ -28,6 +28,8 @@ Dado \(y'=f(t,y)\) con \(y(t_0)=y_0\), el **método de Euler** avanza en pasos d
 
 La idea es geométrica: sigues la recta tangente durante un tramo corto \(h\), llegas a un punto nuevo, y desde ahí vuelves a calcular la pendiente. Es rápido y simple, pero acumula error: la tangente se aleja de la curva real en cada paso.
 
+![Método numérico de Euler: aproximación poligonal avanzando por la tangente y_(n+1) = y_n + h f(x_n, y_n) y acumulación de error](/content/figures/math-editorial/ed-m11-metodo-euler.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -64,6 +66,8 @@ El **método de Euler mejorado** (o de Heun) corrige el defecto de Euler usando 
 \]
 
 donde \(k_1=f(t_n,y_n)\) es la pendiente inicial y \(k_2=f(t_n+h,\;y_n+h\,k_1)\) es la pendiente en el punto predicho por Euler. Promediar las dos captura mejor la curvatura, así que el error cae mucho más rápido que en Euler simple.
+
+![Método de Euler mejorado (Heun): predictor-corrector promediando las pendientes inicial k1 y predicha k2 para lograr error O(h²)](/content/figures/math-editorial/ed-m11-euler-mejorado-heun.svg)
 
 #### Ejemplos
 

@@ -31,6 +31,8 @@ Una ecuación diferencial relaciona una función desconocida con una o más de s
 
 Empieza por algo que ya sabes hacer: derivar.
 
+![Anatomía de una ecuación diferencial ordinaria: incógnita función y(x), orden máximo de derivada y criterio de linealidad](/content/figures/math-editorial/ed-m0-anatomia-edo.svg)
+
 #### Ejemplos
 
 ```practica
@@ -114,6 +116,8 @@ La derivada más alta es \(y''\). **Orden 2.**
 
 \(y(0) = C_1 + C_2 = 1\) y \(y'(0) = C_1 - C_2 = 3\). Sumando: \(C_1 = 2\), y \(C_2 = -1\). **\(y = 2e^{x} - e^{-x}\).** Orden 2 → dos constantes → hacen falta dos condiciones.
 
+![Escalera de clasificación progresiva de ecuaciones diferenciales por orden, linealidad y homogeneidad](/content/figures/math-editorial/ed-m0-escalera-clasificacion.svg)
+
 #### Ejemplos
 
 > **Error común:** comprobar la solución en un solo punto. Que coincida en \(x = 0\) no basta: tiene que coincidir para todo \(x\) del intervalo.
@@ -138,6 +142,8 @@ paso: \(y'=2x\), que en 4 vale 8: coincide con la ecuación.
 Comprobar si una función propuesta satisface una ecuación diferencial evita memorizar trucos sin sentido. Calcula las derivadas que pide la ecuación, sustituye en ambos lados y verifica si la igualdad se cumple para todo \(x\) del dominio; si aparece un término sobrante, la función no es solución.
 
 Ahora tú. Empiezan fáciles y suben de a un escalón. Puedes escribir las funciones así: `x^3`, `e^(2x)`, `3sen(x)`, `ln(x)`.
+
+![Lista de autochequeo sin spoilers para clasificar y comprobar soluciones de ecuaciones diferenciales](/content/figures/math-editorial/ed-m0-verificacion-escalera.svg)
 
 #### Ejemplos
 
@@ -268,6 +274,8 @@ paso: Resultado comprobado: 1/(2 - x).
 En problemas reales de circuitos, enfriamiento o crecimiento poblacional, el modelo nace como una razón de cambio y la solución describe cómo evoluciona la magnitud en el tiempo. Identificar el orden, la linealidad y si una función propuesta satisface el modelo te permite validar cualquier resultado antes de usarlo.
 
 **Mezcla.** Aquí ya no te dicen qué hacer: decide tú.
+
+![Ley de enfriamiento de Newton dT/dt = -k(T - Ta): curva exponencial convergiendo a la temperatura ambiente Ta](/content/figures/math-editorial/ed-m0-enfriamiento-newton.svg)
 
 #### Ejemplos
 

@@ -36,6 +36,8 @@ a r^{2} + b r + c = 0 .
 
 Sus raíces \(r\) deciden la forma de la solución. Hay **tres casos** según el discriminante \(b^{2}-4ac\): dos raíces reales distintas, una raíz real repetida, o dos raíces complejas conjugadas.
 
+![Paso de la EDO homogénea a y″ + b y′ + c y = 0 a la ecuación característica a r² + b r + c = 0 sustituyendo y = e^(rx)](/content/figures/math-editorial/ed-m5-ecuacion-caracteristica.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -59,6 +61,8 @@ Si \(b^{2}-4ac > 0\), hay dos raíces reales distintas \(r_1 \ne r_2\), y la sol
 \[
 y = C_1 e^{r_1 x} + C_2 e^{r_2 x}.
 \]
+
+![Comportamiento temporal de y = c1 e^(r1 x) + c2 e^(r2 x) cuando ambas raíces reales son negativas (decaimiento) frente a una positiva (crecimiento)](/content/figures/math-editorial/ed-m5-raices-reales-distintas.svg)
 
 #### Ejemplos
 
@@ -86,6 +90,8 @@ Si \(b^{2}-4ac = 0\), hay una sola raíz real \(r\) (doble). Una solución es \(
 \[
 y = (C_1 + C_2 x)\,e^{rx}.
 \]
+
+![Curva x·e^(rx) para raíz característica repetida mostrando el pico inicial antes de decaer (amortiguamiento crítico)](/content/figures/math-editorial/ed-m5-raiz-repetida.svg)
 
 #### Ejemplos
 
@@ -146,6 +152,8 @@ Una EDO de segundo orden contiene dos constantes arbitrarias \(C_1\) y \(C_2\), 
 
 Una EDO de segundo orden necesita **dos** condiciones (típicamente \(y(x_0)\) y \(y'(x_0)\)) para fijar \(C_1\) y \(C_2\). Se deriva la solución general, se arma un sistema de dos ecuaciones y se despeja.
 
+![Uso de las dos condiciones iniciales y(x0) = y0 y y′(x0) = v0 para formar un sistema 2×2 que determina c1 y c2](/content/figures/math-editorial/ed-m5-dos-condiciones-iniciales.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -176,6 +184,8 @@ W = y_1 y_2' - y_1' y_2
 \]
 
 Si \(W \ne 0\), las soluciones son independientes y la general es \(y = c_1y_1 + c_2y_2\).
+
+![Determinante Wronskiano W(y1, y2) para comprobar independencia lineal y fórmula de reducción de orden para hallar y2 desde y1](/content/figures/math-editorial/ed-m5-wronskiano-reduccion-orden.svg)
 
 #### Ejemplos
 
@@ -219,6 +229,8 @@ Calcula \(W\) para \(\cos x\) y \(\operatorname{sen} x\).
 | reales distintas | \(c_1x^{m_1} + c_2x^{m_2}\) |
 | repetida | \(x^{m}(c_1 + c_2\ln x)\) |
 | \(\alpha \pm i\beta\) | \(x^{\alpha}(c_1\cos(\beta\ln x) + c_2 \operatorname{sen}(\beta\ln x))\) |
+
+![Ecuación de Cauchy-Euler a x² y″ + b x y′ + c y = 0 resuelta probando y = x^m con sus tres casos](/content/figures/math-editorial/ed-m5-cauchy-euler.svg)
 
 #### Ejemplos
 

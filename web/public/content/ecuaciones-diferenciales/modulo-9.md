@@ -30,6 +30,8 @@ Un **sistema** de ecuaciones diferenciales describe varias funciones del tiempo 
 
 Aquí \(A\) es una matriz de coeficientes constante. Una ecuación de segundo orden también se convierte en un sistema: con \(x_1=y\) y \(x_2=y'\), la ecuación \(y''+3y'+2y=0\) se vuelve \(x_1'=x_2\) y \(x_2'=-2x_1-3x_2\). Así, resolver sistemas y resolver ecuaciones de orden superior son el mismo problema visto de dos maneras.
 
+![Escritura de un sistema acoplado de ecuaciones diferenciales en forma matricial compacta X′ = A X + F(t)](/content/figures/math-editorial/ed-m9-sistema-matricial.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -72,6 +74,8 @@ Cada autovalor \(\lambda\) con su autovector \(\mathbf{v}\) da una solución \(\
 \]
 
 Los autovalores son los mismos números que las raíces de la ecuación característica de la ecuación de segundo orden equivalente: el álgebra lineal y las ecuaciones diferenciales cuentan la misma historia.
+
+![Resolución de X′ = A X hallando det(A - λI) = 0, sus autovectores K y combinando X(t) = c1 K1 e^(λ1 t) + c2 K2 e^(λ2 t)](/content/figures/math-editorial/ed-m9-autovalores-sistema.svg)
 
 #### Ejemplos
 

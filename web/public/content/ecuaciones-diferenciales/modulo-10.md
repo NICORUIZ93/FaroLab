@@ -36,6 +36,8 @@ y'=\sum_{n=1}^{\infty} n\,a_n x^{n-1}.
 
 La idea es insertar \(y\) y \(y'\) en la ecuación, agrupar por potencias de \(x\) e igualar cada coeficiente a cero. Eso da una regla que liga cada coeficiente con el anterior: la **relación de recurrencia**.
 
+![Propuesta en serie de potencias y(x) = Σ c_n x^n y sus derivadas y′, y″ alrededor de un punto ordinario x0 = 0](/content/figures/math-editorial/ed-m10-solucion-series-potencias.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -71,6 +73,8 @@ Igualar el coeficiente de \(x^n\) en ambos lados produce una fórmula que expres
 \]
 
 Partiendo de \(a_0\), cada coeficiente sale del anterior. La constante \(a_0\) queda libre (es la condición inicial \(y(0)\)): una ecuación de primer orden tiene una constante arbitraria, igual que siempre.
+
+![Propagación de coeficientes en una relación de recurrencia separando la rama par desde c0 y la rama impar desde c1](/content/figures/math-editorial/ed-m10-relacion-recurrencia.svg)
 
 #### Ejemplos
 
@@ -109,6 +113,8 @@ e^{x}=\sum \frac{x^n}{n!}, \qquad \cos x=\sum \frac{(-1)^n x^{2n}}{(2n)!}, \qqua
 \]
 
 Si la recurrencia salta de dos en dos (solo potencias pares, o solo impares), la función suele ser par o impar. Reconocer la serie permite cerrar el problema con una fórmula en vez de dejar la respuesta como suma infinita.
+
+![Reconocimiento de las cuatro series de Maclaurin clásicas: e^x, cos x, sen x y 1/(1-x)](/content/figures/math-editorial/ed-m10-reconocer-series-maclaurin.svg)
 
 #### Ejemplos
 
@@ -149,6 +155,8 @@ r(r-1) + p_0 r + q_0 = 0
 \]
 
 con \(p_0 = \lim xp\) y \(q_0 = \lim x^2q\).
+
+![Método de Frobenius para puntos singulares regulares: propuesta y = x^r Σ c_n x^n y ecuación indicial](/content/figures/math-editorial/ed-m10-metodo-frobenius.svg)
 
 #### Ejemplos
 
@@ -192,6 +200,8 @@ Halla el primer término tras \(a_0\) cuando \(r = \tfrac12\).
 \[
 u = \sum_{n=1}^{\infty} b_n \operatorname{sen}\frac{n\pi x}{L}\,e^{-k(n\pi/L)^2 t}
 \]
+
+![Ecuación del calor en una barra 1D ∂u/∂t = α ∂²u/∂x² resuelta por separación de variables y decaimiento exponencial de armónicos](/content/figures/math-editorial/ed-m10-edp-calor-barra.svg)
 
 #### Ejemplos
 

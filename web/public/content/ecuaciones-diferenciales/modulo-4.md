@@ -40,6 +40,8 @@ F(x,y) = C .
 \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}.
 \]
 
+![Prueba de exactitud ∂M/∂y = ∂N/∂x para M(x,y)dx + N(x,y)dy = 0 basada en la simetría de derivadas mixtas de F(x,y) = C](/content/figures/math-editorial/ed-m4-prueba-exactitud.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -57,6 +59,8 @@ Para \((2xy+3)\,dx + (x^{2}-1)\,dy = 0\): calcula \(\partial M/\partial y = 2x\)
 #### Explicación
 
 Una vez confirmada la exactitud, se reconstruye \(F\): se integra \(M\) respecto a \(x\) (tratando \(y\) como constante), lo que deja una «constante de integración» que en realidad puede depender de \(y\), llamada \(g(y)\); luego se deriva ese \(F\) respecto a \(y\), se iguala a \(N\) y se despeja \(g'(y)\).
+
+![Construcción paso a paso de la función potencial F(x, y) = C integrando M respecto a x y determinando g(y) con N](/content/figures/math-editorial/ed-m4-funcion-potencial-pasos.svg)
 
 #### Ejemplos
 
@@ -85,6 +89,8 @@ Cuando una ecuación exacta \(M(x,y)\,dx + N(x,y)\,dy = 0\) ya está resuelta co
 
 Como en los capítulos anteriores, una condición \(y(x_0)=y_0\) fija el valor de \(C\): se sustituye el punto en \(F(x,y)=C\).
 
+![Curvas de nivel F(x, y) = C de una ecuación exacta donde el punto inicial (x0, y0) selecciona una única curva F(x0, y0) = C](/content/figures/math-editorial/ed-m4-pvi-curva-nivel.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -105,6 +111,8 @@ Con \(x^{2}y + 3x - y = C\) (ecuación del Tema 2) y la condición \(y(1)=0\): s
 #### Explicación
 
 Si \(\partial M/\partial y \ne \partial N/\partial x\), la ecuación **no** es exacta y no existe un \(F\) directo. (En ese caso se busca un factor integrante que la vuelva exacta, tema que amplía Zill en la misma sección; aquí basta con reconocer el caso.)
+
+![Árbol de decisión cuando ∂M/∂y ≠ ∂N/∂x para encontrar un factor integrante μ(x) o μ(y) que vuelva exacta la EDO](/content/figures/math-editorial/ed-m4-no-exacta-factor-integrante.svg)
 
 #### Ejemplos
 

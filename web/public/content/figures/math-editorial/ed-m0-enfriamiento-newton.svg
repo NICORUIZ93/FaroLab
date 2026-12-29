@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Aplicación real: ley de enfriamiento de Newton dT/dt = −k·(T − T_a)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Aplicación real: ley de enfriamiento de Newton dT/dt = −k·(T − T_a)</text>
+
+  <rect x="36" y="60" width="440" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="76" y1="292" x2="452" y2="292" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="76" y1="292" x2="76" y2="86" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="76" y1="238" x2="444" y2="238" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="66" y="242" text-anchor="end" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">T_a</text>
+  <polyline points="76.0,112.0 82.0,119.8 88.1,127.2 94.2,134.1 100.2,140.5 106.3,146.6 112.3,152.3 118.3,157.6 124.4,162.6 130.4,167.3 136.5,171.7 142.6,175.8 148.6,179.7 154.7,183.3 160.7,186.7 166.8,189.9 172.8,192.9 178.8,195.7 184.9,198.3 190.9,200.8 197.0,203.1 203.0,205.3 209.1,207.3 215.2,209.2 221.2,211.0 227.3,212.7 233.3,214.2 239.3,215.7 245.4,217.1 251.4,218.4 257.5,219.6 263.6,220.8 269.6,221.8 275.7,222.8 281.7,223.8 287.8,224.7 293.8,225.5 299.9,226.3 305.9,227.0 312.0,227.7 318.0,228.3 324.1,228.9 330.1,229.5 336.2,230.0 342.2,230.5 348.3,231.0 354.3,231.4 360.4,231.8 366.4,232.2 372.4,232.6 378.5,232.9 384.6,233.2 390.6,233.5 396.6,233.8 402.7,234.1 408.7,234.3 414.8,234.5 420.8,234.7 426.9,235.0 432.9,235.1 439.0,235.3" fill="none" stroke="#dc2626" stroke-width="3"/>
+  <circle cx="76" cy="112" r="5" fill="#dc2626"/>
+  <text x="88" y="116" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">T(0) = T₀</text>
+  <text x="276" y="196" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">T(t) = T_a + (T₀ − T_a)·e^(−kt)</text>
+  <rect x="500" y="68" width="286" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="643" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Verificación directa</text>
+  <text x="643" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">T′(t) = −k·(T₀ − T_a)·e^(−kt)</text>
+  <text x="643" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">= −k·(T(t) − T_a)  ✓</text>
+  <text x="643" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Cumple la EDO para todo t</text>
+  <rect x="500" y="200" width="286" height="114" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="643" y="236.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Interpretación física</text>
+  <text x="643" y="253.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Cuanto mayor es la diferencia (T − T_a),</text>
+  <text x="643" y="270.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">más rápido se enfría; al acercarse a T_a,</text>
+  <text x="643" y="287.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">la pendiente se aplana a 0</text>
+</svg>

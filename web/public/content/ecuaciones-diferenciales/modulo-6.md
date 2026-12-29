@@ -30,6 +30,8 @@ y = y_h + y_p
 
 donde \(y_h\) es la solución general de la ecuación homogénea asociada (la del capítulo 5, con \(f=0\)) y \(y_p\) es **una** solución particular cualquiera de la ecuación completa. La razón: al sustituir \(y_h+y_p\), la parte \(y_h\) aporta \(0\) y \(y_p\) aporta \(f(x)\).
 
+![Principio de superposición para EDO lineales no homogéneas: solución general y = yh + yp](/content/figures/math-editorial/ed-m6-estructura-yh-yp.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -56,6 +58,8 @@ El método de **coeficientes indeterminados** propone para \(y_p\) una forma del
 
 Se sustituye la forma en la ecuación y se igualan coeficientes para hallar las constantes.
 
+![Tabla de elección de la forma de prueba yp para coeficientes indeterminados según la familia de g(x)](/content/figures/math-editorial/ed-m6-tabla-propuestas-yp.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -75,6 +79,8 @@ Si \(f(x) = 4x^{2}\), propón \(y_p = Ax^{2} + Bx + C\) (polinomio completo de g
 Por superposición lineal, la solución general de una EDO no homogénea es la suma \(y = y_h + y_p\), donde \(y_h\) resuelve el caso homogéneo y \(y_p\) es una solución particular que reproduce el término forzante \(f(x)\). El método de coeficientes indeterminados propone la forma de \(y_p\) según \(f(x)\) y determina sus coeficientes sustituyendo en la ecuación.
 
 Con la solución homogénea ya hallada, se propone \(y_p\) del tipo de \(f(x)\), se sustituye en la ecuación completa y se despejan los coeficientes igualando término a término.
+
+![Flujo completo en cinco pasos para resolver una EDO no homogénea por coeficientes indeterminados](/content/figures/math-editorial/ed-m6-flujo-coef-indeterminados.svg)
 
 #### Ejemplos
 
@@ -108,6 +114,8 @@ Resuelve \(y'' - y = 3\) (constante). Propón \(y_p = A\): \(0 - A = 3 \Rightarr
 
 Si la forma propuesta para \(y_p\) **ya aparece** en \(y_h\), sustituirla daría \(0 = f(x)\), un absurdo. La corrección: multiplicar la forma propuesta por \(x\) (o por \(x^{2}\) si aún coincide por una raíz doble).
 
+![Efecto físico del traslape (resonancia pura): multiplicar yp por x produce una oscilación cuya amplitud crece linealmente x·sen(ωx)](/content/figures/math-editorial/ed-m6-traslape-resonancia.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -136,6 +144,8 @@ Antes de proponer \(y_p\), mira siempre \(y_h\): si el tipo de \(f(x)\) ya está
 \[
 y_p = -y_1\int \frac{y_2 f}{W}\,dx + y_2\int \frac{y_1 f}{W}\,dx
 \]
+
+![Método universal de variación de parámetros yp = u1 y1 + u2 y2 usando el Wronskiano cuando g(x) no es exponencial ni senoide](/content/figures/math-editorial/ed-m6-variacion-parametros.svg)
 
 #### Ejemplos
 

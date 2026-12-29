@@ -38,6 +38,8 @@ paso: \(y = 2x + C\). La recta de pendiente 2, subida o bajada tanto como quiera
 paso: Resultado comprobado: 2x.
 ```
 
+![Concepto de campo de direcciones: en cada punto (x, y) la EDO y′ = f(x, y) dibuja una pequeña flecha con esa pendiente](/content/figures/math-editorial/ed-m1-campo-pendientes-idea.svg)
+
 #### Ejemplos
 
 Aplica **Para arrancar** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
@@ -57,6 +59,8 @@ y' = f(x) \quad\Longrightarrow\quad y = \int f(x)\,dx + C
 **La constante** aparece siempre, y la fija una condición inicial \(y(x_0) = y_0\): sustituyes y despejas \(C\).
 
 **Orden 2:** \(y'' = f(x)\) se integra dos veces. Salen dos constantes, \(C_1\) y \(C_2\), y hacen falta dos condiciones, normalmente \(y(0)\) y \(y'(0)\).
+
+![Línea de fase de una EDO autónoma y′ = f(y) mostrando equilibrios estable (sumidero), inestable (fuente) y semiestable](/content/figures/math-editorial/ed-m1-autonomas-linea-fase.svg)
 
 #### Ejemplos
 
@@ -137,6 +141,8 @@ paso: \(y=x^4-x^2+5\), así que \(y(2)=17\).
 Al integrar una ecuación de primer orden siempre aparece una constante \(C\) que describe toda la familia de soluciones. Cuando el problema entrega una condición inicial \(y(x_0) = y_0\), sustituyes ese punto para fijar el único valor de \(C\) cuya curva pasa exactamente por el estado inicial.
 
 Si la pregunta no trae condición inicial, puedes escribir \(+\,C\) o dejarlo fuera: se acepta igual.
+
+![Secuencia de análisis cualitativo para bosquejar soluciones de una EDO autónoma sin resolverla algebraicamente](/content/figures/math-editorial/ed-m1-flujo-cualitativo.svg)
 
 #### Ejemplos
 
@@ -289,6 +295,8 @@ solucion: Solo \(y'' = e^{x}\): el lado derecho depende solo de \(x\). Las otras
 paso: Solo \(y'' = e^{x}\): el lado derecho depende solo de \(x\). Las otras tienen \(y\) a la derecha; \(y' = xy\) y \(y' = y^2\) son separables (capítulo 2) y \(y' + y = x\) es lineal (capítulo 5).
 paso: Verifica unidades y consistencia del resultado.
 ```
+
+![Curva logística en forma de S para dP/dt = r P (1 - P/K) convergiendo a la capacidad de carga K](/content/figures/math-editorial/ed-m1-crecimiento-logistico.svg)
 
 #### Ejemplos
 

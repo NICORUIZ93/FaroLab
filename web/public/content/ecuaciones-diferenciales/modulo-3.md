@@ -37,6 +37,8 @@ donde \(P(x)\) y \(f(x)\) dependen solo de \(x\) (pueden ser constantes). Lo que
 | \(y' = x\,y\) | Sí (y también separable) | \(y' - x\,y = 0\), con \(P(x)=-x\), \(f(x)=0\) |
 | \(y' + y^2 = x\) | No | aparece \(y^2\) |
 
+![Transformación de una EDO lineal de primer orden a su forma estándar y′ + P(x)y = f(x) dividiendo por a1(x)](/content/figures/math-editorial/ed-m3-forma-estandar-lineal.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -73,6 +75,8 @@ Al multiplicar \(y' + P(x)y = f(x)\) por \(\mu\), el lado izquierdo se convierte
 
 y se resuelve integrando los dos lados y despejando \(y\).
 
+![Deducción del factor integrante μ(x) = e^(∫ P(x) dx) convirtiendo el lado izquierdo en la derivada de un producto (μ y)′](/content/figures/math-editorial/ed-m3-factor-integrante-por-que.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -92,6 +96,8 @@ Calcula \(\mu\) para \(y' + y = x\) (debe dar \(e^{x}\)) y para \(y' + \tfrac{1}
 Una ecuación lineal de primer orden en forma estándar \(y' + P(x)y = f(x)\) se resuelve multiplicando ambos lados por el factor integrante \(\mu(x) = e^{\int P(x)\,dx}\). Ese factor convierte el lado izquierdo en la derivada exacta del producto \([\mu(x)y]'\), dejando solo una integración directa para despejar \(y\).
 
 El método completo tiene cinco pasos: (1) forma estándar, (2) identificar \(P\) y \(f\), (3) calcular \(\mu\), (4) escribir \(\frac{d}{dx}[\mu y]=\mu f\) e integrar, (5) despejar \(y\).
+
+![Diagrama de flujo en cuatro pasos para resolver cualquier EDO lineal de primer orden con factor integrante](/content/figures/math-editorial/ed-m3-receta-lineal-4-pasos.svg)
 
 #### Ejemplos
 
@@ -131,6 +137,8 @@ Un **problema con valor inicial** (PVI) añade una condición \(y(x_0) = y_0\) a
 
 Un **problema con valor inicial** (PVI) añade una condición como \(y(x_0)=y_0\). Primero se halla la solución general (con \(C\)) y después se usa la condición para encontrar el valor concreto de \(C\).
 
+![Descomposición de la solución de un PVI lineal en respuesta transitoria que depende de y(0) y régimen permanente independiente de y(0)](/content/figures/math-editorial/ed-m3-pvi-transitorio-permanente.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -157,6 +165,8 @@ L\frac{di}{dt} + R\,i = E .
 \]
 
 Es lineal: dividiendo entre \(L\) queda \(\dfrac{di}{dt} + \dfrac{R}{L}\,i = \dfrac{E}{L}\), con \(P = \dfrac{R}{L}\) constante.
+
+![Circuito serie RL modelado por la EDO lineal L di/dt + R i = E(t) con factor integrante e^(Rt/L)](/content/figures/math-editorial/ed-m3-circuito-rl-edo.svg)
 
 #### Ejemplos
 
@@ -187,6 +197,8 @@ Para el mismo circuito con \(i(0) = 10\,\text{A}\): la solución general es \(i 
 **Cómo reconocerla.** Se puede escribir como \(y' = F(y/x)\).
 
 **Método.** Haz \(v = y/x\), o sea \(y = vx\) y \(y' = v + x v'\). La ecuación queda separable.
+
+![Transformación de una EDO homogénea de grado 0 dy/dx = F(y/x) en una ecuación separable mediante u = y/x](/content/figures/math-editorial/ed-m3-homogeneas-sustitucion.svg)
 
 #### Ejemplos
 
@@ -225,6 +237,8 @@ Resuelve \(y' = 2y/x\).
 \[
 u' + (1-n)P\,u = (1-n)Q
 \]
+
+![Linealización de la ecuación de Bernoulli y′ + P(x)y = f(x)y^n mediante la sustitución u = y^(1-n)](/content/figures/math-editorial/ed-m3-ecuacion-bernoulli.svg)
 
 #### Ejemplos
 

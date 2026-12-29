@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Aplicación real: circuito RL serie  L·di/dt + R·i = E(t)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Aplicación real: circuito RL serie  L·di/dt + R·i = E(t)</text>
+
+  <rect x="36" y="60" width="380" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Circuit loop -->
+  <rect x="104" y="114" width="244" height="148" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+  <!-- Source E -->
+  <circle cx="104" cy="188" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="104" y="193" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">E(t)</text>
+  <!-- Resistor R -->
+  <rect x="182" y="98" width="76" height="32" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="220" y="119" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#b45309">R</text>
+  <!-- Inductor L -->
+  <rect x="328" y="152" width="40" height="72" rx="8" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
+  <text x="348" y="193" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f766e">L</text>
+  <line x1="136" y1="114" x2="174" y2="114" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrR)"/>
+  <text x="155" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">i(t)</text>
+  <text x="226" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#475569">LVK: v_R + v_L = E(t)  →  R·i + L·di/dt = E(t)</text>
+  <rect x="440" y="68" width="346" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="613" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Forma estándar y factor integrante</text>
+  <text x="613" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">di/dt + (R/L)·i = E(t) / L</text>
+  <text x="613" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">μ(t) = e^((R/L)·t) = e^(t/τ)</text>
+  <text x="613" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">con τ = L / R</text>
+  <rect x="440" y="200" width="346" height="114" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="613" y="245" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Para fuente constante E₀ e i(0) = 0</text>
+  <text x="613" y="262" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">i(t) = (E₀/R) · (1 − e^(−Rt/L))</text>
+  <text x="613" y="279" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">En t → ∞ la bobina actúa como corto: i = E₀/R</text>
+</svg>

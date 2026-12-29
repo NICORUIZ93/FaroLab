@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Modelo logístico dP/dt = r·P·(1 − P/K): crecimiento acotado por K">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Modelo logístico dP/dt = r·P·(1 − P/K): crecimiento acotado por K</text>
+
+  <rect x="36" y="60" width="440" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="76" y1="292" x2="452" y2="292" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="76" y1="292" x2="76" y2="84" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="76" y1="126" x2="444" y2="126" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="64" y="130" text-anchor="end" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0d9488">K</text>
+  <!-- Logistic S-curve from P0 = 0.1K -->
+  <polyline points="76.0,275.4 82.0,273.6 88.0,271.7 94.0,269.6 100.0,267.3 106.0,264.8 112.0,262.1 118.0,259.2 123.9,256.1 129.9,252.8 135.9,249.3 141.9,245.6 147.9,241.7 153.9,237.6 159.9,233.4 165.9,229.0 171.9,224.5 177.9,219.9 183.9,215.3 189.9,210.6 195.9,205.8 201.9,201.1 207.9,196.5 213.8,191.9 219.8,187.5 225.8,183.1 231.8,179.0 237.8,175.0 243.8,171.1 249.8,167.5 255.8,164.0 261.8,160.8 267.8,157.8 273.8,155.0 279.8,152.4 285.8,149.9 291.8,147.7 297.8,145.6 303.7,143.8 309.7,142.0 315.7,140.5 321.7,139.0 327.7,137.7 333.7,136.5 339.7,135.5 345.7,134.5 351.7,133.6 357.7,132.9 363.7,132.1 369.7,131.5 375.7,130.9 381.7,130.4 387.7,130.0 393.6,129.5 399.6,129.2 405.6,128.8 411.6,128.5 417.6,128.3 423.6,128.0 429.6,127.8 435.6,127.6" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <!-- Curve starting above K -->
+  <polyline points="76.0,54.9 82.0,65.3 88.0,73.9 94.0,81.0 100.0,87.0 106.0,92.0 112.0,96.3 118.0,100.0 123.9,103.2 129.9,105.9 135.9,108.3 141.9,110.4 147.9,112.2 153.9,113.8 159.9,115.2 165.9,116.4 171.9,117.5 177.9,118.5 183.9,119.3 189.9,120.0 195.9,120.7 201.9,121.3 207.9,121.8 213.8,122.3 219.8,122.7 225.8,123.0 231.8,123.4 237.8,123.7 243.8,123.9 249.8,124.1 255.8,124.3 261.8,124.5 267.8,124.7 273.8,124.8 279.8,124.9 285.8,125.1 291.8,125.2 297.8,125.3 303.7,125.3 309.7,125.4 315.7,125.5 321.7,125.5 327.7,125.6 333.7,125.6 339.7,125.7 345.7,125.7 351.7,125.7 357.7,125.8 363.7,125.8 369.7,125.8 375.7,125.8 381.7,125.8 387.7,125.9 393.6,125.9 399.6,125.9 405.6,125.9 411.6,125.9 417.6,125.9 423.6,125.9 429.6,125.9 435.6,125.9" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3"/>
+  <!-- Inflection point at P = K/2 -->
+  <circle cx="192" cy="209" r="5" fill="#d97706"/>
+  <text x="206" y="214" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#d97706">Inflexión en P = K/2 (máx. tasa)</text>
+  <rect x="500" y="68" width="286" height="114" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="643" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Dos equilibrios</text>
+  <text x="643" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• P = 0: fuente (inestable)</text>
+  <text x="643" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• P = K: sumidero (estable)</text>
+  <text x="643" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Toda población &gt; 0 tiende a K</text>
+  <rect x="500" y="200" width="286" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="643" y="236.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Dónde aparece</text>
+  <text x="643" y="253.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Ecología, adopción tecnológica,</text>
+  <text x="643" y="270.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">propagación de epidemias y</text>
+  <text x="643" y="287.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">reacciones autocatalíticas</text>
+</svg>

@@ -32,6 +32,8 @@ Estas son todas las reglas que usa el capítulo. Si fallas alguna práctica de e
 | R11 | \(\tan\) deshace a \(\arctan\) | \(\tan(\arctan u) = u\) |
 | R12 | Valor absoluto | si \(\lvert u\rvert = c\) con \(c > 0\), entonces \(u = c\) o \(u = -c\); se escribe \(u = \pm c\) |
 
+![Caja de herramientas algebraicas para EDO separables: factorización, leyes de potencias, logaritmos e integrales inmediatas](/content/figures/math-editorial/ed-m2-prerequisitos-separables.svg)
+
 #### Ejemplos
 
 ```practica
@@ -144,6 +146,8 @@ En una ecuación separable \(g(y)\,dy = f(x)\,dx\), el objetivo es agrupar todo 
 
 Cada nivel agrega **una sola** cosa nueva (marcada con «Lo nuevo»). Los pasos que se repiten se escriben completos.
 
+![Cuatro pasos para construir la solución general de una EDO separable: factorizar, separar, integrar con una sola +C y despejar](/content/figures/math-editorial/ed-m2-solucion-general-pasos.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -245,6 +249,8 @@ Al terminar cada nivel, deriva la solución obtenida y sustituye \(y\) y \(y'\) 
 Una condición inicial \(y(x_0) = y_0\) selecciona una única curva dentro de la familia general de soluciones. Sustituye \(x = x_0\) y \(y = y_0\) justo después de integrar (antes o después de despejar \(y\), lo que sea más limpio) para despejar \(C\) y comprobar que el resultado cumple el punto dado.
 
 Escribe funciones así: `2e^(3x)`, `sqrt(x^3 + 4)`, `ln(e^x + 1)`, `tan(sin(x))`. Si te rindes, la solución aparece paso por paso.
+
+![Selección de una única curva solución mediante la condición inicial y(x0) = y0 dentro de una familia uniparamétrica](/content/figures/math-editorial/ed-m2-pvi-curva-unica.svg)
 
 #### Ejemplos
 
@@ -427,6 +433,8 @@ Al separar variables suele ser necesario dividir por una expresión que contiene
 
 Al dividir por una expresión que contiene \(y\), comprueba aparte los valores que hacen cero esa expresión. Una ecuación puede admitirlos como soluciones aunque no aparezcan en la familia obtenida.
 
+![Revisión de soluciones perdidas al dividir por h(y) = 0 en una ecuación diferencial separable](/content/figures/math-editorial/ed-m2-soluciones-singulares.svg)
+
 #### Ejemplos
 
 ```practica
@@ -488,6 +496,8 @@ Para clasificar una ecuación, separa primero los factores que dependen de \(x\)
 Dominar las ecuaciones separables requiere identificar rápido si el lado derecho se factoriza como producto \(f(x)\,h(y)\). Si aparece una suma como \(x + y\) que no se puede factorizar, la ecuación no es separable y necesitarás otro método (como factor integrante lineal).
 
 Resuelve en tu cuaderno y compara con las respuestas de los impares, que empiezan en [PDF 403](libro:zill-edo#403) (Ejercicios 2.2).
+
+![Guía de diagnóstico para practicar ejercicios de ecuaciones separables de Zill: reconocimiento, separación, integración y verificación](/content/figures/math-editorial/ed-m2-guia-practica-zill.svg)
 
 #### Ejemplos
 

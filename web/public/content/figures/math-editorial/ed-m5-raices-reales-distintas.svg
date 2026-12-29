@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Caso 1 (Δ &gt; 0): raíces reales distintas y(x) = c₁e^(r₁x) + c₂e^(r₂x)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Caso 1 (Δ &gt; 0): raíces reales distintas y(x) = c₁e^(r₁x) + c₂e^(r₂x)</text>
+
+  <rect x="36" y="60" width="430" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="74" y1="286" x2="442" y2="286" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="74" y1="286" x2="74" y2="86" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <!-- Both negative: decays smoothly -->
+  <polyline points="74.0,155.5 79.7,153.2 85.4,152.6 91.2,153.2 96.9,154.9 102.6,157.4 108.3,160.5 114.0,164.0 119.8,167.9 125.5,171.9 131.2,176.1 136.9,180.3 142.6,184.6 148.4,188.8 154.1,193.0 159.8,197.1 165.5,201.1 171.2,205.0 177.0,208.7 182.7,212.4 188.4,215.8 194.1,219.2 199.8,222.4 205.6,225.5 211.3,228.5 217.0,231.3 222.7,234.0 228.4,236.6 234.2,239.0 239.9,241.4 245.6,243.6 251.3,245.7 257.0,247.7 262.8,249.6 268.5,251.5 274.2,253.2 279.9,254.9 285.6,256.4 291.4,257.9 297.1,259.3 302.8,260.7 308.5,262.0 314.2,263.2 320.0,264.3 325.7,265.4 331.4,266.5 337.1,267.4 342.8,268.4 348.6,269.3 354.3,270.1 360.0,270.9 365.7,271.7 371.4,272.4 377.2,273.1 382.9,273.8 388.6,274.4 394.3,275.0 400.0,275.5 405.8,276.1 411.5,276.6 417.2,277.0" fill="none" stroke="#0d9488" stroke-width="3"/>
+  <!-- One positive: grows -->
+  <polyline points="74.0,196.1 78.8,202.9 83.7,209.0 88.5,214.2 93.4,218.9 98.2,222.9 103.0,226.4 107.9,229.4 112.7,231.9 117.6,234.0 122.4,235.8 127.2,237.3 132.1,238.4 136.9,239.3 141.8,239.9 146.6,240.2 151.4,240.4 156.3,240.3 161.1,240.0 166.0,239.6 170.8,239.0 175.6,238.2 180.5,237.3 185.3,236.2 190.2,235.0 195.0,233.7 199.8,232.2 204.7,230.6 209.5,228.8 214.4,227.0 219.2,225.0 224.0,222.9 228.9,220.6 233.7,218.2 238.6,215.7 243.4,213.1 248.2,210.3 253.1,207.4 257.9,204.3 262.8,201.1 267.6,197.8 272.4,194.3 277.3,190.6 282.1,186.8 287.0,182.8 291.8,178.6 296.6,174.3 301.5,169.8 306.3,165.0 311.2,160.1 316.0,155.0 320.8,149.6 325.7,144.0 330.5,138.2 335.4,132.2 340.2,125.9 345.0,119.3 349.9,112.5 354.7,105.4 359.6,97.9 364.4,90.2" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,3"/>
+  <text x="236" y="216" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">r₁, r₂ &lt; 0: decae a 0</text>
+  <text x="242" y="122" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">r₁ &gt; 0: domina y crece</text>
+  <rect x="490" y="68" width="296" height="114" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="638" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Independencia lineal</text>
+  <text x="638" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Como r₁ ≠ r₂, e^(r₁x) y e^(r₂x) nunca</text>
+  <text x="638" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">son múltiplos entre sí (W ≠ 0):</text>
+  <text x="638" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">forman base completa de soluciones</text>
+  <rect x="490" y="200" width="296" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="638" y="245" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Significado físico</text>
+  <text x="638" y="262" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">En masa-resorte o RLC corresponde al</text>
+  <text x="638" y="279" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">régimen SOBREAMORTIGUADO (sin oscilar)</text>
+</svg>

@@ -69,6 +69,8 @@ Cuando \(Y(s)\) es un cociente de polinomios que no está en la tabla, se parte 
 
 Cada \(\dfrac{A}{s-p}\) se antitransforma como \(A\,e^{pt}\). Los valores \(p_1, p_2\) (las raíces del denominador, llamadas **polos**) deciden la forma de la respuesta: reales negativos → decae; imaginarios → oscila.
 
+![Descomposición en fracciones parciales en el dominio s para antitransformar polos reales, repetidos y complejos conjugados](/content/figures/math-editorial/ed-m8-parciales-laplace.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -117,6 +119,8 @@ Esa \(H(s)\) es la **función de transferencia**. Para la ecuación de arriba:
 
 El denominador de \(H(s)\) igualado a cero, \(s^2+3s+2=0\), es la **misma ecuación característica** que viste en las ecuaciones homogéneas de segundo orden ([capítulo 5](/curso/ecuaciones-diferenciales/5)) y en los circuitos RLC ([Circuitos I, capítulo 7](/curso/circuitos-i/7)). Todo es la misma matemática.
 
+![Función de transferencia H(s) = Y(s)/U(s) con condiciones iniciales nulas y su relación con la respuesta al impulso h(t)](/content/figures/math-editorial/ed-m8-funcion-transferencia-hs.svg)
+
 #### Ejemplos
 
 ```pasos
@@ -155,6 +159,8 @@ Si la respuesta al impulso de un sistema es \(\mathcal{L}^{-1}\{H(s)\}\), para \
 \]
 
 **Teorema.** \(\mathcal{L}\{f * g\} = F(s)\,G(s)\). Multiplicar en \(s\) es convolucionar en el tiempo.
+
+![Teorema de convolución: el producto H(s)·U(s) en Laplace equivale a la integral de convolución (h * u)(t) en el tiempo](/content/figures/math-editorial/ed-m8-teorema-convolucion.svg)
 
 #### Ejemplos
 
