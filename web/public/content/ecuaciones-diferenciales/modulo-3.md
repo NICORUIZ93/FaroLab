@@ -338,7 +338,7 @@ concentración: [0.05   0.0711 0.0938 0.0996] kg/L
 
 ## Problemas de tu libro
 
-Practica con Zill (9.ª ed.), sección 2.3, ejercicios de los primeros bloques (resolver la ecuación lineal y los problemas con valor inicial). Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).
+Practica con Zill (9.ª ed.), sección 2.3, ejercicios de los primeros bloques (resolver la ecuación lineal y los problemas con valor inicial). Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`).
 
 ## Autoevaluación del capítulo
 

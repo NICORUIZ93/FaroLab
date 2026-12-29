@@ -337,7 +337,7 @@ Más freno no es mejor: con 5000 la moto **tarda más** en volver que con 2000.
 
 ## Problemas de tu libro
 
-Practica con Zill (9.ª ed.), sección 4.3, resolviendo ecuaciones homogéneas en los tres casos y los problemas con valores iniciales. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).
+Practica con Zill (9.ª ed.), sección 4.3, resolviendo ecuaciones homogéneas en los tres casos y los problemas con valores iniciales. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`).
 
 ## Autoevaluación del capítulo
 

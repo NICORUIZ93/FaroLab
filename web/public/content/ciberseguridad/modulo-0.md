@@ -90,6 +90,7 @@ sys.exit(bool(faltan))
 
 ```bash
 mkdir -p ~/labs/ciberseguridad/aurora-cyber
+cd ~/labs/ciberseguridad/aurora-cyber
 mkdir -p scripts src docs
 python3 scripts/revisar_entorno.py
 ```

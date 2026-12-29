@@ -239,7 +239,7 @@ La fuerza tiene el mismo tamaño en los dos casos. Lo único distinto es el ritm
 
 ## Problemas de tu libro
 
-Practica con Zill (9.ª ed.), sección 4.4, con términos \(f(x)\) de tipo polinomio, exponencial y trigonométrico, incluyendo casos de traslape. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).
+Practica con Zill (9.ª ed.), sección 4.4, con términos \(f(x)\) de tipo polinomio, exponencial y trigonométrico, incluyendo casos de traslape. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`).
 
 ## Autoevaluación del capítulo
 

@@ -4,8 +4,6 @@
 
 **Sigues con:** [Módulo 1: Tuberías (pipes), redirecciones y la filosofía Unix](/curso/linux/1).
 
-## Punto de partida
-
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#term)**.
@@ -29,6 +27,8 @@ Dentro de ese Ubuntu eres administrador. Instala las herramientas del curso (en 
 Los temas de `systemd`, firewall y control obligatorio necesitan WSL, una máquina virtual o un servidor: un contenedor normal no los incluye.
 
 ## Tu carpeta de trabajo
+
+Crea tu carpeta de laboratorio, entra en ella y crea el archivo `lab.sh` (puedes abrirlo con `nano lab.sh`, pegar el contenido, guardar con `Ctrl+O` + `Enter` y salir con `Ctrl+X`):
 
 ```bash
 mkdir -p ~/labs/linux/aurora-sys && cd ~/labs/linux/aurora-sys

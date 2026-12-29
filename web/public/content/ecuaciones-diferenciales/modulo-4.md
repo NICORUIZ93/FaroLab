@@ -211,7 +211,7 @@ x = 3.0   y = 0.0551   F(x, y) = 1.500000
 
 ## Problemas de tu libro
 
-Practica con Zill (9.ª ed.), sección 2.4, los ejercicios de verificación de exactitud y de solución por función potencial. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`, en Drive o el disco Toshiba).
+Practica con Zill (9.ª ed.), sección 2.4, los ejercicios de verificación de exactitud y de solución por función potencial. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`).
 
 ## Autoevaluación del capítulo
 

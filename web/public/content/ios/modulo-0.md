@@ -14,6 +14,11 @@
 
 Este curso usa **Swift**. En este módulo 0 trabajas directo en la terminal con **Swift Package Manager** (sin necesitar Xcode completo todavía); a partir del módulo 1 (SwiftUI y simulador de iPhone) sí usarás **Xcode** en Mac. El código va en archivos `.swift`. Lo que debes instalar está justo arriba en «Punto de partida».
 
+**Tres piezas básicas antes de empezar (si vienes de cero):**
+- `let nombre = "Luis"` guarda un dato fijo (constante); `var contador = 0` guarda un dato que puede cambiar (variable).
+- `print(nombre)` muestra el resultado en la terminal.
+- `struct` agrupa varios datos relacionados bajo un mismo nombre (como una ficha de envío).
+
 ## Aprende construyendo
 
 ### Tema 1: Opcionales: datos que pueden faltar, sin forzar nada · Fundamentos · 45 min
@@ -41,9 +46,9 @@ ios00-opcionales
 ```bash
 mkdir ruta-bodega
 cd ruta-bodega
-swift package init --type executable --name ruta-bodega > /dev/null
+swift package init --type executable --name ruta-bodega
 rm -rf Sources Tests Package.swift
-swift --version 2>&1 | head -1 | grep -o 'Swift version [0-9]*'
+swift --version
 ```
 
 ```salida
