@@ -532,7 +532,6 @@ tolerancia: 0
 pista: Resuelve \(\det(A-\lambda I)=\lambda^2+3\lambda+2=0\).
 solucion: \((\lambda+1)(\lambda+2)=0\Rightarrow\lambda=-1,-2\).
 paso: \((\lambda+1)(\lambda+2)=0\Rightarrow\lambda=-1,-2\).
-paso: Resultado comprobado: -2.
 ```
 
 ```practica
@@ -544,5 +543,4 @@ tolerancia: 0
 pista: Una por cada variable de estado.
 solucion: \(x_1'=x_2\) y \(x_2'=-2x_1-3x_2\): 2 ecuaciones.
 paso: \(x_1'=x_2\) y \(x_2'=-2x_1-3x_2\): 2 ecuaciones.
-paso: Resultado comprobado: 2.
 ```

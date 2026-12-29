@@ -53,7 +53,6 @@ tolerancia: 1%
 pista: \(\tau = RC\); pasa kΩ y mF a unidades base.
 solucion: \(\tau = (1000)(0{,}001) = 1\ \text{s}\).
 paso: \(\tau = (1000)(0{,}001) = 1\ \text{s}\).
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -65,7 +64,6 @@ tolerancia: 2%
 pista: \(\tau = L/R\).
 solucion: \(\tau = 2/4 = 0{,}5\ \text{s}\).
 paso: \(\tau = 2/4 = 0{,}5\ \text{s}\).
-paso: Resultado comprobado: 0.5.
 ```
 
 ### Tema 2: La respuesta al escalón · Aplicación · 45 min
@@ -107,7 +105,6 @@ tolerancia: 2%
 pista: \(v = 10(1-e^{-t/\tau})\) con \(t=\tau\): el 63,2 % de 10 V.
 solucion: \(v = 10(1 - e^{-1}) = 10(0{,}632) = 6{,}32\ \text{V}\).
 paso: \(v = 10(1 - e^{-1}) = 10(0{,}632) = 6{,}32\ \text{V}\).
-paso: Resultado comprobado: 6.32.
 ```
 
 ```practica
@@ -119,7 +116,6 @@ tolerancia: 1%
 pista: En estado estable el inductor es un cortocircuito: \(i(\infty) = V/R\).
 solucion: \(i(\infty) = 24/4 = 6\ \text{A}\). La corriente sube como \(i(t) = 6(1 - e^{-2t})\).
 paso: \(i(\infty) = 24/4 = 6\ \text{A}\). La corriente sube como \(i(t) = 6(1 - e^{-2t})\).
-paso: Resultado comprobado: 6.
 ```
 
 ### Tema 3: Reconocer y resolver un circuito de primer orden · Aplicación · 30 min
@@ -146,7 +142,6 @@ tolerancia: 1%
 pista: \(e^{-5} \approx 0{,}0067\), es decir queda menos del 1 %.
 solucion: Tras \(5\tau\), \(e^{-5}\approx 0{,}7\%\): se considera que ya llegó al estado estable.
 paso: Tras \(5\tau\), \(e^{-5}\approx 0{,}7\%\): se considera que ya llegó al estado estable.
-paso: Resultado comprobado: 5.
 ```
 
 ![Transitorio de un RL: la corriente del inductor decae exponencialmente en su respuesta natural](/content/figures/circuitos/c12-rl-transitorio-1995.svg)

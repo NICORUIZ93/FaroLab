@@ -379,7 +379,6 @@ unidad: V
 pista: \(v=L\,di/dt\).
 solucion: \(0{,}5\cdot4=2\ \text{V}\).
 paso: \(0{,}5\cdot4=2\ \text{V}\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica

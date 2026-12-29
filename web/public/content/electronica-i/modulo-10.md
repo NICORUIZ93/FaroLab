@@ -449,7 +449,6 @@ tolerancia: 2%
 pista: \(f_c=1/(2\pi RC)\).
 solucion: \(1/(2\pi\cdot1000\cdot10^{-6})\approx159\ \text{Hz}\).
 paso: \(1/(2\pi\cdot1000\cdot10^{-6})\approx159\ \text{Hz}\).
-paso: Resultado comprobado: 159.
 ```
 
 ```practica

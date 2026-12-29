@@ -238,7 +238,6 @@ tolerancia: 1%
 pista: \(k=1/C\).
 solucion: \(1/0{,}5=2\), así \(Z_C=2/s\).
 paso: \(1/0{,}5=2\), así \(Z_C=2/s\).
-paso: Resultado comprobado: 2.
 ```
 ```practica
 id: ss8-zl

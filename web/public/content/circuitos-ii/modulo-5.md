@@ -416,7 +416,6 @@ tolerancia: 2%
 pista: \(f_0=1/(2\pi\sqrt{LC})\).
 solucion: \(1/(2\pi\sqrt{10^{-3}\cdot10^{-6}})\approx5033\ \text{Hz}\).
 paso: \(1/(2\pi\sqrt{10^{-3}\cdot10^{-6}})\approx5033\ \text{Hz}\).
-paso: Resultado comprobado: 5033.
 ```
 
 ```practica
@@ -428,7 +427,6 @@ tolerancia: 0
 pista: En \(f_0\), \(X_L=X_C\) así que \(Z=R\).
 solucion: \(Z=R\Rightarrow Z/R=1\): la corriente es máxima.
 paso: \(Z=R\Rightarrow Z/R=1\): la corriente es máxima.
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -440,5 +438,4 @@ tolerancia: 3%
 pista: \(\omega_0=1/\sqrt{LC}\), luego \(Q=\omega_0 L/R\).
 solucion: \(\omega_0=31623\Rightarrow Q=31623\cdot10^{-3}/10=3{,}2\).
 paso: \(\omega_0=31623\Rightarrow Q=31623\cdot10^{-3}/10=3{,}2\).
-paso: Resultado comprobado: 3.2.
 ```

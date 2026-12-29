@@ -258,7 +258,6 @@ tolerancia: 0
 pista: Tantos como el orden del sistema.
 solucion: \(n=2\Rightarrow 2\) autovalores.
 paso: \(n=2\Rightarrow 2\) autovalores.
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -270,5 +269,4 @@ tolerancia: 0
 pista: Los polos del controlador y del observador no se afectan entre sí.
 solucion: Por separado (1).
 paso: Por separado (1).
-paso: Resultado comprobado: 1.
 ```

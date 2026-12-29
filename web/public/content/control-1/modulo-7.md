@@ -366,7 +366,6 @@ unidad: s
 pista: \(4\tau\).
 solucion: \(4\times 2 = 8\ \text{s}\).
 paso: \(4\times 2 = 8\ \text{s}\).
-paso: Resultado comprobado: 8.
 ```
 
 ```practica
@@ -378,5 +377,4 @@ tolerancia: 1%
 pista: Es \(1-e^{-1}\).
 solucion: \(1-e^{-1}=0{,}632=63{,}2\%\).
 paso: \(1-e^{-1}=0{,}632=63{,}2\%\).
-paso: Resultado comprobado: 63.2.
 ```

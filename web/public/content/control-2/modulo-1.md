@@ -343,7 +343,6 @@ tolerancia: 1%
 pista: \(f_s>2f_{max}\).
 solucion: \(2\times10=20\ \text{Hz}\).
 paso: \(2\times10=20\ \text{Hz}\).
-paso: Resultado comprobado: 20.
 ```
 
 ```practica
@@ -355,5 +354,4 @@ tolerancia: 1%
 pista: \(f_s=1/T_s\).
 solucion: \(1/0{,}1=10\ \text{Hz}\).
 paso: \(1/0{,}1=10\ \text{Hz}\).
-paso: Resultado comprobado: 10.
 ```

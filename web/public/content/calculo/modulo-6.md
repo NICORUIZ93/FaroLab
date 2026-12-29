@@ -581,7 +581,6 @@ tolerancia: 1%
 pista: Deriva respecto a \(x\) tratando \(y\) como constante: \(2xy\).
 solucion: \(2(2)(3)=12\).
 paso: \(2(2)(3)=12\).
-paso: Resultado comprobado: 12.
 ```
 
 ```practica
@@ -593,5 +592,4 @@ tolerancia: 1%
 pista: Deriva respecto a \(y\) tratando \(x\) como constante: \(x^2\).
 solucion: \(2^2=4\).
 paso: \(2^2=4\).
-paso: Resultado comprobado: 4.
 ```

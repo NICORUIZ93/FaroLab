@@ -373,7 +373,6 @@ tolerancia: 1%
 pista: \(\|\vec v\|=\sqrt{v_x^2+v_y^2}\).
 solucion: \(\sqrt{3^2+4^2}=\sqrt{25}=5\).
 paso: \(\sqrt{3^2+4^2}=\sqrt{25}=5\).
-paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -385,7 +384,6 @@ tolerancia: 1%
 pista: Multiplica componente a componente y suma.
 solucion: \(1\cdot3+2\cdot4=3+8=11\).
 paso: \(1\cdot3+2\cdot4=3+8=11\).
-paso: Resultado comprobado: 11.
 ```
 
 ```practica
@@ -397,5 +395,4 @@ tolerancia: 1%
 pista: Producto punto; si es 0 el ángulo es 90°.
 solucion: \(1\cdot2+2\cdot(-1)=2-2=0\): son perpendiculares.
 paso: \(1\cdot2+2\cdot(-1)=2-2=0\): son perpendiculares.
-paso: Resultado comprobado: 0.
 ```

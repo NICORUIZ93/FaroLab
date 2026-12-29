@@ -345,7 +345,6 @@ respuesta: 6
 pista: \(df/dx=2x\).
 solucion: \(2\cdot 3 = 6\).
 paso: \(2\cdot 3 = 6\).
-paso: Resultado comprobado: 6.
 ```
 
 ```practica

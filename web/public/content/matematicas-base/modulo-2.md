@@ -393,7 +393,6 @@ tolerancia: 0
 pista: \((a+b)^2=a^2+2ab+b^2\).
 solucion: \(x^2+4x+4\): la constante es 4.
 paso: \(x^2+4x+4\): la constante es 4.
-paso: Resultado comprobado: 4.
 ```
 
 ```practica
@@ -405,5 +404,4 @@ tolerancia: 0
 pista: Dos números que multiplican 6 y suman 5.
 solucion: \(2\times3=6,\ 2+3=5\Rightarrow(x+2)(x+3)\).
 paso: \(2\times3=6,\ 2+3=5\Rightarrow(x+2)(x+3)\).
-paso: Resultado comprobado: 3.
 ```

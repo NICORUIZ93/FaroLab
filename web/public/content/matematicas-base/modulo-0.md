@@ -481,7 +481,6 @@ tolerancia: 0
 pista: Negativo por negativo da positivo.
 solucion: \((-3)(-4)=+12\).
 paso: \((-3)(-4)=+12\).
-paso: Resultado comprobado: 12.
 ```
 
 ```practica
@@ -493,7 +492,6 @@ tolerancia: 1%
 pista: Común denominador 6: \(3/6+2/6\).
 solucion: \(=5/6=0{,}833\).
 paso: \(=5/6=0{,}833\).
-paso: Resultado comprobado: 0.833.
 ```
 
 ```practica
@@ -505,5 +503,4 @@ tolerancia: 0
 pista: Exponente impar conserva el signo.
 solucion: \((-2)(-2)(-2)=-8\).
 paso: \((-2)(-2)(-2)=-8\).
-paso: Resultado comprobado: -8.
 ```

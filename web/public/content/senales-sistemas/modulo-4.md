@@ -230,7 +230,6 @@ tolerancia: 0
 pista: Factoriza \((s+1)(s+2)\).
 solucion: \(s=-1,-2\).
 paso: \(s=-1,-2\).
-paso: Resultado comprobado: -2.
 ```
 ```practica
 id: ss4-bibo

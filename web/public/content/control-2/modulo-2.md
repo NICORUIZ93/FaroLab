@@ -273,7 +273,6 @@ tolerancia: 0
 pista: Estable si todos los polos están dentro del círculo unitario \(|z|<1\).
 solucion: \(|0{,}5|<1\): estable.
 paso: \(|0{,}5|<1\): estable.
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -285,5 +284,4 @@ tolerancia: 0
 pista: \(|z|>1\) está fuera del círculo unitario.
 solucion: \(|1{,}2|>1\): inestable.
 paso: \(|1{,}2|>1\): inestable.
-paso: Resultado comprobado: 0.
 ```

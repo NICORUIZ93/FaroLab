@@ -63,7 +63,6 @@ tolerancia: 1%
 pista: \(I = V/R\); pasa los kΩ a Ω.
 solucion: \(I = 10 / 2000 = 0{,}005\ \text{A} = 5\ \text{mA}\).
 paso: \(I = 10 / 2000 = 0{,}005\ \text{A} = 5\ \text{mA}\).
-paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -74,7 +73,6 @@ unidad: W
 pista: Usa \(p = i^2 R\).
 solucion: \(p = 0{,}2^2 \cdot 100 = 4\ \text{W}\). Un resistor de 1/4 W se quemaría: necesitas uno de 5 W o más.
 paso: \(p = 0{,}2^2 \cdot 100 = 4\ \text{W}\). Un resistor de 1/4 W se quemaría: necesitas uno de 5 W o más.
-paso: Resultado comprobado: 4.
 ```
 
 ### Tema 2: Nodos, ramas y lazos · Fundamentos · 20 min
@@ -111,7 +109,6 @@ respuesta: 3
 pista: Despeja de \(b = \ell + n - 1\).
 solucion: \(\ell = b - n + 1 = 5 - 3 + 1 = 3\).
 paso: \(\ell = b - n + 1 = 5 - 3 + 1 = 3\).
-paso: Resultado comprobado: 3.
 ```
 
 ### Tema 3: Las leyes de Kirchhoff · Fundamentos · 45 min
@@ -164,7 +161,6 @@ unidad: A
 pista: Lo que entra es igual a lo que sale.
 solucion: \(3 + 5 = 2 + I\), así que \(I = 6\ \text{A}\).
 paso: \(3 + 5 = 2 + I\), así que \(I = 6\ \text{A}\).
-paso: Resultado comprobado: 6.
 ```
 
 ```practica
@@ -175,7 +171,6 @@ unidad: V
 pista: Las caídas en las resistencias suman lo que sube la fuente.
 solucion: \(-24 + 10 + V = 0\), así que \(V = 14\ \text{V}\).
 paso: \(-24 + 10 + V = 0\), así que \(V = 14\ \text{V}\).
-paso: Resultado comprobado: 14.
 ```
 
 ### Tema 4: Serie, paralelo y divisores · Fundamentos · 45 min
@@ -232,7 +227,6 @@ unidad: V
 pista: \(v_2 = \frac{R_2}{R_1 + R_2}\,v\).
 solucion: \(9 \cdot \frac{5}{15} = 3\ \text{V}\).
 paso: \(9 \cdot \frac{5}{15} = 3\ \text{V}\).
-paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -243,7 +237,6 @@ unidad: Ω
 pista: Producto sobre suma.
 solucion: \(\frac{6 \cdot 3}{6 + 3} = 2\ \Omega\), menor que la menor (3 Ω), como debe ser.
 paso: \(\frac{6 \cdot 3}{6 + 3} = 2\ \Omega\), menor que la menor (3 Ω), como debe ser.
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -254,7 +247,6 @@ unidad: mA
 pista: Por la de 1 kΩ va la fracción \(\frac{4}{1+4}\).
 solucion: \(10 \cdot \frac{4}{5} = 8\ \text{mA}\). Por la de 4 kΩ van los 2 mA restantes.
 paso: \(10 \cdot \frac{4}{5} = 8\ \text{mA}\). Por la de 4 kΩ van los 2 mA restantes.
-paso: Resultado comprobado: 8.
 ```
 
 ### Tema 5: Reducción de redes y transformación estrella-delta · Aplicación · 45 min
@@ -297,7 +289,6 @@ unidad: Ω
 pista: En el caso equilibrado, \(R_Y = R_\Delta / 3\).
 solucion: \(30/3 = 10\ \Omega\).
 paso: \(30/3 = 10\ \Omega\).
-paso: Resultado comprobado: 10.
 ```
 
 ```practica
@@ -308,7 +299,6 @@ unidad: V
 pista: Con \(I = 2{,}25\ \text{A}\), la de 4 Ω de entrada se lleva \(4 \cdot 2{,}25\). El resto queda en el paralelo.
 solucion: \(18 - 4 \cdot 2{,}25 = 9\ \text{V}\) (o \(2{,}25 \cdot 4\ \Omega\) del equivalente).
 paso: \(18 - 4 \cdot 2{,}25 = 9\ \text{V}\) (o \(2{,}25 \cdot 4\ \Omega\) del equivalente).
-paso: Resultado comprobado: 9.
 ```
 
 ### Tema 6: El multímetro y el osciloscopio · Aplicación · 40 min

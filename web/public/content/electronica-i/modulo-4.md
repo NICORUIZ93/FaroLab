@@ -383,7 +383,6 @@ unidad: ms
 pista: \(\tau=RC\).
 solucion: \(1000\cdot10^{-6}=10^{-3}\ \text{s}=1\ \text{ms}\).
 paso: \(1000\cdot10^{-6}=10^{-3}\ \text{s}=1\ \text{ms}\).
-paso: Resultado comprobado: 1.
 ```
 
 ```practica

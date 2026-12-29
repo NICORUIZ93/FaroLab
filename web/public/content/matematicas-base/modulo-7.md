@@ -386,7 +386,6 @@ tolerancia: 1%
 pista: Valor notable del círculo unitario.
 solucion: \(\sin30^\circ=1/2=0{,}5\).
 paso: \(\sin30^\circ=1/2=0{,}5\).
-paso: Resultado comprobado: 0.5.
 ```
 
 ```practica
@@ -398,7 +397,6 @@ tolerancia: 1%
 pista: \(\sqrt{a^2+b^2}\).
 solucion: \(\sqrt{9+16}=5\).
 paso: \(\sqrt{9+16}=5\).
-paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -410,5 +408,4 @@ tolerancia: 1%
 pista: \(\cos\pi\).
 solucion: \(\cos\pi=-1\) (y \(\sin\pi=0\)).
 paso: \(\cos\pi=-1\) (y \(\sin\pi=0\)).
-paso: Resultado comprobado: -1.
 ```

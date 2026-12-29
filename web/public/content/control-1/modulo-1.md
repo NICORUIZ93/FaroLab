@@ -288,7 +288,6 @@ tolerancia: 2%
 pista: La ganancia DC es \(G(0)\): sustituye \(s=0\).
 solucion: \(G(0)=6/3=2\).
 paso: \(G(0)=6/3=2\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -298,5 +297,4 @@ respuesta: -3
 pista: El polo anula el denominador.
 solucion: \(s+3=0 \Rightarrow s=-3\).
 paso: \(s+3=0 \Rightarrow s=-3\).
-paso: Resultado comprobado: -3.
 ```

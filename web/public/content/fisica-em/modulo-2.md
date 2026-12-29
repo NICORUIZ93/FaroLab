@@ -286,7 +286,6 @@ tolerancia: 1%
 pista: \(V=kQ/r\) (ojo: \(r\), no \(r^2\)).
 solucion: \(9\times10^9\cdot10^{-6}/1=9000\ \text{V}\).
 paso: \(9\times10^9\cdot10^{-6}/1=9000\ \text{V}\).
-paso: Resultado comprobado: 9000.
 ```
 ```practica
 id: fem2-trabajo

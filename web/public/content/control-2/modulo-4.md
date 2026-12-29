@@ -273,7 +273,6 @@ tolerancia: 0
 pista: Los polos son las raíces de \(s^2+3s+2=(s+1)(s+2)\).
 solucion: \(-1\) y \(-2\).
 paso: \(-1\) y \(-2\).
-paso: Resultado comprobado: -2.
 ```
 
 ```practica
@@ -285,5 +284,4 @@ tolerancia: 0
 pista: Estable si todos tienen parte real negativa.
 solucion: Ambos negativos: estable.
 paso: Ambos negativos: estable.
-paso: Resultado comprobado: 1.
 ```

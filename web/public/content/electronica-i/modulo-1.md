@@ -371,7 +371,6 @@ respuesta: 3
 pista: No inversor: \(1+R_f/R_{in}\).
 solucion: \(1+100/50=3\).
 paso: \(1+100/50=3\).
-paso: Resultado comprobado: 3.
 ```
 
 ```practica

@@ -345,7 +345,6 @@ tolerancia: 3%
 pista: \((V-V_{LED})/R\).
 solucion: \((5-2)/220=0{,}0136\ \text{A}=13{,}6\ \text{mA}\).
 paso: \((5-2)/220=0{,}0136\ \text{A}=13{,}6\ \text{mA}\).
-paso: Resultado comprobado: 13.6.
 ```
 
 ```practica

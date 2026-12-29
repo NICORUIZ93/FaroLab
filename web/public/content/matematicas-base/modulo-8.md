@@ -384,7 +384,6 @@ tolerancia: 0
 pista: Identidad pitagórica fundamental.
 solucion: Siempre vale 1.
 paso: Siempre vale 1.
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -396,5 +395,4 @@ tolerancia: 1%
 pista: \(\sin60^\circ=\sqrt3/2\).
 solucion: \(\approx0{,}866\).
 paso: \(\approx0{,}866\).
-paso: Resultado comprobado: 0.866.
 ```

@@ -362,7 +362,6 @@ tolerancia: 1%
 pista: \(F=qvB\) cuando \(v\perp B\).
 solucion: \(1\cdot2\cdot3=6\ \text{N}\).
 paso: \(1\cdot2\cdot3=6\ \text{N}\).
-paso: Resultado comprobado: 6.
 ```
 ```practica
 id: fem5-trabajo-b

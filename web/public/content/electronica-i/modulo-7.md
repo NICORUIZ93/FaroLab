@@ -378,7 +378,6 @@ unidad: mA
 pista: \(I_C=\beta I_B\).
 solucion: \(100\cdot20\ \mu\text{A}=2\ \text{mA}\).
 paso: \(100\cdot20\ \mu\text{A}=2\ \text{mA}\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica

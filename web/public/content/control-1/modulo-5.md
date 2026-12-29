@@ -389,7 +389,6 @@ unidad: rad/s
 pista: \(\omega_n=\sqrt{k/m}\).
 solucion: \(\sqrt{8/2}=\sqrt4=2\ \text{rad/s}\).
 paso: \(\sqrt{8/2}=\sqrt4=2\ \text{rad/s}\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica

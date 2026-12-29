@@ -326,7 +326,6 @@ tolerancia: 1%
 pista: \(E=\int |x|^2 dt\).
 solucion: \(\int_0^2 1\,dt=2\).
 paso: \(\int_0^2 1\,dt=2\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -338,5 +337,4 @@ tolerancia: 1%
 pista: Para una senoide, \(P=A^2/2\).
 solucion: \(2^2/2=2\).
 paso: \(2^2/2=2\).
-paso: Resultado comprobado: 2.
 ```

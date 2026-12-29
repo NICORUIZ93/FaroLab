@@ -100,7 +100,6 @@ tolerancia: 2%
 pista: En \(\Delta\), \(V_f=V_L\). Ley de Ohm: \(I_f=V_f/|Z_f|\).
 solucion: \(I_f=240/12=20\ \text{A}\).
 paso: \(I_f=240/12=20\ \text{A}\).
-paso: Resultado comprobado: 20.
 ```
 
 ```practica
@@ -112,7 +111,6 @@ tolerancia: 2%
 pista: En \(\Delta\), \(I_L=\sqrt3\,I_f\).
 solucion: \(I_L=\sqrt3\cdot 10=17.32\ \text{A}\).
 paso: \(I_L=\sqrt3\cdot 10=17.32\ \text{A}\).
-paso: Resultado comprobado: 17.32.
 ```
 
 ```practica
@@ -124,7 +122,6 @@ tolerancia: 2%
 pista: \(P_{3\phi}=\sqrt3\,V_L I_L\cos\theta\).
 solucion: \(P_{3\phi}=\sqrt3\cdot 208\cdot 10\cdot 0.8=2882\ \text{W}\).
 paso: \(P_{3\phi}=\sqrt3\cdot 208\cdot 10\cdot 0.8=2882\ \text{W}\).
-paso: Resultado comprobado: 2882.
 ```
 
 ### Tema 3: Cargas trifásicas desbalanceadas · Integración · 40 min
@@ -456,7 +453,6 @@ tolerancia: 1%
 pista: \(V_L=\sqrt3\,V_{fase}\).
 solucion: \(\sqrt3\cdot120=207{,}8\ \text{V}\).
 paso: \(\sqrt3\cdot120=207{,}8\ \text{V}\).
-paso: Resultado comprobado: 207.8.
 ```
 
 ```practica
@@ -468,5 +464,4 @@ tolerancia: 2%
 pista: \(P_{3\phi}=\sqrt3\,V_L I_L\cos\theta\).
 solucion: \(\sqrt3\cdot208\cdot10\cdot0{,}8\approx2882\ \text{W}\).
 paso: \(\sqrt3\cdot208\cdot10\cdot0{,}8\approx2882\ \text{W}\).
-paso: Resultado comprobado: 2882.
 ```

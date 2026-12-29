@@ -256,7 +256,6 @@ tolerancia: 0
 pista: Es \(f(0)\).
 solucion: Resta \(f(0)=3\).
 paso: Resta \(f(0)=3\).
-paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -268,5 +267,4 @@ tolerancia: 1%
 pista: Calcula \(\lim_{s\to0}s\cdot\frac{2}{s(s+1)}\).
 solucion: \(\lim_{s\to0}\frac{2}{s+1}=2\).
 paso: \(\lim_{s\to0}\frac{2}{s+1}=2\).
-paso: Resultado comprobado: 2.
 ```

@@ -639,7 +639,6 @@ tolerancia: 1%
 pista: Antiderivada \(x^3/3\), evaluada de 0 a 2.
 solucion: \(\frac{2^3}{3}-0=\frac{8}{3}=2{,}667\).
 paso: \(\frac{2^3}{3}-0=\frac{8}{3}=2{,}667\).
-paso: Resultado comprobado: 2.667.
 ```
 
 ```practica
@@ -651,7 +650,6 @@ tolerancia: 1%
 pista: Antiderivada \(-\cos x\).
 solucion: \(-\cos\pi-(-\cos 0)=1+1=2\).
 paso: \(-\cos\pi-(-\cos 0)=1+1=2\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -663,5 +661,4 @@ tolerancia: 1%
 pista: \(\text{RMS}=\sqrt{\frac{1}{2\pi}\int_0^{2\pi}\sin^2 t\,dt}\).
 solucion: El promedio de \(\sin^2\) es \(1/2\), así que RMS \(=1/\sqrt2=0{,}707\).
 paso: El promedio de \(\sin^2\) es \(1/2\), así que RMS \(=1/\sqrt2=0{,}707\).
-paso: Resultado comprobado: 0.707.
 ```

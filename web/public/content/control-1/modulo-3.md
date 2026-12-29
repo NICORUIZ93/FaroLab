@@ -311,7 +311,6 @@ respuesta: 6
 pista: En serie se multiplican.
 solucion: \(2\times 3 = 6\).
 paso: \(2\times 3 = 6\).
-paso: Resultado comprobado: 6.
 ```
 
 ```practica
@@ -321,5 +320,4 @@ respuesta: 5
 pista: En paralelo (suma) se suman.
 solucion: \(2+3=5\).
 paso: \(2+3=5\).
-paso: Resultado comprobado: 5.
 ```

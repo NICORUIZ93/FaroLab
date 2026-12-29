@@ -385,7 +385,6 @@ tolerancia: 4%
 pista: Sustituye \(\zeta=0{,}5\).
 solucion: \(e^{-0{,}5\pi/\sqrt{0{,}75}}\approx0{,}163=16{,}3\%\).
 paso: \(e^{-0{,}5\pi/\sqrt{0{,}75}}\approx0{,}163=16{,}3\%\).
-paso: Resultado comprobado: 16.3.
 ```
 
 ```practica
@@ -397,5 +396,4 @@ tolerancia: 3%
 pista: \(\omega_d=\omega_n\sqrt{1-\zeta^2}\).
 solucion: \(4\sqrt{0{,}75}=3{,}46\ \text{rad/s}\).
 paso: \(4\sqrt{0{,}75}=3{,}46\ \text{rad/s}\).
-paso: Resultado comprobado: 3.46.
 ```

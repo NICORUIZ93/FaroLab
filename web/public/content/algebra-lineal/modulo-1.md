@@ -364,7 +364,6 @@ tolerancia: 1%
 pista: Fila 1 por el vector: \(2\cdot1+0\cdot1\).
 solucion: \(=2\).
 paso: \(=2\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -376,7 +375,6 @@ tolerancia: 1%
 pista: Fila 2 por el vector: \(1\cdot1+0\cdot0\).
 solucion: \((1,0)\to(0,1)\): la \(y\) es 1.
 paso: \((1,0)\to(0,1)\): la \(y\) es 1.
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -388,5 +386,4 @@ tolerancia: 1%
 pista: Fila 1 de la primera por columna 1 de la segunda.
 solucion: \(1\cdot1+1\cdot1=2\).
 paso: \(1\cdot1+1\cdot1=2\).
-paso: Resultado comprobado: 2.
 ```

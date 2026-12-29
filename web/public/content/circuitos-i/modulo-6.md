@@ -54,7 +54,6 @@ tolerancia: 1%
 pista: Regla (1): impedancia de entrada infinita.
 solucion: \(i_- = 0\): no entra corriente por las entradas del op-amp ideal.
 paso: \(i_- = 0\): no entra corriente por las entradas del op-amp ideal.
-paso: Resultado comprobado: 0.
 ```
 
 ### Tema 2: Amplificador inversor · Fundamentos · 35 min
@@ -84,7 +83,6 @@ tolerancia: 1%
 pista: \(V_{out} = -(R_f/R_{in})V_{in}\).
 solucion: Ganancia \(-100/10 = -10\); \(V_{out} = -10 \times 0{,}5 = -5\ \text{V}\).
 paso: Ganancia \(-100/10 = -10\); \(V_{out} = -10 \times 0{,}5 = -5\ \text{V}\).
-paso: Resultado comprobado: -5.
 ```
 
 ### Tema 3: Amplificador no inversor y seguidor · Fundamentos · 35 min
@@ -114,7 +112,6 @@ tolerancia: 1%
 pista: \(V_{out} = (1 + R_f/R_{in})V_{in}\).
 solucion: Ganancia \(1 + 100/10 = 11\); \(V_{out} = 11 \times 0{,}5 = 5{,}5\ \text{V}\).
 paso: Ganancia \(1 + 100/10 = 11\); \(V_{out} = 11 \times 0{,}5 = 5{,}5\ \text{V}\).
-paso: Resultado comprobado: 5.5.
 ```
 
 ```practica
@@ -126,7 +123,6 @@ tolerancia: 1%
 pista: La ganancia del seguidor es 1.
 solucion: \(V_{out} = V_{in} = 2{,}5\ \text{V}\); sirve para aislar, no para amplificar.
 paso: \(V_{out} = V_{in} = 2{,}5\ \text{V}\); sirve para aislar, no para amplificar.
-paso: Resultado comprobado: 2.5.
 ```
 
 ### Tema 4: Sumador y amplificador de diferencia · Aplicación · 40 min
@@ -162,7 +158,6 @@ tolerancia: 1%
 pista: Con todas iguales, \(V_{out} = -(V_1 + V_2)\).
 solucion: \(V_{out} = -(1 + 2) = -3\ \text{V}\).
 paso: \(V_{out} = -(1 + 2) = -3\ \text{V}\).
-paso: Resultado comprobado: -3.
 ```
 
 ```practica
@@ -174,7 +169,6 @@ tolerancia: 1%
 pista: \(V_{out} = (R_2/R_1)(V_2 - V_1)\).
 solucion: \(V_{out} = 2\,(3 - 1) = 4\ \text{V}\).
 paso: \(V_{out} = 2\,(3 - 1) = 4\ \text{V}\).
-paso: Resultado comprobado: 4.
 ```
 
 ## Taller 6: Las cuatro configuraciones básicas

@@ -343,7 +343,6 @@ tolerancia: 1%
 pista: \(I=V/R\).
 solucion: \(12/4=3\ \text{A}\).
 paso: \(12/4=3\ \text{A}\).
-paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -355,7 +354,6 @@ tolerancia: 1%
 pista: \(P=I^2R\).
 solucion: \(3^2\cdot4=36\ \text{W}\).
 paso: \(3^2\cdot4=36\ \text{W}\).
-paso: Resultado comprobado: 36.
 ```
 
 ```practica
@@ -367,5 +365,4 @@ tolerancia: 1%
 pista: \(R_{eq}=R/2\) para dos iguales en paralelo.
 solucion: \((4\cdot4)/(4+4)=2\ \Omega\).
 paso: \((4\cdot4)/(4+4)=2\ \Omega\).
-paso: Resultado comprobado: 2.
 ```

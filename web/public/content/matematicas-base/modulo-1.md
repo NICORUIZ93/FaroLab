@@ -351,7 +351,6 @@ tolerancia: 0
 pista: Misma base: se suman exponentes \(2^{3+4}\).
 solucion: \(2^7=128\).
 paso: \(2^7=128\).
-paso: Resultado comprobado: 128.
 ```
 
 ```practica
@@ -363,7 +362,6 @@ tolerancia: 0
 pista: \(8=2^3\).
 solucion: \(8^{1/3}=2\).
 paso: \(8^{1/3}=2\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -375,5 +373,4 @@ tolerancia: 0
 pista: Suma exponentes: \(2+3\).
 solucion: \(6\times10^5=600\,000\).
 paso: \(6\times10^5=600\,000\).
-paso: Resultado comprobado: 5.
 ```

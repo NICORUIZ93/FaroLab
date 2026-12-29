@@ -410,7 +410,6 @@ tolerancia: 0
 pista: Resta 3 y divide entre 2.
 solucion: \(2x=8\Rightarrow x=4\).
 paso: \(2x=8\Rightarrow x=4\).
-paso: Resultado comprobado: 4.
 ```
 
 ```practica
@@ -422,5 +421,4 @@ tolerancia: 1%
 pista: \(R=V/I\).
 solucion: \(R=12/3=4\).
 paso: \(R=12/3=4\).
-paso: Resultado comprobado: 4.
 ```

@@ -580,7 +580,6 @@ tolerancia: 1%
 pista: Por partes: \(u=x,\ dv=e^x dx\Rightarrow (x-1)e^x\).
 solucion: \((1-1)e^1-(0-1)e^0=0+1=1\).
 paso: \((1-1)e^1-(0-1)e^0=0+1=1\).
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -592,5 +591,4 @@ tolerancia: 1%
 pista: Sustituye \(u=x^2+1\Rightarrow du=2x\,dx\): queda \(\int du/u=\ln u\).
 solucion: \(\ln 2-\ln 1=\ln 2=0{,}693\).
 paso: \(\ln 2-\ln 1=\ln 2=0{,}693\).
-paso: Resultado comprobado: 0.693.
 ```

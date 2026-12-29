@@ -321,7 +321,6 @@ tolerancia: 2%
 pista: \(g_m=I_C/V_T\).
 solucion: \(1\ \text{mA}/25\ \text{mV}=40\ \text{mA/V}\).
 paso: \(1\ \text{mA}/25\ \text{mV}=40\ \text{mA/V}\).
-paso: Resultado comprobado: 40.
 ```
 
 ```practica

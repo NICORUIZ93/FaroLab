@@ -339,7 +339,6 @@ tolerancia: 0
 pista: Factoriza \((x-2)(x-3)=0\).
 solucion: Raíces 2 y 3; la mayor es 3.
 paso: Raíces 2 y 3; la mayor es 3.
-paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -351,7 +350,6 @@ tolerancia: 0
 pista: Por definición \(j=\sqrt{-1}\).
 solucion: \(j^2=-1\).
 paso: \(j^2=-1\).
-paso: Resultado comprobado: -1.
 ```
 
 ```practica
@@ -363,5 +361,4 @@ tolerancia: 1%
 pista: \(|a+bj|=\sqrt{a^2+b^2}\).
 solucion: \(\sqrt{9+16}=5\).
 paso: \(\sqrt{9+16}=5\).
-paso: Resultado comprobado: 5.
 ```

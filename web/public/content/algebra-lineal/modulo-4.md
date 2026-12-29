@@ -511,7 +511,6 @@ tolerancia: 0
 pista: La fila 2 es el doble de la fila 1: son dependientes.
 solucion: Rango 1: solo una fila independiente.
 paso: Rango 1: solo una fila independiente.
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -523,5 +522,4 @@ tolerancia: 0
 pista: Las dos filas son independientes.
 solucion: Rango 2: base de \(\mathbb{R}^2\).
 paso: Rango 2: base de \(\mathbb{R}^2\).
-paso: Resultado comprobado: 2.
 ```

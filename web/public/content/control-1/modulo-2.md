@@ -333,7 +333,6 @@ tolerancia: 2%
 pista: \(T=G/(1+G)\).
 solucion: \(T=10/11=0{,}909\).
 paso: \(T=10/11=0{,}909\).
-paso: Resultado comprobado: 0.909.
 ```
 
 ```practica

@@ -484,7 +484,6 @@ tolerancia: 0
 pista: En una matriz diagonal los autovalores son las entradas de la diagonal.
 solucion: Son 2 y 5; el mayor es 5.
 paso: Son 2 y 5; el mayor es 5.
-paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -496,7 +495,6 @@ tolerancia: 0
 pista: \(\det(A-\lambda I)=\lambda^2+5\lambda+6=0\).
 solucion: \((\lambda+2)(\lambda+3)=0\Rightarrow\lambda=-2,-3\).
 paso: \((\lambda+2)(\lambda+3)=0\Rightarrow\lambda=-2,-3\).
-paso: Resultado comprobado: -3.
 ```
 
 ```practica
@@ -508,5 +506,4 @@ tolerancia: 0
 pista: En una diagonal, \(A^n\) eleva cada entrada: \(2^2\).
 solucion: \(2^2=4\) (y la otra sería \(3^2=9\)).
 paso: \(2^2=4\) (y la otra sería \(3^2=9\)).
-paso: Resultado comprobado: 4.
 ```

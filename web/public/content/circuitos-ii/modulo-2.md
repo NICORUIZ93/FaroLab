@@ -87,7 +87,6 @@ tolerancia: 2%
 pista: En serie se suman: \(Z_{eq}=(4+2)+j(3-7)=6-j4\). Luego \(|Z_{eq}|=\sqrt{6^2+4^2}\).
 solucion: \(Z_{eq}=6-j4\Rightarrow|Z_{eq}|=\sqrt{52}=7.21\ \Omega\).
 paso: \(Z_{eq}=6-j4\Rightarrow|Z_{eq}|=\sqrt{52}=7.21\ \Omega\).
-paso: Resultado comprobado: 7.211.
 ```
 
 ```practica
@@ -99,7 +98,6 @@ tolerancia: 2%
 pista: Dos ramas: \(Z_{eq}=\dfrac{Z_1 Z_2}{Z_1+Z_2}=\dfrac{10\cdot(-j10)}{10-j10}\).
 solucion: \(Z_{eq}=5-j5\ \Omega\Rightarrow|Z_{eq}|=\sqrt{50}=7.07\ \Omega\).
 paso: \(Z_{eq}=5-j5\ \Omega\Rightarrow|Z_{eq}|=\sqrt{50}=7.07\ \Omega\).
-paso: Resultado comprobado: 7.071.
 ```
 
 ### Tema 3: Práctica de nodos, mallas y Thévenin en régimen AC · Integración · 60 min
@@ -341,7 +339,6 @@ tolerancia: 1%
 pista: \(|Z|=\sqrt{R^2+X^2}\).
 solucion: \(\sqrt{9+16}=5\ \Omega\).
 paso: \(\sqrt{9+16}=5\ \Omega\).
-paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -353,7 +350,6 @@ tolerancia: 1%
 pista: Ley de Ohm fasorial: \(|I|=|V|/|Z|\).
 solucion: \(10/5=2\ \text{A}\).
 paso: \(10/5=2\ \text{A}\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -365,7 +361,6 @@ tolerancia: 2%
 pista: \(\mathbf{V}_{Z_2}=\mathbf{V}_s\,Z_2/(Z_1+Z_2)\); usa magnitudes: \(8/10\times 20\).
 solucion: \(|\mathbf{V}_{Z_2}|=20\cdot\dfrac{8}{\sqrt{6^2+8^2}}=20\cdot 0.8=16\ \text{V}\).
 paso: \(|\mathbf{V}_{Z_2}|=20\cdot\dfrac{8}{\sqrt{6^2+8^2}}=20\cdot 0.8=16\ \text{V}\).
-paso: Resultado comprobado: 16.
 ```
 
 ```practica
@@ -377,5 +372,4 @@ tolerancia: 2%
 pista: \(\mathbf{I}_8=\mathbf{I}\,\dfrac{Z_C}{Z_8+Z_C}\); en magnitud \(6/\sqrt{8^2+6^2}\times 10\).
 solucion: \(|\mathbf{I}_8|=10\cdot\dfrac{6}{\sqrt{8^2+6^2}}=10\cdot 0.6=6\ \text{A}\).
 paso: \(|\mathbf{I}_8|=10\cdot\dfrac{6}{\sqrt{8^2+6^2}}=10\cdot 0.6=6\ \text{A}\).
-paso: Resultado comprobado: 6.
 ```

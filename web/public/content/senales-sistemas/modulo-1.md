@@ -287,7 +287,6 @@ tolerancia: 0
 pista: \(5>0\).
 solucion: \(u(5)=1\).
 paso: \(u(5)=1\).
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -299,5 +298,4 @@ tolerancia: 0
 pista: El área del impulso unitario es 1 por definición.
 solucion: \(=1\).
 paso: \(=1\).
-paso: Resultado comprobado: 1.
 ```

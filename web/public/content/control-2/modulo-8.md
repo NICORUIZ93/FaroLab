@@ -292,7 +292,6 @@ tolerancia: 0
 pista: El LQR minimiza un costo cuadrático y garantiza estabilidad bajo controlabilidad.
 solucion: Siempre estable (1).
 paso: Siempre estable (1).
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -304,5 +303,4 @@ tolerancia: 0
 pista: Penalizar más el control lo encarece, así que el óptimo usa menos.
 solucion: Más suave (1).
 paso: Más suave (1).
-paso: Resultado comprobado: 1.
 ```

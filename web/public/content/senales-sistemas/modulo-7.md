@@ -266,7 +266,6 @@ tolerancia: 0
 pista: \(1/(s-a)\to e^{at}\); aquí \(s+2=s-(-2)\).
 solucion: \(a=-2\): da \(e^{-2t}\).
 paso: \(a=-2\): da \(e^{-2t}\).
-paso: Resultado comprobado: -2.
 ```
 ```practica
 id: ss7-escalon

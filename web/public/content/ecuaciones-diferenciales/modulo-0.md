@@ -44,7 +44,6 @@ expresion: 2x
 pista: Baja el exponente y réstale uno.
 solucion: \(y' = 2x\). Ya está: la igualdad \(y' = 2x\) es una ecuación diferencial, y \(y = x^2\) es una de sus soluciones.
 paso: \(y' = 2x\). Ya está: la igualdad \(y' = 2x\) es una ecuación diferencial, y \(y = x^2\) es una de sus soluciones.
-paso: Resultado comprobado: 2x.
 ```
 
 ### Tema 2: La idea en pocas palabras · Fundamentos · 10 min
@@ -171,7 +170,6 @@ tolerancia: 0
 pista: Busca la derivada con más primas.
 solucion: Aparece \(y'''\): orden 3.
 paso: Aparece \(y'''\): orden 3.
-paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -214,7 +212,6 @@ tolerancia: 0
 pista: Sustituye: \(re^{rx} + 4e^{rx} = 0\).
 solucion: \(e^{rx}(r + 4) = 0\), y como \(e^{rx} \neq 0\), \(r = -4\).
 paso: \(e^{rx}(r + 4) = 0\), y como \(e^{rx} \neq 0\), \(r = -4\).
-paso: Resultado comprobado: -4.
 ```
 
 ```practica
@@ -226,7 +223,6 @@ expresion: 5e^(3x)
 pista: Evalúa la familia en \(x = 0\): queda \(C\).
 solucion: \(y(0) = C = 5\), así que \(y = 5e^{3x}\).
 paso: \(y(0) = C = 5\), así que \(y = 5e^{3x}\).
-paso: Resultado comprobado: 5e^(3x).
 ```
 
 ```practica
@@ -239,7 +235,6 @@ tolerancia: 0
 pista: Sustituye y llegas a \(r^2 - r - 6 = 0\). Factoriza.
 solucion: \(r^2 - r - 6 = (r - 3)(r + 2) = 0\): \(r = 3\) o \(r = -2\).
 paso: \(r^2 - r - 6 = (r - 3)(r + 2) = 0\): \(r = 3\) o \(r = -2\).
-paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -251,7 +246,6 @@ expresion: e^x - e^(-x)
 pista: Plantea \(C_1 + C_2 = 0\) y \(C_1 - C_2 = 2\).
 solucion: \(C_1 = 1\), \(C_2 = -1\): \(y = e^{x} - e^{-x}\) (que también se escribe \(2\sinh x\)).
 paso: \(C_1 = 1\), \(C_2 = -1\): \(y = e^{x} - e^{-x}\) (que también se escribe \(2\sinh x\)).
-paso: Resultado comprobado: e^x - e^(-x).
 ```
 
 ```practica
@@ -264,7 +258,6 @@ intervalo: -1..1.5
 pista: \(y(0) = 1/C\). ¿Qué \(C\) da \(\tfrac12\)?
 solucion: \(1/C = 1/2\), así que \(C = 2\) y \(y = \dfrac{1}{2 - x}\). Solo vale para \(x < 2\): en \(x = 2\) la solución se dispara.
 paso: \(1/C = 1/2\), así que \(C = 2\) y \(y = \dfrac{1}{2 - x}\). Solo vale para \(x < 2\): en \(x = 2\) la solución se dispara.
-paso: Resultado comprobado: 1/(2 - x).
 ```
 
 ### Tema 5: ¿Es solución o no? Y una aplicación real · Aplicación · 20 min
@@ -321,7 +314,6 @@ tolerancia: 1%
 pista: \(e^{-1} \approx 0{,}368\).
 solucion: \(T(10) = 20 + 70e^{-1} \approx 20 + 25{,}75 = 45{,}75\,^\circ\text{C}\).
 paso: \(T(10) = 20 + 70e^{-1} \approx 20 + 25{,}75 = 45{,}75\,^\circ\text{C}\).
-paso: Resultado comprobado: 45.75.
 ```
 
 ## Problemas de tu libro

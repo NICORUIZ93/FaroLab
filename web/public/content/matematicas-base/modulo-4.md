@@ -346,7 +346,6 @@ tolerancia: 0
 pista: Suma las ecuaciones: \(2x=14\).
 solucion: \(x=7\), \(y=3\).
 paso: \(x=7\), \(y=3\).
-paso: Resultado comprobado: 7.
 ```
 
 ```practica
@@ -358,5 +357,4 @@ tolerancia: 0
 pista: Resta las ecuaciones: \(2y=6\).
 solucion: \(y=3\).
 paso: \(y=3\).
-paso: Resultado comprobado: 3.
 ```

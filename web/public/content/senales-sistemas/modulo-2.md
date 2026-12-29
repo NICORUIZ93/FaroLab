@@ -251,7 +251,6 @@ tolerancia: 1%
 pista: Multiplica la entrada por la ganancia.
 solucion: \(y=3\cdot4=12\); es lineal porque cumple superposición.
 paso: \(y=3\cdot4=12\); es lineal porque cumple superposición.
-paso: Resultado comprobado: 12.
 ```
 
 ```practica
@@ -263,5 +262,4 @@ tolerancia: 0
 pista: Causal: la salida solo depende del presente y pasado.
 solucion: Usa \(x(t-1)\), que es pasado: es causal (1).
 paso: Usa \(x(t-1)\), que es pasado: es causal (1).
-paso: Resultado comprobado: 1.
 ```

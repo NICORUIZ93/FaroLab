@@ -599,7 +599,6 @@ tolerancia: 1%
 pista: La solución es \(y=5e^{-2t}\); evalúa en \(t=0\).
 solucion: \(y(0)=5e^0=5\) ✓. La solución decae desde 5.
 paso: \(y(0)=5e^0=5\) ✓. La solución decae desde 5.
-paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -611,5 +610,4 @@ tolerancia: 0
 pista: Factoriza \(r^2-5r+6=(r-2)(r-3)\).
 solucion: La otra raíz es \(r=3\); \(y=C_1e^{2t}+C_2e^{3t}\).
 paso: La otra raíz es \(r=3\); \(y=C_1e^{2t}+C_2e^{3t}\).
-paso: Resultado comprobado: 3.
 ```

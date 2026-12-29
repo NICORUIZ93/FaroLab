@@ -4,7 +4,7 @@
 
 **Sigues con:** [Módulo 1: Componentes y JSX](/curso/react/1).
 
-**Antes de empezar:** conviene manejar variables, funciones, objetos y arreglos de JavaScript.
+**Antes de empezar:** conviene manejar variables, funciones, objetos y arreglos de JavaScript. Si todavía no, haz primero [JavaScript moderno (Angular, módulo 1)](/curso/angular/1): es JavaScript puro y sirve igual para React.
 
 ## Punto de partida
 

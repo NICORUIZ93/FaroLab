@@ -278,7 +278,6 @@ tolerancia: 1%
 pista: Traza \(=\) suma de la diagonal.
 solucion: \(-2+(-5)=-7\) (y es la suma de autovalores).
 paso: \(-2+(-5)=-7\) (y es la suma de autovalores).
-paso: Resultado comprobado: -7.
 ```
 
 ```practica
@@ -290,5 +289,4 @@ tolerancia: 0
 pista: \(e^{A\cdot0}=I\).
 solucion: La identidad tiene \(1\) en la diagonal.
 paso: La identidad tiene \(1\) en la diagonal.
-paso: Resultado comprobado: 1.
 ```

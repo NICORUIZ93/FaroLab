@@ -299,7 +299,6 @@ respuesta: 3
 pista: Una rama por polo.
 solucion: 3 polos ⇒ 3 ramas.
 paso: 3 polos ⇒ 3 ramas.
-paso: Resultado comprobado: 3.
 ```
 
 ```practica

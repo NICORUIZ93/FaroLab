@@ -119,7 +119,15 @@ Observa que el banco de capacitores reduce `Q` y acorta la hipotenusa `S` sin al
 
 #### Ejemplos
 
-Aplica **Corrección del factor de potencia y máxima transferencia AC** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
+**Ejemplo resuelto.** Un motor consume 2 kW con factor de potencia 0,8 en atraso, a 120 V eficaces y 60 Hz. Quieres subir el factor de potencia a 0,95.
+
+1. Ángulo de ahora: \(\theta_1 = \arccos 0{,}8 = 36{,}87^\circ\), así que \(\tan\theta_1 = 0{,}75\).
+2. Ángulo que quieres: \(\theta_2 = \arccos 0{,}95 = 18{,}19^\circ\), así que \(\tan\theta_2 = 0{,}329\).
+3. Reactiva que aporta el capacitor: \(Q_C = 2000\,(0{,}75 - 0{,}329) = 843\) var.
+4. Frecuencia angular: \(\omega = 2\pi\cdot 60 = 377\) rad/s.
+5. Capacitor: \(C = \dfrac{843}{377\cdot 120^2} = 155\ \mu\text{F}\), en paralelo con el motor.
+
+El motor sigue gastando los mismos 2 kW. Lo que baja es la corriente de la línea: de \(2000/(120\cdot 0{,}8) = 20{,}8\) A a \(2000/(120\cdot 0{,}95) = 17{,}5\) A.
 
 #### Comprueba que funciona
 
@@ -365,7 +373,6 @@ tolerancia: 1%
 pista: \(P=V_{rms}I_{rms}\cos\theta\).
 solucion: \(120\cdot5\cdot0{,}8=480\ \text{W}\).
 paso: \(120\cdot5\cdot0{,}8=480\ \text{W}\).
-paso: Resultado comprobado: 480.
 ```
 
 ```practica
@@ -377,7 +384,6 @@ tolerancia: 1%
 pista: \(S=V_{rms}I_{rms}\).
 solucion: \(120\cdot5=600\ \text{VA}\).
 paso: \(120\cdot5=600\ \text{VA}\).
-paso: Resultado comprobado: 600.
 ```
 
 ```practica
@@ -389,5 +395,4 @@ tolerancia: 1%
 pista: \(Q=\sqrt{S^2-P^2}\).
 solucion: \(\sqrt{600^2-480^2}=360\ \text{VAR}\).
 paso: \(\sqrt{600^2-480^2}=360\ \text{VAR}\).
-paso: Resultado comprobado: 360.
 ```

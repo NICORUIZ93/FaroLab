@@ -387,7 +387,6 @@ respuesta: -5
 pista: Inversor: \(-R_f/R_{in}\).
 solucion: \(-100/20=-5\).
 paso: \(-100/20=-5\).
-paso: Resultado comprobado: -5.
 ```
 
 ```practica

@@ -189,7 +189,7 @@ function revisarComun(md, problemas) {
     // Una frase libre no se puede calificar con justicia: esa pregunta va con opciones.
     [...b.matchAll(/^texto:\s*(.+)$/gm)].filter(m => m[1].trim().split(/\s+/).length > 4)
       .forEach(m => problemas.push(`la práctica ${id} pide escribir una frase («${m[1].slice(0, 50)}»): usa opciones`));
-    if ((b.match(/^paso:/gm) ?? []).length < 2) problemas.push(`la práctica ${id} no tiene solución paso a paso (mínimo 2 líneas paso:)`);
+    if (!/^paso:/m.test(b)) problemas.push(`la práctica ${id} no tiene solución paso a paso (falta una línea paso:)`);
   });
   [...md.matchAll(/^paso:\s*(.+)$/gm)].map(m => m[1]).forEach(paso => {
     const sinFormulas = paso.replace(/\\\([\s\S]*?\\\)/g, ' ');

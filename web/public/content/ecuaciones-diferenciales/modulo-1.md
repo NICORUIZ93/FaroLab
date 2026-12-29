@@ -35,14 +35,20 @@ constante: si
 pista: ¿Qué función tiene derivada 2?
 solucion: \(y = 2x + C\). La recta de pendiente 2, subida o bajada tanto como quieras.
 paso: \(y = 2x + C\). La recta de pendiente 2, subida o bajada tanto como quieras.
-paso: Resultado comprobado: 2x.
 ```
 
 ![Concepto de campo de direcciones: en cada punto (x, y) la EDO y′ = f(x, y) dibuja una pequeña flecha con esa pendiente](/content/figures/math-editorial/ed-m1-campo-pendientes-idea.svg)
 
 #### Ejemplos
 
-Aplica **Para arrancar** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
+**Ejemplo resuelto.** Un carro arranca en el metro 5 y avanza siempre a 2 metros por segundo. Si \(y\) es su posición y \(x\) el tiempo, entonces \(y' = 2\).
+
+1. Buscas una función cuya derivada sea 2: \(y = 2x + C\).
+2. Usas el dato de partida: en \(x = 0\) está en \(y = 5\), así que \(5 = 2\cdot 0 + C\) y \(C = 5\).
+3. Queda \(y = 2x + 5\).
+4. Comprobación: la derivada de \(2x + 5\) es 2, y en \(x = 0\) vale 5.
+
+A los 10 segundos el carro está en el metro \(2\cdot 10 + 5 = 25\).
 
 ### Tema 2: La idea en pocas palabras · Fundamentos · 10 min
 
@@ -156,7 +162,6 @@ constante: si
 pista: \(\int x^n dx = \frac{x^{n+1}}{n+1}\).
 solucion: \(y = 8\cdot\frac{x^4}{4} + C = 2x^4 + C\).
 paso: \(y = 8\cdot\frac{x^4}{4} + C = 2x^4 + C\).
-paso: Resultado comprobado: 2x^4.
 ```
 
 ```practica
@@ -169,7 +174,6 @@ constante: si
 pista: Integra cada término por separado.
 solucion: \(y = 5x - x^2 + C\).
 paso: \(y = 5x - x^2 + C\).
-paso: Resultado comprobado: 5x - x^2.
 ```
 
 ```practica
@@ -182,7 +186,6 @@ constante: si
 pista: \(\int e^{ax}dx = \frac{1}{a}e^{ax}\), con \(a = -1\).
 solucion: \(y = -e^{-x} + C\). Compruébalo derivando: \((-e^{-x})' = e^{-x}\).
 paso: \(y = -e^{-x} + C\). Compruébalo derivando: \((-e^{-x})' = e^{-x}\).
-paso: Resultado comprobado: -e^(-x).
 ```
 
 ```practica
@@ -195,7 +198,6 @@ constante: si
 pista: La integral de \(\sin(ax)\) es \(-\frac{1}{a}\cos(ax)\).
 solucion: \(y = -\tfrac13\cos 3x + C\).
 paso: \(y = -\tfrac13\cos 3x + C\).
-paso: Resultado comprobado: -cos(3x)/3.
 ```
 
 ```practica
@@ -208,7 +210,6 @@ constante: si
 pista: \(\sqrt{x} = x^{1/2}\).
 solucion: \(y = 3\ln x + \tfrac23 x^{3/2} + C\).
 paso: \(y = 3\ln x + \tfrac23 x^{3/2} + C\).
-paso: Resultado comprobado: 3ln(x) + (2/3)x^(3/2).
 ```
 
 ```practica
@@ -220,7 +221,6 @@ expresion: x^2 + x + 3
 pista: Integra, sustituye \(x = 0\) y despeja \(C\).
 solucion: \(y = x^2 + x + C\) y \(y(0) = C = 3\): \(y = x^2 + x + 3\).
 paso: \(y = x^2 + x + C\) y \(y(0) = C = 3\): \(y = x^2 + x + 3\).
-paso: Resultado comprobado: x^2 + x + 3.
 ```
 
 ```practica
@@ -232,7 +232,6 @@ expresion: (e^(2x) - 1)/2
 pista: Al integrar sale \(\tfrac12 e^{2x} + C\). En \(x = 0\), \(e^0 = 1\).
 solucion: \(\tfrac12 + C = 0\), así que \(C = -\tfrac12\) e \(y = \tfrac12(e^{2x} - 1)\).
 paso: \(\tfrac12 + C = 0\), así que \(C = -\tfrac12\) e \(y = \tfrac12(e^{2x} - 1)\).
-paso: Resultado comprobado: (e^(2x) - 1)/2.
 ```
 
 ```practica
@@ -245,7 +244,6 @@ intervalo: 0..1.5
 pista: Sustitución \(u = x^2\), \(du = 2x\,dx\).
 solucion: \(\int x e^{x^2}dx = \tfrac12 e^{x^2} + C\). Con \(y(0) = \tfrac12 + C = 1\), \(C = \tfrac12\): \(y = \tfrac12 e^{x^2} + \tfrac12\).
 paso: \(\int x e^{x^2}dx = \tfrac12 e^{x^2} + C\). Con \(y(0) = \tfrac12 + C = 1\), \(C = \tfrac12\): \(y = \tfrac12 e^{x^2} + \tfrac12\).
-paso: Resultado comprobado: e^(x^2)/2 + 1/2.
 ```
 
 ```practica
@@ -257,7 +255,6 @@ expresion: x^4 + 1
 pista: Integra una vez y usa \(y'(0)\); integra otra vez y usa \(y(0)\).
 solucion: \(y' = 4x^3 + C_1\), con \(C_1 = 0\). \(y = x^4 + C_2\), con \(C_2 = 1\). Entonces \(y = x^4 + 1\).
 paso: \(y' = 4x^3 + C_1\), con \(C_1 = 0\). \(y = x^4 + C_2\), con \(C_2 = 1\). Entonces \(y = x^4 + 1\).
-paso: Resultado comprobado: x^4 + 1.
 ```
 
 ```practica
@@ -271,7 +268,6 @@ tolerancia: 1%
 pista: \(h' = -9{,}8t + 15\). En el punto más alto la velocidad es cero.
 solucion: \(-9{,}8t + 15 = 0\), así que \(t = 15/9{,}8 \approx 1{,}53\ \text{s}\). La altura inicial no cambia ese instante.
 paso: \(-9{,}8t + 15 = 0\), así que \(t = 15/9{,}8 \approx 1{,}53\ \text{s}\). La altura inicial no cambia ese instante.
-paso: Resultado comprobado: 1.531.
 ```
 
 ### Tema 5: ¿Qué método es? Y una aplicación real · Aplicación · 15 min
@@ -327,7 +323,6 @@ tolerancia: 1%
 pista: \(q = \int 0{,}5t\,dt = 0{,}25t^2 + C\), con \(q(0) = 0\).
 solucion: \(q(4) = 0{,}25\cdot 16 = 4\ \text{C}\).
 paso: \(q(4) = 0{,}25\cdot 16 = 4\ \text{C}\).
-paso: Resultado comprobado: 4.
 ```
 
 ## Problemas de tu libro

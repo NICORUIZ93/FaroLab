@@ -124,7 +124,6 @@ tolerancia: 2%
 pista: Ley de cosenos: \(c^2=a^2+b^2-2ab\cos C\), con \(\cos 60°=0{,}5\).
 solucion: \(c^2=25+49-35=39\Rightarrow c=\sqrt{39}=6{,}24\).
 paso: \(c^2=25+49-35=39\Rightarrow c=\sqrt{39}=6{,}24\).
-paso: Resultado comprobado: 6.24.
 ```
 
 ```practica
@@ -136,7 +135,6 @@ tolerancia: 2%
 pista: Suma en rectangular \((10+0j)+(0+10j)\) y luego \(\sqrt{a^2+b^2}\).
 solucion: \(10+10j\Rightarrow\sqrt{200}=14{,}14\) (no 20).
 paso: \(10+10j\Rightarrow\sqrt{200}=14{,}14\) (no 20).
-paso: Resultado comprobado: 14.14.
 ```
 
 ```practica
@@ -147,7 +145,6 @@ unidad: dB
 pista: \(\log_{10}(100)=2\).
 solucion: \(20\cdot2=40\ \text{dB}\).
 paso: \(20\cdot2=40\ \text{dB}\).
-paso: Resultado comprobado: 40.
 ```
 
 ```practica
@@ -159,7 +156,6 @@ tolerancia: 3%
 pista: \(t=4,\ \tau=2\Rightarrow e^{-2}\).
 solucion: \(100\,e^{-2}=13{,}53\ \text{V}\).
 paso: \(100\,e^{-2}=13{,}53\ \text{V}\).
-paso: Resultado comprobado: 13.53.
 ```
 
 ```practica
@@ -169,7 +165,6 @@ respuesta: 5
 pista: \(32=2^5\), o toma \(\log_2\).
 solucion: \(x=\log_2 32 = 5\).
 paso: \(x=\log_2 32 = 5\).
-paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -180,7 +175,6 @@ tolerancia: 1%
 pista: \(\sqrt{a^2+b^2}\).
 solucion: \(\sqrt{9+16}=5\) (ángulo \(53{,}13°\)).
 paso: \(\sqrt{9+16}=5\) (ángulo \(53{,}13°\)).
-paso: Resultado comprobado: 5.
 ```
 
 ## Taller 10: Un problema de admisión, de principio a fin

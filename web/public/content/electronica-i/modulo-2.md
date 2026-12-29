@@ -105,7 +105,15 @@ paso: \(0{,}5\cdot470\times10^{-6}\cdot400=94\) mJ.
 
 #### Ejemplos
 
-Aplica **Capacitores en serie y en paralelo** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
+**Ejemplo resuelto.** Conectas en serie un capacitor de 6 µF y otro de 3 µF a una batería de 9 V.
+
+1. En serie se suman los inversos: \(\dfrac{1}{C_{eq}} = \dfrac{1}{6} + \dfrac{1}{3} = \dfrac{1}{2}\), así que \(C_{eq} = 2\ \mu\text{F}\).
+2. La carga es la misma en los dos: \(q = C_{eq}V = 2\ \mu\text{F}\cdot 9\ \text{V} = 18\ \mu\text{C}\).
+3. Tensión en el de 6 µF: \(18/6 = 3\) V.
+4. Tensión en el de 3 µF: \(18/3 = 6\) V.
+5. Comprobación: \(3 + 6 = 9\) V, la tensión de la batería.
+
+El capacitor más pequeño se queda con más tensión. Si los conectaras en paralelo, los dos tendrían 9 V y la capacidad sería \(6 + 3 = 9\ \mu\text{F}\).
 
 #### Comprueba que funciona
 
@@ -350,7 +358,6 @@ unidad: mA
 pista: \(i=C\,dv/dt\).
 solucion: \(2\times10^{-6}\cdot1000=2\ \text{mA}\).
 paso: \(2\times10^{-6}\cdot1000=2\ \text{mA}\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -361,5 +368,4 @@ unidad: µF
 pista: En serie: producto sobre suma.
 solucion: \(6\cdot3/(6+3)=2\ \mu\text{F}\).
 paso: \(6\cdot3/(6+3)=2\ \mu\text{F}\).
-paso: Resultado comprobado: 2.
 ```

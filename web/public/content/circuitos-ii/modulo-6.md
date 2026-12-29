@@ -219,7 +219,6 @@ tolerancia: 1%
 pista: Con \(fp=1\): \(I=P/V\).
 solucion: \(480/120=4\ \text{A}\) (antes era 5 A con fp 0,8).
 paso: \(480/120=4\ \text{A}\) (antes era 5 A con fp 0,8).
-paso: Resultado comprobado: 4.
 ```
 
 ```practica
@@ -231,7 +230,6 @@ tolerancia: 3%
 pista: \(Q=P\tan\theta\), con \(\theta=\arccos(0.7)\).
 solucion: \(\theta=45.6^\circ\Rightarrow Q=10\cdot\tan 45.6^\circ=10.2\ \text{kVAR}\).
 paso: \(\theta=45.6^\circ\Rightarrow Q=10\cdot\tan 45.6^\circ=10.2\ \text{kVAR}\).
-paso: Resultado comprobado: 10.2.
 ```
 
 ```practica
@@ -243,5 +241,4 @@ tolerancia: 3%
 pista: \(Q_C=P(\tan\theta_1-\tan\theta_2)\), con \(\theta_1=\arccos 0.7\) y \(\theta_2=\arccos 0.95\).
 solucion: \(Q_C=10(\tan 45.6^\circ-\tan 18.2^\circ)=10(1.020-0.329)=6.92\ \text{kVAR}\).
 paso: \(Q_C=10(\tan 45.6^\circ-\tan 18.2^\circ)=10(1.020-0.329)=6.92\ \text{kVAR}\).
-paso: Resultado comprobado: 6.92.
 ```

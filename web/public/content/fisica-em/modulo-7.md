@@ -378,7 +378,6 @@ tolerancia: 2%
 pista: \(f=c/\lambda\).
 solucion: \(3\times10^8/3=1\times10^8\ \text{Hz}\).
 paso: \(3\times10^8/3=1\times10^8\ \text{Hz}\).
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -390,5 +389,4 @@ tolerancia: 1%
 pista: \(X_L=\omega L\).
 solucion: \(377\cdot0{,}1=37{,}7\ \Omega\).
 paso: \(377\cdot0{,}1=37{,}7\ \Omega\).
-paso: Resultado comprobado: 37.7.
 ```

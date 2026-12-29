@@ -65,7 +65,6 @@ unidad: V
 pista: LKC: \(\frac{v}{10} + \frac{v}{10} = 2\).
 solucion: \(\frac{v}{5} = 2\), así que \(v = 10\ \text{V}\).
 paso: \(\frac{v}{5} = 2\), así que \(v = 10\ \text{V}\).
-paso: Resultado comprobado: 10.
 ```
 
 ### Tema 2: Fuentes de tensión entre nodos: el supernodo · Aplicación · 40 min
@@ -103,7 +102,6 @@ tolerancia: 1%
 pista: \(i = v_b / 5\) con \(v_b \approx 8{,}33\ \text{V}\).
 solucion: \(8{,}333/5 \approx 1{,}667\ \text{A}\). Por la de 10 Ω bajan 1,333 A, y entre las dos suman los 3 A que entran.
 paso: \(8{,}333/5 \approx 1{,}667\ \text{A}\). Por la de 10 Ω bajan 1,333 A, y entre las dos suman los 3 A que entran.
-paso: Resultado comprobado: 1,6667.
 ```
 
 ### Tema 3: Análisis de mallas · Aplicación · 50 min
@@ -148,7 +146,6 @@ unidad: A
 pista: LKV: \(-12 + (1 + 2 + 3)\,i = 0\).
 solucion: \(i = 12/6 = 2\ \text{A}\).
 paso: \(i = 12/6 = 2\ \text{A}\).
-paso: Resultado comprobado: 2.
 ```
 
 ### Tema 4: Fuentes de corriente y la supermalla · Aplicación · 35 min
@@ -175,7 +172,6 @@ unidad: A
 pista: La fuente impone \(i_1 - i_2 = 2\).
 solucion: \(i_1 = 2 + 3 = 5\ \text{A}\).
 paso: \(i_1 = 2 + 3 = 5\ \text{A}\).
-paso: Resultado comprobado: 5.
 ```
 
 ### Tema 5: Por inspección, y cómo elegir el método · Aplicación · 30 min

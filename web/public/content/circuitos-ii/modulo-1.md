@@ -29,7 +29,7 @@ La tensión de tu casa sube y baja 60 veces por segundo. Dibujar y sumar esas on
 Observa cómo la rotación de una flecha fija en el plano complejo genera la onda en el tiempo.
 
 **Problema de apertura**
-Resolver EDO cada vez que aplicas una senoide en AC es larguísimo. ¿Cómo usas la fórmula de Euler para convertir derivadas en multiplicaciones algebraicas?
+Resolver ecuaciones diferenciales (EDO) cada vez que aplicas una senoide en AC es larguísimo. ¿Cómo usas la fórmula de Euler para convertir derivadas en multiplicaciones algebraicas?
 
 En estado estacionario senoidal (cuando todas las fuentes tienen la misma frecuencia \(\omega\)), cada voltaje \(v(t) = V_m\cos(\omega t + \phi)\) es, por la fórmula de Euler, la parte real de una exponencial compleja:
 
@@ -349,7 +349,6 @@ tolerancia: 1%
 pista: \(V_{rms}=V_m/\sqrt2\).
 solucion: \(170/\sqrt2=120{,}2\ \text{V}\) (la red de 120 V).
 paso: \(170/\sqrt2=120{,}2\ \text{V}\) (la red de 120 V).
-paso: Resultado comprobado: 120.2.
 ```
 
 ```practica
@@ -361,7 +360,6 @@ tolerancia: 1%
 pista: \(Z_L=j\omega L\), magnitud \(\omega L\).
 solucion: \(377\times0{,}1=37{,}7\ \Omega\).
 paso: \(377\times0{,}1=37{,}7\ \Omega\).
-paso: Resultado comprobado: 37.7.
 ```
 
 ```practica
@@ -373,5 +371,4 @@ tolerancia: 1%
 pista: \(|Z_C|=1/(\omega C)\).
 solucion: \(1/(377\cdot100\times10^{-6})=26{,}5\ \Omega\).
 paso: \(1/(377\cdot100\times10^{-6})=26{,}5\ \Omega\).
-paso: Resultado comprobado: 26.5.
 ```

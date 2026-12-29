@@ -246,7 +246,6 @@ tolerancia: 0
 pista: Los polos mapean \(z=e^{sT}\); si \(\text{Re}(s)<0\) entonces \(|z|<1\).
 solucion: Sigue estable (1).
 paso: Sigue estable (1).
-paso: Resultado comprobado: 1.
 ```
 ```practica
 id: c2m11-antiwindup

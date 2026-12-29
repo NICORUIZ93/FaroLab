@@ -321,7 +321,6 @@ tolerancia: 1%
 pista: Ley de Faraday: \(|\varepsilon|=\Delta\Phi/\Delta t\).
 solucion: \(6/2=3\ \text{V}\).
 paso: \(6/2=3\ \text{V}\).
-paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -333,5 +332,4 @@ tolerancia: 1%
 pista: \(v=L\,di/dt\).
 solucion: \(2\cdot3=6\ \text{V}\).
 paso: \(2\cdot3=6\ \text{V}\).
-paso: Resultado comprobado: 6.
 ```

@@ -373,7 +373,6 @@ tolerancia: 1%
 pista: \(f_s>2f_{max}\).
 solucion: \(2\times4=8\ \text{kHz}\).
 paso: \(2\times4=8\ \text{kHz}\).
-paso: Resultado comprobado: 8.
 ```
 
 ```practica
@@ -385,5 +384,4 @@ tolerancia: 0
 pista: Un retardo de una muestra.
 solucion: \(z^{-1}\Rightarrow k=1\).
 paso: \(z^{-1}\Rightarrow k=1\).
-paso: Resultado comprobado: 1.
 ```

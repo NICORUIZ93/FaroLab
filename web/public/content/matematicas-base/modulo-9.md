@@ -322,7 +322,6 @@ tolerancia: 1%
 pista: \(\sqrt{(\Delta x)^2+(\Delta y)^2}\).
 solucion: \(\sqrt{9+16}=5\).
 paso: \(\sqrt{9+16}=5\).
-paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -334,5 +333,4 @@ tolerancia: 1%
 pista: \(x^2+y^2=r^2\).
 solucion: \(r=\sqrt{25}=5\).
 paso: \(r=\sqrt{25}=5\).
-paso: Resultado comprobado: 5.
 ```

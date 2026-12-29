@@ -67,7 +67,6 @@ tolerancia: 1%
 pista: \(\omega_0 = 1/\sqrt{LC}\).
 solucion: \(\omega_0 = 1/\sqrt{(1)(0{,}25)} = 1/\sqrt{0{,}25} = 1/0{,}5 = 2\ \text{rad/s}\).
 paso: \(\omega_0 = 1/\sqrt{(1)(0{,}25)} = 1/\sqrt{0{,}25} = 1/0{,}5 = 2\ \text{rad/s}\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -79,7 +78,6 @@ tolerancia: 1%
 pista: Serie: \(\alpha = R/2L\).
 solucion: \(\alpha = 2/(2\cdot 1) = 1\ \text{Np/s}\).
 paso: \(\alpha = 2/(2\cdot 1) = 1\ \text{Np/s}\).
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -91,7 +89,6 @@ tolerancia: 0
 pista: Compara \(\alpha\) con \(\omega_0\): si \(\alpha < \omega_0\) oscila.
 solucion: \(\alpha = 1 < \omega_0 = 2\) → subamortiguado (opción 3): raíces complejas, la respuesta oscila mientras decae.
 paso: \(\alpha = 1 < \omega_0 = 2\) → subamortiguado (opción 3): raíces complejas, la respuesta oscila mientras decae.
-paso: Resultado comprobado: 3.
 ```
 
 ### Tema 2: La respuesta natural subamortiguada · Aplicación · 40 min
@@ -139,7 +136,6 @@ tolerancia: 2%
 pista: \(\omega_d = \sqrt{\omega_0^2 - \alpha^2}\).
 solucion: \(\omega_d = \sqrt{4 - 1} = \sqrt{3} = 1{,}732\ \text{rad/s}\).
 paso: \(\omega_d = \sqrt{4 - 1} = \sqrt{3} = 1{,}732\ \text{rad/s}\).
-paso: Resultado comprobado: 1.732.
 ```
 
 ```practica
@@ -151,7 +147,6 @@ tolerancia: 1%
 pista: Crítico significa \(\alpha = \omega_0\), o sea \(R/2L = 1/\sqrt{LC}\).
 solucion: \(R = 2\sqrt{L/C} = 2\sqrt{1/0{,}25} = 2\sqrt{4} = 2\cdot 2 = 4\ \Omega\).
 paso: \(R = 2\sqrt{L/C} = 2\sqrt{1/0{,}25} = 2\sqrt{4} = 2\cdot 2 = 4\ \Omega\).
-paso: Resultado comprobado: 4.
 ```
 
 ### Tema 3: La respuesta al escalón · Aplicación · 35 min
@@ -195,7 +190,6 @@ tolerancia: 1%
 pista: En CC estable no circula corriente; toda la tensión de la fuente queda en el capacitor.
 solucion: \(v_C(\infty) = 12\ \text{V}\): sin corriente no hay caída en R ni en L, así que el capacitor queda con toda la tensión de la fuente.
 paso: \(v_C(\infty) = 12\ \text{V}\): sin corriente no hay caída en R ni en L, así que el capacitor queda con toda la tensión de la fuente.
-paso: Resultado comprobado: 12.
 ```
 
 ### Tema 4: Simular antes de armar: ngspice · Aplicación · 45 min

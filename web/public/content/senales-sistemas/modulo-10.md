@@ -354,7 +354,6 @@ tolerancia: 0
 pista: El impulso contiene todas las frecuencias por igual.
 solucion: \(\mathcal{F}\{\delta(t)\}=1\).
 paso: \(\mathcal{F}\{\delta(t)\}=1\).
-paso: Resultado comprobado: 1.
 ```
 ```practica
 id: ss10-bw

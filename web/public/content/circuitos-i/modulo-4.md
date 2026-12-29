@@ -59,7 +59,6 @@ tolerancia: 1%
 pista: \(q = Cv\); cuida las unidades (µF × V = µC).
 solucion: \(q = 2\ \mu\text{F} \times 10\ \text{V} = 20\ \mu\text{C}\).
 paso: \(q = 2\ \mu\text{F} \times 10\ \text{V} = 20\ \mu\text{C}\).
-paso: Resultado comprobado: 20.
 ```
 
 ```practica
@@ -71,7 +70,6 @@ tolerancia: 1%
 pista: \(w = \tfrac{1}{2}Cv^2\).
 solucion: \(w = \tfrac{1}{2}\,(2\ \mu\text{F})(10)^2 = 100\ \mu\text{J}\).
 paso: \(w = \tfrac{1}{2}\,(2\ \mu\text{F})(10)^2 = 100\ \mu\text{J}\).
-paso: Resultado comprobado: 100.
 ```
 
 ### Tema 2: El inductor · Fundamentos · 35 min
@@ -109,7 +107,6 @@ tolerancia: 1%
 pista: \(w = \tfrac{1}{2}Li^2\).
 solucion: \(w = \tfrac{1}{2}\,(5\ \text{mH})(2)^2 = 10\ \text{mJ}\).
 paso: \(w = \tfrac{1}{2}\,(5\ \text{mH})(2)^2 = 10\ \text{mJ}\).
-paso: Resultado comprobado: 10.
 ```
 
 ### Tema 3: Combinaciones en serie y en paralelo · Aplicación · 40 min
@@ -138,7 +135,6 @@ tolerancia: 1%
 pista: En serie se combinan como resistencias en paralelo: producto sobre suma.
 solucion: \(C_{eq} = \dfrac{6\cdot 3}{6+3} = \dfrac{18}{9} = 2\ \mu\text{F}\).
 paso: \(C_{eq} = \dfrac{6\cdot 3}{6+3} = \dfrac{18}{9} = 2\ \mu\text{F}\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -150,7 +146,6 @@ tolerancia: 1%
 pista: En paralelo, los capacitores se suman.
 solucion: \(C_{eq} = 6 + 3 = 9\ \mu\text{F}\).
 paso: \(C_{eq} = 6 + 3 = 9\ \mu\text{F}\).
-paso: Resultado comprobado: 9.
 ```
 
 ```practica
@@ -162,7 +157,6 @@ tolerancia: 1%
 pista: En serie, los inductores se suman (como resistencias).
 solucion: \(L_{eq} = 4 + 12 = 16\ \text{mH}\).
 paso: \(L_{eq} = 4 + 12 = 16\ \text{mH}\).
-paso: Resultado comprobado: 16.
 ```
 
 ## Taller 4: Capacitores e inductores

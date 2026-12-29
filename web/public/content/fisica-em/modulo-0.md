@@ -333,7 +333,6 @@ tolerancia: 1%
 pista: \(E=kQ/r^2\).
 solucion: \(9\times10^9\cdot10^{-6}/1=9000\ \text{N/C}\).
 paso: \(9\times10^9\cdot10^{-6}/1=9000\ \text{N/C}\).
-paso: Resultado comprobado: 9000.
 ```
 
 ```practica
@@ -345,5 +344,4 @@ tolerancia: 3%
 pista: \(F=kq_1q_2/r^2\).
 solucion: \(9\times10^9\cdot(10^{-6})^2/1=9\times10^{-3}\ \text{N}\).
 paso: \(9\times10^9\cdot(10^{-6})^2/1=9\times10^{-3}\ \text{N}\).
-paso: Resultado comprobado: 0.009.
 ```

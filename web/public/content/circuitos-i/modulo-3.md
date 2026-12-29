@@ -56,7 +56,6 @@ unidad: A
 pista: Superposición: suma las respuestas con su signo.
 solucion: \(0{,}5 + (-0{,}2) = 0{,}3\ \text{A}\).
 paso: \(0{,}5 + (-0{,}2) = 0{,}3\ \text{A}\).
-paso: Resultado comprobado: 0,3.
 ```
 
 ```practica
@@ -67,7 +66,6 @@ unidad: W
 pista: Primero suma las corrientes (2 A) y después calcula \(i^2R\).
 solucion: \(2^2 \cdot 10 = 40\ \text{W}\), no \(10 + 10 = 20\ \text{W}\). La potencia no se superpone.
 paso: \(2^2 \cdot 10 = 40\ \text{W}\), no \(10 + 10 = 20\ \text{W}\). La potencia no se superpone.
-paso: Resultado comprobado: 40.
 ```
 
 ### Tema 2: Transformación de fuentes · Aplicación · 30 min
@@ -98,7 +96,6 @@ unidad: A
 pista: \(i_s = v_s / R\).
 solucion: \(12/4 = 3\ \text{A}\), en paralelo con 4 Ω.
 paso: \(12/4 = 3\ \text{A}\), en paralelo con 4 Ω.
-paso: Resultado comprobado: 3.
 ```
 
 ### Tema 3: Teorema de Thévenin · Aplicación · 50 min
@@ -145,7 +142,6 @@ unidad: A
 pista: \(i = \frac{V_{Th}}{R_{Th} + R_L}\).
 solucion: \(5/(4 + 6) = 0{,}5\ \text{A}\).
 paso: \(5/(4 + 6) = 0{,}5\ \text{A}\).
-paso: Resultado comprobado: 0,5.
 ```
 
 ### Tema 4: Teorema de Norton · Aplicación · 30 min
@@ -176,7 +172,6 @@ unidad: Ω
 pista: \(R_{Th} = V_{Th}/I_N\).
 solucion: \(9/3 = 3\ \Omega\).
 paso: \(9/3 = 3\ \Omega\).
-paso: Resultado comprobado: 3.
 ```
 
 ### Tema 5: Máxima transferencia de potencia · Aplicación · 35 min
@@ -220,7 +215,6 @@ tolerancia: 1%
 pista: \(p_{\max} = V_{Th}^2 / (4R_{Th})\), con la carga de 4 Ω.
 solucion: \(25/16 = 1{,}5625\ \text{W}\), con \(R_L = 4\ \Omega\).
 paso: \(25/16 = 1{,}5625\ \text{W}\), con \(R_L = 4\ \Omega\).
-paso: Resultado comprobado: 1,5625.
 ```
 
 ## Taller 3: El equivalente que lo resume todo

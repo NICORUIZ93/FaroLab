@@ -257,7 +257,6 @@ tolerancia: 1%
 pista: \(4/\pi\).
 solucion: \(\approx1{,}273\).
 paso: \(\approx1{,}273\).
-paso: Resultado comprobado: 1.273.
 ```
 
 ```practica
@@ -269,5 +268,4 @@ tolerancia: 0
 pista: El promedio sobre un periodo.
 solucion: Sube y baja lo mismo: DC \(=0\).
 paso: Sube y baja lo mismo: DC \(=0\).
-paso: Resultado comprobado: 0.
 ```

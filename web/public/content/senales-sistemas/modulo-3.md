@@ -296,7 +296,6 @@ tolerancia: 1%
 pista: El pico ocurre con solape total de los pulsos.
 solucion: El área de solape máxima es \(1\times1=1\).
 paso: El área de solape máxima es \(1\times1=1\).
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -308,5 +307,4 @@ tolerancia: 0
 pista: Convolucionar con el impulso no cambia la señal.
 solucion: \(x(t)*\delta(t)=x(t)\).
 paso: \(x(t)*\delta(t)=x(t)\).
-paso: Resultado comprobado: 1.
 ```

@@ -399,7 +399,6 @@ tolerancia: 0
 pista: ¿A qué potencia elevas 10 para obtener 1000?
 solucion: \(10^3=1000\Rightarrow 3\).
 paso: \(10^3=1000\Rightarrow 3\).
-paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -411,7 +410,6 @@ tolerancia: 1%
 pista: \(m=\Delta y/\Delta x\).
 solucion: \((5-1)/(2-0)=4/2=2\).
 paso: \((5-1)/(2-0)=4/2=2\).
-paso: Resultado comprobado: 2.
 ```
 
 ```practica
@@ -423,5 +421,4 @@ tolerancia: 1%
 pista: \(20\log_{10}(10)=20\cdot1\).
 solucion: \(=20\ \text{dB}\).
 paso: \(=20\ \text{dB}\).
-paso: Resultado comprobado: 20.
 ```

@@ -287,7 +287,6 @@ tolerancia: 3%
 pista: \(\Phi=Q_{enc}/\varepsilon_0\); solo depende de la carga encerrada.
 solucion: \(8{,}85\times10^{-9}/8{,}85\times10^{-12}=1000\).
 paso: \(8{,}85\times10^{-9}/8{,}85\times10^{-12}=1000\).
-paso: Resultado comprobado: 1000.
 ```
 ```practica
 id: fem1-conductor

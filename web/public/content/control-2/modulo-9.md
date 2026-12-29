@@ -217,7 +217,6 @@ tolerancia: 0
 pista: Con medición ruidosa conviene confiar más en la predicción del modelo.
 solucion: La ganancia baja (1).
 paso: La ganancia baja (1).
-paso: Resultado comprobado: 1.
 ```
 ```practica
 id: c2m9-sep

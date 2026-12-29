@@ -355,7 +355,6 @@ tolerancia: 1%
 pista: \(ad-bc\).
 solucion: \(2\cdot3-1\cdot1=6-1=5\).
 paso: \(2\cdot3-1\cdot1=6-1=5\).
-paso: Resultado comprobado: 5.
 ```
 
 ```practica
@@ -367,7 +366,6 @@ tolerancia: 1%
 pista: \(ad-bc\).
 solucion: \(1\cdot4-2\cdot3=4-6=-2\).
 paso: \(1\cdot4-2\cdot3=4-6=-2\).
-paso: Resultado comprobado: -2.
 ```
 
 ```practica
@@ -379,5 +377,4 @@ tolerancia: 0
 pista: Una matriz con determinante no nulo es invertible.
 solucion: Tiene exactamente 1 inversa; si \(\det=0\) no tendría.
 paso: Tiene exactamente 1 inversa; si \(\det=0\) no tendría.
-paso: Resultado comprobado: 1.
 ```

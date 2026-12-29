@@ -621,7 +621,6 @@ tolerancia: 1%
 pista: Antiderivada \(-1/x\), evaluada de 1 a \(\infty\).
 solucion: \(0-(-1)=1\): converge.
 paso: \(0-(-1)=1\): converge.
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -633,5 +632,4 @@ tolerancia: 1%
 pista: Serie geométrica con \(r=1/2\): suma \(=1/(1-r)\).
 solucion: \(1/(1-\tfrac12)=1/\tfrac12=2\).
 paso: \(1/(1-\tfrac12)=1/\tfrac12=2\).
-paso: Resultado comprobado: 2.
 ```

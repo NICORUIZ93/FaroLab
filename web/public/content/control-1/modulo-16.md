@@ -361,7 +361,6 @@ unidad: dB
 pista: \(20\log_{10}(1)\).
 solucion: \(20\log_{10}1 = 0\ \text{dB}\).
 paso: \(20\log_{10}1 = 0\ \text{dB}\).
-paso: Resultado comprobado: 0.
 ```
 
 ```practica

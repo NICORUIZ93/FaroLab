@@ -325,7 +325,6 @@ tolerancia: 0
 pista: \(s=\tfrac{2}{T}\tfrac{z-1}{z+1}=0\Rightarrow z-1=0\).
 solucion: \(z=1\): la DC del continuo va a \(z=1\).
 paso: \(z=1\): la DC del continuo va a \(z=1\).
-paso: Resultado comprobado: 1.
 ```
 
 ```practica
@@ -337,5 +336,4 @@ tolerancia: 0
 pista: Sustituye \(s=0\).
 solucion: \(z=1+0=1\).
 paso: \(z=1+0=1\).
-paso: Resultado comprobado: 1.
 ```

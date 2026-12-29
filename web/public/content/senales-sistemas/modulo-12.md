@@ -243,7 +243,6 @@ tolerancia: 1%
 pista: En cascada se multiplican.
 solucion: \(H=H_1 H_2=2\cdot3=6\).
 paso: \(H=H_1 H_2=2\cdot3=6\).
-paso: Resultado comprobado: 6.
 ```
 ```practica
 id: ss12-paralelo

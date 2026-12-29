@@ -249,7 +249,6 @@ tolerancia: 1%
 pista: El lazo cerrado da \(s^2+k_2 s+k_1=(s+2)(s+3)=s^2+5s+6\).
 solucion: \(k_1=6\) (y \(k_2=5\)).
 paso: \(k_1=6\) (y \(k_2=5\)).
-paso: Resultado comprobado: 6.
 ```
 
 ```practica
@@ -261,5 +260,4 @@ tolerancia: 1%
 pista: Compara coeficientes: \(k_2\) es el término en \(s\).
 solucion: \(k_2=5\).
 paso: \(k_2=5\).
-paso: Resultado comprobado: 5.
 ```

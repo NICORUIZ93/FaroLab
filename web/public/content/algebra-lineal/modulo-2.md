@@ -366,7 +366,6 @@ tolerancia: 1%
 pista: Suma las dos ecuaciones: \(2x=6\).
 solucion: \(x=3\) y entonces \(y=2\).
 paso: \(x=3\) y entonces \(y=2\).
-paso: Resultado comprobado: 3.
 ```
 
 ```practica
@@ -378,5 +377,4 @@ tolerancia: 0
 pista: Rectas paralelas distintas no se cruzan.
 solucion: No hay solución (sistema incompatible).
 paso: No hay solución (sistema incompatible).
-paso: Resultado comprobado: 0.
 ```

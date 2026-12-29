@@ -246,7 +246,6 @@ tolerancia: 0
 pista: El lazo cerrado es A(s)Ac(s) + B(s)Bc(s): suma el grado de la planta y el grado del controlador.
 solucion: Grado 2 + grado 1 = grado 3 (tres polos y tres coeficientes libres que fijan el controlador).
 paso: Grado 2 + grado 1 = grado 3 (tres polos y tres coeficientes libres que fijan el controlador).
-paso: Resultado comprobado: 3.
 ```
 ```practica
 id: c2m10-diof

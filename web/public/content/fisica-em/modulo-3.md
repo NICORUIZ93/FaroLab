@@ -292,7 +292,6 @@ tolerancia: 1%
 pista: \(Q=CV\).
 solucion: \(2\ \mu\text{F}\cdot10\ \text{V}=20\ \mu\text{C}\).
 paso: \(2\ \mu\text{F}\cdot10\ \text{V}=20\ \mu\text{C}\).
-paso: Resultado comprobado: 20.
 ```
 
 ```practica
@@ -304,5 +303,4 @@ tolerancia: 5%
 pista: \(E=\tfrac12 CV^2=\tfrac12(2\times10^{-6})(100)\).
 solucion: \(=1\times10^{-4}\ \text{J}\).
 paso: \(=1\times10^{-4}\ \text{J}\).
-paso: Resultado comprobado: 1.
 ```

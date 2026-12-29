@@ -293,7 +293,6 @@ tolerancia: 2%
 pista: \(e_{ss}=1/(1+K_p)\).
 solucion: \(1/(1+9)=0{,}1\).
 paso: \(1/(1+9)=0{,}1\).
-paso: Resultado comprobado: 0.1.
 ```
 
 ```practica

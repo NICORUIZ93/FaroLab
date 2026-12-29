@@ -253,7 +253,6 @@ tolerancia: 0
 pista: El polo anula el denominador \(s+2=0\).
 solucion: \(s=-2\).
 paso: \(s=-2\).
-paso: Resultado comprobado: -2.
 ```
 
 ```practica
@@ -265,5 +264,4 @@ tolerancia: 0
 pista: \(s=0\) anula el denominador.
 solucion: Polo en \(s=0\).
 paso: Polo en \(s=0\).
-paso: Resultado comprobado: 0.
 ```
