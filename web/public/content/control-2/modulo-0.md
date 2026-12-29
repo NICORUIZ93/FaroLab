@@ -16,8 +16,6 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los 
 
 **Objetivo:** saber qué vas a construir en este curso y comprobar, con 10 preguntas, que tienes las bases para empezar.
 
-**Sigues con:** [Módulo 1: Muestreo, retención ZOH y G(z)](/curso/control-2/1).
-
 ### Tema 1: De Control 1 a un programa que controla · Fundamentos · 15 min
 
 #### Explicación

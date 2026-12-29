@@ -26,12 +26,10 @@ Una señal es algo que cambia y que quieres medir: la voz en un micrófono, la t
 
 #### Explicación
 
-**Fundamento teórico:** Una **señal** es una función que transporta información física sobre un fenómeno (voltaje, presión sonora, posición). Si la variable independiente \(t\) pertenece a un continuo real hablamos de tiempo continuo \(x(t)\); si solo se define en instantes enteros \(n\), de tiempo discreto \(x[n]\). Por su parte, *analógico vs digital* se refiere a si la **amplitud** es continua o cuantizada en niveles finitos.
-
 **Problema de apertura**
 ¿Cómo mides el tamaño de una señal que se extingue con el tiempo frente a una señal periódica que dura para siempre?
 
-Una **señal** es una función que transporta información sobre un fenómeno físico: en tiempo continuo \(x(t)\) está definida para todo \(t \in \mathbb{R}\); en tiempo discreto \(x[n]\) solo existe en instantes enteros \(n \in \mathbb{Z}\).
+Una **señal** es una función que transporta información física (voltaje, presión sonora, posición). Si el tiempo corre sin saltos (\(t \in \mathbb{R}\)) es de **tiempo continuo** \(x(t)\); si solo existe en instantes enteros (\(n \in \mathbb{Z}\)) es de **tiempo discreto** \(x[n]\). Por su parte, *analógico vs. digital* indica si la **amplitud** puede tomar cualquier valor real o solo niveles discretos (cuantizados).
 
 ![Señal continua y señal discreta](/content/figures/senales/s00-continua-discreta.svg)
 
@@ -67,9 +65,7 @@ paso: \(400/50=8\) muestras.
 
 Observa la simetría respecto al eje vertical en la señal par (`cos t`) y respecto al origen en la impar (`sen t`).
 
-**Fundamento teórico:** Una señal es periódica si existe \(T>0\) tal que \(x(t+T)=x(t)\) para todo \(t\); el menor \(T>0\) es su periodo fundamental \(T_0\). Además, toda señal admite una descomposición única en parte par (simétrica: \(x_p(t)=\frac{1}{2}[x(t)+x(-t)]\)) y parte impar (antisimétrica: \(x_i(t)=\frac{1}{2}[x(t)-x(-t)]\)), propiedad clave para simplificar integrales y series de Fourier.
-
-Una señal es **periódica** de periodo fundamental \(T > 0\) si \(x(t + T) = x(t)\) para todo \(t\). Toda señal se descompone en parte **par** (\(x_p(-t) = x_p(t)\)) e **impar** (\(x_i(-t) = -x_i(t)\)):
+Una señal es **periódica** si existe \(T > 0\) tal que \(x(t + T) = x(t)\) para todo \(t\); el menor \(T > 0\) es su **periodo fundamental** \(T_0\). Además, toda señal admite una descomposición única en parte **par** (simétrica, \(x_p(-t) = x_p(t)\)) y parte **impar** (antisimétrica, \(x_i(-t) = -x_i(t)\)), propiedad clave para simplificar integrales y series de Fourier:
 
 \[
 \boxed{\,x_p(t) = \frac{x(t) + x(-t)}{2}, \qquad x_i(t) = \frac{x(t) - x(-t)}{2}\,}

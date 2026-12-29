@@ -63,7 +63,7 @@ Cada tema sigue tres pasos:
 2. **Ejemplo resuelto.** Un caso numérico completo, con unidades y comprobación.
 3. **Ejercicios graduados.** Nivel 1 (mecánico), Nivel 2 (aplicación) y Nivel 3 (tipo parcial), con solución plegable.
 
-**Cómo estudiar una fórmula.** No la memoricen: reprodúzcanla en papel desde el paso anterior. Después cambien un dato y predigan qué pasa antes de calcular. Si la predicción falla, el concepto aún no está claro.
+**Cómo estudiar una fórmula.** No la memorices: reprodúcela en papel desde el paso anterior. Después cambia un dato y predice qué pasa antes de calcular. Si la predicción falla, el concepto aún no está claro.
 
 ![Estructura pedagógica en tres pasos de cada módulo de Control 1: derivación desde la física, ejemplo resuelto y práctica verificable](/content/figures/eng-editorial/c1-m0-anatomia-modulo.svg)
 

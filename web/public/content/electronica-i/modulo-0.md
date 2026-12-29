@@ -12,8 +12,6 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los 
 
 **Objetivo:** saber qué vas a construir en este curso y comprobar, con 10 preguntas, que tienes las bases para empezar.
 
-**Siguiente paso:** [Módulo 1: Amplificador operacional ideal](/curso/electronica-i/1).
-
 ### Tema 1: De los circuitos a la electrónica · Fundamentos · 15 min
 
 #### Explicación

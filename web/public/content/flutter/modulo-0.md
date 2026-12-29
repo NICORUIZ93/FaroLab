@@ -45,7 +45,14 @@ fl00-hola-dart
 
 ![Flujo inicial de instalación de Flutter y Dart hasta ejecutar hola.dart](/content/figures/sw-editorial/fl-m00-setup-dart.svg)
 
-**Archivo `hola.dart` dentro de `~/labs/flutter/aurora-app`:**
+Primero crea la carpeta de trabajo en tu terminal y comprueba que Dart responde:
+
+```bash
+mkdir -p ~/labs/flutter/aurora-app && cd ~/labs/flutter/aurora-app
+dart --version
+```
+
+Ahora guarda el archivo `hola.dart` dentro de `~/labs/flutter/aurora-app`:
 
 ```dart
 // Puerta de entrada obligatoria: toda app Dart arranca ejecutando main()
@@ -55,9 +62,9 @@ void main() {
 }
 ```
 
+Y ejecútalo:
+
 ```bash
-mkdir -p ~/labs/flutter/aurora-app && cd ~/labs/flutter/aurora-app
-dart --version
 dart run hola.dart
 ```
 
