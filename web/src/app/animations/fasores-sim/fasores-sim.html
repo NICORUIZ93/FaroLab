@@ -1,0 +1,97 @@
+<div class="fas-card" role="region" aria-label="Simulador interactivo de fasores en el plano complejo y suma de senoides">
+  <div class="fas-presets" aria-label="Escenarios rápidos">
+    <button type="button" (click)="preset('quad')">Cuadratura (3∠0° + 4∠90°)</button>
+    <button type="button" (click)="preset('inphase')">En fase (5∠0° + 5∠0°)</button>
+    <button type="button" (click)="preset('anti')">Contrafase (cancelación)</button>
+    <button type="button" (click)="preset('taller')">3∠0° + 4∠−90°</button>
+  </div>
+
+  <div class="fas-grid">
+    <div class="fas-controls">
+      <div class="sliders-row">
+        <label class="ctrl c1">
+          <span>|V₁|: <strong>{{ fmt(a1(), 1) }}</strong></span>
+          <input type="range" min="1" max="10" step="0.5" [value]="a1()" (input)="onSlide('a1', $event)" />
+        </label>
+        <label class="ctrl c1">
+          <span>φ₁: <strong>{{ fmt(phi1(), 0) }}°</strong></span>
+          <input type="range" min="-180" max="180" step="5" [value]="phi1()" (input)="onSlide('phi1', $event)" />
+        </label>
+      </div>
+      <div class="sliders-row">
+        <label class="ctrl c2">
+          <span>|V₂|: <strong>{{ fmt(a2(), 1) }}</strong></span>
+          <input type="range" min="1" max="10" step="0.5" [value]="a2()" (input)="onSlide('a2', $event)" />
+        </label>
+        <label class="ctrl c2">
+          <span>φ₂: <strong>{{ fmt(phi2(), 0) }}°</strong></span>
+          <input type="range" min="-180" max="180" step="5" [value]="phi2()" (input)="onSlide('phi2', $event)" />
+        </label>
+      </div>
+
+      <div class="readouts">
+        <div class="metric">
+          <span class="k">Suma (forma polar)</span>
+          <span class="v sum">{{ fmt(sim().sum.mag, 2) }} ∠ {{ fmt(sim().sum.deg, 1) }}°</span>
+        </div>
+        <div class="metric">
+          <span class="k">Suma (rectangular)</span>
+          <span class="v">{{ fmtRect(sim().sum.re, sim().sum.im) }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Producto V₁ · V₂</span>
+          <span class="v">{{ fmt(sim().productMag, 1) }} ∠ {{ fmt(sim().productDeg, 0) }}°</span>
+        </div>
+        <div class="metric">
+          <span class="k">Desfase φ₂ − φ₁</span>
+          <span class="v">{{ fmt(sim().phaseDiffDeg, 0) }}°</span>
+        </div>
+      </div>
+
+      <p class="nota">
+        Regla clave: para <strong>sumar</strong> fasores se suman sus partes reales e imaginarias (no sus módulos); para <strong>multiplicar</strong>, se multiplican módulos y se suman ángulos.
+      </p>
+    </div>
+
+    <div class="fas-plots">
+      <svg class="phasor-svg" viewBox="0 0 150 166" role="img" aria-label="Diagrama fasorial de V1, V2 y su suma en el plano complejo">
+        <defs>
+          <marker id="fas-arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M1,1 L7,4 L1,7 Z" fill="context-stroke"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="150" height="166" rx="10" fill="#0f172a"/>
+        <circle cx="75" cy="75" r="54" fill="none" stroke="#1e293b" stroke-width="1"/>
+        <line x1="12" y1="75" x2="138" y2="75" stroke="#334155" stroke-width="1"/>
+        <line x1="75" y1="12" x2="75" y2="138" stroke="#334155" stroke-width="1"/>
+        <text x="135" y="70" text-anchor="end" font-size="8" fill="#64748b">Re</text>
+        <text x="80" y="20" font-size="8" fill="#64748b">Im</text>
+
+        <!-- Parallelogram guide -->
+        <line [attr.x1]="vec1().x" [attr.y1]="vec1().y" [attr.x2]="vecSum().x" [attr.y2]="vecSum().y" stroke="#475569" stroke-width="1" stroke-dasharray="3 3"/>
+        <line [attr.x1]="vec2().x" [attr.y1]="vec2().y" [attr.x2]="vecSum().x" [attr.y2]="vecSum().y" stroke="#475569" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- Vectors -->
+        <line x1="75" y1="75" [attr.x2]="vec1().x" [attr.y2]="vec1().y" stroke="#38bdf8" stroke-width="2" marker-end="url(#fas-arr)"/>
+        <line x1="75" y1="75" [attr.x2]="vec2().x" [attr.y2]="vec2().y" stroke="#f59e0b" stroke-width="2" marker-end="url(#fas-arr)"/>
+        @if (sim().sum.mag > 0.05) {
+          <line x1="75" y1="75" [attr.x2]="vecSum().x" [attr.y2]="vecSum().y" stroke="#22c55e" stroke-width="2.6" marker-end="url(#fas-arr)"/>
+        }
+        <text x="75" y="156" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Plano complejo (Re, jIm)</text>
+      </svg>
+
+      <svg class="wave-svg" viewBox="0 0 194 166" role="img" aria-label="Ondas senoidales v1(t), v2(t) y su suma en un periodo">
+        <rect x="0" y="0" width="194" height="166" rx="10" fill="#0f172a"/>
+        <line x1="12" y1="75" x2="182" y2="75" stroke="#334155" stroke-width="1"/>
+        <line x1="12" y1="18" x2="12" y2="132" stroke="#334155" stroke-width="1"/>
+
+        <path [attr.d]="path1()" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 2"/>
+        <path [attr.d]="path2()" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4 2"/>
+        <path [attr.d]="pathSum()" fill="none" stroke="#22c55e" stroke-width="2.4"/>
+
+        <text x="97" y="144" text-anchor="middle" font-size="8" fill="#94a3b8">0° ————— ωt ————— 360°</text>
+        <text x="97" y="156" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Azul: v₁  |  Ámbar: v₂  |  Verde: v₁+v₂</text>
+      </svg>
+    </div>
+  </div>
+</div>

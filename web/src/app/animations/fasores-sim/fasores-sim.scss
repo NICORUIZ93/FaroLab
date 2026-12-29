@@ -1,0 +1,134 @@
+:host {
+  display: block;
+  margin: 1rem 0;
+}
+
+.fas-card {
+  background: var(--surface, #0f172a);
+  color: var(--ink, #e2e8f0);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.fas-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+
+  button {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(30, 41, 59, 0.8);
+    color: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+  }
+}
+
+.fas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1rem;
+  align-items: center;
+
+  @media (max-width: 780px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fas-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sliders-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.82rem;
+
+  strong {
+    color: #ffffff;
+  }
+
+  input[type='range'] {
+    width: 100%;
+  }
+
+  &.c1 input[type='range'] {
+    accent-color: #38bdf8;
+  }
+
+  &.c2 input[type='range'] {
+    accent-color: #f59e0b;
+  }
+}
+
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.metric {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 0.4rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+
+  .k {
+    font-size: 0.7rem;
+    color: #94a3b8;
+  }
+
+  .v {
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #f8fafc;
+
+    &.sum {
+      color: #4ade80;
+    }
+  }
+}
+
+.fas-plots {
+  display: grid;
+  grid-template-columns: 1fr 1.28fr;
+  gap: 0.55rem;
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nota {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.76rem;
+}

@@ -9,6 +9,7 @@ import { Matriz2dSimComponent } from './matriz-2d-sim/matriz-2d-sim';
 import { RiemannDerivadaSimComponent } from './riemann-derivada-sim/riemann-derivada-sim';
 import { CamposEmSimComponent } from './campos-em-sim/campos-em-sim';
 import { TheveninSimComponent } from './thevenin-sim/thevenin-sim';
+import { FasoresSimComponent } from './fasores-sim/fasores-sim';
 import { ANIMATION_TITLES } from './animation-names';
 import { SlopeFieldComponent } from './slope-field/slope-field';
 import { CAMPO_XY } from './slope-field/slope-field-model';
@@ -2091,6 +2092,7 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'riemann-derivada-simulador': { title: ANIMATION_TITLES['riemann-derivada-simulador'], component: RiemannDerivadaSimComponent },
   'campos-em-simulador': { title: ANIMATION_TITLES['campos-em-simulador'], component: CamposEmSimComponent },
   'thevenin-simulador': { title: ANIMATION_TITLES['thevenin-simulador'], component: TheveninSimComponent },
+  'fasores-simulador': { title: ANIMATION_TITLES['fasores-simulador'], component: FasoresSimComponent },
   'sa1-esm-fs': { title: ANIMATION_TITLES['sa1-esm-fs'], component: CodigoVivoComponent, inputs: { config: SA1_ESM_FS } },
   'sa1-event-loop': { title: ANIMATION_TITLES['sa1-event-loop'], component: CodigoVivoComponent, inputs: { config: SA1_EVENT_LOOP } },
   'sa1-streams-pipeline': { title: ANIMATION_TITLES['sa1-streams-pipeline'], component: CodigoVivoComponent, inputs: { config: SA1_STREAMS_PIPELINE } },

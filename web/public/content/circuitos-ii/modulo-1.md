@@ -47,6 +47,10 @@ Al complejo \(\mathbf{V} = V_m \angle \phi\) (que guarda amplitud y fase, sin el
 
 ¡Derivar en el tiempo equivale simplemente a **multiplicar por \(j\omega\)** en el dominio fasorial!
 
+```animacion
+fasores-simulador
+```
+
 #### Comprueba que funciona
 
 ```practica

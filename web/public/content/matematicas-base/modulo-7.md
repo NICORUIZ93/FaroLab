@@ -180,6 +180,10 @@ Así, \(r\angle\theta = r\,e^{j\theta}\). Ahora la regla del producto es la ley 
 
 #### Ejemplos
 
+```animacion
+fasores-simulador
+```
+
 > **Error común:** sumar complejos en forma polar sumando módulos y ángulos. \(1\angle 0° + 1\angle 90° \neq 2\angle 90°\): es \(1 + j = 1{,}414\angle 45°\). Para **sumar**, pasa a rectangular; para **multiplicar o dividir**, a polar.
 
 #### Comprueba que funciona
