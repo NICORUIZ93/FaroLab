@@ -1,0 +1,86 @@
+<div class="m2d-card" role="region" aria-label="Simulador interactivo de transformaciones lineales 2x2, determinante y autovectores">
+  <div class="m2d-presets" aria-label="Matrices de ejemplo">
+    <button type="button" (click)="preset('id')">Identidad</button>
+    <button type="button" (click)="preset('shear')">Cizalla (det = 1)</button>
+    <button type="button" (click)="preset('rot')">Rotación 45°</button>
+    <button type="button" (click)="preset('scale')">Estiramiento</button>
+    <button type="button" (click)="preset('singular')">Singular (rango 1)</button>
+  </div>
+
+  <div class="m2d-grid">
+    <div class="m2d-controls">
+      <div class="matrix-sliders">
+        <label class="ctrl">
+          <span>a₁₁: <strong>{{ fmt(a(), 1) }}</strong></span>
+          <input type="range" min="-2.2" max="2.2" step="0.1" [value]="a()" (input)="onSlide('a', $event)" />
+        </label>
+        <label class="ctrl">
+          <span>a₁₂: <strong>{{ fmt(b(), 1) }}</strong></span>
+          <input type="range" min="-2.2" max="2.2" step="0.1" [value]="b()" (input)="onSlide('b', $event)" />
+        </label>
+        <label class="ctrl">
+          <span>a₂₁: <strong>{{ fmt(c(), 1) }}</strong></span>
+          <input type="range" min="-2.2" max="2.2" step="0.1" [value]="c()" (input)="onSlide('c', $event)" />
+        </label>
+        <label class="ctrl">
+          <span>a₂₂: <strong>{{ fmt(d(), 1) }}</strong></span>
+          <input type="range" min="-2.2" max="2.2" step="0.1" [value]="d()" (input)="onSlide('d', $event)" />
+        </label>
+      </div>
+
+      <div class="readouts">
+        <div class="metric">
+          <span class="k">Determinante det(A)</span>
+          <span class="v">{{ fmt(analysis().det, 2) }}{{ analysis().orientationFlipped ? ' (invierte)' : '' }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Rango / Invertible</span>
+          <span class="v">rango {{ analysis().rank }} · {{ analysis().invertible ? 'Sí' : 'No' }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Autovalores λ₁, λ₂</span>
+          <span class="v">{{ eigenText() }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Traza (a₁₁ + a₂₂)</span>
+          <span class="v">{{ fmt(analysis().trace, 2) }}</span>
+        </div>
+      </div>
+
+      <p class="nota">
+        El paralelogramo sombreado es la imagen del cuadrado unitario: su área vale |det(A)|. Las rectas moradas punteadas son direcciones propias (autovectores reales).
+      </p>
+    </div>
+
+    <div class="m2d-plot">
+      <svg viewBox="0 0 280 240" role="img" aria-label="Plano 2D transformado por la matriz A con vectores base e1, e2 y autovectores">
+        <defs>
+          <clipPath id="m2d-clip"><rect x="8" y="8" width="264" height="224" rx="8"/></clipPath>
+        </defs>
+        <rect x="0" y="0" width="280" height="240" rx="10" fill="#0f172a"/>
+        <g clip-path="url(#m2d-clip)">
+          <!-- Reference axes -->
+          <line x1="8" y1="120" x2="272" y2="120" stroke="#334155" stroke-width="1"/>
+          <line x1="140" y1="8" x2="140" y2="232" stroke="#334155" stroke-width="1"/>
+          <!-- Transformed grid -->
+          @for (gl of gridLines(); track $index) {
+            <line [attr.x1]="gl.x1" [attr.y1]="gl.y1" [attr.x2]="gl.x2" [attr.y2]="gl.y2" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1"/>
+          }
+          <!-- Eigenvector lines -->
+          @for (el of eigenLines(); track $index) {
+            <line [attr.x1]="el.x1" [attr.y1]="el.y1" [attr.x2]="el.x2" [attr.y2]="el.y2" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4 3"/>
+          }
+          <!-- Unit parallelogram -->
+          <polygon [attr.points]="unitSquarePoints()" [attr.fill]="analysis().orientationFlipped ? '#ef4444' : '#22c55e'" fill-opacity="0.28" [attr.stroke]="analysis().orientationFlipped ? '#f87171' : '#4ade80'" stroke-width="1.5"/>
+          <!-- Basis image vectors -->
+          <line x1="140" y1="120" [attr.x2]="e1Tip().x" [attr.y2]="e1Tip().y" stroke="#38bdf8" stroke-width="2.8"/>
+          <circle [attr.cx]="e1Tip().x" [attr.cy]="e1Tip().y" r="3.5" fill="#38bdf8"/>
+          <line x1="140" y1="120" [attr.x2]="e2Tip().x" [attr.y2]="e2Tip().y" stroke="#f59e0b" stroke-width="2.8"/>
+          <circle [attr.cx]="e2Tip().x" [attr.cy]="e2Tip().y" r="3.5" fill="#f59e0b"/>
+          <circle cx="140" cy="120" r="3" fill="#ffffff"/>
+        </g>
+        <text x="140" y="232" text-anchor="middle" font-size="8.5" fill="#94a3b8">Azul: A·e₁   |   Ámbar: A·e₂   |   Morado: autovectores</text>
+      </svg>
+    </div>
+  </div>
+</div>

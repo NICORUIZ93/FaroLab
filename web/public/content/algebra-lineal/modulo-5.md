@@ -36,6 +36,10 @@ La matriz no cambia la dirección de \(\mathbf{v}\); solo la multiplica por \(\l
 
 Es un polinomio en \(\lambda\); sus raíces son los autovalores. Para cada uno, resuelves \((A - \lambda I)\mathbf{v} = \mathbf{0}\) y obtienes su autovector (una dirección: cualquier múltiplo sirve).
 
+```animacion
+matriz-2d-simulador
+```
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}\).

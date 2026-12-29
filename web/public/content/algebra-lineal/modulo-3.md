@@ -49,6 +49,10 @@ El determinante es un solo número que resume una matriz cuadrada: cuánto agran
 - En una matriz triangular, el determinante es el producto de la diagonal. Por eso, tras la eliminación de Gauss, el determinante sale casi gratis.
 - \(\det(AB) = \det A\cdot\det B\): aplicar dos transformaciones multiplica sus factores de área.
 
+```animacion
+matriz-2d-simulador
+```
+
 #### Ejemplos
 
 > **Error común:** olvidar el signo menos del segundo término del desarrollo por cofactores. El patrón de signos es \(+\ -\ +\) en la primera fila.
