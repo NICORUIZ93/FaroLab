@@ -122,6 +122,10 @@ Si \(b^{2}-4ac < 0\), las raíces son complejas \(r = \alpha \pm \beta i\). Usan
 y = e^{\alpha x}\big(C_1 \cos \beta x + C_2 \sin \beta x\big).
 \]
 
+```animacion
+edo-segundo-orden-simulador
+```
+
 #### Ejemplos
 
 ```pasos

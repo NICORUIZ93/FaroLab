@@ -74,6 +74,10 @@ Para evaluar \(\int x(\tau)h(t-\tau)\,d\tau\) gráficamente: (1) dibuja \(x(\tau
 
 ![Los cuatro pasos de la convolución gráfica (reflejar, desplazar, multiplicar e integrar) y criterio de estabilidad BIBO ∫|h(t)|dt < ∞](/content/figures/eng-editorial/ss-m3-convolucion-grafica-bibo.svg)
 
+```animacion
+convolucion-simulador
+```
+
 #### Ejemplos
 
 **Ejemplo resuelto paso a paso: Convolución gráfica de dos pulsos**

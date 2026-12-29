@@ -94,6 +94,10 @@ paso: \(\omega_n=5\) y \(2\zeta\cdot 5=4\), así que \(\zeta=0{,}4\).
 
 #### Ejemplos
 
+```animacion
+edo-segundo-orden-simulador
+```
+
 [Simulador: mueve \(\zeta\) y \(\omega_n\) y observa el escalón (Pestaña 2)](/visuals/temas/ingenieria/control-lab.html)
 
 #### Comprueba que funciona

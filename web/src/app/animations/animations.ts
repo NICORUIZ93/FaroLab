@@ -11,6 +11,9 @@ import { CamposEmSimComponent } from './campos-em-sim/campos-em-sim';
 import { TheveninSimComponent } from './thevenin-sim/thevenin-sim';
 import { FasoresSimComponent } from './fasores-sim/fasores-sim';
 import { PolosZSimComponent } from './polos-z-sim/polos-z-sim';
+import { ConvolucionSimComponent } from './convolucion-sim/convolucion-sim';
+import { EdoSegundoOrdenSimComponent } from './edo-segundo-orden-sim/edo-segundo-orden-sim';
+import { DiodoRectificadorSimComponent } from './diodo-rectificador-sim/diodo-rectificador-sim';
 import { ANIMATION_TITLES } from './animation-names';
 import { SlopeFieldComponent } from './slope-field/slope-field';
 import { CAMPO_XY } from './slope-field/slope-field-model';
@@ -2095,6 +2098,9 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'thevenin-simulador': { title: ANIMATION_TITLES['thevenin-simulador'], component: TheveninSimComponent },
   'fasores-simulador': { title: ANIMATION_TITLES['fasores-simulador'], component: FasoresSimComponent },
   'polos-z-simulador': { title: ANIMATION_TITLES['polos-z-simulador'], component: PolosZSimComponent },
+  'convolucion-simulador': { title: ANIMATION_TITLES['convolucion-simulador'], component: ConvolucionSimComponent },
+  'edo-segundo-orden-simulador': { title: ANIMATION_TITLES['edo-segundo-orden-simulador'], component: EdoSegundoOrdenSimComponent },
+  'diodo-rectificador-simulador': { title: ANIMATION_TITLES['diodo-rectificador-simulador'], component: DiodoRectificadorSimComponent },
   'sa1-esm-fs': { title: ANIMATION_TITLES['sa1-esm-fs'], component: CodigoVivoComponent, inputs: { config: SA1_ESM_FS } },
   'sa1-event-loop': { title: ANIMATION_TITLES['sa1-event-loop'], component: CodigoVivoComponent, inputs: { config: SA1_EVENT_LOOP } },
   'sa1-streams-pipeline': { title: ANIMATION_TITLES['sa1-streams-pipeline'], component: CodigoVivoComponent, inputs: { config: SA1_STREAMS_PIPELINE } },

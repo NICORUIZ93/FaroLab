@@ -67,6 +67,10 @@ Un **diodo Zener** está diseñado para trabajar en **ruptura inversa** mantenie
 
 ![Regulador de voltaje con diodo Zener](/content/figures/circuitos/c19-zener.svg)
 
+```animacion
+diodo-rectificador-simulador
+```
+
 #### Comprueba que funciona
 
 ```practica

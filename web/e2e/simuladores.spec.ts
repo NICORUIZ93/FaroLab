@@ -1,0 +1,126 @@
+import { test, expect } from '@playwright/test';
+
+interface SimCase {
+  name: string;
+  url: string;
+  selector: string;
+  role?: 'button' | 'tab';
+  buttonName: RegExp;
+  expectedText: RegExp;
+}
+
+const SIMULATORS: SimCase[] = [
+  {
+    name: 'opamp-simulador',
+    url: '/curso/electronica-i/1',
+    selector: '.opamp-sim',
+    role: 'tab',
+    buttonName: /Seguidor/i,
+    expectedText: /1,00|1\.00/,
+  },
+  {
+    name: 'rlc-bode-simulador',
+    url: '/curso/circuitos-ii/5',
+    selector: '.rlc-bode-sim',
+    role: 'tab',
+    buttonName: /Pasa-bajas/i,
+    expectedText: /Hz/,
+  },
+  {
+    name: 'pid-simulador',
+    url: '/curso/control-1/14',
+    selector: '.pid-sim',
+    buttonName: /PID amortiguado/i,
+    expectedText: /%|s/,
+  },
+  {
+    name: 'fourier-simulador',
+    url: '/curso/senales-sistemas/9',
+    selector: '.fourier-sim',
+    buttonName: /Triangular/i,
+    expectedText: /%/,
+  },
+  {
+    name: 'buck-boost-simulador',
+    url: '/curso/electronica-potencia/4',
+    selector: '.buck-boost-sim',
+    buttonName: /Boost/i,
+    expectedText: /CCM|DCM/,
+  },
+  {
+    name: 'matriz-2d-simulador',
+    url: '/curso/algebra-lineal/3',
+    selector: '.matriz-2d-sim',
+    buttonName: /Rotaci/i,
+    expectedText: /0,70 ± 0,70i/,
+  },
+  {
+    name: 'riemann-derivada-simulador',
+    url: '/curso/calculo/1',
+    selector: '.riemann-derivada-sim',
+    buttonName: /Integral|Riemann/i,
+    expectedText: /Integral|Exacta/i,
+  },
+  {
+    name: 'campos-em-simulador',
+    url: '/curso/fisica-em/0',
+    selector: '.campos-em-sim',
+    buttonName: /Dos positivas/i,
+    expectedText: /Repulsi|x = 0,00 m/i,
+  },
+  {
+    name: 'thevenin-simulador',
+    url: '/curso/circuitos-i/3',
+    selector: '.thevenin-sim',
+    buttonName: /Alta eficiencia/i,
+    expectedText: /80 %/,
+  },
+  {
+    name: 'fasores-simulador',
+    url: '/curso/matematicas-base/7',
+    selector: '.fasores-sim',
+    buttonName: /Contrafase/i,
+    expectedText: /0,00 ∠/,
+  },
+  {
+    name: 'polos-z-simulador',
+    url: '/curso/control-2/2',
+    selector: '.polos-z-sim',
+    buttonName: /Inestable/i,
+    expectedText: /Inestable \(|z| > 1\)/,
+  },
+  {
+    name: 'convolucion-simulador',
+    url: '/curso/senales-sistemas/3',
+    selector: '.convolucion-sim',
+    buttonName: /Pulsos iguales/i,
+    expectedText: /1,50/,
+  },
+  {
+    name: 'edo-segundo-orden-simulador',
+    url: '/curso/ecuaciones-diferenciales/5',
+    selector: '.edo-segundo-orden-sim',
+    buttonName: /Crítico/i,
+    expectedText: /Crítico \(ζ = 1\)/,
+  },
+  {
+    name: 'diodo-rectificador-simulador',
+    url: '/curso/electronica-i/6',
+    selector: '.diodo-rectificador-sim',
+    buttonName: /Media onda/i,
+    expectedText: /60 Hz/,
+  },
+];
+
+test.describe('simuladores interactivos de ingeniería y matemáticas', () => {
+  for (const sim of SIMULATORS) {
+    test(`${sim.name} renderiza SVG interactivo y responde a presets`, async ({ page }) => {
+      await page.goto(sim.url);
+      const host = page.locator(sim.selector).first();
+      await expect(host).toBeVisible();
+      await expect(host.locator('svg').first()).toBeVisible();
+      await host.getByRole(sim.role ?? 'button', { name: sim.buttonName }).first().click();
+      await expect(host).toContainText(sim.expectedText);
+    });
+  }
+});

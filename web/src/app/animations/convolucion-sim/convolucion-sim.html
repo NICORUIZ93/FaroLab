@@ -1,0 +1,63 @@
+<div class="conv-card" role="region" aria-label="Simulador interactivo de convolución gráfica deslizante x(t) * h(t)">
+  <div class="conv-presets" aria-label="Pares de señales">
+    <button type="button" [class.active]="mode() === 'pulsos'" (click)="setMode('pulsos')">Pulsos (ancho 2 y 1 → trapecio)</button>
+    <button type="button" [class.active]="mode() === 'iguales'" (click)="setMode('iguales')">Pulsos iguales (→ triángulo)</button>
+    <button type="button" [class.active]="mode() === 'exponencial'" (click)="setMode('exponencial')">Pulso * filtro e⁻ᵗu(t)</button>
+  </div>
+
+  <div class="conv-grid">
+    <div class="conv-controls">
+      <label class="ctrl">
+        <span>Desplazamiento t: <strong>{{ fmt(t(), 1) }} s</strong></span>
+        <input type="range" min="-1" max="4.5" step="0.1" [value]="t()" (input)="onSlideT($event)" />
+      </label>
+
+      <div class="readouts">
+        <div class="metric">
+          <span class="k">Área de traslape y(t)</span>
+          <span class="v hi">{{ fmt(sim().yAtT, 2) }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Máximo yₘₐₓ</span>
+          <span class="v">{{ fmt(sim().yMax, 2) }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">∫|h(τ)|dτ (BIBO)</span>
+          <span class="v">{{ fmt(sim().biboIntegral, 1) }} &lt; ∞ (Estable)</span>
+        </div>
+        <div class="metric">
+          <span class="k">Borde móvil h(t−τ)</span>
+          <span class="v">τ = {{ fmt(t(), 1) }} s</span>
+        </div>
+      </div>
+
+      <p class="nota">
+        Desliza <strong>t</strong> de izquierda a derecha: la zona sombreada en verde es el producto x(τ)·h(t−τ) y su área exacta es el punto verde en la gráfica inferior y(t).
+      </p>
+    </div>
+
+    <div class="conv-plot">
+      <svg viewBox="0 0 300 198" role="img" aria-label="Gráfica superior de x(tau) y h(t-tau) superpuestos y gráfica inferior de la convolución y(t)">
+        <rect x="0" y="0" width="300" height="198" rx="10" fill="#0f172a"/>
+
+        <!-- Top panel: x(tau), h(t-tau), overlap -->
+        <line x1="24" y1="84" x2="286" y2="84" stroke="#475569" stroke-width="1"/>
+        <path [attr.d]="overlapArea()" fill="rgba(34, 197, 94, 0.35)"/>
+        <path [attr.d]="xPath()" fill="none" stroke="#38bdf8" stroke-width="2"/>
+        <path [attr.d]="hPath()" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 2"/>
+        <text x="26" y="15" font-size="8.5" fill="#cbd5e1">Azul: x(τ)   |   Ámbar: h(t−τ)   |   Verde: área x·h</text>
+
+        <!-- Divider -->
+        <line x1="16" y1="98" x2="284" y2="98" stroke="#1e293b" stroke-width="1"/>
+
+        <!-- Bottom panel: y(t) -->
+        <line x1="24" y1="176" x2="286" y2="176" stroke="#475569" stroke-width="1"/>
+        <path [attr.d]="yPath()" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+        <line [attr.x1]="currentDot().x" [attr.y1]="currentDot().y" [attr.x2]="currentDot().x" y2="176" stroke="#22c55e" stroke-width="1" stroke-dasharray="2 2"/>
+        <circle [attr.cx]="currentDot().x" [attr.cy]="currentDot().y" r="4.5" fill="#22c55e" stroke="#ffffff" stroke-width="1.5"/>
+        <text x="26" y="110" font-size="8.5" fill="#cbd5e1">Resultado de convolución y(t) = (x * h)(t)</text>
+        <text x="155" y="191" text-anchor="middle" font-size="8" fill="#94a3b8">Tiempo t (−1 s a 4,5 s)</text>
+      </svg>
+    </div>
+  </div>
+</div>

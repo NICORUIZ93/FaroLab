@@ -1,0 +1,76 @@
+<div class="edo2-card" role="region" aria-label="Simulador interactivo de respuesta de segundo orden según factor de amortiguamiento zeta y frecuencia natural wn">
+  <div class="edo2-presets" aria-label="Regímenes de amortiguamiento">
+    <button type="button" (click)="preset('under')">Subamortiguado (ζ = 0,35)</button>
+    <button type="button" (click)="preset('crit')">Crítico (ζ = 1,0)</button>
+    <button type="button" (click)="preset('over')">Sobreamortiguado (ζ = 1,6)</button>
+    <button type="button" (click)="preset('undamped')">Sin amortiguamiento (ζ = 0)</button>
+  </div>
+
+  <div class="edo2-grid">
+    <div class="edo2-controls">
+      <label class="ctrl">
+        <span>Amortiguamiento ζ: <strong>{{ fmt(zeta(), 2) }}</strong></span>
+        <input type="range" min="0" max="2" step="0.05" [value]="zeta()" (input)="onSlide('zeta', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Frecuencia natural ωₙ: <strong>{{ fmt(wn(), 1) }} rad/s</strong></span>
+        <input type="range" min="1" max="8" step="0.5" [value]="wn()" (input)="onSlide('wn', $event)" />
+      </label>
+
+      <div class="readouts">
+        <div class="metric">
+          <span class="k">Régimen</span>
+          <span class="v hi">{{ regimeLabel() }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Raíces características</span>
+          <span class="v">{{ sim().rootsLabel }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Sobrepico Mₚ</span>
+          <span class="v">{{ fmt(sim().mpPct, 1) }} %</span>
+        </div>
+        <div class="metric">
+          <span class="k">tₛ (2 %) / tₚ</span>
+          <span class="v">
+            {{ sim().tsSec !== null ? fmt(sim().tsSec!, 2) + ' s' : '∞' }}
+            ·
+            {{ sim().tpSec !== null ? fmt(sim().tpSec!, 2) + ' s' : '—' }}
+          </span>
+        </div>
+      </div>
+
+      <p class="nota">
+        Observa cómo el sobrepico Mₚ depende <strong>solo de ζ</strong>, mientras que ωₙ escala la velocidad en el tiempo (tₛ y tₚ).
+      </p>
+    </div>
+
+    <div class="edo2-plot">
+      <svg viewBox="0 0 300 198" role="img" aria-label="Curva de respuesta al escalón y(t) de un sistema de segundo orden">
+        <rect x="0" y="0" width="300" height="198" rx="10" fill="#0f172a"/>
+
+        <!-- Axes -->
+        <line x1="32" y1="20" x2="32" y2="172" stroke="#475569" stroke-width="1.2"/>
+        <line x1="32" y1="172" x2="286" y2="172" stroke="#475569" stroke-width="1.2"/>
+
+        <!-- Reference y = 1.0 (at y = 172 - (1/2.1)*152 = 99.6) and +-2% band -->
+        <rect x="32" y="98.1" width="254" height="3.0" fill="rgba(34, 197, 94, 0.2)"/>
+        <line x1="32" y1="99.6" x2="286" y2="99.6" stroke="#22c55e" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="27" y="102" text-anchor="end" font-size="8" fill="#4ade80">1,0</text>
+        <text x="27" y="29" text-anchor="end" font-size="8" fill="#94a3b8">2,0</text>
+        <text x="27" y="174" text-anchor="end" font-size="8" fill="#94a3b8">0</text>
+
+        <!-- Step response curve -->
+        <path [attr.d]="curvePath()" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+
+        @if (peakMarker(); as pk) {
+          <circle [attr.cx]="pk.x" [attr.cy]="pk.y" r="4" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
+          <text [attr.x]="pk.x" [attr.y]="pk.y - 7" text-anchor="middle" font-size="8" fill="#fbbf24">Mₚ</text>
+        }
+
+        <text x="159" y="14" text-anchor="middle" font-size="8.5" fill="#cbd5e1">y'' + 2ζωₙy' + ωₙ²y = ωₙ² u(t)</text>
+        <text x="159" y="189" text-anchor="middle" font-size="8" fill="#94a3b8">Tiempo t (0 a 6 s)   |   Línea verde: valor final 1,0 (±2 %)</text>
+      </svg>
+    </div>
+  </div>
+</div>

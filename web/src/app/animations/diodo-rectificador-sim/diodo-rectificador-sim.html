@@ -1,0 +1,72 @@
+<div class="rect-card" role="region" aria-label="Simulador interactivo de rectificador con diodos y filtro capacitivo RC">
+  <div class="rect-presets" aria-label="Topología y escenarios rápidos">
+    <button type="button" [class.active]="topology() === 'puente'" (click)="setTopology('puente')">Puente onda completa (120 Hz)</button>
+    <button type="button" [class.active]="topology() === 'media'" (click)="setTopology('media')">Media onda (60 Hz)</button>
+    <button type="button" (click)="preset('taller')">Taller 6 (12 V · 1000 µF)</button>
+    <button type="button" (click)="preset('unfiltered')">Sin capacitor (C = 0)</button>
+  </div>
+
+  <div class="rect-grid">
+    <div class="rect-controls">
+      <label class="ctrl">
+        <span>Secundario Vᵣₘₛ: <strong>{{ fmt(vRms(), 0) }} V</strong></span>
+        <input type="range" min="6" max="24" step="1" [value]="vRms()" (input)="onSlide('vRms', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Capacitor de filtro C: <strong>{{ fmt(capUf(), 0) }} µF</strong></span>
+        <input type="range" min="0" max="2200" step="100" [value]="capUf()" (input)="onSlide('capUf', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Corriente de carga Iₗ: <strong>{{ fmt(loadMa(), 0) }} mA</strong></span>
+        <input type="range" min="50" max="500" step="25" [value]="loadMa()" (input)="onSlide('loadMa', $event)" />
+      </label>
+
+      <div class="readouts">
+        <div class="metric">
+          <span class="k">Tensión pico Vₚ</span>
+          <span class="v">{{ fmt(sim().vPeakOut, 2) }} V</span>
+        </div>
+        <div class="metric">
+          <span class="k">Tensión media V_DC</span>
+          <span class="v hi">{{ fmt(sim().vDc, 2) }} V</span>
+        </div>
+        <div class="metric">
+          <span class="k">Rizado ΔV (pp)</span>
+          <span class="v">{{ fmt(sim().rippleV, 2) }} V</span>
+        </div>
+        <div class="metric">
+          <span class="k">Frecuencia de rizado</span>
+          <span class="v">{{ fmt(sim().rippleFreqHz, 0) }} Hz</span>
+        </div>
+      </div>
+
+      <p class="nota">
+        En el puente se pierden 2 diodos (~1,4 V) pero el capacitor se recarga el doble de rápido (120 Hz), reduciendo el rizado ΔV a casi la mitad frente a media onda.
+      </p>
+    </div>
+
+    <div class="rect-plot">
+      <svg viewBox="0 0 300 198" role="img" aria-label="Forma de onda rectificada pulsante y tensión filtrada con rizado en el capacitor">
+        <rect x="0" y="0" width="300" height="198" rx="10" fill="#0f172a"/>
+
+        <!-- Axes -->
+        <line x1="30" y1="22" x2="30" y2="166" stroke="#475569" stroke-width="1.2"/>
+        <line x1="30" y1="166" x2="286" y2="166" stroke="#475569" stroke-width="1.2"/>
+
+        <!-- Mean DC line -->
+        <line x1="30" [attr.y1]="dcLineY()" x2="286" [attr.y2]="dcLineY()" stroke="#22c55e" stroke-width="1" stroke-dasharray="4 3"/>
+
+        <!-- Unfiltered rectified envelope -->
+        <path [attr.d]="rectPath()" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 3"/>
+
+        <!-- Filtered output -->
+        <path [attr.d]="outPath()" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+
+        <text x="25" y="27" text-anchor="end" font-size="7.5" fill="#94a3b8">{{ fmt(sim().vMaxAxis, 0) }}V</text>
+        <text x="25" y="168" text-anchor="end" font-size="7.5" fill="#94a3b8">0V</text>
+        <text x="158" y="14" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Azul: salida filtrada v_out(t)   |   Verde: V_DC</text>
+        <text x="158" y="186" text-anchor="middle" font-size="8" fill="#94a3b8">Dos ciclos de red AC (0 a 33,3 ms a 60 Hz)</text>
+      </svg>
+    </div>
+  </div>
+</div>
