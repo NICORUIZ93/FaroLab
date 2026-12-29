@@ -45,6 +45,10 @@ El ancho de banda del lazo de control de tensión debe limitarse a \(f_c \lesssi
 Almacena energía en el inductor durante ON (\(V_i\)) y la entrega invertida a la carga durante OFF (\(-V_o\)):
 $$V_o = -V_i \frac{D}{1 - D}, \qquad I_L = \frac{I_o}{1 - D}, \qquad \Delta I_L = \frac{V_i D}{L f_s}$$
 
+```animacion
+buck-boost-simulador
+```
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Un boost ideal debe subir 5 V a 20 V. El ciclo de trabajo sale de despejar \(V_o=V_i/(1-D)\):

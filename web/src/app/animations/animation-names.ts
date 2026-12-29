@@ -1711,6 +1711,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'rlc-bode-simulador': 'Simulador RLC serie y diagrama de Bode: resonancia f0, factor Q, ancho de banda y amortiguamiento',
   'pid-simulador': 'Simulador interactivo PID en lazo cerrado: ajusta Kp, Ki y Kd y observa Mp, ts y error estacionario',
   'fourier-simulador': 'Simulador interactivo de series de Fourier: reconstruye ondas, espectro armónico, Parseval, THD y fenómeno de Gibbs',
+  'buck-boost-simulador': 'Simulador interactivo DC-DC (Buck, Boost y Buck-Boost): ciclo D, rizado ΔIL y transición CCM ↔ DCM en vivo',
   'sa1-esm-fs': 'ESM nativo, fs/promises y --env-file en Node 22',
   'sa1-event-loop': 'Event Loop: orden de síncrono, nextTick, Promise, setImmediate y setTimeout',
   'sa1-streams-pipeline': 'Streams y pipeline con contrapresión sobre 5.000 líneas CSV',

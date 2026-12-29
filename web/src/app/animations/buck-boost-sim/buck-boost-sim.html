@@ -1,0 +1,80 @@
+<div class="bb-card" role="region" aria-label="Simulador interactivo de convertidores DC-DC Buck, Boost y Buck-Boost">
+  <div class="bb-presets" aria-label="Topología de convertidor DC-DC">
+    <button type="button" [class.active]="topology() === 'buck'" (click)="setTopology('buck')">Buck (reductor)</button>
+    <button type="button" [class.active]="topology() === 'boost'" (click)="setTopology('boost')">Boost (elevador)</button>
+    <button type="button" [class.active]="topology() === 'buck-boost'" (click)="setTopology('buck-boost')">Buck-Boost (inversor)</button>
+    <span class="mode-badge" [class.dcm]="sim().mode === 'DCM'">Modo: {{ sim().mode }}</span>
+  </div>
+
+  <div class="bb-grid">
+    <div class="bb-controls">
+      <label class="ctrl">
+        <span>Entrada V_in: <strong>{{ fmt(vin(), 0) }} V</strong></span>
+        <input type="range" min="6" max="48" step="2" [value]="vin()" (input)="onSlide('vin', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Ciclo de trabajo D: <strong>{{ fmt(duty() * 100, 0) }} %</strong></span>
+        <input type="range" min="0.1" max="0.85" step="0.05" [value]="duty()" (input)="onSlide('duty', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Inductor L: <strong>{{ fmt(inductanceUh(), 0) }} µH</strong></span>
+        <input type="range" min="20" max="400" step="10" [value]="inductanceUh()" (input)="onSlide('L', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Carga R: <strong>{{ fmt(loadOhm(), 0) }} Ω</strong></span>
+        <input type="range" min="4" max="100" step="2" [value]="loadOhm()" (input)="onSlide('R', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Frecuencia f_sw: <strong>{{ fmt(freqKhz(), 0) }} kHz</strong></span>
+        <input type="range" min="20" max="200" step="10" [value]="freqKhz()" (input)="onSlide('f', $event)" />
+      </label>
+
+      <div class="readouts">
+        <div class="metric">
+          <span class="k">Salida V_out</span>
+          <span class="v">{{ fmt(sim().vOut, 2) }} V</span>
+        </div>
+        <div class="metric">
+          <span class="k">Rizado ΔI_L</span>
+          <span class="v">{{ fmt(sim().deltaIL, 2) }} A</span>
+        </div>
+        <div class="metric">
+          <span class="k">Corriente pico I_pk</span>
+          <span class="v">{{ fmt(sim().iLmax, 2) }} A</span>
+        </div>
+        <div class="metric">
+          <span class="k">Potencia P_out</span>
+          <span class="v">{{ fmt(sim().pOut, 1) }} W</span>
+        </div>
+      </div>
+
+      @if (sim().mode === 'DCM') {
+        <p class="dcm-note" role="status">
+          Modo discontinuo (DCM): i_L llega a 0 A antes de terminar el periodo. La relación de voltaje deja de ser lineal y depende de la carga R.
+        </p>
+      }
+    </div>
+
+    <div class="bb-plot">
+      <svg viewBox="0 0 300 212" role="img" aria-label="Forma de onda de corriente del inductor iL(t) durante dos ciclos de conmutación">
+        <rect x="0" y="0" width="300" height="212" rx="10" fill="#0f172a"/>
+        <!-- ON intervals shaded -->
+        <rect x="36" y="24" [attr.width]="onWidthPx()" height="160" fill="#38bdf8" opacity="0.1"/>
+        <rect x="160" y="24" [attr.width]="onWidthPx()" height="160" fill="#38bdf8" opacity="0.1"/>
+        <!-- Axes -->
+        <line x1="36" y1="24" x2="36" y2="184" stroke="#475569" stroke-width="1.2"/>
+        <line x1="36" y1="184" x2="284" y2="184" stroke="#475569" stroke-width="1.2"/>
+        <!-- Average IL -->
+        <line x1="36" [attr.y1]="avgY()" x2="284" [attr.y2]="avgY()" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <!-- Inductor current waveform -->
+        <path [attr.d]="pathD()" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linejoin="round"/>
+        <text x="160" y="15" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Corriente en inductor i_L(t) (2 periodos · sombreado = ON)</text>
+        <text x="32" y="187" text-anchor="end" font-size="9" fill="#94a3b8">0 A</text>
+        <text x="32" y="32" text-anchor="end" font-size="8.5" fill="#94a3b8">{{ fmt(yMax(), 1) }}</text>
+        <text x="36" y="200" font-size="9" fill="#94a3b8">0</text>
+        <text x="160" y="200" text-anchor="middle" font-size="9" fill="#94a3b8">T_sw</text>
+        <text x="284" y="200" text-anchor="end" font-size="9" fill="#94a3b8">2·T_sw</text>
+      </svg>
+    </div>
+  </div>
+</div>

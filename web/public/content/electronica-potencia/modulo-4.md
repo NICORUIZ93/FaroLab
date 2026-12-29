@@ -49,6 +49,10 @@ Definiendo el parámetro adimensional \(K = \frac{2 L f_s}{R}\) y \(K_{\text{cri
 - Si \(K < K_{\text{crit}}\): **DCM**. La corriente sube durante \(D T_s\), baja a cero durante \(D_2 T_s = D \frac{V_i - V_o}{V_o} T_s\) y permanece en cero durante \((1 - D - D_2) T_s\). Resolviendo el balance de carga:
   $$M = \frac{V_o}{V_i} = \frac{2}{1 + \sqrt{1 + \dfrac{4 K}{D^2}}}$$
 
+```animacion
+buck-boost-simulador
+```
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Un buck ideal con 48 V de entrada y \(D=0{,}25\) entrega:
