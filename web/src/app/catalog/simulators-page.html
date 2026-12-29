@@ -1,0 +1,56 @@
+<main id="main-content" class="sim-gallery" tabindex="-1">
+  <div class="sim-header">
+    <a routerLink="/" class="back-link">← Volver al catálogo</a>
+    <h1>Laboratorios interactivos</h1>
+    <p class="subtitle">
+      16 simuladores en vivo para experimentar con circuitos, control, señales, álgebra, cálculo y física sin instalar nada.
+    </p>
+  </div>
+
+  <div class="sim-toolbar">
+    <div class="area-pills" role="group" aria-label="Filtrar simuladores por área">
+      @for (area of areas; track area) {
+        <button
+          type="button"
+          class="pill"
+          [class.active]="selectedArea() === area"
+          [attr.aria-pressed]="selectedArea() === area"
+          (click)="selectedArea.set(area)"
+        >
+          {{ area }}
+        </button>
+      }
+    </div>
+
+    <label class="search-wrap">
+      <span class="visually-hidden">Filtrar simuladores</span>
+      <input
+        type="search"
+        placeholder="Filtrar por tema (BJT, PID, Bode, Fourier…)"
+        [value]="query()"
+        (input)="onSearch($event)"
+      />
+    </label>
+  </div>
+
+  @if (filtered().length) {
+    <div class="sim-grid">
+      @for (sim of filtered(); track sim.id) {
+        <article class="sim-card">
+          <div class="sim-card-meta">
+            <span class="area-tag">{{ sim.area }}</span>
+            <span class="course-tag">{{ sim.courseLabel }}</span>
+          </div>
+          <h2>{{ sim.title }}</h2>
+          <p>{{ sim.summary }}</p>
+          <div class="sim-actions">
+            <a class="btn-primary" [routerLink]="['/animaciones', sim.id]">Abrir laboratorio →</a>
+            <a class="btn-secondary" [routerLink]="sim.courseRoute">Ver en el curso</a>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <p class="empty-msg" role="status">No hay simuladores que coincidan con «{{ query() }}».</p>
+  }
+</main>

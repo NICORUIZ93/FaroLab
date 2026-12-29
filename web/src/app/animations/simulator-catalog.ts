@@ -1,0 +1,158 @@
+export type SimulatorArea = 'Electrónica y Circuitos' | 'Control y Señales' | 'Matemáticas y Física';
+
+export interface SimulatorCatalogItem {
+  id: string;
+  title: string;
+  area: SimulatorArea;
+  courseLabel: string;
+  summary: string;
+  keywords: string;
+  courseRoute: string[];
+}
+
+export const SIMULATOR_CATALOG: SimulatorCatalogItem[] = [
+  {
+    id: 'opamp-simulador',
+    title: 'Amplificador operacional (Op-Amp)',
+    area: 'Electrónica y Circuitos',
+    courseLabel: 'Circuitos I · Electrónica I',
+    summary: 'Compara inversor, no inversor y seguidor de tensión, y observa cuándo satura la salida contra los rieles ±Vcc.',
+    keywords: 'simulador laboratorio opamp inversor no inversor seguidor saturacion',
+    courseRoute: ['/curso', 'circuitos-i', '6'],
+  },
+  {
+    id: 'rlc-bode-simulador',
+    title: 'RLC serie y diagrama de Bode',
+    area: 'Electrónica y Circuitos',
+    courseLabel: 'Circuitos I · Circuitos II',
+    summary: 'Ajusta R, L y C para ver la frecuencia de resonancia f₀, el factor de calidad Q, el ancho de banda y la caída de −3 dB.',
+    keywords: 'simulador laboratorio rlc bode resonancia filtro ancho de banda Q',
+    courseRoute: ['/curso', 'circuitos-i', '7'],
+  },
+  {
+    id: 'thevenin-simulador',
+    title: 'Equivalente de Thévenin, Norton y máxima potencia',
+    area: 'Electrónica y Circuitos',
+    courseLabel: 'Circuitos I',
+    summary: 'Varía la carga RL sobre la red equivalente y comprueba que la potencia máxima ocurre en RL = Rth con η = 50 %.',
+    keywords: 'simulador laboratorio thevenin norton maxima transferencia potencia carga',
+    courseRoute: ['/curso', 'circuitos-i', '3'],
+  },
+  {
+    id: 'diodo-rectificador-simulador',
+    title: 'Rectificador con diodos y filtro capacitivo RC',
+    area: 'Electrónica y Circuitos',
+    courseLabel: 'Electrónica I',
+    summary: 'Alterna entre media onda y puente de onda completa, ajusta el capacitor C y mide el voltaje de rizado ΔV en vivo.',
+    keywords: 'simulador laboratorio diodo rectificador puente media onda rizado capacitor',
+    courseRoute: ['/curso', 'electronica-i', '6'],
+  },
+  {
+    id: 'bjt-recta-carga-simulador',
+    title: 'Transistor BJT: recta de carga DC y punto Q',
+    area: 'Electrónica y Circuitos',
+    courseLabel: 'Electrónica I',
+    summary: 'Desplaza el punto Q entre Corte, Región Activa y Saturación al variar Vcc, Rc, Ib y β, y mide la excursión AC sin recorte.',
+    keywords: 'simulador laboratorio bjt transistor recta carga punto q corte activa saturacion beta',
+    courseRoute: ['/curso', 'electronica-i', '7'],
+  },
+  {
+    id: 'buck-boost-simulador',
+    title: 'Convertidores DC-DC (Buck, Boost y Buck-Boost)',
+    area: 'Electrónica y Circuitos',
+    courseLabel: 'Electrónica de potencia',
+    summary: 'Controla el ciclo de trabajo D, observa el rizado de corriente ΔIL y la transición entre modo continuo (CCM) y discontinuo (DCM).',
+    keywords: 'simulador laboratorio buck boost dc-dc ciclo trabajo rizado ccm dcm',
+    courseRoute: ['/curso', 'electronica-potencia', '4'],
+  },
+  {
+    id: 'pid-simulador',
+    title: 'Controlador PID en lazo cerrado',
+    area: 'Control y Señales',
+    courseLabel: 'Control I · Control II',
+    summary: 'Sintoniza Kp, Ki y Kd en vivo para observar el sobrepico Mp, el tiempo de establecimiento ts y la eliminación del error estacionario.',
+    keywords: 'simulador laboratorio pid kp ki kd sobrepico tiempo establecimiento control',
+    courseRoute: ['/curso', 'control-1', '14'],
+  },
+  {
+    id: 'lugar-raices-simulador',
+    title: 'Lugar de las raíces y criterio de Routh-Hurwitz',
+    area: 'Control y Señales',
+    courseLabel: 'Control I',
+    summary: 'Arrastra la ganancia K y observa cómo los polos se desplazan en el plano s hasta cruzar el eje jω en el límite de estabilidad.',
+    keywords: 'simulador laboratorio lugar raices root locus routh hurwitz estabilidad ganancia k plano s',
+    courseRoute: ['/curso', 'control-1', '11'],
+  },
+  {
+    id: 'polos-z-simulador',
+    title: 'Polos en el plano z y criterio de Jury',
+    area: 'Control y Señales',
+    courseLabel: 'Control II',
+    summary: 'Ubica polos dentro, sobre o fuera del círculo unitario |z| = 1 y visualiza la respuesta discreta y[k] paso a paso.',
+    keywords: 'simulador laboratorio polos z circulo unitario jury discreto digital',
+    courseRoute: ['/curso', 'control-2', '1'],
+  },
+  {
+    id: 'convolucion-simulador',
+    title: 'Convolución gráfica deslizante x(t) * h(t)',
+    area: 'Control y Señales',
+    courseLabel: 'Señales y sistemas',
+    summary: 'Desliza h(t − τ) sobre x(τ) para ver el área de traslape que construye cada punto de la salida y(t).',
+    keywords: 'simulador laboratorio convolucion traslape respuesta impulso bibo',
+    courseRoute: ['/curso', 'senales-sistemas', '3'],
+  },
+  {
+    id: 'fourier-simulador',
+    title: 'Series de Fourier y espectro armónico',
+    area: 'Control y Señales',
+    courseLabel: 'Señales · Circuitos II',
+    summary: 'Suma armónicos para reconstruir ondas cuadradas o triangulares y comprueba el espectro, THD y el fenómeno de Gibbs.',
+    keywords: 'simulador laboratorio fourier armonicos gibbs parseval thd onda cuadrada',
+    courseRoute: ['/curso', 'senales-sistemas', '9'],
+  },
+  {
+    id: 'fasores-simulador',
+    title: 'Fasores y aritmética de números complejos',
+    area: 'Matemáticas y Física',
+    courseLabel: 'Matemáticas base · Circuitos II',
+    summary: 'Conecta el vector giratorio en el plano complejo con la senoide en el tiempo, suma fasorial y producto en forma polar.',
+    keywords: 'simulador laboratorio fasores complejos plano polar senoide impedancia',
+    courseRoute: ['/curso', 'circuitos-ii', '1'],
+  },
+  {
+    id: 'matriz-2d-simulador',
+    title: 'Transformaciones lineales y matriz 2×2',
+    area: 'Matemáticas y Física',
+    courseLabel: 'Álgebra lineal',
+    summary: 'Edita la matriz 2×2 y observa la deformación de la cuadrícula, el cambio de área |det(A)|, el rango y los autovectores reales.',
+    keywords: 'simulador laboratorio matriz determinante autovectores eigenvalores rango transformacion',
+    courseRoute: ['/curso', 'algebra-lineal', '3'],
+  },
+  {
+    id: 'riemann-derivada-simulador',
+    title: 'Sumas de Riemann y derivada (secante → tangente)',
+    area: 'Matemáticas y Física',
+    courseLabel: 'Cálculo',
+    summary: 'Aumenta los rectángulos n para aproximar la integral definida o reduce h → 0 para ver la secante convertirse en tangente.',
+    keywords: 'simulador laboratorio riemann integral derivada secante tangente area',
+    courseRoute: ['/curso', 'calculo', '1'],
+  },
+  {
+    id: 'edo-segundo-orden-simulador',
+    title: 'EDO de segundo orden (ζ y ωn)',
+    area: 'Matemáticas y Física',
+    courseLabel: 'Ecuaciones diferenciales · Control I',
+    summary: 'Explora los regímenes subamortiguado, crítico y sobreamortiguado variando el amortiguamiento ζ y la frecuencia natural ωn.',
+    keywords: 'simulador laboratorio edo segundo orden amortiguamiento subamortiguado critico sobreamortiguado',
+    courseRoute: ['/curso', 'ecuaciones-diferenciales', '5'],
+  },
+  {
+    id: 'campos-em-simulador',
+    title: 'Campo eléctrico y potencial de dos cargas (Coulomb)',
+    area: 'Matemáticas y Física',
+    courseLabel: 'Física EM',
+    summary: 'Cambia signo y magnitud de q₁ y q₂ para inspeccionar el campo E, el potencial V, un dipolo y el punto de campo nulo.',
+    keywords: 'simulador laboratorio campo electrico potencial coulomb dipolo cargas',
+    courseRoute: ['/curso', 'fisica-em', '2'],
+  },
+];

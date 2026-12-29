@@ -29,6 +29,11 @@ export const routes: Routes = [
     loadComponent: () => import('./catalog/curriculum-library').then(m => m.CurriculumLibraryComponent),
   },
   {
+    path: 'simuladores',
+    title: 'Laboratorios interactivos · FaroLab',
+    loadComponent: () => import('./catalog/simulators-page').then(m => m.SimulatorsPageComponent),
+  },
+  {
     path: 'repaso',
     title: 'Repaso espaciado · FaroLab',
     loadComponent: () => import('./catalog/review-page').then(m => m.ReviewPageComponent),

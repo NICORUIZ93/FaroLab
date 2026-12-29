@@ -225,10 +225,22 @@ test.describe('simuladores interactivos de ingeniería y matemáticas', () => {
     const searchInput = page.getByRole('textbox', { name: /Buscar cursos/i });
     await expect(searchInput).toBeVisible();
     await searchInput.fill('recta de carga');
-    const option = page.getByRole('option', { name: /Simulador de BJT/i }).first();
+    const option = page.getByRole('option', { name: /Simulador de Transistor BJT/i }).first();
     await expect(option).toBeVisible();
     await option.click();
     await expect(page).toHaveURL(/\/curso\/electronica-i\/7/);
     await expect(page.locator('.bjt-recta-carga-sim').first()).toBeVisible();
+  });
+
+  test('galería /simuladores lista los 16 laboratorios, filtra y abre laboratorio independiente', async ({ page }) => {
+    await page.goto('/simuladores');
+    await expect(page.locator('.sim-card')).toHaveCount(16);
+    await page.getByRole('button', { name: 'Control y Señales' }).click();
+    await expect(page.locator('.sim-card')).toHaveCount(5);
+    await page.getByRole('searchbox').fill('Routh');
+    await expect(page.locator('.sim-card')).toHaveCount(1);
+    await page.getByRole('link', { name: /Abrir laboratorio/i }).click();
+    await expect(page).toHaveURL(/\/animaciones\/lugar-raices-simulador/);
+    await expect(page.locator('.lugar-raices-sim svg').first()).toBeVisible();
   });
 });
