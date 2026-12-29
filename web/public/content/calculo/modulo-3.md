@@ -155,6 +155,10 @@ Dividimos \([a, b]\) en \(n\) subintervalos de ancho \(\Delta x = \frac{b-a}{n}\
 
 ![Sumas de Riemann](/content/figures/calculo/m06-riemann.svg)
 
+```animacion
+riemann-derivada-simulador
+```
+
 #### Ejemplos
 
 \[

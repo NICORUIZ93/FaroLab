@@ -65,6 +65,10 @@ Siempre parte de una forma indeterminada \(0/0\): el numerador mide el cambio in
 
 ![Paso geométrico de la recta secante entre x y x+h a la recta tangente cuando h tiende a cero](/content/figures/math-editorial/calc-m1-secante-a-tangente.svg)
 
+```animacion
+riemann-derivada-simulador
+```
+
 #### Ejemplos
 
 Deriva \(f(x)=x^2\) usando solo la definición.
