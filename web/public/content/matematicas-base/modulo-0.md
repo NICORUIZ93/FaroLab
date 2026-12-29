@@ -2,7 +2,7 @@
 
 > **Para quién es:** para empezar de cero. No necesitas haber hecho ningún otro curso: aquí comienza toda la ruta de Ingeniería.
 
-> 📖 **Tu libro de texto:** Zill y Dewar, *Álgebra, trigonometría y geometría analítica* (3.ª ed.), en tu biblioteca (`53_Libros/Matemáticas/Álgebra`). Cada capítulo te dice qué sección leer, qué ejemplos resueltos estudiar y qué problemas resolver. Las páginas son las del **visor de PDF**: página del índice + 16. Las respuestas de los problemas impares están al final, desde la **página 726 del PDF**. Para operaciones con fracciones desde cero tienes también la *Aritmética* de Baldor en la misma carpeta.
+> 📖 **Libro de apoyo:** Zill y Dewar, *Álgebra, trigonometría y geometría analítica* (3.ª ed.). Cada capítulo te dice qué sección leer, qué ejemplos resueltos estudiar y qué problemas resolver. Las páginas son las del **visor de PDF**: página del índice + 16. Las respuestas de los problemas impares están al final, desde la **página 726 del PDF**. Para operaciones con fracciones desde cero sirve también la *Aritmética* de Baldor.
 
 #### Puerta de entrada (diagnóstico de 10 preguntas)
 Antes de empezar, resuelve en tu cuaderno y sin calculadora: **(1)** `-7 + 3`; **(2)** `(-4)·(-5)`; **(3)** `1/2 + 1/3`; **(4)** `(2/3)/(4/5)`; **(5)** `2^3 · 2^4`; **(6)** `√16`; **(7)** `10^-3` como prefijo SI; **(8)** `3(x - 2)`; **(9)** despeja `x` en `2x + 4 = 10`; **(10)** grado de `x^2 + 3x + 2`.

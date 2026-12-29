@@ -2,7 +2,7 @@
 
 > **Antes de este curso:** [Matemáticas Base](/curso/matematicas-base/0) (vectores y notación científica) y [Cálculo](/curso/calculo/0) (derivadas e integrales sencillas). Sigue capítulo a capítulo el libro de Serway y Jewett y es el puente hacia los circuitos.
 
-> 📖 **Tu libro para este curso.** En tu biblioteca digital: `53_Libros/Física/Electricidad y magnetismo/Física - Electricidad y Magnetismo (9na ed.) - Serway y Jewett.pdf`. **Ojo con la numeración:** el índice del libro dice «Capítulo 1, 2, 3…», pero dentro del PDF los capítulos aparecen como **23, 24, 25…** (la numeración del original en inglés). El capítulo 1 del índice es el 23 del PDF, el 2 es el 24, y así hasta el 12, que es el 34. Para saltar a una página: **página del PDF = página del índice + 8**. Las respuestas de los problemas impares están desde la **página 378 del PDF**.
+> 📖 **Libro de apoyo:** Serway y Jewett, *Física: Electricidad y magnetismo* (9.ª ed.). **Ojo con la numeración:** el índice del libro dice «Capítulo 1, 2, 3…», pero dentro del PDF los capítulos aparecen como **23, 24, 25…** (la numeración del original en inglés). El capítulo 1 del índice es el 23 del PDF, el 2 es el 24, y así hasta el 12, que es el 34. Para saltar a una página: **página del PDF = página del índice + 8**. Las respuestas de los problemas impares están desde la **página 378 del PDF**.
 
 Todo lo eléctrico empieza aquí: unas partículas tienen una propiedad llamada **carga** y se empujan o atraen entre sí. En este capítulo mides esa fuerza (ley de Coulomb), inventas el **campo eléctrico** para describirla sin pensar en quién la produce, y predices cómo se mueve un electrón dentro de un campo, que es como funcionaban los osciloscopios y como funciona una impresora de inyección.
 

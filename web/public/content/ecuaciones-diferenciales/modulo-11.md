@@ -222,4 +222,4 @@ La última columna es la clave. Al partir \(h\) por la mitad, el error de Euler 
 
 ## Problemas de tu libro
 
-Practica con Zill (9.ª ed.), capítulo 9: avanzar varios pasos con Euler, Euler mejorado y RK4, y comparar con la solución exacta para medir el error. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`).
+Practica con Zill (9.ª ed.), capítulo 9: avanzar varios pasos con Euler, Euler mejorado y RK4, y comparar con la solución exacta para medir el error. Las respuestas de los impares están en el solucionario del libro.

@@ -2,7 +2,7 @@
 
 > **Antes de este curso:** [Matemáticas Base](/curso/matematicas-base/0), sobre todo sistemas de ecuaciones ([módulo 4](/curso/matematicas-base/4)) y números complejos ([módulo 5](/curso/matematicas-base/5)).
 
-> 📖 **Tu libro de texto:** David C. Lay, *Álgebra lineal y sus aplicaciones* (4.ª ed.), en tu biblioteca (`53_Libros/Matemáticas/Álgebra`). Cada capítulo te dice qué sección leer, qué ejemplos estudiar y qué ejercicios resolver. Las páginas son las del **visor de PDF**: página del índice + 18. Las respuestas de los ejercicios impares empiezan en la **página 527 del PDF**. Como libro de consulta tienes también el Grossman en la misma carpeta.
+> 📖 **Libro de apoyo:** David C. Lay, *Álgebra lineal y sus aplicaciones* (4.ª ed.). Cada capítulo te dice qué sección leer, qué ejemplos estudiar y qué ejercicios resolver. Las páginas son las del **visor de PDF**: página del índice + 18. Las respuestas de los ejercicios impares empiezan en la **página 527 del PDF**. Como libro de consulta sirve también el Grossman.
 
 Un vector es una cantidad con **tamaño y dirección**: una fuerza, una velocidad, la posición de un robot. También es una simple lista de números, como las variables de estado de un sistema \((v_C, i_L)\). En este capítulo aprendes a operarlos y a medir ángulos entre ellos con el producto punto. Cierra con el **Taller 0**: encontrar la fuerza que equilibra un nodo de una armadura y el trabajo de una fuerza.
 

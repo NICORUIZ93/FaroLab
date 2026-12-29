@@ -228,4 +228,4 @@ s = 2: integral = 0.13286   fórmula = 0.13286
 
 ## Problemas de tu libro
 
-Practica con Zill (9.ª ed.), secciones 7.1 y 7.2: transformar funciones desde la definición y con la tabla, y aplicar la transformada de derivadas. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`).
+Practica con Zill (9.ª ed.), secciones 7.1 y 7.2: transformar funciones desde la definición y con la tabla, y aplicar la transformada de derivadas. Las respuestas de los impares están en el solucionario del libro.

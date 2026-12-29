@@ -1,6 +1,6 @@
 # Módulo 0: Límites y continuidad
 
-> 📖 **Tus libros de texto:** Larson, *Cálculo 1 de una variable* y *Cálculo 2 de varias variables* (9.ª ed.), y para ecuaciones diferenciales Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.), en tu biblioteca (`53_Libros/Matemáticas`). Las páginas son las del **visor de PDF**. En *Cálculo 1* la página del PDF es la del índice + 18 y las soluciones de los impares empiezan en la **737**; los pares están resueltos en el *solucionario pares* de la misma carpeta. En *Cálculo 2* las soluciones de los impares empiezan en la **475**, y en Zill EDO, en la **403**.
+> 📖 **Libros de apoyo:** Larson, *Cálculo 1 de una variable* y *Cálculo 2 de varias variables* (9.ª ed.), y para ecuaciones diferenciales Zill, *Ecuaciones diferenciales con aplicaciones de modelado* (9.ª ed.). Las páginas son las del **visor de PDF**. En *Cálculo 1* la página del PDF es la del índice + 18 y las soluciones de los impares empiezan en la **737**; los pares están resueltos en el *solucionario pares*. En *Cálculo 2* las soluciones de los impares empiezan en la **475**, y en Zill EDO, en la **403**.
 
 > **Antes de este curso:** [Matemáticas Base](/curso/matematicas-base/0). La transformada de Laplace no se ve aquí, sino en [Señales y Sistemas](/curso/senales-sistemas/0).
 

@@ -259,4 +259,4 @@ minuto 14: y = 0.12
 
 ## Problemas de tu libro
 
-Practica con Zill (9.ª ed.), secciones 7.2 y 7.3: resolver problemas de valor inicial de primer y segundo orden con Laplace, y descomponer en fracciones parciales. Para la función de transferencia, el puente natural es Ogata, *Ingeniería de control moderna*, capítulo 2. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`).
+Practica con Zill (9.ª ed.), secciones 7.2 y 7.3: resolver problemas de valor inicial de primer y segundo orden con Laplace, y descomponer en fracciones parciales. Para la función de transferencia, el puente natural es Ogata, *Ingeniería de control moderna*, capítulo 2. Las respuestas de los impares están en el solucionario del libro.

@@ -290,4 +290,4 @@ Cerca de 0 bastan pocos términos. Al alejarte hacen falta más: con \(x=4\), cu
 
 ## Problemas de tu libro
 
-Practica con Zill (9.ª ed.), capítulo 6: proponer series, hallar la relación de recurrencia y reconocer la función resultante, en puntos ordinarios. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`).
+Practica con Zill (9.ª ed.), capítulo 6: proponer series, hallar la relación de recurrencia y reconocer la función resultante, en puntos ordinarios. Las respuestas de los impares están en el solucionario del libro.

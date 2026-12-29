@@ -228,4 +228,4 @@ t = 40: computadora = [5.055 4.945]   a mano = [5.055 4.945]
 
 ## Problemas de tu libro
 
-Practica con Zill (9.ª ed.), capítulo 8: escribir sistemas en forma matricial y resolverlos con autovalores y autovectores, incluyendo casos de autovalores complejos. Las respuestas de los impares están en el solucionario de tu biblioteca (`53_Libros/Matemáticas`).
+Practica con Zill (9.ª ed.), capítulo 8: escribir sistemas en forma matricial y resolverlos con autovalores y autovectores, incluyendo casos de autovalores complejos. Las respuestas de los impares están en el solucionario del libro.
