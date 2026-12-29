@@ -246,7 +246,7 @@ Un filtro pasa-bajas RC usa \(R = 10\,\text{k}\Omega\) y \(C = 10\,\text{nF}\). 
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** En un filtro pasa-bajas RC de primer orden, la frecuencia de corte (\(-3\,\text{dB}\), donde \(|X_C| = R\)) es \(\omega_c = \frac{1}{RC}\) y en hercios \(f_c = \frac{1}{2\pi RC}\).
 - **Desarrollo paso a paso:** \(\omega_c = \frac{1}{RC} = \frac{1}{10^4 \cdot 10^{-8}} = \mathbf{10\,000\,\text{rad/s}}\), \(f_c = \frac{10\,000}{2\pi} \approx \mathbf{1591.5\,\text{Hz}}\).
 - **Comprobación:** Comprueba las frecuencias de corte en rad/s o Hz, la ganancia/atenuación en dB y que la pendiente asintótica coincida con el orden del filtro.
 
@@ -261,7 +261,7 @@ Para el filtro pasa-bajas de la figura (\(\omega_c = 1000\,\text{rad/s}\)), esti
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** En el diagrama de Bode de un polo simple \(|H(j\omega)| = \frac{1}{\sqrt{1 + (\omega/\omega_c)^2}}\), la asíntota cae a \(-20\,\text{dB/década}\) a partir de \(\omega_c\) y en \(\omega = \omega_c\) el valor exacto es \(-3{,}01\,\text{dB}\).
 - **Desarrollo paso a paso:** Asíntota (1 década arriba): \(\mathbf{-20\,\text{dB}}\). Exacto: \(-20\log_{10}\sqrt{1 + 100} = \mathbf{-20.04\,\text{dB}}\).
 - **Comprobación:** Comprueba las frecuencias de corte en rad/s o Hz, la ganancia/atenuación en dB y que la pendiente asintótica coincida con el orden del filtro.
 
@@ -307,7 +307,7 @@ Para el circuito del ejercicio 4 (\(\omega_0 = 10\,000, B = 250\,\text{rad/s}\))
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** Para un resonador selectivo (\(Q \ge 10\)), el ancho de banda \(B = \omega_2 - \omega_1\) se reparte casi simétricamente alrededor de \(\omega_0\): \(\omega_{1,2} \approx \omega_0 \mp B/2\).
 - **Desarrollo paso a paso:** Para \(Q \ge 10\): \(\omega_1 \approx \omega_0 - B/2 = \mathbf{9875\,\text{rad/s}}\), \(\omega_2 \approx \omega_0 + B/2 = \mathbf{10\,125\,\text{rad/s}}\).
 - **Comprobación:** Comprueba las frecuencias de corte en rad/s o Hz, la ganancia/atenuación en dB y que la pendiente asintótica coincida con el orden del filtro.
 
@@ -322,7 +322,7 @@ Si \(H(j\omega) = \dfrac{10}{1 + j(\omega/100)}\), halla la ganancia en baja fre
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** En forma normalizada \(H(j\omega) = \frac{K}{1 + j(\omega/\omega_c)}\), la ganancia en baja frecuencia en decibelios es \(20\log_{10}|K|\) y cada polo simple aporta una pendiente de \(-20\,\text{dB/década}\) para \(\omega \gg \omega_c\).
 - **Desarrollo paso a paso:** En baja frecuencia \(20\log_{10}(10) = \mathbf{20\,\text{dB}}\). Después de \(100\,\text{rad/s}\) cae a \(\mathbf{-20\,\text{dB/déc}}\).
 - **Comprobación:** Comprueba las frecuencias de corte en rad/s o Hz, la ganancia/atenuación en dB y que la pendiente asintótica coincida con el orden del filtro.
 
@@ -337,7 +337,7 @@ Plantea \(H(j\omega) = \mathbf{V}_o / \mathbf{V}_i\) para un inductor \(L\) en s
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** Un divisor de impedancias con \(L\) en serie y salida sobre \(R\) da \(H(j\omega) = \frac{R}{R + j\omega L} = \frac{1}{1 + j\omega/(R/L)}\): deja pasar bajas frecuencias (pasa-bajas) con corte \(\omega_c = R/L\).
 - **Desarrollo paso a paso:** \(H(j\omega) = \frac{R}{R + j\omega L} = \frac{1}{1 + j\omega(L/R)} \implies \mathbf{\omega_c = \frac{R}{L}}\).
 - **Comprobación:** Comprueba las frecuencias de corte en rad/s o Hz, la ganancia/atenuación en dB y que la pendiente asintótica coincida con el orden del filtro.
 
@@ -352,7 +352,7 @@ En el RLC serie del ejercicio 4 (\(Q = 40\)) alimentado con \(10\,\text{V}\) a \
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** En resonancia serie (\(\omega = \omega_0\)) la corriente es máxima (\(I = V_s/R\)) y la tensión sobre el capacitor (o el inductor) se amplifica exactamente por el factor de calidad: \(|V_C| = Q\,V_s\).
 - **Desarrollo paso a paso:** En resonancia el voltaje en \(C\) y en \(L\) se amplifica \(Q\) veces: \(\lvert\mathbf{V}_C\rvert = Q V_s = 40(10) = \mathbf{400\,\text{V}}\).
 - **Comprobación:** Comprueba las frecuencias de corte en rad/s o Hz, la ganancia/atenuación en dB y que la pendiente asintótica coincida con el orden del filtro.
 

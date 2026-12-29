@@ -1,12 +1,12 @@
 {
  "schemaVersion": 1,
  "summary": {
-  "currentTopics": 2199,
+  "currentTopics": 2200,
   "currentTopicsWithExactBookEvidence": 0,
   "bookCandidates": 0,
   "courseCandidates": 0,
   "courses": 0,
-  "provisionalTopics": 2199,
+  "provisionalTopics": 2200,
   "booksRequiringOcr": 0
  },
  "stacks": [
@@ -1500,11 +1500,11 @@
    "id": "electronica-potencia",
    "asset": "content/curriculum-stacks/electronica-potencia.json",
    "hasCurrentTrack": true,
-   "currentTopicCount": 30,
+   "currentTopicCount": 31,
    "exactBookEvidenceTopicCount": 0,
    "bookCandidateCount": 0,
    "courseCandidateCount": 0,
-   "topicCount": 30,
+   "topicCount": 31,
    "moduleCount": 10,
    "bookCount": 0,
    "courseCount": 0,
@@ -1514,7 +1514,7 @@
      "id": "0",
      "kind": "current",
      "title": null,
-     "topicCount": 0
+     "topicCount": 1
     },
     {
      "id": "1",

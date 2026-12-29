@@ -146,7 +146,7 @@ Clasifica: (a) \(s=-1\pm j2\), (b) \(s=0,\,-3\), (c) \(s=1\pm j\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué (teoría):** La dinámica de un sistema LTI está gobernada por los polos de su función de transferencia en lazo cerrado: la parte real \(-\sigma\) fija la rapidez de decaimiento (\(t_s \approx 4/\sigma\)) y la parte imaginaria \(\omega_d\) fija la oscilación. Todos los polos deben tener \(\operatorname{Re}(s) < 0\) para estabilidad.
+- **Regla aplicada y por qué:** Un sistema LTI es asintóticamente estable si todos sus polos tienen \(\operatorname{Re}(s) < 0\), marginalmente estable si tiene polos simples en el eje \(j\omega\) (y ninguno en RHP), e inestable si algún polo cumple \(\operatorname{Re}(s) > 0\).
 - **Desarrollo paso a paso:**
 \[
 \begin{aligned}
@@ -213,7 +213,7 @@ Halla la zona para \(M_p\le5\%\) y \(t_s\le2\,\text{s}\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué (teoría):** La dinámica de un sistema LTI está gobernada por los polos de su función de transferencia en lazo cerrado: la parte real \(-\sigma\) fija la rapidez de decaimiento (\(t_s \approx 4/\sigma\)) y la parte imaginaria \(\omega_d\) fija la oscilación. Todos los polos deben tener \(\operatorname{Re}(s) < 0\) para estabilidad.
+- **Regla aplicada y por qué:** El sobreimpulso máximo \(M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}\) fija un cono de amortiguamiento mínimo \(\zeta \ge \zeta_{\min}\), mientras el tiempo de establecimiento \(t_s \approx \frac{4}{\sigma}\) impone una frontera vertical \(\sigma \ge 4/t_s\).
 - **Desarrollo paso a paso:**
 \[
 \begin{aligned}

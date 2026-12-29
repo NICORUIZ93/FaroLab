@@ -15,7 +15,9 @@
 
 Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los talleres traen además un programa corto de **Python** para comprobar tu cuenta: es opcional. Para usarlo, instala una sola vez las librerías con `python3 -m pip install numpy scipy matplotlib sympy`.
 
-## Mapa del curso (M1–M9)
+### Tema 1: Orientación y Puerta de Entrada · Fundamentos · 30 min
+
+#### Explicación
 
 La electrónica de potencia procesa energía eléctrica mediante **conmutación** (estados ON/OFF de baja pérdida) y **almacenamiento temporal** en inductores y capacitores. Este curso avanza desde el dispositivo físico hasta un proyecto integrador completo:
 
@@ -35,13 +37,15 @@ La electrónica de potencia procesa energía eléctrica mediante **conmutación*
 
 ---
 
-## Diagnóstico de entrada (10 preguntas numéricas)
+#### Ejemplos
+
+**Diagnóstico de entrada (10 preguntas numéricas)**
 
 Resuelve cada pregunta en papel antes de desplegar la solución. Si obtienes **8 o más correctas**, estás listo para comenzar el **Módulo 1**.
 
-### Bloque A: Señales AC/DC y potencia
+**Bloque A: Señales AC/DC y potencia**
 
-#### Pregunta 1 — Valor medio y valor RMS de una onda senoidal rectificada
+**Pregunta 1 — Valor medio y valor RMS de una onda senoidal rectificada**
 Una fuente AC entrega \(v_s(t) = 170 \sin(2\pi \cdot 60 t)\ \text{V}\) a un puente rectificador ideal de onda completa con carga puramente resistiva \(R = 20\ \Omega\). Calcula el valor medio \(V_{\text{dc}}\) y el valor eficaz \(V_{\text{rms}}\) de la tensión rectificada \(|v_s(t)|\), así como la potencia media entregada a la carga.
 
 <details>
@@ -60,7 +64,7 @@ Una fuente AC entrega \(v_s(t) = 170 \sin(2\pi \cdot 60 t)\ \text{V}\) a un puen
 
 </details>
 
-#### Pregunta 2 — Potencia activa, aparente y factor de potencia con armónicos
+**Pregunta 2 — Potencia activa, aparente y factor de potencia con armónicos**
 Una carga no lineal conectada a una red senoidal pura de \(V_{\text{rms}} = 230\ \text{V}\) (50 Hz) consume una corriente cuya componente fundamental es \(I_{1,\text{rms}} = 10\ \text{A}\) en fase con la tensión (\(\cos\phi_1 = 1\)), pero además contiene un tercer armónico de corriente \(I_{3,\text{rms}} = 4\ \text{A}\). Calcula la corriente eficaz total \(I_{\text{rms}}\), la potencia activa \(P\), la potencia aparente \(S\) y el factor de potencia real \(\text{PF}\).
 
 <details>
@@ -83,9 +87,9 @@ Una carga no lineal conectada a una red senoidal pura de \(V_{\text{rms}} = 230\
 
 ---
 
-### Bloque B: Inductores, capacitores y leyes de conmutación
+**Bloque B: Inductores, capacitores y leyes de conmutación**
 
-#### Pregunta 3 — Rampa de corriente y energía en un inductor
+**Pregunta 3 — Rampa de corriente y energía en un inductor**
 Se aplica un escalón de tensión constante \(V_L = 24\ \text{V}\) a un inductor ideal de \(L = 120\ \mu\text{H}\) durante \(\Delta t = 15\ \mu\text{s}\), partiendo de una corriente inicial \(I_0 = 2\ \text{A}\). Calcula la corriente final \(I_f\) y la energía adicional almacenada \(\Delta E_L\) durante ese intervalo.
 
 <details>
@@ -105,7 +109,7 @@ Se aplica un escalón de tensión constante \(V_L = 24\ \text{V}\) a un inductor
 
 </details>
 
-#### Pregunta 4 — Balance volt-segundo en estado estacionario
+**Pregunta 4 — Balance volt-segundo en estado estacionario**
 En un convertidor conmutado que opera a \(f_s = 100\ \text{kHz}\) (\(T_s = 10\ \mu\text{s}\)), un inductor ideal soporta \(+36\ \text{V}\) durante el intervalo de encendido \(t_{\text{on}} = 2{,}5\ \mu\text{s}\) y una tensión negativa constante \(-V_{\text{off}}\) durante el resto del periodo (\(t_{\text{off}} = 7{,}5\ \mu\text{s}\)). En régimen estacionario periódico, ¿cuál debe ser el valor de \(V_{\text{off}}\)?
 
 <details>
@@ -121,7 +125,7 @@ En un convertidor conmutado que opera a \(f_s = 100\ \text{kHz}\) (\(T_s = 10\ \
 
 </details>
 
-#### Pregunta 5 — Balance de carga (ampere-segundo) en un capacitor
+**Pregunta 5 — Balance de carga (ampere-segundo) en un capacitor**
 Un capacitor de salida \(C\) en un convertidor recibe una corriente de carga constante \(I_C = +4\ \text{A}\) durante \(t_1 = 3\ \mu\text{s}\) y entrega una corriente de descarga \(I_C = -I_2\) durante \(t_2 = 7\ \mu\text{s}\) en cada periodo de conmutación. En estado estacionario, ¿cuánto vale \(I_2\)?
 
 <details>
@@ -137,7 +141,7 @@ Un capacitor de salida \(C\) en un convertidor recibe una corriente de carga con
 
 </details>
 
-#### Pregunta 6 — Rizado de tensión en un capacitor de filtrado
+**Pregunta 6 — Rizado de tensión en un capacitor de filtrado**
 Un capacitor de bus DC de \(C = 470\ \mu\text{F}\) alimenta una carga constante de \(I_{\text{dc}} = 2{,}5\ \text{A}\) durante el intervalo entre picos de recarga de un rectificador de 60 Hz (onda completa, periodo entre picos \(\Delta t \approx 8{,}333\ \text{ms}\)). Estima el rizado pico a pico \(\Delta V_{\text{pp}}\) usando la aproximación lineal de descarga constante.
 
 <details>
@@ -153,9 +157,9 @@ Un capacitor de bus DC de \(C = 470\ \mu\text{F}\) alimenta una carga constante 
 
 ---
 
-### Bloque C: Semiconductores, transitorios RC y lazo de control
+**Bloque C: Semiconductores, transitorios RC y lazo de control**
 
-#### Pregunta 7 — Conducción de un diodo y disipación térmica
+**Pregunta 7 — Conducción de un diodo y disipación térmica**
 Un diodo rectificador de silicio con tensión umbral \(V_{F0} = 0{,}8\ \text{V}\) y resistencia dinámica \(r_d = 25\ \text{m}\Omega\) conduce una corriente continua constante de \(I_F = 12\ \text{A}\) con ciclo de trabajo \(D = 0{,}5\) (conduce la mitad del tiempo). Calcula la caída directa \(V_F\) durante la conducción y la potencia media disipada \(P_D\).
 
 <details>
@@ -174,7 +178,7 @@ Un diodo rectificador de silicio con tensión umbral \(V_{F0} = 0{,}8\ \text{V}\
 
 </details>
 
-#### Pregunta 8 — MOSFET en conmutación (zona óhmica)
+**Pregunta 8 — MOSFET en conmutación (zona óhmica)**
 Un MOSFET de potencia tiene \(R_{DS(\text{on})} = 18\ \text{m}\Omega\) (a \(T_J = 100^\circ\text{C}\)) y se utiliza como interruptor de lado bajo conmutando una corriente de \(I_D = 15\ \text{A}\) cuando está encendido, con un ciclo útil \(D = 0{,}40\). Calcula la caída \(V_{DS(\text{on})}\) y la potencia de conducción \(P_{\text{cond}}\).
 
 <details>
@@ -193,7 +197,7 @@ Un MOSFET de potencia tiene \(R_{DS(\text{on})} = 18\ \text{m}\Omega\) (a \(T_J 
 
 </details>
 
-#### Pregunta 9 — Carga exponencial de un circuito RC (base de Gate Drivers)
+**Pregunta 9 — Carga exponencial de un circuito RC (base de Gate Drivers)**
 La compuerta de un MOSFET se modela simplificadamente como una capacitancia equivalente \(C_{\text{eq}} = 4{,}5\ \text{nF}\) cargada a través de una resistencia de compuerta \(R_g = 10\ \Omega\) desde un driver de \(V_{GG} = 12\ \text{V}\). ¿Cuánto tiempo tarda la tensión de compuerta \(v_{GS}(t)\) en alcanzar \(9\ \text{V}\) desde \(0\ \text{V}\)?
 
 <details>
@@ -212,7 +216,7 @@ La compuerta de un MOSFET se modela simplificadamente como una capacitancia equi
 
 </details>
 
-#### Pregunta 10 — Ganancia en dB y frecuencia de corte de un filtro LC
+**Pregunta 10 — Ganancia en dB y frecuencia de corte de un filtro LC**
 Un filtro pasa-bajos LC de salida en un convertidor Buck tiene \(L = 47\ \mu\text{H}\) y \(C = 220\ \mu\text{F}\). Calcula su frecuencia de resonancia natural \(f_0\) y la atenuación aproximada en decibelios (dB) a la frecuencia de conmutación \(f_s = 100\ \text{kHz}\) (asumiendo pendiente asintótica de \(-40\ \text{dB/década}\) por encima de \(f_0\)).
 
 <details>

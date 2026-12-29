@@ -201,7 +201,7 @@ Halla \(\mathbf{I}\) si \(\mathbf{V}_s = 24\angle 30^\circ\,\text{V}\) alimenta 
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** En un lazo serie AC la ley de Ohm fasorial establece \(\mathbf{I} = \frac{\mathbf{V}_s}{Z_{\text{eq}}}\): en forma polar se dividen las magnitudes y se restan los ángulos.
 - **Desarrollo paso a paso:** \(Z = 6+j8 = 10\angle 53.13^\circ\,\Omega \implies \mathbf{I} = 2.4\angle -23.13^\circ\,\text{A}\).
 - **Comprobación:** Comprueba magnitud, fase (en grados o radianes) y que se cumplan KVL/KCL o la condición de equilibrio en forma compleja.
 
@@ -216,7 +216,7 @@ Una fuente \(10\angle 0^\circ\,\text{V}\) en serie con \(j5\,\Omega\) y \(5\,\Om
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** El equivalente de Thévenin en AC usa la misma regla que en DC pero con impedancias complejas: \(\mathbf{V}_{\text{th}}\) por divisor de tensión y \(Z_{\text{th}}\) con la fuente de voltaje en cortocircuito.
 - **Desarrollo paso a paso:** \(\mathbf{V}_{\text{th}} = 10\frac{5}{5+j5} = \mathbf{7.071\angle -45^\circ\,\text{V}}\), \(Z_{\text{th}} = 5\parallel j5 = \mathbf{2.5 + j2.5\,\Omega}\).
 - **Comprobación:** Comprueba magnitud, fase (en grados o radianes) y que se cumplan KVL/KCL o la condición de equilibrio en forma compleja.
 
@@ -293,7 +293,7 @@ Un puente de Wheatstone AC tiene en sus 4 brazos \(Z_1 = 10\,\Omega\), \(Z_2 = 2
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** Un puente de Wheatstone AC está equilibrado (\(\mathbf{V}_{ab} = 0\)) cuando los productos cruzados de impedancias son iguales: \(Z_1 Z_4 = Z_2 Z_3\), tanto en parte real como en imaginaria.
 - **Desarrollo paso a paso:** \[Z_4 = \frac{Z_2 Z_3}{Z_1} = \frac{20(5 - j5)}{10} = \mathbf{10 - j10\,\Omega}\]
 - **Comprobación:** Comprueba magnitud, fase (en grados o radianes) y que se cumplan KVL/KCL o la condición de equilibrio en forma compleja.
 

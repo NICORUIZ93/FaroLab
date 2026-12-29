@@ -219,7 +219,7 @@ Calcula \(Z_L\) de una bobina de \(L = 25\,\text{mH}\) a \(f = 60\,\text{Hz}\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** La impedancia de un inductor ideal en régimen senoidal permanente es \(Z_L = j\omega L = j(2\pi f)L\), cuya fase es siempre \(+90^\circ\) (la tensión adelanta a la corriente).
 - **Desarrollo paso a paso:** \(\omega = 2\pi(60) = 120\pi \approx 377\,\text{rad/s}\). \(Z_L = j(377)(0.025) \approx \mathbf{j9.425\,\Omega}\).
 - **Comprobación:** Comprueba la magnitud, la fase (en grados o radianes) y las unidades (\(\Omega\) o \(\text{S}\)) de la impedancia o admitancia equivalente.
 
@@ -234,7 +234,7 @@ Calcula la impedancia equivalente de \(R = 4\,\Omega\) en paralelo con \(Z_C = -
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** Dos impedancias en paralelo se combinan con \(Z_{\text{eq}} = \frac{Z_1 Z_2}{Z_1 + Z_2}\), racionalizando el denominador complejo multiplicando por su conjugado.
 - **Desarrollo paso a paso:** \[Z_{\text{eq}} = \frac{4(-j4)}{4 - j4} = \frac{-j16(4+j4)}{32} = \mathbf{2 - j2 = 2.828\angle -45^\circ\,\Omega}\]
 - **Comprobación:** Comprueba la magnitud, la fase (en grados o radianes) y las unidades (\(\Omega\) o \(\text{S}\)) de la impedancia o admitancia equivalente.
 
@@ -265,7 +265,7 @@ En el tiempo: \(v_C(t) = \mathbf{7.071\cos(500t - 45^\circ)\,\text{V}}\).
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** En resonancia serie las reactancias inductiva y capacitiva se anulan (\(X_L + X_C = \omega_0 L - \frac{1}{\omega_0 C} = 0\)), fijando \(\omega_0 = \frac{1}{\sqrt{LC}}\).
 - **Desarrollo paso a paso:** Cuando \(\omega_0 L = \frac{1}{\omega_0 C} \implies \omega_0 = \frac{1}{\sqrt{LC}} = \frac{1}{\sqrt{10^{-7}}} \approx \mathbf{3162.3\,\text{rad/s}}\).
 - **Comprobación:** Comprueba la magnitud, la fase (en grados o radianes) y las unidades (\(\Omega\) o \(\text{S}\)) de la impedancia o admitancia equivalente.
 
@@ -280,7 +280,7 @@ Calcula la admitancia \(Y = 1/Z\) de \(Z = 6 + j8\,\Omega\) y exprésala como co
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** La admitancia es el inverso de la impedancia (\(Y = 1/Z = G + jB\)): se obtiene multiplicando numerador y denominador por el conjugado \(Z^*\), donde \(G = \frac{R}{|Z|^2}\) y \(B = -\frac{X}{|Z|^2}\).
 - **Desarrollo paso a paso:** \[Y = \frac{1}{6 + j8} = \frac{6 - j8}{100} = \mathbf{0.06 - j0.08\,\text{S}}\]
 - **Comprobación:** Comprueba la magnitud, la fase (en grados o radianes) y las unidades (\(\Omega\) o \(\text{S}\)) de la impedancia o admitancia equivalente.
 

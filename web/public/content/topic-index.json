@@ -4660,7 +4660,12 @@
     ]
   },
   "electronica-potencia": {
-    "0": [],
+    "0": [
+      {
+        "title": "Orientación y Puerta de Entrada",
+        "fragment": "tema-1-orientacion-y-puerta-de-entrada"
+      }
+    ],
     "1": [
       {
         "title": "Pérdidas de conducción, conmutación y recuperación inversa",

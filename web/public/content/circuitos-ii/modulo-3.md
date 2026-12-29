@@ -238,7 +238,7 @@ Calcula la potencia media disipada en \(R = 8\,\Omega\) si por ella circula \(i(
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** La potencia media disipada en una resistencia es \(P = I_{\text{rms}}^2 R = \frac{1}{2} I_m^2 R\) (si la corriente está dada por su amplitud pico \(I_m\), hay que dividir por \(\sqrt{2}\) antes de elevar al cuadrado).
 - **Desarrollo paso a paso:** \(P = \frac{1}{2} I_m^2 R = \frac{1}{2}(16)(8) = \mathbf{64\,\text{W}}\).
 - **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).
 
@@ -315,7 +315,7 @@ Una corriente vale \(i(t) = 3 + 4\cos(100t)\,\text{A}\). Calcula \(I_{\text{rms}
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Álgebra fasorial compleja y relación de impedancias \(Z = R + jX\).
+- **Regla aplicada y por qué:** Para llevar el factor de potencia a la unidad (\(\text{fp} = 1\)), la potencia reactiva capacitiva añadida en paralelo debe cancelar exactamente toda la reactiva inductiva existente: \(Q_C = -Q_L\).
 - **Desarrollo paso a paso:** Para anular la componente reactiva se requiere exactamente \(Q_C = \mathbf{6\,\text{kvar}}\).
 - **Comprobación:** Comprueba magnitud y fase en grados/radianes y el triángulo de potencias \(S^2 = P^2 + Q^2\).
 

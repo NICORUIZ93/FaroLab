@@ -6,8 +6,20 @@
    "id": "0",
    "kind": "current",
    "title": null,
-   "topicCount": 0,
-   "topics": []
+   "topicCount": 1,
+   "topics": [
+    {
+     "title": "Orientación y Puerta de Entrada",
+     "status": "actual",
+     "current": {
+      "module": "0",
+      "order": 1,
+      "fragment": "tema-1-orientacion-y-puerta-de-entrada"
+     },
+     "sources": [],
+     "courseSources": []
+    }
+   ]
   },
   {
    "id": "1",
