@@ -127,6 +127,10 @@ Observa que cualquier red lineal vista desde dos terminales se reemplaza por una
 
 ![Equivalente de Thévenin: 5 V en serie con 4 Ω](/content/figures/circuitos/c08-thevenin-eq.svg)
 
+```animacion
+thevenin-simulador
+```
+
 > **Error común:** calcular \(V_{Th}\) con la carga conectada. La tensión de Thévenin es siempre la de los terminales **abiertos**.
 
 ```practica
@@ -196,6 +200,10 @@ Si \(R_L\) es muy pequeña, casi no hay tensión; si es muy grande, casi no hay 
 En ese punto, la mitad de la potencia se pierde en \(R_{Th}\): la eficiencia es del 50 %. Por eso **las redes eléctricas no trabajan en máxima transferencia** (perderían la mitad de la energía); en cambio, las señales débiles sí.
 
 > **Error común:** pensar que «máxima transferencia» es lo mismo que «máxima eficiencia». Son objetivos distintos.
+
+```animacion
+thevenin-simulador
+```
 
 #### Ejemplos
 

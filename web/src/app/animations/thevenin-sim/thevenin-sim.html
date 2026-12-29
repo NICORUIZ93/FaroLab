@@ -1,0 +1,92 @@
+<div class="th-card" role="region" aria-label="Simulador interactivo de equivalente de Thévenin, Norton y máxima transferencia de potencia">
+  <div class="th-presets" aria-label="Escenarios rápidos">
+    <button type="button" (click)="preset('module')">Ejemplo del módulo (RL = Rth)</button>
+    <button type="button" (click)="preset('efficiency')">Alta eficiencia (RL = 4·Rth)</button>
+    <button type="button" (click)="preset('short')">Casi cortocircuito (RL = 0,5 Ω)</button>
+    <button type="button" class="accent" (click)="matchLoad()">Igualar RL = Rth</button>
+  </div>
+
+  <div class="th-grid">
+    <div class="th-controls">
+      <div class="sliders-row">
+        <label class="ctrl">
+          <span>Fuente Vs: <strong>{{ fmt(vs(), 0) }} V</strong></span>
+          <input type="range" min="5" max="30" step="1" [value]="vs()" (input)="onSlide('vs', $event)" />
+        </label>
+        <label class="ctrl">
+          <span>R₁: <strong>{{ fmt(r1(), 0) }} Ω</strong></span>
+          <input type="range" min="1" max="15" step="1" [value]="r1()" (input)="onSlide('r1', $event)" />
+        </label>
+      </div>
+      <div class="sliders-row">
+        <label class="ctrl">
+          <span>R₂ (derivación): <strong>{{ fmt(r2(), 0) }} Ω</strong></span>
+          <input type="range" min="1" max="15" step="1" [value]="r2()" (input)="onSlide('r2', $event)" />
+        </label>
+        <label class="ctrl">
+          <span>R₃ (salida): <strong>{{ fmt(r3(), 0) }} Ω</strong></span>
+          <input type="range" min="0" max="10" step="1" [value]="r3()" (input)="onSlide('r3', $event)" />
+        </label>
+      </div>
+      <label class="ctrl load-ctrl">
+        <span>Carga RL: <strong>{{ fmt(rl(), 1) }} Ω</strong></span>
+        <input type="range" min="0.5" max="20" step="0.5" [value]="rl()" (input)="onSlide('rl', $event)" />
+      </label>
+
+      <div class="readouts">
+        <div class="metric">
+          <span class="k">Equivalente Thévenin</span>
+          <span class="v">{{ fmt(sim().vTh, 2) }} V · {{ fmt(sim().rTh, 2) }} Ω</span>
+        </div>
+        <div class="metric">
+          <span class="k">Equivalente Norton</span>
+          <span class="v">{{ fmt(sim().iN, 2) }} A ∥ {{ fmt(sim().rTh, 2) }} Ω</span>
+        </div>
+        <div class="metric">
+          <span class="k">Carga (IL · VL)</span>
+          <span class="v">{{ fmt(sim().iLoad, 2) }} A · {{ fmt(sim().vLoad, 2) }} V</span>
+        </div>
+        <div class="metric" [class.matched]="sim().isMatched">
+          <span class="k">Potencia PL / Eficiencia η</span>
+          <span class="v">{{ fmt(sim().pLoad, 2) }} W · {{ fmt(sim().efficiencyPct, 0) }} %</span>
+        </div>
+      </div>
+
+      <p class="nota">
+        Máxima potencia Pₘₐₓ = {{ fmt(sim().pMax, 2) }} W en RL = Rth = {{ fmt(sim().rTh, 2) }} Ω (η = 50 %). Aumentar RL sube la eficiencia, pero reduce la potencia entregada.
+      </p>
+    </div>
+
+    <div class="th-plot">
+      <svg viewBox="0 0 300 206" role="img" aria-label="Curvas de potencia en la carga PL y eficiencia respecto a RL">
+        <rect x="0" y="0" width="300" height="206" rx="10" fill="#0f172a"/>
+
+        <!-- Axes -->
+        <line x1="36" y1="28" x2="36" y2="168" stroke="#475569" stroke-width="1.2"/>
+        <line x1="36" y1="168" x2="286" y2="168" stroke="#475569" stroke-width="1.2"/>
+        <line x1="36" y1="100" x2="286" y2="100" stroke="#334155" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+        <!-- Vertical reference at RL = Rth -->
+        <line [attr.x1]="peakPoint().x" y1="28" [attr.x2]="peakPoint().x" y2="168" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4 3"/>
+
+        <!-- Curves -->
+        <path [attr.d]="etaPath()" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <path [attr.d]="powerPath()" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+
+        <!-- Peak marker -->
+        <circle [attr.cx]="peakPoint().x" [attr.cy]="peakPoint().y" r="4" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+        <text [attr.x]="peakPoint().x" y="23" text-anchor="middle" font-size="8.5" fill="#fbbf24">RL = Rth (Pₘₐₓ)</text>
+
+        <!-- Current operating point -->
+        <line [attr.x1]="currentPoint().x" [attr.y1]="currentPoint().yP" [attr.x2]="currentPoint().x" y2="168" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2 2"/>
+        <circle [attr.cx]="currentPoint().x" [attr.cy]="currentPoint().yP" r="5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+        <circle [attr.cx]="currentPoint().x" [attr.cy]="currentPoint().yEta" r="3.5" fill="#22c55e" stroke="#ffffff" stroke-width="1.2"/>
+
+        <!-- Labels -->
+        <text x="16" y="102" text-anchor="middle" font-size="8.5" fill="#94a3b8" transform="rotate(-90 16 102)">PL (W) / η (%)</text>
+        <text x="161" y="184" text-anchor="middle" font-size="8.5" fill="#94a3b8">Resistencia de carga RL (0 a {{ fmt(sim().rlMaxAxis, 0) }} Ω)</text>
+        <text x="150" y="198" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Azul: Potencia PL   |   Verde: Eficiencia η (50 % en el pico)</text>
+      </svg>
+    </div>
+  </div>
+</div>

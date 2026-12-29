@@ -1715,6 +1715,7 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'matriz-2d-simulador': 'Simulador interactivo de matriz 2×2: deformación de la cuadrícula, área |det(A)|, rango y autovectores en vivo',
   'riemann-derivada-simulador': 'Simulador interactivo de cálculo: sumas de Riemann y paso de secante a tangente en vivo',
   'campos-em-simulador': 'Simulador interactivo de campo eléctrico y potencial de dos cargas puntuales: Coulomb, dipolo y punto nulo',
+  'thevenin-simulador': 'Simulador interactivo de equivalente de Thévenin, Norton y máxima transferencia de potencia en vivo',
   'sa1-esm-fs': 'ESM nativo, fs/promises y --env-file en Node 22',
   'sa1-event-loop': 'Event Loop: orden de síncrono, nextTick, Promise, setImmediate y setTimeout',
   'sa1-streams-pipeline': 'Streams y pipeline con contrapresión sobre 5.000 líneas CSV',
