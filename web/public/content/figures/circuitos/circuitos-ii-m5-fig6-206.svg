@@ -12,9 +12,9 @@
   <line x1="245" y1="100" x2="245" y2="172" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 3"/>
   <line x1="315" y1="100" x2="315" y2="172" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 3"/>
   <line x1="280" y1="56" x2="280" y2="172" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="3 3"/>
-  <text x="245" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">ω₁ ≈ 9875</text>
+  <text x="245" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">ω₁ = ?</text>
   <text x="280" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">ω₀ = 10000</text>
-  <text x="322" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">ω₂ ≈ 10125</text>
+  <text x="322" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">ω₂ = ?</text>
 
 
   <rect x="8" y="218" width="544" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>

@@ -38,7 +38,7 @@
   <!-- Carga RL (Rojo) -->
   <line x1="420" y1="60" x2="420" y2="85" stroke="#dc2626" stroke-width="2.2"/>
   <path d="M 420 85 L 420 92 L 430 98 L 410 108 L 430 118 L 410 128 L 430 138 L 420 144 L 420 170" stroke="#dc2626" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
-  <text x="440" y="110" font-size="12" font-weight="700" font-family="sans-serif" fill="#dc2626">RL,min = 147.8 Ω</text>
+  <text x="440" y="110" font-size="12" font-weight="700" font-family="sans-serif" fill="#dc2626">RL,min = ?</text>
   <text x="440" y="126" font-size="11.5" font-weight="700" font-family="sans-serif" fill="#dc2626">+ Vo −</text>
 
   <!-- Tierra (Gris) -->

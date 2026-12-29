@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" width="560" height="252">
   <rect width="560" height="252" rx="10" fill="#ffffff"/>
 
-  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" font-family="sans-serif" fill="#7c3aed">Capacitor en DC estable (dvC/dt = 0 ⇒ I = 0 A, circuito abierto)</text>
+  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" font-family="sans-serif" fill="#7c3aed">Capacitor en DC estable</text>
   <line x1="85" y1="68" x2="85" y2="96" stroke="#16a34a" stroke-width="2.2"/>
   <circle cx="85" cy="116" r="20" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
   <text x="85" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">+</text>
@@ -17,7 +17,7 @@
   <!-- Capacitor C -->
   <circle cx="295" cy="68" r="4.5" fill="#2563eb"/>
   <line x1="295" y1="68" x2="295" y2="118" stroke="#ea580c" stroke-width="2.2"/><line x1="279" y1="118" x2="311" y2="118" stroke="#ea580c" stroke-width="3"/><line x1="279" y1="128" x2="311" y2="128" stroke="#ea580c" stroke-width="3"/><line x1="295" y1="128" x2="295" y2="178" stroke="#ea580c" stroke-width="2.2"/>
-  <text x="322" y="114" font-size="11.5" font-weight="700" fill="#ea580c">C (abierto en DC)</text>
+  <text x="322" y="114" font-size="11.5" font-weight="700" fill="#ea580c">C</text>
   <text x="322" y="132" font-size="11" font-weight="700" fill="#dc2626">+ vC −</text>
   <line x1="85" y1="178" x2="295" y2="178" stroke="#64748b" stroke-width="2.2"/>
   <line x1="190" y1="178" x2="190" y2="188" stroke="#64748b" stroke-width="2"/><line x1="178" y1="188" x2="202" y2="188" stroke="#64748b" stroke-width="2"/><line x1="183" y1="193" x2="197" y2="193" stroke="#64748b" stroke-width="2"/><line x1="187" y1="198" x2="193" y2="198" stroke="#64748b" stroke-width="2"/>

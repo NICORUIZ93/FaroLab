@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" width="560" height="252">
   <rect width="560" height="252" rx="10" fill="#ffffff"/>
 
-  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" font-family="sans-serif" fill="#7c3aed">Emisor común en AC (sin carga RL): Av = −gm · RC = −330</text>
+  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" font-family="sans-serif" fill="#7c3aed">Emisor común en AC (sin carga RL): Av = −gm · RC = ?</text>
   <line x1="70" y1="64" x2="70" y2="94" stroke="#16a34a" stroke-width="2.2"/>
   <circle cx="70" cy="114" r="20" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
   <text x="70" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">vi</text>

@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" width="560" height="252">
   <rect width="560" height="252" rx="10" fill="#ffffff"/>
 
-  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">Máxima transferencia de potencia AC: ZL = Zth* = 4 − j3 Ω</text>
+  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">Máxima transferencia de potencia AC: ZL = Zth* = ?</text>
   <line x1="90" y1="68" x2="90" y2="105" stroke="#16a34a" stroke-width="2.2"/><circle cx="90" cy="123" r="18" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/><path d="M 80 123 Q 85 114 90 123 T 100 123" stroke="#16a34a" stroke-width="2" fill="none"/><line x1="90" y1="141" x2="90" y2="178" stroke="#64748b" stroke-width="2"/><text x="66" y="127" text-anchor="end" font-size="10.5" font-weight="700" fill="#16a34a">20∠0° Vrms</text>
   <line x1="90" y1="68" x2="164" y2="68" stroke="#7c3aed" stroke-width="2.2"/><rect x="164" y="56" width="56" height="24" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/><text x="192" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">4 + j3 Ω</text><line x1="220" y1="68" x2="295" y2="68" stroke="#7c3aed" stroke-width="2.2"/>
   <text x="192" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">Zth</text>
   <circle cx="295" cy="68" r="4.5" fill="#2563eb"/>
   <line x1="295" y1="68" x2="375" y2="68" stroke="#dc2626" stroke-width="2.2"/>
-  <line x1="375" y1="68" x2="375" y2="99" stroke="#dc2626" stroke-width="2.2"/><rect x="363" y="99" width="24" height="48" rx="4" fill="#f5f3ff" stroke="#dc2626" stroke-width="2.2"/><line x1="375" y1="147" x2="375" y2="178" stroke="#dc2626" stroke-width="2.2"/><text x="393" y="127" text-anchor="start" font-size="10.5" font-weight="700" fill="#dc2626">ZL = 4 − j3 Ω</text>
+  <line x1="375" y1="68" x2="375" y2="99" stroke="#dc2626" stroke-width="2.2"/><rect x="363" y="99" width="24" height="48" rx="4" fill="#f5f3ff" stroke="#dc2626" stroke-width="2.2"/><line x1="375" y1="147" x2="375" y2="178" stroke="#dc2626" stroke-width="2.2"/><text x="393" y="127" text-anchor="start" font-size="10.5" font-weight="700" fill="#dc2626">ZL = ?</text>
   <line x1="90" y1="178" x2="375" y2="178" stroke="#64748b" stroke-width="2.2"/>
   <line x1="210" y1="178" x2="210" y2="188" stroke="#64748b" stroke-width="2"/><line x1="198" y1="188" x2="222" y2="188" stroke="#64748b" stroke-width="2"/><line x1="203" y1="193" x2="217" y2="193" stroke="#64748b" stroke-width="2"/><line x1="207" y1="198" x2="213" y2="198" stroke="#64748b" stroke-width="2"/>
 

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" width="560" height="252">
   <rect width="560" height="252" rx="10" fill="#ffffff"/>
 
-  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">Diodo flyback en antiparalelo: al abrir el MOSFET, iL = 1.5 A recircula</text>
+  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">Diodo flyback en antiparalelo: se abre el MOSFET en t = 0</text>
   <!-- +12 V bus superior -->
   <line x1="165" y1="46" x2="385" y2="46" stroke="#16a34a" stroke-width="2.4"/>
   <text x="155" y="50" text-anchor="end" font-size="11" font-weight="700" fill="#16a34a">+12 V</text>
@@ -19,7 +19,7 @@
   <polygon points="335,72 321,94 349,94" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
   <line x1="335" y1="94" x2="335" y2="118" stroke="#dc2626" stroke-width="2.2"/>
   <text x="358" y="80" font-size="11" font-weight="700" fill="#dc2626">Diodo flyback</text>
-  <text x="358" y="95" font-size="10.5" font-weight="700" fill="#dc2626">↑ iD = 1.5 A</text>
+  <text x="358" y="95" font-size="10.5" font-weight="700" fill="#dc2626">iD = ?</text>
   <!-- Bus inferior de la bobina/diodo hacia nodo Drain (x=275, y=118) -->
   <line x1="215" y1="118" x2="335" y2="118" stroke="#2563eb" stroke-width="2.2"/>
   <circle cx="275" cy="118" r="4.5" fill="#2563eb"/>

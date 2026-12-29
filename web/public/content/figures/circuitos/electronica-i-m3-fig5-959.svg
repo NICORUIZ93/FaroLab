@@ -7,7 +7,7 @@
   <text x="250" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">N = 500 espiras (núcleo aire μ₀)</text>
   <line x1="120" y1="168" x2="380" y2="168" stroke="#dc2626" stroke-width="1.8"/>
   <text x="250" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">ℓ = 0.25 m, Área A = 4×10⁻⁴ m²</text>
-  <text x="455" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">L ≈ 503 µH</text>
+  <text x="455" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">L = ?</text>
 
 
   <rect x="8" y="218" width="544" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" width="560" height="252">
   <rect width="560" height="252" rx="10" fill="#ffffff"/>
 
-  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">Conversión Δ → Y: ZY = ZΔ / 3 = 6 − j3 Ω</text>
+  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">Conversión Δ → Y: ZY = ZΔ / 3</text>
   <!-- Triángulo Delta a la izquierda -->
   <polygon points="145,56 75,168 215,168" fill="#fff7ed" stroke="#ea580c" stroke-width="2.4"/>
   <text x="145" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ea580c">ZΔ = 18 − j9 Ω</text>
@@ -11,7 +11,7 @@
   <line x1="385" y1="126" x2="385" y2="56" stroke="#dc2626" stroke-width="2.4"/>
   <line x1="385" y1="126" x2="325" y2="170" stroke="#dc2626" stroke-width="2.4"/>
   <line x1="385" y1="126" x2="445" y2="170" stroke="#dc2626" stroke-width="2.4"/>
-  <text x="412" y="92" font-size="11" font-weight="700" fill="#dc2626">ZY = 6 − j3 Ω</text>
+  <text x="412" y="92" font-size="11" font-weight="700" fill="#dc2626">ZY = ?</text>
 
 
   <rect x="8" y="218" width="544" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>

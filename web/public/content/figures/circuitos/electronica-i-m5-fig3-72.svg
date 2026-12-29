@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" width="560" height="252">
   <rect width="560" height="252" rx="10" fill="#ffffff"/>
 
-  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">RLC serie amortiguamiento crítico: α = ω₀ ⇒ R = 2√(L/C) = 10 Ω</text>
+  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">RLC serie amortiguamiento crítico: α = ω₀ ⇒ R = 2√(L/C)</text>
   <circle cx="85" cy="68" r="4.5" fill="#2563eb"/>
   <path d="M 85 68 L 137 68 L 141 60 L 148 76 L 155 60 L 162 76 L 169 60 L 176 76 L 179 68 L 230 68" stroke="#dc2626" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
   <text x="157" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">R = ?</text>
