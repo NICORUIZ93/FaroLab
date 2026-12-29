@@ -12,8 +12,6 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los 
 
 **Objetivo:** saber qué cambia al pasar de continua a alterna y comprobar, con 10 preguntas, que tienes las bases para empezar.
 
-**Siguiente paso:** [Módulo 1: Senoides y fasores](/curso/circuitos-ii/1).
-
 ### Tema 1: De la corriente continua a la alterna · Fundamentos · 15 min
 
 #### Explicación

@@ -37,11 +37,11 @@ Nunca dependas de ocultar botones en Angular o Flutter para proteger acciones. E
 Por eso el identificador del conductor jamás se envía como parámetro editable (`?conductorId=1`). El backend lo extrae únicamente del claim firmado `conductor_id` dentro del token emitido por Keycloak.
 
 **Conceptos nuevos que usarás desde hoy:**
+
 - **JWT (JSON Web Token):** credencial digital firmada por Keycloak que prueba quién eres (`sub`) y qué permisos tienes (`scope`).
 - **Claim:** dato firmado dentro del JWT; en nuestro caso `conductor_id: "1"` identifica a `bruno` sin que pueda falsificarlo.
 - **Scope:** permiso fino incluido en el token (`pedidos:read` para consultar y `pedidos:write` para crear o modificar).
 - **Gradle Wrapper (`./gradlew`):** pequeño script que descarga la versión exacta de Gradle (`9.9.4`) para que el proyecto compile igual en cualquier equipo.
-
 - **`JavaLanguageVersion.of(25)`:** fija una sola versión de JDK para todos los alumnos y CI.
 
 #### Ejemplos
