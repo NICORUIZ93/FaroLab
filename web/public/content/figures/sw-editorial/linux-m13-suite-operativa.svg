@@ -28,7 +28,7 @@
   <rect x="580" y="92" width="152" height="98" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.8"/>
   <text x="656" y="135.12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Diagnóstico</text>
   <text x="656" y="162.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">journalctl + métricas</text>
-  <rect x="85" y="224" width="590" height="58" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <rect x="33" y="224" width="695" height="58" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
   <text x="380" y="256.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Un servidor profesional es reproducible, observable, respaldado y capaz de recuperarse solo tras reinicios</text>
   
 </svg>

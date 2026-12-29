@@ -27,7 +27,7 @@
   <text x="633" y="162.24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">REST · WebSockets · FCM</text>
   <line x1="220" y1="142" x2="282" y2="142" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
   <line x1="474" y1="142" x2="536" y2="142" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
-  <rect x="85" y="224" width="590" height="58" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <rect x="63" y="224" width="634" height="58" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
   <text x="380" y="256.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Un contrato OpenAPI compartido garantiza que web, móvil y backend evolucionen sincronizados</text>
   
 </svg>

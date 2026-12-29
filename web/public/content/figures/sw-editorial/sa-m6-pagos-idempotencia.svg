@@ -31,7 +31,7 @@
   <line x1="178" y1="141" x2="206" y2="141" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
   <line x1="368" y1="141" x2="396" y2="141" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
   <line x1="552" y1="141" x2="580" y2="141" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-a)"/>
-  <rect x="95" y="220" width="570" height="60" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="30" y="220" width="701" height="60" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
   <text x="380" y="253.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">El estado final del pedido lo confirma el webhook firmado en backend, nunca una redirección del navegador</text>
   
 </svg>
