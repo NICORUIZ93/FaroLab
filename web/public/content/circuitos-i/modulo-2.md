@@ -149,8 +149,6 @@ paso: Resultado comprobado: 2.
 
 #### Explicación
 
-![Análisis por supermalla cuando una fuente de corriente es compartida por dos mallas](/content/figures/eng-editorial/ci-m2-supernodo-supermalla.svg)
-
 > 📖 Alexander y Sadiku 3.5 (PDF 103–104). Estudia el **Ejemplo 3.7** (PDF 104).
 
 **El problema:** la tensión de una fuente de corriente es desconocida, así que no se puede poner en la LKV.
@@ -175,8 +173,6 @@ paso: Resultado comprobado: 5.
 ### Tema 5: Por inspección, y cómo elegir el método · Aplicación · 30 min
 
 #### Explicación
-
-![Criterio de elección entre análisis nodal, mallas y ecuaciones por inspección](/content/figures/eng-editorial/ci-m2-supernodo-supermalla.svg)
 
 > 📖 Alexander y Sadiku 3.6 y 3.7 (PDF 105–109). Estudia los **Ejemplos 3.8 y 3.9** (PDF 106–107).
 

@@ -144,8 +144,6 @@ paso: Resultado comprobado: 0,5.
 
 #### Explicación
 
-![Teorema de Norton: corriente de cortocircuito IN en paralelo con RN = Rth](/content/figures/eng-editorial/ci-m3-thevenin-norton.svg)
-
 > 📖 Alexander y Sadiku 4.6 y 4.7 (PDF 144–147). Estudia los **Ejemplos 4.11 y 4.12** (PDF 145–146).
 
 **El teorema:** la misma red equivale también a una fuente de corriente \(I_N\) en **paralelo** con \(R_N\), donde

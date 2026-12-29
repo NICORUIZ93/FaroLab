@@ -163,8 +163,6 @@ paso: Resultado comprobado: 8.
 
 #### Explicación
 
-![Definición física de tensión eléctrica como energía por unidad de carga](/content/figures/eng-editorial/ci-m0-carga-corriente-tension.svg)
-
 > 📖 Alexander y Sadiku 1.4 (PDF 30–31).
 
 **Para qué sirve:** la tensión (voltaje) es lo que «empuja» la corriente. Es lo que mide el voltímetro y lo que indica la etiqueta de una batería o de un adaptador.
