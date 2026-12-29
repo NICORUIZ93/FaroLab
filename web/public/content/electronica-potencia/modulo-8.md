@@ -47,6 +47,10 @@ los armónicos de conmutación aparecen alrededor de \(f_s\).
 
 $$\text{THD}_V = \frac{\sqrt{\sum_{n=2}^{\infty} V_{n,\text{rms}}^2}}{V_{1,\text{rms}}} = \sqrt{\left(\frac{V_{\text{rms}}}{V_{1,\text{rms}}}\right)^2 - 1}$$
 
+```animacion
+fourier-simulador
+```
+
 #### Ejemplos
 
 **Ejemplo resuelto.** En PWM senoidal, una portadora de 20 kHz y una referencia de 50 Hz dan un índice de frecuencia de:

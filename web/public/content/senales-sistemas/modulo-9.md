@@ -43,6 +43,10 @@ x(t) = a_0 + \sum_{n=1}^{\infty} \bigl(a_n\cos(n\omega_0 t) + b_n\operatorname{s
 
 ![Aproximación de onda cuadrada por Serie de Fourier](/content/figures/senales/s09-fourier-cuadrada.svg)
 
+```animacion
+fourier-simulador
+```
+
 #### Ejemplos
 
 **Procedimiento y ejemplo resuelto paso a paso (Ortogonalidad y deducción de los coeficientes de Fourier)**

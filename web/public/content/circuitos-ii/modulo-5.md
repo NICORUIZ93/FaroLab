@@ -142,6 +142,10 @@ v(t) = \frac{4V}{\pi}\left(\operatorname{sen}\omega_0 t + \tfrac13 \operatorname
 
 ![Análisis de un circuito lineal excitado por una señal periódica no senoidal usando series de Fourier y superposición armónica](/content/figures/eng-editorial/cii-m5-fourier-circuitos.svg)
 
+```animacion
+fourier-simulador
+```
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(V = 5\) entra a un filtro RC pasa-bajas cuyo corte coincide con la fundamental.
