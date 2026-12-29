@@ -45,7 +45,7 @@ export class FourierSimComponent {
 
   readonly gibbsPct = computed(() => {
     if (this.wave() !== 'square' && this.wave() !== 'sawtooth') return null;
-    return Math.max(0, (this.sim().metrics.peakApprox - 1) * 100);
+    return Math.max(0, ((this.sim().metrics.peakApprox - 1) / 2) * 100);
   });
 
   setWave(w: FourierWave): void {

@@ -34,5 +34,5 @@
   <line x1="651" y1="224" x2="651" y2="158" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arrT)"/>
   <text x="664" y="194" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0d9488">L⁻¹{·}</text>
   <line x1="294" y1="114" x2="524" y2="114" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <text x="410" y="104" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#64748b">Camino directo (más difícil con saltos/impulsos)</text>
+  <text x="410" y="104" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#64748b">Directo: más difícil</text>
 </svg>

@@ -27,7 +27,7 @@
           <span class="v">{{ fmt(sim().metrics.rmsApprox, 3) }} / {{ fmt(sim().metrics.rmsIdeal, 3) }}</span>
         </div>
         <div class="metric">
-          <span class="k">{{ gibbsPct() !== null ? 'Sobrepico de Gibbs' : 'Componente DC (a₀/2)' }}</span>
+          <span class="k">{{ gibbsPct() !== null ? 'Gibbs (sobrepico / salto)' : 'Componente DC (a₀/2)' }}</span>
           <span class="v">{{ gibbsPct() !== null ? '+' + fmt(gibbsPct()!, 1) + ' %' : fmt(sim().metrics.dc, 3) }}</span>
         </div>
       </div>
