@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Refactorización paso a paso sin cambiar el comportamiento externo">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Refactorización paso a paso sin cambiar el comportamiento externo</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Nunca mezcles refactorizar y agregar funcionalidades en el mismo paso</text>
+  <rect x="28" y="100" width="152" height="86" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="104" y="137.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">1. Red en verde</text>
+  <text x="104" y="161.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Tests pasan antes</text>
+  <rect x="212" y="100" width="156" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="290" y="137.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">2. Paso atómico</text>
+  <text x="290" y="161.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Extraer / Renombrar</text>
+  <rect x="400" y="100" width="152" height="86" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="476" y="137.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">3. Re-ejecutar</text>
+  <text x="476" y="161.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Tests siguen verdes</text>
+  <rect x="584" y="100" width="148" height="86" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.8"/>
+  <text x="658" y="137.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">4. Commit chico</text>
+  <text x="658" y="161.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Fácil de revertir</text>
+  <line x1="180" y1="143" x2="208" y2="143" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="368" y1="143" x2="396" y2="143" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="552" y1="143" x2="580" y2="143" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
+  <rect x="95" y="222" width="570" height="60" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="380" y="255.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">En código heredado sin pruebas: escribe primero pruebas de caracterización antes de mover una línea</text>
+  
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Superficie de ataque: reconocimiento pasivo vs. activo">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Superficie de ataque: reconocimiento pasivo vs. activo</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Reduce primero lo que expones públicamente antes de que un atacante lo inventaríe</text>
+  <rect x="36" y="92" width="318" height="114" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="195" y="142.16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Reconocimiento pasivo (OSINT)</text>
+  <text x="195" y="174.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">DNS público · Certificados CT · Metadatos (sin tocar servidor)</text>
+  <rect x="406" y="92" width="318" height="114" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="565" y="142.16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Reconocimiento activo (autorizado)</text>
+  <text x="565" y="174.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Peticiones HTTP · Banners · Rutas expuestas (deja logs)</text>
+  <rect x="75" y="230" width="610" height="58" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="380" y="262.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Defensa: inventaría tus subdominios, retira entornos de prueba olvidados y minimiza banners</text>
+  
+</svg>

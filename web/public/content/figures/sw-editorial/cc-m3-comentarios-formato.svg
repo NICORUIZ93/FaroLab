@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Comentarios que aportan valor y formato automático">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Comentarios que aportan valor y formato automático</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">El código explica el QUÉ y el CÓMO; un comentario solo debe explicar el PORQUÉ de una decisión</text>
+  <rect x="34" y="92" width="318" height="110" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="193" y="140.4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Evita (ruido que envejece)</text>
+  <text x="193" y="171.2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">// incrementa i en 1  |  código comentado muerto</text>
+  <rect x="408" y="92" width="318" height="110" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="567" y="140.4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Conserva (contexto real)</text>
+  <text x="567" y="171.2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">// Límite legal DIAN: redondeo HALF_UP a 2 decimales</text>
+  <rect x="85" y="228" width="590" height="58" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="380" y="260.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">El estilo (sangría, llaves, orden de imports) lo impone el formateador en CI, nunca discusiones manuales</text>
+  
+</svg>

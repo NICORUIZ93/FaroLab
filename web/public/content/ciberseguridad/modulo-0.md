@@ -13,6 +13,8 @@
 
 #### Explicación
 
+![Arquitectura de laboratorio aislado de ciberseguridad con red interna sin salida a terceros](/content/figures/sw-editorial/ciber-m0-lab-aislado.svg)
+
 La **terminal** es un programa donde escribes órdenes en vez de pulsar botones. En seguridad se usa a diario porque permite repetir un procedimiento exacto y dejar constancia de lo que se hizo.
 
 **Para qué sirve:** tener las mismas herramientas que usa la lección. Así, si un resultado no coincide, el problema está en el ejercicio y no en la instalación.

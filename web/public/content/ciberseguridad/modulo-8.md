@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Priorización de vulnerabilidades combinando puntaje CVSS, exposición real e impacto en negocio](/content/figures/sw-editorial/ciber-m8-cvss-priorizacion.svg)
+
 «Esto es crítico» no es un argumento. CVSS pone un número de 0.1 a 10.0 a cada vulnerabilidad a partir de métricas concretas, para que la urgencia no dependa del nervio de quien reporta.
 
 **Para qué sirve:** justificar con una fórmula por qué un hallazgo es crítico y otro no, y poder comparar dos vulnerabilidades con la misma vara.

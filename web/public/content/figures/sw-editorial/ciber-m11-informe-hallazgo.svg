@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Anatomía de un hallazgo profesional en un informe de seguridad">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Anatomía de un hallazgo profesional en un informe de seguridad</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Un informe útil permite tanto a gerencia decidir prioridades como a ingeniería aplicar el parche</text>
+  <rect x="26" y="98" width="158" height="86" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="105" y="135.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">1. Impacto</text>
+  <text x="105" y="159.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Riesgo de negocio</text>
+  <rect x="212" y="98" width="160" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="292" y="135.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">2. Evidencia</text>
+  <text x="292" y="159.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Pasos reproducibles</text>
+  <rect x="400" y="98" width="158" height="86" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="479" y="135.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">3. Remediación</text>
+  <text x="479" y="159.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Código / config exacta</text>
+  <rect x="586" y="98" width="148" height="86" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.8"/>
+  <text x="660" y="135.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">4. Verificación</text>
+  <text x="660" y="159.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Prueba de cierre</text>
+  <line x1="184" y1="141" x2="208" y2="141" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="372" y1="141" x2="396" y2="141" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="558" y1="141" x2="582" y2="141" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="95" y="220" width="570" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <text x="380" y="253.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Acompaña cada hallazgo con severidad clara, activo afectado y prueba de regresión</text>
+  
+</svg>

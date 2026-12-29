@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Defensa contra escalada de privilegios en Linux mediante separación de cuentas, sudo mínimo y sin SUID innecesario](/content/figures/sw-editorial/ciber-m10-minimo-privilegio.svg)
+
 Un fallo web suele dar acceso como un usuario limitado (`www-data`). Lo que convierte ese acceso en control total es una mala configuración de `sudo`.
 
 **Para qué sirve:** encontrar las reglas de `sudo` que permiten a un usuario limitado ejecutar comandos como `root` sin contraseña, que es el camino de escalada más común.

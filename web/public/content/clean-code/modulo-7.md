@@ -14,6 +14,8 @@
 
 #### Explicación
 
+![Flujo de refactorización segura en pasos pequeños con pruebas en verde antes y después](/content/figures/sw-editorial/cc-m7-refactor-seguro.svg)
+
 Un olor raro en la cocina no es un incendio, pero avisa que algo se está dañando. Un **olor de código** (code smell) es igual: el programa funciona, pero algo en su forma hará que cambiarlo cueste. El **método largo** hace varias cosas a la vez. La **clase dios** (god class) sabe y hace de todo.
 
 En Reparto, `GestorDeReparto` procesa pedidos, liquida la nómina y exporta reportes: un cambio en la nómina obliga a abrir la clase que factura. Y `procesarPedido` mezcla validar, facturar, avisar y asignar conductor en un solo bloque.

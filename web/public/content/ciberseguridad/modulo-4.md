@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Comparación de primitivas criptográficas: hash SHA-256, cifrado simétrico AES y asimétrico RSA/Ed25519](/content/figures/sw-editorial/ciber-m4-cripto-primitivas.svg)
+
 Tres operaciones se confunden todo el tiempo. **Codificar** (Base64) cambia la forma y cualquiera lo revierte. **Resumir** (hash) produce una huella que no se revierte. **Cifrar** oculta y solo se revierte con una clave.
 
 **Para qué sirve:** no guardar una contraseña en Base64 creyendo que está protegida, ni usar un hash rápido donde hace falta uno lento.

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Anatomía HTTP y protección de sesiones web">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Anatomía HTTP y protección de sesiones web</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Las cabeceras de respuesta controlan qué puede leer JavaScript y qué acepta el navegador</text>
+  <rect x="34" y="92" width="210" height="108" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="139" y="139.52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Navegador / Cliente</text>
+  <text x="139" y="169.76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Cookie: sid=... + CSRF token</text>
+  <rect x="516" y="92" width="210" height="108" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="621" y="139.52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Servidor Web / API</text>
+  <text x="621" y="169.76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Valida sesión, rol y origen</text>
+  <line x1="244" y1="124" x2="512" y2="124" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="380" y="114" text-anchor="middle" font-size="11" fill="#7dd3fc">POST /api/perfil (Cookie + Origin)</text>
+  <line x1="516" y1="168" x2="248" y2="168" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
+  <text x="380" y="186" text-anchor="middle" font-size="11" fill="#4ade80">Set-Cookie: HttpOnly; Secure; SameSite=Lax</text>
+  <rect x="80" y="228" width="600" height="58" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="380" y="260.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Cabeceras esenciales: Content-Security-Policy · HSTS · X-Content-Type-Options: nosniff</text>
+  
+</svg>

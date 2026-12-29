@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Interpretación de estados de puertos TCP en Nmap: open, closed y filtered](/content/figures/sw-editorial/ciber-m7-nmap-estados.svg)
+
 Escanear sin método es lento y deja puertos sin ver. El escaneo profesional responde cuatro preguntas en orden: ¿está vivo el objetivo?, ¿qué puertos escucha?, ¿qué versión corre?, ¿qué expone cada servicio?
 
 **Para qué sirve:** saber exactamente qué hay al otro lado antes de tocar nada más, y distinguir un puerto realmente abierto de uno cerrado o filtrado.

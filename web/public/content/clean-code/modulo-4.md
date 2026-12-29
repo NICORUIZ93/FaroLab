@@ -14,6 +14,8 @@
 
 #### Explicación
 
+![Manejo limpio de errores: excepciones de dominio con contexto, Optional y sin catch vacíos](/content/figures/sw-editorial/cc-m4-errores-limpios.svg)
+
 Cuando un cajero automático no puede entregarte la plata, no te da un papelito con «-1»: se detiene y te muestra un aviso que no puedes pasar por alto. Un **código de error** es un valor especial (como `-1`) que un método devuelve cuando falla. Una **excepción** es un objeto que Java lanza con `throw` y que detiene el programa hasta que alguien la atrapa con `try`/`catch`.
 
 En Reparto, si `registrarEnvio` devuelve `-1` y quien lo llama no lo revisa, la factura sale aunque el envío nunca se registró.

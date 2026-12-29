@@ -14,6 +14,8 @@
 
 #### Explicación
 
+![Regla de comentarios útiles que explican el porqué frente a comentarios redundantes y formato automático](/content/figures/sw-editorial/cc-m3-comentarios-formato.svg)
+
 Un letrero que dice «Puerta» pegado en una puerta no ayuda a nadie. Un **comentario** es texto que el compilador ignora, escrito para quien lee. Sobra cuando repite lo que el código ya dice o cuando tapa un mal nombre.
 
 En Reparto, el código cambia y los comentarios no se actualizan solos. Si alguien sube el precio por kilo y no toca el comentario que dice «1200 por kilo», el comentario **miente** y quien lo lee cobra mal.

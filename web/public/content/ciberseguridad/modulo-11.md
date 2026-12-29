@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Estructura de un informe profesional de seguridad: resumen ejecutivo, evidencia reproducible y remediación verificable](/content/figures/sw-editorial/ciber-m11-informe-hallazgo.svg)
+
 Un reporte que solo dice «hay SQLi en el login» no se arregla: falta cómo reproducirlo, qué activo afecta, la evidencia y la solución. Un hallazgo incompleto es trabajo para quien lo recibe.
 
 **Para qué sirve:** asegurar que cada hallazgo trae todo lo necesario para entenderlo, reproducirlo y cerrarlo, antes de publicar el informe.

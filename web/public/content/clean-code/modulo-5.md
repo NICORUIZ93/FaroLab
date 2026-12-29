@@ -14,6 +14,8 @@
 
 #### Explicación
 
+![Mapa resumido de los cinco principios SOLID para diseño orientado a objetos mantenible](/content/figures/sw-editorial/cc-m5-solid-mapa.svg)
+
 En una caja de herramientas bien armada, cada compartimiento tiene cosas del mismo tipo: tornillos con tornillos, brocas con brocas. Una clase es **cohesiva** cuando sus métodos usan casi todos sus campos: todo en ella trata de lo mismo. Es **pequeña** cuando tiene pocas responsabilidades, no cuando tiene pocas líneas.
 
 En Reparto, una clase `Pedido` que guarda los kilos del paquete y también la placa del conductor mezcla dos cosas: los métodos del pedido no tocan la placa, y los del conductor no tocan los kilos.

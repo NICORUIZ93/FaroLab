@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Por qué importa el código limpio: velocidad sostenible vs. deuda técnica">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Por qué importa el código limpio: velocidad sostenible vs. deuda técnica</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">El código sucio parece más rápido la primera semana y frena cada cambio durante meses</text>
+  <line x1="74" y1="246" x2="698" y2="246" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="74" y1="78" x2="74" y2="246" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M74,210 Q280,145 680,104" fill="none" stroke="#22c55e" stroke-width="3"/>
+  <text x="680" y="96" text-anchor="end" font-size="11.5" font-weight="700" fill="#4ade80">Código limpio + pruebas (ritmo constante)</text>
+  <path d="M74,170 Q210,125 320,168 T680,236" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 3"/>
+  <text x="680" y="226" text-anchor="end" font-size="11.5" font-weight="700" fill="#f87171">Sin diseño ni pruebas (parálisis por regresiones)</text>
+  <text x="386" y="276" text-anchor="middle" font-size="11.5" fill="#94a3b8">Tiempo de vida del proyecto (meses / versiones) →</text>
+</svg>

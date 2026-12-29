@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Diferencia entre reconocimiento pasivo OSINT y reconocimiento activo sobre la superficie de ataque](/content/figures/sw-editorial/ciber-m6-superficie-osint.svg)
+
 Muchas brechas empiezan por un detalle tonto: un servidor que anuncia en cada respuesta qué versión exacta de software corre. El atacante lee esa versión y busca sus fallos conocidos.
 
 **Para qué sirve:** descubrir qué le cuenta tu servidor al mundo sin que nadie se lo pregunte, para callarlo antes de que lo aproveche un atacante.

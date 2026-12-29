@@ -18,6 +18,8 @@ Este curso usa **Java**. Escribes el código en VS Code o **IntelliJ IDEA**, en 
 
 #### Explicación
 
+![Curva de productividad en el tiempo comparando código limpio sostenible frente a deuda técnica acumulada](/content/figures/sw-editorial/cc-m0-deuda-tecnica.svg)
+
 Piensa en dos cocinas que sirven el mismo plato: en una todo está rotulado y en su sitio; en la otra hay frascos sin nombre. Las dos cocinan, pero en la segunda el cocinero nuevo pierde horas. Con el código pasa igual. **Código limpio** (clean code) es código que otra persona entiende rápido y puede cambiar sin miedo a dañar algo.
 
 En Reparto, la empresa de envíos de este curso, la tarifa de un envío es 5000 pesos de base, más 1200 por kilo, más 4000 si es express. Si el método que la calcula se llama `c` y recibe `t == 2`, nadie sabe qué cobra sin leerlo entero, y cada cambio de precio es un riesgo.

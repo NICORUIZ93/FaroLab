@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Ciclo petición-respuesta HTTP con cookies seguras HttpOnly, Secure y SameSite](/content/figures/sw-editorial/ciber-m2-http-sesiones.svg)
+
 HTTP es una conversación de texto. El cliente envía una **petición**: método, ruta, cabeceras y a veces un cuerpo. El servidor contesta con un **código**, cabeceras y contenido.
 
 **Para qué sirve:** ver lo que el navegador esconde. Quien audita una web trabaja con la petición completa, no con la página dibujada.

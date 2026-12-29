@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Mapa de defensas clave frente a OWASP Top 10: control de acceso, consultas parametrizadas, CSRF y SSRF](/content/figures/sw-editorial/ciber-m15-owasp-defensas.svg)
+
 El **OWASP Top 10** es la lista de referencia de los riesgos más importantes en aplicaciones web. La edición vigente es la de **2025** y reemplaza a la de 2021.
 
 **Para qué sirve:** revisar con método y no por intuición. También da un idioma común: `A01:2025` significa lo mismo para quien audita, quien programa y quien dirige.

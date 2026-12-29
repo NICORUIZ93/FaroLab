@@ -14,6 +14,8 @@
 
 #### Explicación
 
+![Comparación entre nombres crípticos y nombres que revelan intención del dominio](/content/figures/sw-editorial/cc-m1-nombres-intencion.svg)
+
 Cuando guardas cosas en cajas y escribes en cada una «Facturas 2026» o «Ropa de invierno», encuentras todo sin abrirlas. Una caja que dice «Varios» obliga a vaciarla. Un nombre **revela intención** cuando dice, sin leer nada más, qué guarda una variable y para qué existe: `pesoEnKilos` en vez de `p`.
 
 En Reparto, una línea como `if (d > l)` no dice si compara días, kilos o pesos. Quien la lee tiene que buscar dónde nacen `d` y `l`, y puede equivocarse al cambiarla.

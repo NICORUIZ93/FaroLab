@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Fases de una evaluación de seguridad autorizada: alcance, reconocimiento, validación, informe y remediación](/content/figures/sw-editorial/ciber-m5-pentest-fases.svg)
+
 El principiante lanza comandos al azar, sin anotar qué probó ni aislar su objetivo. Al final no puede reproducir nada ni demostrar que actuó dentro de lo permitido.
 
 **Para qué sirve:** tener un objetivo de práctica que es tuyo, encendido solo cuando lo usas y accesible solo desde tu propio equipo, para aprender a atacar sin tocar a nadie más.

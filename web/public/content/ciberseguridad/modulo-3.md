@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Flujo de un script defensivo de auditoría en Python con sockets, timeouts y reporte JSON](/content/figures/sw-editorial/ciber-m3-python-audit.svg)
+
 No puedes defender lo que no sabes que tienes. Un inventario de servicios, repetido cada día, descubre el programa que alguien encendió «un momento» y nunca apagó.
 
 **Para qué sirve:** listar qué responde en tus equipos y, sobre todo, avisar de lo que **cambió**.

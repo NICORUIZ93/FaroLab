@@ -14,6 +14,8 @@
 
 #### Explicación
 
+![Ciclo TDD Rojo-Verde-Refactor y estructura AAA Arrange-Act-Assert en pruebas limpias](/content/figures/sw-editorial/cc-m6-tdd-aaa.svg)
+
 En un taller, el jefe consigue los repuestos, arma la moto y la prueba antes de entregarla. **Gradle** hace eso con tu proyecto: descarga las librerías, compila y corre las pruebas. **JUnit 5** (JUnit Jupiter) es el marco de pruebas: `@Test` marca un método como prueba. **AssertJ** da las **aserciones** (las líneas que revisan un resultado) con `assertThat`.
 
 En Reparto, sin pruebas automáticas, cada cambio en la tarifa se revisa a mano, con calculadora. Con Gradle, `./gradlew test` revisa todas las tarifas en segundos, y el **wrapper** (`gradlew`) hace que todo el equipo use la misma versión de Gradle sin instalarla.

@@ -14,6 +14,8 @@
 
 #### Explicación
 
+![Descomposición de un método monolítico en funciones pequeñas con un solo nivel de abstracción](/content/figures/sw-editorial/cc-m2-funciones-pequenas.svg)
+
 Un libro con capítulos cortos y títulos claros se lee mejor que uno con un solo bloque de cien páginas. En Java las funciones se llaman **métodos**, y un **método pequeño** tiene pocas líneas y un nombre que resume lo que hace.
 
 En Reparto, un `main` que calcula la tarifa, revisa datos e imprime el recibo obliga a leer todo para saber qué hace. Y cuando cambia una sola cosa, hay que buscarla entre todas las demás.

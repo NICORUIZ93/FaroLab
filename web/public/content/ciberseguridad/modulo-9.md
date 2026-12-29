@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Comparación entre concatenación vulnerable a inyección SQL/comandos y consultas parametrizadas seguras](/content/figures/sw-editorial/ciber-m9-inyeccion-defensa.svg)
+
 Concatenar texto del usuario dentro de un comando del sistema convierte una herramienta inofensiva en ejecución de código arbitrario.
 
 **Para qué sirve:** reconocer el patrón que causa este fallo y aplicar la corrección que lo cierra de raíz.

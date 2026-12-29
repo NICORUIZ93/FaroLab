@@ -15,6 +15,8 @@
 
 #### Explicación
 
+![Modelo TCP/IP de cuatro capas para análisis defensivo de tráfico y puertos](/content/figures/sw-editorial/ciber-m1-capas-red.svg)
+
 Un equipo tiene varias direcciones a la vez. El **nombre** es para las personas, la **IP** sirve para llegar desde cualquier red y la **MAC** identifica la tarjeta dentro de la red local.
 
 **Para qué sirve:** cuando algo falla o parece sospechoso, saber en qué nivel mirar. ¿Se resolvió el nombre? ¿Hay camino hasta la IP? ¿Responde la tarjeta correcta?
