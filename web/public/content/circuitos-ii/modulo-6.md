@@ -24,6 +24,8 @@ Aquí usas los cinco módulos en un caso que un técnico electricista resuelve e
 
 #### Explicación
 
+![Triángulo de potencias antes y después de conectar un banco de capacitores Qc en paralelo: P constante, Q disminuye y S baja](/content/figures/eng-editorial/c2-m6-correccion-fp.svg)
+
 Corregir el factor de potencia añade un banco de capacitores en paralelo para compensar parte de la potencia reactiva inductiva sin alterar la potencia activa \(P\).
 
 #### Ejemplos
@@ -62,6 +64,8 @@ En serie, la corriente del motor pasa por el banco y la tensión se reparte entr
 ### Tema 2: Comprobar la respuesta en frecuencia con ngspice · Experto · 40 min
 
 #### Explicación
+
+![Flujo de verificación en ngspice: netlist del circuito, análisis .ac dec en frecuencia y contraste con el cálculo manual de Bode](/content/figures/eng-editorial/c2-m6-flujo-ngspice.svg)
 
 **Para qué sirve:** ver el diagrama de Bode de un circuito sin instrumentos y confirmar la frecuencia de corte calculada.
 

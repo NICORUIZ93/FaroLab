@@ -129,6 +129,8 @@ paso: Resultado comprobado: 2882.
 
 #### Explicación
 
+![Sistema trifásico en estrella desbalanceado: las tres impedancias difieren y la corriente de neutro IN = Ia + Ib + Ic es distinta de cero](/content/figures/eng-editorial/c2-m4-trifasico-desbalanceado.svg)
+
 **Para qué sirve:** en una instalación real las tres fases casi nunca cargan igual, y el neutro lleva la diferencia.
 
 **Con neutro (estrella, 4 hilos).** Cada fase mantiene su voltaje, así que se calcula por separado:

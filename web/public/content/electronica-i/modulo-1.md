@@ -100,6 +100,10 @@ A partir de las mismas dos reglas (\(v_+ = v_-\) e \(i_+ = i_- = 0\)) se deducen
 
 #### Ejemplos
 
+```animacion
+opamp-simulador
+```
+
 **Ejemplo resuelto 2.1: Problema de examen — Op-Amp inversor con carga \(R_L = 25\,\text{k}\Omega\)**
 Calcula \(I\), \(V_o\), \(I_L\) y \(I_o\) para el amplificador operacional ideal de la figura (\(V_i = 1\,\text{V}\), \(R_1 = 10\,\text{k}\Omega\), \(R_f = 100\,\text{k}\Omega\), \(R_L = 25\,\text{k}\Omega\)):
 

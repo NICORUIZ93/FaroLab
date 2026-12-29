@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" width="560" height="252">
   <rect width="560" height="252" rx="10" fill="#ffffff"/>
 
-  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">Sistema trifásico en estrella (Y): Vf = 120 Vrms ⇒ VL = √3·Vf</text>
+  <text x="280" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">Sistema trifásico en estrella (Y): Vf = 120 Vrms</text>
   <circle cx="215" cy="128" r="5" fill="#2563eb"/>
   <text x="198" y="132" text-anchor="end" font-size="11" font-weight="700" fill="#2563eb">n</text>
   <!-- Fase a arriba -->

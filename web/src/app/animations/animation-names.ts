@@ -1707,4 +1707,5 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'pc4-locust': 'Locust en Python: escenarios en código y resumen headless con percentiles',
   'pc6-distribuida': 'Carga distribuida: repartir la generación entre workers y consolidar p95',
   'pc6-balanceador': 'Balanceador de carga: reparto equitativo y absorción de una caída sin errores',
+  'opamp-simulador': 'Simulador de amplificador operacional: inversor, no inversor, seguidor y saturación en vivo',
 };

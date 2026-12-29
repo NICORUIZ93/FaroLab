@@ -60,6 +60,8 @@ paso: \(|H|=1/\sqrt{101}\), que son \(-20{,}04\) dB.
 
 #### Explicación
 
+![Curva de resonancia RLC: pico en ω0, puntos de media potencia en ω1 y ω2 (-3 dB) y ancho de banda B = ω0 / Q](/content/figures/eng-editorial/c2-m5-resonancia-q-bw.svg)
+
 En un RLC serie, la reactancia total \(X(\omega) = \omega L - \frac{1}{\omega C}\) se anula exactamente en la **frecuencia de resonancia** \(\omega_0 = \frac{1}{\sqrt{LC}}\), donde la impedancia es puramente resistiva mínima (\(Z = R\)) y la corriente es máxima. El **ancho de banda** \(B = \omega_2 - \omega_1\) (puntos de \(-3\,\text{dB}\) / mitad de potencia) mide la selectividad mediante el **factor de calidad** \(Q\):
 
 #### Ejemplos
@@ -84,6 +86,8 @@ paso: \(\omega_0=1000\) rad/s y \(Q=1000\cdot0{,}1/10=10\).
 ### Tema 3: Cuadripolos: parámetros Z, Y y H · Experto · 50 min
 
 #### Explicación
+
+![Red lineal de dos puertos (cuadripolo) con variables V1, I1 en puerto de entrada y V2, I2 en puerto de salida](/content/figures/eng-editorial/c2-m5-cuadripolo-puertos.svg)
 
 **Para qué sirve:** describe una caja con entrada y salida sin saber qué hay dentro: amplificadores, filtros y líneas.
 

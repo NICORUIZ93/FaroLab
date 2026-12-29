@@ -19,6 +19,8 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los 
 
 #### Explicación
 
+![Puente de Circuitos I (DC con resistencias reales) a Circuitos II (AC con fasores, impedancias complejas y potencia compleja)](/content/figures/eng-editorial/c2-m0-dc-a-ac.svg)
+
 En Circuitos I las tensiones eran números fijos: 12 V. La red eléctrica de tu casa cambia de signo 120 veces por segundo, y un capacitor o una bobina responden **atrasados o adelantados** a ese vaivén. Resolverlo con derivadas en cada circuito sería agotador.
 
 El truco de este curso es el **fasor**: un número complejo que guarda el tamaño y el adelanto de una onda. Con fasores, las leyes de Ohm y Kirchhoff vuelven a funcionar igual que en Circuitos I; solo que ahora se suma y se multiplica con números complejos.
@@ -52,6 +54,8 @@ paso: \(170/\sqrt2\approx120{,}2\) V.
 ### Tema 2: Prueba de entrada: 10 preguntas · Fundamentos · 40 min
 
 #### Explicación
+
+![Bloques de la prueba diagnóstica de entrada de Circuitos II: complejos, trigonometría, nodos/mallas y derivadas senoidales](/content/figures/eng-editorial/c2-m0-diagnostico-ac.svg)
 
 Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empieza el módulo 1. Si fallas alguna, el enlace te lleva justo al tema que te falta: repásalo y vuelve.
 

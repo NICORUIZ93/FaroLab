@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Corrección del factor de potencia">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="760" height="225" rx="12"/>
+  <rect x="0.75" y="0.75" width="758.5" height="223.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <text x="24" y="30" class="t">Corrección del factor de potencia con banco de capacitores en paralelo</text>
+      <text x="24" y="48" class="s">El capacitor aporta Qc negativa: reduce Q₁ a Q₂, acorta la potencia aparente S y baja la corriente de línea</text>
+      <!-- Original triangle -->
+      <polygon points="100,188 420,188 420,76" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Corrected triangle -->
+      <polygon points="100,188 420,188 420,138" fill="#ECFDF5" stroke="#059669" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Qc arrow -->
+      <line x1="444" y1="78" x2="444" y2="136" stroke="#1E40AF" stroke-width="2.4" marker-end="url(#arr)"/>
+      <text x="456" y="112" class="m">Qc = Q₁ − Q₂</text>
+      <text x="260" y="206" text-anchor="middle" class="l">Potencia activa P (constante)</text>
+      <text x="246" y="116" text-anchor="middle" class="ls" style="fill:#DC2626;font-weight:700">S₁ inicial (mayor corriente)</text>
+      <text x="285" y="168" text-anchor="middle" class="ls" style="fill:#059669;font-weight:700">S₂ corregida (menor corriente)</text>
+      <rect x="526" y="80" width="210" height="106" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="631" y="106" text-anchor="middle" class="m">Qc = P(tan φ₁ − tan φ₂)</text>
+      <text x="631" y="132" text-anchor="middle" class="m">C = Qc / (ω · Vrms²)</text>
+      <text x="631" y="162" text-anchor="middle" class="ls">P no cambia; solo baja I_línea</text>
+    </svg>

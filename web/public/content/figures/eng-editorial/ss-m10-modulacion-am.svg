@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 200" width="780" height="200" role="img" aria-label="Modulación de amplitud AM">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="780" height="200" rx="12"/>
+  <rect x="0.75" y="0.75" width="778.5" height="198.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <text x="24" y="30" class="t">Modulación de amplitud (AM): traslación espectral a ±ωc</text>
+      <text x="24" y="48" class="s">Multiplicar en el tiempo por cos(ωc t) divide el espectro en dos copias centradas en +ωc y −ωc</text>
+      <rect x="24" y="74" width="210" height="56" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="129" y="97" text-anchor="middle" class="l">Mensaje banda base m(t)</text><text x="129" y="113" text-anchor="middle" class="ls">Espectro M(ω) en |ω| ≤ W</text>
+      <line x1="234" y1="102" x2="294" y2="102" class="w" marker-end="url(#arr)"/><text x="264" y="95" text-anchor="middle" class="m">× cos(ωct)</text>
+      <rect x="296" y="74" width="214" height="56" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="403" y="97" text-anchor="middle" class="l">Señal modulada s(t)</text><text x="403" y="113" text-anchor="middle" class="ls">m(t)·cos(ωc t)</text>
+      <line x1="510" y1="102" x2="550" y2="102" class="w" marker-end="url(#arr)"/><text x="530" y="95" text-anchor="middle" class="m">ℱ</text>
+      <rect x="552" y="74" width="204" height="56" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="654" y="97" text-anchor="middle" class="l">Espectro desplazado</text><text x="654" y="113" text-anchor="middle" class="ls">½[M(ω−ωc) + M(ω+ωc)]</text>
+      <text x="390" y="168" text-anchor="middle" class="m">Ancho de banda ocupado en RF = 2W  (banda lateral inferior + banda lateral superior)</text>
+    </svg>

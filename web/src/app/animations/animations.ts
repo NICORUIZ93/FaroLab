@@ -1,5 +1,6 @@
 import { Type } from '@angular/core';
 import { RcAnimationComponent } from './rc-circuit/rc-animation';
+import { OpAmpSimComponent } from './opamp-sim/opamp-sim';
 import { ANIMATION_TITLES } from './animation-names';
 import { SlopeFieldComponent } from './slope-field/slope-field';
 import { CAMPO_XY } from './slope-field/slope-field-model';
@@ -2072,4 +2073,5 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'pc4-locust': { title: ANIMATION_TITLES['pc4-locust'], component: CodigoVivoComponent, inputs: { config: PC4_LOCUST } },
   'pc6-distribuida': { title: ANIMATION_TITLES['pc6-distribuida'], component: CodigoVivoComponent, inputs: { config: PC6_DISTRIBUIDA } },
   'pc6-balanceador': { title: ANIMATION_TITLES['pc6-balanceador'], component: CodigoVivoComponent, inputs: { config: PC6_BALANCEADOR } },
+  'opamp-simulador': { title: ANIMATION_TITLES['opamp-simulador'], component: OpAmpSimComponent },
 };

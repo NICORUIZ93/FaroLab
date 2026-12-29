@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 210" width="800" height="210" role="img" aria-label="Propiedades clave de Laplace">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="210" rx="12"/>
+  <rect x="0.75" y="0.75" width="798.5" height="208.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <text x="24" y="30" class="t">Las cuatro propiedades operacionales de Laplace que resuelven cualquier EDO</text>
+      <text x="24" y="48" class="s">Convierten cálculo diferencial e integral en álgebra de polinomios en s</text>
+      <rect x="24" y="72" width="178" height="112" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="113" y="123" text-anchor="middle" class="l">Derivada</text><text x="113" y="139" text-anchor="middle" class="ls">sF(s) − f(0⁻)</text>
+      <text x="113" y="166" text-anchor="middle" class="ls">Incluye condición inicial</text>
+      <rect x="216" y="72" width="178" height="112" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/><text x="305" y="123" text-anchor="middle" class="l">Integral</text><text x="305" y="139" text-anchor="middle" class="ls">F(s) / s</text>
+      <text x="305" y="166" text-anchor="middle" class="ls">Acumulación desde 0</text>
+      <rect x="408" y="72" width="178" height="112" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="497" y="123" text-anchor="middle" class="l">Desplazamiento</text><text x="497" y="139" text-anchor="middle" class="ls">e⁻ᵃᵗf(t) ↔ F(s+a)</text>
+      <text x="497" y="166" text-anchor="middle" class="ls">Retardo t₀ ↔ e⁻ˢᵗ⁰F(s)</text>
+      <rect x="600" y="72" width="176" height="112" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="688" y="123" text-anchor="middle" class="l">Valor final</text><text x="688" y="139" text-anchor="middle" class="ls">lim s→0 sF(s)</text>
+      <text x="688" y="166" text-anchor="middle" class="ls">Solo si sF(s) estable</text>
+    </svg>

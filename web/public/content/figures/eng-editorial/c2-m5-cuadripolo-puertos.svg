@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" height="200" role="img" aria-label="Red de dos puertos (cuadripolo)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="760" height="200" rx="12"/>
+  <rect x="0.75" y="0.75" width="758.5" height="198.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <text x="24" y="30" class="t">Modelo de cuadripolo (red lineal de dos puertos): parámetros Z, Y y H</text>
+      <text x="24" y="48" class="s">Encapsula cualquier red lineal interna mediante una matriz 2×2 entre sus terminales de entrada y salida</text>
+      <!-- Port 1 -->
+      <line x1="110" y1="96" x2="250" y2="96" class="w"/>
+      <line x1="110" y1="156" x2="250" y2="156" class="w"/>
+      <circle cx="110" cy="96" r="4.5" fill="#1E40AF"/>
+      <circle cx="110" cy="156" r="4.5" fill="#1E40AF"/>
+      <text x="92" y="130" text-anchor="end" class="m">+ V₁ −</text>
+      <text x="180" y="86" text-anchor="middle" class="m">I₁ →</text>
+      <!-- Center box -->
+      <rect x="250" y="74" width="260" height="102" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="380" y="120" text-anchor="middle" class="l">Red lineal de dos puertos</text><text x="380" y="136" text-anchor="middle" class="ls">[V] = [Z][I]  ·  [I] = [Y][V]</text>
+      <!-- Port 2 -->
+      <line x1="510" y1="96" x2="650" y2="96" class="w"/>
+      <line x1="510" y1="156" x2="650" y2="156" class="w"/>
+      <circle cx="650" cy="96" r="4.5" fill="#059669"/>
+      <circle cx="650" cy="156" r="4.5" fill="#059669"/>
+      <text x="668" y="130" class="m" style="fill:#059669">+ V₂ −</text>
+      <text x="580" y="86" text-anchor="middle" class="m" style="fill:#059669">← I₂</text>
+    </svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 210" width="780" height="210" role="img" aria-label="Cargas trifásicas desbalanceadas">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="780" height="210" rx="12"/>
+  <rect x="0.75" y="0.75" width="778.5" height="208.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <text x="24" y="30" class="t">Sistema trifásico desbalanceado: la corriente retorna por el neutro</text>
+      <text x="24" y="48" class="s">Cuando ZA ≠ ZB ≠ ZC no se puede usar el equivalente monofásico: cada fase se resuelve por separado</text>
+      <rect x="24" y="72" width="180" height="40" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="114" y="87" text-anchor="middle" class="l">Fase A: Van / ZA</text><text x="114" y="103" text-anchor="middle" class="ls">Ia (magnitud y fase)</text>
+      <rect x="24" y="118" width="180" height="40" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="114" y="133" text-anchor="middle" class="l">Fase B: Vbn / ZB</text><text x="114" y="149" text-anchor="middle" class="ls">Ib ≠ Ia</text>
+      <rect x="24" y="164" width="180" height="40" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/><text x="114" y="179" text-anchor="middle" class="l">Fase C: Vcn / ZC</text><text x="114" y="195" text-anchor="middle" class="ls">Ic ≠ Ia</text>
+      <rect x="310" y="110" width="214" height="56" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="417" y="133" text-anchor="middle" class="l">Nodo neutro N</text><text x="417" y="149" text-anchor="middle" class="ls">IN = Ia + Ib + Ic ≠ 0</text>
+      <rect x="578" y="110" width="178" height="56" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/><text x="667" y="133" text-anchor="middle" class="l">Sin neutro (3 hilos)</text><text x="667" y="149" text-anchor="middle" class="ls">Desplaza VnN (peligro)</text>
+      <path d="M 204 92 L 260 92 L 260 126 L 308 126" class="w" marker-end="url(#arr)"/>
+      <line x1="204" y1="138" x2="308" y2="138" class="w" marker-end="url(#arr)"/>
+      <path d="M 204 184 L 260 184 L 260 150 L 308 150" class="w" marker-end="url(#arr)"/>
+      <line x1="524" y1="138" x2="576" y2="138" class="w" marker-end="url(#arr)"/>
+    </svg>

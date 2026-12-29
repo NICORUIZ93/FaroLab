@@ -108,6 +108,8 @@ En \(\omega_c\) todos están en \(-3\) dB.
 
 #### Explicación
 
+![Modulación de amplitud AM: multiplicar m(t) por cos(ωc t) traslada el espectro a ±ωc con dos bandas laterales](/content/figures/eng-editorial/ss-m10-modulacion-am.svg)
+
 **Para qué sirve:** subir un mensaje a una frecuencia alta para transmitirlo por radio y compartir el aire entre muchos.
 
 **La propiedad.** Multiplicar por un coseno desplaza el espectro:

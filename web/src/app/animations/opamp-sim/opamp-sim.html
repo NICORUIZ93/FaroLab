@@ -1,0 +1,84 @@
+<div class="opamp-card" role="region" aria-label="Simulador interactivo de amplificador operacional">
+  <div class="opamp-modes" role="tablist" aria-label="Configuración del amplificador operacional">
+    <button type="button" role="tab" [attr.aria-selected]="mode() === 'inversor'" [class.active]="mode() === 'inversor'" (click)="setMode('inversor')">Inversor</button>
+    <button type="button" role="tab" [attr.aria-selected]="mode() === 'no-inversor'" [class.active]="mode() === 'no-inversor'" (click)="setMode('no-inversor')">No inversor</button>
+    <button type="button" role="tab" [attr.aria-selected]="mode() === 'seguidor'" [class.active]="mode() === 'seguidor'" (click)="setMode('seguidor')">Seguidor (buffer)</button>
+  </div>
+
+  <div class="opamp-grid">
+    <div class="opamp-controls">
+      <label class="ctrl">
+        <span>Entrada Vᵢ: <strong>{{ fmt(vi()) }} V</strong></span>
+        <input type="range" min="-5" max="5" step="0.1" [value]="vi()" (input)="onNumber('vi', $event)" />
+      </label>
+
+      @if (mode() !== 'seguidor') {
+        <label class="ctrl">
+          <span>Resistencia R₁: <strong>{{ r1() }} kΩ</strong></span>
+          <input type="range" min="1" max="20" step="1" [value]="r1()" (input)="onNumber('r1', $event)" />
+        </label>
+        <label class="ctrl">
+          <span>Realimentación Rf: <strong>{{ rf() }} kΩ</strong></span>
+          <input type="range" min="1" max="60" step="1" [value]="rf()" (input)="onNumber('rf', $event)" />
+        </label>
+      }
+
+      <label class="ctrl">
+        <span>Rieles ±Vsat: <strong>±{{ vsat() }} V</strong></span>
+        <input type="range" min="5" max="15" step="1" [value]="vsat()" (input)="onNumber('vsat', $event)" />
+      </label>
+
+      <div class="readouts">
+        <div class="metric">
+          <span class="k">Ganancia ideal Av</span>
+          <span class="v">{{ fmt(result().gain) }}</span>
+        </div>
+        <div class="metric" [class.warn]="result().saturated">
+          <span class="k">Salida real Vₒ</span>
+          <span class="v">{{ fmt(result().vOut) }} V</span>
+        </div>
+        <div class="metric">
+          <span class="k">Nodo v₋ (virtual)</span>
+          <span class="v">{{ fmt(result().vMinus) }} V</span>
+        </div>
+        <div class="metric">
+          <span class="k">Corriente I(R₁)</span>
+          <span class="v">{{ fmt(result().iR1Ma) }} mA</span>
+        </div>
+      </div>
+
+      <p class="formula">{{ formulaText() }}</p>
+      @if (result().saturated) {
+        <p class="sat-alert" role="status">
+          Saturado en {{ result().saturationSign > 0 ? '+' : '−' }}{{ vsat() }} V (ideal: {{ fmt(result().vOutIdeal) }} V). Al saturar se pierde v₊ = v₋.
+        </p>
+      } @else {
+        <p class="lin-ok" role="status">Zona lineal: se cumple v₊ = v₋ = {{ fmt(result().vPlus) }} V e i₊ = i₋ = 0.</p>
+      }
+    </div>
+
+    <div class="opamp-plot">
+      <svg viewBox="0 0 300 212" role="img" aria-label="Curva de transferencia Vo frente a Vi con límites de saturación">
+        <rect x="0" y="0" width="300" height="212" rx="10" fill="#0f172a"/>
+        <!-- Axes -->
+        <line x1="36" y1="104" x2="264" y2="104" stroke="#475569" stroke-width="1.2"/>
+        <line x1="150" y1="20" x2="150" y2="188" stroke="#475569" stroke-width="1.2"/>
+        <!-- Saturation rails -->
+        <line x1="36" [attr.y1]="railPosY()" x2="264" [attr.y2]="railPosY()" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4 4"/>
+        <line x1="36" [attr.y1]="railNegY()" x2="264" [attr.y2]="railNegY()" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4 4"/>
+        <text x="266" [attr.y]="railPosY() + 3" font-size="9" fill="#fbbf24">+{{ vsat() }}V</text>
+        <text x="266" [attr.y]="railNegY() + 3" font-size="9" fill="#fbbf24">−{{ vsat() }}V</text>
+        <!-- Transfer curve -->
+        <path [attr.d]="curvePath()" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Operating point -->
+        <circle [attr.cx]="opPoint().x" [attr.cy]="opPoint().y" r="5.5" [attr.fill]="result().saturated ? '#ef4444' : '#4ade80'" stroke="#ffffff" stroke-width="1.6"/>
+        <!-- Axis labels -->
+        <text x="150" y="14" text-anchor="middle" font-size="10" fill="#cbd5e1">Vₒ [V]</text>
+        <text x="260" y="118" text-anchor="end" font-size="10" fill="#cbd5e1">Vᵢ [V]</text>
+        <text x="40" y="202" font-size="9.5" fill="#94a3b8">−5 V</text>
+        <text x="150" y="202" text-anchor="middle" font-size="9.5" fill="#94a3b8">0 V</text>
+        <text x="260" y="202" text-anchor="end" font-size="9.5" fill="#94a3b8">+5 V</text>
+      </svg>
+    </div>
+  </div>
+</div>

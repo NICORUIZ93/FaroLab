@@ -23,6 +23,8 @@ Con la tabla del módulo 5 transformas señales sueltas. Las **propiedades** te 
 
 #### Explicación
 
+![Mapa visual de las 4 propiedades operacionales clave de la Transformada de Laplace: derivada, integral, desplazamiento y valor final](/content/figures/eng-editorial/ss-m6-propiedades-laplace.svg)
+
 **Problema de apertura**
 Al transformar una derivada \(f'(t)\) al dominio \(s\), ¿de dónde aparece exactamente el término \(-f(0^-)\)?
 

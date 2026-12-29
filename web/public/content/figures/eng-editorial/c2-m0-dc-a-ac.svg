@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 175" width="800" height="175" role="img" aria-label="De corriente continua a alterna">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="175" rx="12"/>
+  <rect x="0.75" y="0.75" width="798.5" height="173.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <text x="24" y="30" class="t">Puente de corriente continua (DC) a régimen senoidal permanente (AC)</text>
+      <text x="24" y="48" class="s">Las leyes de Kirchhoff y Thévenin siguen siendo idénticas, pero ahora operan sobre números complejos</text>
+      <rect x="24" y="76" width="224" height="68" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.8"/><text x="136" y="105" text-anchor="middle" class="l">Circuitos I (DC)</text><text x="136" y="121" text-anchor="middle" class="ls">V, I reales · R en Ω · P = V·I</text>
+      <line x1="248" y1="110" x2="296" y2="110" class="w" marker-end="url(#arr)"/><text x="272" y="103" text-anchor="middle" class="m">Euler</text>
+      <rect x="298" y="76" width="224" height="68" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="410" y="105" text-anchor="middle" class="l">Dominio fasorial</text><text x="410" y="121" text-anchor="middle" class="ls">V∠φ · ZL = jωL · ZC = −j/ωC</text>
+      <line x1="522" y1="110" x2="560" y2="110" class="w" marker-end="url(#arr)"/>
+      <rect x="562" y="76" width="214" height="68" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="669" y="105" text-anchor="middle" class="l">Sistemas AC</text><text x="669" y="121" text-anchor="middle" class="ls">S = P + jQ · 3φ · Bode/RLC</text>
+    </svg>

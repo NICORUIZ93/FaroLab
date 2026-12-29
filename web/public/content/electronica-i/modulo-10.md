@@ -71,6 +71,8 @@ paso: \(RC=0{,}1\) s y \(v_o=-10\cdot0{,}5\cdot2=-10\) V.
 
 #### Explicación
 
+![Formas de onda del temporizador 555 en modo astable: tensión del capacitor entre 1/3 y 2/3 Vcc y salida cuadrada](/content/figures/eng-editorial/e1-m10-temporizador-555.svg)
+
 **Para qué sirve:** genera retardos y ondas cuadradas sin programar nada.
 
 **Cómo funciona.** Dos comparadores vigilan un capacitor en \(\tfrac13\) y \(\tfrac23\) de la fuente y mueven un biestable que enciende la salida.
@@ -113,6 +115,8 @@ f = \frac{1{,}44}{(R_1 + 2R_2)\,C},\quad D = \frac{R_1 + R_2}{R_1 + 2R_2}
 
 #### Explicación
 
+![Criterio de Barkhausen en el oscilador puente de Wien: red RC con atenuación 1/3 a f0 y amplificador no inversor de ganancia 3](/content/figures/eng-editorial/e1-m10-puente-wien.svg)
+
 **Para qué sirve:** generan la señal de reloj o de prueba sin ninguna entrada.
 
 **Criterio de Barkhausen.** Para oscilar, la ganancia del lazo debe valer 1 y su fase total \(0^\circ\) (o \(360^\circ\)).
@@ -147,6 +151,8 @@ La amplitud crece hasta recortarse contra las fuentes y la onda deja de ser seno
 ### Tema 4: Del mundo analógico al digital: ADC y DAC · Integración · 45 min
 
 #### Explicación
+
+![Cadena de conversión ADC: señal continua, filtro antialiasing, muestreo y cuantización en escalones de tamaño Δ = Vref/2^N](/content/figures/eng-editorial/e1-m10-adc-cuantizacion.svg)
 
 **Para qué sirve:** un microcontrolador solo entiende números. El ADC convierte voltaje en número y el DAC hace lo contrario.
 

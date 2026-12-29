@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 165" width="800" height="165" role="img" aria-label="Prueba de entrada Circuitos II">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="165" rx="12"/>
+  <rect x="0.75" y="0.75" width="798.5" height="163.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <text x="24" y="30" class="t">Mapa de la prueba diagnóstica de entrada (10 preguntas)</text>
+      <text x="24" y="48" class="s">Comprueba tu manejo de complejos, ángulos y leyes de circuitos antes de entrar en fasores</text>
+      <rect x="24" y="74" width="176" height="58" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="112" y="98" text-anchor="middle" class="l">P1–P3 · Complejos</text><text x="112" y="114" text-anchor="middle" class="ls">Rectangular ↔ Polar</text>
+      <line x1="200" y1="103" x2="222" y2="103" class="w" marker-end="url(#arr)"/>
+      <rect x="224" y="74" width="176" height="58" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="312" y="98" text-anchor="middle" class="l">P4–P5 · Senoides</text><text x="312" y="114" text-anchor="middle" class="ls">ω, f, T y desfase φ</text>
+      <line x1="400" y1="103" x2="422" y2="103" class="w" marker-end="url(#arr)"/>
+      <rect x="424" y="74" width="176" height="58" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/><text x="512" y="98" text-anchor="middle" class="l">P6–P8 · Circuitos</text><text x="512" y="114" text-anchor="middle" class="ls">Nodos, mallas, Thévenin</text>
+      <line x1="600" y1="103" x2="622" y2="103" class="w" marker-end="url(#arr)"/>
+      <rect x="624" y="74" width="152" height="58" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="700" y="98" text-anchor="middle" class="l">P9–P10 · Potencia</text><text x="700" y="114" text-anchor="middle" class="ls">RMS y factor de potencia</text>
+    </svg>

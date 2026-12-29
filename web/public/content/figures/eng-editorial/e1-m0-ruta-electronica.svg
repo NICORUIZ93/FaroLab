@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 165" width="840" height="165" role="img" aria-label="De los circuitos a la electrónica">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="840" height="165" rx="12"/>
+  <rect x="0.75" y="0.75" width="838.5" height="163.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <text x="24" y="32" class="t">De circuitos lineales a electrónica activa</text>
+      <text x="24" y="50" class="s">Cómo se encadenan los bloques desde el op-amp ideal hasta semiconductores y filtros activos</text>
+      <rect x="24" y="76" width="138" height="56" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.8"/><text x="93" y="99" text-anchor="middle" class="l">Circuitos DC</text><text x="93" y="115" text-anchor="middle" class="ls">Ohm · KVL · Thévenin</text>
+      <line x1="162" y1="104" x2="190" y2="104" class="w" marker-end="url(#arr)"/>
+      <rect x="192" y="76" width="138" height="56" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="261" y="99" text-anchor="middle" class="l">M1 · Op-Amp</text><text x="261" y="115" text-anchor="middle" class="ls">Realimentación −</text>
+      <line x1="330" y1="104" x2="358" y2="104" class="w" marker-end="url(#arr)"/>
+      <rect x="360" y="76" width="146" height="56" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="433" y="99" text-anchor="middle" class="l">M2–M5 · C, L, RLC</text><text x="433" y="115" text-anchor="middle" class="ls">Transitorios 1.º y 2.º</text>
+      <line x1="506" y1="104" x2="534" y2="104" class="w" marker-end="url(#arr)"/>
+      <rect x="536" y="76" width="134" height="56" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="603" y="99" text-anchor="middle" class="l">M6–M9 · Activos</text><text x="603" y="115" text-anchor="middle" class="ls">Diodo · BJT · MOSFET</text>
+      <line x1="670" y1="104" x2="696" y2="104" class="w" marker-end="url(#arr)"/>
+      <rect x="698" y="76" width="118" height="56" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="757" y="99" text-anchor="middle" class="l">M10 · Sistemas</text><text x="757" y="115" text-anchor="middle" class="ls">PI · 555 · ADC</text>
+    </svg>

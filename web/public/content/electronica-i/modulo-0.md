@@ -19,6 +19,8 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los 
 
 #### Explicación
 
+![Progresión de Electrónica I: de resistencias lineales a op-amps, transitorios RC/RLC, diodos, BJT y MOSFET](/content/figures/eng-editorial/e1-m0-ruta-electronica.svg)
+
 En Circuitos I todos los elementos eran **pasivos**: gastan o guardan energía, pero no agrandan una señal. La electrónica empieza cuando un componente controla la energía de otra fuente: un sensor entrega 10 mV y a la salida aparecen 5 V. Esa energía extra la pone la fuente de alimentación; el transistor solo abre y cierra la llave.
 
 | Módulos | Qué aprendes | Para qué sirve |
@@ -50,6 +52,8 @@ paso: \((5-2)/300=10\) mA.
 ### Tema 2: Prueba de entrada: 10 preguntas · Fundamentos · 40 min
 
 #### Explicación
+
+![Mapa de las 10 preguntas diagnósticas de Electrónica I agrupadas por habilidad base](/content/figures/eng-editorial/e1-m0-diagnostico-bloques.svg)
 
 Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empieza el módulo 1. Si fallas alguna, el enlace te lleva justo al tema que te falta: repásalo y vuelve.
 

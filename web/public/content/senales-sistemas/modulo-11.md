@@ -63,6 +63,8 @@ paso: \(e^{-0{,}2}\approx0{,}8187\), dentro del círculo unitario.
 
 #### Explicación
 
+![Realización en bloques de una ecuación en diferencias con retardos unitarios z⁻¹ y coeficientes ak, bk](/content/figures/eng-editorial/ss-m11-ecuacion-diferencias.svg)
+
 Una **ecuación en diferencias** es el equivalente discreto de una ecuación diferencial y describe exactamente cómo se programa un filtro o controlador digital en código: calcula la salida actual \(y[n]\) como combinación lineal de muestras presentes y pasadas de la entrada \(x[n-k]\) y salidas anteriores \(y[n-m]\).
 
 **Para qué sirve:** es como se programa un sistema digital: la salida actual a partir de entradas y salidas anteriores.
@@ -101,6 +103,8 @@ No. El polo 1,2 está fuera del círculo unitario y la salida crece sin límite.
 ### Tema 3: Filtros digitales FIR e IIR · Integración · 45 min
 
 #### Explicación
+
+![Comparación directa entre filtro digital FIR (sin realimentación, siempre estable, fase lineal) e IIR (con realimentación, orden menor)](/content/figures/eng-editorial/ss-m11-fir-vs-iir.svg)
 
 **Para qué sirve:** limpiar la lectura de un sensor con unas pocas líneas de código.
 
