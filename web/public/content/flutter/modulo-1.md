@@ -89,13 +89,7 @@ Con **`sealed class`** en Dart 3 cerramos la jerarquía de estados (`Cargando`, 
 fl01-sealed-switch
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Est["sealed class EstadoCatalogo"] --> C["Cargando()"]
-  Est --> L["Listo(productos)"]
-  Est --> F["Fallo(motivo)"]
-```
+![Jerarquía cerrada sealed class EstadoCatalogo con Cargando, Listo y Fallo](/content/figures/sw-editorial/fl-m01-sealed-class.svg)
 
 **Archivo `estados_sellados.dart`:**
 

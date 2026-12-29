@@ -20,14 +20,7 @@ Nunca ejecutes peticiones HTTP bloqueantes con `await dio.get(...)` antes de mon
 fl19-composition-root
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart TD
-  Boot["AuroraBootstrapApp (Composition Root)"] --> Scope["ProviderScope (Riverpod)"]
-  Scope --> App["MaterialApp.router (Material 3 + GoRouter)"]
-  App --> Tabs["Catálogo / Carrito / Seguimiento"]
-  Boot -.->|"Misma arquitectura"| FL["FaroLogística 360 (Auth + OfflineStore + API)"]
-```
+![Ensamblaje en AuroraBootstrapApp (Composition Root) con ProviderScope, MaterialApp.router y arquitectura compartida](/content/figures/sw-editorial/fl-m24-composition-root.svg)
 
 **Composition Root en `lib/app/aurora_bootstrap.dart`:**
 

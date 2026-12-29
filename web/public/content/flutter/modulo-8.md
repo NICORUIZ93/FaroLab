@@ -22,14 +22,7 @@ Con **`ColorScheme.fromSeed(seedColor: ...)`**, Material 3 genera matemáticamen
 fl08-color-scheme-seed
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Seed["Color semilla (#3949AB)"] --> Light["ColorScheme (Brightness.light)"]
-  Seed --> Dark["ColorScheme (Brightness.dark)"]
-  Light --> Ext["AuroraColoresExtension (exito / advertencia)"]
-  Dark --> Ext
-```
+![Generación de ColorScheme claro y oscuro desde color semilla y AuroraColoresExtension](/content/figures/sw-editorial/fl-m08-theme-extension.svg)
 
 **Esquema base Material 3 en `lib/theme/aurora_theme.dart`:**
 

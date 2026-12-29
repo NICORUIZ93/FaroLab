@@ -48,14 +48,7 @@ paso: Traduce errores de dominio a respuestas estándar RFC 9457 (404, 409, 415)
 paso: Valida todas las reglas de acceso y códigos HTTP en segundos con ./gradlew test (PedidoAccessTest).
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Portal[Portal Angular] --> Pedidos[pedidos-service]
-    Movil[App Flutter] --> Pedidos
-    Pedidos --> DB[(PostgreSQL: pedidos)]
-    Pedidos -->|mTLS + JWT| Conductores[conductores-service]
-```
+![Modelo de propiedad de datos: clientes hacia pedidos-service, PostgreSQL propio y conductores-service por mTLS](/content/figures/sw-editorial/faro-m1-t1-propiedad-datos.svg)
 
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/Pedido.java`**
 
@@ -296,15 +289,7 @@ Si un usuario reutiliza esa clave para un estado distinto o si dos hilos chocan 
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Req[PATCH estado + Idempotency-Key] --> Check{¿Existe en pedido_eventos?}
-    Check -->|No| Save[Valida transición y guarda evento]
-    Check -->|Sí, mismo actor y estado| Ok[200 OK idempotente]
-    Check -->|Sí, distinto actor o estado| Conflict[409 Conflict]
-    Save -->|Race condition DB| Handler[PedidoExceptionHandler -> 409]
-```
+![Flujo de idempotencia en PATCH de estado usando pedido_eventos: 200 OK si coincide o 409 Conflict si difiere](/content/figures/sw-editorial/faro-m1-t2-idempotencia-eventos.svg)
 
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/EventoPedido.java`**
 
@@ -506,13 +491,7 @@ Las entradas validan restricciones básicas con Jakarta Validation (`@NotBlank` 
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Cliente -->|JSON o Multipart + JWT| Ctrl[PedidoController]
-    Ctrl -->|"Valida entrada + Scope + Acceso"| Entidad["Pedido + EventoPedido"]
-    Entidad -->|PedidoRespuesta / EventoPedidoRespuesta| Cliente
-```
+![Flujo del contrato REST: Cliente envía JSON/Multipart con JWT, PedidoController valida y devuelve DTOs de respuesta](/content/figures/sw-editorial/faro-m1-t3-contrato-rest.svg)
 
 **Archivos completos — los cuatro `record` DTO en `pedidos-service/src/main/java/co/reparto/pedidos/pedido/`**
 

@@ -24,14 +24,7 @@ Durante el desarrollo, cargar o pulsar tu ID real de AdMob genera **tráfico inv
 fl17-ump-consentimiento
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Club{"¿Es miembro Aurora Club?"} -->|"Sí"| Hide["SizedBox.shrink() (0 peticiones)"]
-  Club -->|"No"| UMP["Consentimiento UMP / ATT"]
-  UMP -->|"Aceptado"| ID["ConfigAnuncios.bannerUnitId (Test en Debug)"]
-  ID --> Box["ContenedorBannerSeguro (50 dp fijos)"]
-```
+![Decisión de anuncios respetuosos: miembros Aurora Club sin peticiones, resto con UMP/ATT e IDs de prueba](/content/figures/sw-editorial/fl-m17-anuncios-ump.svg)
 
 **Selección segura de unidad publicitaria en `lib/features/anuncios/config_anuncios.dart`:**
 

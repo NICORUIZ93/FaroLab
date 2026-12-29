@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 210" width="860" height="210" role="img" aria-label="Volúmenes y DLQ">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .wd { fill: none; stroke: #64748B; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="860" height="210" rx="12"/>
+  <rect x="0.75" y="0.75" width="858.5" height="208.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28" y="32" class="t">Persistencia en reinicios y manejo de cola DLQ</text>
+      <text x="28" y="50" class="s">Detener contenedores conserva los volúmenes de datos; los mensajes con 5 fallos quedan aislados en la DLQ</text><rect x="28" y="72" width="190" height="48" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.8"/><text x="123" y="91" text-anchor="middle" class="l">docker compose stop</text><text x="123" y="107" text-anchor="middle" class="ls">Conserva volúmenes</text><rect x="316" y="72" width="236" height="48" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="434" y="91" text-anchor="middle" class="l">Volúmenes persistentes</text><text x="434" y="107" text-anchor="middle" class="ls">postgres-data + floci-data</text><rect x="646" y="72" width="186" height="48" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="739" y="91" text-anchor="middle" class="l">Datos restaurados</text><text x="739" y="107" text-anchor="middle" class="ls">docker compose up -d</text><line x1="218" y1="96" x2="314" y2="96" class="w" marker-end="url(#arr)"/><line x1="552" y1="96" x2="644" y2="96" class="w" marker-end="url(#arr)"/><text x="598" y="88" text-anchor="middle" class="m">up -d</text><rect x="28" y="144" width="220" height="46" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="138" y="162" text-anchor="middle" class="l">evidence-worker</text><text x="138" y="178" text-anchor="middle" class="ls">Procesamiento en segundo plano</text><rect x="374" y="144" width="286" height="46" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/><text x="517" y="162" text-anchor="middle" class="l">Inspección y reproceso en DLQ</text><text x="517" y="178" text-anchor="middle" class="ls">Aislado tras 5 fallos consecutivos</text><line x1="248" y1="167" x2="372" y2="167" class="w" marker-end="url(#arr-r)"/><text x="310" y="159" text-anchor="middle" class="m">5 fallos</text></svg>

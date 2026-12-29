@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 215" width="860" height="215" role="img" aria-label="Clean Architecture Flutter">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0369A1; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .wd { fill: none; stroke: #64748B; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="860" height="215" rx="12"/>
+  <rect x="0.75" y="0.75" width="858.5" height="213.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28" y="32" class="t">Clean Architecture y regla de dependencias en Flutter</text>
+      <text x="28" y="50" class="s">El dominio es Dart puro; tanto UI como la capa de datos apuntan hacia los contratos de domain</text><rect x="28" y="76" width="196" height="54" rx="8" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.8"/><text x="126" y="98" text-anchor="middle" class="l">presentation</text><text x="126" y="114" text-anchor="middle" class="ls">Widgets y pantallas</text><rect x="280" y="76" width="210" height="54" rx="8" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.8"/><text x="385" y="98" text-anchor="middle" class="l">application</text><text x="385" y="114" text-anchor="middle" class="ls">Riverpod Notifiers</text><rect x="566" y="108" width="264" height="58" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="698" y="132" text-anchor="middle" class="l">domain (Dart puro)</text><text x="698" y="148" text-anchor="middle" class="ls">ProductoModelo + Repositorios</text><rect x="280" y="148" width="210" height="50" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="385" y="168" text-anchor="middle" class="l">data</text><text x="385" y="184" text-anchor="middle" class="ls">Dio / DTO snake_case</text><line x1="224" y1="103" x2="278" y2="103" class="w" marker-end="url(#arr)"/><path d="M 490 103 L 528 103 L 528 126 L 564 126" class="w" marker-end="url(#arr)"/><path d="M 490 173 L 528 173 L 528 148 L 564 148" class="w" marker-end="url(#arr)"/><text x="528" y="190" text-anchor="middle" class="m">implementa</text></svg>

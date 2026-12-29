@@ -44,19 +44,7 @@ paso: Al recuperar conexión, _synchronize() reenvía la cola en orden exacto y 
 paso: La foto de evidencia se valida y sube con permiso explícito del conductor sin bloquear la interfaz.
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-sequenceDiagram
-    participant Main as main.dart -> SessionGate
-    participant Auth as AuthService (PKCE)
-    participant KC as Keycloak (:8180)
-    participant API as PedidosApiService
-    Main->>Auth: restoreSession() / signIn()
-    Auth->>KC: Authorization Code + PKCE
-    KC-->>Auth: Access + Refresh Token (SecureStorage)
-    Main->>API: GET /pedidos/asignados (timeout 15s)
-    API-->>Main: Lista de pedidos del conductor
-```
+![Secuencia móvil Flutter: SessionGate restaura sesión PKCE con Keycloak y consulta pedidos asignados](/content/figures/sw-editorial/faro-m4-t1-sesion-movil.svg)
 
 **Paso 1 — Crear la app Flutter y escribir `pubspec.yaml` y `lib/app_config.dart`**
 
@@ -763,15 +751,7 @@ Además, nunca dejamos fotos de clientes sueltas en la memoria del teléfono: `O
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Accion[Tap EN_RUTA / Evidencia] --> Lock[_withQueueLock]
-    Lock --> Dupe{¿Ya hay transición pendiente?}
-    Dupe -->|Sí| Err[Lanza StateError]
-    Dupe -->|No| Save[Guarda JSON en SecureKeyValueStore]
-    Ev[Foto cámara] --> AES[AesGcm.with256bits -> .enc + delete original]
-```
+![Cola offline con exclusión mutua _withQueueLock, detección de duplicados y cifrado AES-GCM 256 de fotos](/content/figures/sw-editorial/faro-m4-t2-offline-cifrado.svg)
 
 **Archivo completo — `mobile/lib/services/offline_store.dart`**
 
@@ -1251,14 +1231,7 @@ Límite explícito de privacidad: **no solicitamos permisos de ubicación ni env
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    EnRuta[Pedido EN_RUTA] -->|Tomar evidencia| Camera[ImagePicker cámara]
-    Camera -->|Cancelado| Exit[Sin cambios en cola]
-    Camera -->|Foto| AES["enqueueEvidence: cifra .enc y borra original"]
-    AES --> Sync["synchronize: 2xx borra, 4xx continúa, red pausa"]
-```
+![Flujo de captura de evidencia desde pedido EN_RUTA: cámara, cifrado .enc y sincronización tolerante a red](/content/figures/sw-editorial/faro-m4-t3-evidencia-camara.svg)
 
 **Archivo completo — `mobile/lib/screens/operations_screen.dart`**
 

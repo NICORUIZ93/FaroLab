@@ -18,16 +18,7 @@
 
 Al final del capítulo 12, `reparto` es un proyecto de Spring Boot con el dominio, los puertos, `PedidoService`, dos adaptadores de salida (en memoria y en consola) y `PedidoConfig`, que los conecta. Pero nadie de afuera lo puede usar: no hay **adaptador de entrada**. En este capítulo agregas el primero, el adaptador web, a la izquierda del hexágono.
 
-```mermaid
-flowchart LR
-    curl["curl / navegador"] -->|HTTP| web["PedidoController<br/>(nuevo)"]
-    web --> uc["CrearPedidoUseCase<br/>ConsultarPedidoUseCase"]
-    subgraph hex["el hexágono (ya existe)"]
-        uc --> svc["PedidoService"] --> dom["Pedido"]
-    end
-    svc --> mem["PedidoRepositoryEnMemoria"]
-    style web fill:#ffe9a8
-```
+![Capítulo 13: curl o navegador llama por HTTP al nuevo PedidoController conectado al hexágono existente](/content/figures/sw-editorial/cc-m13-adaptador-web.svg)
 
 #### Ejemplos
 

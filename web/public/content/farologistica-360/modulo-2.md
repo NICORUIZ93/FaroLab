@@ -41,18 +41,7 @@ paso: Exige autenticación mTLS (client-auth: need) en conductores-service para 
 paso: Comprueba los 11 controles de seguridad y permisos ejecutando bash scripts/verify-live.sh.
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-sequenceDiagram
-    participant Ctrl as PedidoController
-    participant Cond as ConductoresClient (mTLS)
-    participant Tx as PedidoAsignacionService
-    participant DB as PostgreSQL
-    Ctrl->>DB: 1. buscarPropio(id, sub)
-    Ctrl->>Cond: 2. buscar(conductorId) sin transacción
-    Ctrl->>Tx: 3. registrarAsignacion() (@Transactional)
-    Tx->>DB: 4. Guarda ASIGNADO + EventoPedido
-```
+![Secuencia de asignación de conductor: consulta propia, llamada mTLS fuera de transacción y escritura @Transactional](/content/figures/sw-editorial/faro-m2-t1-transaccion-mtls.svg)
 
 **Paso 1 — Archivos Gradle y clases `@SpringBootApplication` de ambos servicios**
 
@@ -519,18 +508,7 @@ En el archivo `reparto-realm.json` definimos tres clientes públicos (`reparto-c
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-sequenceDiagram
-    participant App as Cliente (Web / Móvil / CLI)
-    participant KC as Keycloak (:8180)
-    participant API as Pedidos API (:8081)
-    App->>KC: Login OIDC (PKCE S256)
-    KC-->>App: Access Token JWT (sub + scope + conductor_id)
-    App->>API: Petición con Authorization: Bearer JWT
-    API->>KC: Obtiene claves JWKS (red Docker)
-    API-->>App: 200 OK / 401 / 403
-```
+![Secuencia de inicio de sesión OIDC PKCE con Keycloak y validación de JWT mediante JWKS en Pedidos API](/content/figures/sw-editorial/faro-m2-t2-oidc-keycloak.svg)
 
 **Archivo completo — `keycloak/reparto-realm.json`**
 
@@ -830,13 +808,7 @@ Además aplicamos **JWT Relay**: `TokenRelayInterceptor` reenvía el token del u
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    P[pedidos-service] -->|SSL Bundle pedidos-mtls + Bearer JWT| C[conductores-service :8082]
-    C -->|Valida cert cliente contra ca.crt| TLS[Handshake mTLS OK]
-    Anon[Cliente sin cert cliente] -. rechazado en TLS .-> C
-```
+![Comunicación segura con mTLS entre pedidos-service y conductores-service rechazando clientes sin certificado](/content/figures/sw-editorial/faro-m2-t3-mtls-servicio.svg)
 
 **Paso 1 — Extensiones X.509 y script `scripts/generate-certs.sh` completo**
 

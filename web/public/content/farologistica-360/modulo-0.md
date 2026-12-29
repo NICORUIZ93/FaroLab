@@ -60,14 +60,7 @@ paso: Reserva un puerto local único por componente (:4300 Angular, :8081 Pedido
 paso: Mantén el 100 % del laboratorio en Docker local con costo $0; AWS queda solo como guía opcional al final.
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Ops[Operaciones: ana] -->|POST /pedidos y PUT conductor| API[Pedidos API :8081]
-    Driver[Conductor: bruno] -->|GET /pedidos/asignados| API
-    API -->|valida JWT, scope y dueño/claim| DB[(PostgreSQL)]
-    API -->|mTLS + JWT relay| Conductores[Conductores API :8082]
-```
+![Límites de acceso entre Operaciones, Conductor, Pedidos API, PostgreSQL y Conductores API por mTLS](/content/figures/sw-editorial/faro-m0-t1-personas-acceso.svg)
 
 **Paso 1 — Crear desde cero la carpeta raíz y subcarpetas del proyecto**
 
@@ -154,17 +147,7 @@ Tanto Angular como Flutter replican estas transiciones para ofrecer únicamente 
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-stateDiagram-v2
-    [*] --> CREADO
-    CREADO --> ASIGNADO: asignar conductor
-    ASIGNADO --> EN_RUTA: iniciar ruta
-    EN_RUTA --> ENTREGADO: cerrar entrega
-    EN_RUTA --> INCIDENCIA: reportar novedad
-    INCIDENCIA --> EN_RUTA: reanudar ruta
-    ENTREGADO --> [*]
-```
+![Máquina de estados de un pedido: CREADO, ASIGNADO, EN_RUTA, ENTREGADO e INCIDENCIA](/content/figures/sw-editorial/faro-m0-t2-estados-pedido.svg)
 
 **Archivo completo — `pedidos-service/src/main/java/co/reparto/pedidos/pedido/EstadoPedido.java`**
 
@@ -236,17 +219,7 @@ Al finalizar cada módulo verás el porcentaje acumulado del sistema, los archiv
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    M0[0-10%: Base + Estados] --> M1[10-25%: Dominio + DTOs]
-    M1 --> M2[25-45%: APIs + Keycloak + mTLS]
-    M2 --> M3[45-60%: Portal Angular]
-    M3 --> M4[60-75%: App Flutter + AES-GCM]
-    M4 --> M5[75-85%: S3 + Outbox + SQS]
-    M5 --> M6[85-93%: Tests + CI]
-    M6 --> M7[93-100%: Docker + Runbook]
-```
+![Hoja de ruta de FaroLogística 360 del 0% al 100% en ocho módulos](/content/figures/sw-editorial/faro-m0-t3-roadmap-capas.svg)
 
 **Paso 1 — Instalar las herramientas obligatorias por sistema operativo**
 

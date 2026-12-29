@@ -22,13 +22,7 @@ En gestores reactivos como Riverpod, actualizar un campo mutando un objeto o com
 fl13-freezed-inmutable
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  P["presentation (Widgets)"] --> A["application (Riverpod Notifiers)"]
-  A --> D["domain (ProductoModelo puro)"]
-  Data["data (Dio / JSON snake_case)"] -->|"implementa / mapea"| D
-```
+![Clean Architecture en Flutter: presentation depende de application, ambos hacia domain, y data implementa contratos de domain](/content/figures/sw-editorial/fl-m13-clean-architecture.svg)
 
 **Definición real con `@freezed` en `lib/features/catalogo/domain/producto_modelo.dart`:**
 

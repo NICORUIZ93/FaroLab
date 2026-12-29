@@ -22,14 +22,7 @@ En organizaciones con varios equipos trabajando sobre la misma app, muchas bases
 fl20-cubit-vs-bloc
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  UI["Widget UI"] -->|"bloc.add(ConfirmarPedido())"| Ev["Stream de Eventos"]
-  Ev -->|"on<ConfirmarPedido>"| BL["PedidoBloc (Dominio)"]
-  BL -->|"emit(PedidoConfirmado)"| St["Stream de Estados (Equatable)"]
-  St -->|"BlocBuilder / BlocListener"| UI
-```
+![Flujo unidireccional BLoC: Widget emite eventos, PedidoBloc procesa y emite estados Equatable hacia BlocBuilder](/content/figures/sw-editorial/fl-m19-bloc-unidireccional.svg)
 
 **`lib/features/pedidos/presentation/bloc/pedido_cubit.dart` en `aurora_app`:**
 

@@ -18,13 +18,7 @@
 
 El proyecto está completo y separado en módulos, pero sus únicas pruebas son `RepartoApplicationTests` (que la aplicación arranque) y las reglas de ArchUnit. Gracias a los puertos, cada pieza se puede probar sola, con la herramienta más liviana que le sirva. En este capítulo escribes una prueba por capa, de la más rápida a la más completa.
 
-```mermaid
-flowchart TB
-    d["domain: JUnit puro<br/>DineroTest, PedidoTest"] --> a["application: adaptadores falsos<br/>PedidoServiceTest"]
-    a --> w["adapters: @WebMvcTest, @DataJpaTest,<br/>MockRestServiceServer"]
-    w --> t["adapters: Testcontainers<br/>PostgreSQL en Docker"]
-    style d fill:#ffe9a8
-```
+![Capítulo 17: estrategia de pruebas en cuatro capas desde JUnit puro en domain hasta Testcontainers con PostgreSQL](/content/figures/sw-editorial/cc-m17-piramide-pruebas.svg)
 
 #### Ejemplos
 

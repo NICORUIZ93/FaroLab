@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 235" width="860" height="235" role="img" aria-label="Pruebas de contrato e integración">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .wd { fill: none; stroke: #64748B; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="860" height="235" rx="12"/>
+  <rect x="0.75" y="0.75" width="858.5" height="233.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28" y="32" class="t">Pruebas de contrato, unidad e integración en vivo</text>
+      <text x="28" y="50" class="s">Cada componente se valida en aislamiento y luego contra OIDC, mTLS, S3, Outbox y Worker reales</text><rect x="28" y="68" width="300" height="44" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="178" y="85" text-anchor="middle" class="l">PedidoAccessTest + ConductoresTests</text><text x="178" y="101" text-anchor="middle" class="ls">Backend Java / Spring</text><rect x="28" y="124" width="300" height="44" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/><text x="178" y="141" text-anchor="middle" class="l">app.spec.ts (Angular portal)</text><text x="178" y="157" text-anchor="middle" class="ls">UI y contratos HTTP</text><rect x="28" y="180" width="300" height="44" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="178" y="197" text-anchor="middle" class="l">pedido + offline_store + widget tests</text><text x="178" y="213" text-anchor="middle" class="ls">App móvil Flutter</text><rect x="446" y="86" width="386" height="52" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="639" y="107" text-anchor="middle" class="l">verify-live.sh</text><text x="639" y="123" text-anchor="middle" class="ls">OIDC + mTLS + scopes en vivo</text><rect x="446" y="158" width="386" height="52" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="639" y="179" text-anchor="middle" class="l">verify-cloud-local.sh</text><text x="639" y="195" text-anchor="middle" class="ls">S3 + Outbox + SQS + Worker</text><path d="M 328 90 L 386 90 L 386 106 L 444 106" class="w" marker-end="url(#arr)"/><path d="M 328 146 L 386 146 L 386 184 L 444 184" class="w" marker-end="url(#arr)"/><path d="M 328 202 L 404 202 L 404 124 L 444 124" class="w" marker-end="url(#arr)"/></svg>

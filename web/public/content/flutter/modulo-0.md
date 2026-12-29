@@ -43,13 +43,7 @@ Cada programa Dart arranca dentro de `void main()` y ejecuta instrucciones de ar
 fl00-hola-dart
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Setup["Instalar Flutter + Dart"] --> Carpeta["mkdir -p ~/labs/flutter/aurora-app"]
-  Carpeta --> Archivo["hola.dart (void main)"]
-  Archivo -->|"dart run hola.dart"| Salida["Hola, Tienda Aurora"]
-```
+![Flujo inicial de instalación de Flutter y Dart hasta ejecutar hola.dart](/content/figures/sw-editorial/fl-m00-setup-dart.svg)
 
 **Archivo `hola.dart` dentro de `~/labs/flutter/aurora-app`:**
 

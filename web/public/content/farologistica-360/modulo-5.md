@@ -41,14 +41,7 @@ paso: EventoOutboxPublisher publica en SQS los eventos pendientes sin perder nin
 paso: WorkerEvidencia valida el objeto con s3.headObject() y actualiza el estado final a PROCESADA (o envía a DLQ tras 5 fallos).
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Bootstrap[bootstrap-cloud-local.sh] -->|Crea bucket y colas| Floci[Floci :4566]
-    Floci --> Bucket[S3: farologistica-evidencias]
-    Floci --> SQS[SQS: farologistica-procesamiento-evidencias]
-    SQS -->|maxReceiveCount = 5| DLQ[SQS DLQ]
-```
+![Aprovisionamiento local en Floci :4566 con bucket S3 de evidencias, cola SQS y DLQ tras 5 reintentos](/content/figures/sw-editorial/faro-m5-t1-floci-s3-sqs.svg)
 
 **Archivo completo — `scripts/bootstrap-cloud-local.sh`**
 
@@ -220,23 +213,7 @@ Luego `EventoOutboxPublisher` (solo bajo `@Profile("worker")`) lee lotes de 20 p
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-sequenceDiagram
-    participant App as Cliente
-    participant Svc as EvidenciaService
-    participant S3 as Floci S3
-    participant DB as PostgreSQL (Outbox)
-    participant Pub as EventoOutboxPublisher
-    participant SQS as Floci SQS
-    App->>Svc: POST /evidencias (PNG/JPEG + Idempotency-Key)
-    Svc->>S3: PutObject (metadato sha256)
-    Svc->>DB: Guarda EvidenciaPedido + EventoOutbox
-    Svc-->>App: 202 Accepted
-    Pub->>DB: findTop20ByPublicadoEnIsNullOrderByIdAsc()
-    Pub->>SQS: Envía {"evidenciaId": 1}
-    Pub->>DB: evento.marcarPublicado()
-```
+![Secuencia del patrón Outbox transaccional: subida a S3, registro en PostgreSQL, respuesta 202 y publicación mínima en SQS](/content/figures/sw-editorial/faro-m5-t2-outbox-sqs.svg)
 
 **Archivos completos del paquete `co.reparto.pedidos.evidencia` (modelo, repositorios, DTOs y servicio)**
 
@@ -687,16 +664,7 @@ En `ProcesadorEvidencia`, si la evidencia ya figura `PROCESADA` (entrega duplica
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    SQS[Floci SQS] -->|receiveMessage| W[WorkerEvidencia]
-    W --> P[ProcesadorEvidencia]
-    P -->|headObject| S3[(Floci S3)]
-    S3 -->|Existe| OK[Estado = PROCESADA + deleteMessage]
-    P -->|IllegalStateException| Cont[continue al siguiente mensaje -> DLQ]
-    P -->|SdkException| Stop[break -> reintento en siguiente ciclo]
-```
+![Worker de evidencias: consume SQS, verifica headObject en S3, marca PROCESADA o deriva errores a DLQ/reintento](/content/figures/sw-editorial/faro-m5-t3-worker-dlq.svg)
 
 **Archivos completos — `WorkerConfiguration.java`, `ProcesadorEvidencia.java` y `WorkerEvidencia.java`**
 

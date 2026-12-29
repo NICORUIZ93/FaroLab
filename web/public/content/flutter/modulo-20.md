@@ -22,17 +22,7 @@ Una aplicación móvil distribuida en tiendas es un **cliente público**: cualqu
 fl21-oauth-pkce
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-sequenceDiagram
-  participant App as "AuroraApp (PkceHelper)"
-  participant Auth as "Servidor OIDC (Keycloak)"
-  App->>App: "Genera code_verifier (CSPRNG) y challenge S256"
-  App->>Auth: "GET /authorize?code_challenge=...&method=S256"
-  Auth-->>App: "Redirect App Link con ?code=XYZ"
-  App->>Auth: "POST /token (code + code_verifier en texto)"
-  Auth-->>App: "200 OK: access_token + refresh_token"
-```
+![Diagrama de secuencia OAuth 2.0 + PKCE entre AuroraApp y Keycloak con code_verifier y code_challenge SHA-256](/content/figures/sw-editorial/fl-m20-oauth-pkce.svg)
 
 **`lib/features/auth/data/pkce_helper.dart` en `aurora_app`:**
 

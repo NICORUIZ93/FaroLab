@@ -22,14 +22,7 @@ Configurando **Flavors** (`dev`, `staging`, `prod`), cada compilación recibe su
 fl23-flavors-entornos
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Build["flutter build --flavor staging"] --> Flavor["FlavorConfig (staging)"]
-  Flavor --> Pkg["co.aurora.aurora_app.staging"]
-  Flavor --> Url["https://staging.api.tienda-aurora.app"]
-  Flavor --> DI["GetIt.instance (Service Locator)"]
-```
+![Compilación con flavor staging configurando package ID, URL de API y GetIt Service Locator](/content/figures/sw-editorial/fl-m22-flavors-di.svg)
 
 **Configuración Gradle en `android/app/build.gradle.kts` y modelo `FlavorConfig`:**
 

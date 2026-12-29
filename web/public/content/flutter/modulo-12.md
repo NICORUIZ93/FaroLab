@@ -24,14 +24,7 @@ Modelando **`EstadoPermisoGps`** como **`sealed class`** de Dart 3, el compilado
 fl12-permisos-gps
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Perm["EstadoPermisoGps (sealed)"] -->|"PermisoConcedido"| Map["FlutterMap + MarkerLayer"]
-  Perm -->|"PermisoDenegadoTemporal"| Re["Explicar y reintentar"]
-  Perm -->|"PermisoDenegadoPermanente"| Adj["Abrir Ajustes / Dirección manual"]
-  Map <-->|"SeguimientoWsClient + Backoff"| WS["WebSocket (lat, lng)"]
-```
+![Estados sellados de permiso GPS conectados a FlutterMap y cliente WebSocket con backoff](/content/figures/sw-editorial/fl-m12-permisos-gps-ws.svg)
 
 **Modelo de permisos y coordenadas en `lib/mapa/estado_ubicacion.dart`:**
 

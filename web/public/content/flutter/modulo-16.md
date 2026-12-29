@@ -22,14 +22,7 @@ Por eso escuchamos los eventos de compra desde el arranque y modelamos explícit
 fl16-purchase-stream
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  UI["Paywall Aurora Club"] -->|"buyNonConsumable"| Store["App Store / Google Play"]
-  Store -->|"purchaseStream (pending / purchased)"| App["ServicioCompras (arranque global)"]
-  App -->|"POST /api/recibos/verificar"| API["Backend Aurora"]
-  API -->|"valido: true"| Ack["completePurchase (acknowledge)"]
-```
+![Flujo seguro de compras in-app: Paywall, tienda, purchaseStream, verificación en backend y completePurchase](/content/figures/sw-editorial/fl-m16-compras-in-app.svg)
 
 **Modelo base en `lib/features/membresia/data/servicio_compras.dart`:**
 

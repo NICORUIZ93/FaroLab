@@ -37,15 +37,7 @@ paso: Usa docker compose stop y up -d en tu día a día para conservar intactos 
 paso: Audita la cola DLQ (ApproximateNumberOfMessages = 0) y deja AWS solo como fase opcional con presupuesto aprobado.
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Base[Base: postgres + keycloak] --> App[Perfil app: conductores + pedidos]
-    Base --> Cloud[Perfil cloud: floci + evidence-worker]
-    App -->|mTLS + JWT| App
-    App -->|S3 + DB| Cloud
-    Cloud -->|SQS + HeadObject| Floci[(Floci :4566)]
-```
+![Perfiles Docker Compose: base (Postgres + Keycloak), perfil app (conductores + pedidos) y perfil cloud (Floci + worker)](/content/figures/sw-editorial/faro-m7-t1-arquitectura-local-floci.svg)
 
 **Archivos completos — `projects/farologistica-360/Dockerfile`, `.dockerignore` y `docker-compose.yml`**
 
@@ -262,13 +254,7 @@ Para apagar tu equipo sin perder pedidos creados ni objetos en Floci S3, detén 
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Stop[docker compose stop] -->|Conserva volúmenes| Vol[(postgres-data + floci-data)]
-    Vol -->|up -d| Resume[Datos restaurados]
-    Worker[evidence-worker] -->|5 fallos| DLQ[Inspección en DLQ]
-```
+![Persistencia de volúmenes en docker compose stop/up e inspección de mensajes fallidos en DLQ](/content/figures/sw-editorial/faro-m7-t2-persistencia-dlq.svg)
 
 **Runbook diario — detener, reanudar y auditar la cola DLQ**
 
@@ -309,14 +295,7 @@ Por ello el proyecto termina en local. Cualquier paso futuro a AWS debe ejecutar
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Local[Capstone 100% funcional en local] --> Plan[Revisión de IAM, red y costos]
-    Plan --> Gate{¿Aprobación humana y presupuesto?}
-    Gate -->|No| Keep[Continuar en local con Floci sin costo]
-    Gate -->|Sí| AWS[Despliegue separado con rollback probado]
-```
+![Puerta de decisión antes de desplegar en AWS: capstone local sin costo frente a despliegue con presupuesto y rollback](/content/figures/sw-editorial/faro-m7-t3-gate-aws.svg)
 
 **Lista de control previa antes de aprobar una fase AWS**
 

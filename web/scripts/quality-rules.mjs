@@ -227,8 +227,9 @@ function revisarTemas(md, { disciplina }) {
     if (esMatematicas) {
       if (!ejemplos.trim()) problemas.push(`«${nombre}»: «Ejemplos» no tiene contenido`);
     } else if (esProyecto) {
-      if (!bloques(ejemplos, 'animacion').length && !bloques(ejemplos, 'mermaid').length) {
-        problemas.push(`«${nombre}»: los ejemplos necesitan una animación o un diagrama Mermaid`);
+      const tieneFiguraSvg = /!\[[^\]]*\]\(\/content\/figures\/[^)]+\.svg\)/.test(ejemplos);
+      if (!bloques(ejemplos, 'animacion').length && !bloques(ejemplos, 'mermaid').length && !tieneFiguraSvg) {
+        problemas.push(`«${nombre}»: los ejemplos necesitan una animación o un diagrama Mermaid / SVG`);
       }
     } else {
       if (!bloques(ejemplos, 'animacion').length) problemas.push(`«${nombre}»: los ejemplos necesitan una animación de código vivo`);

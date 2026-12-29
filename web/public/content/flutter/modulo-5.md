@@ -22,13 +22,7 @@ La regla de oro es clara: usa **`ref.watch`** dentro de `build()` para suscribir
 fl05-provider-scope
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Scope["ProviderScope (raíz de la app)"] --> Prov["carritoProvider (Notifier)"]
-  Prov -->|"ref.watch en build()"| Badge["Widget muestra cantidad"]
-  Btn["onPressed"] -->|"ref.read(notifier).agregar()"| Prov
-```
+![Flujo reactivo en Riverpod: ProviderScope, carritoProvider, ref.watch en build y ref.read en onPressed](/content/figures/sw-editorial/fl-m05-riverpod-watch-read.svg)
 
 **Dependencia en `pubspec.yaml` y regla de lectura vs escritura:**
 

@@ -22,14 +22,7 @@ Recuerda una regla de seguridad innegociable: cualquier valor compilado en el AP
 fl18-dart-define-entornos
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Env["env/dev.json (APP_ENV + API_BASE_URL)"] -->|"--dart-define-from-file"| Build["Compilación Dart / Flutter"]
-  Build --> Cfg["AppConfig.desdeEntorno()"]
-  Cfg -->|"Captura global"| Hooks["FlutterError / PlatformDispatcher"]
-  Hooks --> Sentry["Sentry + símbolos (build/symbols)"]
-```
+![Inyección de entornos con dart-define-from-file, AppConfig y reporte global de errores a Sentry con símbolos](/content/figures/sw-editorial/fl-m18-dart-define-sentry.svg)
 
 **Archivo `env/dev.json` y clase `AppConfig` en `lib/core/app_config.dart`:**
 

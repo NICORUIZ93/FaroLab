@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 220" width="860" height="220" role="img" aria-label="Decisión AWS">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .wd { fill: none; stroke: #64748B; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="860" height="220" rx="12"/>
+  <rect x="0.75" y="0.75" width="858.5" height="218.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28" y="32" class="t">Despliegue opcional en AWS con puerta de presupuesto y rollback</text>
+      <text x="28" y="50" class="s">El capstone funciona al 100 % en local sin costo; pasar a AWS requiere revisión previa de IAM, red y reversión</text><rect x="20" y="108" width="162" height="54" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="101" y="130" text-anchor="middle" class="l">Capstone local</text><text x="101" y="146" text-anchor="middle" class="ls">100 % funcional</text><rect x="212" y="108" width="170" height="54" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="297" y="130" text-anchor="middle" class="l">Revisión previa</text><text x="297" y="146" text-anchor="middle" class="ls">IAM · red · costos</text><polygon points="486,93 562,135 486,177 410,135" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="486" y="131" text-anchor="middle" class="ls" style="font-weight:700;fill:#0F172A">¿Aprobación y</text><text x="486" y="146" text-anchor="middle" class="ls" style="font-weight:700;fill:#0F172A">presupuesto?</text><rect x="626" y="68" width="212" height="48" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/><text x="732" y="87" text-anchor="middle" class="l">Continuar en local</text><text x="732" y="103" text-anchor="middle" class="ls">Floci sin costo ($0)</text><rect x="626" y="146" width="212" height="52" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="732" y="167" text-anchor="middle" class="l">Despliegue AWS</text><text x="732" y="183" text-anchor="middle" class="ls">Entorno aislado + rollback</text><line x1="182" y1="135" x2="210" y2="135" class="w" marker-end="url(#arr)"/><line x1="382" y1="135" x2="408" y2="135" class="w" marker-end="url(#arr)"/><path d="M 486 93 L 486 92 L 624 92" class="w" marker-end="url(#arr)"/><text x="586" y="84" text-anchor="middle" class="m">No</text><path d="M 486 177 L 486 172 L 624 172" class="w" marker-end="url(#arr-g)"/><text x="586" y="164" text-anchor="middle" class="m">Sí</text></svg>

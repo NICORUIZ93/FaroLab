@@ -22,13 +22,7 @@ Sin embargo, **`AnimatedSwitcher`** tiene una trampa clásica: si sustituyes `Te
 fl09-animated-switcher-key
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Cambio["cantidad: 1 -> 2"] --> Key{"¿Tiene ValueKey(cantidad)?"}
-  Key -->|"No (solo Text)"| Salto["Reemplazo brusco sin animar"]
-  Key -->|"Sí (ValueKey(1) != ValueKey(2))"| Anim["AnimatedSwitcher anima transición"]
-```
+![AnimatedSwitcher necesita ValueKey distinta para animar el cambio de cantidad](/content/figures/sw-editorial/fl-m09-animated-switcher-key.svg)
 
 **Badge reactivo en `lib/widgets/badge_animado.dart`:**
 

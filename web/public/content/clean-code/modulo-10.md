@@ -16,17 +16,7 @@
 
 En el capítulo 9, `Pedido` era un record de cuatro líneas dentro de `Reparto.java`. Ahora el centro del hexágono crece: cada pieza del dominio va en su propio archivo, dentro del paquete `co.reparto.pedidos.domain`, y la ejecutas con `java Main.java`. Estos son exactamente los archivos del servicio final de Reparto.
 
-```mermaid
-flowchart LR
-    main["Main.java<br/>(quien usa el dominio)"] --> pedido
-    subgraph dominio["co.reparto.pedidos.domain"]
-        pedido["Pedido<br/>entidad"] --> id["PedidoId"]
-        pedido --> dinero["Dinero"]
-        pedido --> direccion["Direccion"]
-        pedido --> estado["EstadoPedido"]
-        pedido --> regla["ReglaDeNegocioException"]
-    end
-```
+![Paquete de dominio co.reparto.pedidos.domain con Pedido, PedidoId, Dinero, Direccion, EstadoPedido y ReglaDeNegocioException](/content/figures/sw-editorial/cc-m10-paquete-dominio.svg)
 
 #### Ejemplos
 

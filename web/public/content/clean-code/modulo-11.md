@@ -18,18 +18,7 @@
 
 En el capítulo 10 escribiste el centro del hexágono: el dominio. Ahora construyes la capa que lo rodea, la **aplicación**: el comando con los datos de entrada, el puerto de entrada con su servicio, los dos puertos de salida con adaptadores sencillos y la primera prueba. Todo en un proyecto Gradle de un módulo, todavía sin Spring. Las piezas resaltadas son las nuevas.
 
-```mermaid
-flowchart LR
-    consola["RepartoConsola<br/>adaptador de entrada"] --> uc(["CrearPedidoUseCase<br/>puerto de entrada"])
-    uc --> servicio["PedidoService"]
-    servicio --> dominio["Pedido, Dinero, Direccion…<br/>dominio (capítulo 10)"]
-    servicio --> repo(["PedidoRepository<br/>puerto de salida"])
-    servicio --> notif(["Notificador<br/>puerto de salida"])
-    mem["PedidoRepositoryEnMemoria"] -.-> repo
-    cons["NotificadorEnConsola"] -.-> notif
-    classDef nuevo fill:#fff3bf,stroke:#e8590c,stroke-width:2px,color:#222
-    class consola,uc,servicio,repo,notif,mem,cons nuevo
-```
+![Capítulo 11: RepartoConsola, puertos de entrada y salida, PedidoService y adaptadores en memoria y consola resaltados como nuevos](/content/figures/sw-editorial/cc-m11-casos-uso-puertos.svg)
 
 #### Ejemplos
 

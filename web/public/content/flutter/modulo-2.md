@@ -22,13 +22,7 @@ Cuando colocas un texto largo dentro de un **`Row`** sin acotar su ancho, el tex
 fl02-constraints-expanded
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart TD
-  P["Padre (ej. tarjeta 320px)"] -->|"1. Constraints go down (maxWidth=320)"| R["Row"]
-  R -->|"2. Expanded cede resto tras avatar + precio"| E["Column (Text ellipsis)"]
-  E -->|"3. Size goes up dentro del límite"| P
-```
+![Regla de oro del layout en Flutter: constraints go down, sizes go up con Row y Expanded](/content/figures/sw-editorial/fl-m02-constraints-layout.svg)
 
 **Fragmento clave dentro de `TarjetaProducto` (`Row` seguro en 320 px):**
 

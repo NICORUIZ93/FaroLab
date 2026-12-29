@@ -22,13 +22,7 @@ Así validamos tanto el caso normal (`AURORA20` = 20 %) como las reglas defensiv
 fl10-unit-mocktail
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  U["Unit Tests + mocktail (< 50 ms)"] --> W["WidgetTester + overrides"]
-  W --> I["HttpServer loopback / SQLite FFI"]
-  I --> Cov["flutter test --coverage (lcov.info)"]
-```
+![Flujo de pruebas en Flutter: unit tests con mocktail, WidgetTester, HttpServer loopback y cobertura lcov](/content/figures/sw-editorial/fl-m10-piramide-testing.svg)
 
 **Dependencia de prueba y lógica en `lib/domain/calculadora_descuento.dart`:**
 

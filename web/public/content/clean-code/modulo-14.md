@@ -18,14 +18,7 @@
 
 El servicio ya recibe pedidos por HTTP (capítulo 13), pero los guarda `PedidoRepositoryEnMemoria`, un `HashMap` que se borra cada vez que la aplicación se apaga. En este capítulo escribes otro adaptador para el mismo puerto `PedidoRepository`, uno que guarda en una base de datos, y cambias uno por otro en `PedidoConfig`.
 
-```mermaid
-flowchart LR
-    web["PedidoController"] --> svc["PedidoService"]
-    svc --> puerto(["PedidoRepository<br/>(puerto)"])
-    puerto -.antes.-> mem["PedidoRepositoryEnMemoria"]
-    puerto -->|ahora| jpa["PedidoPersistenceAdapter<br/>(nuevo)"] --> h2[("H2: tabla pedidos")]
-    style jpa fill:#ffe9a8
-```
+![Capítulo 14: reemplazo de PedidoRepositoryEnMemoria por PedidoPersistenceAdapter con H2 detrás del puerto PedidoRepository](/content/figures/sw-editorial/cc-m14-adaptador-jpa.svg)
 
 #### Ejemplos
 

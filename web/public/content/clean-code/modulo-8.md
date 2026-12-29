@@ -20,12 +20,7 @@ En la Parte 1 aprendiste a escribir funciones, clases y pruebas limpias. La Part
 
 Observa en la figura que los adaptadores (web y base de datos) apuntan siempre hacia el dominio; el dominio nunca importa frameworks.
 
-```mermaid
-flowchart LR
-    c8["8 · La idea"] --> c9["9 · Un solo archivo"] --> c10["10 · El dominio"] --> c11["11 · Casos de uso y puertos"] --> c12["12 · Spring Boot"] --> c13["13 a 18 · Web, base de datos, pruebas"]
-    classDef nuevo fill:#fff3bf,stroke:#e8590c,stroke-width:2px,color:#222
-    class c8 nuevo
-```
+![Ruta de arquitectura hexagonal de los capítulos 8 a 18: idea, un archivo, dominio, puertos, Spring Boot y pruebas](/content/figures/sw-editorial/cc-m08-ruta-hexagonal.svg)
 
 #### Ejemplos
 
@@ -202,26 +197,7 @@ Este controlador es solo para leer: todavía no tienes un proyecto de Spring don
 
 **Cómo se hace:** sacas las reglas a una clase que no importa nada de Spring ni de SQL, y lo de afuera la llama. El hexágono es solo un dibujo: no importa que tenga seis lados.
 
-```mermaid
-flowchart LR
-    subgraph afuera1["Afuera: quien usa la aplicación"]
-        web["Web (HTTP)"]
-        cons["Consola"]
-        prueba["Pruebas"]
-    end
-    subgraph hexagono["Adentro: el hexágono"]
-        reglas["Reglas de Reparto<br/>peso máximo, tarifa"]
-    end
-    subgraph afuera2["Afuera: lo que la aplicación usa"]
-        bd[("Base de datos")]
-        correo["Correo / SMS"]
-    end
-    web --> reglas
-    cons --> reglas
-    prueba --> reglas
-    reglas --> bd
-    reglas --> correo
-```
+![Arquitectura hexagonal: adaptadores de entrada, núcleo de reglas de Reparto y adaptadores de salida](/content/figures/sw-editorial/cc-m08-adentro-afuera.svg)
 
 #### Ejemplos
 
@@ -843,17 +819,7 @@ Ahora `adentro` no importa nada y `afuera` importa `adentro`: todas las flechas 
 
 **Cómo se hace:** lees el diagrama de izquierda a derecha y lo comparas con los archivos del proyecto final, agrupados por paquete.
 
-```mermaid
-flowchart LR
-    web["PedidoController<br/>adaptador de entrada"] --> uc(["CrearPedidoUseCase<br/>puerto de entrada"])
-    uc --> servicio["PedidoService<br/>servicio de aplicación"]
-    servicio --> pedido["Pedido, Dinero, Direccion<br/>dominio"]
-    servicio --> repo(["PedidoRepository<br/>puerto de salida"])
-    servicio --> notif(["Notificador<br/>puerto de salida"])
-    jpa["PedidoPersistenceAdapter<br/>adaptador de salida"] -.-> repo
-    aviso["NotificadorEnConsola<br/>adaptador de salida"] -.-> notif
-    config["PedidoConfig<br/>conecta las piezas"] -.-> servicio
-```
+![Mapa de piezas de Reparto: adaptadores, puertos, servicio de aplicación, dominio y configuración](/content/figures/sw-editorial/cc-m08-mapa-reparto.svg)
 
 #### Ejemplos
 

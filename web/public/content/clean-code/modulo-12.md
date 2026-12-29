@@ -18,18 +18,7 @@
 
 En el capítulo 11 conectaste las piezas a mano, en el `main` de la consola. Ahora llevas el mismo código a un proyecto de **Spring Boot**: Spring crea los objetos y los conecta, y `./gradlew bootRun` lo arranca. El dominio, los puertos y el servicio no cambian. Lo nuevo (resaltado) es el proyecto de Spring y la clase `PedidoConfig`, que reemplaza al `main` de la consola.
 
-```mermaid
-flowchart LR
-    app["RepartoApplication<br/>arranca Spring"] --> config["PedidoConfig<br/>@Configuration"]
-    config -->|"@Bean"| servicio["PedidoService"]
-    config -->|"@Bean"| mem["PedidoRepositoryEnMemoria"]
-    config -->|"@Bean"| cons["NotificadorEnConsola"]
-    servicio --> dominio["dominio<br/>(capítulo 10)"]
-    mem -.-> repo(["PedidoRepository"])
-    cons -.-> notif(["Notificador"])
-    classDef nuevo fill:#fff3bf,stroke:#e8590c,stroke-width:2px,color:#222
-    class app,config nuevo
-```
+![Capítulo 12: RepartoApplication y PedidoConfig con @Bean cableando servicio y adaptadores sin anotaciones en el dominio](/content/figures/sw-editorial/cc-m12-spring-config.svg)
 
 #### Ejemplos
 

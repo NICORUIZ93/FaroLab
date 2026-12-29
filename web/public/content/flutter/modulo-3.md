@@ -22,13 +22,7 @@ Todo recurso creado dentro de `State` (como `TextEditingController`, `FocusNode`
 fl03-stateful-ciclo-vida
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Init["initState() · 1 vez"] --> Build["build() · cada setState"]
-  Build -->|"Cambio usuario"| Build
-  Build -->|"Sale de pantalla"| Disp["dispose() · libera controllers"]
-```
+![Ciclo de vida de StatefulWidget: initState una vez, build en cada setState y dispose al salir](/content/figures/sw-editorial/fl-m03-ciclo-vida-stateful.svg)
 
 **Ciclo de vida real en `SelectorCantidad` y `NuevoProductoScreen`:**
 

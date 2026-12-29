@@ -22,14 +22,7 @@
 fl04-go-router-rutas
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  App["MaterialApp.router"] --> Router["GoRouter (initialLocation: /catalogo)"]
-  Router -->|"redirect"| Guard{"¿Autenticado?"}
-  Guard -->|"No en /carrito"| Login["/login"]
-  Guard -->|"Sí (return null)"| Shell["StatefulShellRoute: Catálogo / Carrito"]
-```
+![Navegación declarativa con GoRouter, guardia redirect de autenticación y StatefulShellRoute](/content/figures/sw-editorial/fl-m04-go-router-guard.svg)
 
 **Dependencia instalada en `pubspec.yaml` y arranque base:**
 

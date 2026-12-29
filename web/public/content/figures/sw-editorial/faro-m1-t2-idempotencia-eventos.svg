@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" width="860" height="240" role="img" aria-label="Idempotencia y auditoría">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .wd { fill: none; stroke: #64748B; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="860" height="240" rx="12"/>
+  <rect x="0.75" y="0.75" width="858.5" height="238.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28" y="32" class="t">Idempotencia y auditoría en transiciones de estado</text>
+      <text x="28" y="50" class="s">La clave Idempotency-Key evita duplicar transiciones y detecta colisiones de actor o estado (409)</text><rect x="20" y="114" width="170" height="54" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="105" y="136" text-anchor="middle" class="l">PATCH estado</text><text x="105" y="152" text-anchor="middle" class="ls">+ Idempotency-Key</text><polygon points="312,97 398,141 312,185 226,141" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="312" y="137" text-anchor="middle" class="ls" style="font-weight:700;fill:#0F172A">¿Existe en</text><text x="312" y="152" text-anchor="middle" class="ls" style="font-weight:700;fill:#0F172A">pedido_eventos?</text><rect x="476" y="66" width="188" height="44" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/><text x="570" y="83" text-anchor="middle" class="l">Valida y guarda evento</text><text x="570" y="99" text-anchor="middle" class="ls">Transición nueva</text><rect x="704" y="66" width="136" height="44" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/><text x="772" y="83" text-anchor="middle" class="l">409 Conflict</text><text x="772" y="99" text-anchor="middle" class="ls">Race condition DB</text><rect x="476" y="122" width="238" height="42" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="595" y="138" text-anchor="middle" class="l">200 OK idempotente</text><text x="595" y="154" text-anchor="middle" class="ls">Mismo actor y mismo estado</text><rect x="476" y="176" width="238" height="44" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/><text x="595" y="193" text-anchor="middle" class="l">409 Conflict</text><text x="595" y="209" text-anchor="middle" class="ls">Distinto actor o estado</text><line x1="190" y1="141" x2="224" y2="141" class="w" marker-end="url(#arr)"/><path d="M 312 97 L 312 88 L 474 88" class="w" marker-end="url(#arr)"/><text x="428" y="82" text-anchor="middle" class="m">No</text><line x1="664" y1="88" x2="702" y2="88" class="w" marker-end="url(#arr)"/><text x="683" y="80" text-anchor="middle" class="m">race</text><line x1="398" y1="141" x2="474" y2="141" class="w" marker-end="url(#arr)"/><text x="436" y="133" text-anchor="middle" class="m">Sí (igual)</text><path d="M 312 185 L 312 198 L 474 198" class="w" marker-end="url(#arr-r)"/><text x="418" y="192" text-anchor="middle" class="m">Sí (distinto)</text></svg>

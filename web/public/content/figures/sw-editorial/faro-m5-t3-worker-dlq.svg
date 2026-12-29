@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 235" width="860" height="235" role="img" aria-label="Worker idempotente y DLQ">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .wd { fill: none; stroke: #64748B; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="860" height="235" rx="12"/>
+  <rect x="0.75" y="0.75" width="858.5" height="233.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28" y="32" class="t">Worker idempotente, reintentos transitorios y cola DLQ</text>
+      <text x="28" y="50" class="s">Distingue fallos de datos (continue → DLQ tras 5 intentos) de fallos de infraestructura (break → reintento)</text><rect x="20" y="114" width="114" height="52" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="77" y="135" text-anchor="middle" class="l">Floci SQS</text><text x="77" y="151" text-anchor="middle" class="ls">receiveMessage</text><rect x="166" y="114" width="134" height="52" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="233" y="135" text-anchor="middle" class="l">WorkerEvidencia</text><text x="233" y="151" text-anchor="middle" class="ls">Bucle de lote</text><rect x="332" y="114" width="152" height="52" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/><text x="408" y="135" text-anchor="middle" class="l">ProcesadorEvidencia</text><text x="408" y="151" text-anchor="middle" class="ls">headObject S3</text><rect x="578" y="66" width="258" height="44" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="707" y="83" text-anchor="middle" class="l">Estado = PROCESADA + delete</text><text x="707" y="99" text-anchor="middle" class="ls">Objeto verificado en S3</text><rect x="578" y="122" width="258" height="44" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/><text x="707" y="139" text-anchor="middle" class="l">continue → siguiente → DLQ</text><text x="707" y="155" text-anchor="middle" class="ls">IllegalStateException (dato)</text><rect x="578" y="178" width="258" height="44" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="707" y="195" text-anchor="middle" class="l">break → reintento siguiente ciclo</text><text x="707" y="211" text-anchor="middle" class="ls">SdkException (red / S3)</text><line x1="134" y1="140" x2="164" y2="140" class="w" marker-end="url(#arr)"/><line x1="300" y1="140" x2="330" y2="140" class="w" marker-end="url(#arr)"/><path d="M 484 126 L 530 126 L 530 88 L 576 88" class="w" marker-end="url(#arr-g)"/><text x="530" y="80" text-anchor="middle" class="m">existe</text><line x1="484" y1="144" x2="576" y2="144" class="w" marker-end="url(#arr-r)"/><text x="530" y="136" text-anchor="middle" class="m">estado</text><path d="M 484 156 L 530 156 L 530 200 L 576 200" class="w" marker-end="url(#arr)"/><text x="530" y="214" text-anchor="middle" class="m">SDK</text></svg>

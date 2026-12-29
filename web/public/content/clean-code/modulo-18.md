@@ -16,17 +16,7 @@
 
 Desde el capítulo 9 escribiste, pieza por pieza, el mismo servicio: el dominio (10), los casos de uso y puertos (11), Spring (12), el adaptador web (13), el de persistencia (14), el notificador (15), los módulos y ArchUnit (16) y las pruebas por capa (17). Este capítulo lo recorre completo, lo usa de punta a punta y cierra con los errores que más se ven en proyectos reales.
 
-```mermaid
-flowchart LR
-    curl["curl"] --> web["PedidoController<br/>ErroresWeb"]
-    subgraph application
-        uc(["4 casos de uso"]) --> svc["PedidoService"]
-    end
-    web --> uc
-    svc --> dom["Pedido, Dinero,<br/>Direccion, PedidoId"]
-    svc --> repo(["PedidoRepository"]) --> jpa["PedidoPersistenceAdapter"] --> db[("H2 / PostgreSQL")]
-    svc --> notif(["Notificador"]) --> n2["NotificadorEnConsola<br/>NotificadorRestClient"]
-```
+![Capítulo 18: mapa completo del servicio Reparto con 4 casos de uso, dominio, JPA sobre H2/PostgreSQL y notificadores](/content/figures/sw-editorial/cc-m18-mapa-servicio.svg)
 
 #### Ejemplos
 

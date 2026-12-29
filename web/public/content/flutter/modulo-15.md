@@ -22,14 +22,7 @@ Con **`Isolate.run`**, Dart lanza un isolate secundario con memoria propia (cero
 fl15-isolate-run
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  UI["UI Isolate (16.6 ms @ 60 FPS)"] -->|"Isolate.run(jsonCrudo)"| W1["Isolate secundario (jsonDecode)"]
-  W1 -->|"List<ProductoModelo>"| UI
-  UI <-->|"ReceivePort / SendPort"| W2["Worker Isolate (Isolate.spawn)"]
-  Dart["Código Dart"] -->|"dart:ffi (calloc + free)"| C["Heap nativo C (ffi 2.2.0)"]
-```
+![Concurrencia en Flutter: UI Isolate a 60 FPS delegando trabajo pesado a Isolate.run, Worker Isolate y dart:ffi](/content/figures/sw-editorial/fl-m15-isolates-ffi.svg)
 
 **Decodificación paralela en `lib/core/parser_catalogo_isolate.dart`:**
 

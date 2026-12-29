@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 244" width="860" height="244" role="img" aria-label="Flavors reales (dev, staging, prod) y Service Locator">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0369A1; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .wd { fill: none; stroke: #64748B; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="860" height="244" rx="12"/>
+  <rect x="0.75" y="0.75" width="858.5" height="242.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28" y="32" class="t">Flavors reales (dev, staging, prod) y Service Locator</text><text x="28" y="50" class="s">Un mismo código fuente genera binarios con distinto package ID, backend y dependencias</text><rect x="28" y="120" width="230" height="56" rx="8" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.8"/><text x="143" y="143" text-anchor="middle" class="l">flutter build --flavor staging</text><text x="143" y="159" text-anchor="middle" class="ls">FlavorConfig (staging)</text><rect x="430" y="68" width="400" height="44" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.8"/><text x="630" y="85" text-anchor="middle" class="l">co.aurora.aurora_app.staging</text><text x="630" y="101" text-anchor="middle" class="ls">Application ID / Bundle ID aislado</text><path d="M 258 148 L 308 148 L 308 90 L 428 90" class="w" marker-end="url(#arr)"/><rect x="430" y="122" width="400" height="44" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="630" y="139" text-anchor="middle" class="l">https://staging.api.tienda-aurora.app</text><text x="630" y="155" text-anchor="middle" class="ls">Endpoint de entorno sin cruzar datos</text><path d="M 258 148 L 308 148 L 308 144 L 428 144" class="w" marker-end="url(#arr)"/><rect x="430" y="176" width="400" height="44" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="630" y="193" text-anchor="middle" class="l">GetIt.instance (Service Locator)</text><text x="630" y="209" text-anchor="middle" class="ls">Registra adaptadores del entorno</text><path d="M 258 148 L 308 148 L 308 198 L 428 198" class="w" marker-end="url(#arr)"/></svg>

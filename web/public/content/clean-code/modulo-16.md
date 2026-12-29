@@ -18,21 +18,7 @@
 
 Las piezas de Reparto ya están en su paquete: `domain`, `application`, `adapter` y `config`. Pero los paquetes son solo carpetas: en un solo módulo de Gradle, cualquier clase puede importar cualquier otra, y Spring está disponible para todas. La regla «todo apunta hacia adentro» depende de que nadie se equivoque. En este capítulo haces que la cumplan el compilador y las pruebas.
 
-```mermaid
-flowchart LR
-    subgraph adapters["módulo adapters"]
-        web["web, JPA, notificación,<br/>config, RepartoApplication"]
-    end
-    subgraph application["módulo application"]
-        uc["puertos y PedidoService"]
-    end
-    subgraph domain["módulo domain"]
-        dom["Pedido, Dinero, ..."]
-    end
-    adapters --> application --> domain
-    adapters --> domain
-    style domain fill:#ffe9a8
-```
+![Capítulo 16: separación en tres módulos Maven (adapters, application y domain) con dependencias hacia adentro](/content/figures/sw-editorial/cc-m16-modulos-maven.svg)
 
 #### Ejemplos
 

@@ -16,15 +16,7 @@
 
 En el capítulo 8 viste la idea: las reglas adentro, la tecnología afuera, y puertos y adaptadores en el borde. Aquí la construyes por primera vez, en un solo archivo `Reparto.java` y sin Spring: primero una regla, luego un puerto de salida, después uno de entrada con su servicio y al final cambias el adaptador sin tocar las reglas. El diagrama muestra lo que tendrás al terminar.
 
-```mermaid
-flowchart LR
-    consola["main (consola)<br/>adaptador de entrada"] --> uc(["CrearPedidoUseCase<br/>puerto de entrada"])
-    uc --> servicio["PedidoService"]
-    servicio --> pedido["Pedido<br/>las reglas"]
-    servicio --> repo(["PedidoRepository<br/>puerto de salida"])
-    mem["PedidoRepositoryEnMemoria"] -.-> repo
-    arch["PedidoRepositoryEnArchivo"] -.-> repo
-```
+![Esqueleto hexagonal en un solo archivo con consola, caso de uso, servicio, dominio y dos repositorios](/content/figures/sw-editorial/cc-m09-un-archivo.svg)
 
 #### Ejemplos
 

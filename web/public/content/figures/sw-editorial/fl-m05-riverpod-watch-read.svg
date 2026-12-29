@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 220" width="860" height="220" role="img" aria-label="Riverpod watch y read">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0369A1; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .wd { fill: none; stroke: #64748B; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="860" height="220" rx="12"/>
+  <rect x="0.75" y="0.75" width="858.5" height="218.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28" y="32" class="t">Riverpod: ProviderScope, ref.watch y ref.read</text>
+      <text x="28" y="50" class="s">Usa ref.watch() para redibujar la UI y ref.read() dentro de eventos puntuales como onPressed</text><rect x="28" y="76" width="200" height="52" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.8"/><text x="128" y="97" text-anchor="middle" class="l">ProviderScope</text><text x="128" y="113" text-anchor="middle" class="ls">Contenedor raíz de la app</text><rect x="284" y="76" width="232" height="52" rx="8" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.8"/><text x="400" y="97" text-anchor="middle" class="l">carritoProvider (Notifier)</text><text x="400" y="113" text-anchor="middle" class="ls">Estado centralizado</text><rect x="610" y="76" width="220" height="52" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="720" y="97" text-anchor="middle" class="l">Widget Badge</text><text x="720" y="113" text-anchor="middle" class="ls">Muestra cantidad reactiva</text><rect x="284" y="154" width="232" height="46" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="400" y="172" text-anchor="middle" class="l">Botón onPressed</text><text x="400" y="188" text-anchor="middle" class="ls">Acción puntual del usuario</text><line x1="228" y1="102" x2="282" y2="102" class="w" marker-end="url(#arr)"/><line x1="516" y1="102" x2="608" y2="102" class="w" marker-end="url(#arr)"/><text x="562" y="94" text-anchor="middle" class="m">ref.watch</text><line x1="400" y1="154" x2="400" y2="130" class="w" marker-end="url(#arr)"/><text x="400" y="142" text-anchor="middle" class="m">ref.read(notifier).agregar()</text></svg>

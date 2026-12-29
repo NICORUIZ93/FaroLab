@@ -24,13 +24,7 @@ Recuerda siempre: **Hot Reload solo actualiza código Dart**. Si editas Kotlin o
 fl11-method-channel
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Dart["Dart: DispositivoChannel"] <-->|"MethodChannel / StandardMethodCodec"| Host["Android (Kotlin) / iOS (Swift)"]
-  Host -->|"EventChannel stream"| Dart
-  Pigeon["Pigeon @HostApi (gen)"] -.->|"Evita claves String manuales"| Dart
-```
+![Comunicación Dart con Kotlin y Swift mediante MethodChannel, EventChannel y Pigeon tipado](/content/figures/sw-editorial/fl-m11-platform-channels.svg)
 
 **Declaración base del canal en `lib/nativo/dispositivo_channel.dart`:**
 

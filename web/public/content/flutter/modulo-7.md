@@ -237,14 +237,7 @@ Si la red cae justo cuando el servidor ya procesó la petición, reintentar con 
 fl07-offline-idempotency
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  User["Pedido sin red"] --> Q["INSERT SQLite (idempotency_key)"]
-  Q -->|"Vuelve Wi-Fi: POST + Idempotency-Key"| API["aurora-api"]
-  API -->|"503 / timeout"| Keep["Conserva en SQLite (reintento)"]
-  API -->|"201 Created"| Del["DELETE de cola SQLite"]
-```
+![Patrón Offline-First con cola local SQLite, cabecera Idempotency-Key y reintento seguro](/content/figures/sw-editorial/fl-m07-offline-first.svg)
 
 
 <details>

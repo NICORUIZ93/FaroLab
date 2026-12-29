@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 225" width="860" height="225" role="img" aria-label="Adaptador JPA H2">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .wd { fill: none; stroke: #64748B; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="860" height="225" rx="12"/>
+  <rect x="0.75" y="0.75" width="858.5" height="223.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="24" y="32" class="t">Capítulo 14 · Persistencia JPA detrás del puerto PedidoRepository</text>
+      <text x="24" y="50" class="s">Cambiar de memoria a H2/SQL ocurre solo en el adaptador de salida</text><rect x="24" y="112" width="134" height="52" rx="8" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.8"/><text x="91" y="133" text-anchor="middle" class="l">PedidoController</text><text x="91" y="149" text-anchor="middle" class="ls">web</text><rect x="184" y="112" width="126" height="52" rx="8" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.8"/><text x="247" y="133" text-anchor="middle" class="l">PedidoService</text><text x="247" y="149" text-anchor="middle" class="ls">aplicación</text><rect x="336" y="112" width="148" height="52" rx="22" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.8"/><text x="410" y="133" text-anchor="middle" class="l">PedidoRepository</text><text x="410" y="149" text-anchor="middle" class="ls">puerto</text><rect x="546" y="74" width="184" height="46" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/><text x="638" y="92" text-anchor="middle" class="l">PedidoRepositoryEnMemoria</text><text x="638" y="108" text-anchor="middle" class="ls">antes (desactivado)</text><rect x="546" y="148" width="184" height="52" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="638" y="169" text-anchor="middle" class="l">PedidoPersistenceAdapter</text><text x="638" y="185" text-anchor="middle" class="ls">nuevo (JPA)</text><rect x="754" y="148" width="86" height="52" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/><text x="797" y="169" text-anchor="middle" class="l">H2 · SQL</text><text x="797" y="185" text-anchor="middle" class="ls">tabla pedidos</text><line x1="158" y1="138" x2="182" y2="138" class="w" marker-end="url(#arr)"/><line x1="310" y1="138" x2="334" y2="138" class="w" marker-end="url(#arr)"/><path d="M 484 126 L 512 126 L 512 97 L 544 97" class="wd" marker-end="url(#arr-d)"/><text x="514" y="90" text-anchor="middle" class="m">antes</text><path d="M 484 150 L 512 150 L 512 174 L 544 174" class="w" marker-end="url(#arr)"/><text x="514" y="190" text-anchor="middle" class="m">ahora</text><line x1="730" y1="174" x2="752" y2="174" class="w" marker-end="url(#arr)"/></svg>

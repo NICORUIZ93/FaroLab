@@ -18,15 +18,7 @@
 
 Reparto ya tiene un adaptador de entrada (web) y uno de salida (JPA). Falta el otro lado conducido: avisarle al cliente. El puerto `Notificador` y su adaptador `NotificadorEnConsola` existen desde los capítulos 11 y 12, pero ningún caso de uso los llama. En este capítulo el servicio aprende a avisar y escribes un segundo adaptador que avisa por HTTP.
 
-```mermaid
-flowchart LR
-    web["PedidoController"] --> svc["PedidoService"]
-    svc --> repo(["PedidoRepository"]) --> jpa["PedidoPersistenceAdapter"]
-    svc --> notif(["Notificador<br/>(puerto)"])
-    notif --> consola["NotificadorEnConsola"]
-    notif --> rest["NotificadorRestClient<br/>(nuevo)"] -->|HTTP| msj["servicio de mensajes"]
-    style rest fill:#ffe9a8
-```
+![Capítulo 15: PedidoService conectado a PedidoRepository JPA y al nuevo NotificadorRestClient por HTTP](/content/figures/sw-editorial/cc-m15-adaptador-rest.svg)
 
 #### Ejemplos
 

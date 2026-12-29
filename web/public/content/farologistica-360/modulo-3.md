@@ -45,15 +45,7 @@ paso: authInterceptor añade Authorization: Bearer automáticamente a las llamad
 paso: Cada creación o cambio de estado envía Idempotency-Key para evitar pedidos duplicados ante doble clic o reconexión.
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    App[App / OperationsDashboard] --> Auth[AuthService: keycloak-js PKCE]
-    App --> API[PedidosApiService: fetch + Bearer]
-    Config[portal-config.ts] --> Auth
-    Config --> API
-    API -->|POST / GET / PUT / PATCH| Backend[Pedidos API :8081]
-```
+![Arquitectura del portal Angular: OperationsDashboard, AuthService PKCE, PedidosApiService y Pedidos API](/content/figures/sw-editorial/faro-m3-t1-portal-angular.svg)
 
 **Paso 1 — Crear la app Angular e instalar `keycloak-js`**
 
@@ -298,16 +290,7 @@ Al abrir la pantalla (`ngOnInit`), el portal pregunta silenciosamente a Keycloak
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-stateDiagram-v2
-    [*] --> SinSesion
-    SinSesion --> Cargando: login exitoso
-    Cargando --> Vacio: respuesta []
-    Cargando --> Lista: respuesta con pedidos
-    Cargando --> Error: fallo HTTP / Keycloak
-    Error --> Cargando: pulsar Actualizar
-```
+![Máquina de estados de UI en el portal: SinSesion, Cargando, Vacio, Lista y Error con reintento](/content/figures/sw-editorial/faro-m3-t2-estados-ui-portal.svg)
 
 **Archivo completo — `src/app/operations-dashboard.ts`**
 
@@ -516,14 +499,7 @@ Al completar `operations-dashboard.scss` y `app.spec.ts`, ya puedes probar y com
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Teclado[Tab / Enter] --> Form[Formulario crear pedido]
-    Form --> Grid[Grid responsive: 2 cols -> 1 col]
-    Grid --> Card[Tarjeta Pedido]
-    Card --> Actions[Asignar / Transiciones / Evidencia]
-```
+![Flujo accesible por teclado y diseño responsive de 2 columnas a 1 columna en tarjetas de pedido](/content/figures/sw-editorial/faro-m3-t3-accesibilidad-responsive.svg)
 
 **Archivo completo — `src/app/operations-dashboard.html`**
 

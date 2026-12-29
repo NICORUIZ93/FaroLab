@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 265" width="860" height="265" role="img" aria-label="Estrategia de pruebas">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .wd { fill: none; stroke: #64748B; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="860" height="265" rx="12"/>
+  <rect x="0.75" y="0.75" width="858.5" height="263.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="24" y="32" class="t">Capítulo 17 · Estrategia de pruebas por capa hexagonal</text>
+      <text x="24" y="50" class="s">De más rápidas y aisladas (arriba) a integración real con base de datos en contenedor (abajo)</text><rect x="130" y="70" width="600" height="38" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="430" y="93" text-anchor="middle" class="l">1. domain · JUnit puro — DineroTest, PedidoTest — milisegundos, sin Spring</text><line x1="430" y1="108" x2="430" y2="116" class="w" marker-end="url(#arr)"/><rect x="100" y="118" width="660" height="38" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="430" y="141" text-anchor="middle" class="l">2. application · adaptadores falsos — PedidoServiceTest — prueba casos de uso en memoria</text><line x1="430" y1="156" x2="430" y2="164" class="w" marker-end="url(#arr)"/><rect x="70" y="166" width="720" height="38" rx="8" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.8"/><text x="430" y="189" text-anchor="middle" class="l">3. adapters · slices de Spring — @WebMvcTest, @DataJpaTest, MockRestServiceServer</text><line x1="430" y1="204" x2="430" y2="212" class="w" marker-end="url(#arr)"/><rect x="40" y="214" width="780" height="38" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/><text x="430" y="237" text-anchor="middle" class="l">4. adapters · Testcontainers — PostgreSQL real en Docker de extremo a extremo</text></svg>

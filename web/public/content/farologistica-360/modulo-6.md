@@ -43,13 +43,7 @@ paso: Scripts de aceptación en vivo (verify-live.sh y verify-cloud-local.sh) pr
 paso: GitHub Actions (.github/workflows/ci.yml) ejecuta los 4 jobs en cada push y desmonta contenedores al terminar.
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    U1[PedidoAccessTest + ConductoresTests] --> L1[verify-live.sh: OIDC + mTLS + scopes]
-    U2[app.spec.ts: Angular portal] --> L2[verify-cloud-local.sh: S3 + Outbox + Worker]
-    U3[pedido + offline_store + widget tests] --> L1
-```
+![Matriz de pruebas: unitarias backend, portal Angular y móvil Flutter hacia scripts verify-live.sh y verify-cloud-local.sh](/content/figures/sw-editorial/faro-m6-t1-pruebas-contrato.svg)
 
 **Archivos completos — Configuración de pruebas y pruebas Java + Flutter**
 
@@ -727,14 +721,7 @@ En `.github/workflows/ci.yml` unimos las cuatro validaciones del proyecto: porta
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Push[Push / PR a main] --> Web[web: Angular test + build + E2E]
-    Push --> Back[farologistica-backend: JDK 25 ./gradlew test]
-    Push --> Mob[farologistica-mobile: Flutter analyze + test]
-    Back --> Live[farologistica-live: Compose + Floci + verify-*.sh]
-```
+![Pipeline CI/CD en Push/PR a main con trabajos paralelos web, backend JDK 25, mobile Flutter y farologistica-live](/content/figures/sw-editorial/faro-m6-t2-pipeline-ci.svg)
 
 **Fragmento completo del workflow de aceptación en `.github/workflows/ci.yml`**
 
@@ -833,14 +820,7 @@ Nunca relajes reglas de seguridad para que pase una prueba. Verifica primero `do
 
 #### Ejemplos
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'actorBkg': '#dbeafe', 'actorBorder': '#2563eb', 'actorTextColor': '#0f172a', 'signalColor': '#334155', 'labelBoxBkgColor': '#f8fafc', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-    Error[Error en prueba] --> PS[docker compose ps]
-    PS --> Health["Salud: /actuator/health :8081 y mTLS :8082"]
-    Health --> Logs[docker compose logs --tail=80]
-    Logs --> Fix[Corregir causa raíz y re-ejecutar verify]
-```
+![Runbook de diagnóstico: error en prueba, docker compose ps, endpoints actuator/health, logs y re-ejecución de verify](/content/figures/sw-editorial/faro-m6-t3-runbook-salud.svg)
 
 **Diagnóstico rápido de salud y errores reales más frecuentes**
 

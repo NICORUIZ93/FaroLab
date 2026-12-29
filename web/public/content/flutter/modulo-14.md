@@ -24,13 +24,7 @@ Usando archivos **ARB** (`app_es.arb` y `app_en.arb`) con sintaxis **ICU** (`{co
 fl14-arb-plurales
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  ARB["app_es.arb + app_en.arb (ICU)"] -->|"gen-l10n / Intl"| L10n["FormateadorLocal tipado"]
-  Code["Código Dart"] -->|"analysis_options.yaml (strict)"| Lint["flutter analyze --fatal-infos"]
-  Lint --> CI["dart format + flutter test (CI)"]
-```
+![Flujo de internacionalización ARB/ICU y pipeline de calidad flutter analyze, dart format y flutter test](/content/figures/sw-editorial/fl-m14-l10n-lint-ci.svg)
 
 **Diccionario español `lib/l10n/app_es.arb` (5 líneas válidas):**
 

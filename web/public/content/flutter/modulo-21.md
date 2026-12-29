@@ -24,17 +24,7 @@ Cuando la app está abierta en pantalla, ni Android ni iOS dibujan el banner sup
 fl22-fcm-ciclo
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart TD
-  Push["Push FCM entrante"] --> Estado{"¿Estado de AuroraApp?"}
-  Estado -->|"Terminated (cerrada)"| Init["getInitialMessage() al arrancar"]
-  Estado -->|"Background (minimizada)"| Open["onMessageOpenedApp.listen"]
-  Estado -->|"Foreground (en pantalla)"| Local["onMessage -> flutter_local_notifications"]
-  Init --> Valid["EnrutadorNotificaciones (lista blanca)"]
-  Open --> Valid
-  Local --> Valid
-```
+![Enrutamiento de notificaciones Push FCM según estado de la app: terminated, background o foreground](/content/figures/sw-editorial/fl-m21-push-fcm-estados.svg)
 
 **Contrato de arranque FCM en el Composition Root:**
 

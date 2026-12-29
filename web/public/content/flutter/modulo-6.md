@@ -22,14 +22,7 @@ Con **`BaseOptions`** en `Dio` fijamos la URL base (`http://10.0.2.2:8080` desde
 fl06-dio-timeouts
 ```
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  UI["Pantalla Catálogo"] -->|"CancelToken + GET"| Repo["CatalogoRepository"]
-  Repo -->|"BaseOptions + Interceptor Bearer"| Dio["Dio 5.11.1"]
-  Dio -->|"HTTP loopback / aurora-api"| API["GET /api/catalogo"]
-  API -->|"200 / Timeout / 500"| Seal["ResultadoRed (Exito / Cancelado / Error)"]
-```
+![Capas de red en Flutter con CatalogoRepository, Dio, CancelToken, API y ResultadoRed sellado](/content/figures/sw-editorial/fl-m06-dio-red.svg)
 
 **Dependencia en `pubspec.yaml` y configuración base de `Dio`:**
 

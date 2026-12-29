@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 195" width="860" height="195" role="img" aria-label="Adaptador web PedidoController">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .wd { fill: none; stroke: #64748B; stroke-width: 1.7; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="860" height="195" rx="12"/>
+  <rect x="0.75" y="0.75" width="858.5" height="193.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="24" y="32" class="t">Capítulo 13 · Adaptador web HTTP (PedidoController)</text>
+      <text x="24" y="50" class="s">El controlador traduce JSON y códigos HTTP hacia los casos de uso sin modificar el hexágono</text><rect x="24" y="102" width="120" height="52" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/><text x="84" y="123" text-anchor="middle" class="l">curl / web</text><text x="84" y="139" text-anchor="middle" class="ls">cliente HTTP</text><rect x="180" y="102" width="144" height="52" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="252" y="123" text-anchor="middle" class="l">PedidoController</text><text x="252" y="139" text-anchor="middle" class="ls">nuevo adaptador</text><rect x="352" y="68" width="344" height="108" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="364" y="86" class="ls" style="font-weight:700;fill:#334155">El hexágono (ya existe)</text><rect x="368" y="102" width="118" height="52" rx="22" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.8"/><text x="427" y="123" text-anchor="middle" class="l">Casos de uso</text><text x="427" y="139" text-anchor="middle" class="ls">Crear / Consultar</text><rect x="506" y="102" width="92" height="52" rx="8" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.8"/><text x="552" y="132" text-anchor="middle" class="l">PedidoService</text><rect x="616" y="102" width="66" height="52" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="649" y="132" text-anchor="middle" class="l">Pedido</text><rect x="724" y="102" width="114" height="52" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/><text x="781" y="123" text-anchor="middle" class="l">EnMemoria</text><text x="781" y="139" text-anchor="middle" class="ls">repositorio</text><line x1="144" y1="128" x2="178" y2="128" class="w" marker-end="url(#arr)"/><text x="161" y="121" text-anchor="middle" class="m">HTTP</text><line x1="324" y1="128" x2="366" y2="128" class="w" marker-end="url(#arr)"/><line x1="486" y1="128" x2="504" y2="128" class="w" marker-end="url(#arr)"/><line x1="598" y1="128" x2="614" y2="128" class="w" marker-end="url(#arr)"/><path d="M 552 154 L 552 170 L 780 170 L 780 156" class="w" marker-end="url(#arr)"/></svg>
