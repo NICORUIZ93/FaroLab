@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![Tubería reactiva de Combine: Publisher, operadores debounce y map, y Subscriber con AnyCancellable](/content/figures/sw-editorial/ios-m7-combine-flujos.svg)
+
 El buscador de la app recibe lo que el usuario teclea, letra por letra. Eso no es un valor: es una **secuencia de valores en el tiempo**. Combine describe esas secuencias como tuberías: algo las **publica**, algo las **recibe**.
 
 **Para qué sirve:** reaccionar a una secuencia de eventos con una descripción declarativa, en vez de callbacks sueltos.

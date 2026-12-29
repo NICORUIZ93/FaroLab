@@ -22,6 +22,8 @@
 
 #### Explicación
 
+![Pipeline de captura, compresión y subida multipart de imágenes en Flutter](/content/figures/sw-editorial/flt-m23-camara-multipart.svg)
+
 **Para qué sirve:** casi toda app necesita que el usuario aporte una imagen: foto de perfil, foto del producto que vende, comprobante de pago. `image_picker` abre la cámara del sistema o el selector de galería y te devuelve el archivo elegido como un `XFile` (una referencia a un archivo, con su ruta).
 
 **Cómo se hace:** agregas el paquete y declaras los permisos en cada plataforma. En Android van en `android/app/src/main/AndroidManifest.xml`; en iOS, en `ios/Runner/Info.plist` con un texto que le explica al usuario **por qué** pides la cámara (iOS rechaza la app en revisión si ese texto falta).

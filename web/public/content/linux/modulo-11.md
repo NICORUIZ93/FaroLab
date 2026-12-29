@@ -38,6 +38,8 @@ lista
 
 #### Explicación
 
+![Endurecimiento en capas de un servidor Linux: firewall ufw/nftables, SSH por llaves, fail2ban y actualizaciones](/content/figures/sw-editorial/linux-m11-hardening-capas.svg)
+
 Un **firewall** decide qué conexiones entran. La política segura es negar todo lo entrante y abrir solo lo necesario.
 
 `ufw` es la forma sencilla de configurar el filtro del kernel (nftables).

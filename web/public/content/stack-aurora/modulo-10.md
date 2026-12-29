@@ -96,6 +96,8 @@ typescript@5.9.3
 
 #### Explicación
 
+![Integración del cliente web React con la API de Stack Aurora mediante estado tipado y manejo de caché](/content/figures/sw-editorial/sa-m10-react-cliente.svg)
+
 Un **componente** es una función que devuelve **JSX**, una escritura parecida a HTML dentro de TypeScript. Las **props** son sus datos de entrada.
 
 Las llaves `{}` insertan valores, y con una condición se decide qué mostrar. Si cambian las props, cambia lo que se pinta: no se toca el documento a mano.

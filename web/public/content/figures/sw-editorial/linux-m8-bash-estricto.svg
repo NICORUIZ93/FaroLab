@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Scripting Bash profesional: modo estricto y limpieza segura">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Scripting Bash profesional: modo estricto y limpieza segura</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Un script sin modo estricto sigue ejecutándose tras un error y puede borrar datos por accidente</text>
+  <rect x="28" y="96" width="162" height="92" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="109" y="136.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">set -e</text>
+  <text x="109" y="162.24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Detiene si un comando falla</text>
+  <rect x="212" y="96" width="162" height="92" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="293" y="136.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">set -u</text>
+  <text x="293" y="162.24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Falla en variable vacía</text>
+  <rect x="396" y="96" width="162" height="92" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="477" y="136.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">set -o pipefail</text>
+  <text x="477" y="162.24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Detecta fallos en pipes</text>
+  <rect x="580" y="96" width="152" height="92" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="656" y="136.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">trap cleanup</text>
+  <text x="656" y="162.24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Limpia temporales al salir</text>
+  <rect x="85" y="222" width="590" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <text x="380" y="255.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Entrecomilla siempre "$var" y valida tus scripts con shellcheck antes de llevarlos a producción</text>
+  
+</svg>

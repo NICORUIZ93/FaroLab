@@ -83,6 +83,8 @@ typescript@5.9.3
 
 #### Explicación
 
+![Flujo seguro de pasarela de pagos AuroraPay con clave de idempotencia y webhook firmado con HMAC](/content/figures/sw-editorial/sa-m6-pagos-idempotencia.svg)
+
 Si la red corta la respuesta, el cliente no sabe si cobraste y **reintenta**. Sin defensa, paga dos veces.
 
 El cliente genera una **clave de idempotencia** por cada intento de compra y la repite en los reintentos. El servidor, ante una clave conocida, devuelve el resultado anterior sin volver a cobrar.

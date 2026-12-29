@@ -12,6 +12,8 @@
 
 #### Explicación
 
+![Jerarquía de un Test Plan en Apache JMeter: Thread Group, Samplers, Extractors, Assertions y Listeners](/content/figures/sw-editorial/pc-m4-jmeter-plan.svg)
+
 **Apache JMeter** hace lo mismo que k6: finge ser muchos usuarios y mide cuánto tarda el servidor. Lleva muchos años en uso y es probable que lo encuentres en el trabajo.
 
 La prueba no se escribe en JavaScript. Es un **plan de pruebas**: un archivo `.jmx` escrito en XML, que se puede armar con una ventana o a mano.

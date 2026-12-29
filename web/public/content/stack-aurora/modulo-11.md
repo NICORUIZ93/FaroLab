@@ -38,6 +38,8 @@ grep -E "^  (flutter|material_ui|flutter_test):" pubspec.yaml
 
 #### Explicación
 
+![Integración del cliente móvil Flutter con Stack Aurora: Riverpod, Dio con interceptor JWT y almacenamiento offline](/content/figures/sw-editorial/sa-m11-flutter-cliente.svg)
+
 En Flutter todo lo visible es un **widget**: un objeto que describe un trozo de pantalla. Se combinan unos dentro de otros formando un árbol.
 
 Un `StatelessWidget` depende solo de lo que recibe. Cambian los datos, se vuelve a construir.

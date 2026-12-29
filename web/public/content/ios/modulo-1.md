@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![Orden de modificadores en SwiftUI: padding antes de background frente a background antes de padding](/content/figures/sw-editorial/ios-m1-swiftui-modificadores.svg)
+
 La app de la ruta muestra cada envío en una tarjeta: guía, destinatario, barrio y estado. La primera versión es una sola vista enorme con todo dentro. Cuando el estado aparece también en el detalle y en el historial, alguien copia y pega el bloque, y al cambiar el color de «Fallido» se le olvida una copia.
 
 **Para qué sirve:** en SwiftUI una pantalla es una **descripción**, no una orden de dibujo. Se escribe como un árbol de vistas pequeñas, cada una con un solo trabajo, y se reutilizan como piezas del sistema.

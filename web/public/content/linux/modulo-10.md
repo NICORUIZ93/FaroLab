@@ -38,6 +38,8 @@ lista
 
 #### Explicación
 
+![Automatización periódica en Linux con cron o systemd timers, bloqueo flock y rotación logrotate](/content/figures/sw-editorial/linux-m10-cron-timers.svg)
+
 **cron** ejecuta órdenes a horas fijas. Cinco campos: minuto, hora, día del mes, mes y día de la semana. `30 2 * * *` es «todos los días a las 02:30».
 
 Los errores típicos: cron usa `/bin/sh` y **no carga tu perfil** (usa rutas completas), no empieza en tu carpeta (usa `cd`) y la salida se pierde si no la rediriges.

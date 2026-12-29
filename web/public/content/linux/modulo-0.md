@@ -58,6 +58,8 @@ lista
 
 #### Explicación
 
+![Anatomía de un comando Linux y jerarquía básica del sistema de archivos desde la raíz](/content/figures/sw-editorial/linux-m0-terminal-anatomia.svg)
+
 El programa que lee tus órdenes se llama **shell** (aquí, Bash). El texto antes del cursor se llama *prompt*.
 
 Los archivos forman un árbol que empieza en `/`. Tu carpeta personal se abrevia `~`.

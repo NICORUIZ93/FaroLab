@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Proyecto final Linux: arquitectura operativa de un servidor real">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Proyecto final Linux: arquitectura operativa de un servidor real</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Integra aprovisionamiento, servicios, observabilidad, respaldos y endurecimiento en un solo sistema</text>
+  <rect x="28" y="92" width="162" height="98" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="109" y="135.12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Acceso y Red</text>
+  <text x="109" y="162.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">SSH Ed25519 + ufw</text>
+  <rect x="212" y="92" width="162" height="98" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="293" y="135.12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Servicios</text>
+  <text x="293" y="162.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">systemd + usuario sin root</text>
+  <rect x="396" y="92" width="162" height="98" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="477" y="135.12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Automatización</text>
+  <text x="477" y="162.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">timers + flock + backups</text>
+  <rect x="580" y="92" width="152" height="98" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.8"/>
+  <text x="656" y="135.12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Diagnóstico</text>
+  <text x="656" y="162.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">journalctl + métricas</text>
+  <rect x="85" y="224" width="590" height="58" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <text x="380" y="256.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Un servidor profesional es reproducible, observable, respaldado y capaz de recuperarse solo tras reinicios</text>
+  
+</svg>

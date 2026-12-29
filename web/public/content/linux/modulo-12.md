@@ -38,6 +38,8 @@ lista
 
 #### Explicación
 
+![Control de acceso obligatorio MAC con SELinux y AppArmor complementando permisos DAC tradicionales](/content/figures/sw-editorial/linux-m12-mac-selinux-apparmor.svg)
+
 Los permisos `rwx` los decide el dueño. El **control obligatorio** (MAC) añade una política que ni `root` se salta sin cambiarla.
 
 **SELinux** (Fedora, RHEL) pone una **etiqueta** a cada proceso y archivo, y solo permite las combinaciones de la política.

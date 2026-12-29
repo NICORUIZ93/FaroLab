@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![Estrategia de pruebas automatizadas en iOS: Swift Testing unitarias, integración con dobles y XCUITest](/content/figures/sw-editorial/ios-m9-pruebas-piramide.svg)
+
 Una prueba es un programa que ejecuta tu código con un caso conocido y compara el resultado con lo esperado. Si nadie la ejecuta con frecuencia, el primer cambio descuidado rompe la tarifa sin que nadie se entere.
 
 **Para qué sirve:** detectar en segundos que un cambio rompió una regla, antes de que lo vea una persona.

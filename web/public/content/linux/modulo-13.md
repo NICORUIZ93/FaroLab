@@ -36,6 +36,8 @@ lista
 
 #### Explicación
 
+![Suite operativa completa de servidor Linux en producción integrando red, systemd, respaldos y seguridad](/content/figures/sw-editorial/linux-m13-suite-operativa.svg)
+
 El proyecto reúne inventario, errores del log, respaldo verificado y auditoría en **un solo comando**.
 
 La regla: si un paso crítico falla, el guion **se detiene** y sale con código distinto de cero. Nada de «todo en verde» falso.

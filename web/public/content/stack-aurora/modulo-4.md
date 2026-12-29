@@ -89,6 +89,8 @@ typescript@5.9.3
 
 #### Explicación
 
+![Comunicación resiliente entre microservicios con API Gateway, timeouts, circuit breaker y propagación de contexto](/content/figures/sw-editorial/sa-m4-microservicios-resiliencia.svg)
+
 Un servicio es **dueño** de sus datos: pedidos no lee la base de usuarios, le pregunta por HTTP. Así usuarios puede cambiar su base sin romper a nadie.
 
 Pedidos guarda solo `usuarioId` y pide el nombre cuando lo necesita. Siempre con **tiempo límite**: sin él, un servicio lento deja colgado al que lo llama.

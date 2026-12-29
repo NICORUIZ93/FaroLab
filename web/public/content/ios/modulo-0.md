@@ -20,6 +20,8 @@ Este curso usa **Swift**. En este módulo 0 trabajas directo en la terminal con 
 
 #### Explicación
 
+![Fundamentos de Swift: inmutabilidad con let, seguridad de nulos Optional y tipos por valor struct](/content/figures/sw-editorial/ios-m0-swift-tipos.svg)
+
 La bodega envía la ruta del día como líneas de texto: `EN-4472;Luis Pardo;;800;`. Ese envío no tiene teléfono, y es normal. Otra línea trae `cero` en el peso, y eso no es normal: es un error. Un lector de códigos de barras devuelve `EN-44X1` porque leyó mal un dígito. Un programa que trate todo como si siempre estuviera completo se cae en la calle, con el repartidor esperando.
 
 **Para qué sirve:** Swift escribe «puede faltar» **en el tipo**. Un teléfono que puede faltar es `String?` (un **opcional**); uno que no puede faltar es `String`. El compilador no te deja usar un `String?` donde se espera un `String`: te obliga a decidir qué hacer cuando no hay valor.

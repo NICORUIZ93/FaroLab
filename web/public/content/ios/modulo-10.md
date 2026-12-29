@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![Rendimiento y accesibilidad en iOS: presupuesto de 16 ms por cuadro, Instruments, VoiceOver y Dynamic Type](/content/figures/sw-editorial/ios-m10-rendimiento-a11y.svg)
+
 «Esto debe de ser lento» es una opinión; el reloj es un dato. Optimizar sin medir cambia código que funcionaba para arreglar algo que no era el problema, y a veces lo rompe.
 
 **Para qué sirve:** saber **cuánto** cuesta algo, comprobar que una versión «mejorada» de verdad lo es, y asegurarse de que no cambió el resultado.

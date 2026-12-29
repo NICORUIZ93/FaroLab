@@ -83,6 +83,8 @@ typescript@5.9.3
 
 #### Explicación
 
+![Pipeline CI/CD de Stack Aurora: lint y pruebas, imagen multi-stage, despliegue y healthcheck /ready](/content/figures/sw-editorial/sa-m8-cicd-despliegue.svg)
+
 Una **imagen** es un paquete cerrado con el sistema base, Node, tus dependencias y tu código. Un **contenedor** es esa imagen en ejecución, aislada del resto.
 
 El `Dockerfile` es la receta, paso a paso. El orden importa: cada paso queda en caché y solo se repite si cambia lo que usa.

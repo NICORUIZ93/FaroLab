@@ -19,6 +19,8 @@ En Windows usa la terminal Ubuntu de WSL. La primera vez, Docker descarga las im
 
 #### Explicación
 
+![Ciclo básico de una prueba de carga: generador de usuarios virtuales, sistema bajo prueba y métricas clave](/content/figures/sw-editorial/pc-m0-anatomia-prueba.svg)
+
 Una **prueba de carga** es pedirle muchas cosas a la vez a un programa para ver cómo responde antes de que lo hagan las personas de verdad.
 
 Necesitas algo que probar. Vas a usar una tienda muy pequeña con dos direcciones: `/productos`, que responde de inmediato, y `/reporte`, que tarda 100 milisegundos en calcularse.

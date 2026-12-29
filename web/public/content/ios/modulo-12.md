@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![Arquitectura de iOS en producción: Keychain para tokens, ATS/TLS, OSLog estructurado y sincronización offline](/content/figures/sw-editorial/ios-m12-produccion-segura.svg)
+
 Un token de sesión o una contraseña no se guardan en `UserDefaults` ni en un archivo: ahí quedan en texto claro, en el respaldo del dispositivo y en cualquier copia de la app.
 
 **Para qué sirve:** que un secreto solo lo lea tu app, cifrado por el sistema, y que desaparezca cuando tú lo decidas.

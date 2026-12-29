@@ -38,6 +38,8 @@ lista
 
 #### Explicación
 
+![Capas de almacenamiento en Linux: discos físicos, RAID, volúmenes LVM, sistema de archivos y punto de montaje](/content/figures/sw-editorial/linux-m5-almacenamiento-lvm.svg)
+
 `tar` junta muchos archivos en uno y `-z` lo comprime. `c` crea, `t` lista, `x` extrae y `f` indica el archivo.
 
 Una **huella SHA-256** cambia si cambia un solo byte. Guárdala y comprueba con `sha256sum -c`.

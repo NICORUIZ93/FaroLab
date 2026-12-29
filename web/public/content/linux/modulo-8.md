@@ -38,6 +38,8 @@ lista
 
 #### Explicación
 
+![Buenas prácticas de scripting Bash profesional con modo estricto set -euo pipefail y trap de limpieza](/content/figures/sw-editorial/linux-m8-bash-estricto.svg)
+
 Por defecto Bash **sigue** después de un error. `set -e` detiene el guion al fallar una orden, `-u` al usar una variable no definida y `-o pipefail` hace que un pipe falle si falla cualquiera de sus partes.
 
 Sin comillas, `$var` se parte en palabras y expande comodines. Escribe siempre `"$var"`.

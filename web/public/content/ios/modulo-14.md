@@ -13,6 +13,8 @@
 
 #### Explicación
 
+![Arquitectura por capas de una app iOS completa: Vistas SwiftUI, ViewModels, Dominio y Repositorios](/content/figures/sw-editorial/ios-m14-arquitectura-capas.svg)
+
 Una app crece. Si las reglas del negocio (qué envío va primero) están mezcladas con la pantalla y la red, cada cambio rompe tres cosas y nada se puede probar sin abrir el simulador.
 
 **Para qué sirve:** que lo más importante de la app, sus reglas, viva en un lugar pequeño, sin dependencias, que se prueba en segundos.

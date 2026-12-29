@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Cirugía de texto en Linux: grep → sed → awk">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Cirugía de texto en Linux: grep → sed → awk</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Combina herramientas pequeñas con | (pipe) para analizar gigabytes de logs sin cargar todo en RAM</text>
+  <rect x="26" y="100" width="146" height="86" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="99" y="137.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">access.log</text>
+  <text x="99" y="161.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Entrada en flujo</text>
+  <rect x="204" y="100" width="152" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="280" y="137.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">grep "500"</text>
+  <text x="280" y="161.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Filtra líneas clave</text>
+  <rect x="388" y="100" width="152" height="86" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="464" y="137.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">sed s/a/b/g</text>
+  <text x="464" y="161.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Limpia / transforma</text>
+  <rect x="572" y="100" width="162" height="86" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="653" y="137.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">awk {print $7}</text>
+  <text x="653" y="161.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Extrae columnas / suma</text>
+  <line x1="172" y1="143" x2="200" y2="143" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="356" y1="143" x2="384" y2="143" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-a)"/>
+  <line x1="540" y1="143" x2="568" y2="143" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
+  <rect x="95" y="222" width="570" height="58" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <text x="380" y="254.48000000000002" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Cierra con | sort | uniq -c | sort -rn para obtener el Top 10 de errores en una sola línea</text>
+  
+</svg>

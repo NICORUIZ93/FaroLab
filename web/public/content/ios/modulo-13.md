@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![SwiftUI avanzado: protocolo Layout personalizado, animaciones spring e interoperabilidad con UIKit](/content/figures/sw-editorial/ios-m13-swiftui-avanzado.svg)
+
 Una animación bien hecha se siente natural; una mal hecha marea o llega tarde. Pero «se ve bien» no es una comprobación: dos personas no coinciden y nadie lo repite en cada versión.
 
 **Para qué sirve:** elegir y ajustar un movimiento con números (cuánto se pasa, cuánto tarda en asentarse) y respetar a quien tiene activado «Reducir movimiento».

@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![Flujo de publicación en App Store: CI, firma de código, TestFlight, App Review y lanzamiento gradual](/content/figures/sw-editorial/ios-m11-appstore-release.svg)
+
 Cada subida a la tienda necesita una versión que la gente ve (`1.0`) y un número de compilación que solo importa a Apple (`1`, `2`, `3`…). Confundirlos es la causa más común de una subida rechazada.
 
 **Para qué sirve:** identificar cada compilación sin ambigüedad y poder tener, en el mismo teléfono, la app de prueba y la real.

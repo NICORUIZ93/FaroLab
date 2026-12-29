@@ -38,6 +38,8 @@ lista
 
 #### Explicación
 
+![Tubería de procesamiento de texto Unix combinando grep para filtrar, sed para sustituir y awk para columnas](/content/figures/sw-editorial/linux-m2-grep-sed-awk.svg)
+
 `grep patrón archivo` imprime las líneas que coinciden. `-n` añade el número de línea, `-c` cuenta, `-i` ignora mayúsculas, `-v` **invierte** y `-r` busca en carpetas.
 
 Una **expresión regular** describe formas: `^` es el inicio, `$` el final, `[0-9]+` uno o más dígitos y `a|b` una cosa u otra. Para `+` y `|` usa `-E`.

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Cliente móvil Flutter conectado a Stack Aurora">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Cliente móvil Flutter conectado a Stack Aurora</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Mismo contrato REST que la web, sumando resiliencia offline y renovación segura de sesión</text>
+  <rect x="34" y="96" width="186" height="92" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="127" y="136.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">UI Flutter + Riverpod</text>
+  <text x="127" y="162.24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Estado reactivo inmutable</text>
+  <rect x="286" y="96" width="188" height="92" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="380" y="136.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Repositorio + Dio</text>
+  <text x="380" y="162.24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Interceptor JWT + caché local</text>
+  <rect x="540" y="96" width="186" height="92" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="633" y="136.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">API Aurora + Push</text>
+  <text x="633" y="162.24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">REST · WebSockets · FCM</text>
+  <line x1="220" y1="142" x2="282" y2="142" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="474" y1="142" x2="536" y2="142" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
+  <rect x="85" y="224" width="590" height="58" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <text x="380" y="256.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Un contrato OpenAPI compartido garantiza que web, móvil y backend evolucionen sincronizados</text>
+  
+</svg>

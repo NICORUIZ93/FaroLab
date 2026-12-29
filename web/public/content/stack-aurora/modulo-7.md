@@ -88,6 +88,8 @@ typescript@5.9.3
 
 #### Explicación
 
+![Estrategia de pruebas automáticas en Node.js: node:test unitarias, contratos HTTP y mocks deterministas](/content/figures/sw-editorial/sa-m7-pruebas-node.svg)
+
 Una prueba **unitaria** ejercita una función sola, sin red ni base de datos. Es rápida y señala el fallo con precisión.
 
 Cada prueba sigue tres pasos: preparar datos, ejecutar y **afirmar** (`assert`) lo esperado. Prueba el caso normal, los límites y los errores.
