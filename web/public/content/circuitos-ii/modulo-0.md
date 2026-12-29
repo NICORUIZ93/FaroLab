@@ -55,7 +55,7 @@ paso: \(170/\sqrt2\approx120{,}2\) V.
 
 #### Explicación
 
-![Bloques de la prueba diagnóstica de entrada de Circuitos II: complejos, trigonometría, nodos/mallas y derivadas senoidales](/content/figures/eng-editorial/c2-m0-diagnostico-ac.svg)
+![Bloques de la prueba diagnóstica de entrada de Circuitos II: frecuencia angular, números complejos, circuitos DC y derivadas](/content/figures/eng-editorial/c2-m0-diagnostico-ac.svg)
 
 Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empieza el módulo 1. Si fallas alguna, el enlace te lleva justo al tema que te falta: repásalo y vuelve.
 

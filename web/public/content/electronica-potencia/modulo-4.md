@@ -201,8 +201,6 @@ Con el mismo \(D\) y poca carga, la salida subió por encima de 5 V. Por eso un 
 
 #### Explicación
 
-![Chequeo de régimen CCM/DCM, rizado y estrés térmico en convertidores Buck](/content/figures/eng-editorial/epot-practica-verificacion.svg)
-
 **Ejercicio 1 (Nivel 1 · Inductancia crítica CCM/DCM)**
 Un convertidor Buck con \(V_i = 24\ \text{V}\), \(V_o = 12\ \text{V}\) y \(f_s = 200\ \text{kHz}\) debe permanecer en CCM hasta una corriente de carga mínima \(I_{o,\min} = 0{,}50\ \text{A}\) (\(R_{\max} = 24\ \Omega\)). Calcula la inductancia crítica \(L_{\text{crit}}\).
 

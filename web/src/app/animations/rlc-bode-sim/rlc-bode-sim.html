@@ -35,7 +35,7 @@
         </div>
         <div class="metric">
           <span class="k">Amortiguamiento ζ</span>
-          <span class="v">{{ fmt(summary().zeta, 2) }} ({{ summary().regime }})</span>
+          <span class="v">{{ fmt(summary().zeta, summary().zeta < 0.1 ? 3 : 2) }} ({{ summary().regime === 'critico' ? 'crítico' : summary().regime }})</span>
         </div>
       </div>
     </div>

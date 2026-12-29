@@ -63,9 +63,14 @@ export class RlcBodeSimComponent {
     return n.toFixed(dec).replace('.', ',');
   }
 
-  /** Mapeo dB ∈ [-40, +25] -> Y ∈ [184, 24] */
+  /** Tope de la escala: +25 dB, o más si el pico de resonancia lo supera. */
+  private readonly topDb = computed(() =>
+    Math.max(25, Math.ceil((Math.max(...this.sweep().map((pt) => pt.magDb)) + 3) / 10) * 10),
+  );
+
+  /** Mapeo dB ∈ [-40, tope] -> Y ∈ [184, 24] */
   private dbToY(db: number): number {
-    const clamped = Math.max(-40, Math.min(25, db));
-    return 184 - ((clamped + 40) / 65) * 160;
+    const clamped = Math.max(-40, Math.min(this.topDb(), db));
+    return 184 - ((clamped + 40) / (this.topDb() + 40)) * 160;
   }
 }

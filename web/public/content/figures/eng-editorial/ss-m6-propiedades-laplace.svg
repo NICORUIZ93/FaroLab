@@ -16,7 +16,7 @@
   <rect class="bg" width="800" height="210" rx="12"/>
   <rect x="0.75" y="0.75" width="798.5" height="208.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
 
-      <text x="24" y="30" class="t">Las cuatro propiedades operacionales de Laplace que resuelven cualquier EDO</text>
+      <text x="24" y="30" class="t">Las cuatro propiedades operacionales de Laplace más usadas para resolver EDO</text>
       <text x="24" y="48" class="s">Convierten cálculo diferencial e integral en álgebra de polinomios en s</text>
       <rect x="24" y="72" width="178" height="112" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="113" y="123" text-anchor="middle" class="l">Derivada</text><text x="113" y="139" text-anchor="middle" class="ls">sF(s) − f(0⁻)</text>
       <text x="113" y="166" text-anchor="middle" class="ls">Incluye condición inicial</text>

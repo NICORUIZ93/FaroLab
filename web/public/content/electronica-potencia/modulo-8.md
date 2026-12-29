@@ -188,8 +188,6 @@ El mismo filtro no arregla la onda cuadrada: su primera basura está en 180 Hz, 
 
 #### Explicación
 
-![Chequeo de diseño y verificación térmica para inversores SPWM y SVPWM](/content/figures/eng-editorial/epot-practica-verificacion.svg)
-
 **Ejercicio 1 (Nivel 1 · Puente H monofásico SPWM)**
 
 Un puente H monofásico alimentado por \(V_{DC} = 350\ \text{V}\) debe entregar una componente fundamental de \(V_{1,\text{rms}} = 220\ \text{V}\) a \(50\ \text{Hz}\) en zona lineal. Calcula \(V_{1,\text{pico}}\) y el índice de modulación \(m_a\).

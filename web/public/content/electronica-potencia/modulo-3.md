@@ -79,8 +79,6 @@ paso: \(V_m=169{,}7\) V y \(V_{dc}\approx108\) V.
 
 #### Explicación
 
-![Relación entre ángulo de disparo α, tensión media y factor de potencia en rectificadores](/content/figures/eng-editorial/epot-m3-scr-angulo-disparo.svg)
-
 Un puente rectificador trifásico de 6 pulsos (diodos con caída \(V_F = 1{,}0\ \text{V}\) cada uno) se alimenta de una red de \(V_{LL,\text{rms}} = 400\ \text{V}\) a \(50\ \text{Hz}\) (\(L_c \approx 0\)) y alimenta una carga altamente inductiva con \(I_{\text{dc}} = 40\ \text{A}\). Calcula \(V_{\text{dc}}\), \(I_{D,\text{rms}}\), \(P_{\text{dc}}\), \(I_{L,\text{rms}}\) y el factor de potencia ideal \(\text{PF}\) (sin contar las caídas \(V_F\)).
 
 **Solución paso a paso:**
@@ -239,8 +237,6 @@ En los tramos negativos la bobina devuelve energía a la red. La corriente cuadr
 ### Tema 4: Práctica de rectificadores monofásicos, trifásicos y PFC · Integración · 40 min
 
 #### Explicación
-
-![Chequeo físico de diseño para rectificadores monofásicos, trifásicos y PFC](/content/figures/eng-editorial/epot-practica-verificacion.svg)
 
 **Ejercicio 1 (Nivel 1 · Puente monofásico con filtro capacitivo)**
 

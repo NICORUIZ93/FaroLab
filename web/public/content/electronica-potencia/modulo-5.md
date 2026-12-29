@@ -73,8 +73,6 @@ paso: \(12/0{,}4=30\) V.
 
 #### Explicación
 
-![Límite práctico de ciclo útil D en el dimensionamiento de un convertidor Boost](/content/figures/eng-editorial/epot-m5-boost-ganancia-real.svg)
-
 Diseña un convertidor Boost en CCM para elevar \(V_i = 12\ \text{V}\) a \(V_o = 36\ \text{V}\) con \(P_o = 72\ \text{W}\) (\(I_o = 2{,}0\ \text{A}\), \(R = 18\ \Omega\)) a \(f_s = 100\ \text{kHz}\). Especifica \(\Delta I_L = 25\%\) de \(I_L\) y \(\Delta V_o \le 0{,}10\ \text{V}\). Calcula \(D\), \(I_L\), \(L\), \(C\) y la frecuencia del RHPZ.
 
 **Solución paso a paso:**
@@ -226,8 +224,6 @@ Un control que ve la salida baja y sube \(D\) sin límite puede pasar al otro la
 ### Tema 4: Práctica de convertidores Boost y Buck-Boost · Integración · 40 min
 
 #### Explicación
-
-![Chequeo de diseño para convertidores Boost y Buck-Boost](/content/figures/eng-editorial/epot-practica-verificacion.svg)
 
 **Ejercicio 1 (Nivel 1 · Convertidor Buck-Boost)**
 Un convertidor Buck-Boost ideal opera con \(V_i = 15\ \text{V}\), \(V_o = -24\ \text{V}\), carga \(R = 12\ \Omega\) y \(f_s = 50\ \text{kHz}\). Calcula el ciclo útil \(D\), la corriente media del inductor \(I_L\) y la inductancia \(L\) para un rizado \(\Delta I_L = 1{,}20\ \text{A}\).

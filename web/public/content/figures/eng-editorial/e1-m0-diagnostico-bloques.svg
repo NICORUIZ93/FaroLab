@@ -18,11 +18,11 @@
 
       <text x="24" y="32" class="t">Qué verifica la prueba diagnóstica de 10 preguntas</text>
       <text x="24" y="50" class="s">Resuélvela sin calculadora simbólica; identifica exactamente qué repasar antes del Módulo 1</text>
-      <rect x="24" y="76" width="184" height="56" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="116" y="99" text-anchor="middle" class="l">P1–P3 · Leyes DC</text><text x="116" y="115" text-anchor="middle" class="ls">Ohm, divisores y LKC/LKV</text>
+      <rect x="24" y="76" width="184" height="56" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="116" y="99" text-anchor="middle" class="l">P1–P4 · Leyes DC</text><text x="116" y="115" text-anchor="middle" class="ls">Divisor, Thévenin, Ohm</text>
       <line x1="208" y1="104" x2="232" y2="104" class="w" marker-end="url(#arr)"/>
-      <rect x="234" y="76" width="184" height="56" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="326" y="99" text-anchor="middle" class="l">P4–P6 · Thévenin</text><text x="326" y="115" text-anchor="middle" class="ls">Equivalente y carga RL</text>
+      <rect x="234" y="76" width="184" height="56" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="326" y="99" text-anchor="middle" class="l">P5–P6 · C y L</text><text x="326" y="115" text-anchor="middle" class="ls">Régimen estable en DC</text>
       <line x1="418" y1="104" x2="442" y2="104" class="w" marker-end="url(#arr)"/>
-      <rect x="444" y="76" width="184" height="56" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/><text x="536" y="99" text-anchor="middle" class="l">P7–P8 · Derivadas</text><text x="536" y="115" text-anchor="middle" class="ls">dv/dt, exponenciales y τ</text>
+      <rect x="444" y="76" width="184" height="56" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/><text x="536" y="99" text-anchor="middle" class="l">P7–P8 · Cálculo</text><text x="536" y="115" text-anchor="middle" class="ls">Derivada y cuadrática</text>
       <line x1="628" y1="104" x2="652" y2="104" class="w" marker-end="url(#arr)"/>
-      <rect x="654" y="76" width="162" height="56" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="735" y="99" text-anchor="middle" class="l">P9–P10 · Potencia</text><text x="735" y="115" text-anchor="middle" class="ls">Unidades SI y límites</text>
+      <rect x="654" y="76" width="162" height="56" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="735" y="99" text-anchor="middle" class="l">P9–P10 · Ganancia</text><text x="735" y="115" text-anchor="middle" class="ls">Despejar Vo y dB</text>
     </svg>
