@@ -31,7 +31,7 @@
   <line x1="176" y1="144" x2="200" y2="144" stroke="#ef4444" stroke-width="2" marker-end="url(#arr-r)"/>
   <line x1="360" y1="144" x2="384" y2="144" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-a)"/>
   <line x1="544" y1="144" x2="568" y2="144" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-  <rect x="95" y="222" width="570" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <rect x="57" y="222" width="646" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
   <text x="380" y="255.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Contraseñas siempre con scrypt + sal única y comparación en tiempo constante (timingSafeEqual)</text>
   
 </svg>

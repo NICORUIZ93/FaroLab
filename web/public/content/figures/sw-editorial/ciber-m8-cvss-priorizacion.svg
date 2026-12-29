@@ -31,7 +31,7 @@
   <line x1="190" y1="140" x2="218" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
   <line x1="388" y1="140" x2="416" y2="140" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-a)"/>
   <line x1="572" y1="140" x2="598" y2="140" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
-  <rect x="95" y="220" width="570" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <rect x="83" y="220" width="594" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
   <text x="380" y="253.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Un escáner automático genera hipótesis; el ingeniero de seguridad valida antes de alarmar</text>
   
 </svg>

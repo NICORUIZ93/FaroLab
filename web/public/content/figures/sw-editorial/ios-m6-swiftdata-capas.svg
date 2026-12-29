@@ -31,7 +31,7 @@
   <line x1="182" y1="141" x2="210" y2="141" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
   <line x1="376" y1="141" x2="404" y2="141" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
   <line x1="564" y1="141" x2="592" y2="141" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-a)"/>
-  <rect x="105" y="220" width="550" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <rect x="92" y="220" width="576" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
   <text x="380" y="246.4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Inyecta .modelContainer(for: ...) en el App; usa isStoredInMemoryOnly: true en pruebas</text>
   <text x="380" y="263.2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Predicados tipados con #Predicate evitan errores de sintaxis en tiempo de ejecución</text>
 </svg>

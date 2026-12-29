@@ -434,6 +434,16 @@ for (const { courseId, ids } of trackEntries) {
   }
 }
 console.log(`Cobertura (${trackEntries.length} cursos): M00_SO=${coursesWithOsGuide}/${osEligibleCourses} (software), VisualesReales=${coursesWithVisuals}/${trackEntries.length}.`);
+// SVG mal formado: un «<» o «&» sin escapar (p. ej. List<int> o «CPU < 70 %») invalida todo el
+// archivo y el navegador no lo dibuja. Se revisa que cada «<» abra una etiqueta SVG conocida.
+const ETIQUETA_SVG = /<(?!\/?(?:svg|g|text|tspan|rect|line|path|circle|ellipse|polygon|polyline|defs|marker|linearGradient|radialGradient|stop|title|desc|style|clipPath|mask|pattern|filter|fe[A-Za-z]+|use|symbol|image|textPath|foreignObject|metadata|dc:[A-Za-z]+|cc:[A-Za-z]+|rdf:[A-Za-z]+)(?![\w:-])|!--|\?xml|!DOCTYPE|!\[CDATA)/;
+const AMPERSAND_SUELTO = /&(?!#?\w+;)/;
+for (const rel of fs.readdirSync(contentDir, { recursive: true })) {
+  if (!rel.endsWith('.svg')) continue;
+  const svg = fs.readFileSync(path.join(contentDir, rel), 'utf8').replace(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>/g, '');
+  if (ETIQUETA_SVG.test(svg) || AMPERSAND_SUELTO.test(svg)) errors.push(`SVG mal formado («<» o «&» sin escapar): ${rel}`);
+}
+
 if (warnings.length) {
   console.log(`Advertencias (primeras 10):`);
   for (const w of warnings.slice(0, 10)) console.log(`  [WARN] ${w}`);

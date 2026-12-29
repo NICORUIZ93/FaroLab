@@ -19,7 +19,7 @@
   <text x="240.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#ccfbf1">antes de agrupar</text>
   <line x1="306" y1="120" x2="322" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
   <rect x="326" y="72" width="127" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-  <text x="389.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">3. GROUP / HAVING</text>
+  <text x="389.5" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#f8fafc">3. GROUP / HAVING</text>
   <text x="389.5" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Agrupa y filtra</text>
   <text x="389.5" y="150" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">agregados</text>
   <line x1="455" y1="120" x2="471" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>

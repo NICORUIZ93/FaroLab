@@ -25,7 +25,7 @@
   <rect x="516" y="90" width="212" height="118" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
   <text x="622" y="141.92000000000002" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Asimétrico (Ed25519 / RSA)</text>
   <text x="622" y="174.95999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Par pública/privada · firmas y TLS</text>
-  <rect x="75" y="232" width="610" height="56" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.8"/>
+  <rect x="58" y="232" width="644" height="56" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.8"/>
   <text x="380" y="263.36" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">En la práctica se combinan: asimétrico intercambia una clave de sesión → AES-GCM cifra el tráfico</text>
   
 </svg>

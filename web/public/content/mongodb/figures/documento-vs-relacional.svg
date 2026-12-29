@@ -11,7 +11,7 @@
   <rect x="20" y="44" width="130" height="70" rx="6" class="box"/>
   <text x="30" y="62" class="ink sm">pedidos</text>
   <line x1="20" y1="70" x2="150" y2="70" stroke="#c7d2e0"/>
-  <text x="30" y="88" class="mut sm">P-001 | Ana | 45000</text>
+  <text x="30" y="88" class="mut sm" style="font-size:10px">P-001 | Ana | 45000</text>
   <rect x="180" y="44" width="150" height="70" rx="6" class="box"/>
   <text x="190" y="62" class="ink sm">lineas_pedido</text>
   <line x1="180" y1="70" x2="330" y2="70" stroke="#c7d2e0"/>
@@ -25,7 +25,7 @@
   <text x="410" y="88" class="mut sm">_id: "P-001",</text>
   <text x="410" y="108" class="mut sm">cliente: "Ana",</text>
   <text x="410" y="128" class="mut sm">total: 45000,</text>
-  <text x="410" y="148" class="ac sm">lineas: [ { sku:"A1", cant:2 } ]</text>
+  <text x="410" y="148" class="ac sm" style="font-size:10px">lineas: [ { sku:"A1", cant:2 } ]</text>
   <text x="394" y="168" class="ink sm">}</text>
   <text x="380" y="214" class="ac sm">todo en UN documento · sin JOIN</text>
   <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#0b5cff"/></marker></defs>

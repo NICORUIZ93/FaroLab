@@ -28,7 +28,7 @@
   <rect x="600" y="96" width="132" height="90" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.8"/>
   <text x="666" y="135.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Permisos 600</text>
   <text x="666" y="160.8" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Secretos y cron</text>
-  <rect x="85" y="222" width="590" height="60" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="41" y="222" width="678" height="60" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
   <text x="380" y="255.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Un proceso web ejecutado como root convierte cualquier fallo de aplicación en control total del servidor</text>
   
 </svg>

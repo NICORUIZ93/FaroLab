@@ -68,7 +68,7 @@
   <path d="M 482 118 L 598 118 L 728 206" fill="none" stroke="#1E40AF" stroke-width="2.6"/>
   <circle cx="598" cy="118" r="5" fill="#D97706"/>
   <line x1="598" y1="118" x2="598" y2="222" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="476" y="122" text-anchor="end" class="grn">|Av(0)|</text>
+  <text x="486" y="138" text-anchor="start" class="grn">|Av(0)|</text>
   <text x="476" y="190" text-anchor="end" class="s">0 dB</text>
   <text x="538" y="110" text-anchor="middle" class="grn">Banda pasante</text>
   <text x="598" y="238" text-anchor="middle" style="font:700 11px ui-monospace,monospace;fill:#B45309">fc = ?</text>

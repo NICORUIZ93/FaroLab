@@ -23,12 +23,12 @@
   <text x="305" y="134.72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Excepción propia</text>
   <text x="305" y="159.36" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">SaldoInsuficiente</text>
   <rect x="418" y="96" width="152" height="88" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
-  <text x="494" y="134.72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Optional<T></text>
+  <text x="494" y="134.72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Optional&lt;T></text>
   <text x="494" y="159.36" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Ausencia esperada</text>
   <rect x="600" y="96" width="132" height="88" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
   <text x="666" y="134.72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">try-with-res</text>
   <text x="666" y="159.36" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Cierre seguro</text>
-  <rect x="85" y="222" width="590" height="60" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
+  <rect x="45" y="222" width="670" height="60" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
   <text x="380" y="255.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Antipatrón fatal: catch (Exception e) {} oculta la causa raíz y convierte un bug en corrupción silenciosa</text>
   
 </svg>

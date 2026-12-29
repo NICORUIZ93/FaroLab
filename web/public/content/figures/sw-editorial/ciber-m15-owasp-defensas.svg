@@ -25,10 +25,10 @@
   <rect x="396" y="92" width="162" height="98" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
   <text x="477" y="135.12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">CSRF</text>
   <text x="477" y="162.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">SameSite + token anti-CSRF</text>
-  <rect x="580" y="92" width="152" height="98" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <rect x="565" y="92" width="183" height="98" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
   <text x="656" y="135.12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">SSRF</text>
   <text x="656" y="162.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Allowlist y bloquear 169.254/10.x</text>
-  <rect x="85" y="224" width="590" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <rect x="31" y="224" width="699" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
   <text x="380" y="257.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Nunca confíes en validaciones que solo corren en el navegador: toda regla de seguridad vive en el backend</text>
   
 </svg>
