@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Cómo se ve en el tiempo cada posición de polo en el plano s">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Cómo se ve en el tiempo cada posición de polo en el plano s</text>
+
+  <rect x="36" y="60" width="748" height="274" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="44" y="68" width="364" height="258" fill="#ecfdf5" opacity="0.45"/>
+  <rect x="412" y="68" width="364" height="258" fill="#fef2f2" opacity="0.45"/>
+  <line x1="60" y1="198" x2="760" y2="198" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="410" y1="322" x2="410" y2="74" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="226" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f766e">Semiplano Izquierdo (ESTABLE)</text>
+  <text x="594" y="92" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#b91c1c">Semiplano Derecho (INESTABLE)</text>
+  <rect x="74" y="114" width="180" height="56" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="164" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Complejos Izq. (−σ ± jω)</text>
+  <text x="164" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Oscilación amortiguada → 0</text>
+  <rect x="74" y="224" width="180" height="56" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="164" y="248.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Reales Izq. (−σ)</text>
+  <text x="164" y="265.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Exponencial suave e^(−σt)</text>
+  <rect x="322" y="146" width="176" height="46" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="410" y="174" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Eje jω (±jω): oscila fijo</text>
+  <rect x="566" y="114" width="180" height="56" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="656" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Complejos Der. (+σ ± jω)</text>
+  <text x="656" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Oscilación creciente → ∞</text>
+  <rect x="566" y="224" width="180" height="56" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="656" y="248.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Reales Der. (+σ)</text>
+  <text x="656" y="265.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Explosión pura e^(+σt)</text>
+</svg>

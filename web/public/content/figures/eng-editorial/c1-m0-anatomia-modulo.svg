@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="Anatomía de cada módulo: tres pasos sin saltos mágicos">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="330" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Anatomía de cada módulo: tres pasos sin saltos mágicos</text>
+
+  <rect x="40" y="84" width="224" height="160" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="152" y="126.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. De dónde sale</text>
+  <text x="152" y="143.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Ley física o definición</text>
+  <text x="152" y="160.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">→ Ecuación diferencial</text>
+  <text x="152" y="177.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">→ Función G(s)</text>
+  <text x="152" y="194.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Sin fórmulas caídas</text>
+  <text x="152" y="211.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">del cielo</text>
+  <rect x="298" y="84" width="224" height="160" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="410" y="135" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Ejemplo paso a paso</text>
+  <text x="410" y="152" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Datos con unidades</text>
+  <text x="410" y="169" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Cálculo intermedio</text>
+  <text x="410" y="186" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Interpretación física</text>
+  <text x="410" y="203" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">y errores comunes</text>
+  <rect x="556" y="84" width="224" height="160" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="668" y="135" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">3. Comprueba</text>
+  <text x="668" y="152" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Práctica numérica</text>
+  <text x="668" y="169" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Taller integrador</text>
+  <text x="668" y="186" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">y verificación cruzada</text>
+  <text x="668" y="203" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">con caso límite</text>
+  <line x1="264" y1="164" x2="296" y2="164" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="522" y1="164" x2="554" y2="164" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="410" y="292" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" fill="#475569">Resuelve siempre a mano antes de abrir la solución o contrastar con simulación</text>
+</svg>

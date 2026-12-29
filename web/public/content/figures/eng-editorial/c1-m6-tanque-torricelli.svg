@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Tanque de Torricelli: A·dh/dt = q_in − k·√h linealizado en h₀">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Tanque de Torricelli: A·dh/dt = q_in − k·√h linealizado en h₀</text>
+
+  <rect x="36" y="60" width="380" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Tank -->
+  <rect x="136" y="114" width="160" height="170" fill="#eff6ff" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="138" y="168" width="156" height="114" fill="#93c5fd" opacity="0.65"/>
+  <line x1="138" y1="168" x2="294" y2="168" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="216" y="160" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">Nivel equilibrio h₀</text>
+  <text x="216" y="232" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Área A</text>
+  <!-- Inflow -->
+  <line x1="174" y1="72" x2="174" y2="112" stroke="#0d9488" stroke-width="3" marker-end="url(#arrT)"/>
+  <text x="192" y="92" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0d9488">q_in(t)</text>
+  <!-- Outflow -->
+  <line x1="296" y1="266" x2="376" y2="266" stroke="#dc2626" stroke-width="3" marker-end="url(#arrR)"/>
+  <text x="342" y="254" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">q_out = k√h</text>
+  <rect x="440" y="68" width="346" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="613" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Equilibrio (dh/dt = 0)</text>
+  <text x="613" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">q_in,0 = k·√h₀  ⇒  h₀ = (q_in,0 / k)²</text>
+  <text x="613" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">2. Derivada de la válvula:</text>
+  <text x="613" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">dq_out/dh |_(h₀) = k / (2√h₀) = 1 / R_h</text>
+  <rect x="440" y="200" width="346" height="114" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="613" y="236.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">3. Modelo linealizado en δh = h − h₀</text>
+  <text x="613" y="253.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">δH(s) / δQ_in(s) = R_h / (A·R_h·s + 1)</text>
+  <text x="613" y="270.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">A mayor nivel h₀, mayor R_h = 2√h₀/k</text>
+  <text x="613" y="287.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">⇒ el tanque responde más lento</text>
+</svg>

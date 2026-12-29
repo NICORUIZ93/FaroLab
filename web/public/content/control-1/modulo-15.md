@@ -60,6 +60,8 @@ El cero está más cerca del origen que el polo. Su aporte de fase es positivo:
 
 Si \(\angle G(s_d)\) no llega a \(-180^\circ\), el compensador aporta el déficit \(\phi_c\).
 
+![Compensador de adelanto C(s) = Kc(s+z)/(s+p) con p > z: cero más cerca del origen, aporte positivo de fase y traslado del LGR a la izquierda](/content/figures/eng-editorial/c1-m15-compensador-adelanto.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(G(s)=\dfrac{1}{s(s+2)}\). Se desea \(\zeta=0.5\), \(\omega_n=6\), es decir, \(s_d=-3\pm j5.196\).
@@ -146,6 +148,8 @@ C(s) &= K_c\frac{s+z}{s+z/\beta}, \qquad \beta>1
 
 En baja frecuencia, \(C(0)=K_c\beta\). En alta, \(C(\infty)=K_c\).
 
+![Compensador de atraso C(s) = Kc(s+z)/(s+p) con p < z muy cerca del origen para multiplicar la ganancia DC sin alterar el transitorio](/content/figures/eng-editorial/c1-m15-compensador-atraso.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(G(s)=\dfrac{1}{s(s+1)}\), se quiere \(K_v=20\) con poco cambio de fase en el cruce. El atraso con \(z=0.1\), \(p=0.01\) da \(\beta=10\). Para llegar a \(K_v=20\) hace falta \(K_c=2\):
@@ -226,6 +230,8 @@ C(s) &= -\frac{R_2}{R_1}\left(1+sR_1C\right)
 \]
 
 Algebraicamente es un cero, pero en la práctica se agrega un polo lejano para limitar el ruido.
+
+![Implementación física de compensadores de adelanto y atraso con redes pasivas RC y amplificador operacional](/content/figures/eng-editorial/c1-m15-red-rc-opamp.svg)
 
 #### Ejemplos
 

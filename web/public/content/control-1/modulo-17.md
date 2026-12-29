@@ -91,6 +91,8 @@ N &= -P
 
 **De dónde sale.** El criterio de Cauchy aplicado a \(1+L(s)\): los ceros de \(1+L\) son los polos del lazo cerrado. Al recorrer el contorno del semiplano derecho, el número de vueltas de \(1+L\) alrededor del origen es \(Z-P\). Contar alrededor de \(-1\) en \(L\) es lo mismo que contar alrededor de \(0\) en \(1+L\).
 
+![Criterio de Nyquist Z = N + P relacionando los rodeos alrededor de (-1, 0) con los polos inestables de lazo abierto y cerrado](/content/figures/eng-editorial/c1-m17-criterio-nyquist-znp.svg)
+
 #### Ejemplos
 
 **Lectura práctica.**
@@ -115,6 +117,8 @@ paso: \(Z=-1+1=0\): el lazo cerrado es estable.
 #### Explicación
 
 Un polo en \(s=0\) no está dentro del semiplano derecho, pero el contorno lo rodea con un semicírculo de radio \(\varepsilon\). Ese rodeo se traduce en un arco de radio infinito en \(L(j\omega)\), que se recorre en sentido horario. Por eso los integradores aportan \(-90^\circ\) por cada uno y el diagrama se cierra por el infinito.
+
+![Contorno de Nyquist rodeando un polo en el origen con un semicírculo de radio ε que se mapea en un arco infinito de 180°](/content/figures/eng-editorial/c1-m17-polos-origen-nyquist.svg)
 
 #### Ejemplos
 

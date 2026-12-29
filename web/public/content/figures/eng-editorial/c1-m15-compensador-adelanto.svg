@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Compensador de adelanto C(s) = K_c(s + z)/(s + p) con p &gt; z">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Compensador de adelanto C(s) = K_c(s + z)/(s + p) con p &gt; z</text>
+
+  <rect x="36" y="60" width="380" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="226" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Plano s: el cero (−z) va más cerca del origen</text>
+  <line x1="64" y1="196" x2="394" y2="196" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="354" y1="290" x2="354" y2="108" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <circle cx="268" cy="196" r="7" fill="#ffffff" stroke="#0d9488" stroke-width="3"/>
+  <text x="268" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0d9488">−z (cero)</text>
+  <text x="132" y="203" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#dc2626">×</text>
+  <text x="132" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">−p (polo)</text>
+  <text x="226" y="276" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">Aporta ángulo neto positivo φ &gt; 0</text>
+  <rect x="440" y="68" width="346" height="114" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="613" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Para qué sirve (transitorio)</text>
+  <text x="613" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• Empuja el LGR hacia la izquierda</text>
+  <text x="613" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• Aumenta margen de fase y velocidad</text>
+  <text x="613" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• Se comporta como un PD con filtro</text>
+  <rect x="440" y="200" width="346" height="114" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="613" y="236.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Máximo adelanto de fase</text>
+  <text x="613" y="253.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">sen(φ_m) = (p − z) / (p + z)</text>
+  <text x="613" y="270.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Ocurre en ω_m = √(z · p)</text>
+  <text x="613" y="287.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">(media geométrica entre z y p)</text>
+</svg>

@@ -68,6 +68,8 @@ G(s) &= \frac{Y(s)}{U(s)} = \frac{b_m s^m + \cdots + b_1 s + b_0}{a_n s^n + \cdo
 
 **Respuesta al impulso.** Si \(u(t)=\delta(t)\), \(U(s)=1\), entonces \(Y(s)=G(s)\). La antitransformada de \(G(s)\) es la respuesta al impulso \(g(t)\). Por eso \(G(s)\) y \(g(t)\) contienen la misma información.
 
+![Paso de una ecuación diferencial LTI en el tiempo a la función de transferencia G(s) = Y(s)/U(s) con condiciones iniciales nulas](/content/figures/eng-editorial/c1-m1-funcion-transferencia.svg)
+
 #### Ejemplos
 
 **Ejemplo 1: obtener \(G(s)\).** Para \(5\dot y + y = 3u\):

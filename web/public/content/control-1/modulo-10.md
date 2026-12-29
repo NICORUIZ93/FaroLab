@@ -49,6 +49,8 @@ e_{ss} &= \lim_{t\to\infty}e(t) = \lim_{s\to0}sE(s) = \lim_{s\to0}\frac{sR(s)}{1
 \end{aligned}
 \]
 
+![Lazo cerrado unitario y teorema del valor final para obtener el error en régimen permanente ess = lim s E(s)](/content/figures/eng-editorial/c1-m10-error-valor-final.svg)
+
 #### Ejemplos
 
 **Condición de validez.** Todos los polos de \(sE(s)\) deben estar en el semiplano izquierdo. Si el lazo es inestable, el "error final" no existe: la salida diverge.
@@ -89,6 +91,8 @@ K_a &= \lim_{s\to0}s^2G(s)
 **Por qué un tipo 1 no tiene error ante escalón.** El integrador hace \(G(0)\to\infty\), así que \(1/(1+K_p)=0\). El integrador acumula el error hasta anularlo.
 
 **Por qué el tipo 0 no puede seguir una rampa.** Su salida tiende a un valor constante, pero la rampa crece sin límite: el error crece indefinidamente.
+
+![Tabla de errores en régimen permanente según el tipo de sistema (0, 1 o 2 integradores en el origen) y constantes Kp, Kv, Ka](/content/figures/eng-editorial/c1-m10-tabla-tipo-sistema.svg)
 
 #### Ejemplos
 

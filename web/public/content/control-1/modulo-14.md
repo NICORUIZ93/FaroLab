@@ -135,6 +135,8 @@ Con \(K_p=9\), \(e_{ss}=1/19=0.0526\); con \(K_p=49\), \(0.0101\). Se reduce, no
 | I | Elimina error; más lenta | Precisión en régimen | Oscilación e integrador windup |
 | D | Adelanta, frena el sobrepico | Estabiliza y acelera | Amplifica ruido; sensible al muestreo |
 
+![Comparación de respuestas al escalón de un mismo sistema con control P, PI y PID mostrando error estacionario, sobrepico y amortiguamiento](/content/figures/eng-editorial/c1-m14-efecto-p-pi-pid.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(G(s)=\dfrac{1}{s(s+1)}\).
@@ -185,6 +187,8 @@ K_i &= \frac{K_p}{T_i} = \frac{1.2K_u}{T_u}, \qquad K_d=K_pT_d=\frac{0.075K_uT_u
 \text{PID: } K_p &= \frac{1.2\tau}{KL}, \qquad T_i=2L, \qquad T_d=0.5L
 \end{aligned}
 \]
+
+![Sintonía de Ziegler-Nichols en lazo cerrado: oscilación sostenida para medir Ku y Pu y tabla de fórmulas P, PI y PID](/content/figures/eng-editorial/c1-m14-ziegler-nichols.svg)
 
 #### Ejemplos
 
@@ -291,6 +295,8 @@ El discriminante es negativo (\((-1.92)^2-4=-0.3136<0\)): la desigualdad se cump
 - **Comprobación:** El mínimo de \(\zeta(K_p)\) ocurre en \(K_p=1\), donde \(\zeta = 2/(2\sqrt{2}) = 1/\sqrt{2} \approx 0.707 > 0.7\). \(\checkmark\)
 
 </details>
+
+![Matriz comparativa de ventajas, riesgos y soluciones prácticas de las acciones P, I y D en examen y campo](/content/figures/eng-editorial/c1-m14-matriz-ventajas-pid.svg)
 
 #### Ejemplos
 

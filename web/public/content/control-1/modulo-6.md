@@ -54,6 +54,8 @@ Si se define la desviación \(\Delta x=x-x_0\), el modelo lineal es
 
 **Caso multivariable.** Si \(f(x_1,\dots,x_n)\), cada derivada parcial aporta su coeficiente:
 
+![Linealización de una curva no lineal f(x) mediante su recta tangente en el punto de operación x0](/content/figures/eng-editorial/c1-m6-recta-tangente-linealizacion.svg)
+
 #### Ejemplos
 
 \[
@@ -114,6 +116,8 @@ Entonces
 \]
 
 con \(R=\dfrac{2\sqrt{h_0}}{k}\) y \(\tau=RA=\dfrac{2A\sqrt{h_0}}{k}\).
+
+![Tanque de Torricelli con caudal de salida proporcional a √h y linealización alrededor del nivel de equilibrio h0](/content/figures/eng-editorial/c1-m6-tanque-torricelli.svg)
 
 #### Ejemplos
 
@@ -256,6 +260,8 @@ Polo en \(s=-3\): estable. Alrededor de \(x_0=1\) el sistema vuelve al equilibri
 - **Comprobación:** En el equilibrio \(f(1,1)=-1^3+1=0\), y la función de transferencia incremental es \(\frac{\Delta X(s)}{\Delta U(s)}=\frac{1}{s+3}\), con polo en \(-3<0\). \(\checkmark\)
 
 </details>
+
+![Dos equilibrios del péndulo simple: abajo (θ=0, polos imaginarios estables) y arriba invertido (θ=π, polo real positivo inestable)](/content/figures/eng-editorial/c1-m6-pendulo-equilibrios.svg)
 
 #### Ejemplos
 

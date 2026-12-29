@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Rango de ganancia K estable y frecuencia crítica de oscilación ω_cr">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Rango de ganancia K estable y frecuencia crítica de oscilación ω_cr</text>
+
+  <rect x="36" y="72" width="232" height="118" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="152" y="110.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Polinomio cerrado</text>
+  <text x="152" y="127.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1 + K·G(s) = 0</text>
+  <text x="152" y="144.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Ordena en potencias de s</text>
+  <text x="152" y="161.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">con K como parámetro</text>
+  <rect x="294" y="72" width="232" height="118" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="410" y="110.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Imponer 1.ª col. &gt; 0</text>
+  <text x="410" y="127.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Cada entrada de la 1.ª col.</text>
+  <text x="410" y="144.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">da una desigualdad en K</text>
+  <text x="410" y="161.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Intersecta todas → K_min &lt; K &lt; K_cr</text>
+  <rect x="552" y="72" width="232" height="118" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="668" y="110.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">3. En K = K_cr</text>
+  <text x="668" y="127.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Una fila se vuelve cero:</text>
+  <text x="668" y="144.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">resuelve A(s) = 0</text>
+  <text x="668" y="161.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">⇒ polos ±jω_cr (oscilación)</text>
+  <line x1="268" y1="131" x2="292" y2="131" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="526" y1="131" x2="550" y2="131" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="36" y="218" width="748" height="86" rx="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="410" y="257.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Ejemplo clásico: G(s) = K / [s(s+1)(s+5)]  →  s³ + 6s² + 5s + K = 0</text>
+  <text x="410" y="274.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1.ª col.: 1, 6, (30−K)/6, K  ⇒  estable para 0 &lt; K &lt; 30  |  En K = 30: 6s² + 30 = 0 ⇒ ω_cr = √5 rad/s</text>
+</svg>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Criterio de Routh-Hurwitz: decide estabilidad sin hallar las raíces">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Criterio de Routh-Hurwitz: decide estabilidad sin hallar las raíces</text>
+
+  <rect x="36" y="60" width="420" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="246" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Tabla para a₃s³ + a₂s² + a₁s + a₀ = 0</text>
+  <rect x="116" y="102" width="84" height="176" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="158" y="296" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#b45309">1.ª columna</text>
+  <text x="78" y="130" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" font-weight="700" fill="#475569">s³ |</text><text x="158" y="130" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="#0f172a">a₃</text><text x="278" y="130" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="#0f172a">a₁</text><text x="78" y="172" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" font-weight="700" fill="#475569">s² |</text><text x="158" y="172" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="#0f172a">a₂</text><text x="278" y="172" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="#0f172a">a₀</text><text x="78" y="214" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" font-weight="700" fill="#475569">s¹ |</text><text x="158" y="214" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="#0f172a">b₁</text><text x="278" y="214" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="#0f172a">0</text><text x="78" y="256" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" font-weight="700" fill="#475569">s⁰ |</text><text x="158" y="256" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="#0f172a">a₀</text><text x="278" y="256" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="700" fill="#0f172a">0</text>
+  <text x="368" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">b₁ = (a₂a₁−a₃a₀)/a₂</text>
+  <rect x="480" y="68" width="306" height="114" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="633" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Teorema de Routh</text>
+  <text x="633" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">N.º de cambios de signo en la 1.ª columna</text>
+  <text x="633" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">= N.º exacto de polos con Re(s) &gt; 0</text>
+  <text x="633" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Estable ⇔ TODOS positivos (0 cambios)</text>
+  <rect x="480" y="200" width="306" height="116" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="633" y="237.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Filtro rápido previo (necesario)</text>
+  <text x="633" y="254.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Si falta algún coeficiente o tiene signo</text>
+  <text x="633" y="271.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">distinto al resto, ya sabes al instante</text>
+  <text x="633" y="288.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">que el sistema NO es estable</text>
+</svg>

@@ -52,6 +52,8 @@ Con condiciones iniciales nulas y \(X(s)\), \(F(s)\):
 
 Forma estándar: \(\omega_n=\sqrt{k/m}\), \(2\zeta\omega_n=b/m\).
 
+![Sistema mecánico traslacional masa-resorte-amortiguador con diagrama de cuerpo libre y G(s) = 1/(ms² + bs + k)](/content/figures/eng-editorial/c1-m5-masa-resorte-amortiguador.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Suspensión con \(m=250\,\text{kg}\), \(b=1000\,\text{N·s/m}\), \(k=25000\,\text{N/m}\).
@@ -97,6 +99,8 @@ J\ddot\theta+b\dot\theta+k\theta &= \tau(t) \\
 \frac{\Theta(s)}{T(s)} &= \frac{1}{Js^2+bs+k}
 \end{aligned}
 \]
+
+![Sistema mecánico rotacional con inercia J, fricción viscosa B y rigidez torsional K con función de transferencia Θ(s)/τ(s)](/content/figures/eng-editorial/c1-m5-mecanico-rotacion.svg)
 
 #### Ejemplos
 
@@ -156,6 +160,8 @@ El término \(K_tK_b\) es la **fuerza contraelectromotriz**: frena el motor cuan
 \frac{\Omega}{V} &= \frac{K_t}{R(Js+b)+K_tK_b} = \frac{K}{Ts+1}
 \end{aligned}
 \]
+
+![Diagrama de bloques acoplado del motor DC controlado por armadura con parte eléctrica, constante de par Kt y fuerza contraelectromotriz Kb](/content/figures/eng-editorial/c1-m5-motor-dc-bloques.svg)
 
 #### Ejemplos
 
@@ -235,6 +241,8 @@ A\frac{dh}{dt} &= q_{in}-\frac{h}{R} \\
 
 \(\tau=RA\). Cuanto más grande el tanque o más estrecha la salida, más lento responde.
 
+![Modelos de primer orden para un sistema térmico (capacitancia y resistencia térmica) y un tanque hidráulico lineal](/content/figures/eng-editorial/c1-m5-termico-hidraulico.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Tanque con \(A=2\,\text{m}^2\), \(R=0.5\,\text{s/m}^2\).
@@ -299,6 +307,8 @@ G(0) &= \frac{12.5}{7.25} = 1.724\,\text{rad/s por V}
 - **Comprobación:** El polo en \(s=-7.25\) es real negativo (estable) y \(G(0)=0.5/(0.04+0.25)=0.5/0.29\approx 1.724\) coincide con el límite DC. \(\checkmark\)
 
 </details>
+
+![Tabla visual de analogías entre variables de esfuerzo, flujo, resistencia y almacenamiento en dominios eléctrico, mecánico, térmico e hidráulico](/content/figures/eng-editorial/c1-m5-analogias-dominios.svg)
 
 #### Ejemplos
 

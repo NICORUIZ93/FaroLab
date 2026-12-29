@@ -22,6 +22,8 @@ Este simulacro final evalúa la integración entre el enfoque frecuencial (márg
 
 Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
 
+![Hoja de verificación conceptual para el bloque de frecuencia, Nyquist y compensación del examen final](/content/figures/eng-editorial/c1-m20-guia-bloque-frecuencia.svg)
+
 #### Ejemplos
 **Ejercicio 1 (Nivel 3 · Tipo Parcial)**
 
@@ -237,6 +239,8 @@ Sin cero en el numerador: la respuesta es la del modelo deseado. El integrador e
 </details>
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), caps. 7–9; Nise, *Sistemas de control moderno*, caps. 10 y 12.
+
+![Hoja de verificación conceptual para el bloque de espacio de estados, observabilidad y diseño algebraico](/content/figures/eng-editorial/c1-m20-guia-bloque-estado.svg)
 
 #### Ejemplos
 

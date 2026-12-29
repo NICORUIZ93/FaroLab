@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Analogías entre dominios físicos: un solo modelo sirve para cuatro mundos">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Analogías entre dominios físicos: un solo modelo sirve para cuatro mundos</text>
+
+  <rect x="34" y="60" width="752" height="260" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Header row -->
+  <rect x="34" y="60" width="752" height="42" rx="10" fill="#0f172a"/>
+  <text x="114" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Rol</text><text x="258" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Eléctrico</text><text x="416" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Mec. Traslación</text><text x="576" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Térmico</text><text x="716" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Hidráulico</text>
+  <rect x="34" y="102" width="752" height="43" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="114" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Esfuerzo</text>
+      <text x="258" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2563eb">Voltaje v</text>
+      <text x="416" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0d9488">Velocidad v (o F)</text>
+      <text x="576" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#dc2626">Temperatura ΔT</text>
+      <text x="716" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#7c3aed">Presión P / altura h</text><rect x="34" y="145" width="752" height="43" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="114" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Flujo</text>
+      <text x="258" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2563eb">Corriente i</text>
+      <text x="416" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0d9488">Fuerza F (o v)</text>
+      <text x="576" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#dc2626">Flujo calor q</text>
+      <text x="716" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#7c3aed">Caudal Q</text><rect x="34" y="188" width="752" height="43" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="114" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Disipación</text>
+      <text x="258" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2563eb">Resistor R</text>
+      <text x="416" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0d9488">Amortiguador b</text>
+      <text x="576" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#dc2626">Resist. térmica R_t</text>
+      <text x="716" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#7c3aed">Válvula R_h</text><rect x="34" y="231" width="752" height="43" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="114" y="257" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Almacén 1</text>
+      <text x="258" y="257" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2563eb">Capacitor C</text>
+      <text x="416" y="257" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0d9488">Masa m</text>
+      <text x="576" y="257" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#dc2626">Capacitancia C_t</text>
+      <text x="716" y="257" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#7c3aed">Área tanque A</text><rect x="34" y="274" width="752" height="43" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="114" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Almacén 2</text>
+      <text x="258" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#2563eb">Inductor L</text>
+      <text x="416" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0d9488">Resorte 1/k</text>
+      <text x="576" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#dc2626">(no existe)</text>
+      <text x="716" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#7c3aed">Inercia fluido I_h</text>
+</svg>

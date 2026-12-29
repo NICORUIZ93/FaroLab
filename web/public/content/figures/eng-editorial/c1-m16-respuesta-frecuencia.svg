@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Respuesta en frecuencia: entra A·sen(ωt) → sale A·|G(jω)|·sen(ωt + φ)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Respuesta en frecuencia: entra A·sen(ωt) → sale A·|G(jω)|·sen(ωt + φ)</text>
+
+  <rect x="36" y="72" width="218" height="196" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="145" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">Entrada u(t)</text>
+  <polyline points="54.0,176.0 57.0,170.4 60.1,164.8 63.1,159.3 66.1,154.0 69.2,149.0 72.2,144.3 75.3,139.9 78.3,135.9 81.3,132.3 84.4,129.2 87.4,126.7 90.4,124.6 93.5,123.2 96.5,122.3 99.6,122.0 102.6,122.3 105.6,123.2 108.7,124.6 111.7,126.7 114.7,129.2 117.8,132.3 120.8,135.9 123.8,139.9 126.9,144.3 129.9,149.0 133.0,154.0 136.0,159.3 139.0,164.8 142.1,170.4 145.1,176.0 148.1,181.6 151.2,187.2 154.2,192.7 157.3,198.0 160.3,203.0 163.3,207.7 166.4,212.1 169.4,216.1 172.4,219.7 175.5,222.8 178.5,225.3 181.5,227.4 184.6,228.8 187.6,229.7 190.7,230.0 193.7,229.7 196.7,228.8 199.8,227.4 202.8,225.3 205.8,222.8 208.9,219.7 211.9,216.1 215.0,212.1 218.0,207.7 221.0,203.0 224.1,198.0 227.1,192.7 230.1,187.2 233.2,181.6 236.2,176.0" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <text x="145" y="254" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">Amplitud A, freq. ω</text>
+
+  <line x1="254" y1="170" x2="304" y2="170" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr)"/>
+  <rect x="306" y="120" width="178" height="100" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="395" y="158" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Sistema LTI estable</text>
+  <text x="395" y="175" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">G(s) en s = jω</text>
+  <text x="395" y="192" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">|G(jω)| y ∠G(jω)</text>
+  <line x1="484" y1="170" x2="534" y2="170" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/>
+
+  <rect x="536" y="72" width="248" height="196" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="660" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">Salida en régimen y_ss(t)</text>
+  <polyline points="554.0,203.5 557.6,201.1 561.1,198.4 564.7,195.4 568.2,192.2 571.8,188.9 575.4,185.4 578.9,181.8 582.5,178.2 586.0,174.5 589.6,170.9 593.2,167.3 596.7,163.7 600.3,160.4 603.8,157.2 607.4,154.2 611.0,151.4 614.5,148.9 618.1,146.8 621.6,144.9 625.2,143.4 628.8,142.2 632.3,141.4 635.9,141.0 639.5,140.9 643.0,141.3 646.6,142.0 650.1,143.1 653.7,144.6 657.3,146.4 660.8,148.5 664.4,150.9 667.9,153.6 671.5,156.6 675.1,159.8 678.6,163.1 682.2,166.6 685.7,170.2 689.3,173.8 692.9,177.5 696.4,181.1 700.0,184.7 703.5,188.3 707.1,191.6 710.7,194.8 714.2,197.8 717.8,200.6 721.3,203.1 724.9,205.2 728.5,207.1 732.0,208.6 735.6,209.8 739.1,210.6 742.7,211.0 746.3,211.1 749.8,210.7 753.4,210.0 756.9,208.9 760.5,207.4 764.1,205.6 767.6,203.5" fill="none" stroke="#0d9488" stroke-width="2.8"/>
+  <text x="660" y="254" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#0f766e">Misma ω, amplitud A|G|, fase +φ</text>
+  <text x="410" y="308" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#475569">Solo válido para sistemas LTI estables (el transitorio inicial desaparece)</text>
+</svg>

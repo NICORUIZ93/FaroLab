@@ -87,6 +87,8 @@ e^{-|\sigma|t_s} &= 0.02 \implies |\sigma|t_s = \ln 50 \approx 3.91 \implies t_s
 \end{aligned}
 \]
 
+![Geometría polar y rectangular de un polo complejo s = -σ + jωd en el plano s mostrando distancia ωn y ángulo θ = arccos(ζ)](/content/figures/eng-editorial/c1-m12-geometria-polo-plano-s.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Para polos en \(-3\pm4j\): \(\omega_n=5\), \(\zeta=3/5=0.6\), \(\omega_d=4\).
@@ -135,6 +137,8 @@ t_s &\approx \frac{4}{2} = 2\,\text{s}, \qquad t_p = \frac{\pi}{3} = 1.047\,\tex
 
 **Por qué.** Cada polo \(s_i\) aporta un término \(e^{s_i t}=e^{\sigma_i t}e^{j\omega_i t}\). Si \(\sigma_i<0\), decae; si \(\sigma_i>0\), crece; si \(\sigma_i=0\), oscila o se mantiene.
 
+![Mapa del plano s mostrando la forma temporal del modo asociado a cada posición de polo: decaimiento, oscilación amortiguada, sostenida y divergente](/content/figures/eng-editorial/c1-m12-mapa-respuestas-plano-s.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(G(s)=\frac{10}{(s+1)(s-2)}\). Polos en \(-1\) y \(+2\). El polo \(+2\) aporta \(e^{2t}\), que crece: **inestable**.
@@ -173,6 +177,8 @@ Clasifica: (a) \(s=-1\pm j2\), (b) \(s=0,\,-3\), (c) \(s=1\pm j\).
 | \(\omega_n \le \omega_{n,\max}\) | Círculo: \(|s| \le \omega_{n,\max}\) |
 
 La zona de diseño es la **intersección** de todas las regiones. Si no existe intersección, el pliego es imposible con ese sistema y hay que cambiar la planta o el controlador.
+
+![Región admisible de polos en el plano s delimitada por la recta vertical -σmin para ts, el cono de ángulo θmax para Mp y el arco de radio ωn](/content/figures/eng-editorial/c1-m12-zona-diseno-plano-s.svg)
 
 #### Ejemplos
 

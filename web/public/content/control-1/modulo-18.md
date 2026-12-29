@@ -105,6 +105,8 @@ En continua, \(C(0)=\beta\): multiplica \(K_v\) por \(\beta\). En alta frecuenci
 3. Coloca el polo en \(p=z/\beta\).
 4. Verifica que la pérdida de fase en el cruce sea pequeña (5–10°).
 
+![Diseño de compensador de atraso en Bode: bajar la magnitud en 20 log β para mover ωgc a una frecuencia donde la fase cumple el margen deseado](/content/figures/eng-editorial/c1-m18-diseno-atraso-bode.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(G(s)=\dfrac{1}{s(s+1)}\), se quiere \(K_v=10\) conservando MF \(\ge45^\circ\).
@@ -172,6 +174,8 @@ Su valor máximo \(M_s=\max|S(j\omega)|\) indica robustez. Valores típicos:
 | \(>2\) | Frágil, oscilatorio |
 
 **Relación con los márgenes.** Un MF pequeño implica \(M_s\) grande: el pico de sensibilidad crece cuando el diagrama pasa cerca de \(-1\).
+
+![Compensador atraso-adelanto combinado y compromiso de sensibilidad S(s) + T(s) = 1 frente a perturbaciones y ruido de sensor](/content/figures/eng-editorial/c1-m18-atraso-adelanto-sensibilidad.svg)
 
 #### Ejemplos
 

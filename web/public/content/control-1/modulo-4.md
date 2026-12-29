@@ -54,6 +54,8 @@ Z_R = R, \qquad Z_L = sL, \qquad Z_C = \frac{1}{sC}
 \end{aligned}
 \]
 
+![Impedancias en el dominio de Laplace para resistor R, inductor sL y capacitor 1/(sC) con condiciones iniciales nulas](/content/figures/eng-editorial/c1-m4-impedancias-laplace.svg)
+
 #### Ejemplos
 
 **Comprobación física.** En continua (\(s=0\)), el inductor es un cortocircuito (\(Z_L=0\)) y el condensador un circuito abierto (\(Z_C\to\infty\)). En alta frecuencia ocurre al revés. Si tu resultado no cumple esos límites, está mal.
@@ -103,6 +105,7 @@ Polo en \(s=-1/(RC)\). La constante de tiempo \(\tau=RC\) fija la rapidez de car
 \end{aligned}
 \]
 
+![Divisor de voltaje en el dominio de Laplace Vout/Vin = Z2/(Z1+Z2) aplicado a un filtro RC paso bajo](/content/figures/eng-editorial/c1-m4-divisor-impedancias.svg)
 
 #### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
@@ -208,6 +211,8 @@ G_D &= -\frac{R_2}{R_1+\frac{1}{sC}} = -\frac{R_2Cs}{1+R_1Cs}
 \]
 
 Un derivador puro (\(R_1=0\)) amplifica ruido sin límite; por eso se agrega \(R_1\), que limita la ganancia en alta frecuencia.
+
+![Amplificador operacional no inversor G(s) = 1 + Z2/Z1 y bloques analógicos para acciones P, I y D](/content/figures/eng-editorial/c1-m4-opamp-no-inversor-pid.svg)
 
 #### Ejemplos
 

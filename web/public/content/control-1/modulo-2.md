@@ -149,6 +149,8 @@ Y &= G(D+C(R-HY)) \\
 
 La realimentación también atenúa la perturbación por el mismo factor \(1+GCH\).
 
+![Las tres reducciones fundamentales del álgebra de bloques: serie, paralelo y realimentación negativa G/(1+GH)](/content/figures/eng-editorial/c1-m2-algebra-bloques.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Reduce el lazo \(G(s)=\dfrac{4}{s(s+1)}\), \(H=1\).

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" width="820" height="370" role="img" aria-label="Márgenes de estabilidad en Bode: Margen de Fase (MF) y de Ganancia (MG)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="370" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Márgenes de estabilidad en Bode: Margen de Fase (MF) y de Ganancia (MG)</text>
+
+  <rect x="36" y="56" width="446" height="288" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Top half: Magnitude (0 dB at y=132) -->
+  <line x1="72" y1="132" x2="460" y2="132" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="64" y="136" text-anchor="end" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">0 dB</text>
+  <polyline points="80,92 175,92 260,132 355,172 440,192" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <!-- Bottom half: Phase (-180 deg at y=302) -->
+  <line x1="72" y1="302" x2="460" y2="302" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="66" y="306" text-anchor="end" font-family="system-ui,sans-serif" font-size="10.5" fill="#dc2626">−180°</text>
+  <polyline points="80,224 175,236 260,264 355,302 440,322" fill="none" stroke="#7c3aed" stroke-width="2.8"/>
+  <!-- w_gc vertical line at x=260 -->
+  <line x1="260" y1="84" x2="260" y2="332" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="260" y1="302" x2="260" y2="268" stroke="#0d9488" stroke-width="3" marker-end="url(#arrT)"/>
+  <text x="272" y="288" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">MF &gt; 0</text>
+  <text x="260" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#0d9488">ω_gc</text>
+  <!-- w_pc vertical line at x=355 -->
+  <line x1="355" y1="84" x2="355" y2="332" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="355" y1="172" x2="355" y2="136" stroke="#d97706" stroke-width="3" marker-end="url(#arrA)"/>
+  <text x="366" y="156" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#d97706">MG (dB)</text>
+  <text x="355" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#d97706">ω_pc</text>
+  <rect x="504" y="66" width="282" height="124" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="645" y="99" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Margen de Fase (en ω_gc)</text>
+  <text x="645" y="116" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">MF = 180° + ∠L(jω_gc)</text>
+  <text x="645" y="133" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Cuánta fase extra tolera</text>
+  <text x="645" y="150" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">antes de oscilar</text>
+  <text x="645" y="167" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Objetivo típico: 45° a 60°</text>
+  <rect x="504" y="208" width="282" height="124" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="645" y="241" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Margen de Ganancia (en ω_pc)</text>
+  <text x="645" y="258" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">MG_dB = −20·log₁₀|L(jω_pc)|</text>
+  <text x="645" y="275" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Cuánto puede subir K antes</text>
+  <text x="645" y="292" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">de perder estabilidad</text>
+  <text x="645" y="309" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Objetivo típico: ≥ 6 dB</text>
+</svg>

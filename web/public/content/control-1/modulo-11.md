@@ -43,6 +43,8 @@ Un sistema es **BIBO estable** si toda entrada acotada produce una salida acotad
 
 **Por qué.** Cada polo aporta \(e^{s_i t}=e^{\sigma_i t}e^{j\omega_i t}\). Si \(\sigma_i<0\), el término decae; si \(\sigma_i>0\), crece sin límite; si \(\sigma_i=0\), no decae (marginal).
 
+![Relación entre ubicación de polos en el plano s y estabilidad BIBO: semiplano izquierdo estable, eje imaginario marginal y semiplano derecho inestable](/content/figures/eng-editorial/c1-m11-estabilidad-bibo-polos.svg)
+
 #### Ejemplos
 
 **Coeficientes positivos no bastan.** \(s^3+s^2+s+6\) tiene todos los coeficientes positivos y es inestable: se factoriza \((s+2)(s^2-s+3)\) y las dos raíces de \(s^2-s+3\) tienen parte real \(+0.5\). Hay que examinar las raíces o usar Routh.
@@ -96,6 +98,8 @@ b_2 = \frac{a_{n-1}a_{n-4}-a_n a_{n-5}}{a_{n-1}}
 
 **Criterio.** El número de raíces en el semiplano derecho es igual al número de cambios de signo en la primera columna. Estable si no hay ningún cambio.
 
+![Construcción de la tabla de Routh-Hurwitz fila por fila y conteo de cambios de signo en la primera columna](/content/figures/eng-editorial/c1-m11-arreglo-routh.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(s^3+4s^2+5s+2\):
@@ -137,6 +141,8 @@ Sin cambios de signo: estable.
 #### Explicación
 
 **Fila de ceros.** Si una fila se anula completa, hay raíces simétricas respecto al origen (sobre el eje \(j\omega\) o pares \(\pm\sigma\)). Se reemplaza la fila por la derivada del polinomio auxiliar de la fila anterior.
+
+![Los dos casos especiales de la tabla de Routh: cero aislado en primera columna (método ε) y fila completa de ceros (polinomio auxiliar)](/content/figures/eng-editorial/c1-m11-routh-casos-especiales.svg)
 
 #### Ejemplos
 
@@ -288,6 +294,8 @@ La primera columna cambia de signo dos veces (\(1,2,1,-6,5\)): dos raíces en el
 - **Comprobación:** A pesar de tener todos los coeficientes positivos, aparece un término negativo (\(-6\)) en la fila \(s^1\), demostrando que coeficientes positivos es condición necesaria pero no suficiente para grado \(\ge 3\). \(\checkmark\)
 
 </details>
+
+![Determinación del rango estable 0 < K < Kcr y frecuencia de oscilación sostenida ωcr desde la primera columna de Routh](/content/figures/eng-editorial/c1-m11-rango-k-estabilidad.svg)
 
 #### Ejemplos
 

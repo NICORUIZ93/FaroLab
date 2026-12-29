@@ -52,6 +52,8 @@ Como \(-1=e^{j(2k+1)\pi}\), se separan módulo y ángulo:
 
 **La condición de ángulo define la forma** del lugar: todos los puntos \(s\) que cumplen el ángulo pertenecen al lugar, sin importar \(K\). **La condición de magnitud elige \(K\)** en cada punto:
 
+![Condición de ángulo (180° mod 360°) y condición de magnitud |K G0(s)| = 1 para que un punto s pertenezca al lugar geométrico de raíces](/content/figures/eng-editorial/c1-m13-condiciones-lgr.svg)
+
 #### Ejemplos
 
 \[
@@ -97,6 +99,8 @@ y centro
 5. **Cruce del eje \(j\omega\).** Se sustituye \(s=j\omega\) o se usa Routh con \(K\) como parámetro.
 
 **Por qué la regla del eje real.** Un punto del eje real tiene ángulo \(0^\circ\) o \(180^\circ\) respecto de cada polo o cero real. La suma alterna \(180^\circ\) por cada polo o cero a la derecha; para que el total sea \((2k+1)180^\circ\), el número a la derecha debe ser impar.
+
+![Resumen visual de las seis reglas de trazado del lugar de raíces: ramas, eje real, asíntotas, centroide y punto de ruptura](/content/figures/eng-editorial/c1-m13-reglas-construccion-lgr.svg)
 
 #### Ejemplos
 

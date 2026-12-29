@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Sintonía de Ziegler-Nichols (lazo cerrado): mide K_u y P_u → ajusta PID">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Sintonía de Ziegler-Nichols (lazo cerrado): mide K_u y P_u → ajusta PID</text>
+
+  <rect x="36" y="60" width="380" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="226" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">1. Sube K_p (con I=D=0) hasta oscilar sin decaer</text>
+  <line x1="64" y1="202" x2="394" y2="202" stroke="#94a3b8" stroke-width="1.3"/>
+  <polyline points="64.0,202.0 67.9,191.4 71.9,181.0 75.8,171.1 79.7,162.0 83.6,153.9 87.6,147.0 91.5,141.4 95.4,137.3 99.3,134.8 103.3,134.0 107.2,134.8 111.1,137.3 115.1,141.4 119.0,147.0 122.9,153.9 126.8,162.0 130.8,171.1 134.7,181.0 138.6,191.4 142.5,202.0 146.5,212.6 150.4,223.0 154.3,232.9 158.2,242.0 162.2,250.1 166.1,257.0 170.0,262.6 174.0,266.7 177.9,269.2 181.8,270.0 185.7,269.2 189.7,266.7 193.6,262.6 197.5,257.0 201.4,250.1 205.4,242.0 209.3,232.9 213.2,223.0 217.2,212.6 221.1,202.0 225.0,191.4 228.9,181.0 232.9,171.1 236.8,162.0 240.7,153.9 244.6,147.0 248.6,141.4 252.5,137.3 256.4,134.8 260.3,134.0 264.3,134.8 268.2,137.3 272.1,141.4 276.1,147.0 280.0,153.9 283.9,162.0 287.8,171.1 291.8,181.0 295.7,191.4 299.6,202.0 303.5,212.6 307.5,223.0 311.4,232.9 315.3,242.0 319.3,250.1 323.2,257.0 327.1,262.6 331.0,266.7 335.0,269.2 338.9,270.0 342.8,269.2 346.7,266.7 350.7,262.6 354.6,257.0 358.5,250.1 362.5,242.0 366.4,232.9 370.3,223.0 374.2,212.6 378.2,202.0" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <!-- Period Pu arrow -->
+  <line x1="103" y1="118" x2="260" y2="118" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/>
+  <text x="182" y="110" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">Periodo último P_u</text>
+  <text x="226" y="302" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Ganancia crítica: K_u  (punto de arranque)</text>
+  <rect x="440" y="68" width="346" height="178" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="613" y="119.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Tabla de Ziegler-Nichols</text>
+  <text x="613" y="136.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a"></text>
+  <text x="613" y="153.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">P:    K_p = 0,50·K_u</text>
+  <text x="613" y="170.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">PI:   K_p = 0,45·K_u,  T_i = P_u / 1,2</text>
+  <text x="613" y="187.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">PID:  K_p = 0,60·K_u,  T_i = 0,5·P_u,</text>
+  <text x="613" y="204.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">      T_d = 0,125·P_u</text>
+  <rect x="440" y="260" width="346" height="62" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="613" y="287.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Nota práctica: ZN suele dejar M_p ≈ 25 %</text>
+  <text x="613" y="304.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">→ úsalo como punto inicial y baja K_p si oscila</text>
+</svg>

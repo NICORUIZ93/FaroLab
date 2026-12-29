@@ -77,6 +77,8 @@ Un grafo de flujo representa las mismas ecuaciones que el diagrama, pero sin blo
 - **Lazo \(L_i\):** camino cerrado que no repite nodos.
 - **Lazos que se tocan:** comparten al menos un nodo. Si no comparten ninguno, son **no tocantes**.
 
+![Grafo de flujo de señal con nodos de variables, camino directo y lazo de realimentación](/content/figures/eng-editorial/c1-m3-grafo-flujo.svg)
+
 #### Ejemplos
 
 **Ejemplo.** Un lazo \(L_1=-G_2H_1\) alrededor de \(G_2\) y un lazo \(L_2=-G_1G_2H_2\) alrededor de toda la cadena comparten el nodo de salida de \(G_2\): se tocan.
@@ -108,6 +110,8 @@ T &= \frac{1}{\Delta}\sum_k P_k\Delta_k \\
 \]
 
 **De dónde sale.** Es la solución de Cramer del sistema lineal de nodos. El determinante \(\Delta\) acumula todos los caminos cerrados; el signo alterna porque cada lazo aporta un signo menos. \(\Delta_k\) es el determinante que queda al eliminar los lazos que tocan el camino \(P_k\).
+
+![Desglose de la regla de Mason T = (1/Δ) Σ Pk Δk con determinante del grafo y cofactores de lazos disjuntos](/content/figures/eng-editorial/c1-m3-regla-mason.svg)
 
 #### Ejemplos
 

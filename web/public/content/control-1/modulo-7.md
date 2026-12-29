@@ -47,6 +47,8 @@ G(s) &= \frac{K}{\tau s+1}
 - \(K=G(0)\): ganancia de continua (valor final por unidad de entrada).
 - \(\tau\): constante de tiempo, en segundos. Polo en \(s=-1/\tau\).
 
+![Respuesta al escalón de un sistema de primer orden G(s) = K/(τs+1) mostrando ganancia K, 63.2% en τ y 98.2% en 4τ](/content/figures/eng-editorial/c1-m7-primer-orden-ktau.svg)
+
 #### Ejemplos
 
 **Ejemplo.** \(G(s)=\dfrac{8}{4s+2}\). Se normaliza dividiendo por 2:
@@ -190,6 +192,8 @@ e^{-Ts} &\approx \frac{1-Ts/2}{1+Ts/2}
 
 Es una aproximación: introduce un cero en \(2/T\) que no existe físicamente.
 
+![Efecto del retardo puro e^(-Ts): desplaza la respuesta de primer orden T segundos sin alterar su forma](/content/figures/eng-editorial/c1-m7-tiempo-muerto-retardo.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(G(s)=\dfrac{3e^{-2s}}{s+3}\). Se normaliza: \(G=\dfrac{1\cdot e^{-2s}}{s/3+1}\), \(K=1\), \(\tau=1/3\,\text{s}\), \(T=2\,\text{s}\).
@@ -226,6 +230,8 @@ Para identificar un primer orden con retardo:
 2. **Inicio del movimiento** \(T\): el retardo.
 3. **63.2% de \(y_\infty\)**: ocurre en \(t=T+\tau\), así que \(\tau=t_{63.2}-T\).
 4. **Verificación**: a \(T+3\tau\) debe estar en el 95%.
+
+![Identificación experimental de K, T y τ desde una curva de reacción al escalón usando el punto del 63.2%](/content/figures/eng-editorial/c1-m7-identificacion-grafica.svg)
 
 #### Ejemplos
 

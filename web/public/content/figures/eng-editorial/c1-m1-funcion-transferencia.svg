@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="De la ecuación diferencial a G(s) = Y(s) / U(s) (con CI = 0)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">De la ecuación diferencial a G(s) = Y(s) / U(s) (con CI = 0)</text>
+
+  <rect x="36" y="76" width="250" height="108" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="161" y="118" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Dominio del tiempo (EDO)</text>
+  <text x="161" y="135" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">aₙ y⁽ⁿ⁾ + … + a₀ y = bₘ u⁽ᵐ⁾ + … + b₀ u</text>
+  <text x="161" y="152" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Convolución y derivadas</text>
+  <line x1="286" y1="130" x2="344" y2="130" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="315" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#0d9488">Laplace</text>
+  <text x="315" y="148" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">d/dt → s</text>
+  <rect x="346" y="76" width="438" height="108" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="565" y="118" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Dominio de Laplace (álgebra pura)</text>
+  <text x="565" y="135" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">G(s) = Y(s) / U(s) = (bₘ sᵐ + … + b₀) / (aₙ sⁿ + … + a₀)</text>
+  <text x="565" y="152" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Condiciones iniciales = 0   |   Sistema propio: m ≤ n</text>
+  <rect x="140" y="214" width="540" height="88" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="410" y="254.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">U(s)   ━━━▶   [  G(s)  ]   ━━━▶   Y(s) = G(s) · U(s)</text>
+  <text x="410" y="271.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Raíces del numerador = CEROS   |   Raíces del denominador = POLOS</text>
+</svg>

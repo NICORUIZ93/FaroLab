@@ -40,6 +40,8 @@ y(t) &= A|G(j\omega)|\sin\left(\omega t+\angle G(j\omega)\right)
 
 **Por qué la frecuencia no cambia.** Una exponencial \(e^{j\omega t}\) es función propia de un sistema LTI: \(G(j\omega)e^{j\omega t}\). La salida solo se escala y se desfasa. La linealidad impide crear frecuencias nuevas.
 
+![Respuesta en frecuencia de un sistema LTI estable: una senoide de entrada produce otra senoide de igual frecuencia escalada por |G(jω)| y desfasada ∠G(jω)](/content/figures/eng-editorial/c1-m16-respuesta-frecuencia.svg)
+
 #### Ejemplos
 
 \(|G(j\omega)|\) es la ganancia a esa frecuencia y \(\angle G(j\omega)\) el desfase.
@@ -79,6 +81,8 @@ La ganancia se expresa en decibeles:
 | 100 | \(+40\) |
 
 **Por qué se usa.** Un producto de ganancias se vuelve una suma de dB, y un rango enorme se comprime en una gráfica manejable. Una década (×10) son 20 dB.
+
+![Equivalencias clave entre ganancia lineal y decibeles 20 log10|G| junto con las pendientes asintóticas de Bode por década](/content/figures/eng-editorial/c1-m16-decibeles-escala-log.svg)
 
 #### Ejemplos
 
@@ -187,6 +191,8 @@ Es cuánto falta para que la fase llegue a \(-180^\circ\) cuando la ganancia es 
 Es cuántos dB se puede subir la ganancia antes de desestabilizar.
 
 **Relación con \(\zeta\).** Para un segundo orden subamortiguado, \(\text{MF}\approx100\zeta\) con MF en grados. Con \(\zeta=0.5\), MF \(\approx50^\circ\).
+
+![Lectura de margen de ganancia MG en ωpc y margen de fase MF en ωgc sobre un diagrama de Bode de magnitud y fase](/content/figures/eng-editorial/c1-m16-margenes-bode.svg)
 
 #### Ejemplos
 

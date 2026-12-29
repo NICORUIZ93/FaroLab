@@ -47,6 +47,8 @@ El curso está ordenado por dependencia matemática, no por capítulos del libro
 
 *Nota:* El modelado en espacio de estados, observadores, LQR y control digital se desarrollan en [Control 2](/curso/control-2/4); los ejercicios de espacio de estados que aparecen en los anexos de examen (M19–M20) son opcionales como puente hacia ese curso.
 
+![Mapa de progresión de Control 1 en cinco bloques: modelado, respuesta temporal, estabilidad, PID y frecuencia](/content/figures/eng-editorial/c1-m0-mapa-ruta.svg)
+
 #### Ejemplos
 
 **Por qué este orden.** No se puede analizar estabilidad sin polos, ni calcular polos sin resolver \(s^2+bs+c=0\), ni obtener \(G(s)\) sin Laplace. Cada módulo usa solo lo anterior.
@@ -62,6 +64,8 @@ Cada tema sigue tres pasos:
 3. **Ejercicios graduados.** Nivel 1 (mecánico), Nivel 2 (aplicación) y Nivel 3 (tipo parcial), con solución plegable.
 
 **Cómo estudiar una fórmula.** No la memoricen: reprodúzcanla en papel desde el paso anterior. Después cambien un dato y predigan qué pasa antes de calcular. Si la predicción falla, el concepto aún no está claro.
+
+![Estructura pedagógica en tres pasos de cada módulo de Control 1: derivación desde la física, ejemplo resuelto y práctica verificable](/content/figures/eng-editorial/c1-m0-anatomia-modulo.svg)
 
 #### Ejemplos
 
@@ -88,6 +92,8 @@ Cada tema sigue tres pasos:
 - olvidar el retardo \(e^{-Ts}\) al escribir la respuesta;
 - confundir la constante de tiempo \(\tau\) con el tiempo de establecimiento;
 - repetir "I elimina el error" sin demostrarlo con la función de transferencia.
+
+![Cronograma de seis semanas de estudio progresivo para completar Control 1 a razón de una hora diaria](/content/figures/eng-editorial/c1-m0-plan-seis-semanas.svg)
 
 #### Ejemplos
 
@@ -142,6 +148,8 @@ G(s) &= \frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}
 - **Comprobación:** Verifica que para \(0<\zeta<1\) los polos sean complejos conjugados en el semiplano izquierdo y \(0<M_p<1\).
 
 </details>
+
+![Flujo opcional de trabajo: cálculo analítico a mano contrastado con simulación numérica en Python o simuladores interactivos](/content/figures/eng-editorial/c1-m0-entorno-verificacion.svg)
 
 #### Ejemplos
 

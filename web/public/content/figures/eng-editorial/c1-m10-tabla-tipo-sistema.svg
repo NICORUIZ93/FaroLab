@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Tipo de sistema (polos en s = 0) y error ante escalón, rampa y parábola">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Tipo de sistema (polos en s = 0) y error ante escalón, rampa y parábola</text>
+
+  <rect x="34" y="60" width="752" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="60" width="752" height="44" rx="10" fill="#0f172a"/>
+  <text x="126" y="87" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Tipo (N en s=0)</text><text x="310" y="87" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Escalón (1/s)</text><text x="500" y="87" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Rampa (1/s²)</text><text x="690" y="87" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Parábola (1/s³)</text>
+  <rect x="34" y="104" width="752" height="52" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="126" y="135" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Tipo 0 (sin 1/s)</text>
+      <text x="310" y="135" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#2563eb">1 / (1 + K_p)</text>
+      <text x="500" y="135" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#dc2626">∞</text>
+      <text x="690" y="135" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#dc2626">∞</text><rect x="34" y="156" width="752" height="52" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="126" y="187" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Tipo 1 (un 1/s)</text>
+      <text x="310" y="187" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0d9488">0</text>
+      <text x="500" y="187" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#2563eb">1 / K_v</text>
+      <text x="690" y="187" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#dc2626">∞</text><rect x="34" y="208" width="752" height="52" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="126" y="239" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Tipo 2 (dos 1/s²)</text>
+      <text x="310" y="239" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0d9488">0</text>
+      <text x="500" y="239" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0d9488">0</text>
+      <text x="690" y="239" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#2563eb">1 / K_a</text>
+  <text x="410" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#475569">K_p = lím(s→0) L(s)   |   K_v = lím(s→0) s·L(s)   |   K_a = lím(s→0) s²·L(s)</text>
+</svg>

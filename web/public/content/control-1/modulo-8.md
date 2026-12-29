@@ -58,6 +58,8 @@ G(s) &= \frac{100}{100\left(\frac{s^2}{100}+\frac{10}{100}s+1\right)} = \frac{1}
 \end{aligned}
 \]
 
+![Respuestas al escalón de un sistema de segundo orden según el factor de amortiguamiento ζ: no amortiguado, subamortiguado, crítico y sobreamortiguado](/content/figures/eng-editorial/c1-m8-cuatro-regimenes-zeta.svg)
+
 #### Ejemplos
 
 Comparando: \(\omega_n^2=100 \implies \omega_n=10\); \(2\zeta\omega_n=10 \implies \zeta=0.5\).
@@ -154,6 +156,8 @@ t_r &= \frac{\pi-\varphi}{\omega_d}
 \end{aligned}
 \]
 
+![Métricas de la respuesta subamortiguada al escalón: tiempo de pico tp, sobrepico Mp y tiempo de asentamiento ts (banda ±2%)](/content/figures/eng-editorial/c1-m8-metricas-subamortiguado.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(G(s)=\dfrac{100}{s^2+10s+100}\). Ya se obtuvo \(\omega_n=10\), \(\zeta=0.5\).
@@ -223,6 +227,8 @@ M_p &= e^{-\pi\zeta/\sqrt{1-\zeta^2}} \implies \ln M_p = -\frac{\pi\zeta}{\sqrt{
 \zeta &= \frac{|\ln M_p|}{\sqrt{\pi^2+\ln^2 M_p}}
 \end{aligned}
 \]
+
+![Flujo de diseño inverso desde especificaciones (Mp, ts, K) hasta los parámetros ζ, ωn y la función de transferencia G(s)](/content/figures/eng-editorial/c1-m8-specs-a-gs.svg)
 
 #### Ejemplos
 

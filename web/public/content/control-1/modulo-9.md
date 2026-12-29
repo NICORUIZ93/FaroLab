@@ -98,6 +98,8 @@ Un polo adicional en \(-p\) agrega una exponencial rápida y **reduce** el sobre
 
 **Regla de ingeniería.** Si \(p\ge 5|\operatorname{Re}(s_{\text{dom}})|\), el polo se ignora. Si está entre 2 y 5 veces, se nota pero se puede corregir. Si está cerca, hay que analizar el sistema completo.
 
+![Efecto de un tercer polo adicional: cuanto más cerca está de los polos dominantes más retrasa la respuesta, y más allá de 5 veces σ se vuelve despreciable](/content/figures/eng-editorial/c1-m9-polo-adicional-dominancia.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Compara el sobrepico de \(G_2=\dfrac{100}{s^2+2s+100}\) con \(G_3=\dfrac{100\cdot10}{(s+10)(s^2+2s+100)}\).
