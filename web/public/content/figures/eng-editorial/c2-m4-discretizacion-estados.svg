@@ -41,7 +41,7 @@
   <rect x="38" y="206" width="360" height="120" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
   <text x="218" y="245.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Discretización exacta (ZOH)</text>
   <text x="218" y="262.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Ad = e^(A·Ts)</text>
-  <text x="218" y="279.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Bd = (∫₀ᵀˢ e^(Aτ) dτ) · B = A⁻¹(Ad − I)B</text>
+  <text x="218" y="279.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Bd = (∫₀ᵀˢ e^(Aτ) dτ) · B = A⁻¹(Ad − I)B, si A⁻¹ existe</text>
   <text x="218" y="296.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">C y D no cambian al muestrear</text>
   <rect x="422" y="206" width="360" height="120" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
   <text x="602" y="245.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Aproximación de Euler (si Ts ≪ τ)</text>
