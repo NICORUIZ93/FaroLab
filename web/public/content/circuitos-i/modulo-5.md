@@ -72,6 +72,8 @@ paso: Resultado comprobado: 0.5.
 
 #### Explicación
 
+![Respuesta al escalón de circuitos de primer orden RC y RL con constante de tiempo τ](/content/figures/eng-editorial/ci-m5-respuesta-escalon-1er-orden.svg)
+
 > 📖 Alexander y Sadiku, secciones 7.4 (RC) y 7.5 (RL).
 
 **La idea:** al conectar una fuente de CC, la variable va de su valor inicial \(x(0)\) a su valor final \(x(\infty)\) de forma exponencial. La **fórmula general de primer orden** sirve para ambos circuitos:

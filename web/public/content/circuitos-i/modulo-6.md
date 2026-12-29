@@ -39,6 +39,10 @@ La regla (1) viene de la impedancia de entrada infinita; la (2) (el «cortocircu
 
 #### Ejemplos
 
+```animacion
+opamp-simulador
+```
+
 ```practica
 id: opamp-reglas
 pregunta: En un op-amp ideal con realimentación negativa, ¿cuánta corriente entra por la entrada inversora?
@@ -126,6 +130,8 @@ paso: Resultado comprobado: 2.5.
 ### Tema 4: Sumador y amplificador de diferencia · Aplicación · 40 min
 
 #### Explicación
+
+![Topologías sumador inversor y amplificador diferencial con op-amp ideal](/content/figures/eng-editorial/ci-m6-sumador-diferencial.svg)
 
 > 📖 Alexander y Sadiku, secciones 5.7 y 5.8.
 

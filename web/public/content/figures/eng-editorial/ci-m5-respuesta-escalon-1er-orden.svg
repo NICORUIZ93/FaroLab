@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Respuesta al escalón de primer orden: x(t) = x(∞) + [x(0) - x(∞)] exp(-t/τ)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="760" height="220" rx="12"/>
+  <rect x="0.75" y="0.75" width="758.5" height="218.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+    <text x="24" y="30" class="t">Respuesta al escalón de primer orden (RC y RL): fórmula universal</text>
+    <text x="24" y="48" class="s">x(t) = x(∞) + [x(0) − x(∞)]·e⁻ᵗ/τ · en t = τ avanza 63,2 % y en t = 5τ alcanza el 99,3 %</text>
+    <line x1="70" y1="184" x2="540" y2="184" stroke="#64748B" stroke-width="1.6"/>
+    <line x1="70" y1="70" x2="70" y2="184" stroke="#64748B" stroke-width="1.6"/>
+    <line x1="70" y1="84" x2="520" y2="84" stroke="#059669" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <path d="M 70 184 Q 150 96 310 87 T 520 84" fill="none" stroke="#1E40AF" stroke-width="2.8"/>
+    <circle cx="154" cy="121" r="4.5" fill="#D97706"/>
+    <line x1="154" y1="121" x2="154" y2="184" stroke="#D97706" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="154" y="200" text-anchor="middle" class="m" style="fill:#B45309">t = τ (63,2 %)</text>
+    <text x="480" y="200" text-anchor="middle" class="ls">5τ (99,3 %)</text>
+    <text x="64" y="88" text-anchor="end" class="ls" style="fill:#059669;font-weight:700">x(∞)</text>
+    <rect x="562" y="84" width="178" height="86" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="651" y="122" text-anchor="middle" class="l">Constante τ</text><text x="651" y="138" text-anchor="middle" class="ls">RC  o  L/R</text>
+  </svg>

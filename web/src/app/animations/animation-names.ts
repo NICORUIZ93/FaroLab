@@ -1709,4 +1709,5 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'pc6-balanceador': 'Balanceador de carga: reparto equitativo y absorción de una caída sin errores',
   'opamp-simulador': 'Simulador de amplificador operacional: inversor, no inversor, seguidor y saturación en vivo',
   'rlc-bode-simulador': 'Simulador RLC serie y diagrama de Bode: resonancia f0, factor Q, ancho de banda y amortiguamiento',
+  'pid-simulador': 'Simulador interactivo PID en lazo cerrado: ajusta Kp, Ki y Kd y observa Mp, ts y error estacionario',
 };

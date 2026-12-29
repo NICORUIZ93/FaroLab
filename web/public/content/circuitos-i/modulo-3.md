@@ -72,6 +72,8 @@ paso: Resultado comprobado: 40.
 
 #### Explicación
 
+![Transformación de fuentes equivalente entre Thévenin en serie y Norton en paralelo](/content/figures/eng-editorial/ci-m3-thevenin-norton.svg)
+
 > 📖 Alexander y Sadiku 4.4 (PDF 136–138). Estudia los **Ejemplos 4.6 y 4.7** (PDF 137–138).
 
 **Para qué sirve:** convertir fuentes para que un circuito quede todo en serie (cómodo para mallas) o todo en paralelo (cómodo para nodos).
@@ -142,6 +144,8 @@ paso: Resultado comprobado: 0,5.
 
 #### Explicación
 
+![Teorema de Norton: corriente de cortocircuito IN en paralelo con RN = Rth](/content/figures/eng-editorial/ci-m3-thevenin-norton.svg)
+
 > 📖 Alexander y Sadiku 4.6 y 4.7 (PDF 144–147). Estudia los **Ejemplos 4.11 y 4.12** (PDF 145–146).
 
 **El teorema:** la misma red equivale también a una fuente de corriente \(I_N\) en **paralelo** con \(R_N\), donde
@@ -170,6 +174,8 @@ paso: Resultado comprobado: 3.
 ### Tema 5: Máxima transferencia de potencia · Aplicación · 35 min
 
 #### Explicación
+
+![Curva de máxima transferencia de potencia en RL = Rth con eficiencia del 50 %](/content/figures/eng-editorial/ci-m3-maxima-potencia.svg)
 
 > 📖 Alexander y Sadiku 4.8 (PDF 148–149). Estudia el **Ejemplo 4.13** (PDF 149).
 

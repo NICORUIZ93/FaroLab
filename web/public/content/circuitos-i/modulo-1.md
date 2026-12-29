@@ -81,6 +81,8 @@ paso: Resultado comprobado: 4.
 
 #### Explicación
 
+![Topología de circuitos: relación entre ramas b, nodos n y lazos independientes l](/content/figures/eng-editorial/ci-m1-nodos-ramas-lazos.svg)
+
 > 📖 Alexander y Sadiku 2.3 (PDF 52–53). Estudia el **Ejemplo 2.4** (PDF 53).
 
 **Para qué sirve:** antes de escribir ecuaciones hay que saber cuántas incógnitas tiene el circuito.
@@ -310,6 +312,8 @@ paso: Resultado comprobado: 9.
 ### Tema 6: El multímetro y el osciloscopio · Aplicación · 40 min
 
 #### Explicación
+
+![Conexión correcta de voltímetro en paralelo, amperímetro en serie y osciloscopio](/content/figures/eng-editorial/ci-m1-multimetro-osciloscopio.svg)
 
 **Para qué sirve:** son los ojos del laboratorio. Sin medir no puedes saber si el circuito hace lo que calculaste.
 

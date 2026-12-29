@@ -2,6 +2,7 @@ import { Type } from '@angular/core';
 import { RcAnimationComponent } from './rc-circuit/rc-animation';
 import { OpAmpSimComponent } from './opamp-sim/opamp-sim';
 import { RlcBodeSimComponent } from './rlc-bode-sim/rlc-bode-sim';
+import { PidSimComponent } from './pid-sim/pid-sim';
 import { ANIMATION_TITLES } from './animation-names';
 import { SlopeFieldComponent } from './slope-field/slope-field';
 import { CAMPO_XY } from './slope-field/slope-field-model';
@@ -2076,4 +2077,5 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'pc6-balanceador': { title: ANIMATION_TITLES['pc6-balanceador'], component: CodigoVivoComponent, inputs: { config: PC6_BALANCEADOR } },
   'opamp-simulador': { title: ANIMATION_TITLES['opamp-simulador'], component: OpAmpSimComponent },
   'rlc-bode-simulador': { title: ANIMATION_TITLES['rlc-bode-simulador'], component: RlcBodeSimComponent },
+  'pid-simulador': { title: ANIMATION_TITLES['pid-simulador'], component: PidSimComponent },
 };

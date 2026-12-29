@@ -52,6 +52,10 @@ con \(T_i=K_p/K_i\) (tiempo integral) y \(T_d=K_d/K_p\) (tiempo derivativo).
 
 #### Ejemplos
 
+```animacion
+pid-simulador
+```
+
 - **P** mira el presente: corrige proporcional al error.
 - **I** mira el pasado: acumula el error y lo elimina en régimen.
 - **D** mira la tendencia: frena si el error cambia rápido.

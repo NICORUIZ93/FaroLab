@@ -76,6 +76,8 @@ Este curso es sobre todo de **papel y lápiz** con calculadora; cuando aparezca 
 
 #### Explicación
 
+![Escala de prefijos SI usados en circuitos: pico, nano, micro, mili, kilo y mega](/content/figures/eng-editorial/ci-m0-prefijos-si.svg)
+
 > 📖 Alexander y Sadiku 1.2 (PDF 27). Mira la tabla de las seis unidades básicas del SI y la de prefijos.
 
 **Para qué sirve:** en electrónica conviven números enormes y diminutos: una red de 115 kV, una corriente de 20 µA en un sensor, un condensador de 100 pF. Un prefijo mal leído da un resultado mil veces mayor o menor.
@@ -112,6 +114,8 @@ paso: Resultado comprobado: 35.
 ### Tema 2: Carga y corriente · Fundamentos · 30 min
 
 #### Explicación
+
+![Relación entre carga eléctrica q, corriente i = dq/dt, tensión v y potencia p](/content/figures/eng-editorial/ci-m0-carga-corriente-tension.svg)
 
 > 📖 Alexander y Sadiku 1.3 (PDF 27–30). Estudia los **Ejemplos 1.1 a 1.3** (PDF 29–30): carga de un número de electrones, corriente a partir de la carga y carga a partir de la corriente.
 
@@ -158,6 +162,8 @@ paso: Resultado comprobado: 8.
 ### Tema 3: Tensión · Fundamentos · 20 min
 
 #### Explicación
+
+![Definición física de tensión eléctrica como energía por unidad de carga](/content/figures/eng-editorial/ci-m0-carga-corriente-tension.svg)
 
 > 📖 Alexander y Sadiku 1.4 (PDF 30–31).
 
@@ -265,6 +271,8 @@ paso: Verifica unidades y consistencia del resultado.
 ### Tema 5: Elementos de circuito y fuentes · Fundamentos · 30 min
 
 #### Explicación
+
+![Clasificación de elementos pasivos, fuentes independientes y fuentes dependientes](/content/figures/eng-editorial/ci-m0-fuentes-elementos.svg)
 
 > 📖 Alexander y Sadiku 1.6 (PDF 34–35). Estudia el **Ejemplo 1.7** (PDF 36), que calcula potencias en un circuito con fuente dependiente.
 

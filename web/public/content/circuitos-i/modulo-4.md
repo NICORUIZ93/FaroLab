@@ -116,6 +116,8 @@ paso: Resultado comprobado: 10.
 
 #### Explicación
 
+![Reglas de combinación en serie y paralelo para capacitores e inductores](/content/figures/eng-editorial/ci-m4-serie-paralelo-cl.svg)
+
 > 📖 Alexander y Sadiku, secciones 6.2 y 6.3.
 
 **La idea:** capacitores e inductores se combinan **al revés que los resistores**.

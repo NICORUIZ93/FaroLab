@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 185" width="780" height="185" role="img" aria-label="Clasificación de elementos pasivos y fuentes independientes o dependientes">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="780" height="185" rx="12"/>
+  <rect x="0.75" y="0.75" width="778.5" height="183.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+    <text x="24" y="30" class="t">Elementos de circuito: pasivos frente a fuentes independientes y dependientes</text>
+    <text x="24" y="48" class="s">Los pasivos disipan o almacenan energía; las fuentes dependientes (rombo) modelan amplificadores y transistores</text>
+    <rect x="24" y="74" width="224" height="78" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="136" y="108" text-anchor="middle" class="l">Pasivos (R, L, C)</text><text x="136" y="124" text-anchor="middle" class="ls">Consumen o almacenan energía</text>
+    <rect x="278" y="74" width="224" height="78" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="390" y="108" text-anchor="middle" class="l">Fuentes independientes (○)</text><text x="390" y="124" text-anchor="middle" class="ls">Fijan V o I sin depender del circuito</text>
+    <rect x="532" y="74" width="224" height="78" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/><text x="644" y="108" text-anchor="middle" class="l">Fuentes dependientes (◇)</text><text x="644" y="124" text-anchor="middle" class="ls">VCVS · CCVS · VCCS · CCCS</text>
+  </svg>

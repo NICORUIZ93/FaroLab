@@ -176,6 +176,10 @@ x(t) = x(\infty) + e^{-\alpha t}\big(A_1\cos\omega_d t + A_2\sin\omega_d t\big).
 
 #### Ejemplos
 
+```animacion
+rlc-bode-simulador
+```
+
 ```practica
 id: rlc-valor-final
 pregunta: En un RLC serie alimentado por una fuente de CC de 12 V, la tensión del capacitor en estado estable es la de la fuente (el inductor es un corto y no cae tensión en R sin corriente). ¿Cuánto vale \(v_C(\infty)\)?
@@ -191,6 +195,8 @@ paso: Resultado comprobado: 12.
 ### Tema 4: Simular antes de armar: ngspice · Aplicación · 45 min
 
 #### Explicación
+
+![Flujo de simulación en ngspice desde el netlist hasta la verificación de resultados](/content/figures/eng-editorial/c2-m6-flujo-ngspice.svg)
 
 **Para qué sirve:** comprobar un cálculo o probar un diseño sin quemar piezas. LTspice usa el mismo lenguaje SPICE con ventanas.
 

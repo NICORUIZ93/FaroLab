@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 195" width="780" height="195" role="img" aria-label="Cómo conectar un voltímetro en paralelo, un amperímetro en serie y un osciloscopio en el tiempo">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="780" height="195" rx="12"/>
+  <rect x="0.75" y="0.75" width="778.5" height="193.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+    <text x="24" y="30" class="t">Instrumentación básica: multímetro (V en paralelo, I en serie) y osciloscopio</text>
+    <text x="24" y="48" class="s">Conectar un amperímetro en paralelo provoca cortocircuito porque su resistencia interna es casi 0 Ω</text>
+    <rect x="24" y="72" width="226" height="90" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="137" y="112" text-anchor="middle" class="l">Voltímetro (V)</text><text x="137" y="128" text-anchor="middle" class="ls">En PARALELO · R_int ≈ 10 MΩ</text>
+    <rect x="277" y="72" width="226" height="90" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/><text x="390" y="112" text-anchor="middle" class="l">Amperímetro (A)</text><text x="390" y="128" text-anchor="middle" class="ls">En SERIE · R_int ≈ 0 Ω (fusible)</text>
+    <rect x="530" y="72" width="226" height="90" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="643" y="112" text-anchor="middle" class="l">Osciloscopio</text><text x="643" y="128" text-anchor="middle" class="ls">Dibuja v(t) en el tiempo · sonda ×10</text>
+  </svg>

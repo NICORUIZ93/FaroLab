@@ -49,6 +49,10 @@ s \approx \frac{1 - z^{-1}}{T_s}.
 
 #### Ejemplos
 
+```animacion
+pid-simulador
+```
+
 **Ejemplos**
 
 ```pasos

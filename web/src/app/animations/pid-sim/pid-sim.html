@@ -1,0 +1,69 @@
+<div class="pid-card" role="region" aria-label="Simulador interactivo de controlador PID en lazo cerrado">
+  <div class="pid-presets" aria-label="Ajustes rápidos de PID">
+    <button type="button" (click)="preset('p')">Solo P (error permanente)</button>
+    <button type="button" (click)="preset('pi')">PI (sin error)</button>
+    <button type="button" (click)="preset('pid')">PID amortiguado</button>
+    <button type="button" (click)="preset('osc')">Oscilatorio</button>
+  </div>
+
+  <div class="pid-grid">
+    <div class="pid-controls">
+      <label class="ctrl">
+        <span>Proporcional Kp: <strong>{{ fmt(kp(), 1) }}</strong></span>
+        <input type="range" min="0" max="15" step="0.5" [value]="kp()" (input)="onSlide('kp', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Integral Ki: <strong>{{ fmt(ki(), 1) }}</strong></span>
+        <input type="range" min="0" max="10" step="0.5" [value]="ki()" (input)="onSlide('ki', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Derivativo Kd: <strong>{{ fmt(kd(), 1) }}</strong></span>
+        <input type="range" min="0" max="6" step="0.2" [value]="kd()" (input)="onSlide('kd', $event)" />
+      </label>
+
+      <div class="readouts">
+        <div class="metric">
+          <span class="k">Sobreimpulso Mp</span>
+          <span class="v">{{ fmt(sim().metrics.overshootPct, 1) }} %</span>
+        </div>
+        <div class="metric">
+          <span class="k">Error final e(∞)</span>
+          <span class="v">{{ fmt(sim().metrics.steadyError, 3) }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Establecimiento ts (±2 %)</span>
+          <span class="v">{{ sim().metrics.settlingTimeS !== null ? fmt(sim().metrics.settlingTimeS!, 2) + ' s' : '> 10 s' }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Planta controlada</span>
+          <span class="v">1 / (s² + 2s + 1)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pid-plot">
+      <svg viewBox="0 0 300 212" role="img" aria-label="Respuesta al escalón unitario y(t) del controlador PID">
+        <rect x="0" y="0" width="300" height="212" rx="10" fill="#0f172a"/>
+        <!-- ±2% settling band -->
+        <rect x="36" [attr.y]="bandTopY()" width="248" [attr.height]="bandBotY() - bandTopY()" fill="#22c55e" opacity="0.18"/>
+        <!-- Axes -->
+        <line x1="36" y1="24" x2="36" y2="184" stroke="#475569" stroke-width="1.2"/>
+        <line x1="36" y1="184" x2="284" y2="184" stroke="#475569" stroke-width="1.2"/>
+        <!-- Reference r(t)=1 -->
+        <line x1="36" [attr.y1]="refY()" x2="284" [attr.y2]="refY()" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="32" [attr.y]="refY() + 3" text-anchor="end" font-size="9" fill="#4ade80">1,0</text>
+        <text x="32" y="187" text-anchor="end" font-size="9" fill="#94a3b8">0</text>
+        <!-- Response curve -->
+        <path [attr.d]="pathD()" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Peak marker -->
+        @if (sim().metrics.overshootPct > 1) {
+          <circle [attr.cx]="peakPoint().x" [attr.cy]="peakPoint().y" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>
+        }
+        <text x="160" y="15" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Respuesta al escalón y(t) vs. referencia r = 1</text>
+        <text x="38" y="200" font-size="9" fill="#94a3b8">0 s</text>
+        <text x="160" y="200" text-anchor="middle" font-size="9" fill="#94a3b8">5 s</text>
+        <text x="282" y="200" text-anchor="end" font-size="9" fill="#94a3b8">10 s</text>
+      </svg>
+    </div>
+  </div>
+</div>
