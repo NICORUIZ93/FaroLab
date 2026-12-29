@@ -18,7 +18,7 @@
   <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Leemos código 10 veces más de lo que lo escribimos: ahorra carga mental al lector</text>
   <rect x="34" y="90" width="320" height="114" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
   <text x="194" y="140.16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Antes (críptico)</text>
-  <text x="194" y="172.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">int d; List&lt;int[]> list1; calc(x, 86400);</text>
+  <text x="194" y="172.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">int d; List&lt;int[]&gt; list1; calc(x, 86400);</text>
   <rect x="406" y="90" width="320" height="114" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
   <text x="566" y="140.16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Después (intención clara)</text>
   <text x="566" y="172.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">int diasSinPago; pedidosVencidos; SEGUNDOS_POR_DIA;</text>

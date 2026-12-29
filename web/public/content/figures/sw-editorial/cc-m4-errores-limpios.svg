@@ -23,7 +23,7 @@
   <text x="305" y="134.72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Excepción propia</text>
   <text x="305" y="159.36" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">SaldoInsuficiente</text>
   <rect x="418" y="96" width="152" height="88" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
-  <text x="494" y="134.72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Optional&lt;T></text>
+  <text x="494" y="134.72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Optional&lt;T&gt;</text>
   <text x="494" y="159.36" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Ausencia esperada</text>
   <rect x="600" y="96" width="132" height="88" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
   <text x="666" y="134.72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">try-with-res</text>

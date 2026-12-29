@@ -32,6 +32,6 @@
   <line x1="372" y1="143" x2="400" y2="143" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-a)"/>
   <line x1="556" y1="143" x2="584" y2="143" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
   <rect x="95" y="222" width="570" height="58" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
-  <text x="380" y="254.48000000000002" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Guarda cada suscripción en Set&lt;AnyCancellable> para liberarla al destruir el ViewModel</text>
+  <text x="380" y="254.48000000000002" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Guarda cada suscripción en Set&lt;AnyCancellable&gt; para liberarla al destruir el ViewModel</text>
   
 </svg>

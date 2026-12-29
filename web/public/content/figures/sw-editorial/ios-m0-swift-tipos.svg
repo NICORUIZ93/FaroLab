@@ -20,7 +20,7 @@
   <text x="138" y="142.16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">let vs. var</text>
   <text x="138" y="174.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Inmutable por defecto</text>
   <rect x="274" y="92" width="212" height="114" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
-  <text x="380" y="142.16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Optional&lt;T> (?)</text>
+  <text x="380" y="142.16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Optional&lt;T&gt; (?)</text>
   <text x="380" y="174.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">guard let · ?? (sin !)</text>
   <rect x="516" y="92" width="212" height="114" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
   <text x="622" y="142.16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">struct y enum</text>

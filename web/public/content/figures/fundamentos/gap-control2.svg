@@ -2,5 +2,5 @@
   <rect width="460" height="150" fill="#ffffff"/>
   <rect x="20" y="25" width="420" height="100" rx="14" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/>
   <text x="230" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#4338ca">Control 2 — Digital y Moderno</text>
-  <text x="230" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">Plano z -> PID Digital -> Espacio de Estados -> LQR -> Kalman</text>
+  <text x="230" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">Plano z -&gt; PID Digital -&gt; Espacio de Estados -&gt; LQR -&gt; Kalman</text>
 </svg>
