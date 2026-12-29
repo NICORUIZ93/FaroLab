@@ -110,6 +110,20 @@ const SIMULATORS: SimCase[] = [
     buttonName: /Media onda/i,
     expectedText: /60 Hz/,
   },
+  {
+    name: 'bjt-recta-carga-simulador',
+    url: '/curso/electronica-i/7',
+    selector: '.bjt-recta-carga-sim',
+    buttonName: /Saturación/i,
+    expectedText: /Saturación/,
+  },
+  {
+    name: 'lugar-raices-simulador',
+    url: '/curso/control-1/11',
+    selector: '.lugar-raices-sim',
+    buttonName: /Inestable/i,
+    expectedText: /Inestable/,
+  },
 ];
 
 test.describe('simuladores interactivos de ingeniería y matemáticas', () => {

@@ -1,0 +1,94 @@
+<div class="bjt-card" role="region" aria-label="Simulador interactivo de recta de carga DC y punto Q de un transistor BJT">
+  <div class="bjt-presets" aria-label="Escenarios rápidos">
+    <button type="button" (click)="preset('active')">Punto Q centrado (Activa)</button>
+    <button type="button" (click)="preset('sat')">Saturación (ON)</button>
+    <button type="button" (click)="preset('cutoff')">Corte (OFF)</button>
+    <button type="button" class="accent" (click)="preset('drift')">Deriva por β alta</button>
+  </div>
+
+  <div class="bjt-grid">
+    <div class="bjt-controls">
+      <div class="sliders-row">
+        <label class="ctrl">
+          <span>Fuente Vcc: <strong>{{ fmt(vcc(), 0) }} V</strong></span>
+          <input type="range" min="5" max="24" step="1" [value]="vcc()" (input)="onSlide('vcc', $event)" />
+        </label>
+        <label class="ctrl">
+          <span>Resistencia Rc: <strong>{{ fmt(rc(), 1) }} kΩ</strong></span>
+          <input type="range" min="0.5" max="5" step="0.5" [value]="rc()" (input)="onSlide('rc', $event)" />
+        </label>
+      </div>
+      <div class="sliders-row">
+        <label class="ctrl">
+          <span>Corriente base Ib: <strong>{{ fmt(ib(), 0) }} µA</strong></span>
+          <input type="range" min="0" max="100" step="5" [value]="ib()" (input)="onSlide('ib', $event)" />
+        </label>
+        <label class="ctrl">
+          <span>Ganancia β: <strong>{{ fmt(beta(), 0) }}</strong></span>
+          <input type="range" min="50" max="300" step="10" [value]="beta()" (input)="onSlide('beta', $event)" />
+        </label>
+      </div>
+
+      <div class="readouts">
+        <div class="metric" [class.ok]="sim().region === 'Activa'" [class.warn]="sim().region !== 'Activa'">
+          <span class="k">Región de operación</span>
+          <span class="v">{{ sim().region }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Punto Q (Vce · Ic)</span>
+          <span class="v">{{ fmt(sim().vceV, 2) }} V · {{ fmt(sim().icMa, 2) }} mA</span>
+        </div>
+        <div class="metric">
+          <span class="k">Potencia disipada Pd</span>
+          <span class="v">{{ fmt(sim().powerMw, 1) }} mW</span>
+        </div>
+        <div class="metric">
+          <span class="k">Excursión AC sin recorte</span>
+          <span class="v">±{{ fmt(sim().swingV, 2) }} V</span>
+        </div>
+      </div>
+
+      <p class="nota">
+        Recta de carga: de (0 V, {{ fmt(sim().icMaxMa, 1) }} mA) hasta ({{ fmt(vcc(), 0) }} V, 0 mA). En región activa, centrar Vce ≈ Vcc/2 maximiza la señal alterna sin recorte.
+      </p>
+    </div>
+
+    <div class="bjt-plot">
+      <svg viewBox="0 0 300 206" role="img" aria-label="Recta de carga DC y punto Q en el plano Ic frente a Vce">
+        <rect x="0" y="0" width="300" height="206" rx="10" fill="#0f172a"/>
+
+        <!-- Axes -->
+        <line x1="42" y1="26" x2="42" y2="168" stroke="#475569" stroke-width="1.2"/>
+        <line x1="42" y1="168" x2="286" y2="168" stroke="#475569" stroke-width="1.2"/>
+
+        <!-- Family of Ib curves -->
+        @for (c of familyCurves(); track c.ibVal) {
+          @if (c.visible) {
+            <path [attr.d]="c.d" fill="none" stroke="#334155" stroke-width="1.1"/>
+          }
+        }
+
+        <!-- DC Load Line -->
+        <line
+          [attr.x1]="loadLine().x1" [attr.y1]="loadLine().y1"
+          [attr.x2]="loadLine().x2" [attr.y2]="loadLine().y2"
+          stroke="#38bdf8" stroke-width="2.4"/>
+
+        <!-- Q-point crosshairs -->
+        <line [attr.x1]="qPoint().x" [attr.y1]="qPoint().y" [attr.x2]="qPoint().x" y2="168" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="42" [attr.y1]="qPoint().y" [attr.x2]="qPoint().x" [attr.y2]="qPoint().y" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- Q-point dot -->
+        <circle [attr.cx]="qPoint().x" [attr.cy]="qPoint().y" r="5.5"
+          [attr.fill]="sim().region === 'Activa' ? '#22c55e' : '#f59e0b'"
+          stroke="#ffffff" stroke-width="1.6"/>
+        <text [attr.x]="qPoint().x + 8" [attr.y]="qPoint().y - 6" font-size="9" font-weight="700" fill="#f8fafc">Q</text>
+
+        <!-- Labels -->
+        <text x="15" y="100" text-anchor="middle" font-size="8.5" fill="#94a3b8" transform="rotate(-90 15 100)">Ic (mA)</text>
+        <text x="164" y="185" text-anchor="middle" font-size="8.5" fill="#94a3b8">Tensión colector-emisor Vce (0 a {{ fmt(vAxisMax(), 0) }} V)</text>
+        <text x="150" y="199" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Azul: Recta de carga DC   |   Punto Q: {{ sim().region }}</text>
+      </svg>
+    </div>
+  </div>
+</div>

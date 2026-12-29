@@ -297,6 +297,10 @@ La primera columna cambia de signo dos veces (\(1,2,1,-6,5\)): dos raíces en el
 
 ![Determinación del rango estable 0 < K < Kcr y frecuencia de oscilación sostenida ωcr desde la primera columna de Routh](/content/figures/eng-editorial/c1-m11-rango-k-estabilidad.svg)
 
+```animacion
+lugar-raices-simulador
+```
+
 #### Ejemplos
 
 **Referencia de estudio:** Ogata, *Ingeniería de control moderna* (5ª ed.), Cap. 5; Nise, *Sistemas de control moderno*, Cap. 6.

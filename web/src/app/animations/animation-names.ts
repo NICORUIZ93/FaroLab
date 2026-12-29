@@ -1721,6 +1721,8 @@ export const ANIMATION_TITLES: Record<string, string> = {
   'convolucion-simulador': 'Simulador interactivo de convolución gráfica deslizante x(t) * h(t): traslape, área y estabilidad BIBO',
   'edo-segundo-orden-simulador': 'Simulador interactivo de segundo orden: amortiguamiento ζ, frecuencia ωn, raíces, sobrepico Mp y establecimiento ts',
   'diodo-rectificador-simulador': 'Simulador interactivo de rectificador con diodos (puente y media onda) y filtro capacitivo RC con rizado ΔV',
+  'bjt-recta-carga-simulador': 'Simulador interactivo de transistor BJT: recta de carga DC, punto Q, corte, región activa y saturación en vivo',
+  'lugar-raices-simulador': 'Simulador interactivo de lugar de las raíces en el plano s: ganancia K, límite Routh-Hurwitz y estabilidad en vivo',
   'sa1-esm-fs': 'ESM nativo, fs/promises y --env-file en Node 22',
   'sa1-event-loop': 'Event Loop: orden de síncrono, nextTick, Promise, setImmediate y setTimeout',
   'sa1-streams-pipeline': 'Streams y pipeline con contrapresión sobre 5.000 líneas CSV',

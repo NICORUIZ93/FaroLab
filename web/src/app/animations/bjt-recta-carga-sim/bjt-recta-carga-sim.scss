@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  margin: 1rem 0;
+}
+
+.bjt-card {
+  background: var(--surface, #0f172a);
+  color: var(--ink, #e2e8f0);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.bjt-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+
+  button {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(30, 41, 59, 0.8);
+    color: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+
+    &.accent {
+      border-color: rgba(245, 158, 11, 0.6);
+      color: #fcd34d;
+    }
+  }
+}
+
+.bjt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bjt-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sliders-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.82rem;
+
+  strong {
+    color: #ffffff;
+  }
+
+  input[type='range'] {
+    width: 100%;
+    accent-color: #38bdf8;
+  }
+}
+
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.metric {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 0.4rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+
+  &.ok {
+    border-color: rgba(34, 197, 94, 0.6);
+    background: rgba(34, 197, 94, 0.12);
+  }
+
+  &.warn {
+    border-color: rgba(245, 158, 11, 0.7);
+    background: rgba(245, 158, 11, 0.12);
+  }
+
+  .k {
+    font-size: 0.7rem;
+    color: #94a3b8;
+  }
+
+  .v {
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #f8fafc;
+  }
+}
+
+.bjt-plot svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nota {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}

@@ -37,6 +37,10 @@ Si \(\beta I_B\) supera el límite de saturación \(I_{C,\text{sat}} \approx \fr
 
 ![Polarización BJT por divisor de voltaje](/content/figures/circuitos/c20-bjt-divisor.svg)
 
+```animacion
+bjt-recta-carga-simulador
+```
+
 #### Ejemplos
 
 **Método seguro para resolver cualquier circuito BJT en DC (3 pasos)**

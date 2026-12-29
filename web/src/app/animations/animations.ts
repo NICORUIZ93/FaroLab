@@ -14,6 +14,8 @@ import { PolosZSimComponent } from './polos-z-sim/polos-z-sim';
 import { ConvolucionSimComponent } from './convolucion-sim/convolucion-sim';
 import { EdoSegundoOrdenSimComponent } from './edo-segundo-orden-sim/edo-segundo-orden-sim';
 import { DiodoRectificadorSimComponent } from './diodo-rectificador-sim/diodo-rectificador-sim';
+import { BjtRectaCargaSimComponent } from './bjt-recta-carga-sim/bjt-recta-carga-sim';
+import { LugarRaicesSimComponent } from './lugar-raices-sim/lugar-raices-sim';
 import { ANIMATION_TITLES } from './animation-names';
 import { SlopeFieldComponent } from './slope-field/slope-field';
 import { CAMPO_XY } from './slope-field/slope-field-model';
@@ -2101,6 +2103,8 @@ export const ANIMATIONS: Record<string, { title: string; component: Type<unknown
   'convolucion-simulador': { title: ANIMATION_TITLES['convolucion-simulador'], component: ConvolucionSimComponent },
   'edo-segundo-orden-simulador': { title: ANIMATION_TITLES['edo-segundo-orden-simulador'], component: EdoSegundoOrdenSimComponent },
   'diodo-rectificador-simulador': { title: ANIMATION_TITLES['diodo-rectificador-simulador'], component: DiodoRectificadorSimComponent },
+  'bjt-recta-carga-simulador': { title: ANIMATION_TITLES['bjt-recta-carga-simulador'], component: BjtRectaCargaSimComponent },
+  'lugar-raices-simulador': { title: ANIMATION_TITLES['lugar-raices-simulador'], component: LugarRaicesSimComponent },
   'sa1-esm-fs': { title: ANIMATION_TITLES['sa1-esm-fs'], component: CodigoVivoComponent, inputs: { config: SA1_ESM_FS } },
   'sa1-event-loop': { title: ANIMATION_TITLES['sa1-event-loop'], component: CodigoVivoComponent, inputs: { config: SA1_EVENT_LOOP } },
   'sa1-streams-pipeline': { title: ANIMATION_TITLES['sa1-streams-pipeline'], component: CodigoVivoComponent, inputs: { config: SA1_STREAMS_PIPELINE } },
