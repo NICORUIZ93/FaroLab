@@ -235,9 +235,9 @@ Con \(V_{CC} = 15\,\text{V}, R_B = 330\,\text{k}\Omega, R_C = 2\,\text{k}\Omega,
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué (teoría):** En un BJT en región activa, la unión base-emisor está en directa (\(V_{BE} \approx 0.7\,\text{V}\)) y la corriente de colector es controlada por la base: \(I_C = \beta I_B\), con \(I_E = I_C + I_B\). Si al resolver resulta \(V_{CE} < V_{CE,\text{sat}} \approx 0.2\,\text{V}\), el transistor entra en saturación.
+- **Regla aplicada y por qué (teoría):** Al añadir \(R_E\) en el emisor, por ella circula \(I_E = (\beta + 1)I_B\). Al plantear LKV en la malla base-emisor, \(R_E\) se refleja multiplicada por \((\beta + 1)\), lo que reduce la sensibilidad del punto \(Q\) frente a variaciones de \(\beta\).
 - **Paso 2 · Planteamiento y cálculo:** \(I_B = \frac{15 - 0.7}{330\,\text{k} + 101(1\,\text{k})} = 33.18\,\mu\text{A}\), \(I_C = \mathbf{3.32\,\text{mA}}\), \(V_{CEQ} \approx 15 - 3.32(3) = \mathbf{5.04\,\text{V}}\).
-- **Comprobación:** Comprueba que \(I_B > 0\) y que \(V_{CE} > 0.2\,\text{V}\) (activa) o \(I_C < \beta I_B\) (saturación).
+- **Comprobación:** \(V_E = I_E R_E \approx 3.35\,\text{V}\), \(V_C = 15 - 3.32(2) = 8.36\,\text{V}\), luego \(V_{CEQ} = 8.36 - 3.35 = 5.01\,\text{V} > 0.2\,\text{V}\) (región activa confirmada).
 
 </details>
 
@@ -282,9 +282,9 @@ Si en polarización fija (\(V_{CC} = 10\,\text{V}, R_C = 2\,\text{k}\Omega, \bet
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué (teoría):** En un BJT en región activa, la unión base-emisor está en directa (\(V_{BE} \approx 0.7\,\text{V}\)) y la corriente de colector es controlada por la base: \(I_C = \beta I_B\), con \(I_E = I_C + I_B\). Si al resolver resulta \(V_{CE} < V_{CE,\text{sat}} \approx 0.2\,\text{V}\), el transistor entra en saturación.
-- **Paso 2 · Planteamiento y cálculo:** \(I_B = 9.3/47\,\text{k} = 198\,\mu\text{A} \implies \beta I_B = 19.8\,\text{mA} > I_{C,\text{sat}} = 10/2\,\text{k} = 5\,\text{mA}\): el BJT está en **saturación** (\(V_{CE} \approx 0.2\,\text{V}\)).
-- **Comprobación:** Comprueba que \(I_B > 0\) y que \(V_{CE} > 0.2\,\text{V}\) (activa) o \(I_C < \beta I_B\) (saturación).
+- **Regla aplicada y por qué (teoría):** Para verificar saturación se compara la corriente que pediría la región activa (\(\beta I_B\)) con la corriente máxima que permite la malla de colector (\(I_{C,\text{sat}} = \frac{V_{CC} - 0.2}{R_C}\)). Si \(\beta I_B > I_{C,\text{sat}}\), el BJT satura y la corriente queda limitada por \(R_C\).
+- **Paso 2 · Planteamiento y cálculo:** \(I_B = 9.3/47\,\text{k} = 198\,\mu\text{A} \implies \beta I_B = 19.8\,\text{mA} > I_{C,\text{sat}} \approx 10/2\,\text{k} = 5\,\text{mA}\): el BJT está en **saturación** (\(V_{CE} \approx 0.2\,\text{V}\), \(I_C \approx 4.9\,\text{mA}\)).
+- **Comprobación:** Relación forzada \(\beta_{\text{forzada}} = I_C / I_B = 4.9\,\text{mA}/0.198\,\text{mA} \approx 24.7 < \beta = 100\), confirmando saturación profunda.
 
 </details>
 
@@ -297,9 +297,9 @@ Calcula \(I_C\) y \(V_{CE}\) si \(V_{CC} = 12\,\text{V}, R_C = 3\,\text{k}\Omega
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué (teoría):** En un BJT en región activa, la unión base-emisor está en directa (\(V_{BE} \approx 0.7\,\text{V}\)) y la corriente de colector es controlada por la base: \(I_C = \beta I_B\), con \(I_E = I_C + I_B\). Si al resolver resulta \(V_{CE} < V_{CE,\text{sat}} \approx 0.2\,\text{V}\), el transistor entra en saturación.
-- **Paso 2 · Planteamiento y cálculo:** \(I_B = \frac{11.3}{220\,\text{k} + 81(3\,\text{k})} = 24.41\,\mu\text{A} \implies I_C = \mathbf{1.95\,\text{mA}}\), \(V_{CE} \approx 12 - 1.98(3) = \mathbf{6.07\,\text{V}}\).
-- **Comprobación:** Comprueba que \(I_B > 0\) y que \(V_{CE} > 0.2\,\text{V}\) (activa) o \(I_C < \beta I_B\) (saturación).
+- **Regla aplicada y por qué (teoría):** En realimentación de colector, \(R_B\) sale del nodo de colector; por \(R_C\) circula \(I_C + I_B = (\beta+1)I_B\). Si \(I_C\) tiende a subir, cae \(V_C\) y reduce automáticamente \(I_B\), ofreciendo realimentación negativa DC.
+- **Paso 2 · Planteamiento y cálculo:** \(I_B = \frac{11.3}{220\,\text{k} + 81(3\,\text{k})} = 24.41\,\mu\text{A} \implies I_C = \mathbf{1.95\,\text{mA}}\), \(V_{CE} = 12 - 1.98(3) = \mathbf{6.07\,\text{V}}\).
+- **Comprobación:** Como \(V_C = V_{CE} = 6.07\,\text{V} > V_B = 0.7\,\text{V}\), la unión base-colector está en inversa y el BJT nunca puede saturar en esta topología.
 
 </details>
 
@@ -312,9 +312,9 @@ En polarización por emisor sin \(R_E\) (polarización fija con \(V_{CC}=16\,\te
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué (teoría):** En un BJT en región activa, la unión base-emisor está en directa (\(V_{BE} \approx 0.7\,\text{V}\)) y la corriente de colector es controlada por la base: \(I_C = \beta I_B\), con \(I_E = I_C + I_B\). Si al resolver resulta \(V_{CE} < V_{CE,\text{sat}} \approx 0.2\,\text{V}\), el transistor entra en saturación.
-\(R_C = \frac{16 - 8}{4\,\text{mA}} = \mathbf{2\,\text{k}\Omega}\). \(I_B = 4\,\text{mA}/100 = 40\,\mu\text{A} \implies R_B = \frac{15.3}{40\,\mu\text{A}} = \mathbf{382.5\,\text{k}\Omega}\).
-- **Comprobación:** Comprueba que \(I_B > 0\) y que \(V_{CE} > 0.2\,\text{V}\) (activa) o \(I_C < \beta I_B\) (saturación).
+- **Regla aplicada y por qué (teoría):** Diseñar un punto \(Q\) centrado (\(V_{CEQ} = V_{CC}/2\)) maximiza la excursión simétrica sin recorte. Se despeja primero \(R_C\) desde la malla de salida y luego \(R_B\) desde la malla de entrada usando \(I_B = I_{CQ}/\beta\).
+- **Paso 2 · Planteamiento y cálculo:** \(R_C = \frac{16 - 8}{4\,\text{mA}} = \mathbf{2\,\text{k}\Omega}\). \(I_B = 4\,\text{mA}/100 = 40\,\mu\text{A} \implies R_B = \frac{15.3}{40\,\mu\text{A}} = \mathbf{382.5\,\text{k}\Omega}\).
+- **Comprobación:** Con \(R_C = 2\,\text{k}\Omega\), \(I_{C,\text{sat}} = 16/2\,\text{k} = 8\,\text{mA}\), de modo que \(I_{CQ} = 4\,\text{mA}\) queda exactamente a la mitad de la recta de carga.
 
 </details>
 
@@ -327,9 +327,9 @@ Dos NPN idénticos en Darlington (\(\beta_1 = \beta_2 = 100\), \(V_{BE,\text{tot
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué (teoría):** En un BJT en región activa, la unión base-emisor está en directa (\(V_{BE} \approx 0.7\,\text{V}\)) y la corriente de colector es controlada por la base: \(I_C = \beta I_B\), con \(I_E = I_C + I_B\). Si al resolver resulta \(V_{CE} < V_{CE,\text{sat}} \approx 0.2\,\text{V}\), el transistor entra en saturación.
-\(I_{B1} = \frac{12 - 1.4}{1\,\text{M}\Omega} = 10.6\,\mu\text{A}\). Pero \(\beta_{\text{tot}} I_{B1} = 10^4(10.6\,\mu\text{A}) = 106\,\text{mA}\), mientras \(I_{C,\text{sat}} = 12/100 = 120\,\text{mA}\). Está activo cerca de saturación: \(I_C \approx \mathbf{106\,\text{mA}}\).
-- **Comprobación:** Comprueba que \(I_B > 0\) y que \(V_{CE} > 0.2\,\text{V}\) (activa) o \(I_C < \beta I_B\) (saturación).
+- **Regla aplicada y por qué (teoría):** En un par Darlington el emisor de \(Q_1\) alimenta la base de \(Q_2\): la caída base-emisor total se duplica (\(V_{BE,\text{tot}} \approx 1.4\,\text{V}\)) y la ganancia de corriente se multiplica (\(\beta_{\text{tot}} \approx \beta_1 \beta_2\)).
+- **Paso 2 · Planteamiento y cálculo:** \(I_{B1} = \frac{12 - 1.4}{1\,\text{M}\Omega} = 10.6\,\mu\text{A}\). \(\beta_{\text{tot}} I_{B1} = 10^4(10.6\,\mu\text{A}) = 106\,\text{mA} < I_{C,\text{sat}} = 12/100 = 120\,\text{mA}\), luego \(I_C \approx \mathbf{106\,\text{mA}}\).
+- **Comprobación:** \(V_{CE} = 12 - (0.106)(100) = 1.4\,\text{V} > V_{CE,\text{sat,Darl}} \approx 0.9\,\text{V}\), confirmando operación en región activa cerca de saturación.
 
 </details>
 
@@ -361,6 +361,9 @@ Con una sola fuente positiva, \(V_{CE}\) no puede ser negativa. El resultado avi
 | Fórmula | Significado | Dónde se dedujo |
 |---|---|---|
 | \(I_C = \beta I_B,\; V_{CE} = V_{CC} - I_C R_C - I_E R_E\) | Punto Q en región activa | Tema 1 |
+| \(I_{C,\text{sat}} = \frac{V_{CC} - 0.2}{R_C + R_E}\) | Límite de saturación en recta de carga | Tema 1 |
+| \(V_{\text{th}} = V_{CC}\frac{R_2}{R_1+R_2},\; R_{\text{th}} = R_1 \parallel R_2\) | Equivalente Thévenin en divisor de base | Tema 2 |
+| \(V_{BE,\text{tot}} \approx 1.4\,\text{V},\; \beta_{\text{tot}} \approx \beta_1\beta_2\) | Par Darlington | Tema 2 |
 
 ## Bibliografía
 - Boylestad, R. *Electrónica: teoría de circuitos y dispositivos electrónicos*, Pearson, Cap. 4.

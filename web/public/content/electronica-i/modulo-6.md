@@ -322,7 +322,10 @@ Quedó al revés: en directa se comporta como un diodo común. Para que regule v
 
 | Fórmula | Significado | Dónde se dedujo |
 |---|---|---|
-| \(V_o = V_Z,\; I_Z = I_s - I_L\) | Regulador Zener | Tema 2 |
+| \(I_D = I_S(e^{V_D/(nV_T)} - 1)\) | Ecuación de Shockley del diodo PN | Tema 1 |
+| \(V_D \approx 0{,}7\,\text{V}\) (Si) | Modelo de caída constante en directa | Tema 1 |
+| \(V_o = V_Z,\; I_Z = I_s - I_L\) | Regulador Zener en zona de ruptura | Tema 2 |
+| \(\Delta V_r \approx \frac{I_L}{f_{\text{riz}}\,C}\) | Voltaje de rizado con filtro capacitivo | Tema 2 |
 
 ## Bibliografía
 - Boylestad, R. *Electrónica: teoría de circuitos y dispositivos electrónicos*, Pearson, Caps. 1–2.

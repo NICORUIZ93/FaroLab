@@ -290,7 +290,14 @@ Al apagar, la bobina empuja su corriente como sea y sube la tensión del drenado
 </details>
 
 ## Resumen de fórmulas
-\(I_D = \frac{1}{2}k_n(V_{GS}-V_{th})^2\) (saturación), \(g_m = k_n(V_{GS}-V_{th})\).
+
+| Fórmula | Significado |
+|---|---|
+| \(I_D = \frac{1}{2}k_n(V_{GS}-V_{th})^2\) | Corriente en saturación (\(V_{DS} \ge V_{GS} - V_{th}\)) |
+| \(I_D = k_n\!\left[(V_{GS}-V_{th})V_{DS} - \frac{1}{2}V_{DS}^2\right]\) | Corriente en región de triodo (óhmica) |
+| \(g_m = k_n(V_{GS}-V_{th}) = \sqrt{2 k_n I_D}\) | Transconductancia en pequeña señal |
+| \(P_{\text{cond}} = I_D^2 R_{DS(\text{on})}\) | Pérdida de conducción como interruptor ON |
+| \(A_v = -g_m(R_D \parallel R_L)\) | Ganancia en amplificador fuente común |
 
 ## Bibliografía
 - Sedra, A. & Smith, K. *Circuitos microelectrónicos*, Oxford, Cap. 5.

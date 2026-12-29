@@ -148,10 +148,10 @@ En la figura (\(R = 6\,\Omega, L = 1\,\text{H}, C = 0.125\,\text{F}\)), escribe 
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Convolución LTI, Transformada de Laplace/Fourier/Z y su Región de Convergencia (ROC).
+- **Regla aplicada y por qué:** Con condiciones iniciales nulas, el RLC serie en el dominio \(s\) es un divisor de impedancias \(Z_R = R\), \(Z_L = sL\) y \(Z_C = \frac{1}{sC}\): \(G(s) = \frac{1/(sC)}{R + sL + 1/(sC)} = \frac{1}{LC s^2 + RC s + 1}\).
 - **Desarrollo paso a paso:** \[G(s) = \frac{1}{0.125 s^2 + 0.75 s + 1} = \frac{8}{s^2 + 6s + 8} = \frac{8}{(s+2)(s+4)}\]
 Polos en \(\mathbf{s = -2}\) y \(\mathbf{s = -4}\) (estable, sobreamortiguado).
-- **Comprobación:** Verifica polos en Re(s)<0 (o |z|<1) para estabilidad BIBO.
+- **Comprobación:** En DC (\(s = 0\)), \(G(0) = 8/8 = 1\) (el capacitor queda cargado a la tensión de entrada) y ambos polos cumplen \(\operatorname{Re}(s) < 0\).
 
 </details>
 
@@ -164,9 +164,9 @@ Para el RLC anterior con \(V_i(s) = 12/s\) (escalón de \(12\,\text{V}\), reposo
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Convolución LTI, Transformada de Laplace/Fourier/Z y su Región de Convergencia (ROC).
+- **Regla aplicada y por qué:** La respuesta a un escalón en \(s\) se calcula multiplicando \(V_C(s) = G(s)V_i(s)\) con \(V_i(s) = 12/s\) y aplicando fracciones parciales antes de antitransformar.
 - **Desarrollo paso a paso:** \(V_C(s) = \frac{96}{s(s+2)(s+4)} = \frac{12}{s} - \frac{24}{s+2} + \frac{12}{s+4} \implies \mathbf{v_C(t) = (12 - 24e^{-2t} + 12e^{-4t})u(t)\,\text{V}}\) (idéntica a la resuelta por EDO).
-- **Comprobación:** Verifica polos en Re(s)<0 (o |z|<1) para estabilidad BIBO.
+- **Comprobación:** En \(t = 0^+\): \(12 - 24 + 12 = 0\,\text{V}\); en \(t \to \infty\): \(v_C(\infty) = 12\,\text{V}\) (teorema del valor final confirmado).
 
 </details>
 
@@ -179,9 +179,9 @@ Un inductor \(L = 0.5\,\text{H}\) con \(i_L(0^-) = 4\,\text{A}\) se conecta en \
 <details>
 <summary>Ver solución paso a paso</summary>
 
-- **Regla aplicada y por qué:** Convolución LTI, Transformada de Laplace/Fourier/Z y su Región de Convergencia (ROC).
+- **Regla aplicada y por qué:** Un inductor con corriente inicial \(i_L(0^-)\) se modela en Laplace como \(Z_L = sL\) en serie con una fuente de tensión de valor \(L\,i_L(0^-)\) de polaridad opuesta a la caída: \(V_L(s) = L[s I_L(s) - i_L(0^-)]\).
 - **Desarrollo paso a paso:** LKV en \(s\): \(10 I_L(s) + 0.5[s I_L(s) - 4] = 0 \implies (0.5s + 10)I_L(s) = 2 \implies I_L(s) = \frac{4}{s + 20} \implies \mathbf{i_L(t) = 4e^{-20t}u(t)\,\text{A}}\).
-- **Comprobación:** Verifica polos en Re(s)<0 (o |z|<1) para estabilidad BIBO.
+- **Comprobación:** En \(t = 0^+\), \(i_L(0^+) = 4\,\text{A} = i_L(0^-)\) (continuidad de corriente) y la constante de tiempo es \(\tau = L/R = 0.5/10 = 0.05\,\text{s} = 1/20\,\text{s}\).
 
 </details>
 

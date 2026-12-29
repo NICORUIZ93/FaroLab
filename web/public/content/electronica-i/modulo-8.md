@@ -296,7 +296,14 @@ En pequeña señal solo se miran los **cambios**. La fuente es constante: su cam
 </details>
 
 ## Resumen de fórmulas
-\(g_m = I_{CQ}/V_T\), \(r_\pi = \beta/g_m\), \(A_v = -g_m(R_C \parallel R_L)\).
+
+| Fórmula | Significado |
+|---|---|
+| \(g_m = \frac{I_{CQ}}{V_T},\; r_\pi = \frac{\beta}{g_m}\) | Parámetros del modelo híbrido-\(\pi\) (\(V_T \approx 25{,}8\,\text{mV}\)) |
+| \(A_v = -g_m(R_C \parallel R_L)\) | Ganancia en emisor común con bypass |
+| \(Z_{\text{in}} = R_1 \parallel R_2 \parallel r_\pi\) | Impedancia de entrada AC en divisor de voltaje |
+| \(A_v \approx -\frac{R_C}{R_E + 1/g_m}\) | Emisor común con degeneración (\(R_E\) sin bypass) |
+| \(A_v \approx +1\) | Seguidor de emisor (colector común, buffer) |
 
 ## Bibliografía
 - Sedra, A. & Smith, K. *Circuitos microelectrónicos*, Oxford, Cap. 6.
