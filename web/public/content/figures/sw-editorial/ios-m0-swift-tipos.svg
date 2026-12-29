@@ -26,6 +26,6 @@
   <text x="622" y="142.16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">struct y enum</text>
   <text x="622" y="174.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Tipos por valor + switch</text>
   <rect x="85" y="232" width="590" height="56" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
-  <text x="380" y="263.36" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">El compilador de Swift detecta nulos y casos faltantes antes de ejecutar la app en el iPhone</text>
+  <text x="380" y="263.36" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#f8fafc">El compilador de Swift detecta nulos y casos faltantes antes de ejecutar la app en el iPhone</text>
   
 </svg>

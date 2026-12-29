@@ -29,6 +29,6 @@
   <text x="656" y="136.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Auditoría</text>
   <text x="656" y="162.24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Parches + Lynis/cloud-init</text>
   <rect x="56" y="222" width="649" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
-  <text x="380" y="255.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Antes de activar el firewall remoto, permite primero el puerto SSH para no dejarte fuera del servidor</text>
+  <text x="380" y="255.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#f8fafc">Antes de activar el firewall remoto, permite primero el puerto SSH para no dejarte fuera del servidor</text>
   
 </svg>

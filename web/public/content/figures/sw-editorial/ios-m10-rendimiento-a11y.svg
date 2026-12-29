@@ -23,6 +23,6 @@
   <text x="566" y="142.16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Accesibilidad (a11y)</text>
   <text x="566" y="174.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">VoiceOver · Dynamic Type · contraste</text>
   <rect x="69" y="230" width="623" height="58" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="380" y="262.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Localización con String Catalogs (.xcstrings): prepara textos, plurales y monedas desde el día 1</text>
+  <text x="380" y="262.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#f8fafc">Localización con String Catalogs (.xcstrings): prepara textos, plurales y monedas desde el día 1</text>
   
 </svg>

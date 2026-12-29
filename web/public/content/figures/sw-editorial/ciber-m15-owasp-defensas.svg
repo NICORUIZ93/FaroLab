@@ -18,7 +18,7 @@
   <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">La seguridad web se diseña por defecto en cada capa, no como parche final</text>
   <rect x="28" y="92" width="162" height="98" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
   <text x="109" y="135.12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Broken Access</text>
-  <text x="109" y="162.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Verifica dueño y rol en servidor</text>
+  <text x="109" y="162.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#cbd5e1">Verifica dueño y rol en servidor</text>
   <rect x="212" y="92" width="162" height="98" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
   <text x="293" y="135.12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Inyección / XSS</text>
   <text x="293" y="162.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Parametrizar + escapar + CSP</text>

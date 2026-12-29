@@ -16,6 +16,16 @@ const BIG_COURSES: BigCourseCheck[] = [
   { course: 'linux', modules: [0, 3, 6, 9, 13] },
   { course: 'stack-aurora', modules: [0, 1, 2, 5, 9, 11] },
   { course: 'pruebas-carga', modules: [0, 2, 4, 6, 7] },
+  { course: 'algebra-lineal', modules: [0, 3, 5] },
+  { course: 'circuitos-i', modules: [0, 3, 6] },
+  { course: 'circuitos-ii', modules: [0, 1, 5] },
+  { course: 'control-2', modules: [0, 1, 2, 9] },
+  { course: 'electronica-i', modules: [0, 1, 6] },
+  { course: 'electronica-potencia', modules: [0, 4, 8] },
+  { course: 'farologistica-360', modules: [0, 3, 7] },
+  { course: 'fisica-em', modules: [0, 2, 7] },
+  { course: 'matematicas-base', modules: [0, 5, 7, 10] },
+  { course: 'senales-sistemas', modules: [0, 3, 9] },
 ];
 
 test.describe('cursos grandes en tiempo real (red, SVG, KaTeX y consola)', () => {
