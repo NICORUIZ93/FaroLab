@@ -123,4 +123,33 @@ test.describe('simuladores interactivos de ingeniería y matemáticas', () => {
       await expect(host).toContainText(sim.expectedText);
     });
   }
+
+  test('sliders en vivo y temas Claro/Sepia/Noche funcionan sin romper simuladores', async ({ page }) => {
+    await page.goto('/curso/circuitos-i/3');
+    const host = page.locator('.thevenin-sim').first();
+    await expect(host).toBeVisible();
+    const vsSlider = host.locator('input[type="range"]').first();
+    await vsSlider.fill('30');
+    await vsSlider.dispatchEvent('input');
+    await expect(host).toContainText('10,00 V');
+
+    for (const theme of ['Claro', 'Sepia', 'Noche']) {
+      await page.getByRole('button', { name: theme, exact: true }).click();
+      await expect(host).toBeVisible();
+      await expect(host.locator('svg').first()).toBeVisible();
+    }
+  });
+
+  test('prácticas interactivas califican respuesta incorrecta y correcta en tiempo real', async ({ page }) => {
+    await page.goto('/curso/circuitos-i/3');
+    const quiz = page.locator('.practica-card').filter({ hasText: 'corriente pasa por una carga' }).first();
+    await expect(quiz).toBeVisible();
+    const input = quiz.locator('input').first();
+    await input.fill('99');
+    await quiz.getByRole('button', { name: /Comprobar/i }).click();
+    await expect(quiz).not.toHaveClass(/is-correct/);
+    await input.fill('0,5');
+    await quiz.getByRole('button', { name: /Comprobar/i }).click();
+    await expect(quiz).toHaveClass(/is-correct/);
+  });
 });

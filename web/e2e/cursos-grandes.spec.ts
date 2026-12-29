@@ -26,6 +26,16 @@ const BIG_COURSES: BigCourseCheck[] = [
   { course: 'fisica-em', modules: [0, 2, 7] },
   { course: 'matematicas-base', modules: [0, 5, 7, 10] },
   { course: 'senales-sistemas', modules: [0, 3, 9] },
+  { course: 'react', modules: [0, 3] },
+  { course: 'angular', modules: [0, 5] },
+  { course: 'java', modules: [0, 3] },
+  { course: 'spring-boot', modules: [0, 2] },
+  { course: 'spring-microservices', modules: [0, 2] },
+  { course: 'sql', modules: [0, 2] },
+  { course: 'mongodb', modules: [0, 2] },
+  { course: 'docker', modules: [0, 3] },
+  { course: 'kubernetes', modules: [0, 2] },
+  { course: 'cloud', modules: [0, 2] },
 ];
 
 test.describe('cursos grandes en tiempo real (red, SVG, KaTeX y consola)', () => {
