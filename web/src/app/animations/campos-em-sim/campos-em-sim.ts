@@ -24,7 +24,7 @@ export class CamposEmSimComponent {
       const x2 = p.x + a.ux * len;
       const y2 = p.y - a.uy * len;
       const intensity = Math.min(1, Math.log10(1 + a.mag / 4000) / 2.2);
-      const color = intensity > 0.65 ? '#f59e0b' : intensity > 0.35 ? '#38bdf8' : '#64748b';
+      const color = intensity > 0.5 ? '#f59e0b' : intensity > 0.35 ? '#38bdf8' : '#64748b';
       return { x1: p.x, y1: p.y, x2, y2, color };
     })
   );
