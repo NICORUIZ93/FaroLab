@@ -41,6 +41,26 @@ Con \(N_r = N_p\), el tiempo de desmagnetización iguala a \(t_{\text{on}}\), im
 
 #### Ejemplos
 
+**Ejemplo resuelto.** Un buck-boost ideal con 24 V y \(D=0{,}5\) entrega una salida invertida:
+
+\[
+V_o=-\dfrac{D}{1-D}V_i=-\dfrac{0{,}5}{0{,}5}\cdot24=-24\ \text{V}
+\]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-potencia-6-1
+pregunta: Un buck-boost ideal recibe 15 V con \(D=0{,}4\). ¿Cuál es el módulo de la salida?
+respuesta: 10
+unidad: V
+tolerancia: 1%
+pista: El módulo es \(V_iD/(1-D)\).
+solucion: \(15\cdot0{,}4/0{,}6=10\) V, con polaridad invertida.
+paso: El módulo es \(V_iD/(1-D)\).
+paso: \(15\cdot0{,}4/0{,}6=10\) V, con polaridad invertida.
+```
+
 ---
 
 ### Tema 2: Ejemplo resuelto · Integración · 25 min

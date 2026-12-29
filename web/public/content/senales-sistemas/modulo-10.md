@@ -46,6 +46,19 @@ Si \(x(t)\) es causal y estable, evaluando su Transformada de Laplace \(X(s)\) s
 - \(X(\omega)=\int_{-1/2}^{1/2} e^{-j\omega t}\,dt=\dfrac{e^{j\omega/2}-e^{-j\omega/2}}{j\omega}=\dfrac{2\sin(\omega/2)}{\omega}\).
 - Es \(\operatorname{sinc}(\omega/2)\). La relación con Laplace: \(X(\omega)=X(s)\big|_{s=j\omega}\), evaluar en el eje imaginario.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-10-1
+pregunta: La transformada de un pulso de amplitud 1 y ancho 2 es \(2\,\dfrac{\operatorname{sen}\omega}{\omega}\). ¿Cuánto vale en \(\omega=0\)?
+respuesta: 2
+tolerancia: 1%
+pista: Usa el límite de \(\operatorname{sen}\omega/\omega\).
+solucion: El límite es 1, así que vale 2: el área del pulso.
+paso: Usa el límite de \(\operatorname{sen}\omega/\omega\).
+paso: El límite es 1, así que vale 2: el área del pulso.
+```
+
 ### Tema 2: Filtros analógicos y el filtro Butterworth · Integración · 45 min
 
 #### Explicación

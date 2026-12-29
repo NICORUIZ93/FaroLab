@@ -57,6 +57,20 @@ V_{\text{th}} = R_{\text{th}} i_L + L \frac{di_L}{dt} \iff \left(\frac{L}{R_{\te
 - **¿Por qué analizamos tres instantes (\(0^-, 0^+, \infty\))?** Porque en \(t = 0^-\) el circuito ya lleva mucho tiempo quieto (DC estable: \(C\) abierto, \(L\) en corto), en \(t = 0^+\) la energía almacenada no puede cambiar de golpe (\(v_C(0^+) = v_C(0^-)\) e \(i_L(0^+) = i_L(0^-)\)), y en \(t \to \infty\) el nuevo circuito vuelve a estabilizarse en DC.
 - **¿Qué \(R_{\text{th}}\) entra en \(\tau\)?** Siempre la resistencia de Thévenin vista desde los terminales del **capacitor o inductor** en la configuración **después** de que el interruptor se movió (\(t > 0\)), con las fuentes independientes apagadas.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-4-1
+pregunta: Un capacitor descargado de 100 µF se carga a 12 V por 10 kΩ. ¿Cuánto vale \(v_C\) a los 2 s?
+respuesta: 10,38
+unidad: V
+tolerancia: 1%
+pista: Calcula \(\tau=RC\) antes de evaluar la exponencial.
+solucion: \(\tau=1\) s y \(v=12(1-e^{-2})\approx10{,}38\) V.
+paso: Calcula \(\tau=RC\) antes de evaluar la exponencial.
+paso: \(\tau=1\) s y \(v=12(1-e^{-2})\approx10{,}38\) V.
+```
+
 ### Tema 2: Circuitos con interruptores: x(0⁻), x(0⁺) y x(∞) · Aplicación · 45 min
 
 #### Explicación
@@ -104,6 +118,20 @@ v_o(t) = (45\times 10^{-3})\frac{di_L}{dt} = (45\times 10^{-3})(-10\times 10^{-3
 \]
 
 **Comprobación en \(t = 0^+\):** en \(t = 0^+\), \(L_{\text{eq}}\) soporta \(V_o^{\text{tot}}(0^+) = (i_L(\infty) - i_L(0^+))R_{\text{th}} = (10\,\text{mA})(1.2\,\text{k}\Omega) = 12\,\text{V}\); por divisor inductivo sobre \(45\,\text{mH}\) de \(60\,\text{mH}\): \(v_o(0^+) = \frac{45}{60}(12\,\text{V}) = \mathbf{9\,\text{V}}\).
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-4-2
+pregunta: Una bobina lleva 2 A en \(t=0^-\) y el interruptor la conecta a otra red. ¿Cuánto vale \(i_L(0^+)\)?
+respuesta: 2
+unidad: A
+tolerancia: 1%
+pista: La corriente de una bobina no puede saltar.
+solucion: Por continuidad, \(i_L(0^+)=i_L(0^-)=2\) A.
+paso: La corriente de una bobina no puede saltar.
+paso: Por continuidad, \(i_L(0^+)=i_L(0^-)=2\) A.
+```
 
 ## Taller 4: Un botón que no rebota
 

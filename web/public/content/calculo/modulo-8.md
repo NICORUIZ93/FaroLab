@@ -37,6 +37,19 @@ Convierte \(\ddot{y} + 5\dot{y} + 6y = u(t)\) a forma matricial.
 \begin{pmatrix} \dot{x}_1 \\ \dot{x}_2 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -6 & -5 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} + \begin{pmatrix} 0 \\ 1 \end{pmatrix} u(t)
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-8-1
+pregunta: Convierte \(\ddot y+4\dot y+7y=u\) al sistema \(\dot x=Ax+Bu\) con \(x_1=y\), \(x_2=\dot y\). ¿Cuánto vale el elemento \(a_{21}\) de \(A\)?
+respuesta: -7
+tolerancia: 1%
+pista: Despeja \(\dot x_2=\ddot y\) en función de \(x_1\), \(x_2\) y \(u\).
+solucion: \(\dot x_2=-7x_1-4x_2+u\), así que \(a_{21}=-7\).
+paso: Despeja \(\dot x_2=\ddot y\) en función de \(x_1\), \(x_2\) y \(u\).
+paso: \(\dot x_2=-7x_1-4x_2+u\), así que \(a_{21}=-7\).
+```
+
 ### Tema 2: Solución con autovalores y autovectores (2×2) · Aplicación · 35 min
 
 #### Explicación
@@ -52,6 +65,19 @@ Proponiendo \(\mathbf{x}(t) = \mathbf{v} e^{\lambda t}\) en \(\dot{\mathbf{x}} =
 \[
 \boxed{\,\mathbf{x}(t) = c_1 \mathbf{v}_1 e^{\lambda_1 t} + c_2 \mathbf{v}_2 e^{\lambda_2 t}\,}
 \]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-8-2
+pregunta: La matriz \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\) tiene dos autovalores. ¿Cuál es el más negativo?
+respuesta: -2
+tolerancia: 1%
+pista: Resuelve \(\det(\lambda I-A)=0\).
+solucion: \(\lambda^2+3\lambda+2=0\) da \(\lambda=-1\) y \(\lambda=-2\).
+paso: Resuelve \(\det(\lambda I-A)=0\).
+paso: \(\lambda^2+3\lambda+2=0\) da \(\lambda=-1\) y \(\lambda=-2\).
+```
 
 ## Taller 8: Un motor de corriente continua en variables de estado
 

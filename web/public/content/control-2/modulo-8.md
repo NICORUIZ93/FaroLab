@@ -100,6 +100,19 @@ El LQR SISO tiene garantías clásicas de robustez: **margen de fase de al menos
 
 > **Error común:** elegir \(Q\) o \(R\) no definidas positivas; la ecuación de Riccati deja de tener solución estabilizante.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-8-2
+pregunta: El LQR continuo garantiza un margen de ganancia que va desde un factor \(k\) hasta infinito. ¿Cuánto vale \(k\)?
+respuesta: 0,5
+tolerancia: 1%
+pista: Es la garantía clásica de reducción de ganancia.
+solucion: El lazo sigue estable si la ganancia se multiplica por cualquier valor mayor que 0,5.
+paso: Es la garantía clásica de reducción de ganancia.
+paso: El lazo sigue estable si la ganancia se multiplica por cualquier valor mayor que 0,5.
+```
+
 ### Tema 3: Sistemas no lineales y estabilidad de Lyapunov · Experto · 50 min
 
 #### Explicación

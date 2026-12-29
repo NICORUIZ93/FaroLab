@@ -46,6 +46,20 @@ Si \(\beta I_B\) supera el límite de saturación \(I_{C,\text{sat}} \approx \fr
 
 **Comprueba la hipótesis en la malla colector-emisor:** calcula \(V_{CE} = V_{CC} - I_C R_C - I_E R_E\). Si \(V_{CE} > 0.2\,\text{V}\), la suposición activa es correcta; si sale \(\le 0.2\,\text{V}\) (o negativo), el BJT está **saturado**, fija \(V_{CE,\text{sat}} = 0.2\,\text{V}\) y recalcula \(I_{C,\text{sat}}\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-7-1
+pregunta: Un BJT con \(V_{CC}=12\) V y \(R_C=2\ \text{k}\Omega\) (emisor a tierra). ¿Cuál es la corriente de saturación ideal de la recta de carga?
+respuesta: 6
+unidad: mA
+tolerancia: 1%
+pista: En saturación ideal \(V_{CE}\) es cero.
+solucion: \(12/2000=6\) mA.
+paso: En saturación ideal \(V_{CE}\) es cero.
+paso: \(12/2000=6\) mA.
+```
+
 ### Tema 2: Problemas de polarización resueltos paso a paso · Integración · 50 min
 
 #### Explicación
@@ -106,6 +120,20 @@ I_{C2} &= 25\,200(4.447\,\mu\text{A}) = \mathbf{112.1\,\text{mA}}
 #### Ejemplos
 
 (Coincide exactamente con la **Opción B: \(112.1\,\text{mA}\)**.)
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-7-2
+pregunta: Con \(V_{BB}=2{,}7\) V, \(R_B=100\ \text{k}\Omega\), \(\beta=150\), \(V_{CC}=10\) V y \(R_C=1\ \text{k}\Omega\), ¿cuánto vale \(V_{CE}\)?
+respuesta: 7
+unidad: V
+tolerancia: 1%
+pista: Halla \(I_B\) en la malla de base suponiendo región activa.
+solucion: \(I_B=2/100\text{k}=20\ \mu\text{A}\), \(I_C=3\) mA y \(V_{CE}=10-3=7\) V.
+paso: Halla \(I_B\) en la malla de base suponiendo región activa.
+paso: \(I_B=2/100\text{k}=20\ \mu\text{A}\), \(I_C=3\) mA y \(V_{CE}=10-3=7\) V.
+```
 
 ## Taller 7: Por qué no se diseña con β
 

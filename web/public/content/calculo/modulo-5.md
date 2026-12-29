@@ -38,6 +38,19 @@ Una integral sobre \([a, \infty)\) se define reemplazando \(\infty\) por una var
 
 Si el límite es finito, la integral **converge**; si es \(\pm\infty\) o no existe, **diverge**.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-5-1
+pregunta: Calcula \(\int_1^\infty \dfrac{4}{x^3}\,dx\).
+respuesta: 2
+tolerancia: 1%
+pista: Integra hasta \(b\) y luego haz \(b\to\infty\).
+solucion: \(\left[-2/x^2\right]_1^b=2-2/b^2\to 2\).
+paso: Integra hasta \(b\) y luego haz \(b\to\infty\).
+paso: \(\left[-2/x^2\right]_1^b=2-2/b^2\to 2\).
+```
+
 ### Tema 2: Integrandos no acotados · Fundamentos · 20 min
 
 #### Explicación
@@ -49,6 +62,19 @@ Si el límite es finito, la integral **converge**; si es \(\pm\infty\) o no exis
 #### Ejemplos
 
 Si \(f(t)\) tiene una asíntota vertical en un extremo (p. ej. \(t = 0\) en \(\int_0^1 \frac{dt}{\sqrt{t}}\)), se reemplaza el extremo conflictivo por \(a \to 0^+\): \(\lim_{a\to 0^+}\bigl[2\sqrt{t}\bigr]_a^1 = 2 - 0 = 2\).
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-5-2
+pregunta: Calcula \(\int_0^8 \dfrac{dx}{\sqrt[3]{x}}\).
+respuesta: 6
+tolerancia: 1%
+pista: La función no está acotada en 0: integra desde \(a\) y haz \(a\to 0^+\).
+solucion: \(\left[\tfrac32x^{2/3}\right]_a^8\to \tfrac32\cdot 4=6\).
+paso: La función no está acotada en 0: integra desde \(a\) y haz \(a\to 0^+\).
+paso: \(\left[\tfrac32x^{2/3}\right]_a^8\to \tfrac32\cdot 4=6\).
+```
 
 ### Tema 3: Convergencia de ∫₀^∞ e^{-st} f(t) dt (antesala de Laplace) · Aplicación · 40 min
 
@@ -88,6 +114,19 @@ Por L'Hôpital (con \(s > 0\)), \(\lim_{b\to\infty} \frac{b}{e^{sb}} = \lim_{b\t
 \boxed{\,\int_0^\infty t\,e^{-st}\,dt = \frac{1}{s^2} \qquad (s > 0)\,}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-5-3
+pregunta: ¿Cuánto vale \(\int_0^\infty t\,e^{-4t}\,dt\)?
+respuesta: 0,0625
+tolerancia: 1%
+pista: Es la fórmula \(1/s^2\) con un valor concreto de \(s\).
+solucion: \(1/4^2=0{,}0625\).
+paso: Es la fórmula \(1/s^2\) con un valor concreto de \(s\).
+paso: \(1/4^2=0{,}0625\).
+```
+
 ### Tema 4: Sucesiones, series y la serie geométrica · Aplicación · 25 min
 
 #### Explicación
@@ -107,6 +146,19 @@ Una **serie geométrica** suma potencias sucesivas de una razón \(r\): \(S_n = 
 \boxed{\,\sum_{k=0}^\infty a\,r^k = \frac{a}{1 - r} \qquad (\lvert r\rvert < 1)\,}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-5-4
+pregunta: Suma la serie \(5+1+0{,}2+0{,}04+\dots\)
+respuesta: 6,25
+tolerancia: 1%
+pista: Identifica el primer término \(a\) y la razón \(r\).
+solucion: \(a=5\), \(r=0{,}2\): \(5/(1-0{,}2)=6{,}25\).
+paso: Identifica el primer término \(a\) y la razón \(r\).
+paso: \(a=5\), \(r=0{,}2\): \(5/(1-0{,}2)=6{,}25\).
+```
+
 ### Tema 5: Criterio de la razón · Aplicación · 20 min
 
 #### Explicación
@@ -118,6 +170,19 @@ Una **serie geométrica** suma potencias sucesivas de una razón \(r\): \(S_n = 
 #### Ejemplos
 
 Si en una serie \(\sum a_k\) el cociente \(\lim_{k\to\infty}\left\lvert\frac{a_{k+1}}{a_k}\right\rvert = L < 1\), la serie converge absolutamente. Con este criterio todas las series de Taylor de \(e^x, \operatorname{sen} x, \cos x\) convergen para todo \(x \in \mathbb{R}\).
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-5-5
+pregunta: Para \(\sum_{k=1}^\infty \dfrac{k}{3^k}\), ¿cuánto vale el límite \(L\) del criterio de la razón?
+respuesta: 0,3333
+tolerancia: 1%
+pista: Divide \(a_{k+1}\) entre \(a_k\) y haz \(k\to\infty\).
+solucion: \(a_{k+1}/a_k=\dfrac{k+1}{3k}\to 1/3<1\): la serie converge.
+paso: Divide \(a_{k+1}\) entre \(a_k\) y haz \(k\to\infty\).
+paso: \(a_{k+1}/a_k=\dfrac{k+1}{3k}\to 1/3<1\): la serie converge.
+```
 
 ### Tema 6: Polinomios y series de Taylor y Maclaurin deducidos · Aplicación · 35 min
 
@@ -146,6 +211,19 @@ Al evaluar en \(x = 0\), solo sobrevive \(c_0 = f(0)\). Derivamos término a té
 #### Ejemplos
 
 ![Aproximación de sen(x) mediante polinomios de Taylor](/content/figures/calculo/m10-taylor-seno.svg)
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-5-6
+pregunta: Aproxima \(\ln(1{,}2)\) con el polinomio de Maclaurin de grado 2 de \(\ln(1+x)\).
+respuesta: 0,18
+tolerancia: 1%
+pista: El polinomio es \(x-x^2/2\).
+solucion: \(0{,}2-0{,}02=0{,}18\). El valor real es 0,1823.
+paso: El polinomio es \(x-x^2/2\).
+paso: \(0{,}2-0{,}02=0{,}18\). El valor real es 0,1823.
+```
 
 ### Tema 7: Series de e^x, sen x, cos x y demostración de la fórmula de Euler · Aplicación · 35 min
 
@@ -179,6 +257,19 @@ e^{j\theta} &= 1 + j\theta + \frac{(j\theta)^2}{2!} + \frac{(j\theta)^3}{3!} + \
 &= \boxed{\,\cos\theta + j\operatorname{sen}\theta\,}
 \end{aligned}
 \]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-5-7
+pregunta: ¿Cuál es la parte real de \(e^{j\pi/3}\)?
+respuesta: 0,5
+tolerancia: 1%
+pista: Aplica la fórmula de Euler.
+solucion: \(e^{j\pi/3}=\cos 60^\circ+j\operatorname{sen}60^\circ\), y la parte real es 0,5.
+paso: Aplica la fórmula de Euler.
+paso: \(e^{j\pi/3}=\cos 60^\circ+j\operatorname{sen}60^\circ\), y la parte real es 0,5.
+```
 
 ## Taller 5: Transformadas de Laplace desde la definición y el ángulo pequeño
 

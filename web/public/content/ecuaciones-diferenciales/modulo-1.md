@@ -60,6 +60,19 @@ y' = f(x) \quad\Longrightarrow\quad y = \int f(x)\,dx + C
 
 Si al otro lado aparece \(y\) (como en \(y' = xy\)), **no** es integración directa: eso es el capítulo 2.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-ecuaciones-diferenciales-1-2
+pregunta: Resuelve \(y\'=\cos x\) con \(y(0)=2\). ¿Cuánto vale \(y(\pi/2)\)?
+respuesta: 3
+tolerancia: 1%
+pista: Integra ambos lados y usa la condición inicial.
+solucion: \(y=\operatorname{sen}x+2\), así que vale 3.
+paso: Integra ambos lados y usa la condición inicial.
+paso: \(y=\operatorname{sen}x+2\), así que vale 3.
+```
+
 ### Tema 3: La escalera resuelta · Fundamentos · 25 min
 
 #### Explicación
@@ -101,6 +114,19 @@ La gravedad da \(h'' = -9{,}8\). Integrando: \(h' = -9{,}8t + 20\) (porque \(h'(
 #### Ejemplos
 
 > **Error común:** olvidar la constante y luego no poder cumplir la condición inicial. Escribe \(+\,C\) **justo** al integrar, no al final.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-ecuaciones-diferenciales-1-3
+pregunta: Resuelve \(y\'=4x^3-2x\) con \(y(1)=5\). ¿Cuánto vale \(y(2)\)?
+respuesta: 17
+tolerancia: 1%
+pista: Integra y halla \(C\) con el punto dado.
+solucion: \(y=x^4-x^2+5\), así que \(y(2)=17\).
+paso: Integra y halla \(C\) con el punto dado.
+paso: \(y=x^4-x^2+5\), así que \(y(2)=17\).
+```
 
 ### Tema 4: Tu escalera · Fundamentos · 35 min
 

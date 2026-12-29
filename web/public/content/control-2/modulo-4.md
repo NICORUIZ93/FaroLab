@@ -70,6 +70,19 @@ paso: **Escribir las matrices.** \(A = \begin{pmatrix}0 & 1\\ -6 & -5\end{pmatri
 paso: **Reconocer.** Es la **forma canónica controlable**: la última fila de \(A\) lleva los coeficientes de la EDO con signo cambiado.
 ```
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-4-1
+pregunta: Para \(\ddot y+8\dot y+15y=u\) con \(x_1=y\), \(x_2=\dot y\), ¿cuánto vale la traza de \(A\)?
+respuesta: -8
+tolerancia: 1%
+pista: Escribe \(A\) y suma su diagonal.
+solucion: \(A=\begin{bmatrix}0&1\\-15&-8\end{bmatrix}\), traza \(-8\).
+paso: Escribe \(A\) y suma su diagonal.
+paso: \(A=\begin{bmatrix}0&1\\-15&-8\end{bmatrix}\), traza \(-8\).
+```
+
 ### Tema 2: De (A,B,C,D) a G(s) y los autovalores · Aplicación · 45 min
 
 #### Explicación
@@ -127,6 +140,19 @@ y el modelo discreto es \(\mathbf{x}[k+1] = A_d\,\mathbf{x}[k] + B_d\,\mathbf{u}
 #### Ejemplos
 
 Un estudiante discretiza aplicando \(e^{A T_s}\) **elemento por elemento**. La exponencial matricial no es la exponencial de cada entrada (salvo que \(A\) sea diagonal); se calcula como en el módulo 5.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-4-3
+pregunta: El sistema escalar discreto \(x[k+1]=0{,}8x[k]+2u[k]\) parte de \(x[0]=5\) con \(u[0]=1\). ¿Cuánto vale \(x[1]\)?
+respuesta: 6
+tolerancia: 1%
+pista: Sustituye \(k=0\).
+solucion: \(x[1]=0{,}8\cdot5+2\cdot1=6\).
+paso: Sustituye \(k=0\).
+paso: \(x[1]=0{,}8\cdot5+2\cdot1=6\).
+```
 
 ## Taller 4: El motor en espacio de estados, de la ecuación al programa
 

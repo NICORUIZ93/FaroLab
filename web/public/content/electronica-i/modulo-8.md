@@ -43,6 +43,20 @@ En emisor común (con \(R_E\) puenteada por un capacitor en AC), el voltaje de s
 
 ![Amplificador BJT en pequeña señal](/content/figures/circuitos/c20-bjt-divisor.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-8-1
+pregunta: Un BJT polarizado con \(I_C=2\) mA y \(V_T=25\) mV. ¿Cuánto vale \(g_m\), en mA/V?
+respuesta: 80
+unidad: mA/V
+tolerancia: 1%
+pista: Usa \(g_m=I_C/V_T\).
+solucion: \(2/0{,}025=80\) mA/V.
+paso: Usa \(g_m=I_C/V_T\).
+paso: \(2/0{,}025=80\) mA/V.
+```
+
 ### Tema 2: Amplificadores de potencia: clases A, B y AB · Integración · 45 min
 
 #### Explicación

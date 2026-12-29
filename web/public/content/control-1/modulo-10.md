@@ -60,6 +60,19 @@ e_{ss} &= \lim_{t\to\infty}e(t) = \lim_{s\to0}sE(s) = \lim_{s\to0}\frac{sR(s)}{1
 
 **Condición de validez.** Todos los polos de \(sE(s)\) deben estar en el semiplano izquierdo. Si el lazo es inestable, el "error final" no existe: la salida diverge.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-10-1
+pregunta: Con realimentación unitaria y \(G(s)=\dfrac{18}{(s+2)(s+3)}\), ¿cuál es el error estacionario ante un escalón unitario?
+respuesta: 0,25
+tolerancia: 1%
+pista: Calcula \(K_p=G(0)\) y usa \(1/(1+K_p)\).
+solucion: \(K_p=18/6=3\) y \(e_{ss}=1/4=0{,}25\).
+paso: Calcula \(K_p=G(0)\) y usa \(1/(1+K_p)\).
+paso: \(K_p=18/6=3\) y \(e_{ss}=1/4=0{,}25\).
+```
+
 ### Tema 2: Tipo de sistema y constantes
 
 #### Explicación

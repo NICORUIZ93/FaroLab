@@ -46,6 +46,19 @@ Calcula \(\int_0^1 x\,e^{x^2}\,dx\).
 \int_0^1 e^u \frac{du}{2} = \frac{1}{2}\bigl[e^u\bigr]_0^1 = \mathbf{\frac{e - 1}{2} \approx 0.859}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-4-1
+pregunta: Calcula \(\int_0^2 \dfrac{2x}{x^2+1}\,dx\).
+respuesta: 1,609
+tolerancia: 1%
+pista: El numerador es la derivada del denominador.
+solucion: Con \(u=x^2+1\), los límites son 1 y 5: \(\ln 5\approx 1{,}609\).
+paso: El numerador es la derivada del denominador.
+paso: Con \(u=x^2+1\), los límites son 1 y 5: \(\ln 5\approx 1{,}609\).
+```
+
 ### Tema 2: Integración por partes deducida de la regla del producto · Aplicación · 35 min
 
 #### Explicación
@@ -81,6 +94,19 @@ El orden de prioridad para elegir \(u\) (lo que vas a derivar) es: **I**nversas 
 - En \(\int t e^{-st}dt\): Algebraica (\(t\)) gana a Exponencial, así que \(u = t\) (desaparece al derivar).
 - En \(\int \ln x\,dx\): Logaritmo gana a \(1\cdot dx\), así que \(u = \ln x\) y \(dv = dx\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-4-2
+pregunta: Calcula \(\int_0^1 x\,e^{2x}\,dx\).
+respuesta: 2,097
+tolerancia: 1%
+pista: Toma \(u=x\) y \(dv=e^{2x}dx\).
+solucion: \(\left[\tfrac{x}{2}e^{2x}-\tfrac14e^{2x}\right]_0^1=\tfrac{e^2+1}{4}\approx 2{,}097\).
+paso: Toma \(u=x\) y \(dv=e^{2x}dx\).
+paso: \(\left[\tfrac{x}{2}e^{2x}-\tfrac14e^{2x}\right]_0^1=\tfrac{e^2+1}{4}\approx 2{,}097\).
+```
+
 ### Tema 3: Integrales cíclicas e^{at} cos(bt) · Aplicación · 35 min
 
 #### Explicación
@@ -97,6 +123,19 @@ Al integrar \(I = \int e^{at}\cos(bt)\,dt\) por partes dos veces seguidas, reapa
 \boxed{\,\int e^{at}\cos(bt)\,dt = \frac{e^{at}\bigl(a\cos bt + b\operatorname{sen} bt\bigr)}{a^2 + b^2} + C\,}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-4-3
+pregunta: Calcula \(\int_0^\infty e^{-2t}\cos(3t)\,dt\).
+respuesta: 0,1538
+tolerancia: 1%
+pista: Usa la fórmula con \(a=-2\), \(b=3\) y evalúa en los dos extremos.
+solucion: En infinito se anula y en 0 queda \(-(-2)/13=2/13\approx 0{,}1538\).
+paso: Usa la fórmula con \(a=-2\), \(b=3\) y evalúa en los dos extremos.
+paso: En infinito se anula y en 0 queda \(-(-2)/13=2/13\approx 0{,}1538\).
+```
+
 ### Tema 4: Integrales de potencias de seno y coseno · Aplicación · 25 min
 
 #### Explicación
@@ -109,6 +148,19 @@ Al integrar \(I = \int e^{at}\cos(bt)\,dt\) por partes dos veces seguidas, reapa
 
 Si el exponente es impar (ej. \(\int \operatorname{sen}^3 x\,dx\)), apartamos un factor \(\operatorname{sen} x\,dx\) y cambiamos \(\operatorname{sen}^2 x = 1 - \cos^2 x\) para sustituir \(u = \cos x\). Si ambos son pares, usamos las identidades de ángulo doble: \(\operatorname{sen}^2 x = \frac{1-\cos 2x}{2}\) y \(\cos^2 x = \frac{1+\cos 2x}{2}\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-4-4
+pregunta: Calcula \(\int_0^{\pi/2}\operatorname{sen}^3 x\,dx\).
+respuesta: 0,6667
+tolerancia: 1%
+pista: Separa un \(\operatorname{sen}x\) y cambia \(\operatorname{sen}^2x\) por \(1-\cos^2x\).
+solucion: Con \(u=\cos x\): \(\int_0^1(1-u^2)\,du=2/3\).
+paso: Separa un \(\operatorname{sen}x\) y cambia \(\operatorname{sen}^2x\) por \(1-\cos^2x\).
+paso: Con \(u=\cos x\): \(\int_0^1(1-u^2)\,du=2/3\).
+```
+
 ### Tema 5: Sustitución trigonométrica · Aplicación · 30 min
 
 #### Explicación
@@ -120,6 +172,19 @@ Si el exponente es impar (ej. \(\int \operatorname{sen}^3 x\,dx\)), apartamos un
 #### Ejemplos
 
 Para eliminar \(\sqrt{a^2 - x^2}\), aprovechamos \(1 - \operatorname{sen}^2\theta = \cos^2\theta\) haciendo \(x = a\operatorname{sen}\theta\), \(dx = a\cos\theta\,d\theta\). Para \(\sqrt{a^2 + x^2}\) usamos \(x = a\tan\theta\) (\(1+\tan^2\theta = \sec^2\theta\)).
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-4-5
+pregunta: Calcula \(\int_0^3 \sqrt{9-x^2}\,dx\).
+respuesta: 7,069
+tolerancia: 1%
+pista: Haz \(x=3\operatorname{sen}\theta\), o reconoce la figura que describe.
+solucion: Es un cuarto de círculo de radio 3: \(9\pi/4\approx 7{,}069\).
+paso: Haz \(x=3\operatorname{sen}\theta\), o reconoce la figura que describe.
+paso: Es un cuarto de círculo de radio 3: \(9\pi/4\approx 7{,}069\).
+```
 
 ### Tema 6: Fracciones parciales: factores lineales distintos (método de cubrimiento) · Aplicación · 35 min
 
@@ -162,6 +227,19 @@ Si el denominador tiene \((s + 1)^2\), no basta poner \(\frac{A}{s+1}\) porque a
 Necesitas \(\frac{A_1}{s+1} + \frac{A_2}{(s+1)^2}\) para cubrir todos los numeradores posibles de grado 1.
 Y cuando un factor cuadrático \(s^2 + bs + c\) tiene discriminante \(b^2 - 4c < 0\), no tiene raíces reales; por eso su numerador debe ser lineal (\(Ms + N\)), y se resuelve completando el cuadrado ([Matemáticas Base, capítulo 5](/curso/matematicas-base/5)) para separar un término de tipo \(\ln\) y otro de tipo \(\arctan\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-4-6
+pregunta: En \(\dfrac{4s+10}{(s+1)(s+4)}=\dfrac{A}{s+1}+\dfrac{B}{s+4}\), ¿cuánto vale \(B\)?
+respuesta: 2
+tolerancia: 1%
+pista: Tapa el factor \(s+4\) y evalúa el resto en \(s=-4\).
+solucion: \(B=\dfrac{4(-4)+10}{-4+1}=\dfrac{-6}{-3}=2\).
+paso: Tapa el factor \(s+4\) y evalúa el resto en \(s=-4\).
+paso: \(B=\dfrac{4(-4)+10}{-4+1}=\dfrac{-6}{-3}=2\).
+```
+
 ### Tema 7: Factores repetidos y cuadráticos irreducibles · Aplicación · 30 min
 
 #### Explicación
@@ -174,6 +252,19 @@ Y cuando un factor cuadrático \(s^2 + bs + c\) tiene discriminante \(b^2 - 4c <
 
 - Por cada factor lineal repetido \((s - p)^m\) incluimos \(m\) términos: \(\frac{A_1}{s-p} + \frac{A_2}{(s-p)^2} + \dots + \frac{A_m}{(s-p)^m}\).
 - Por cada factor cuadrático irreducible \(s^2 + bs + c\) (\(\Delta < 0\)) incluimos \(\frac{Ms + N}{s^2 + bs + c}\), que se integra completando el cuadrado hacia \(\ln\) y \(\arctan\).
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-4-7
+pregunta: En \(\dfrac{3s+5}{(s+1)^2}=\dfrac{A_1}{s+1}+\dfrac{A_2}{(s+1)^2}\), ¿cuánto vale \(A_2\)?
+respuesta: 2
+tolerancia: 1%
+pista: Multiplica todo por \((s+1)^2\) y evalúa en \(s=-1\).
+solucion: \(3s+5=A_1(s+1)+A_2\). En \(s=-1\): \(A_2=2\) (y \(A_1=3\)).
+paso: Multiplica todo por \((s+1)^2\) y evalúa en \(s=-1\).
+paso: \(3s+5=A_1(s+1)+A_2\). En \(s=-1\): \(A_2=2\) (y \(A_1=3\)).
+```
 
 ## Taller 4: Fracciones parciales de funciones de transferencia
 

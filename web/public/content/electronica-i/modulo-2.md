@@ -43,6 +43,20 @@ Derivando ambos lados respecto al tiempo \(t\) (como \(C\) es constante y \(i = 
 
 ![Circuito RC en corriente continua](/content/figures/circuitos/c10-capacitor.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-2-1
+pregunta: La tensión de un capacitor de 4 µF sube 6 V en 2 ms a ritmo constante. ¿Qué corriente circula?
+respuesta: 12
+unidad: mA
+tolerancia: 1%
+pista: Usa \(i=C\,\Delta v/\Delta t\).
+solucion: \(4\times10^{-6}\cdot 6/0{,}002=12\) mA.
+paso: Usa \(i=C\,\Delta v/\Delta t\).
+paso: \(4\times10^{-6}\cdot 6/0{,}002=12\) mA.
+```
+
 ### Tema 2: Energía w = ½Cv² deducida y continuidad de v_C · Aplicación · 30 min
 
 #### Explicación
@@ -66,6 +80,20 @@ w_C(t) &= \int_{-\infty}^t v(\tau)\,C\frac{dv(\tau)}{d\tau}\,d\tau = C \int_0^{v
 1. **En DC estable:** si \(v_C\) es constante, \(dv_C/dt = 0 \implies i_C = 0\): el capacitor se comporta como un **circuito abierto**.
 2. **Continuidad del voltaje:** si \(v_C\) diera un salto instantáneo, \(dv_C/dt\) sería infinito y exigiría una corriente infinita (imposible en circuitos reales); por tanto \(\boxed{\,v_C(0^+) = v_C(0^-)\,}\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-2-2
+pregunta: ¿Cuánta energía guarda un capacitor de 470 µF cargado a 20 V?
+respuesta: 94
+unidad: mJ
+tolerancia: 1%
+pista: Usa \(w=\tfrac12Cv^2\).
+solucion: \(0{,}5\cdot470\times10^{-6}\cdot400=94\) mJ.
+paso: Usa \(w=\tfrac12Cv^2\).
+paso: \(0{,}5\cdot470\times10^{-6}\cdot400=94\) mJ.
+```
+
 ### Tema 3: Capacitores en serie y en paralelo · Aplicación · 20 min
 
 #### Explicación
@@ -76,6 +104,20 @@ w_C(t) &= \int_{-\infty}^t v(\tau)\,C\frac{dv(\tau)}{d\tau}\,d\tau = C \int_0^{v
 #### Ejemplos
 
 Aplica **Capacitores en serie y en paralelo** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-2-3
+pregunta: Tienes 10 µF en serie con 15 µF, y el conjunto en paralelo con 4 µF. ¿Cuál es la capacitancia equivalente?
+respuesta: 10
+unidad: µF
+tolerancia: 1%
+pista: Reduce primero la pareja en serie.
+solucion: La serie da \(150/25=6\ \mu\text{F}\), y \(6+4=10\ \mu\text{F}\).
+paso: Reduce primero la pareja en serie.
+paso: La serie da \(150/25=6\ \mu\text{F}\), y \(6+4=10\ \mu\text{F}\).
+```
 
 ## Taller 2: Que no se reinicie cuando parpadea la luz
 

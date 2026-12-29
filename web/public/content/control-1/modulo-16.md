@@ -44,6 +44,20 @@ y(t) &= A|G(j\omega)|\sin\left(\omega t+\angle G(j\omega)\right)
 
 \(|G(j\omega)|\) es la ganancia a esa frecuencia y \(\angle G(j\omega)\) el desfase.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-16-1
+pregunta: ¿Qué fase tiene \(G(j\omega)=\dfrac{1}{j\omega+1}\) en \(\omega=1\) rad/s?
+respuesta: -45
+unidad: °
+tolerancia: 1%
+pista: La fase es la del numerador menos la del denominador.
+solucion: \(-\arctan(1)=-45^\circ\).
+paso: La fase es la del numerador menos la del denominador.
+paso: \(-\arctan(1)=-45^\circ\).
+```
+
 ### Tema 2: Decibeles y escala logarítmica
 
 #### Explicación
@@ -69,6 +83,20 @@ La ganancia se expresa en decibeles:
 #### Ejemplos
 
 En fase, una década no cambia la escala: se grafica lineal en grados.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-16-2
+pregunta: ¿Cuántos decibeles es una ganancia de 100?
+respuesta: 40
+unidad: dB
+tolerancia: 1%
+pista: Usa \(20\log_{10}\) de la ganancia.
+solucion: \(20\log_{10}100=40\) dB.
+paso: Usa \(20\log_{10}\) de la ganancia.
+paso: \(20\log_{10}100=40\) dB.
+```
 
 ### Tema 3: Los bloques básicos del Bode
 

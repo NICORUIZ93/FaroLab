@@ -86,6 +86,19 @@ El ZOH introduce un **retardo promedio de \(T_s/2\)**, que resta margen de fase 
 
 Un estudiante aplica la Transformada Z directamente a \(G_p(s)\) e ignora el ZOH. El método correcto es: dividir \(G_p(s)\) entre \(s\), antitransformar, aplicar la Transformada Z y multiplicar por \((1 - z^{-1})\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-1-2
+pregunta: Con \(T_s=0{,}5\) s, un ZOH mantiene las muestras \(u[0]=4\), \(u[1]=7\). ¿Cuánto vale la señal en \(t=0{,}8\) s?
+respuesta: 7
+tolerancia: 1%
+pista: Mira en qué intervalo de muestreo cae ese instante.
+solucion: \(0{,}8\) s está en \([0{,}5;1)\), así que vale \(u[1]=7\).
+paso: Mira en qué intervalo de muestreo cae ese instante.
+paso: \(0{,}8\) s está en \([0{,}5;1)\), así que vale \(u[1]=7\).
+```
+
 ### Tema 3: El mapeo de s a z y la estabilidad · Fundamentos · 45 min
 
 #### Explicación
@@ -150,6 +163,19 @@ paso: **Antitransformar.** \(\mathcal{L}^{-1} = 1 - e^{-t}\).
 paso: **Transformada Z.** \(\dfrac{z}{z-1} - \dfrac{z}{z - e^{-T_s}}\).
 paso: **Multiplicar por \((1 - z^{-1})\) y simplificar.** \(G(z) = \dfrac{1 - e^{-T_s}}{z - e^{-T_s}}\).
 paso: **Sustituir \(T_s = 0{,}1\).** \(e^{-0{,}1} \approx 0{,}9048\), así \(G(z) = \dfrac{0{,}0952}{z - 0{,}9048}\). El polo \(z = 0{,}9048\) está dentro del círculo: estable. ✓
+```
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-1-4
+pregunta: Para \(G_p(s)=1/(s+2)\) con ZOH y \(T_s=0{,}5\) s, ¿dónde queda el polo de \(G(z)\)?
+respuesta: 0,3679
+tolerancia: 1%
+pista: Un polo en \(s\) pasa a \(z=e^{sT_s}\).
+solucion: \(z=e^{-2\cdot0{,}5}=e^{-1}\approx 0{,}3679\).
+paso: Un polo en \(s\) pasa a \(z=e^{sT_s}\).
+paso: \(z=e^{-2\cdot0{,}5}=e^{-1}\approx 0{,}3679\).
 ```
 
 ## Taller 1: De la fórmula continua a una línea de programa

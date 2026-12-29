@@ -33,6 +33,20 @@ En Circuitos I todos los elementos eran **pasivos**: gastan o guardan energía, 
 
 **Qué necesitas:** lápiz y calculadora. Si tienes protoboard, mejor: casi todos los circuitos se arman con componentes comunes.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-0-1
+pregunta: Un LED cae 2 V y se alimenta con 5 V a través de una resistencia de 300 Ω. ¿Qué corriente circula?
+respuesta: 10
+unidad: mA
+tolerancia: 1%
+pista: Resta la caída del LED antes de usar la ley de Ohm.
+solucion: \((5-2)/300=10\) mA.
+paso: Resta la caída del LED antes de usar la ley de Ohm.
+paso: \((5-2)/300=10\) mA.
+```
+
 ### Tema 2: Prueba de entrada: 10 preguntas · Fundamentos · 40 min
 
 #### Explicación

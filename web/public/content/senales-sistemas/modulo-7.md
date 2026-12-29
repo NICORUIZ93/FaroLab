@@ -51,6 +51,19 @@ Para volver de \(F(s)\) al tiempo \(f(t) = \mathcal{L}^{-1}\{F(s)\}\), descompon
 - Fracciones parciales: \(\dfrac{1}{s(s+2)}=\dfrac{A}{s}+\dfrac{B}{s+2}\) con \(A=\tfrac12\), \(B=-\tfrac12\).
 - \(f(t)=\mathcal{L}^{-1}\!\left\{\tfrac{1/2}{s}-\tfrac{1/2}{s+2}\right\}=\mathbf{\tfrac{1}{2}\,(1-e^{-2t})\,u(t)}\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-7-1
+pregunta: En \(F(s)=\dfrac{8}{s(s+4)}=\dfrac{A}{s}+\dfrac{B}{s+4}\), ¿cuánto vale \(B\)?
+respuesta: -2
+tolerancia: 1%
+pista: Tapa \(s+4\) y evalúa en \(s=-4\).
+solucion: \(B=8/(-4)=-2\).
+paso: Tapa \(s+4\) y evalúa en \(s=-4\).
+paso: \(B=8/(-4)=-2\).
+```
+
 ## Taller 7: Los dos casos que más se fallan
 
 > **Qué vas a resolver:** una inversa con polo repetido y otra con polos complejos, sin saltar pasos, y comprobarlas con la computadora.

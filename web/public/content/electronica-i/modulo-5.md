@@ -75,6 +75,20 @@ En un circuito de 2.º orden tienes dos constantes por hallar (\(A_1, A_2\) o \(
 
 Para hallar \(i_C(0^+)\) o \(v_L(0^+)\), dibuja el circuito en \(t = 0^+\) reemplazando el capacitor por una fuente de voltaje fija \(v_C(0^+)\) y el inductor por una fuente de corriente fija \(i_L(0^+)\), y aplica LKC/LKV.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-5-1
+pregunta: En un RLC serie con \(R=40\ \Omega\) y \(L=2\) H, ¿cuánto vale \(\alpha\)?
+respuesta: 10
+unidad: 1/s
+tolerancia: 1%
+pista: En serie \(\alpha=R/(2L)\).
+solucion: \(40/4=10\ \text{s}^{-1}\).
+paso: En serie \(\alpha=R/(2L)\).
+paso: \(40/4=10\ \text{s}^{-1}\).
+```
+
 ### Tema 2: Sobreamortiguado, crítico, subamortiguado y RLC paralelo · Integración · 35 min
 
 #### Explicación
@@ -89,6 +103,20 @@ Para hallar \(i_C(0^+)\) o \(v_L(0^+)\), dibuja el circuito en \(t = 0^+\) reemp
 #### Ejemplos
 
 En un **RLC paralelo** (aplicando LKC en el nodo común y derivando respecto al tiempo) se obtiene \(s^2 + \frac{1}{RC}s + \frac{1}{LC} = 0\), de donde \(\boxed{\,\alpha_{\text{paralelo}} = \frac{1}{2RC}\,}\) y la misma \(\omega_0 = \frac{1}{\sqrt{LC}}\).
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-5-2
+pregunta: Un RLC paralelo tiene \(R=50\ \Omega\) y \(C=1\) mF. ¿Cuánto vale \(\alpha\)?
+respuesta: 10
+unidad: 1/s
+tolerancia: 1%
+pista: En paralelo \(\alpha=1/(2RC)\), distinto del serie.
+solucion: \(1/(2\cdot50\cdot0{,}001)=10\ \text{s}^{-1}\).
+paso: En paralelo \(\alpha=1/(2RC)\), distinto del serie.
+paso: \(1/(2\cdot50\cdot0{,}001)=10\ \text{s}^{-1}\).
+```
 
 ## Taller 5: El rebote en un cable largo
 

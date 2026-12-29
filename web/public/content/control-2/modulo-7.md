@@ -62,6 +62,19 @@ El **error de estimación** \(\mathbf{e} = \mathbf{x} - \hat{\mathbf{x}}\) evolu
 
 así que si los autovalores de \((A-LC)\) tienen parte real negativa, el error tiende a cero: el estimado alcanza al real.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-7-1
+pregunta: Un observador escalar tiene \(A=2\), \(C=1\) y \(L=7\). ¿Cuál es el polo de la dinámica del error?
+respuesta: -5
+tolerancia: 1%
+pista: El error evoluciona con \(A-LC\).
+solucion: \(2-7=-5\): el error tiende a cero.
+paso: El error evoluciona con \(A-LC\).
+paso: \(2-7=-5\): el error tiende a cero.
+```
+
 ### Tema 2: Diseñar L · Integración · 45 min
 
 #### Explicación
@@ -86,6 +99,19 @@ paso: **Polinomio característico.** \(\det(sI-(A-LC)) = s^{2} + (l_1+2)s + (2l_
 paso: **Polinomio deseado.** \((s+10)(s+12) = s^{2} + 22s + 120\).
 paso: **Igualar.** \(l_1 + 2 = 22 \Rightarrow l_1 = 20\); \(2(20) + l_2 = 120 \Rightarrow l_2 = 80\).
 paso: **Resultado.** \(L = \begin{pmatrix}20\\ 80\end{pmatrix}\). ✓
+```
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-7-2
+pregunta: Para \(A=\begin{bmatrix}0&1\\0&-2\end{bmatrix}\), \(C=\begin{bmatrix}1&0\end{bmatrix}\), quieres los polos del observador en \(-6\) y \(-6\). ¿Cuánto vale \(l_1\)?
+respuesta: 10
+tolerancia: 1%
+pista: Iguala \(s^2+(2+l_1)s+2l_1+l_2\) con \((s+6)^2\).
+solucion: \(2+l_1=12\), así que \(l_1=10\).
+paso: Iguala \(s^2+(2+l_1)s+2l_1+l_2\) con \((s+6)^2\).
+paso: \(2+l_1=12\), así que \(l_1=10\).
 ```
 
 ### Tema 3: El principio de separación · Integración · 30 min

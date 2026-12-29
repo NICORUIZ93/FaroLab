@@ -66,6 +66,19 @@ paso: **Rango.** \(\det\mathcal{C} = (0)(-2)-(1)(1) = -1 \neq 0\): rango 2 = \(n
 paso: **Conclusión.** **Controlable.** ✓
 ```
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-6-1
+pregunta: Con \(A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\) y \(B=\begin{bmatrix}0\\1\end{bmatrix}\), ¿cuánto vale el determinante de la matriz de controlabilidad?
+respuesta: -1
+tolerancia: 1%
+pista: Arma \([B\;AB]\).
+solucion: \([B\;AB]=\begin{bmatrix}0&1\\1&-3\end{bmatrix}\), determinante \(-1\neq 0\): es controlable.
+paso: Arma \([B\;AB]\).
+paso: \([B\;AB]=\begin{bmatrix}0&1\\1&-3\end{bmatrix}\), determinante \(-1\neq 0\): es controlable.
+```
+
 ### Tema 2: Observabilidad · Integración · 40 min
 
 #### Explicación
@@ -90,6 +103,19 @@ paso: **Calcular \(CA\).** \(CA = \begin{pmatrix}1&0\end{pmatrix}\begin{pmatrix}
 paso: **Formar \(\mathcal{O}\).** \(\mathcal{O} = \begin{pmatrix}C\\ CA\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix} = I\).
 paso: **Rango.** \(\det\mathcal{O} = 1 \neq 0\): rango 2.
 paso: **Conclusión.** **Observable.** ✓
+```
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-6-2
+pregunta: Con \(A=\begin{bmatrix}-1&0\\0&-2\end{bmatrix}\) y \(C=\begin{bmatrix}1&0\end{bmatrix}\), ¿cuál es el rango de la matriz de observabilidad?
+respuesta: 1
+tolerancia: 1%
+pista: Apila \(C\) y \(CA\).
+solucion: \(\begin{bmatrix}1&0\\-1&0\end{bmatrix}\) tiene rango 1: no es observable.
+paso: Apila \(C\) y \(CA\).
+paso: \(\begin{bmatrix}1&0\\-1&0\end{bmatrix}\) tiene rango 1: no es observable.
 ```
 
 ### Tema 3: Ubicación de polos por realimentación de estados · Integración · 50 min

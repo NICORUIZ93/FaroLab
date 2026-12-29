@@ -47,6 +47,20 @@ Al complejo \(\mathbf{V} = V_m \angle \phi\) (que guarda amplitud y fase, sin el
 
 ¡Derivar en el tiempo equivale simplemente a **multiplicar por \(j\omega\)** en el dominio fasorial!
 
+#### Comprueba que funciona
+
+```practica
+id: ap-circuitos-ii-1-1
+pregunta: Para \(v(t)=10\cos(100t)\), ¿cuál es la amplitud de \(dv/dt\)?
+respuesta: 1000
+unidad: V/s
+tolerancia: 1%
+pista: Derivar equivale a multiplicar el fasor por \(j\omega\).
+solucion: \(\omega V_m=100\cdot10=1000\) V/s.
+paso: Derivar equivale a multiplicar el fasor por \(j\omega\).
+paso: \(\omega V_m=100\cdot10=1000\) V/s.
+```
+
 ### Tema 2: Impedancias de R, L y C deducidas · Integración · 30 min
 
 #### Explicación
@@ -61,6 +75,20 @@ Aplicando la regla \(\frac{d}{dt} \leftrightarrow j\omega\) a las leyes de cada 
 #### Ejemplos
 
 ![Diagrama de impedancia Z = R + jX](/content/figures/circuitos/c14-diagrama-z.svg)
+
+#### Comprueba que funciona
+
+```practica
+id: ap-circuitos-ii-1-2
+pregunta: ¿Cuál es el módulo de la impedancia de una bobina de 0,2 H a 50 Hz?
+respuesta: 62,83
+unidad: Ω
+tolerancia: 1%
+pista: Calcula \(\omega=2\pi f\) antes de usar \(\omega L\).
+solucion: \(2\pi\cdot50\cdot0{,}2\approx62{,}83\ \Omega\).
+paso: Calcula \(\omega=2\pi f\) antes de usar \(\omega L\).
+paso: \(2\pi\cdot50\cdot0{,}2\approx62{,}83\ \Omega\).
+```
 
 ## Taller 1: Sumar dos ondas sin dibujarlas
 

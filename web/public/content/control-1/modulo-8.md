@@ -62,6 +62,19 @@ G(s) &= \frac{100}{100\left(\frac{s^2}{100}+\frac{10}{100}s+1\right)} = \frac{1}
 
 Comparando: \(\omega_n^2=100 \implies \omega_n=10\); \(2\zeta\omega_n=10 \implies \zeta=0.5\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-8-1
+pregunta: Para \(G(s)=\dfrac{50}{s^2+4s+25}\), ¿cuánto vale \(\zeta\)?
+respuesta: 0,4
+tolerancia: 1%
+pista: Compara con \(s^2+2\zeta\omega_n s+\omega_n^2\).
+solucion: \(\omega_n=5\) y \(2\zeta\cdot 5=4\), así que \(\zeta=0{,}4\).
+paso: Compara con \(s^2+2\zeta\omega_n s+\omega_n^2\).
+paso: \(\omega_n=5\) y \(2\zeta\cdot 5=4\), así que \(\zeta=0{,}4\).
+```
+
 ### Tema 2: Los cuatro casos según ζ
 
 #### Explicación
@@ -80,6 +93,19 @@ Comparando: \(\omega_n^2=100 \implies \omega_n=10\); \(2\zeta\omega_n=10 \implie
 #### Ejemplos
 
 [Simulador: mueve \(\zeta\) y \(\omega_n\) y observa el escalón (Pestaña 2)](/visuals/temas/ingenieria/control-lab.html)
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-8-2
+pregunta: El sistema \(\dfrac{9}{s^2+Bs+9}\) debe ser críticamente amortiguado. ¿Cuánto vale \(B\)?
+respuesta: 6
+tolerancia: 1%
+pista: El caso crítico es \(\zeta=1\).
+solucion: \(B=2\zeta\omega_n=2\cdot 1\cdot 3=6\).
+paso: El caso crítico es \(\zeta=1\).
+paso: \(B=2\zeta\omega_n=2\cdot 1\cdot 3=6\).
+```
 
 ### Tema 3: Fórmulas del caso subamortiguado
 

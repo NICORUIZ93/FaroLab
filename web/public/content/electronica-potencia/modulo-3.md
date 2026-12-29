@@ -51,6 +51,26 @@ $$\cos(\alpha + u) = \cos\alpha - \frac{2 \omega L_c I_{\text{dc}}}{\sqrt{2} V_{
 
 #### Ejemplos
 
+**Ejemplo resuelto.** Un rectificador de media onda con carga resistiva y 100 V de pico, sin contar la caída del diodo, da un valor medio de:
+
+\[
+V_{dc}=\dfrac{V_m}{\pi}=\dfrac{100}{\pi}\approx31{,}8\ \text{V}
+\]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-potencia-3-1
+pregunta: Un rectificador de onda completa con carga resistiva recibe 120 V eficaces e ignora las caídas. ¿Cuál es la tensión media de salida?
+respuesta: 108
+unidad: V
+tolerancia: 1%
+pista: El valor medio es \(2V_m/\pi\).
+solucion: \(V_m=169{,}7\) V y \(V_{dc}\approx108\) V.
+paso: El valor medio es \(2V_m/\pi\).
+paso: \(V_m=169{,}7\) V y \(V_{dc}\approx108\) V.
+```
+
 ---
 
 ### Tema 2: Ejemplo resuelto · Aplicación · 25 min

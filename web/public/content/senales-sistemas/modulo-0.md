@@ -47,6 +47,19 @@ Una **señal** es una función que transporta información sobre un fenómeno f�
 
 La regla: *continua/discreta* se refiere al **tiempo**; *analógica/digital* se refiere a la **amplitud**.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-0-1
+pregunta: Una señal continua \(\cos(2\pi\cdot 50t)\) se muestrea a 400 Hz. ¿Cuántas muestras caen en un periodo?
+respuesta: 8
+tolerancia: 1%
+pista: Divide la frecuencia de muestreo entre la de la señal.
+solucion: \(400/50=8\) muestras.
+paso: Divide la frecuencia de muestreo entre la de la señal.
+paso: \(400/50=8\) muestras.
+```
+
 ### Tema 2: Señales periódicas, pares e impares · Fundamentos · 20 min
 
 #### Explicación
@@ -74,6 +87,19 @@ Una señal es **periódica** de periodo fundamental \(T > 0\) si \(x(t + T) = x(
 
 Y el periodo de \(\cos(3t)\) es \(T = 2\pi/3\), porque \(T=2\pi/\omega\) con \(\omega=3\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-0-2
+pregunta: Para \(x(t)=t^3+4t^2\), ¿cuánto vale la parte par en \(t=2\)?
+respuesta: 16
+tolerancia: 1%
+pista: La parte par es \((x(t)+x(-t))/2\).
+solucion: \(x_e=4t^2\), que en 2 vale 16.
+paso: La parte par es \((x(t)+x(-t))/2\).
+paso: \(x_e=4t^2\), que en 2 vale 16.
+```
+
 ### Tema 3: Energía y potencia de una señal · Fundamentos · 30 min
 
 #### Explicación
@@ -94,6 +120,19 @@ Tomando una resistencia unitaria \(R = 1\,\Omega\), la potencia instantánea es 
 - **Energía:** \(E=\int_0^\infty (e^{-2t})^2\,dt = \int_0^\infty e^{-4t}\,dt = \tfrac{1}{4}\) (finita).
 - Como \(0 < E < \infty\), es una **señal de energía** y su potencia media es \(0\).
 - En cambio, \(\cos(\omega t)\) tiene energía infinita pero potencia \(P=\tfrac{A^2}{2}\): es **señal de potencia**.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-0-3
+pregunta: ¿Cuál es la energía de \(x(t)=3e^{-t}u(t)\)?
+respuesta: 4,5
+tolerancia: 1%
+pista: Integra el cuadrado de la señal desde 0.
+solucion: \(\int_0^\infty 9e^{-2t}dt=4{,}5\).
+paso: Integra el cuadrado de la señal desde 0.
+paso: \(\int_0^\infty 9e^{-2t}dt=4{,}5\).
+```
 
 ## Taller 0: ¿Golpe o zumbido? Mide el tamaño de dos señales
 

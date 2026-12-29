@@ -48,6 +48,19 @@ Para un sistema \(\tau \dot{y} + y = K\,u(t)\) en reposo inicial, si \(u(t) = \d
 - \(h(t)=\mathcal{L}^{-1}\{H(s)\}=\mathbf{(e^{-t}-e^{-2t})\,u(t)}\).
 - La **respuesta a entrada cero** depende de las condiciones iniciales; la de **estado cero** es \(x*h\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-4-1
+pregunta: Para \(y\'+5y=10x(t)\), ¿cuánto vale la respuesta al impulso en \(t=0^+\)?
+respuesta: 10
+tolerancia: 1%
+pista: Escribe \(H(s)\) y halla su transformada inversa.
+solucion: \(H(s)=10/(s+5)\), así que \(h=10e^{-5t}u(t)\) y \(h(0^+)=10\).
+paso: Escribe \(H(s)\) y halla su transformada inversa.
+paso: \(H(s)=10/(s+5)\), así que \(h=10e^{-5t}u(t)\) y \(h(0^+)=10\).
+```
+
 ## Taller 4: La olla tibia
 
 > **Qué vas a resolver:** \(5\dot y + y = 80\) con \(y(0^-) = 30\) (temperatura por encima del ambiente, tiempo en minutos). Calculas las dos partes, las sumas y compruebas que la separación solo vale si el sistema es lineal.

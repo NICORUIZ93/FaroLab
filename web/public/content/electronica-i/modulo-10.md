@@ -39,6 +39,20 @@ u(t) = -\left[\frac{R_f}{R_1}\,e(t) + \frac{1}{R_1 C_f}\int_0^t e(\tau)\,d\tau\r
 
 ![Controlador analógico PI con amplificador operacional](/content/figures/circuitos/c23-opamp-pi.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-10-1
+pregunta: Un integrador con \(R=10\ \text{k}\Omega\) y \(C=10\ \mu\text{F}\) recibe 0,5 V constantes desde \(t=0\), con el capacitor descargado. ¿Cuánto vale \(v_o\) a los 2 s?
+respuesta: -10
+unidad: V
+tolerancia: 1%
+pista: La salida es \(-\dfrac{1}{RC}\int v_i\,dt\).
+solucion: \(RC=0{,}1\) s y \(v_o=-10\cdot0{,}5\cdot2=-10\) V.
+paso: La salida es \(-\dfrac{1}{RC}\int v_i\,dt\).
+paso: \(RC=0{,}1\) s y \(v_o=-10\cdot0{,}5\cdot2=-10\) V.
+```
+
 ### Tema 2: El temporizador 555 · Integración · 45 min
 
 #### Explicación

@@ -49,6 +49,26 @@ $$\text{THD}_V = \frac{\sqrt{\sum_{n=2}^{\infty} V_{n,\text{rms}}^2}}{V_{1,\text
 
 #### Ejemplos
 
+**Ejemplo resuelto.** En PWM senoidal, una portadora de 20 kHz y una referencia de 50 Hz dan un índice de frecuencia de:
+
+\[
+m_f=\dfrac{f_{tri}}{f_{sin}}=\dfrac{20000}{50}=400
+\]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-potencia-8-1
+pregunta: En un PWM senoidal de puente completo con \(V_{dc}=400\) V e índice de modulación 0,8, ¿cuál es el pico de la fundamental?
+respuesta: 320
+unidad: V
+tolerancia: 1%
+pista: En la zona lineal el pico es \(m_a V_{dc}\).
+solucion: \(0{,}8\cdot400=320\) V.
+paso: En la zona lineal el pico es \(m_a V_{dc}\).
+paso: \(0{,}8\cdot400=320\) V.
+```
+
 ---
 
 ### Tema 2: Ejemplo resuelto · Experto · 25 min

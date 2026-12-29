@@ -61,6 +61,19 @@ paso: Resultado comprobado: 2x.
 
 ![Familia de soluciones de y′ = −y y la que pasa por (0, 4)](/content/figures/ecuaciones-diferenciales/familia-soluciones.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-ecuaciones-diferenciales-0-2
+pregunta: La familia \(y=Ce^{2x}\) resuelve \(y\'=2y\). Si \(y(0)=7\), ¿cuánto vale \(C\)?
+respuesta: 7
+tolerancia: 1%
+pista: Sustituye \(x=0\) en la familia.
+solucion: \(e^0=1\), así que \(C=7\).
+paso: Sustituye \(x=0\) en la familia.
+paso: \(e^0=1\), así que \(C=7\).
+```
+
 ### Tema 3: La escalera resuelta · Fundamentos · 25 min
 
 #### Explicación
@@ -102,6 +115,19 @@ La derivada más alta es \(y''\). **Orden 2.**
 #### Ejemplos
 
 > **Error común:** comprobar la solución en un solo punto. Que coincida en \(x = 0\) no basta: tiene que coincidir para todo \(x\) del intervalo.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-ecuaciones-diferenciales-0-3
+pregunta: Para comprobar que \(y=x^2+3\) resuelve \(y\'=2x\), calcula \(y\'\) en \(x=4\).
+respuesta: 8
+tolerancia: 1%
+pista: Deriva la función propuesta.
+solucion: \(y\'=2x\), que en 4 vale 8: coincide con la ecuación.
+paso: Deriva la función propuesta.
+paso: \(y\'=2x\), que en 4 vale 8: coincide con la ecuación.
+```
 
 ### Tema 4: Tu escalera · Fundamentos · 35 min
 

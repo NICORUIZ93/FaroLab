@@ -54,6 +54,19 @@ G(X+Z) &= GX+GZ
 
 ![Diagrama de bloques de un lazo cerrado](/content/figures/control-1/lazo-cerrado.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-3-1
+pregunta: Mueves un punto de suma desde la salida de un bloque \(G=4\) hacia su entrada. ¿Por qué ganancia debes multiplicar la señal que se sumaba?
+respuesta: 0,25
+tolerancia: 1%
+pista: La señal ahora atraviesa \(G\), así que hay que compensarlo.
+solucion: Se multiplica por \(1/G=1/4=0{,}25\).
+paso: La señal ahora atraviesa \(G\), así que hay que compensarlo.
+paso: Se multiplica por \(1/G=1/4=0{,}25\).
+```
+
 ### Tema 2: Grafos de flujo de señal
 
 #### Explicación
@@ -67,6 +80,19 @@ Un grafo de flujo representa las mismas ecuaciones que el diagrama, pero sin blo
 #### Ejemplos
 
 **Ejemplo.** Un lazo \(L_1=-G_2H_1\) alrededor de \(G_2\) y un lazo \(L_2=-G_1G_2H_2\) alrededor de toda la cadena comparten el nodo de salida de \(G_2\): se tocan.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-3-2
+pregunta: Un grafo tiene un camino directo de ganancia 12 y un solo lazo de ganancia \(-2\) que lo toca. ¿Cuál es la ganancia total?
+respuesta: 4
+tolerancia: 1%
+pista: Con un lazo, \(\Delta=1-L_1\) y \(\Delta_1=1\).
+solucion: \(T=12/(1-(-2))=4\).
+paso: Con un lazo, \(\Delta=1-L_1\) y \(\Delta_1=1\).
+paso: \(T=12/(1-(-2))=4\).
+```
 
 ### Tema 3: Regla de Mason
 

@@ -57,6 +57,19 @@ Usando las integrales impropias que demostramos en [Cálculo, capítulo 5](/curs
 - Para \(\operatorname{Re}(s)>-a\): \(F(s)=\mathbf{\dfrac{1}{s+a}}\).
 - Igual se obtiene \(\mathcal{L}\{t\}=1/s^2\) y \(\mathcal{L}\{\cos\omega t\}=s/(s^2+\omega^2)\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-5-1
+pregunta: ¿Cuánto vale \(F(s)=\mathcal{L}\{t\,u(t)\}\) en \(s=4\)?
+respuesta: 0,0625
+tolerancia: 1%
+pista: El par de la rampa es \(1/s^2\).
+solucion: \(1/16=0{,}0625\).
+paso: El par de la rampa es \(1/s^2\).
+paso: \(1/16=0{,}0625\).
+```
+
 ## Taller 5: Transformar desde cero y armar señales compuestas
 
 > **Qué vas a resolver:** la transformada de \(e^{-3t}u(t)\) desde la definición, sin saltos. Luego la de una señal compuesta con la tabla, y la compruebas integrando con la computadora.

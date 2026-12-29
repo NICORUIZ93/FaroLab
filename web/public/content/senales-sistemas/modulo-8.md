@@ -43,6 +43,20 @@ Las raíces del numerador son los **ceros**, las del denominador son los **polos
 - \(H(s)=\dfrac{1/(sC)}{R+1/(sC)}=\dfrac{1}{1+RCs}\).
 - **Polo** en \(s=-1/(RC)\) (y sin ceros finitos). Con \(R=1\,\text{k}\Omega\), \(C=1\,\mu\text{F}\): polo en \(s=-1000\,\text{rad/s}\), la frecuencia de corte.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-8-1
+pregunta: En un pasa-bajas RC con \(R=2\ \text{k}\Omega\) y \(C=5\ \mu\text{F}\), ¿en qué \(s\) está el polo?
+respuesta: -100
+unidad: rad/s
+tolerancia: 1%
+pista: La función de transferencia es \(1/(1+sRC)\).
+solucion: \(s=-1/RC=-100\) rad/s.
+paso: La función de transferencia es \(1/(1+sRC)\).
+paso: \(s=-1/RC=-100\) rad/s.
+```
+
 ## Taller 8: Un RLC con el capacitor ya cargado
 
 > **Qué vas a resolver:** \(R = 6\ \Omega\), \(L = 1\ \text{H}\), \(C = 0{,}125\ \text{F}\) en serie con una fuente de 12 V que se conecta en \(t=0\). El capacitor ya estaba a 4 V.

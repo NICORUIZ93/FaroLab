@@ -356,7 +356,7 @@ La primera prueba pasa y la segunda no, sin cambiar nada de la tienda.
 
 En HTTP tradicional cada petición abre o reutiliza una solicitud corta; en **WebSocket** y **gRPC** (sobre HTTP/2) los clientes mantienen conexiones persistentes y envían muchos mensajes bidireccionales por el mismo canal. Aquí no basta medir peticiones por segundo: importan también las **conexiones simultáneas abiertas**, la memoria por socket y el tiempo de ida y vuelta (*round-trip*) de cada mensaje.
 
-En k6 se prueban con `k6/ws` y `k6/net/grpc`; en este laboratorio sin dependencias externas medimos 20 conexiones WebSocket simultáneas y su percentil 95 con Node.js 22.
+En k6 se prueban con `k6/ws` y `k6/net/grpc`; en este laboratorio medimos con Node.js 22, primero 20 conexiones WebSocket simultáneas (sin instalar nada) y después 200 llamadas gRPC sobre una sola conexión.
 
 #### Ejemplos
 
@@ -413,6 +413,77 @@ node ws-carga.mjs
 ```salida
 WebSocket OK: 20/20 conexiones, p95=10.8ms
 ```
+
+Ahora lo mismo con **gRPC**. Aquí las 200 llamadas viajan por una sola conexión HTTP/2, y cada una tiene un plazo máximo (*deadline*) de 1 segundo.
+
+```bash
+mkdir grpc-carga && cd grpc-carga
+npm init -y
+npm install @grpc/grpc-js @grpc/proto-loader
+```
+
+`eco.proto` es el contrato: qué método existe y qué datos recibe y devuelve.
+
+```protobuf
+syntax = "proto3";
+package eco;
+
+service Eco {
+  rpc Saludar (Mensaje) returns (Mensaje);
+}
+
+message Mensaje {
+  string texto = 1;
+}
+```
+
+`grpc-carga.mjs`
+
+```javascript
+import grpc from '@grpc/grpc-js';
+import protoLoader from '@grpc/proto-loader';
+
+const { eco } = grpc.loadPackageDefinition(protoLoader.loadSync('eco.proto'));
+
+const srv = new grpc.Server();
+srv.addService(eco.Eco.service, {
+  Saludar: (llamada, responder) => responder(null, { texto: llamada.request.texto }),
+});
+const port = await new Promise((ok, mal) =>
+  srv.bindAsync('127.0.0.1:0', grpc.ServerCredentials.createInsecure(), (e, p) => (e ? mal(e) : ok(p))));
+
+// Un solo cliente = una sola conexión HTTP/2 para todas las llamadas
+const cliente = new eco.Eco(`127.0.0.1:${port}`, grpc.credentials.createInsecure());
+const total = 200;
+const tiempos = [];
+let errores = 0;
+
+await Promise.all(Array.from({ length: total }, (_, i) => new Promise((fin) => {
+  const t0 = performance.now();
+  const limite = { deadline: Date.now() + 1000 };
+  cliente.Saludar({ texto: `ping-${i}` }, limite, (error) => {
+    if (error) errores++;
+    else tiempos.push(performance.now() - t0);
+    fin();
+  });
+})));
+
+tiempos.sort((a, b) => a - b);
+const p95 = tiempos.length ? tiempos[Math.ceil(tiempos.length * 0.95) - 1].toFixed(1) : '-';
+console.log(`gRPC: ${tiempos.length}/${total} llamadas correctas, ${errores} errores, p95=${p95}ms`);
+cliente.close();
+srv.forceShutdown();
+```
+
+```bash
+node grpc-carga.mjs
+```
+
+```salida
+gRPC: 200/200 llamadas correctas, 0 errores, p95=121.3ms
+```
+
+Tu `p95` será distinto porque depende de tu máquina. Para ver fallar la prueba, haz que el servidor responda tarde: cambia la línea de `Saludar` por `setTimeout(() => responder(null, { texto: llamada.request.texto }), 1500),`. La respuesta llega después del plazo y verás `0/200 llamadas correctas, 200 errores`.
 
 #### Comprueba que funciona
 

@@ -48,6 +48,20 @@ La potencia trifásica total es 3 veces la de una fase (\(P_{3\phi} = 3 V_f I_f\
 \boxed{\,P_{3\phi} = \sqrt{3}\,V_L I_L\cos\theta, \qquad Q_{3\phi} = \sqrt{3}\,V_L I_L\operatorname{sen}\theta, \qquad S_{3\phi} = \sqrt{3}\,V_L I_L\,}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-circuitos-ii-4-1
+pregunta: En una fuente en estrella, la tensión de fase es 127 V. ¿Cuál es la tensión de línea?
+respuesta: 220
+unidad: V
+tolerancia: 1%
+pista: Multiplica por \(\sqrt3\).
+solucion: \(127\sqrt3\approx220\) V.
+paso: Multiplica por \(\sqrt3\).
+paso: \(127\sqrt3\approx220\) V.
+```
+
 ### Tema 2: Resolver por fase y potencia trifásica · Integración · 30 min
 
 #### Explicación

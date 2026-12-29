@@ -43,6 +43,20 @@ Un NMOS tiene \(V_{th} = 1.5\,\text{V}\), \(k_n = 2\,\text{mA/V}^2\), \(V_{GS} =
 3. Como \(V_{DS} = 4\,\text{V} \ge V_{OV} = 2.0\,\text{V}\), está en **saturación**, luego:
 \[I_D = \frac{1}{2}k_n(V_{GS} - V_{th})^2 = \frac{1}{2}(2\,\text{mA/V}^2)(2.0\,\text{V})^2 = \mathbf{4\,\text{mA}}\]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-9-1
+pregunta: Un NMOS con \(V_{th}=1\) V, \(k_n=4\) mA/V² y \(V_{GS}=3\) V está en saturación. ¿Qué \(I_D\) conduce, con \(I_D=\tfrac{k_n}{2}(V_{GS}-V_{th})^2\)?
+respuesta: 8
+unidad: mA
+tolerancia: 1%
+pista: Calcula primero la sobretensión \(V_{GS}-V_{th}\).
+solucion: \(2\cdot 2^2=8\) mA.
+paso: Calcula primero la sobretensión \(V_{GS}-V_{th}\).
+paso: \(2\cdot 2^2=8\) mA.
+```
+
 ### Tema 2: Cómo leer una hoja de datos · Integración · 35 min
 
 #### Explicación

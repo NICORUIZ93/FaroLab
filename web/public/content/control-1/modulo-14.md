@@ -56,6 +56,19 @@ con \(T_i=K_p/K_i\) (tiempo integral) y \(T_d=K_d/K_p\) (tiempo derivativo).
 - **I** mira el pasado: acumula el error y lo elimina en régimen.
 - **D** mira la tendencia: frena si el error cambia rápido.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-14-1
+pregunta: Un PI con \(K_p=2\) y \(K_i=3\) recibe un error constante de 1. ¿Cuál es su salida en \(t=4\) s?
+respuesta: 14
+tolerancia: 1%
+pista: Suma la parte proporcional y la integral acumulada.
+solucion: \(u=2\cdot 1+3\cdot 4=14\).
+paso: Suma la parte proporcional y la integral acumulada.
+paso: \(u=2\cdot 1+3\cdot 4=14\).
+```
+
 ### Tema 2: Error en estado estacionario
 
 #### Explicación
@@ -127,6 +140,19 @@ Con P, \(K_p=4\): lazo \(s^2+s+4\), \(\zeta=0.25\), \(M_p=44.4\%\). Ante escaló
 Con PI, \(C=K_p(1+1/(T_i s))\): el lazo pasa a tipo 2 y anula el error de rampa, pero agrega fase negativa y reduce el margen.
 
 Con PD, \(C=K_p(1+T_d s)\): el cero en \(-1/T_d\) atrae el lugar hacia la izquierda y permite más \(K_p\) antes de oscilar.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-14-3
+pregunta: Para \(G(s)=\dfrac{1}{s(s+1)}\) con control P de \(K_p=25\), ¿cuánto vale \(\zeta\) en lazo cerrado?
+respuesta: 0,1
+tolerancia: 1%
+pista: El denominador de lazo cerrado es \(s^2+s+K_p\).
+solucion: \(\omega_n=5\) y \(2\zeta\cdot5=1\), así que \(\zeta=0{,}1\): muy oscilatorio.
+paso: El denominador de lazo cerrado es \(s^2+s+K_p\).
+paso: \(\omega_n=5\) y \(2\zeta\cdot5=1\), así que \(\zeta=0{,}1\): muy oscilatorio.
+```
 
 ### Tema 4: Sintonía de Ziegler-Nichols
 

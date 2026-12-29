@@ -54,6 +54,20 @@ Calcula la magnitud del campo magnético \(B\) en el punto rojo (centro del semi
 B = \frac{1}{2}\left(\frac{\mu_0 i}{2 r}\right) = \frac{\mu_0 i}{4 r} = \frac{(4\pi\times 10^{-7})(12)}{4(0.02)} = 6\pi\times 10^{-5}\,\text{T} \approx \mathbf{188.5\,\mu\text{T}}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-3-1
+pregunta: ¿Cuánto vale el campo en el centro de una espira circular completa de radio 10 cm con 5 A?
+respuesta: 31,42
+unidad: µT
+tolerancia: 1%
+pista: En el centro de una espira \(B=\mu_0 i/(2R)\).
+solucion: \(4\pi\times10^{-7}\cdot5/0{,}2\approx31{,}42\ \mu\text{T}\).
+paso: En el centro de una espira \(B=\mu_0 i/(2R)\).
+paso: \(4\pi\times10^{-7}\cdot5/0{,}2\approx31{,}42\ \mu\text{T}\).
+```
+
 ### Tema 2: Ley de Faraday, Lenz y deducción de v = L di/dt · Aplicación · 35 min
 
 #### Explicación
@@ -83,6 +97,20 @@ Para un **solenoide** largo de longitud \(\ell\), área \(A\), \(N\) espiras y p
 
 ![Circuito RL con inductor](/content/figures/circuitos/c11-inductor.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-3-2
+pregunta: La corriente de una bobina de 50 mH baja de 3 A a 1 A en 10 ms. ¿Cuál es la tensión, con su signo (convención pasiva)?
+respuesta: -10
+unidad: V
+tolerancia: 1%
+pista: Usa \(v=L\,\Delta i/\Delta t\) respetando el signo del cambio.
+solucion: \(0{,}05\cdot(1-3)/0{,}01=-10\) V: la bobina se opone a que baje.
+paso: Usa \(v=L\,\Delta i/\Delta t\) respetando el signo del cambio.
+paso: \(0{,}05\cdot(1-3)/0{,}01=-10\) V: la bobina se opone a que baje.
+```
+
 ### Tema 3: Energía w = ½Li², continuidad y DC estable · Aplicación · 25 min
 
 #### Explicación
@@ -99,6 +127,20 @@ w_L(t) = \int_{-\infty}^t \left(L\frac{di_L}{d\tau}\right)i_L\,d\tau = L\int_0^{
 **Consecuencias que se leen directamente de \(v_L = L\,di_L/dt\):**
 1. **En DC estable:** \(i_L\) es constante \(\implies di_L/dt = 0 \implies v_L = 0\): el inductor se comporta como un **cortocircuito**.
 2. **Continuidad de la corriente:** un salto brusco en \(i_L\) haría \(di_L/dt \to \infty\), exigiendo un voltaje infinito; por eso \(\boxed{\,i_L(0^+) = i_L(0^-)\,}\).
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-3-3
+pregunta: En DC estable, una fuente de 12 V alimenta 4 Ω en serie con una bobina de 2 H. ¿Cuánta energía guarda la bobina?
+respuesta: 9
+unidad: J
+tolerancia: 1%
+pista: En DC la bobina es un corto, así que halla primero la corriente.
+solucion: \(i=12/4=3\) A y \(w=\tfrac12\cdot2\cdot9=9\) J.
+paso: En DC la bobina es un corto, así que halla primero la corriente.
+paso: \(i=12/4=3\) A y \(w=\tfrac12\cdot2\cdot9=9\) J.
+```
 
 ## Taller 3: Por qué un relé quema transistores
 

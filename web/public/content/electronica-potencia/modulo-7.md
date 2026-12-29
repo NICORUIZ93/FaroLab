@@ -47,6 +47,26 @@ Para garantizar estabilidad en todo \(D \in (0, 1)\) se exige \(m_a \ge \frac{1}
 
 #### Ejemplos
 
+**Ejemplo resuelto.** Un inversor de puente completo con onda cuadrada y bus de 100 V aplica ±100 V a la carga. Su valor eficaz total es:
+
+\[
+V_{rms}=V_{dc}=100\ \text{V}
+\]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-potencia-7-1
+pregunta: Un inversor de puente completo con onda cuadrada usa un bus de 200 V. ¿Cuál es el valor eficaz de la fundamental?
+respuesta: 180,1
+unidad: V
+tolerancia: 1%
+pista: La amplitud de la fundamental es \(4V_{dc}/\pi\).
+solucion: \(4\cdot200/(\pi\sqrt2)\approx180{,}1\) V.
+paso: La amplitud de la fundamental es \(4V_{dc}/\pi\).
+paso: \(4\cdot200/(\pi\sqrt2)\approx180{,}1\) V.
+```
+
 ---
 
 ### Tema 2: Ejemplo resuelto · Integración · 25 min

@@ -41,6 +41,19 @@ Un sistema \(T\{\cdot\}\) transforma una entrada \(x(t)\) en una salida \(y(t) =
 - **¿Lineal?** No: con \(x=0\) da \(y=1\neq 0\); el término \(+1\) rompe la homogeneidad.
 - En cambio \(y[n]=x[n]+x[n-1]\) **sí** es lineal e invariante en el tiempo, y es **BIBO estable**: si \(|x[n]|\le M\), entonces \(|y[n]|\le 2M\) (acotada).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-2-1
+pregunta: El sistema \(y(t)=3x(t)+5\) no es lineal. Con entrada nula, ¿cuánto vale su salida?
+respuesta: 5
+tolerancia: 1%
+pista: Un sistema lineal debe dar cero ante entrada cero.
+solucion: \(y=5\neq0\), por eso falla la linealidad.
+paso: Un sistema lineal debe dar cero ante entrada cero.
+paso: \(y=5\neq0\), por eso falla la linealidad.
+```
+
 ## Taller 2: Interrogar cuatro cajas
 
 > **Qué vas a resolver:** aplicar las cuatro preguntas a cuatro sistemas reales, primero con lápiz y después con un programa que busca contraejemplos.

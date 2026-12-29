@@ -58,6 +58,20 @@ Z_R = R, \qquad Z_L = sL, \qquad Z_C = \frac{1}{sC}
 
 **Comprobación física.** En continua (\(s=0\)), el inductor es un cortocircuito (\(Z_L=0\)) y el condensador un circuito abierto (\(Z_C\to\infty\)). En alta frecuencia ocurre al revés. Si tu resultado no cumple esos límites, está mal.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-4-1
+pregunta: ¿Cuál es el módulo de la impedancia de un condensador de 100 µF a \(\omega=100\) rad/s?
+respuesta: 100
+unidad: Ω
+tolerancia: 1%
+pista: La impedancia es \(1/(sC)\) con \(s=j\omega\).
+solucion: \(1/(100\cdot 100\times 10^{-6})=100\ \Omega\).
+paso: La impedancia es \(1/(sC)\) con \(s=j\omega\).
+paso: \(1/(100\cdot 100\times 10^{-6})=100\ \Omega\).
+```
+
 ### Tema 2: Divisor de voltaje y circuitos pasivos
 
 #### Explicación
@@ -134,6 +148,19 @@ El signo menos viene de que la entrada está en el terminal inversor.
 #### Ejemplos
 
 ![Op-amp inversor con \(Z_1\) a la entrada y \(Z_2\) en la realimentación](/content/figures/control-1/opamp-inversor.svg)
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-4-3
+pregunta: Un inversor con op-amp tiene \(Z_1=10\ \text{k}\Omega\) y \(Z_2=47\ \text{k}\Omega\). ¿Cuánto vale \(V_o/V_i\)?
+respuesta: -4,7
+tolerancia: 1%
+pista: La tierra virtual da \(-Z_2/Z_1\).
+solucion: \(-47/10=-4{,}7\).
+paso: La tierra virtual da \(-Z_2/Z_1\).
+paso: \(-47/10=-4{,}7\).
+```
 
 ### Tema 4: No inversor y acciones P, I, D
 

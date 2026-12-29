@@ -42,6 +42,20 @@ En escala de decibeles ([Matemáticas Base, capítulo 6](/curso/matematicas-base
 
 ![Diagrama de Bode de un filtro pasa-bajas RC](/content/figures/circuitos/c18-bode-rc.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-circuitos-ii-5-1
+pregunta: Para \(H(j\omega)=\dfrac{1}{1+j\omega/100}\), ¿cuál es la ganancia en dB en \(\omega=1000\) rad/s?
+respuesta: -20,04
+unidad: dB
+tolerancia: 1%
+pista: Halla el módulo y aplica \(20\log_{10}\).
+solucion: \(|H|=1/\sqrt{101}\), que son \(-20{,}04\) dB.
+paso: Halla el módulo y aplica \(20\log_{10}\).
+paso: \(|H|=1/\sqrt{101}\), que son \(-20{,}04\) dB.
+```
+
 ### Tema 2: Resonancia RLC, factor de calidad Q y ancho de banda · Integración · 30 min
 
 #### Explicación
@@ -53,6 +67,19 @@ En un RLC serie, la reactancia total \(X(\omega) = \omega L - \frac{1}{\omega C}
 \[
 \boxed{\,Q = \frac{\omega_0 L}{R} = \frac{1}{\omega_0 R C}, \qquad B = \frac{R}{L} = \frac{\omega_0}{Q}\,}
 \]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-circuitos-ii-5-2
+pregunta: Un RLC serie tiene \(R=10\ \Omega\), \(L=0{,}1\) H y \(C=10\ \mu\text{F}\). ¿Cuánto vale \(Q\)?
+respuesta: 10
+tolerancia: 1%
+pista: Calcula \(\omega_0=1/\sqrt{LC}\) para usar \(Q=\omega_0L/R\).
+solucion: \(\omega_0=1000\) rad/s y \(Q=1000\cdot0{,}1/10=10\).
+paso: Calcula \(\omega_0=1/\sqrt{LC}\) para usar \(Q=\omega_0L/R\).
+paso: \(\omega_0=1000\) rad/s y \(Q=1000\cdot0{,}1/10=10\).
+```
 
 ### Tema 3: Cuadripolos: parámetros Z, Y y H · Experto · 50 min
 

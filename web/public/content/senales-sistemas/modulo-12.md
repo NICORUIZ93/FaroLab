@@ -49,6 +49,20 @@ Y(s)\bigl[1 + G(s)H(s)\bigr] &= G(s)R(s) \implies \boxed{\,\frac{Y(s)}{R(s)} = \
 - \((ms^2+bs+k)X(s)=F(s)\Rightarrow H(s)=\dfrac{X(s)}{F(s)}=\dfrac{1}{ms^2+bs+k}\).
 - Es un sistema de segundo orden; sus polos (raíces de \(ms^2+bs+k\)) fijan la frecuencia natural \(\omega_n=\sqrt{k/m}\) y el amortiguamiento. Este \(H(s)\) es la puerta de entrada a Control 1 (Ogata).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-12-1
+pregunta: Una masa de 1 kg con \(b=6\) y \(k=25\) recibe una fuerza escalón de 50 N. ¿Cuál es el desplazamiento final?
+respuesta: 2
+unidad: m
+tolerancia: 1%
+pista: En reposo final las derivadas son cero.
+solucion: \(kx=F\), así que \(x=50/25=2\) m.
+paso: En reposo final las derivadas son cero.
+paso: \(kx=F\), así que \(x=50/25=2\) m.
+```
+
 ### Tema 2: Simulacro integrador y paso a Control 1 (Ogata) · Experto · 60 min
 
 #### Explicación

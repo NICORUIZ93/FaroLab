@@ -64,6 +64,26 @@ El **SOA** delimita la región \((V_{DS}, I_D)\) sin destrucción por: (1) lími
 
 #### Ejemplos
 
+**Ejemplo resuelto.** Un MOSFET con \(R_{DS(on)}=20\ \text{m}\Omega\) conduce 10 A eficaces. La pérdida de conducción es:
+
+\[
+P=I_{rms}^2R_{DS(on)}=10^2\cdot0{,}02=2\ \text{W}
+\]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-potencia-1-1
+pregunta: Un MOSFET conmuta 48 V y 5 A a 100 kHz, con \(t_r=t_f=20\) ns. ¿Cuánto pierde por conmutación con \(P=\tfrac12VI(t_r+t_f)f\)?
+respuesta: 0,48
+unidad: W
+tolerancia: 1%
+pista: Suma los dos tiempos antes de multiplicar.
+solucion: \(0{,}5\cdot48\cdot5\cdot40\times10^{-9}\cdot10^5=0{,}48\) W.
+paso: Suma los dos tiempos antes de multiplicar.
+paso: \(0{,}5\cdot48\cdot5\cdot40\times10^{-9}\cdot10^5=0{,}48\) W.
+```
+
 ---
 
 ### Tema 2: Ejemplo resuelto y práctica guiada · Aplicación · 25 min

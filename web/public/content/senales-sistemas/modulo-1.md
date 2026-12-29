@@ -44,6 +44,19 @@ En \(y(t) = x(a t - b)\): si \(b > 0\), \(x(t - b)\) **retrasa** (mueve a la der
 - Despejando: \(1 \le 2t \le 3 \implies \tfrac{1}{2} \le t \le \tfrac{3}{2}\).
 - El factor \(a=2\) **comprime** el pulso a la mitad de ancho (de 2 s a 1 s) y el \(-1\) lo **desplaza**.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-1-1
+pregunta: Un pulso \(x(t)\) es distinto de cero en \([0,4]\). ¿En qué instante empieza \(x(2t-6)\)?
+respuesta: 3
+tolerancia: 1%
+pista: Exige que el argumento \(2t-6\) esté entre 0 y 4.
+solucion: \(2t-6\ge0\) da \(t\ge3\); el pulso ocupa \([3,5]\).
+paso: Exige que el argumento \(2t-6\) esté entre 0 y 4.
+paso: \(2t-6\ge0\) da \(t\ge3\); el pulso ocupa \([3,5]\).
+```
+
 ### Tema 2: Escalón, rampa e impulso de Dirac · Fundamentos · 35 min
 
 #### Explicación
@@ -66,6 +79,19 @@ En \(y(t) = x(a t - b)\): si \(b > 0\), \(x(t - b)\) **retrasa** (mueve a la der
 **Ejemplo.** Evalúa \(\int_{-\infty}^{\infty}(t^2+1)\,\delta(t-3)\,dt\) con la propiedad de muestreo:
 - \(\int f(t)\delta(t-t_0)\,dt = f(t_0)\), aquí \(t_0=3\).
 - \(f(3)=3^2+1=\mathbf{10}\).
+
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-1-2
+pregunta: Calcula \(\int_{-\infty}^{\infty}(2t^3-1)\,\delta(t-2)\,dt\).
+respuesta: 15
+tolerancia: 1%
+pista: El impulso muestrea la función en el punto donde actúa.
+solucion: \(2\cdot8-1=15\).
+paso: El impulso muestrea la función en el punto donde actúa.
+paso: \(2\cdot8-1=15\).
+```
 
 ## Taller 1: Mover una señal sin perderse
 

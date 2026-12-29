@@ -91,6 +91,19 @@ En la **predicción del modelo**: al crecer \(R_k\), \(K_k \to 0\), así que la 
 
 Juntar un **LQR** (control óptimo, módulo 8) con un **filtro de Kalman** (estimación óptima) da un controlador **LQG**. Por el **principio de separación estocástico**, el diseño de la ganancia de control \(K\) (con \(Q,R\)) y el de la ganancia del filtro \(K_k\) (con \(Q_k,R_k\)) se resuelven por **ecuaciones de Riccati independientes**: es el análogo óptimo del principio de separación del módulo 7.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-9-2
+pregunta: En un LQG, el control sitúa polos en \(-2\) y \(-3\) y el filtro en \(-8\) y \(-9\). ¿Cuál es la suma de los cuatro polos de lazo cerrado?
+respuesta: -22
+tolerancia: 1%
+pista: Por el principio de separación, los polos son la unión de ambos conjuntos.
+solucion: \(-2-3-8-9=-22\).
+paso: Por el principio de separación, los polos son la unión de ambos conjuntos.
+paso: \(-2-3-8-9=-22\).
+```
+
 ## Taller 9: Tres vueltas del filtro con lápiz
 
 > **Qué vas a resolver:** un cuarto a temperatura casi constante y un termómetro con error de 2 °C. Haces tres vueltas completas del filtro a mano y después compruebas con 100 mediciones cuánto mejora.

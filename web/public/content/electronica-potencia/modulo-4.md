@@ -51,6 +51,25 @@ Definiendo el parámetro adimensional \(K = \frac{2 L f_s}{R}\) y \(K_{\text{cri
 
 #### Ejemplos
 
+**Ejemplo resuelto.** Un buck ideal con 48 V de entrada y \(D=0{,}25\) entrega:
+
+\[
+V_o=DV_i=0{,}25\cdot48=12\ \text{V}
+\]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-potencia-4-1
+pregunta: Un convertidor buck ideal tiene 24 V de entrada y debe entregar 9 V. ¿Qué ciclo de trabajo necesita?
+respuesta: 0,375
+tolerancia: 1%
+pista: En el buck \(V_o=DV_i\).
+solucion: \(D=9/24=0{,}375\).
+paso: En el buck \(V_o=DV_i\).
+paso: \(D=9/24=0{,}375\).
+```
+
 ---
 
 ### Tema 2: Ejemplo resuelto · Aplicación · 25 min

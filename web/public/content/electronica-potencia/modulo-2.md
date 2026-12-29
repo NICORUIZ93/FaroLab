@@ -55,6 +55,26 @@ Durante el encendido del interruptor superior (\(t_{\text{on},\max} = D_{\max}/f
 
 #### Ejemplos
 
+**Ejemplo resuelto.** Un componente disipa 5 W con 20 °C/W de la unión al aire, a 30 °C ambiente:
+
+\[
+T_j=T_a+PR_{\theta JA}=30+5\cdot20=130\ ^\circ\text{C}
+\]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-potencia-2-1
+pregunta: Un semiconductor disipa 10 W, con \(R_{\theta JC}=1\), \(R_{\theta CS}=0{,}5\) y \(R_{\theta SA}=4\) °C/W, a 40 °C ambiente. ¿Qué temperatura tiene la unión?
+respuesta: 95
+unidad: °C
+tolerancia: 1%
+pista: Las resistencias térmicas en serie se suman.
+solucion: \(40+10\cdot5{,}5=95\) °C.
+paso: Las resistencias térmicas en serie se suman.
+paso: \(40+10\cdot5{,}5=95\) °C.
+```
+
 ---
 
 ### Tema 2: Ejemplo resuelto · Aplicación · 25 min

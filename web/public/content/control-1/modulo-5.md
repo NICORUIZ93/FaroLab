@@ -105,6 +105,20 @@ J\ddot\theta+b\dot\theta+k\theta &= \tau(t) \\
 
 La estructura es idéntica a la traslación: cambian los nombres, no la matemática.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-5-2
+pregunta: Un rotor con \(J=2\) y fricción \(B=4\) cumple \(J\dot\omega+B\omega=T\). ¿Cuál es su constante de tiempo?
+respuesta: 0,5
+unidad: s
+tolerancia: 1%
+pista: Divide la ecuación entre \(B\) para llegar a la forma \(\tau\dot\omega+\omega\).
+solucion: \(\tau=J/B=2/4=0{,}5\) s.
+paso: Divide la ecuación entre \(B\) para llegar a la forma \(\tau\dot\omega+\omega\).
+paso: \(\tau=J/B=2/4=0{,}5\) s.
+```
+
 ### Tema 3: Motor DC
 
 #### Explicación

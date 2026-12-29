@@ -31,6 +31,19 @@ El flujo por una válvula depende de dos variables: \(q(h, u) = K u\sqrt{h}\). �
 **Idea intuitiva**
 Si la altura de un terreno depende de la longitud \(x\) y la latitud \(y\), \(z = f(x, y)\), podemos preguntar: *¿qué pendiente hay si camino solo hacia el este (manteniendo \(y\) fija)?* Esa pendiente es la **derivada parcial** respecto a \(x\), denotada \(\frac{\partial f}{\partial x}\): simplemente derivas respecto a \(x\) tratando a \(y\) como una constante cualquiera.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-6-1
+pregunta: Si \(f(x,y)=x^2y+3y\), ¿cuánto vale \(\partial f/\partial y\) en \((2,5)\)?
+respuesta: 7
+tolerancia: 1%
+pista: Deriva respecto a \(y\) tratando \(x\) como un número.
+solucion: \(\partial f/\partial y=x^2+3\), que en \(x=2\) vale 7.
+paso: Deriva respecto a \(y\) tratando \(x\) como un número.
+paso: \(\partial f/\partial y=x^2+3\), que en \(x=2\) vale 7.
+```
+
 ### Tema 2: Regla de la cadena multivariable y diferencial total · Aplicación · 25 min
 
 #### Explicación
@@ -46,6 +59,20 @@ Si \(z = f(x, y)\) cambia ligeramente en \(\Delta x\) y \(\Delta y\), el cambio 
 \[
 \boxed{\,dz = \frac{\partial f}{\partial x}\,dx + \frac{\partial f}{\partial y}\,dy\,}
 \]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-6-2
+pregunta: La potencia es \(P=V^2/R\) con \(V=10\) V y \(R=5\ \Omega\). Si \(V\) sube 0,1 V y \(R\) sube 0,1 Ω, ¿cuánto cambia \(P\) según el diferencial?
+respuesta: 0
+unidad: W
+tolerancia: 1%
+pista: Calcula \(dP=\dfrac{2V}{R}dV-\dfrac{V^2}{R^2}dR\).
+solucion: \(dP=4(0{,}1)-4(0{,}1)=0\): los dos cambios se compensan.
+paso: Calcula \(dP=\dfrac{2V}{R}dV-\dfrac{V^2}{R^2}dR\).
+paso: \(dP=4(0{,}1)-4(0{,}1)=0\): los dos cambios se compensan.
+```
 
 ### Tema 3: Linealización de funciones de varias variables (puente a Ogata) · Aplicación · 35 min
 
@@ -81,6 +108,19 @@ Un tanque tiene flujo de salida \(q(h, u) = K\,u\sqrt{h}\), donde \(h\) es el ni
 \[
 \mathbf{\Delta q \approx 0.25\,\Delta h + 4\,\Delta u}
 \]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-6-3
+pregunta: Linealiza \(q=2\sqrt{h}\) alrededor de \(h_0=9\). ¿Cuál es la pendiente \(\Delta q/\Delta h\)?
+respuesta: 0,3333
+tolerancia: 1%
+pista: Deriva respecto a \(h\) y evalúa en el punto de operación.
+solucion: \(dq/dh=1/\sqrt{h}\), que en 9 vale \(1/3\).
+paso: Deriva respecto a \(h\) y evalúa en el punto de operación.
+paso: \(dq/dh=1/\sqrt{h}\), que en 9 vale \(1/3\).
+```
 
 ### Tema 4: Gradiente y derivada direccional · Integración · 40 min
 

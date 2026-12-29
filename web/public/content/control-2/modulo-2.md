@@ -112,6 +112,19 @@ paso: **Conclusión.** Falla la primera condición: **inestable**, sin necesidad
 
 Antes de calcular raíces, evalúa siempre \(P(1)\) y \(P(-1)\): si cualquiera sale \(\le 0\), ya sabes que no es estable.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-2-2
+pregunta: En \(P(z)=z^2-0{,}5z+0{,}8\), ¿cuánto vale \(P(1)\), la primera condición de Jury?
+respuesta: 1,3
+tolerancia: 1%
+pista: Sustituye \(z=1\).
+solucion: \(1-0{,}5+0{,}8=1{,}3>0\): se cumple.
+paso: Sustituye \(z=1\).
+paso: \(1-0{,}5+0{,}8=1{,}3>0\): se cumple.
+```
+
 ## Taller 2: ¿Cuánta ganancia aguanta un lazo digital?
 
 > **Qué vas a resolver:** el motor del Taller 1 con un control proporcional. En papel continuo aguanta cualquier ganancia. Vas a demostrar que el lazo digital tiene un límite y a calcularlo. Después repites con el motor de posición, que es de segundo orden, usando Jury.

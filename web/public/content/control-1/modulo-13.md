@@ -65,6 +65,19 @@ K &= \frac{1}{|G_0(s)|}
 \end{aligned}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-13-1
+pregunta: Para \(G(s)H(s)=\dfrac{K}{s(s+4)}\), ¿qué \(K\) coloca un polo de lazo cerrado en \(s=-2+2j\)?
+respuesta: 8
+tolerancia: 1%
+pista: La condición de módulo da \(K=|s|\,|s+4|\).
+solucion: \(K=\sqrt8\cdot\sqrt8=8\).
+paso: La condición de módulo da \(K=|s|\,|s+4|\).
+paso: \(K=\sqrt8\cdot\sqrt8=8\).
+```
+
 ### Tema 2: Reglas de construcción
 
 #### Explicación

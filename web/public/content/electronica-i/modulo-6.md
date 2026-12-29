@@ -43,6 +43,20 @@ i_D = I_S\left(e^{v_D / (n V_T)} - 1\right), \qquad V_T \approx 25.8\,\text{mV}\
 
 En análisis práctico de circuitos usamos el **modelo de caída constante**: si conduce en directa, \(v_D = 0.7\,\text{V}\); si está en inversa (\(v_D < 0.7\,\text{V}\)), \(i_D = 0\,\text{A}\) (circuito abierto).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-6-1
+pregunta: Una fuente de 9 V alimenta un diodo de silicio en serie con 1 kΩ. Con el modelo de 0,7 V, ¿qué corriente circula?
+respuesta: 8,3
+unidad: mA
+tolerancia: 1%
+pista: El diodo en directa resta 0,7 V.
+solucion: \((9-0{,}7)/1000=8{,}3\) mA.
+paso: El diodo en directa resta 0,7 V.
+paso: \((9-0{,}7)/1000=8{,}3\) mA.
+```
+
 ### Tema 2: Diodo Zener como regulador y rectificadores · Integración · 35 min
 
 #### Explicación
@@ -52,6 +66,20 @@ Un **diodo Zener** está diseñado para trabajar en **ruptura inversa** mantenie
 #### Ejemplos
 
 ![Regulador de voltaje con diodo Zener](/content/figures/circuitos/c19-zener.svg)
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-6-2
+pregunta: Un zener de 5,1 V se alimenta desde 12 V con \(R_s=230\ \Omega\) y una carga de 510 Ω. ¿Qué corriente pasa por el zener?
+respuesta: 20
+unidad: mA
+tolerancia: 1%
+pista: La corriente del zener es la de \(R_s\) menos la de la carga.
+solucion: \(I_s=6{,}9/230=30\) mA, \(I_L=10\) mA, así que \(I_Z=20\) mA.
+paso: La corriente del zener es la de \(R_s\) menos la de la carga.
+paso: \(I_s=6{,}9/230=30\) mA, \(I_L=10\) mA, así que \(I_Z=20\) mA.
+```
 
 ## Taller 6: Una fuente de 12 V desde el tomacorriente
 

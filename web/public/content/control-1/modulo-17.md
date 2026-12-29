@@ -56,6 +56,19 @@ El cruce del eje real negativo está en \(-K/60\).
 
 ![Nyquist de \(K/((s+1)(s+2)(s+3))\) para dos ganancias](/content/figures/control-1/nyquist-tercer-orden.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-17-1
+pregunta: Para \(L(s)=\dfrac{12}{(s+1)(s+2)(s+3)}\), ¿cuánto vale \(L(j0)\), el punto de partida del diagrama polar?
+respuesta: 2
+tolerancia: 1%
+pista: Evalúa en \(s=0\).
+solucion: \(12/6=2\), sobre el eje real.
+paso: Evalúa en \(s=0\).
+paso: \(12/6=2\), sobre el eje real.
+```
+
 ### Tema 2: El criterio Z = N + P
 
 #### Explicación
@@ -83,6 +96,19 @@ N &= -P
 **Lectura práctica.**
 - Planta estable (\(P=0\)): no debe haber vueltas. \(N=0\).
 - Planta con un polo inestable (\(P=1\)): hace falta **una** vuelta antihoraria. \(N=-1\).
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-17-2
+pregunta: La planta tiene \(P=1\) polo inestable y el diagrama rodea \(-1\) una vez en sentido antihorario (\(N=-1\)). ¿Cuántos polos inestables tiene el lazo cerrado?
+respuesta: 0
+tolerancia: 1%
+pista: Aplica \(Z=N+P\).
+solucion: \(Z=-1+1=0\): el lazo cerrado es estable.
+paso: Aplica \(Z=N+P\).
+paso: \(Z=-1+1=0\): el lazo cerrado es estable.
+```
 
 ### Tema 3: Polos en el origen y estabilidad relativa
 

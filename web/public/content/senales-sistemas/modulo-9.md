@@ -52,6 +52,19 @@ x(t) = a_0 + \sum_{n=1}^{\infty} \bigl(a_n\cos(n\omega_0 t) + b_n\operatorname{s
 - Para \(n\) impar da \(b_n=\dfrac{4}{\pi n}\); para \(n\) par, \(0\).
 - Así \(x(t)=\dfrac{4}{\pi}\left(\sin t+\tfrac{1}{3}\sin 3t+\tfrac{1}{5}\sin 5t+\dots\right)\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-9-1
+pregunta: La onda cuadrada impar de amplitud 1 tiene \(b_n=4/(n\pi)\) para \(n\) impar. ¿Cuánto vale \(b_3\)?
+respuesta: 0,4244
+tolerancia: 1%
+pista: Sustituye \(n=3\).
+solucion: \(4/(3\pi)\approx0{,}4244\).
+paso: Sustituye \(n=3\).
+paso: \(4/(3\pi)\approx0{,}4244\).
+```
+
 ## Taller 9: Armar una onda cuadrada y pasarla por un filtro
 
 > **Qué vas a resolver:** los coeficientes de una señal que vale 5 V medio periodo y 0 V el otro medio (la salida de un microcontrolador). Luego calculas cuánto rizado queda después de un filtro RC.

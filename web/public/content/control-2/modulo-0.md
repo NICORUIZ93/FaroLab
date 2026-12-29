@@ -50,6 +50,20 @@ El curso tiene dos partes y un proyecto. En casi todos los módulos usas el **mi
 
 **Qué necesitas:** lápiz, calculadora y Python con NumPy, SciPy y Matplotlib. Los programas solo comprueban lo que ya hiciste a mano. Instálalos con `python3 -m pip install numpy scipy matplotlib`.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-0-1
+pregunta: Un lazo se ejecuta cada 20 ms. ¿Cuál es su frecuencia de muestreo?
+respuesta: 50
+unidad: Hz
+tolerancia: 1%
+pista: La frecuencia es el inverso del periodo.
+solucion: \(1/0{,}02=50\) Hz.
+paso: La frecuencia es el inverso del periodo.
+paso: \(1/0{,}02=50\) Hz.
+```
+
 ### Tema 2: Prueba de entrada: 10 preguntas · Fundamentos · 40 min
 
 #### Explicación

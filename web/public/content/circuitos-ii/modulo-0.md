@@ -35,6 +35,20 @@ El truco de este curso es el **fasor**: un número complejo que guarda el tamañ
 
 **Qué necesitas:** lápiz y una calculadora que pase de forma rectangular a polar.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-circuitos-ii-0-1
+pregunta: Una tensión senoidal tiene 170 V de pico. ¿Cuál es su valor eficaz?
+respuesta: 120,2
+unidad: V
+tolerancia: 1%
+pista: En una senoide se divide el pico entre \(\sqrt2\).
+solucion: \(170/\sqrt2\approx120{,}2\) V.
+paso: En una senoide se divide el pico entre \(\sqrt2\).
+paso: \(170/\sqrt2\approx120{,}2\) V.
+```
+
 ### Tema 2: Prueba de entrada: 10 preguntas · Fundamentos · 40 min
 
 #### Explicación

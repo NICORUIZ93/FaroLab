@@ -68,6 +68,19 @@ paso: **Igualar coeficientes.** \(2 + k_p = 4 \Rightarrow k_p = 2\); \(k_i = 8\)
 paso: **Controlador.** \(C(s) = \dfrac{2s + 8}{s}\). ✓
 ```
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-10-1
+pregunta: Para \(G(s)=1/(s+2)\) con un PI, quieres los polos de lazo cerrado en \(-3\pm3j\). ¿Cuánto vale \(k_p\)?
+respuesta: 4
+tolerancia: 1%
+pista: Iguala \(s^2+(2+k_p)s+k_i\) con el polinomio deseado.
+solucion: El deseado es \(s^2+6s+18\), así que \(2+k_p=6\) y \(k_p=4\) (con \(k_i=18\)).
+paso: Iguala \(s^2+(2+k_p)s+k_i\) con el polinomio deseado.
+paso: El deseado es \(s^2+6s+18\), así que \(2+k_p=6\) y \(k_p=4\) (con \(k_i=18\)).
+```
+
 ### Tema 2: Coprimalidad y estabilidad interna · Experto · 40 min
 
 #### Explicación

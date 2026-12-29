@@ -106,6 +106,19 @@ paso: **Resultado.** \(e^{At} = \begin{pmatrix}1 & t\\ 0 & 1\end{pmatrix}\). (No
 
 Aplicar la exponencial **elemento por elemento** a una matriz no diagonal. En el doble integrador eso daría \(\begin{pmatrix}1&1\\1&1\end{pmatrix}\), que es falso: lo correcto es \(\begin{pmatrix}1&t\\0&1\end{pmatrix}\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-5-2
+pregunta: Para \(A=\begin{bmatrix}-2&0\\0&-4\end{bmatrix}\), ¿cuánto vale el elemento \((1,1)\) de \(e^{At}\) en \(t=0{,}5\)?
+respuesta: 0,3679
+tolerancia: 1%
+pista: En una matriz diagonal se exponencia cada entrada de la diagonal.
+solucion: \(e^{-2\cdot0{,}5}=e^{-1}\approx 0{,}3679\).
+paso: En una matriz diagonal se exponencia cada entrada de la diagonal.
+paso: \(e^{-2\cdot0{,}5}=e^{-1}\approx 0{,}3679\).
+```
+
 ### Tema 3: La matriz de transición discreta · Integración · 30 min
 
 #### Explicación
@@ -121,6 +134,19 @@ Para el modelo discreto del módulo 4, la matriz de transición en un periodo es
 #### Ejemplos
 
 y el estado avanza muestra a muestra con \(\mathbf{x}[k+1] = \Phi\,\mathbf{x}[k] + B_d\,\mathbf{u}[k]\). Para \(A\) diagonal, \(\Phi = \operatorname{diag}(e^{\lambda_i T_s})\): cada autovalor continuo \(\lambda_i\) se mapea a \(e^{\lambda_i T_s}\), justo el mapeo \(z = e^{sT_s}\) del módulo 1, ahora para cada modo.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-5-3
+pregunta: Un autovalor continuo \(\lambda=-10\) se muestrea con \(T_s=0{,}1\) s. ¿Cuál es el autovalor discreto?
+respuesta: 0,3679
+tolerancia: 1%
+pista: El mapeo es \(e^{\lambda T_s}\).
+solucion: \(e^{-1}\approx 0{,}3679\).
+paso: El mapeo es \(e^{\lambda T_s}\).
+paso: \(e^{-1}\approx 0{,}3679\).
+```
 
 ## Taller 5: Una matriz de transición completa, sin saltar pasos
 

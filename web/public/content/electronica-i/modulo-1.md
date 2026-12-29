@@ -60,6 +60,20 @@ Un op-amp tiene ganancia en lazo abierto \(A = 2\times 10^5\), \(R_i = 2\,\text{
 Como la alimentación máxima es \(+12\,\text{V}\), el op-amp **satura en \(+12\,\text{V}\)** y **NO se cumple** \(v_+ = v_-\).
 - **Caso B (con realimentación negativa, \(V_o = -6\,\text{V}\)):** La diferencia real entre pines vale \(v_+ - v_- = \frac{-6}{2\times 10^5} = -30\,\mu\text{V}\) y la corriente de entrada es \(i_+ = \frac{-30\,\mu\text{V}}{2\,\text{M}\Omega} = -15\,\text{pA} \approx 0\), validando \(v_+ = v_-\) e \(i_+ = i_- = 0\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-1-1
+pregunta: Un op-amp en lazo abierto tiene \(A=2\times10^5\) y alimentación de ±12 V. ¿Qué diferencia \(v_+-v_-\) basta para saturarlo, en µV?
+respuesta: 60
+unidad: µV
+tolerancia: 1%
+pista: Divide la tensión máxima de salida entre la ganancia.
+solucion: \(12/(2\times10^5)=60\ \mu\text{V}\).
+paso: Divide la tensión máxima de salida entre la ganancia.
+paso: \(12/(2\times10^5)=60\ \mu\text{V}\).
+```
+
 ### Tema 2: Amplificador inversor y no inversor deducidos · Aplicación · 35 min
 
 #### Explicación
@@ -87,6 +101,20 @@ Calcula \(I\), \(V_o\), \(I_L\) y \(I_o\) para el amplificador operacional ideal
 3. Voltaje de salida: \(V_o = -\frac{100\,\text{k}\Omega}{10\,\text{k}\Omega}(1\,\text{V}) = \mathbf{-10\,\text{V}}\).
 4. Corriente en la carga \(R_L = 25\,\text{k}\Omega\) (con la flecha hacia arriba): \(I_L = \frac{0 - (-10)}{25\,\text{k}\Omega} = \mathbf{0.4\,\text{mA}}\) hacia arriba.
 5. LKC en el nodo de salida \(V_o\): el op-amp **absorbe** ambas corrientes: \(I_o = I + I_L = 0.1 + 0.4 = \mathbf{0.5\,\text{mA}}\).
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-i-1-2
+pregunta: En un inversor ideal, \(R_1=2\ \text{k}\Omega\), \(R_f=18\ \text{k}\Omega\) y \(V_i=0{,}4\) V. ¿Cuánto vale \(V_o\)?
+respuesta: -3,6
+unidad: V
+tolerancia: 1%
+pista: La ganancia del inversor es \(-R_f/R_1\).
+solucion: \(-9\cdot0{,}4=-3{,}6\) V.
+paso: La ganancia del inversor es \(-R_f/R_1\).
+paso: \(-9\cdot0{,}4=-3{,}6\) V.
+```
 
 ## Taller 1: Adaptar un sensor a un microcontrolador
 

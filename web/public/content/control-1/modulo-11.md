@@ -53,6 +53,19 @@ Un sistema es **BIBO estable** si toda entrada acotada produce una salida acotad
 
 **Coeficientes positivos no bastan.** \(s^3+s^2+s+6\) tiene todos los coeficientes positivos y es inestable: se factoriza \((s+2)(s^2-s+3)\) y las dos raíces de \(s^2-s+3\) tienen parte real \(+0.5\). Hay que examinar las raíces o usar Routh.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-11-1
+pregunta: El polinomio \(s^2+2s-8\) es el denominador de un sistema. ¿Cuál es su polo inestable?
+respuesta: 2
+tolerancia: 1%
+pista: Factoriza y busca la raíz con parte real positiva.
+solucion: \((s+4)(s-2)=0\): el polo en \(+2\) lo hace inestable.
+paso: Factoriza y busca la raíz con parte real positiva.
+paso: \((s+4)(s-2)=0\): el polo en \(+2\) lo hace inestable.
+```
+
 ### Tema 2: El arreglo de Routh
 
 #### Explicación

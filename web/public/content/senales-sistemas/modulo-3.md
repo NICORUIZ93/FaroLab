@@ -51,6 +51,19 @@ El error más frecuente al evaluar \(\int_{-\infty}^{\infty} x(\tau) h(t - \tau)
 - \(= e^{-t}\int_0^t e^{\tau}\,d\tau = e^{-t}(e^{t}-1) = \mathbf{(1-e^{-t})\,u(t)}\).
 - Tiende a 1 cuando \(t\to\infty\): el sistema de primer orden carga hacia su valor final.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-3-1
+pregunta: Con \(h(t)=2e^{-2t}u(t)\) y entrada escalón, ¿cuánto vale \(y(t)\) en \(t=1\)?
+respuesta: 0,8647
+tolerancia: 1%
+pista: Integra \(h\) desde 0 hasta \(t\).
+solucion: \(y=1-e^{-2t}\), y en 1 vale 0,8647.
+paso: Integra \(h\) desde 0 hasta \(t\).
+paso: \(y=1-e^{-2t}\), y en 1 vale 0,8647.
+```
+
 ### Tema 2: Convolución gráfica y estabilidad BIBO · Aplicación · 35 min
 
 #### Explicación
@@ -71,6 +84,19 @@ Calcula \(y(t) = x(t) * h(t)\) donde \(x(t) = u(t) - u(t-2)\) (pulso rectangular
   - \(1 \le t \le 2\): \(h(t-\tau)\) cae completo dentro de \([0,2]\), área constante \(= 1\).
   - \(2 < t \le 3\): traslape en \([t-1, 2]\), área \(= 3 - t\).
 - **Paso 3 — Resultado y chequeo BIBO:** Forma un trapecio continuo de altura \(1\) y soporte \([0,3]\). Como \(\int_{-\infty}^\infty |h(t)|\,dt = 1 < \infty\), el sistema es **BIBO estable**.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-3-2
+pregunta: Se convolucionan un pulso de altura 2 y ancho 3 con otro de altura 1 y ancho 1. ¿Cuál es el valor máximo del resultado?
+respuesta: 2
+tolerancia: 1%
+pista: El máximo ocurre cuando el pulso estrecho queda dentro del ancho.
+solucion: El solapamiento completo mide 1, así que \(2\cdot1\cdot1=2\).
+paso: El máximo ocurre cuando el pulso estrecho queda dentro del ancho.
+paso: El solapamiento completo mide 1, así que \(2\cdot1\cdot1=2\).
+```
 
 ## Taller 3: Sumar ecos, primero con números y después con integrales
 

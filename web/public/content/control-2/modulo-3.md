@@ -70,6 +70,19 @@ paso: **Resultado.** \(u[k] = u[k-1] + K_i T_s\,e[k]\): el integrador discreto a
 
 Un desarrollador cambia \(T_s\) en el firmware sin reescalar los coeficientes integral y derivativo. Como \(K_i T_s\) y \(K_d/T_s\) dependen de \(T_s\), el PID queda mal sintonizado.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-3-1
+pregunta: Con Euler hacia atrás, \(u[k]=u[k-1]+K_iT_s\,e[k]\). Si \(K_i=4\), \(T_s=0{,}1\), \(u[k-1]=2\) y \(e[k]=5\), ¿cuánto vale \(u[k]\)?
+respuesta: 4
+tolerancia: 1%
+pista: Calcula primero el incremento \(K_iT_se[k]\).
+solucion: \(u[k]=2+4\cdot0{,}1\cdot5=4\).
+paso: Calcula primero el incremento \(K_iT_se[k]\).
+paso: \(u[k]=2+4\cdot0{,}1\cdot5=4\).
+```
+
 ### Tema 2: La transformación bilineal de Tustin · Aplicación · 45 min
 
 #### Explicación
@@ -92,6 +105,19 @@ paso: **Sustituir \(s\).** \(s = \dfrac{2}{0{,}1}\dfrac{z-1}{z+1} = 20\dfrac{z-1
 paso: **Reemplazar en \(1/(s+1)\).** \(G(z) = \dfrac{1}{20\frac{z-1}{z+1} + 1}\).
 paso: **Multiplicar numerador y denominador por \((z+1)\).** \(G(z) = \dfrac{z+1}{20(z-1) + (z+1)} = \dfrac{z+1}{21z - 19}\).
 paso: **Polo.** \(z = 19/21 \approx 0{,}9048\): dentro del círculo, estable (como el continuo en \(s=-1\)). ✓
+```
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-3-2
+pregunta: Con Tustin y \(T_s=0{,}2\), ¿qué valor de \(z\) corresponde al polo \(s=-5\)?
+respuesta: 0,3333
+tolerancia: 1%
+pista: Usa \(z=\dfrac{1+sT_s/2}{1-sT_s/2}\).
+solucion: \(z=0{,}5/1{,}5=1/3\).
+paso: Usa \(z=\dfrac{1+sT_s/2}{1-sT_s/2}\).
+paso: \(z=0{,}5/1{,}5=1/3\).
 ```
 
 ### Tema 3: El PID digital · Aplicación · 50 min
@@ -123,6 +149,19 @@ paso: **Término proporcional.** \(K_p(e[k]-e[k-1]) = 2(1-0{,}5) = 1\).
 paso: **Término integral.** \(K_i T_s\,e[k] = 1\cdot 0{,}1\cdot 1 = 0{,}1\).
 paso: **Término derivativo.** \(\dfrac{K_d}{T_s}(e[k]-2e[k-1]+e[k-2]) = 1\cdot(1 - 1 + 0) = 0\).
 paso: **Suma.** \(\Delta u[k] = 1 + 0{,}1 + 0 = 1{,}1\). ✓
+```
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-2-3-3
+pregunta: En un PID digital, \(K_d=0{,}2\), \(T_s=0{,}1\), \(e[k]=3\) y \(e[k-1]=2\). ¿Cuánto aporta el término derivativo de la forma posicional?
+respuesta: 2
+tolerancia: 1%
+pista: El término es \(K_d(e[k]-e[k-1])/T_s\).
+solucion: \(0{,}2\cdot 1/0{,}1=2\).
+paso: El término es \(K_d(e[k]-e[k-1])/T_s\).
+paso: \(0{,}2\cdot 1/0{,}1=2\).
 ```
 
 ### Tema 4: Anti-windup por clamping · Aplicación · 35 min

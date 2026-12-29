@@ -35,6 +35,26 @@ La secuencia de ingeniería exige: (1) fijar el presupuesto de potencia de salid
 
 #### Ejemplos
 
+**Ejemplo resuelto.** El sistema se encadena en etapas. Si la primera rinde 0,9 y la segunda 0,8, el conjunto rinde:
+
+\[
+\eta=\eta_1\eta_2=0{,}9\cdot0{,}8=0{,}72
+\]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-potencia-9-1
+pregunta: Un sistema de dos etapas tiene rendimientos de 0,92 y 0,95 y debe entregar 240 W. ¿Qué potencia toma de la fuente?
+respuesta: 274,6
+unidad: W
+tolerancia: 1%
+pista: Los rendimientos en cascada se multiplican.
+solucion: \(240/(0{,}92\cdot0{,}95)\approx274{,}6\) W.
+paso: Los rendimientos en cascada se multiplican.
+paso: \(240/(0{,}92\cdot0{,}95)\approx274{,}6\) W.
+```
+
 ---
 
 ### Tema 2: Ejemplo resuelto (Prototipo de 60 W) · Experto · 25 min

@@ -55,6 +55,19 @@ El error relativo queda \(e/r = 1/(1+G)\). Con \(G=100\), el error es \(1/101 \a
 
 ![Lazo cerrado con referencia, error, controlador, planta y sensor](/content/figures/control-1/lazo-cerrado.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-2-1
+pregunta: Una planta de ganancia 20 se cierra con realimentación unitaria negativa. ¿Cuál es la ganancia de lazo cerrado?
+respuesta: 0,9524
+tolerancia: 1%
+pista: Usa \(T=G/(1+G)\).
+solucion: \(T=20/21\approx 0{,}9524\).
+paso: Usa \(T=G/(1+G)\).
+paso: \(T=20/21\approx 0{,}9524\).
+```
+
 ### Tema 2: Los elementos de un lazo de control
 
 #### Explicación
@@ -78,6 +91,19 @@ Observa cómo el sensor `H(s)` devuelve la salida al sumador para calcular el er
 #### Ejemplos
 
 **Sensor no es planta.** El sensor mide; si tiene retardo o ruido, aparece en \(H(s)\), no en \(G_p(s)\).
+
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-2-2
+pregunta: En un lazo, \(G=10\), \(H=0{,}5\) y la referencia es 6. ¿Cuánto vale la salida?
+respuesta: 10
+tolerancia: 1%
+pista: La salida es \(\dfrac{G}{1+GH}R\).
+solucion: \(10/(1+5)\cdot 6=10\).
+paso: La salida es \(\dfrac{G}{1+GH}R\).
+paso: \(10/(1+5)\cdot 6=10\).
+```
 
 ### Tema 3: Álgebra de bloques
 

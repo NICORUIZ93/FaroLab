@@ -34,6 +34,20 @@ Todas las leyes de Kirchhoff y teoremas de red que aprendiste en DC (nodos, mall
 
 ![Circuito AC para análisis nodal y de mallas](/content/figures/circuitos/c14-fasor-rlc.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-circuitos-ii-2-1
+pregunta: Un divisor fasorial tiene \(3\ \Omega\) en serie con \(j4\ \Omega\) y 10 V. ¿Cuál es el módulo de la tensión en la bobina?
+respuesta: 8
+unidad: V
+tolerancia: 1%
+pista: El módulo de la impedancia total es \(\sqrt{3^2+4^2}\).
+solucion: \(10\cdot4/5=8\) V.
+paso: El módulo de la impedancia total es \(\sqrt{3^2+4^2}\).
+paso: \(10\cdot4/5=8\) V.
+```
+
 ### Tema 2: Impedancia equivalente y divisores con fasores · Integración · 30 min
 
 #### Explicación

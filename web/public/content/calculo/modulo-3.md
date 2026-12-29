@@ -37,6 +37,19 @@ Una función \(F(x)\) es una **antiderivada** de \(f(x)\) si \(F'(x) = f(x)\). C
 \boxed{\,\int f(x)\,dx = F(x) + C \iff F'(x) = f(x)\,}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-3-1
+pregunta: Si \(F\'(x)=6x^2+2\) y \(F(0)=5\), ¿cuánto vale \(F(2)\)?
+respuesta: 25
+tolerancia: 1%
+pista: Busca una función cuya derivada sea \(6x^2+2\) y usa \(F(0)\) para hallar \(C\).
+solucion: \(F(x)=2x^3+2x+5\), así que \(F(2)=16+4+5=25\).
+paso: Busca una función cuya derivada sea \(6x^2+2\) y usa \(F(0)\) para hallar \(C\).
+paso: \(F(x)=2x^3+2x+5\), así que \(F(2)=16+4+5=25\).
+```
+
 ### Tema 2: Tabla de integrales básicas deducida de la tabla de derivadas · Fundamentos · 35 min
 
 #### Explicación
@@ -74,6 +87,19 @@ Calcula la integral indefinida siguiente:
 
 **Comprobación:** Derivando: \(\frac{2\sqrt{5}}{15}\cdot\frac{3}{2} x^{1/2} + 2\sqrt{5}\cdot\frac{1}{2}x^{-1/2} = \frac{\sqrt{5x}}{5} + \frac{5}{\sqrt{5x}}\). Verificación exacta.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-3-2
+pregunta: Calcula \(\int_1^4 \dfrac{3}{\sqrt{x}}\,dx\).
+respuesta: 6
+tolerancia: 1%
+pista: Escribe \(1/\sqrt{x}\) como \(x^{-1/2}\) y usa la regla de la potencia.
+solucion: \(\left[6\sqrt{x}\right]_1^4=12-6=6\).
+paso: Escribe \(1/\sqrt{x}\) como \(x^{-1/2}\) y usa la regla de la potencia.
+paso: \(\left[6\sqrt{x}\right]_1^4=12-6=6\).
+```
+
 ### Tema 3: Condiciones iniciales: de la aceleración a la posición, de i(t) a q(t) · Aplicación · 30 min
 
 #### Explicación
@@ -96,6 +122,20 @@ v_C(0) &= -0.3(1) + K = 3 \implies K = 3.3\,\text{V} \implies \mathbf{v_C(t) = 3
 \end{aligned}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-3-3
+pregunta: Un móvil tiene \(a(t)=4t\ \text{m/s}^2\), \(v(0)=3\ \text{m/s}\) y \(x(0)=1\ \text{m}\). ¿En qué posición está en \(t=3\ \text{s}\)?
+respuesta: 28
+unidad: m
+tolerancia: 1%
+pista: Integra dos veces y fija una constante en cada paso.
+solucion: \(v=2t^2+3\) y \(x=\tfrac23t^3+3t+1\). En \(t=3\): \(18+9+1=28\).
+paso: Integra dos veces y fija una constante en cada paso.
+paso: \(v=2t^2+3\) y \(x=\tfrac23t^3+3t+1\). En \(t=3\): \(18+9+1=28\).
+```
+
 ### Tema 4: Área bajo la curva y sumas de Riemann · Aplicación · 25 min
 
 #### Explicación
@@ -117,6 +157,19 @@ Dividimos \([a, b]\) en \(n\) subintervalos de ancho \(\Delta x = \frac{b-a}{n}\
 \boxed{\,\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{k=1}^n f(x_k)\,\Delta x\,}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-3-4
+pregunta: Aproxima \(\int_0^2 x^2\,dx\) con 4 rectángulos usando el extremo derecho de cada uno.
+respuesta: 3,75
+tolerancia: 1%
+pista: El ancho es \(0{,}5\); las alturas se toman en 0,5; 1; 1,5 y 2.
+solucion: \(0{,}5(0{,}25+1+2{,}25+4)=3{,}75\). El valor exacto es \(8/3\): con extremo derecho se sobrestima.
+paso: El ancho es \(0{,}5\); las alturas se toman en 0,5; 1; 1,5 y 2.
+paso: \(0{,}5(0{,}25+1+2{,}25+4)=3{,}75\). El valor exacto es \(8/3\): con extremo derecho se sobrestima.
+```
+
 ### Tema 5: Teorema Fundamental del Cálculo (justificado) · Aplicación · 35 min
 
 #### Explicación
@@ -133,6 +186,19 @@ Define la función área acumulada \(A(x) = \int_a^x f(t)\,dt\). Cuando \(x\) au
 \[
 \boxed{\,\int_a^b f(x)\,dx = F(b) - F(a)\,}
 \]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-3-5
+pregunta: Si \(G(x)=\int_0^x (t^2+1)\,dt\), ¿cuánto vale \(G\'(3)\)?
+respuesta: 10
+tolerancia: 1%
+pista: El teorema fundamental dice que derivar la integral devuelve el integrando.
+solucion: \(G\'(x)=x^2+1\), así que \(G\'(3)=10\). No hace falta integrar.
+paso: El teorema fundamental dice que derivar la integral devuelve el integrando.
+paso: \(G\'(x)=x^2+1\), así que \(G\'(3)=10\). No hace falta integrar.
+```
 
 ### Tema 6: Área entre curvas, valor medio y valor eficaz (RMS) deducidos · Aplicación · 35 min
 
@@ -159,6 +225,20 @@ Sacando raíz cuadrada a ambos lados:
 \[
 \boxed{\,V_{\text{rms}} = \frac{V_m}{\sqrt{2}} \approx 0.707\,V_m\,}
 \]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-3-6
+pregunta: Una tensión vale 10 V durante medio periodo y 0 V el otro medio. ¿Cuál es su valor eficaz?
+respuesta: 7,07
+unidad: V
+tolerancia: 1%
+pista: Promedia el cuadrado de la señal y luego saca la raíz.
+solucion: \(V_{rms}=\sqrt{\tfrac12\cdot 100}=\sqrt{50}\approx 7{,}07\) V.
+paso: Promedia el cuadrado de la señal y luego saca la raíz.
+paso: \(V_{rms}=\sqrt{\tfrac12\cdot 100}=\sqrt{50}\approx 7{,}07\) V.
+```
 
 ### Tema 7: Integración numérica: trapecios y Simpson · Aplicación · 40 min
 

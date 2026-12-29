@@ -93,6 +93,19 @@ P_{10\Omega} = \frac{2{,}778^2}{2(10)} = \mathbf{0{,}386\ \text{W}}
 
 **Comprobación:** con \(V_o = 2{,}78\angle -49{,}7^\circ\), la ecuación (2) da \(V_1 = 10{,}11\angle 24{,}4^\circ\ \text{V}\). En (1), \(5V_1 - j4V_o\) devuelve \(40\angle 20^\circ\). \(\checkmark\) Si la fuente viniera en valor eficaz, la potencia sería el doble: no habría que dividir entre 2.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-circuitos-ii-3-1
+pregunta: Una carga consume 800 W y 600 var. ¿Cuál es su factor de potencia?
+respuesta: 0,8
+tolerancia: 1%
+pista: Calcula primero la potencia aparente.
+solucion: \(S=1000\) VA y \(fp=800/1000=0{,}8\).
+paso: Calcula primero la potencia aparente.
+paso: \(S=1000\) VA y \(fp=800/1000=0{,}8\).
+```
+
 ### Tema 2: Corrección del factor de potencia y máxima transferencia AC · Integración · 25 min
 
 #### Explicación
@@ -107,6 +120,20 @@ Observa que el banco de capacitores reduce `Q` y acorta la hipotenusa `S` sin al
 #### Ejemplos
 
 Aplica **Corrección del factor de potencia y máxima transferencia AC** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-circuitos-ii-3-2
+pregunta: Una carga de 1000 W con fp 0,6 en atraso se corrige a fp 1 con un capacitor. ¿Cuántos var debe aportar?
+respuesta: 1333
+unidad: var
+tolerancia: 1%
+pista: Los var a compensar son \(P\tan\theta\).
+solucion: \(\tan\theta=4/3\), así que \(Q=1333\) var.
+paso: Los var a compensar son \(P\tan\theta\).
+paso: \(\tan\theta=4/3\), así que \(Q=1333\) var.
+```
 
 ## Taller 3: Medir la potencia de un motor pequeño
 

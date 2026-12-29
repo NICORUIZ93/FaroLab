@@ -45,6 +45,26 @@ $$V_o = -V_i \frac{D}{1 - D}, \qquad I_L = \frac{I_o}{1 - D}, \qquad \Delta I_L 
 
 #### Ejemplos
 
+**Ejemplo resuelto.** Un boost ideal debe subir 5 V a 20 V. El ciclo de trabajo sale de despejar \(V_o=V_i/(1-D)\):
+
+\[
+D=1-\dfrac{V_i}{V_o}=1-\dfrac{5}{20}=0{,}75
+\]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-electronica-potencia-5-1
+pregunta: Un boost ideal eleva 12 V con \(D=0{,}6\). ¿Cuál es su salida?
+respuesta: 30
+unidad: V
+tolerancia: 1%
+pista: En el boost \(V_o=V_i/(1-D)\).
+solucion: \(12/0{,}4=30\) V.
+paso: En el boost \(V_o=V_i/(1-D)\).
+paso: \(12/0{,}4=30\) V.
+```
+
 ---
 
 ### Tema 2: Ejemplo resuelto · Integración · 25 min

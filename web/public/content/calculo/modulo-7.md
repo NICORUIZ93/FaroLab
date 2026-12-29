@@ -33,6 +33,19 @@ En un circuito RC o un tanque térmico aparece \(\tau \frac{dx}{dt} + x = K\). �
 
 Una **ecuación diferencial ordinaria (EDO)** relaciona una función desconocida \(y(t)\) con sus derivadas. Si puede escribirse separando las variables a lados opuestos, \(g(y)\,dy = f(t)\,dt\), se resuelve integrando directamente ambos lados.
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-7-1
+pregunta: Resuelve \(y\'=2ty\) con \(y(0)=3\). ¿Cuánto vale \(y(1)\)?
+respuesta: 8,155
+tolerancia: 1%
+pista: Separa: \(dy/y=2t\,dt\).
+solucion: \(\ln y=t^2+C\), así que \(y=3e^{t^2}\) y \(y(1)=3e\approx 8{,}155\).
+paso: Separa: \(dy/y=2t\,dt\).
+paso: \(\ln y=t^2+C\), así que \(y=3e^{t^2}\) y \(y(1)=3e\approx 8{,}155\).
+```
+
 ### Tema 2: EDO lineales: factor integrante deducido · Aplicación · 35 min
 
 #### Explicación
@@ -55,6 +68,19 @@ Para que coincida con \(\mu y' + \mu' y\), exigimos \(\mu' = \mu P(t) \implies \
 \[
 \boxed{\,\mu(t) = e^{\int P(t)\,dt}, \qquad (\mu y)' = \mu Q(t) \implies y(t) = \frac{1}{\mu(t)}\left[\int \mu(t) Q(t)\,dt + C\right]\,}
 \]
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-7-2
+pregunta: Resuelve \(y\'+2y=6\) con \(y(0)=0\). ¿Cuánto vale \(y(1)\)?
+respuesta: 2,594
+tolerancia: 1%
+pista: El factor integrante es \(e^{2t}\).
+solucion: \((e^{2t}y)\'=6e^{2t}\), de donde \(y=3(1-e^{-2t})\) y \(y(1)\approx 2{,}594\).
+paso: El factor integrante es \(e^{2t}\).
+paso: \((e^{2t}y)\'=6e^{2t}\), de donde \(y=3(1-e^{-2t})\) y \(y(1)\approx 2{,}594\).
+```
 
 ### Tema 3: Deducción de x(t) = x(∞) + [x(0) - x(∞)] e^{-t/τ} · Aplicación · 35 min
 
@@ -90,6 +116,19 @@ Observa que cuando \(t \to \infty\), \(e^{-t/\tau} \to 0\), por lo que \(K = x(\
 
 ![Respuesta de primer orden](/content/figures/calculo/m12-edo-primer-orden.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-7-3
+pregunta: Una variable parte de \(x(0)=2\), termina en \(x(\infty)=10\) y tiene \(\tau=5\) s. ¿Cuánto vale en \(t=10\) s?
+respuesta: 8,917
+tolerancia: 1%
+pista: Sustituye en \(x(\infty)+[x(0)-x(\infty)]e^{-t/\tau}\).
+solucion: \(10-8e^{-2}\approx 8{,}917\).
+paso: Sustituye en \(x(\infty)+[x(0)-x(\infty)]e^{-t/\tau}\).
+paso: \(10-8e^{-2}\approx 8{,}917\).
+```
+
 ### Tema 4: Ecuación homogénea y de dónde sale la ecuación característica · Aplicación · 30 min
 
 #### Explicación
@@ -118,6 +157,19 @@ Como \(e^{rt} \neq 0\) siempre, la exponencial se cancela y queda la **ecuación
 \boxed{\,a r^2 + b r + c = 0\,}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-7-4
+pregunta: Para \(y\'\'+7y\'+10y=0\), ¿cuál es la raíz de la ecuación característica con mayor valor absoluto?
+respuesta: -5
+tolerancia: 1%
+pista: Factoriza el polinomio característico que sale de \(y=e^{rt}\).
+solucion: \(r^2+7r+10=(r+2)(r+5)=0\): la raíz pedida es \(-5\).
+paso: Factoriza el polinomio característico que sale de \(y=e^{rt}\).
+paso: \(r^2+7r+10=(r+2)(r+5)=0\): la raíz pedida es \(-5\).
+```
+
 ### Tema 5: Tres casos: raíces reales distintas, repetidas y complejas · Aplicación · 40 min
 
 #### Explicación
@@ -144,6 +196,19 @@ Al sustituir \(e^{(\sigma \pm j\omega)t} = e^{\sigma t} e^{\pm j\omega t}\) y ap
 
 ![Tres casos de la EDO de 2.º orden](/content/figures/calculo/m13-edo-segundo-orden.svg)
 
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-7-5
+pregunta: Para \(y\'\'+4y\'+13y=0\), las raíces son \(\alpha\pm j\beta\). ¿Cuánto vale \(\beta\)?
+respuesta: 3
+tolerancia: 1%
+pista: Usa la fórmula cuadrática y mira el discriminante.
+solucion: \(r=\dfrac{-4\pm\sqrt{16-52}}{2}=-2\pm 3j\), luego \(\beta=3\).
+paso: Usa la fórmula cuadrática y mira el discriminante.
+paso: \(r=\dfrac{-4\pm\sqrt{16-52}}{2}=-2\pm 3j\), luego \(\beta=3\).
+```
+
 ### Tema 6: Ecuación no homogénea: coeficientes indeterminados · Aplicación · 30 min
 
 #### Explicación
@@ -155,6 +220,19 @@ Al sustituir \(e^{(\sigma \pm j\omega)t} = e^{\sigma t} e^{\pm j\omega t}\) y ap
 #### Ejemplos
 
 La solución total de \(a y'' + b y' + c y = g(t)\) es \(y(t) = y_h(t) + y_p(t)\), donde \(y_h\) resuelve la homogénea y \(y_p\) es una solución particular con la forma de \(g(t)\) (constante si \(g\) es constante, exponencial si \(g\) es exponencial, etc.). **Ojo:** las condiciones iniciales \(y(0), y'(0)\) se aplican al final, sobre \(y_h + y_p\) completa.
+
+#### Comprueba que funciona
+
+```practica
+id: ap-calculo-7-6
+pregunta: Para \(y\'\'+3y\'+2y=8\), ¿cuánto vale la solución particular constante \(y_p\)?
+respuesta: 4
+tolerancia: 1%
+pista: Si \(y_p\) es constante, sus derivadas son cero.
+solucion: \(2y_p=8\), así que \(y_p=4\).
+paso: Si \(y_p\) es constante, sus derivadas son cero.
+paso: \(2y_p=8\), así que \(y_p=4\).
+```
 
 ## Taller 7: Carga de un RC y respuesta al escalón de un RLC
 

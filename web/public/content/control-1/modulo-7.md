@@ -57,6 +57,19 @@ G(s) &= \frac{4}{2s+1} \implies K=4, \quad \tau=2\,\text{s}, \quad \text{polo en
 \end{aligned}
 \]
 
+#### Comprueba que funciona
+
+```practica
+id: ap-control-1-7-1
+pregunta: Para \(G(s)=\dfrac{15}{6s+3}\), ¿cuánto vale la ganancia \(K\)?
+respuesta: 5
+tolerancia: 1%
+pista: Deja un 1 como término independiente del denominador.
+solucion: \(G=\dfrac{5}{2s+1}\), así que \(K=5\) y \(\tau=2\) s.
+paso: Deja un 1 como término independiente del denominador.
+paso: \(G=\dfrac{5}{2s+1}\), así que \(K=5\) y \(\tau=2\) s.
+```
+
 ### Tema 2: Respuestas al escalón, la rampa y el impulso
 
 #### Explicación

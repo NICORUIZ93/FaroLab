@@ -46,6 +46,19 @@ Como \(z = e^{(\sigma + j\omega)T} = e^{\sigma T} e^{j\omega T}\), el semiplano 
 - Con \(s=-2\) y \(T_s=0{,}1\): \(z=e^{-0{,}2}\approx 0{,}8187\) (dentro del círculo → estable).
 - El semiplano izquierdo estable del plano \(s\) se mapea al interior del círculo unitario del plano \(z\).
 
+#### Comprueba que funciona
+
+```practica
+id: ap-senales-sistemas-11-1
+pregunta: El polo \(s=-2\) se muestrea con \(T=0{,}1\) s. ¿Dónde queda en el plano \(z\)?
+respuesta: 0,8187
+tolerancia: 1%
+pista: Usa \(z=e^{sT}\).
+solucion: \(e^{-0{,}2}\approx0{,}8187\), dentro del círculo unitario.
+paso: Usa \(z=e^{sT}\).
+paso: \(e^{-0{,}2}\approx0{,}8187\), dentro del círculo unitario.
+```
+
 ### Tema 2: Ecuaciones en diferencias · Integración · 40 min
 
 #### Explicación
