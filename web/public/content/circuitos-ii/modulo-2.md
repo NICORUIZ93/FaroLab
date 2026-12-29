@@ -164,7 +164,7 @@ Una fuente \(v_s(t) = 10 + 10\cos(100t)\,\text{V}\) alimenta \(R = 10\,\Omega\) 
 - **Regla aplicada y por qué (teoría):** En superposición multifrecuencia (\(\omega_1 = 0\,\text{rad/s}\) DC y \(\omega_2 = 100\,\text{rad/s}\) AC), no se pueden sumar fasores de frecuencias distintas: se resuelve cada frecuencia por separado recalculando \(Z(j\omega)\) y se suma en el tiempo.
 - **Paso 2 · Planteamiento:** Separar el análisis en componente DC (\(\omega = 0\)) y componente AC (\(\omega = 100\,\text{rad/s}\)).
 - **Paso 3 · Despeje y cálculo:** En DC (\(\omega=0\)): \(C\) abierto \(\implies V_{C,1} = 10\,\text{V}\). En AC (\(\omega=100\)): \(Z_C = -j10\,\Omega\), divisor \(\mathbf{V}_{C,2} = 7.071\angle -45^\circ\,\text{V}\).
-- **Paso 4 · Resultado final:** **Respuesta:** \(\mathbf{v_C(t) = 10 + 7.071\cos(100t - 45^\circ)\,\text{V}}\).
+- **Paso 4 · Resultado final:** \(\mathbf{v_C(t) = 10 + 7.071\cos(100t - 45^\circ)\,\text{V}}\).
 - **Comprobación:** Comprueba ambos límites de frecuencia: en DC el capacitor bloquea corriente (\(V_C = 10\,\text{V}\)) y en AC el divisor complejo da magnitud \(1/\sqrt{2}\) de \(10\,\text{V}\) con atraso de \(45^\circ\).
 
 </details>

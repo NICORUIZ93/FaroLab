@@ -193,7 +193,7 @@ Fuente de \(18\,\text{V}\) en serie con \(6\,\text{k}\Omega\), nodo \(v_C\) con 
 - **Regla aplicada y por qué (teoría):** Cualquier red resistiva vista desde los terminales del capacitor se reduce a su equivalente de Thévenin (\(V_{\text{th}}\) en serie con \(R_{\text{th}}\)), de modo que \(v_C(\infty) = V_{\text{th}}\) y la constante de tiempo es \(\tau = R_{\text{th}} C\).
 - **Paso 2 · Planteamiento:** Thévenin visto por \(C\): \(V_{\text{th}} = 18\cdot\frac{3}{9} = 6\,\text{V} = v_C(\infty)\); \(R_{\text{th}} = 6\,\text{k}\parallel 3\,\text{k} = 2\,\text{k}\Omega\).
 - **Paso 3 · Despeje y cálculo:** \(\tau = R_{\text{th}}C = 2\,\text{k}(100\,\mu\text{F}) = 0.2\,\text{s}\).
-- **Paso 4 · Resultado final:** **Respuesta:** \(\mathbf{v_C(t) = 6(1 - e^{-5t})\,\text{V}}\).
+- **Paso 4 · Resultado final:** \(\mathbf{v_C(t) = 6(1 - e^{-5t})\,\text{V}}\).
 - **Comprobación:** Evalúa \(v_C(0^+) = 6(1-1) = 0\,\text{V}\) (descargado inicialmente) y \(v_C(\infty) = 6\,\text{V}\) (divisor \(18 \cdot 3/(6+3)\) con \(C\) abierto).
 
 </details>
@@ -209,7 +209,7 @@ En \(t < 0\), \(V_s = 20\,\text{V}\) en serie con \(5\,\Omega\) alimenta \(L = 0
 
 - **Paso 2 · Planteamiento:** En \(t = 0^-\): \(L\) es corto, \(i_L(0^-) = 20/5 = 4\,\text{A} = i_L(0^+)\).
 - **Paso 3 · Despeje y cálculo:** Para \(t>0\): \(R_{\text{th}} = 20\,\Omega\), \(\tau = 0.5/20 = 25\,\text{ms}\), \(i_L(\infty)=0\).
-- **Paso 4 · Resultado final:** **Respuesta:** \(\mathbf{i_L(t) = 4 e^{-40t}\,\text{A}}\).
+- **Paso 4 · Resultado final:** \(\mathbf{i_L(t) = 4 e^{-40t}\,\text{A}}\).
 
 </details>
 
