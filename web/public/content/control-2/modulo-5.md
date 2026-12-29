@@ -16,14 +16,7 @@
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  X0["x(0)"] --> H["e^(At) x(0)"]
-  U["u(t)"] --> CONV["integral de e^(A(t-s)) B u(s) ds"]
-  H --> ADD["suma"]
-  CONV --> ADD
-  ADD --> XT["x(t)"]
-```
+![Descomposición de la trayectoria x(t) en respuesta libre e^(At)x(0) y respuesta forzada por convolución matricial](/content/figures/eng-editorial/c2-m5-solucion-transicion-estados.svg)
 
 ## Aprende construyendo
 

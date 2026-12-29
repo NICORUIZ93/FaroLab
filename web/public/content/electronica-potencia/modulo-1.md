@@ -20,7 +20,7 @@ Bajar una tensión con una resistencia es como frenar un carro con el freno de m
 | \(E_{on}, E_{off}\) | Energía que se pierde en cada encendido y apagado |
 | \(Q_{rr}\) | Carga que el diodo devuelve antes de dejar de conducir |
 
-### Tema 1: Marco teórico: pérdidas de conducción y conmutación · Fundamentos · 30 min
+### Tema 1: Pérdidas de conducción, conmutación y recuperación inversa · Fundamentos · 30 min
 
 #### Explicación
 
@@ -86,7 +86,7 @@ paso: \(0{,}5\cdot48\cdot5\cdot40\times10^{-9}\cdot10^5=0{,}48\) W.
 
 ---
 
-### Tema 2: Ejemplo resuelto y práctica guiada · Aplicación · 25 min
+### Tema 2: Cálculo de pérdidas totales en un MOSFET de potencia · Aplicación · 25 min
 
 #### Explicación
 
@@ -207,7 +207,7 @@ Por eso los trenes y los variadores grandes usan IGBT a pocos kilohertz, y los c
 | Conmutación de 0,02 W | Usaste kHz sin convertir | La energía por ciclo se multiplica por hertz. |
 | La cuenta sale bien y el equipo se calienta más | Falta la recuperación del diodo | Agrega la energía de \(Q_{rr}\), que la paga el transistor. |
 
-### Tema 3: Ejercicios propuestos · Integración · 40 min
+### Tema 3: Práctica de selección de MOSFET, IGBT y SiC/GaN · Integración · 40 min
 
 #### Explicación
 

@@ -19,18 +19,7 @@ Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los 
 
 La electrónica de potencia procesa energía eléctrica mediante **conmutación** (estados ON/OFF de baja pérdida) y **almacenamiento temporal** en inductores y capacitores. Este curso avanza desde el dispositivo físico hasta un proyecto integrador completo:
 
-```mermaid
-flowchart LR
-    M0["M0: Diagnóstico"] --> M1["M1: Dispositivos Si/SiC/GaN"]
-    M1 --> M2["M2: Térmica y Gate Drivers"]
-    M2 --> M3["M3: Rectificadores AC-DC"]
-    M3 --> M4["M4: Buck CCM/DCM"]
-    M4 --> M5["M5: Boost y Buck-Boost"]
-    M5 --> M6["M6: Flyback y Forward"]
-    M6 --> M7["M7: PWM y Control"]
-    M7 --> M8["M8: Inversores SPWM/SVPWM"]
-    M8 --> M9["M9: Proyecto Integrador"]
-```
+![Mapa de módulos de Electrónica de Potencia: diagnóstico inicial hasta proyecto integrador](/content/figures/eng-editorial/epot-m0-ruta-curso.svg)
 
 | Módulo | Título | Foco técnico principal | Duración |
 |---|---|---|---|

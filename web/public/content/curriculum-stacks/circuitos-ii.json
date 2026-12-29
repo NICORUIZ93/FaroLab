@@ -61,12 +61,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de fasores, impedancias y conversiones AC",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-fasores-impedancias-y-conversiones-ac"
      },
      "sources": [],
      "courseSources": []
@@ -102,12 +102,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de nodos, mallas y Thévenin en régimen AC",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-nodos-mallas-y-thevenin-en-regimen-ac"
      },
      "sources": [],
      "courseSources": []
@@ -143,12 +143,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de potencia compleja y corrección del factor de potencia",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-potencia-compleja-y-correccion-del-factor-de-potencia"
      },
      "sources": [],
      "courseSources": []
@@ -206,12 +206,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de sistemas trifásicos estrella, delta y transformadores",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 5,
-      "fragment": "tema-5-ejercicios-propuestos"
+      "fragment": "tema-5-practica-de-sistemas-trifasicos-estrella-delta-y-transformadores"
      },
      "sources": [],
      "courseSources": []
@@ -269,12 +269,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de filtros pasivos, Bode y resonancia RLC",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 5,
-      "fragment": "tema-5-ejercicios-propuestos"
+      "fragment": "tema-5-practica-de-filtros-pasivos-bode-y-resonancia-rlc"
      },
      "sources": [],
      "courseSources": []

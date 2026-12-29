@@ -42,12 +42,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de clasificación, energía y potencia de señales",
      "status": "actual",
      "current": {
       "module": "0",
       "order": 4,
-      "fragment": "tema-4-ejercicios-propuestos"
+      "fragment": "tema-4-practica-de-clasificacion-energia-y-potencia-de-senales"
      },
      "sources": [],
      "courseSources": []
@@ -83,12 +83,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de operaciones temporales y señales singulares",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-operaciones-temporales-y-senales-singulares"
      },
      "sources": [],
      "courseSources": []
@@ -113,12 +113,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de linealidad, invarianza, causalidad y estabilidad BIBO",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-practica-de-linealidad-invarianza-causalidad-y-estabilidad-bibo"
      },
      "sources": [],
      "courseSources": []
@@ -154,12 +154,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de integral de convolución y respuesta al impulso",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-integral-de-convolucion-y-respuesta-al-impulso"
      },
      "sources": [],
      "courseSources": []
@@ -184,12 +184,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de respuesta entrada cero y estado cero en EDO",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-practica-de-respuesta-entrada-cero-y-estado-cero-en-edo"
      },
      "sources": [],
      "courseSources": []
@@ -214,12 +214,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de pares básicos y región de convergencia de Laplace",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-practica-de-pares-basicos-y-region-de-convergencia-de-laplace"
      },
      "sources": [],
      "courseSources": []
@@ -244,12 +244,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de propiedades de desplazamiento, derivada y valor final",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-practica-de-propiedades-de-desplazamiento-derivada-y-valor-final"
      },
      "sources": [],
      "courseSources": []
@@ -274,12 +274,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de fracciones parciales y transformada inversa de Laplace",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-practica-de-fracciones-parciales-y-transformada-inversa-de-laplace"
      },
      "sources": [],
      "courseSources": []
@@ -304,12 +304,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de circuitos en el dominio s, polos y ceros",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-practica-de-circuitos-en-el-dominio-s-polos-y-ceros"
      },
      "sources": [],
      "courseSources": []
@@ -334,12 +334,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de coeficientes y espectro en Series de Fourier",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 2,
-      "fragment": "tema-2-ejercicios-propuestos"
+      "fragment": "tema-2-practica-de-coeficientes-y-espectro-en-series-de-fourier"
      },
      "sources": [],
      "courseSources": []
@@ -397,12 +397,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de Transformada de Fourier, filtros y modulación",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 5,
-      "fragment": "tema-5-ejercicios-propuestos"
+      "fragment": "tema-5-practica-de-transformada-de-fourier-filtros-y-modulacion"
      },
      "sources": [],
      "courseSources": []
@@ -460,12 +460,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de muestreo Nyquist, Transformada Z y filtros digitales",
      "status": "actual",
      "current": {
       "module": "11",
       "order": 5,
-      "fragment": "tema-5-ejercicios-propuestos"
+      "fragment": "tema-5-practica-de-muestreo-nyquist-transformada-z-y-filtros-digitales"
      },
      "sources": [],
      "courseSources": []

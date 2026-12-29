@@ -207,7 +207,7 @@ Las zonas naranja son la reactiva vista de cerca: energía que el motor pide pre
 | \(P = 191\) W | Dividiste entre 2 con valores eficaces | El \(\frac12\) solo va con valores **pico**. |
 | El motor deja de recibir su tensión | Pusiste el capacitor en serie | La corrección va en paralelo. |
 
-### Tema 3: Ejercicios propuestos · Integración · 60 min
+### Tema 3: Práctica de potencia compleja y corrección del factor de potencia · Integración · 60 min
 
 #### Explicación
 

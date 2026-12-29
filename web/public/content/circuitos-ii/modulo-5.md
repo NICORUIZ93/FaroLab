@@ -230,7 +230,7 @@ La última línea de la salida sorprende: 1 mV de antena produce 100 mV en el ca
 | \(R = 2\ \Omega\) | \(B\) en hertz | Para \(R=BL\), \(B\) va en rad/s: por \(2\pi\). |
 | Mayor \(R\) da más selectividad | Confundiste serie con paralelo | En **serie**, menos resistencia es más \(Q\). |
 
-### Tema 5: Ejercicios propuestos · Experto · 60 min
+### Tema 5: Práctica de filtros pasivos, Bode y resonancia RLC · Experto · 60 min
 
 #### Explicación
 

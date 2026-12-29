@@ -131,7 +131,7 @@ En el sistema lineal, «suma» y «juntas» son iguales. En el no lineal son dis
 | Exponente \(-5t\) | Usaste \(\tau\) en vez de \(1/\tau\) | \(r = -1/5 = -0{,}2\). |
 | \(y(0) = 0\) | Olvidaste sumar la entrada cero | La respuesta completa debe cumplir la condición inicial. |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 2: Práctica de respuesta entrada cero y estado cero en EDO · Aplicación · 60 min
 
 #### Explicación
 

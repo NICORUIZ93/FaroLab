@@ -188,7 +188,7 @@ python3 taller2.py
 | Corriente con tensión fija | Usaste \(i=\frac{v}{C}\) | \(i=C\frac{dv}{dt}\): importa el cambio, no el valor. |
 | La placa se reinicia igual | Un electrolítico de 16 V viejo pierde capacidad | Mídelo, y elige uno con margen del doble. |
 
-### Tema 4: Ejercicios propuestos · Aplicación · 60 min
+### Tema 4: Práctica de corriente, energía y redes de capacitores · Aplicación · 60 min
 
 #### Explicación
 

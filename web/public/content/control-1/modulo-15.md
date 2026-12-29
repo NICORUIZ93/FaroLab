@@ -16,14 +16,7 @@ Cuando variar la ganancia \(K\) no alcanza para cumplir el pliego, se añade un 
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  R["r"] --> S["suma +/-"]
-  S --> GC["Compensador Gc(s): adelanto / atraso"]
-  GC --> G["Planta G(s)"]
-  G --> Y["y"]
-  Y --> S
-```
+![Lazo de control en serie con compensador Gc(s) de adelanto o atraso y planta G(s)](/content/figures/eng-editorial/c1-m15-lazo-compensador.svg)
 
 ### Antes de empezar: el problema en palabras y los símbolos
 

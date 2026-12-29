@@ -170,7 +170,7 @@ El balance de potencia es la mejor revisión en cualquier circuito: lo que entre
 | \(V_2 = 5-5j\) | No conjugaste al dividir | Multiplica arriba y abajo por \(2+2j\). |
 | La potencia no cuadra | Algún nodo tiene un término de menos | Cuenta los elementos que tocan cada nodo: ese es el número de términos. |
 
-### Tema 3: Ejercicios propuestos · Integración · 60 min
+### Tema 3: Práctica de nodos, mallas y Thévenin en régimen AC · Integración · 60 min
 
 #### Explicación
 

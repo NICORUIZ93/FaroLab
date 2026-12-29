@@ -61,12 +61,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de amplificador inversor, no inversor y sumador",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-amplificador-inversor-no-inversor-y-sumador"
      },
      "sources": [],
      "courseSources": []
@@ -113,12 +113,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de corriente, energía y redes de capacitores",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 4,
-      "fragment": "tema-4-ejercicios-propuestos"
+      "fragment": "tema-4-practica-de-corriente-energia-y-redes-de-capacitores"
      },
      "sources": [],
      "courseSources": []
@@ -165,12 +165,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de inductancia, Faraday y energía magnética",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 4,
-      "fragment": "tema-4-ejercicios-propuestos"
+      "fragment": "tema-4-practica-de-inductancia-faraday-y-energia-magnetica"
      },
      "sources": [],
      "courseSources": []
@@ -206,12 +206,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de transitorios de primer orden RC y RL",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-transitorios-de-primer-orden-rc-y-rl"
      },
      "sources": [],
      "courseSources": []
@@ -247,12 +247,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de amortiguamiento y respuesta transitoria RLC",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-amortiguamiento-y-respuesta-transitoria-rlc"
      },
      "sources": [],
      "courseSources": []
@@ -288,12 +288,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de diodos en directa, Zener y rectificación",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-diodos-en-directa-zener-y-rectificacion"
      },
      "sources": [],
      "courseSources": []
@@ -329,12 +329,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de polarización DC y punto Q del BJT",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-polarizacion-dc-y-punto-q-del-bjt"
      },
      "sources": [],
      "courseSources": []
@@ -370,12 +370,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de ganancia y parámetros r_π y g_m en pequeña señal",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-ganancia-y-parametros-r-y-g-m-en-pequena-senal"
      },
      "sources": [],
      "courseSources": []
@@ -411,12 +411,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de saturación, triodo y conmutación en MOSFET",
      "status": "actual",
      "current": {
       "module": "9",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-saturacion-triodo-y-conmutacion-en-mosfet"
      },
      "sources": [],
      "courseSources": []
@@ -485,12 +485,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de integradores, filtros activos y op-amps reales",
      "status": "actual",
      "current": {
       "module": "10",
       "order": 6,
-      "fragment": "tema-6-ejercicios-propuestos"
+      "fragment": "tema-6-practica-de-integradores-filtros-activos-y-op-amps-reales"
      },
      "sources": [],
      "courseSources": []

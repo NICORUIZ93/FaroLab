@@ -148,7 +148,7 @@ mayor diferencia en g(t): 1.8e-15
 | \(6\operatorname{sen}3t\) | No ajustaste el numerador del seno | La tabla pide \(\omega_d\) arriba: \(6 = 2\cdot3\). |
 | \(10\) en lugar de \(6\) | No restaste al armar \(2(s+2)\) | \(2s+10 = 2(s+2)+6\), porque \(2\cdot2 = 4\). |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 2: Práctica de fracciones parciales y transformada inversa de Laplace · Aplicación · 60 min
 
 #### Explicación
 

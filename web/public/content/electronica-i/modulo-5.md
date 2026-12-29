@@ -180,7 +180,7 @@ R = 0.632: zeta = 1.00   pico = 5.00 V
 | \(\omega_0 = 10^{11}\) | Faltó la raíz | \(\frac{1}{\sqrt{LC}}\). |
 | Pico de 10 V | Supusiste \(R=0\) | Sin pérdidas llega al doble; con pérdidas, a menos. |
 
-### Tema 3: Ejercicios propuestos · Integración · 60 min
+### Tema 3: Práctica de amortiguamiento y respuesta transitoria RLC · Integración · 60 min
 
 #### Explicación
 

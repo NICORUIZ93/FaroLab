@@ -16,12 +16,7 @@ El lugar geométrico de las raíces (LGR) traza la trayectoria de los polos de l
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  POLOS["Polos de lazo abierto"] --> K0["K = 0: ramas salen de los polos"]
-  K0 --> KINF["K -> infinito: ramas van a ceros y asintotas"]
-  CEROS["Ceros de lazo abierto"] --> KINF
-```
+![Evolución de las ramas del Lugar Geométrico de las Raíces desde K=0 hasta K infinito](/content/figures/eng-editorial/c1-m13-flujo-lgr.svg)
 
 ### Antes de empezar: el problema en palabras y los símbolos
 

@@ -16,13 +16,7 @@
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart TD
-  P["Polos de G(z)"] --> Q{"Todos con |z| < 1 ?"}
-  J["Criterio de Jury"] --> Q
-  Q -->|Si| S["Sistema estable"]
-  Q -->|No| U["Inestable o marginal"]
-```
+![Decisión de estabilidad discreta mediante el círculo unitario |z| < 1 y el criterio de Jury](/content/figures/eng-editorial/c2-m2-decision-estabilidad-z.svg)
 
 ## Aprende construyendo
 

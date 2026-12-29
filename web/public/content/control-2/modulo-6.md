@@ -16,15 +16,7 @@
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  R["r"] --> SUM["suma +/-"]
-  SUM --> P["Planta: x' = Ax + Bu"]
-  P --> Y["y = Cx"]
-  P --> X["x"]
-  X --> K["-K (Ackermann)"]
-  K --> SUM
-```
+![Realimentación completa de estados u = r - Kx con ganancia K calculada por Ackermann](/content/figures/eng-editorial/c2-m6-realimentacion-estados-ackermann.svg)
 
 ## Aprende construyendo
 

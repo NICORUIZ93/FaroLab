@@ -16,15 +16,7 @@
 
 **Diagrama del tema:**
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e0f2fe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#0284c7', 'lineColor': '#334155', 'secondaryColor': '#fef3c7', 'tertiaryColor': '#dcfce7'}}}%%
-flowchart LR
-  R["Referencia R(s)"] --> SUM["(+) / (-)"]
-  SUM -->|"E(s)"| C["Controlador C(s) = Bc(s)/Ac(s)"]
-  C -->|"U(s)"| P["Planta G(s) = B(s)/A(s)"]
-  P --> Y["Salida Y(s)"]
-  Y --> SUM
-```
+![Lazo polinomial con controlador C(s)=Bc/Ac y planta G(s)=B/A para diseño por ecuación diofántica](/content/figures/eng-editorial/c2-m10-lazo-diofantica.svg)
 
 ## Aprende construyendo
 

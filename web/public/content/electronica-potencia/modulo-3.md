@@ -19,7 +19,7 @@ Un rectificador convierte la onda que sube y baja en algo que solo va en un sent
 | Carga inductiva | Mantiene la corriente aunque la tensión baje |
 | PF | Factor de potencia, contando también los armónicos |
 
-### Tema 1: Marco teórico y ecuaciones exactas · Aplicación · 30 min
+### Tema 1: Rectificación no controlada, filtrado capacitivo y ángulo α en SCR · Aplicación · 30 min
 
 #### Explicación
 
@@ -73,7 +73,7 @@ paso: \(V_m=169{,}7\) V y \(V_{dc}\approx108\) V.
 
 ---
 
-### Tema 2: Ejemplo resuelto · Aplicación · 25 min
+### Tema 2: Cálculo de rizado y tensión media en puente rectificador · Aplicación · 25 min
 
 #### Explicación
 
@@ -233,7 +233,7 @@ En los tramos negativos la bobina devuelve energía a la red. La corriente cuadr
 | \(V_{dc}\) en 76 V con 120 V | Usaste el valor eficaz en vez del pico | \(V_m = 120\sqrt2\). |
 | El tiristor no se apaga | En continua no hay cruce por cero | Se apaga solo cuando su corriente llega a cero. |
 
-### Tema 4: Ejercicios propuestos · Integración · 40 min
+### Tema 4: Práctica de rectificadores monofásicos, trifásicos y PFC · Integración · 40 min
 
 #### Explicación
 

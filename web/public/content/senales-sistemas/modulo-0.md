@@ -197,7 +197,7 @@ Lee las columnas hacia abajo. La energía del golpe se detiene en 4 y su potenci
 | \(E = 1\) | Olvidaste elevar el 4 | \(4^2 = 16\), y \(16/4 = 4\). |
 | \(P = 9\) | Usaste el pico al cuadrado | Falta el \(\frac12\) del promedio de \(\cos^2\). |
 
-### Tema 4: Ejercicios propuestos · Aplicación · 60 min
+### Tema 4: Práctica de clasificación, energía y potencia de señales · Aplicación · 60 min
 
 #### Explicación
 

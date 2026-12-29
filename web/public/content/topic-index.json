@@ -2088,8 +2088,8 @@
         "fragment": "tema-2-impedancias-de-r-l-y-c-deducidas"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de fasores, impedancias y conversiones AC",
+        "fragment": "tema-3-practica-de-fasores-impedancias-y-conversiones-ac"
       }
     ],
     "2": [
@@ -2102,8 +2102,8 @@
         "fragment": "tema-2-impedancia-equivalente-y-divisores-con-fasores"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de nodos, mallas y Thévenin en régimen AC",
+        "fragment": "tema-3-practica-de-nodos-mallas-y-thevenin-en-regimen-ac"
       }
     ],
     "3": [
@@ -2116,8 +2116,8 @@
         "fragment": "tema-2-correccion-del-factor-de-potencia-y-maxima-transferencia-ac"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de potencia compleja y corrección del factor de potencia",
+        "fragment": "tema-3-practica-de-potencia-compleja-y-correccion-del-factor-de-potencia"
       }
     ],
     "4": [
@@ -2138,8 +2138,8 @@
         "fragment": "tema-4-inductancia-mutua-y-el-transformador-ideal"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-5-ejercicios-propuestos"
+        "title": "Práctica de sistemas trifásicos estrella, delta y transformadores",
+        "fragment": "tema-5-practica-de-sistemas-trifasicos-estrella-delta-y-transformadores"
       }
     ],
     "5": [
@@ -2160,8 +2160,8 @@
         "fragment": "tema-4-series-de-fourier-en-circuitos"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-5-ejercicios-propuestos"
+        "title": "Práctica de filtros pasivos, Bode y resonancia RLC",
+        "fragment": "tema-5-practica-de-filtros-pasivos-bode-y-resonancia-rlc"
       }
     ],
     "6": [
@@ -4508,8 +4508,8 @@
         "fragment": "tema-2-amplificador-inversor-y-no-inversor-deducidos"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de amplificador inversor, no inversor y sumador",
+        "fragment": "tema-3-practica-de-amplificador-inversor-no-inversor-y-sumador"
       }
     ],
     "2": [
@@ -4526,8 +4526,8 @@
         "fragment": "tema-3-capacitores-en-serie-y-en-paralelo"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-4-ejercicios-propuestos"
+        "title": "Práctica de corriente, energía y redes de capacitores",
+        "fragment": "tema-4-practica-de-corriente-energia-y-redes-de-capacitores"
       }
     ],
     "3": [
@@ -4544,8 +4544,8 @@
         "fragment": "tema-3-energia-w-li-continuidad-y-dc-estable"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-4-ejercicios-propuestos"
+        "title": "Práctica de inductancia, Faraday y energía magnética",
+        "fragment": "tema-4-practica-de-inductancia-faraday-y-energia-magnetica"
       }
     ],
     "4": [
@@ -4558,8 +4558,8 @@
         "fragment": "tema-2-circuitos-con-interruptores-x-0-x-0-y-x"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de transitorios de primer orden RC y RL",
+        "fragment": "tema-3-practica-de-transitorios-de-primer-orden-rc-y-rl"
       }
     ],
     "5": [
@@ -4572,8 +4572,8 @@
         "fragment": "tema-2-sobreamortiguado-critico-subamortiguado-y-rlc-paralelo"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de amortiguamiento y respuesta transitoria RLC",
+        "fragment": "tema-3-practica-de-amortiguamiento-y-respuesta-transitoria-rlc"
       }
     ],
     "6": [
@@ -4586,8 +4586,8 @@
         "fragment": "tema-2-diodo-zener-como-regulador-y-rectificadores"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de diodos en directa, Zener y rectificación",
+        "fragment": "tema-3-practica-de-diodos-en-directa-zener-y-rectificacion"
       }
     ],
     "7": [
@@ -4600,8 +4600,8 @@
         "fragment": "tema-2-problemas-de-polarizacion-resueltos-paso-a-paso"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de polarización DC y punto Q del BJT",
+        "fragment": "tema-3-practica-de-polarizacion-dc-y-punto-q-del-bjt"
       }
     ],
     "8": [
@@ -4614,8 +4614,8 @@
         "fragment": "tema-2-amplificadores-de-potencia-clases-a-b-y-ab"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de ganancia y parámetros r_π y g_m en pequeña señal",
+        "fragment": "tema-3-practica-de-ganancia-y-parametros-r-y-g-m-en-pequena-senal"
       }
     ],
     "9": [
@@ -4628,8 +4628,8 @@
         "fragment": "tema-2-como-leer-una-hoja-de-datos"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de saturación, triodo y conmutación en MOSFET",
+        "fragment": "tema-3-practica-de-saturacion-triodo-y-conmutacion-en-mosfet"
       }
     ],
     "10": [
@@ -4654,8 +4654,8 @@
         "fragment": "tema-5-el-op-amp-real-offset-slew-rate-y-cmrr"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-6-ejercicios-propuestos"
+        "title": "Práctica de integradores, filtros activos y op-amps reales",
+        "fragment": "tema-6-practica-de-integradores-filtros-activos-y-op-amps-reales"
       }
     ]
   },
@@ -4663,126 +4663,126 @@
     "0": [],
     "1": [
       {
-        "title": "Marco teórico: pérdidas de conducción y conmutación",
-        "fragment": "tema-1-marco-teorico-perdidas-de-conduccion-y-conmutacion"
+        "title": "Pérdidas de conducción, conmutación y recuperación inversa",
+        "fragment": "tema-1-perdidas-de-conduccion-conmutacion-y-recuperacion-inversa"
       },
       {
-        "title": "Ejemplo resuelto y práctica guiada",
-        "fragment": "tema-2-ejemplo-resuelto-y-practica-guiada"
+        "title": "Cálculo de pérdidas totales en un MOSFET de potencia",
+        "fragment": "tema-2-calculo-de-perdidas-totales-en-un-mosfet-de-potencia"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de selección de MOSFET, IGBT y SiC/GaN",
+        "fragment": "tema-3-practica-de-seleccion-de-mosfet-igbt-y-sic-gan"
       }
     ],
     "2": [
       {
-        "title": "Marco teórico y modelo térmico",
-        "fragment": "tema-1-marco-teorico-y-modelo-termico"
+        "title": "Modelo térmico RθJA, disipadores y gate drivers bootstrap",
+        "fragment": "tema-1-modelo-termico-r-ja-disipadores-y-gate-drivers-bootstrap"
       },
       {
-        "title": "Ejemplo resuelto",
-        "fragment": "tema-2-ejemplo-resuelto"
+        "title": "Dimensionamiento térmico de disipador y resistencia de puerta",
+        "fragment": "tema-2-dimensionamiento-termico-de-disipador-y-resistencia-de-puerta"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de cálculo térmico y circuitos de disparo",
+        "fragment": "tema-3-practica-de-calculo-termico-y-circuitos-de-disparo"
       }
     ],
     "3": [
       {
-        "title": "Marco teórico y ecuaciones exactas",
-        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+        "title": "Rectificación no controlada, filtrado capacitivo y ángulo α en SCR",
+        "fragment": "tema-1-rectificacion-no-controlada-filtrado-capacitivo-y-angulo-en-scr"
       },
       {
-        "title": "Ejemplo resuelto",
-        "fragment": "tema-2-ejemplo-resuelto"
+        "title": "Cálculo de rizado y tensión media en puente rectificador",
+        "fragment": "tema-2-calculo-de-rizado-y-tension-media-en-puente-rectificador"
       },
       {
         "title": "Corrección del factor de potencia (PFC)",
         "fragment": "tema-3-correccion-del-factor-de-potencia-pfc"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-4-ejercicios-propuestos"
+        "title": "Práctica de rectificadores monofásicos, trifásicos y PFC",
+        "fragment": "tema-4-practica-de-rectificadores-monofasicos-trifasicos-y-pfc"
       }
     ],
     "4": [
       {
-        "title": "Marco teórico y ecuaciones exactas",
-        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+        "title": "Balance volt-segundo y operación CCM/DCM del convertidor Buck",
+        "fragment": "tema-1-balance-volt-segundo-y-operacion-ccm-dcm-del-convertidor-buck"
       },
       {
-        "title": "Ejemplo resuelto",
-        "fragment": "tema-2-ejemplo-resuelto"
+        "title": "Diseño completo de inductor y capacitor para un Buck",
+        "fragment": "tema-2-diseno-completo-de-inductor-y-capacitor-para-un-buck"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de diseño y rizado en convertidores Buck",
+        "fragment": "tema-3-practica-de-diseno-y-rizado-en-convertidores-buck"
       }
     ],
     "5": [
       {
-        "title": "Marco teórico y ecuaciones exactas",
-        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+        "title": "Ganancia, polo RHP y límites de eficiencia en Boost y Buck-Boost",
+        "fragment": "tema-1-ganancia-polo-rhp-y-limites-de-eficiencia-en-boost-y-buck-boost"
       },
       {
-        "title": "Ejemplo resuelto",
-        "fragment": "tema-2-ejemplo-resuelto"
+        "title": "Dimensionamiento de un convertidor Boost elevador",
+        "fragment": "tema-2-dimensionamiento-de-un-convertidor-boost-elevador"
       },
       {
         "title": "Seguimiento del punto de máxima potencia (MPPT)",
         "fragment": "tema-3-seguimiento-del-punto-de-maxima-potencia-mppt"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-4-ejercicios-propuestos"
+        "title": "Práctica de convertidores Boost, Buck-Boost y MPPT",
+        "fragment": "tema-4-practica-de-convertidores-boost-buck-boost-y-mppt"
       }
     ],
     "6": [
       {
-        "title": "Marco teórico y ecuaciones exactas",
-        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+        "title": "Topologías aisladas Flyback y Forward con red snubber RCD",
+        "fragment": "tema-1-topologias-aisladas-flyback-y-forward-con-red-snubber-rcd"
       },
       {
-        "title": "Ejemplo resuelto",
-        "fragment": "tema-2-ejemplo-resuelto"
+        "title": "Cálculo de relación de espiras y snubber en fuente Flyback",
+        "fragment": "tema-2-calculo-de-relacion-de-espiras-y-snubber-en-fuente-flyback"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de convertidores aislados Flyback y Forward",
+        "fragment": "tema-3-practica-de-convertidores-aislados-flyback-y-forward"
       }
     ],
     "7": [
       {
-        "title": "Marco teórico y ecuaciones exactas",
-        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+        "title": "Modulación PWM, portadora triangular y lazo modo voltaje/corriente",
+        "fragment": "tema-1-modulacion-pwm-portadora-triangular-y-lazo-modo-voltaje-corriente"
       },
       {
-        "title": "Ejemplo resuelto",
-        "fragment": "tema-2-ejemplo-resuelto"
+        "title": "Ajuste de ganancia PWM y compensación de lazo cerrado",
+        "fragment": "tema-2-ajuste-de-ganancia-pwm-y-compensacion-de-lazo-cerrado"
       },
       {
         "title": "Interferencia electromagnética (EMI)",
         "fragment": "tema-3-interferencia-electromagnetica-emi"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-4-ejercicios-propuestos"
+        "title": "Práctica de modulación PWM, control y mitigación EMI",
+        "fragment": "tema-4-practica-de-modulacion-pwm-control-y-mitigacion-emi"
       }
     ],
     "8": [
       {
-        "title": "Marco teórico y ecuaciones exactas",
-        "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+        "title": "Inversores Puente H, modulación SPWM, SVPWM y THD",
+        "fragment": "tema-1-inversores-puente-h-modulacion-spwm-svpwm-y-thd"
       },
       {
-        "title": "Ejemplo resuelto",
-        "fragment": "tema-2-ejemplo-resuelto"
+        "title": "Cálculo de tensión fundamental y armónicos en inversor SPWM",
+        "fragment": "tema-2-calculo-de-tension-fundamental-y-armonicos-en-inversor-spwm"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de inversores monofásicos y trifásicos",
+        "fragment": "tema-3-practica-de-inversores-monofasicos-y-trifasicos"
       }
     ],
     "9": [
@@ -7665,8 +7665,8 @@
         "fragment": "tema-3-energia-y-potencia-de-una-senal"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-4-ejercicios-propuestos"
+        "title": "Práctica de clasificación, energía y potencia de señales",
+        "fragment": "tema-4-practica-de-clasificacion-energia-y-potencia-de-senales"
       }
     ],
     "1": [
@@ -7679,8 +7679,8 @@
         "fragment": "tema-2-escalon-rampa-e-impulso-de-dirac"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de operaciones temporales y señales singulares",
+        "fragment": "tema-3-practica-de-operaciones-temporales-y-senales-singulares"
       }
     ],
     "2": [
@@ -7689,8 +7689,8 @@
         "fragment": "tema-1-linealidad-invarianza-temporal-causalidad-y-estabilidad-bibo"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "title": "Práctica de linealidad, invarianza, causalidad y estabilidad BIBO",
+        "fragment": "tema-2-practica-de-linealidad-invarianza-causalidad-y-estabilidad-bibo"
       }
     ],
     "3": [
@@ -7703,8 +7703,8 @@
         "fragment": "tema-2-convolucion-grafica-y-estabilidad-bibo"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-3-ejercicios-propuestos"
+        "title": "Práctica de integral de convolución y respuesta al impulso",
+        "fragment": "tema-3-practica-de-integral-de-convolucion-y-respuesta-al-impulso"
       }
     ],
     "4": [
@@ -7713,8 +7713,8 @@
         "fragment": "tema-1-entrada-cero-estado-cero-y-respuesta-al-impulso"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "title": "Práctica de respuesta entrada cero y estado cero en EDO",
+        "fragment": "tema-2-practica-de-respuesta-entrada-cero-y-estado-cero-en-edo"
       }
     ],
     "5": [
@@ -7723,8 +7723,8 @@
         "fragment": "tema-1-definicion-f-s-f-t-e-st-dt-y-pares-deducidos"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "title": "Práctica de pares básicos y región de convergencia de Laplace",
+        "fragment": "tema-2-practica-de-pares-basicos-y-region-de-convergencia-de-laplace"
       }
     ],
     "6": [
@@ -7733,8 +7733,8 @@
         "fragment": "tema-1-propiedades-demostradas-derivada-integral-desplazamiento-y-valor-final"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "title": "Práctica de propiedades de desplazamiento, derivada y valor final",
+        "fragment": "tema-2-practica-de-propiedades-de-desplazamiento-derivada-y-valor-final"
       }
     ],
     "7": [
@@ -7743,8 +7743,8 @@
         "fragment": "tema-1-fracciones-parciales-para-laplace-inversa"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "title": "Práctica de fracciones parciales y transformada inversa de Laplace",
+        "fragment": "tema-2-practica-de-fracciones-parciales-y-transformada-inversa-de-laplace"
       }
     ],
     "8": [
@@ -7753,8 +7753,8 @@
         "fragment": "tema-1-circuitos-en-s-funcion-de-transferencia-polos-y-ceros"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "title": "Práctica de circuitos en el dominio s, polos y ceros",
+        "fragment": "tema-2-practica-de-circuitos-en-el-dominio-s-polos-y-ceros"
       }
     ],
     "9": [
@@ -7763,8 +7763,8 @@
         "fragment": "tema-1-ortogonalidad-y-deduccion-de-los-coeficientes-de-fourier"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-2-ejercicios-propuestos"
+        "title": "Práctica de coeficientes y espectro en Series de Fourier",
+        "fragment": "tema-2-practica-de-coeficientes-y-espectro-en-series-de-fourier"
       }
     ],
     "10": [
@@ -7785,8 +7785,8 @@
         "fragment": "tema-4-ventanas-mirar-solo-un-trozo-de-la-senal"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-5-ejercicios-propuestos"
+        "title": "Práctica de Transformada de Fourier, filtros y modulación",
+        "fragment": "tema-5-practica-de-transformada-de-fourier-filtros-y-modulacion"
       }
     ],
     "11": [
@@ -7807,8 +7807,8 @@
         "fragment": "tema-4-la-dft-y-la-fft"
       },
       {
-        "title": "Ejercicios propuestos",
-        "fragment": "tema-5-ejercicios-propuestos"
+        "title": "Práctica de muestreo Nyquist, Transformada Z y filtros digitales",
+        "fragment": "tema-5-practica-de-muestreo-nyquist-transformada-z-y-filtros-digitales"
       }
     ],
     "12": [

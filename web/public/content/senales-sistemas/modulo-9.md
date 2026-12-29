@@ -152,7 +152,7 @@ Los picos junto a cada salto no desaparecen por más armónicos que sumes; solo 
 | \(b_2 \ne 0\) | \(\cos 2\pi\) mal evaluado | \(\cos 2\pi = 1\), entonces \(1-1=0\). |
 | \(b_1 = 6{,}366\) | Integraste −5 en la otra mitad | Esta señal baja a 0, no a −5. |
 
-### Tema 2: Ejercicios propuestos · Integración · 60 min
+### Tema 2: Práctica de coeficientes y espectro en Series de Fourier · Integración · 60 min
 
 #### Explicación
 

@@ -16,14 +16,7 @@
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  U["u(k)"] --> PRED["Prediccion: x(-), P(-)"]
-  PRED --> CORR["Correccion con ganancia K(k)"]
-  Z["medicion y(k)"] --> CORR
-  CORR --> XH["x estimado (k)"]
-  XH --> PRED
-```
+![Ciclo recursivo del filtro de Kalman: predicción de estado y covarianza seguida de corrección con ganancia K(k)](/content/figures/eng-editorial/c2-m9-ciclo-filtro-kalman.svg)
 
 ## Aprende construyendo
 

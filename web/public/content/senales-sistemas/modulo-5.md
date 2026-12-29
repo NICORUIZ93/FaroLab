@@ -140,7 +140,7 @@ Fíjate en lo que es \(F(s)\): para cada valor de \(s\) hay **un número**, el �
 | \(\frac{8}{s^2+4}\) para \(4\cos 2t\) | Usaste la del seno | Coseno lleva \(s\) arriba; seno lleva \(\omega\). |
 | \(5\) se quedó como 5 | Una constante no es un impulso | El 5 dura para siempre: \(\frac5s\). |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 2: Práctica de pares básicos y región de convergencia de Laplace · Aplicación · 60 min
 
 #### Explicación
 

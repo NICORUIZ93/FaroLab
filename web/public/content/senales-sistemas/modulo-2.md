@@ -129,7 +129,7 @@ El programa solo puede **refutar**: un contraejemplo basta para decir «no». Pa
 | El acumulador es estable | Probaste con una entrada que se apaga | Hay que probar con una que **no** se apague, como la constante. |
 | Todo sistema lineal es invariante | Mezclaste dos preguntas distintas | \(n\,x[n]\) es lineal y no es invariante. |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 2: Práctica de linealidad, invarianza, causalidad y estabilidad BIBO · Aplicación · 60 min
 
 #### Explicación
 

@@ -174,7 +174,7 @@ Es la curva de carga y descarga de un capacitor. No es coincidencia: un circuito
 | \(1-e^{-t}\) también para \(t>1\) | No cambiaste el límite al apagarse el pulso | Después de 1 s el pulso ya no aporta: el límite se queda en 1. |
 | La salida es 1000 veces mayor en el programa | Falta multiplicar por `dt` | La suma aproxima una integral: cada término lleva su ancho. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Práctica de integral de convolución y respuesta al impulso · Aplicación · 60 min
 
 #### Explicación
 

@@ -16,16 +16,7 @@
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  U["u"] --> P["Planta (A,B,C)"]
-  P --> Y["y"]
-  U --> OBS["Observador (A,B,C,L)"]
-  Y --> OBS
-  OBS --> XH["x estimado"]
-  XH --> K["-K"]
-  K --> U
-```
+![Principio de separación: planta, observador de Luenberger (A, B, C, L) y control u = -K x̂](/content/figures/eng-editorial/c2-m7-observador-principio-separacion.svg)
 
 ## Aprende construyendo
 

@@ -138,7 +138,7 @@ simulada: [1.     1.6321 2.    ]   fórmula: [1.0, 1.6321, 2.0]
 | Valor final 12 | No dividiste entre 6 | En reposo \(6y = 12\), entonces \(y = 2\). |
 | Valor final finito para algo que crece | Usaste el teorema con un polo a la derecha | Revisa los polos antes. |
 
-### Tema 2: Ejercicios propuestos · Aplicación · 60 min
+### Tema 2: Práctica de propiedades de desplazamiento, derivada y valor final · Aplicación · 60 min
 
 #### Explicación
 

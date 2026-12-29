@@ -16,13 +16,7 @@ Un sistema LTI es BIBO estable si todos los polos de su función de transferenci
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart TD
-  D["Denominador de T(s)"] --> RA["Arreglo de Routh"]
-  RA --> Q{"Cambios de signo en 1a columna?"}
-  Q -->|No| EST["Estable"]
-  Q -->|Si| INE["Inestable: n cambios = n polos en RHP"]
-```
+![Diagrama de decisión del criterio de estabilidad de Routh-Hurwitz](/content/figures/eng-editorial/c1-m11-flujo-routh.svg)
 
 ### Antes de empezar: el problema en palabras y los símbolos
 

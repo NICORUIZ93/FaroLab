@@ -32,37 +32,7 @@ No instales nada más de forma global: cada capítulo trae su `package.json` con
 
 El sistema se organiza en **capas** y en **servicios por dominio**. Los clientes (web y móvil) hablan con un conjunto de microservicios a través de un punto de entrada; cada servicio es dueño de su dominio (usuarios, pedidos, pagos, integraciones) y se comunica con los demás por HTTP y por eventos. La persistencia es MongoDB y el bus de eventos es Kafka. Todo corre en contenedores sobre Kubernetes.
 
-```mermaid
-flowchart TD
-  subgraph Clientes
-    RW["Front React + TS"]
-    FL["App Flutter"]
-  end
-  subgraph Plataforma["Kubernetes"]
-    GW["Ingress / API Gateway"]
-    US["Usuarios"]
-    PE["Pedidos"]
-    PAY["Pagos"]
-    INT["Integraciones (ACL)"]
-  end
-  DB[("MongoDB")]
-  K[["Kafka"]]
-  EXT["Pasarela de pago AuroraPay (ficticia)"]
-
-  RW --> GW
-  FL --> GW
-  GW --> US
-  GW --> PE
-  GW --> PAY
-  US --> DB
-  PE --> DB
-  PAY --> DB
-  US -. eventos .-> K
-  PE -. eventos .-> K
-  PAY -. eventos .-> K
-  PAY --> INT
-  INT --> EXT
-```
+![Arquitectura de Stack Aurora sobre Kubernetes: clientes React y Flutter, Ingress, microservicios, MongoDB, Kafka y pasarela externa](/content/figures/sw-editorial/aurora-m0-arquitectura-k8s.svg)
 
 Explora cada capa del stack (haz clic en una capa para ver qué hace):
 

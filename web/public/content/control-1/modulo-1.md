@@ -16,12 +16,7 @@ Un sistema lineal e invariante en el tiempo (LTI) se modela en el dominio de Lap
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  EDO["Ecuacion diferencial"] --> L["Transformada de Laplace (c.i. = 0)"]
-  L --> TF["G(s) = Y(s) / U(s)"]
-  TF --> PZ["Polos y ceros"]
-```
+![Flujo de modelado desde ecuación diferencial hasta función de transferencia G(s) y mapa de polos y ceros](/content/figures/eng-editorial/c1-m1-edo-a-polos-ceros.svg)
 
 ### Antes de empezar: el problema en palabras y los símbolos
 

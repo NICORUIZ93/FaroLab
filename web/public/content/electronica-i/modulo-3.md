@@ -211,7 +211,7 @@ sin protección, cortando en 1 µs: 36000 V en teoría
 | 36 V | Olvidaste el 10⁻⁶ o los mH | Pasa todo a segundos y henrios. |
 | La corriente salta a 0 en tu dibujo | La bobina no lo permite | Cae como exponencial con \(\tau = L/R\). |
 
-### Tema 4: Ejercicios propuestos · Aplicación · 60 min
+### Tema 4: Práctica de inductancia, Faraday y energía magnética · Aplicación · 60 min
 
 #### Explicación
 

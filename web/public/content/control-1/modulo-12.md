@@ -16,12 +16,7 @@ La ubicación de un polo \(s = \sigma \pm j\omega_d\) en el plano complejo \(s\)
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  LHP["Semiplano izquierdo: estable"] --> EJE["Eje jw: marginal"]
-  EJE --> RHP["Semiplano derecho: inestable"]
-  ZONA["Zona de diseno: zeta y wn objetivo"] --> LHP
-```
+![Regiones de estabilidad y zona de diseño (ζ y ωn) en el plano complejo s](/content/figures/eng-editorial/c1-m12-regiones-plano-s.svg)
 
 ### Antes de empezar: el problema en palabras y los símbolos
 

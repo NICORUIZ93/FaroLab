@@ -16,16 +16,7 @@
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  R["r(k)"] --> E["suma +/-"]
-  E --> PID["PID digital (Tustin)"]
-  PID --> SAT["Saturacion del actuador"]
-  SAT --> P["Planta G(z)"]
-  P --> Y["y(k)"]
-  Y --> E
-  SAT -. anti-windup .-> PID
-```
+![Lazo PID digital discretizado por Tustin con saturación del actuador y realimentación anti-windup](/content/figures/eng-editorial/c2-m3-pid-digital-antiwindup.svg)
 
 ## Aprende construyendo
 

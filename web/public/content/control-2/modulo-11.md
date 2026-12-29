@@ -14,15 +14,7 @@
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  R["referencia"] --> C["Controlador digital"]
-  C --> ZOH["ZOH + actuador"]
-  ZOH --> PL["Planta"]
-  PL --> SEN["Sensor / ADC"]
-  SEN --> OBS["Observador / Kalman"]
-  OBS --> C
-```
+![Lazo de control digital completo: controlador, ZOH y actuador, planta, sensor/ADC y observador/Kalman](/content/figures/eng-editorial/c2-m11-lazo-digital-completo.svg)
 
 ## Aprende construyendo
 

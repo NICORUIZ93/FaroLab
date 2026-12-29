@@ -14,15 +14,7 @@ Este simulacro final evalúa la integración entre el enfoque frecuencial (márg
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  R["r"] --> S["suma +/-"]
-  S --> C["Controlador"]
-  C --> G["Planta G(s)"]
-  G --> Y["y"]
-  Y --> H["Sensor H(s)"]
-  H --> S
-```
+![Lazo de control clásico completo con controlador, planta G(s) y sensor H(s)](/content/figures/eng-editorial/c1-m20-lazo-completo-sensor.svg)
 
 ### Tema 1: Bloque A — Frecuencia, Nyquist y compensación
 

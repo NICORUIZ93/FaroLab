@@ -174,7 +174,7 @@ sensor 150 mV -> 5.00 V   lectura de 10 bits: 1023
 | Salida pegada en 5 V o en 0 V | \(v_+\) y \(v_-\) intercambiadas | \(R_f\) va siempre a la entrada (−). |
 | Con 5 V de fuente solo llega a 3.5 V | Ese op-amp no alcanza sus extremos | Busca uno *rail-to-rail*, que sí llega casi a la fuente. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Práctica de amplificador inversor, no inversor y sumador · Aplicación · 60 min
 
 #### Explicación
 

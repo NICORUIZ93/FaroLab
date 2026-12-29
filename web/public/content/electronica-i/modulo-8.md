@@ -165,7 +165,7 @@ Ganancia y calidad se cambian una por otra. Con \(R_E\) tienes poca ganancia, ca
 | \(A_v\) positiva | Perdiste la inversión | Más corriente de colector baja \(V_C\). |
 | La medida da la mitad | Conectaste una carga | La ganancia usa \(R_C\parallel R_L\). |
 
-### Tema 3: Ejercicios propuestos · Integración · 60 min
+### Tema 3: Práctica de ganancia y parámetros r_π y g_m en pequeña señal · Integración · 60 min
 
 #### Explicación
 

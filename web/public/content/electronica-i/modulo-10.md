@@ -281,7 +281,7 @@ Es un trato: aceptas que la temperatura suba y baje un poco, a cambio de que el 
 | Los umbrales salen iguales | \(R_2\) muy grande | La separación es \(5\frac{R_1}{R_1+R_2}\). |
 | Un integrador se va a la fuente sin señal | Integra el pequeño error propio del op-amp | Pon una resistencia grande en paralelo con el capacitor. |
 
-### Tema 6: Ejercicios propuestos · Integración · 60 min
+### Tema 6: Práctica de integradores, filtros activos y op-amps reales · Integración · 60 min
 
 #### Explicación
 

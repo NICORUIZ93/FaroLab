@@ -165,7 +165,7 @@ B (logic level) con 3,3 V: corriente = 4.95 A   Vds = 0.12 V   calor = 0.59 W
 | Queda encendido al soltar el pin | La compuerta guarda carga | Pon 10 kΩ de compuerta a tierra. |
 | \(P = 0.125\) W | No elevaste la corriente al cuadrado | \(I^2R\): 25, no 5. |
 
-### Tema 3: Ejercicios propuestos · Integración · 60 min
+### Tema 3: Práctica de saturación, triodo y conmutación en MOSFET · Integración · 60 min
 
 #### Explicación
 

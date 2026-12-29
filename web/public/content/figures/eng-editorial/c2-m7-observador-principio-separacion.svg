@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-label="Observador de Luenberger">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1E40AF"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .title { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .sub { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .lbl { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .lbl-sm { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #334155; }
+      .lbl-wh { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #FFFFFF; }
+      .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .wire { fill: none; stroke: #334155; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-dash { fill: none; stroke: #B45309; stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="840" height="250" rx="12"/>
+  <rect x="0.75" y="0.75" width="838.5" height="248.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28" y="34" class="title">Control con observador de Luenberger (principio de separación)</text>
+      <text x="28" y="53" class="sub">El observador reconstruye x̂ usando u e y; los polos de (A − BK) y (A − LC) se diseñan de forma independiente</text><rect x="280" y="74" width="240" height="52" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="400" y="95" text-anchor="middle" class="lbl" style="fill:#0F172A">Planta física (A, B, C)</text><text x="400" y="112" text-anchor="middle" class="lbl-sm" style="fill:#475569">ẋ = Ax + Bu · y = Cx</text><line x1="520" y1="100" x2="790" y2="100" class="wire" marker-end="url(#arr)"/><text x="745" y="90" class="mono">y(t)</text><rect x="280" y="174" width="240" height="52" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/><text x="400" y="195" text-anchor="middle" class="lbl" style="fill:#0F172A">Observador (A, B, C, L)</text><text x="400" y="212" text-anchor="middle" class="lbl-sm" style="fill:#475569">x̂̇ = Ax̂ + Bu + L(y − Cx̂)</text><circle cx="640" cy="100" r="3.5" fill="#0F172A"/><path d="M 640 100 L 640 200 L 522 200" class="wire" marker-end="url(#arr)"/><line x1="280" y1="200" x2="196" y2="200" class="wire" marker-end="url(#arr)"/><text x="238" y="190" text-anchor="middle" class="mono">x̂(t)</text><rect x="70" y="174" width="124" height="52" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="132" y="195" text-anchor="middle" class="lbl" style="fill:#0F172A">Ganancia −K</text><text x="132" y="212" text-anchor="middle" class="lbl-sm" style="fill:#475569">u = −K·x̂</text><path d="M 132 174 L 132 100 L 278 100" class="wire" marker-end="url(#arr)"/><text x="150" y="92" class="mono">u(t)</text><circle cx="132" cy="144" r="3.5" fill="#0F172A"/><path d="M 132 144 L 246 144 L 246 184 L 278 184" class="wire-dash" marker-end="url(#arr-amber)"/>
+</svg>

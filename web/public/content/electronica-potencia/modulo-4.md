@@ -19,7 +19,7 @@ Enciende y apaga una bombilla muy rápido y la verás a media luz. El Buck hace 
 | DCM | Se vacía en cada ciclo: \(V_o\) deja de ser \(DV_i\) |
 | ESR | Resistencia interna del capacitor |
 
-### Tema 1: Marco teórico y ecuaciones exactas · Aplicación · 30 min
+### Tema 1: Balance volt-segundo y operación CCM/DCM del convertidor Buck · Aplicación · 30 min
 
 #### Explicación
 
@@ -72,7 +72,7 @@ paso: \(D=9/24=0{,}375\).
 
 ---
 
-### Tema 2: Ejemplo resuelto · Aplicación · 25 min
+### Tema 2: Diseño completo de inductor y capacitor para un Buck · Aplicación · 25 min
 
 #### Explicación
 
@@ -198,7 +198,7 @@ Con el mismo \(D\) y poca carga, la salida subió por encima de 5 V. Por eso un 
 | La bobina se calienta y el rizado se dispara | Se satura en el pico | Compra por corriente de **saturación**, no por la promedio. |
 | \(V_o\) sube sin carga | Entró en DCM con \(D\) fijo | Hace falta el lazo de control del módulo 7. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 40 min
+### Tema 3: Práctica de diseño y rizado en convertidores Buck · Aplicación · 40 min
 
 #### Explicación
 

@@ -19,7 +19,7 @@ El cargador de tu teléfono toma la tensión del tomacorriente y aun así puedes
 | \(L_{lk}\) | Dispersión: la parte del campo que no llega al secundario |
 | Snubber | Red que recoge esa energía perdida |
 
-### Tema 1: Marco teórico y ecuaciones exactas · Integración · 30 min
+### Tema 1: Topologías aisladas Flyback y Forward con red snubber RCD · Integración · 30 min
 
 #### Explicación
 
@@ -63,7 +63,7 @@ paso: \(15\cdot0{,}4/0{,}6=10\) V, con polaridad invertida.
 
 ---
 
-### Tema 2: Ejemplo resuelto · Integración · 25 min
+### Tema 2: Cálculo de relación de espiras y snubber en fuente Flyback · Integración · 25 min
 
 #### Explicación
 
@@ -184,7 +184,7 @@ La última parte muestra el equilibrio: con \(n\) grande sufre el MOSFET, con \(
 | El MOSFET se quema al encender | No contaste la dispersión | El *snubber* no es opcional. |
 | \(P\) del snubber negativa | \(V_{clamp}<nV_o\) | Debe ser mayor que \(nV_o\), o se roba la energía de la salida. |
 
-### Tema 3: Ejercicios propuestos · Integración · 40 min
+### Tema 3: Práctica de convertidores aislados Flyback y Forward · Integración · 40 min
 
 #### Explicación
 

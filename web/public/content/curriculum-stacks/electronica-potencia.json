@@ -16,34 +16,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Marco teórico: pérdidas de conducción y conmutación",
+     "title": "Pérdidas de conducción, conmutación y recuperación inversa",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 1,
-      "fragment": "tema-1-marco-teorico-perdidas-de-conduccion-y-conmutacion"
+      "fragment": "tema-1-perdidas-de-conduccion-conmutacion-y-recuperacion-inversa"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejemplo resuelto y práctica guiada",
+     "title": "Cálculo de pérdidas totales en un MOSFET de potencia",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 2,
-      "fragment": "tema-2-ejemplo-resuelto-y-practica-guiada"
+      "fragment": "tema-2-calculo-de-perdidas-totales-en-un-mosfet-de-potencia"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de selección de MOSFET, IGBT y SiC/GaN",
      "status": "actual",
      "current": {
       "module": "1",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-seleccion-de-mosfet-igbt-y-sic-gan"
      },
      "sources": [],
      "courseSources": []
@@ -57,34 +57,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Marco teórico y modelo térmico",
+     "title": "Modelo térmico RθJA, disipadores y gate drivers bootstrap",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 1,
-      "fragment": "tema-1-marco-teorico-y-modelo-termico"
+      "fragment": "tema-1-modelo-termico-r-ja-disipadores-y-gate-drivers-bootstrap"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejemplo resuelto",
+     "title": "Dimensionamiento térmico de disipador y resistencia de puerta",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 2,
-      "fragment": "tema-2-ejemplo-resuelto"
+      "fragment": "tema-2-dimensionamiento-termico-de-disipador-y-resistencia-de-puerta"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de cálculo térmico y circuitos de disparo",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-calculo-termico-y-circuitos-de-disparo"
      },
      "sources": [],
      "courseSources": []
@@ -98,23 +98,23 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Marco teórico y ecuaciones exactas",
+     "title": "Rectificación no controlada, filtrado capacitivo y ángulo α en SCR",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 1,
-      "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      "fragment": "tema-1-rectificacion-no-controlada-filtrado-capacitivo-y-angulo-en-scr"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejemplo resuelto",
+     "title": "Cálculo de rizado y tensión media en puente rectificador",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 2,
-      "fragment": "tema-2-ejemplo-resuelto"
+      "fragment": "tema-2-calculo-de-rizado-y-tension-media-en-puente-rectificador"
      },
      "sources": [],
      "courseSources": []
@@ -131,12 +131,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de rectificadores monofásicos, trifásicos y PFC",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 4,
-      "fragment": "tema-4-ejercicios-propuestos"
+      "fragment": "tema-4-practica-de-rectificadores-monofasicos-trifasicos-y-pfc"
      },
      "sources": [],
      "courseSources": []
@@ -150,34 +150,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Marco teórico y ecuaciones exactas",
+     "title": "Balance volt-segundo y operación CCM/DCM del convertidor Buck",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 1,
-      "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      "fragment": "tema-1-balance-volt-segundo-y-operacion-ccm-dcm-del-convertidor-buck"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejemplo resuelto",
+     "title": "Diseño completo de inductor y capacitor para un Buck",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 2,
-      "fragment": "tema-2-ejemplo-resuelto"
+      "fragment": "tema-2-diseno-completo-de-inductor-y-capacitor-para-un-buck"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de diseño y rizado en convertidores Buck",
      "status": "actual",
      "current": {
       "module": "4",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-diseno-y-rizado-en-convertidores-buck"
      },
      "sources": [],
      "courseSources": []
@@ -191,23 +191,23 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Marco teórico y ecuaciones exactas",
+     "title": "Ganancia, polo RHP y límites de eficiencia en Boost y Buck-Boost",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 1,
-      "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      "fragment": "tema-1-ganancia-polo-rhp-y-limites-de-eficiencia-en-boost-y-buck-boost"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejemplo resuelto",
+     "title": "Dimensionamiento de un convertidor Boost elevador",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 2,
-      "fragment": "tema-2-ejemplo-resuelto"
+      "fragment": "tema-2-dimensionamiento-de-un-convertidor-boost-elevador"
      },
      "sources": [],
      "courseSources": []
@@ -224,12 +224,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de convertidores Boost, Buck-Boost y MPPT",
      "status": "actual",
      "current": {
       "module": "5",
       "order": 4,
-      "fragment": "tema-4-ejercicios-propuestos"
+      "fragment": "tema-4-practica-de-convertidores-boost-buck-boost-y-mppt"
      },
      "sources": [],
      "courseSources": []
@@ -243,34 +243,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Marco teórico y ecuaciones exactas",
+     "title": "Topologías aisladas Flyback y Forward con red snubber RCD",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 1,
-      "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      "fragment": "tema-1-topologias-aisladas-flyback-y-forward-con-red-snubber-rcd"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejemplo resuelto",
+     "title": "Cálculo de relación de espiras y snubber en fuente Flyback",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 2,
-      "fragment": "tema-2-ejemplo-resuelto"
+      "fragment": "tema-2-calculo-de-relacion-de-espiras-y-snubber-en-fuente-flyback"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de convertidores aislados Flyback y Forward",
      "status": "actual",
      "current": {
       "module": "6",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-convertidores-aislados-flyback-y-forward"
      },
      "sources": [],
      "courseSources": []
@@ -284,23 +284,23 @@
    "topicCount": 4,
    "topics": [
     {
-     "title": "Marco teórico y ecuaciones exactas",
+     "title": "Modulación PWM, portadora triangular y lazo modo voltaje/corriente",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 1,
-      "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      "fragment": "tema-1-modulacion-pwm-portadora-triangular-y-lazo-modo-voltaje-corriente"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejemplo resuelto",
+     "title": "Ajuste de ganancia PWM y compensación de lazo cerrado",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 2,
-      "fragment": "tema-2-ejemplo-resuelto"
+      "fragment": "tema-2-ajuste-de-ganancia-pwm-y-compensacion-de-lazo-cerrado"
      },
      "sources": [],
      "courseSources": []
@@ -317,12 +317,12 @@
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de modulación PWM, control y mitigación EMI",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 4,
-      "fragment": "tema-4-ejercicios-propuestos"
+      "fragment": "tema-4-practica-de-modulacion-pwm-control-y-mitigacion-emi"
      },
      "sources": [],
      "courseSources": []
@@ -336,34 +336,34 @@
    "topicCount": 3,
    "topics": [
     {
-     "title": "Marco teórico y ecuaciones exactas",
+     "title": "Inversores Puente H, modulación SPWM, SVPWM y THD",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 1,
-      "fragment": "tema-1-marco-teorico-y-ecuaciones-exactas"
+      "fragment": "tema-1-inversores-puente-h-modulacion-spwm-svpwm-y-thd"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejemplo resuelto",
+     "title": "Cálculo de tensión fundamental y armónicos en inversor SPWM",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 2,
-      "fragment": "tema-2-ejemplo-resuelto"
+      "fragment": "tema-2-calculo-de-tension-fundamental-y-armonicos-en-inversor-spwm"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Ejercicios propuestos",
+     "title": "Práctica de inversores monofásicos y trifásicos",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 3,
-      "fragment": "tema-3-ejercicios-propuestos"
+      "fragment": "tema-3-practica-de-inversores-monofasicos-y-trifasicos"
      },
      "sources": [],
      "courseSources": []

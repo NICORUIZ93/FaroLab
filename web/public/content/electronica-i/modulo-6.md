@@ -153,7 +153,7 @@ La fórmula exagera un poco el rizado, porque supone que el capacitor se descarg
 | El doble de rizado | Usaste 60 Hz | El puente aprovecha los dos semiciclos: 120. |
 | Se queman diodos de 1 A al encender | El golpe inicial de carga | Usa diodos con más corriente de pico o una resistencia NTC en serie. |
 
-### Tema 3: Ejercicios propuestos · Integración · 60 min
+### Tema 3: Práctica de diodos en directa, Zener y rectificación · Integración · 60 min
 
 #### Explicación
 

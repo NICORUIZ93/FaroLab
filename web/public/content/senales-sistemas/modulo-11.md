@@ -262,7 +262,7 @@ Mira el precio: la curva filtrada llega tarde al salto. Un número más cercano 
 | Ganancia en continua 0,2 | Evaluaste \(z=0\) | La señal constante es \(z=1\). |
 | Polo en 1,25 | Dividiste 1 entre 0,8 | \(z - 0{,}8 = 0\) da \(z = 0{,}8\). |
 
-### Tema 5: Ejercicios propuestos · Experto · 60 min
+### Tema 5: Práctica de muestreo Nyquist, Transformada Z y filtros digitales · Experto · 60 min
 
 #### Explicación
 

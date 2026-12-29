@@ -16,13 +16,7 @@
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  P["Planta: x' = Ax + Bu"] --> X["x"]
-  X --> K["u = -K x"]
-  K --> P
-  J["Costo J = integral (x'Qx + u'Ru) dt"] --> K
-```
+![Regulador Cuadrático Lineal (LQR): minimización del costo J para calcular la ganancia óptima K](/content/figures/eng-editorial/c2-m8-estructura-lqr.svg)
 
 ## Aprende construyendo
 

@@ -172,7 +172,7 @@ La ecuación diferencial da el mismo pico que el fasor. La diferencia es que el 
 | \(Z = 28.85\) | Sumaste 10 y 18.85 como números reales | Son perpendiculares: \(\sqrt{10^2+18.85^2}\). |
 | Ángulo de I: +8.9° | Sumaste los ángulos al dividir | Al dividir se **restan**. |
 
-### Tema 3: Ejercicios propuestos · Integración · 60 min
+### Tema 3: Práctica de fasores, impedancias y conversiones AC · Integración · 60 min
 
 #### Explicación
 

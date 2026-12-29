@@ -16,12 +16,7 @@ La linealización aproxima una ecuación diferencial no lineal alrededor de un p
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  NL["Modelo no lineal: x' = f(x,u)"] --> OP["Punto de operacion (x0, u0)"]
-  OP --> JAC["Jacobiano df/dx, df/du"]
-  JAC --> LIN["Modelo lineal: dx' = A dx + B du"]
-```
+![Flujo de linealización de un modelo no lineal mediante punto de operación y matrices jacobianas](/content/figures/eng-editorial/c1-m6-linealizacion-jacobiano.svg)
 
 ### Antes de empezar: el problema en palabras y los símbolos
 

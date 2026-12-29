@@ -4,19 +4,7 @@
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  M1["M1 Muestreo y G(z)"] --> M2["M2 Estabilidad z y Jury"]
-  M2 --> M3["M3 PID digital"]
-  M3 --> M4["M4 Espacio de estados"]
-  M4 --> M5["M5 Transicion e^(At)"]
-  M5 --> M6["M6 Controlab. y Observab."]
-  M6 --> M7["M7 Observadores"]
-  M7 --> M8["M8 LQR"]
-  M8 --> M9["M9 Kalman"]
-  M9 --> M10["M10 Diofantica"]
-  M10 --> M11["M11 Proyecto"]
-```
+![Mapa de módulos de Control 2: muestreo y G(z) hasta LQR, Kalman y proyecto digital](/content/figures/eng-editorial/c2-m0-ruta-control-moderno.svg)
 
 ## Cómo empezar aquí
 

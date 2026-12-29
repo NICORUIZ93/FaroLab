@@ -165,7 +165,7 @@ Al estrechar el pulso, la lectura se acerca a 1,5. Eso es lo que quiere decir «
 | Activa entre 2 y 6 | Dividiste solo uno de los extremos | Iguala el argumento **completo** en cada punto y despeja. |
 | Dura 4 en vez de 1 | Pensaste que \(2t\) estira | Un factor mayor que 1 comprime: el tiempo pasa más rápido. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Práctica de operaciones temporales y señales singulares · Aplicación · 60 min
 
 #### Explicación
 

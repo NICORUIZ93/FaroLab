@@ -23,18 +23,7 @@ Un sistema de control en lazo cerrado mide la salida real, la compara con la ref
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  M1["M1 EDO y G(s)"] --> M2["M2 Diagramas de bloques"]
-  M2 --> M5["M5 Modelado fisico"]
-  M5 --> M8["M8 Segundo orden"]
-  M8 --> M11["M11 Routh"]
-  M11 --> M13["M13 Lugar de raices"]
-  M13 --> M14["M14 PID"]
-  M14 --> M16["M16 Bode"]
-  M16 --> M17["M17 Nyquist"]
-  M17 --> M18["M18 Compensacion"]
-```
+![Mapa del curso de Control Clásico desde EDO y G(s) hasta compensación en frecuencia](/content/figures/eng-editorial/c1-m0-ruta-control-clasico.svg)
 
 ### Repaso previo por enlace (Fuente Única de Verdad)
 - **Números complejos y forma polar/Euler:** consulta `matematicas-base` (Módulo 7).

@@ -16,14 +16,7 @@ El error en estado estacionario \(e_{ss}\) mide la diferencia entre la referenci
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  R["r"] --> S["suma: e = r - y"]
-  S --> G["G(s)"]
-  G --> Y["y"]
-  Y --> S
-  S -. error .-> E["e(inf) = lim s->0 de s E(s)"]
-```
+![Lazo cerrado unitario y cálculo del error en estado estacionario mediante el teorema del valor final](/content/figures/eng-editorial/c1-m10-error-estado-estacionario.svg)
 
 ### Antes de empezar: el problema en palabras y los símbolos
 

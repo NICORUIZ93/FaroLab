@@ -19,18 +19,13 @@ El calor sale del chip como el agua por tubos en serie. Cada tubo delgado hace s
 | \(T_A\) | Temperatura del aire **dentro** de la caja |
 | *Dead-time* | Pausa entre apagar un interruptor y encender su pareja |
 
-### Tema 1: Marco teórico y modelo térmico · Aplicación · 30 min
+### Tema 1: Modelo térmico RθJA, disipadores y gate drivers bootstrap · Aplicación · 30 min
 
 #### Explicación
 
 El límite real de corriente de un semiconductor de potencia no suele ser eléctrico, sino la **temperatura máxima de unión** (\(T_{J,\max}\), típicamente \(150^\circ\text{C}\) o \(175^\circ\text{C}\); en diseño conservador se limita a \(T_J \le 125^\circ\text{C}\)). En estado estacionario, el flujo de calor \(P_D\) (en vatios) desde la unión hasta el ambiente es análogo a la ley de Ohm:
 
-```mermaid
-flowchart LR
-    TJ["TJ (Unión)"] -->|"R_theta_JC"| TC["TC (Cápsula)"]
-    TC -->|"R_theta_CS"| TS["TS (Disipador)"]
-    TS -->|"R_theta_SA"| TA["TA (Ambiente)"]
-```
+![Circuito térmico equivalente de unión a ambiente con resistencias RθJC, RθCS y RθSA](/content/figures/eng-editorial/epot-m2-circuito-termico.svg)
 
 $$T_J - T_A = P_D \cdot \left(R_{\theta JC} + R_{\theta CS} + R_{\theta SA}\right) = P_D \cdot R_{\theta JA}$$
 
@@ -77,7 +72,7 @@ paso: \(40+10\cdot5{,}5=95\) °C.
 
 ---
 
-### Tema 2: Ejemplo resuelto · Aplicación · 25 min
+### Tema 2: Dimensionamiento térmico de disipador y resistencia de puerta · Aplicación · 25 min
 
 #### Explicación
 
@@ -200,7 +195,7 @@ La tercera línea de la salida es el embalamiento térmico: si \(R_\theta\) es d
 | En la mesa funciona y en la caja se quema | Usaste 25 °C de ambiente | \(T_A\) es el aire dentro de la caja cerrada. |
 | Con dos MOSFET en un disipador calculas uno | Cada uno aporta su calor | Por el disipador pasa la **suma** de los dos. |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 40 min
+### Tema 3: Práctica de cálculo térmico y circuitos de disparo · Aplicación · 40 min
 
 #### Explicación
 

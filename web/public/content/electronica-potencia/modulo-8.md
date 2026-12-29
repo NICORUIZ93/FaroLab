@@ -19,7 +19,7 @@ Un panel solar da continua y tu nevera necesita alterna. El inversor la fabrica 
 | \(f_s\) | Frecuencia a la que conmutan los interruptores |
 | THD | Cuánta basura queda mezclada con la senoide |
 
-### Tema 1: Marco teórico y ecuaciones exactas · Experto · 30 min
+### Tema 1: Inversores Puente H, modulación SPWM, SVPWM y THD · Experto · 30 min
 
 #### Explicación
 
@@ -71,7 +71,7 @@ paso: \(0{,}8\cdot400=320\) V.
 
 ---
 
-### Tema 2: Ejemplo resuelto · Experto · 25 min
+### Tema 2: Cálculo de tensión fundamental y armónicos en inversor SPWM · Experto · 25 min
 
 #### Explicación
 
@@ -184,7 +184,7 @@ El mismo filtro no arregla la onda cuadrada: su primera basura está en 180 Hz, 
 | \(m_a = 1{,}13\) con fuente de 150 V | No alcanza | Sube la fuente: sobremodular trae armónicos bajos. |
 | Los dos interruptores de una rama explotan | Condujeron a la vez | Falta el tiempo muerto del módulo 2. |
 
-### Tema 3: Ejercicios propuestos · Experto · 40 min
+### Tema 3: Práctica de inversores monofásicos y trifásicos · Experto · 40 min
 
 #### Explicación
 

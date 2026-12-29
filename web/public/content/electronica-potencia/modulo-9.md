@@ -23,13 +23,7 @@ Un diseño real no es una fórmula: es una cadena donde cada decisión cambia la
 
 Un sistema portátil de conversión de energía parte de una batería de \(48\ \text{V}\), regula un bus intermedio estable de \(24\ \text{V}\) mediante un **Buck síncrono** y alimenta una carga AC mediante un **inversor puente H SPWM**:
 
-```mermaid
-flowchart LR
-    BAT["Batería 48 V DC"] --> BUCK["Buck Síncrono (24 V DC)"]
-    BUCK --> BUS["Bus DC + C_bus"]
-    BUS --> INV["Puente H SPWM"]
-    INV --> CARGA["Carga AC 12 Vrms, 50 Hz"]
-```
+![Arquitectura del proyecto integrador: batería 48 V, Buck síncrono 24 V, bus DC e inversor Puente H SPWM](/content/figures/eng-editorial/epot-m9-arquitectura-240w.svg)
 
 La secuencia de ingeniería exige: (1) fijar el presupuesto de potencia de salida hacia atrás (de la carga a la batería), (2) dimensionar \(L\) y \(C\) del Buck, (3) calcular pérdidas y verificar \(T_J \le 125^\circ\text{C}\), y (4) verificar el índice de modulación \(m_a\) y el rizado de \(2 f_1\) en el bus DC.
 

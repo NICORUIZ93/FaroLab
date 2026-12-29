@@ -16,17 +16,7 @@
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  U["u"] --> B["B"]
-  B --> SUM["suma"]
-  SUM --> INT["integrador"]
-  INT --> X["x"]
-  X --> C["C"]
-  C --> Y["y"]
-  X --> A["A"]
-  A --> SUM
-```
+![Diagrama de bloques canónico en espacio de estados ẋ = Ax + Bu, y = Cx](/content/figures/eng-editorial/c2-m4-diagrama-espacio-estados.svg)
 
 ## Aprende construyendo
 

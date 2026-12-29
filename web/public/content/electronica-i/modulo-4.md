@@ -220,7 +220,7 @@ con 2,2 µF: el programa cuenta 1 pulsaciones
 | \(\tau = 11\,\text{k}\cdot C\) presionado | Sumaste las resistencias | Vistas desde el capacitor están en **paralelo**. |
 | Fórmula con \(5e^{-t/\tau}\) | Supusiste que empieza en 0 | Empieza en 0.45: el salto es \(5-0.45\). |
 
-### Tema 3: Ejercicios propuestos · Aplicación · 60 min
+### Tema 3: Práctica de transitorios de primer orden RC y RL · Aplicación · 60 min
 
 #### Explicación
 

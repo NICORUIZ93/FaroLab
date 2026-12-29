@@ -16,12 +16,7 @@ Las leyes de conservación (Newton para traslación y rotación, Kirchhoff para 
 
 **Diagrama del tema:**
 
-```mermaid
-flowchart LR
-  SIS["Sistema fisico"] --> LEY["Leyes: Newton / Kirchhoff"]
-  LEY --> EDO["Ecuaciones diferenciales"]
-  EDO --> G["Funcion de transferencia G(s)"]
-```
+![Proceso de modelado físico desde leyes de Newton y Kirchhoff hasta G(s)](/content/figures/eng-editorial/c1-m5-modelado-fisico.svg)
 
 ### Antes de empezar: el problema en palabras y los símbolos
 

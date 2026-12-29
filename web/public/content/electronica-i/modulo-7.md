@@ -205,7 +205,7 @@ con divisor y RE, β = 250: Ic = 1.96 mA   Vce = 6.34 V
 | \(I_B = 158\ \mu\text{A}\) en el segundo | Olvidaste el \((\beta+1)\) | \(R_E\) se ve desde la base multiplicada por \(\beta+1\). |
 | \(V_B = 2.1\) V medidos no coinciden | El divisor es muy débil | \(R_{th}\) debe ser bastante menor que \((\beta+1)R_E\). |
 
-### Tema 3: Ejercicios propuestos · Integración · 60 min
+### Tema 3: Práctica de polarización DC y punto Q del BJT · Integración · 60 min
 
 #### Explicación
 
