@@ -1,6 +1,6 @@
 # Módulo 0: Conceptos básicos: carga, corriente, tensión, potencia y energía
 
-> **Contrato del curso:** Circuitos I cubre circuitos resistivos de corriente directa (M0–M3: leyes básicas, análisis nodal/mallas y teoremas) y circuitos con elementos almacenadores en el dominio del tiempo (M4–M7: capacitores, inductores y transitorios RC/RL/RLC). No cubre régimen sinusoidal permanente con fasores (`circuitos-ii`) ni amplificadores operacionales o semiconductores (`electronica-i`).
+> **Qué aprendes:** circuitos de corriente continua (la de una pila): primero con resistencias y después con capacitores e inductores, que tardan en cargarse. La corriente alterna se ve en [Circuitos II](/curso/circuitos-ii/0) y los amplificadores en [Electrónica I](/curso/electronica-i/0).
 
 > 📖 **Tu libro de texto:** Alexander y Sadiku, *Fundamentos de circuitos eléctricos* (5.ª ed.), en tu biblioteca (`53_Libros/Electrónica/Circuitos eléctricos`, en Drive o el disco Toshiba). Cada capítulo de este curso sigue un capítulo del libro, en el mismo orden y con la misma notación. Las páginas son las del **visor de PDF**: página del índice + 22. Las respuestas de los problemas impares están en el Apéndice D, desde la **página 829 del PDF**. Si quieres más práctica, en la misma carpeta tienes Hayt, Dorf, Boylestad y el Schaum de Edminister.
 

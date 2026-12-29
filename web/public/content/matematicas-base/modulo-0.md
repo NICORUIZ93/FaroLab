@@ -1,6 +1,6 @@
 # Módulo 0: Números con signo y fracciones
 
-> **Contrato del curso:** este curso es la base de toda la ruta de Ingeniería (de aquí a Ogata). No cubre cálculo (`calculo`), matrices (`algebra-lineal`) ni circuitos (`circuitos-i`), aunque los usa como ejemplos. Es el dueño de los números complejos (capítulos 5 y 7).
+> **Para quién es:** para empezar de cero. No necesitas haber hecho ningún otro curso: aquí comienza toda la ruta de Ingeniería.
 
 > 📖 **Tu libro de texto:** Zill y Dewar, *Álgebra, trigonometría y geometría analítica* (3.ª ed.), en tu biblioteca (`53_Libros/Matemáticas/Álgebra`, en Drive o el disco Toshiba). Cada capítulo te dice qué sección leer, qué ejemplos resueltos estudiar y qué problemas resolver. Las páginas son las del **visor de PDF**: página del índice + 16. Las respuestas de los problemas impares están al final, desde la **página 726 del PDF**. Para operaciones con fracciones desde cero tienes también la *Aritmética* de Baldor en la misma carpeta.
 

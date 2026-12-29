@@ -8,27 +8,27 @@
 
 Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los talleres traen además un programa corto de **Python** para comprobar tu cuenta: es opcional. Para usarlo, instala una sola vez las librerías con `python3 -m pip install numpy scipy matplotlib sympy`.
 
-> **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
-> - **Qué NO cubre (Fuente Única de Verdad):** No re-enseña Laplace (`senales-sistemas` M5–M8), complejos (`matematicas-base` M7) ni álgebra matricial (`algebra-lineal`). Las evaluaciones y parciales van al final como anexos (M19–M20).
+> **Antes de este curso:** [Señales y Sistemas](/curso/senales-sistemas/0) (transformada de Laplace), números complejos ([Matemáticas Base, módulo 7](/curso/matematicas-base/7)) y [Álgebra Lineal](/curso/algebra-lineal/0). Los módulos 19 y 20 son exámenes resueltos.
 
 Este curso empieza en cero y termina en el nivel de Ogata: cada fórmula se deduce antes de usarse. Aquí tienes el mapa, el método de estudio y el plan para llegar al examen.
 
-**Objetivo:** Trazar la ruta de modelado, análisis de estabilidad y diseño de controladores para un sistema físico dado su diagrama o ecuación.
+**Objetivo:** saber de qué trata el control y en qué orden lo vas a aprender.
 
-#### Problema de apertura
-Tienes un motor de corriente continua cuya velocidad cae cada vez que aplicas una carga mecánica. ¿Por qué medir solo la entrada no basta para mantener la velocidad constante, y qué bloque matemático necesitas construir antes de diseñar un compensador?
+#### Un ejemplo antes de empezar
+Cuando te duchas, tocas el agua, notas que está fría, giras la llave un poco, vuelves a tocar y corriges. Eso es **controlar**: mirar cómo va el resultado, compararlo con lo que quieres y corregir.
 
-#### Marco teórico y modelo mental
-Un sistema de control en lazo cerrado mide la salida real, la compara con la referencia deseada y calcula una acción correctiva para reducir el error y rechazar perturbaciones sin volverse inestable. Modelar en \(s\) permite ubicar polos y márgenes de estabilidad con precisión matemática antes de implementar el controlador.
+Con un motor pasa igual. Le das un voltaje y gira a cierta velocidad, pero si le pones peso se frena. Si nadie mide la velocidad, nadie se entera. Un **sistema de control en lazo cerrado** la mide, la compara con la que pediste y ajusta el voltaje solo.
+
+En este curso aprendes a describir con ecuaciones cómo responde un aparato y a diseñar la corrección para que llegue a lo que pides sin ponerse a oscilar. Las palabras nuevas, como polo o estabilidad, se explican cuando aparecen.
 
 **Diagrama del tema:**
 
 ![Mapa del curso de Control Clásico desde EDO y G(s) hasta compensación en frecuencia](/content/figures/eng-editorial/c1-m0-ruta-control-clasico.svg)
 
-### Repaso previo por enlace (Fuente Única de Verdad)
-- **Números complejos y forma polar/Euler:** consulta `matematicas-base` (Módulo 7).
-- **Transformada de Laplace e inversa por fracciones parciales:** consulta `senales-sistemas` (Módulos 5–8).
-- **Espacio de estados, controlabilidad, LQR y control digital:** continúa después en `control-2`.
+### Si algo de esto no te suena, repásalo antes
+- **Números complejos:** [Matemáticas Base, módulo 7](/curso/matematicas-base/7).
+- **Transformada de Laplace:** [Señales y Sistemas, módulos 5 a 8](/curso/senales-sistemas/5).
+- **Después de este curso:** el control digital y el espacio de estados siguen en [Control 2](/curso/control-2/0).
 
 ### Tema 1: El mapa del curso
 

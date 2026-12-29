@@ -17,17 +17,17 @@ Los comandos son los mismos en Windows, macOS y Linux; en Windows escribe `gradl
 **Sigues con:** [Módulo 1: Una base de datos por servicio](/curso/spring-microservices/1).
 
 
-**Si usas Mac (una sola vez en todo el curso):** para que la Terminal ignore comentarios `#` al pegar comandos en cualquier ventana futura, ejecuta una vez:
-
-```bash
-echo 'setopt interactivecomments' >> ~/.zshrc && source ~/.zshrc
-```
-
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#java)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
 Este curso usa **Java con Spring**. El código va en IntelliJ IDEA o VS Code, en archivos `.java`, y el proyecto se ejecuta con `mvn` o `./gradlew`. Lo que debes instalar está más abajo en este módulo.
+
+**Si usas Mac (una sola vez en todo el curso):** para que la Terminal ignore comentarios `#` al pegar comandos en cualquier ventana futura, ejecuta una vez:
+
+```bash
+echo 'setopt interactivecomments' >> ~/.zshrc && source ~/.zshrc
+```
 
 ## Aprende construyendo
 

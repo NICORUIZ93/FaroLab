@@ -8,8 +8,7 @@
 
 Este curso se resuelve con **papel, lápiz y una calculadora científica**. Los talleres traen además un programa corto de **Python** para comprobar tu cuenta: es opcional. Para usarlo, instala una sola vez las librerías con `python3 -m pip install numpy scipy matplotlib sympy`.
 
-> **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
-> - **Qué NO cubre (Fuente Única de Verdad):** No re-enseña complejos (`matematicas-base` M7), análisis DC (`circuitos-i`) ni semiconductores (`electronica-i`).
+> **Antes de este curso:** [Circuitos I](/curso/circuitos-i/0) y los números complejos ([Matemáticas Base, módulo 7](/curso/matematicas-base/7)).
 
 **Objetivo:** saber qué cambia al pasar de continua a alterna y comprobar, con 10 preguntas, que tienes las bases para empezar.
 

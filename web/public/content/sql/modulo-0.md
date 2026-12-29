@@ -5,12 +5,6 @@
 **Sigues con:** [Módulo 1: Filtrar, ordenar y paginar resultados: WHERE, ORDER BY y LIMIT](/curso/sql/1).
 
 
-**Si usas Mac (una sola vez en todo el curso):** para que la Terminal ignore comentarios `#` al pegar comandos en cualquier ventana futura, ejecuta una vez:
-
-```bash
-echo 'setopt interactivecomments' >> ~/.zshrc && source ~/.zshrc
-```
-
 ## Punto de partida
 
 **Instala SQLite desde cero**
@@ -25,6 +19,12 @@ Comprueba con `sqlite3 --version`. Si dice que no encuentra el comando, cierra l
 
 ```bash
 mkdir -p ~/labs/sql/aurora/m00 && cd ~/labs/sql/aurora/m00
+```
+
+**Si usas Mac (una sola vez en todo el curso):** para que la Terminal ignore comentarios `#` al pegar comandos en cualquier ventana futura, ejecuta una vez:
+
+```bash
+echo 'setopt interactivecomments' >> ~/.zshrc && source ~/.zshrc
 ```
 
 ## Aprende construyendo

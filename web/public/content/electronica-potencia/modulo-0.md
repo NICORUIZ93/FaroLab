@@ -1,7 +1,8 @@
 # Módulo 0: Orientación y Puerta de Entrada
 
-> **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
-> - **Qué NO cubre (Fuente Única de Verdad):** No cubre máquinas rotativas (Máquinas Eléctricas) ni control vectorial FOC (Accionamientos Eléctricos).
+> **Antes de este curso:** [Circuitos I](/curso/circuitos-i/0), [Circuitos II](/curso/circuitos-ii/0) y [Electrónica I](/curso/electronica-i/0). No se estudian los motores por dentro ni su control avanzado.
+
+El cargador de tu celular recibe la corriente del enchufe y la convierte en la poca tensión que la batería necesita, sin calentarse demasiado. Lo logra con un interruptor que se abre y se cierra miles de veces por segundo. De eso trata este curso: **cambiar la energía eléctrica de una forma a otra desperdiciando lo menos posible**.
 
 **Objetivo:** Ubicar la arquitectura completa de la electrónica de potencia y verificar mediante 10 problemas numéricos que dominas las bases de circuitos AC/DC, inductores, capacitores y semiconductores antes de diseñar convertidores reales.
 

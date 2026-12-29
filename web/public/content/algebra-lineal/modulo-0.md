@@ -1,6 +1,6 @@
 # Módulo 0: Vectores y producto punto
 
-> **Contrato del curso:** este curso cubre vectores, matrices, sistemas lineales, determinantes, rango y autovalores, con la mira puesta en las **variables de estado** de Control Moderno (Ogata). Supone Matemáticas Base (sobre todo sistemas 2×2 y 3×3, Capítulo 4, y números complejos, Capítulo 5). No cubre cálculo vectorial (`calculo`).
+> **Antes de este curso:** [Matemáticas Base](/curso/matematicas-base/0), sobre todo sistemas de ecuaciones ([módulo 4](/curso/matematicas-base/4)) y números complejos ([módulo 5](/curso/matematicas-base/5)).
 
 > 📖 **Tu libro de texto:** David C. Lay, *Álgebra lineal y sus aplicaciones* (4.ª ed.), en tu biblioteca (`53_Libros/Matemáticas/Álgebra`, en Drive o el disco Toshiba). Cada capítulo te dice qué sección leer, qué ejemplos estudiar y qué ejercicios resolver. Las páginas son las del **visor de PDF**: página del índice + 18. Las respuestas de los ejercicios impares empiezan en la **página 527 del PDF**. Como libro de consulta tienes también el Grossman en la misma carpeta.
 

@@ -1,6 +1,6 @@
 # Módulo 0: Carga eléctrica, ley de Coulomb y campo eléctrico
 
-> **Contrato del curso:** este curso sigue el libro **Serway y Jewett, *Física: Electricidad y Magnetismo* (9.ª ed.)**, capítulo por capítulo. Supone Matemáticas Base (vectores con componentes, notación científica) y Cálculo (derivadas e integrales sencillas). Es el puente entre la física y los circuitos: de aquí salen \(i = C\,\frac{dv}{dt}\), \(v = L\,\frac{di}{dt}\) y la ley de Ohm.
+> **Antes de este curso:** [Matemáticas Base](/curso/matematicas-base/0) (vectores y notación científica) y [Cálculo](/curso/calculo/0) (derivadas e integrales sencillas). Sigue capítulo a capítulo el libro de Serway y Jewett y es el puente hacia los circuitos.
 
 > 📖 **Tu libro para este curso.** En tu biblioteca (Drive o disco Toshiba): `53_Libros/Física/Electricidad y magnetismo/Física - Electricidad y Magnetismo (9na ed.) - Serway y Jewett.pdf`. **Ojo con la numeración:** el índice del libro dice «Capítulo 1, 2, 3…», pero dentro del PDF los capítulos aparecen como **23, 24, 25…** (la numeración del original en inglés). El capítulo 1 del índice es el 23 del PDF, el 2 es el 24, y así hasta el 12, que es el 34. Para saltar a una página: **página del PDF = página del índice + 8**. Las respuestas de los problemas impares están desde la **página 378 del PDF**.
 

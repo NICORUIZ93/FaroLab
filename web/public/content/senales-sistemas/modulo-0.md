@@ -1,7 +1,6 @@
 # Módulo 0: Señales: clasificación, energía y potencia
 
-> **Contrato del curso (Regla 1 y 2 — Grafo de Dependencias)**
-> - **Qué NO cubre (Fuente Única de Verdad):** **Es dueño único de Transformada de Laplace (M5–M8).** No cubre diseño de controladores en lazo cerrado (`control-1`).
+> **Qué es nuevo aquí:** la transformada de Laplace se enseña en este curso (módulos 5 a 8). El diseño de controladores viene después, en [Control 1](/curso/control-1/0).
 
 **Vienes de:** [Circuitos II, módulo 6](/curso/circuitos-ii/6) — ya analizas circuitos en tiempo y frecuencia.
 

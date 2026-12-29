@@ -7,17 +7,17 @@ Este curso empieza de cero y no depende de ningún otro: solo necesitas una term
 **Sigues con:** [Módulo 1: Pods: la unidad mínima, su ciclo de vida y cómo depurarlos](/curso/kubernetes/1).
 
 
-**Si usas Mac (una sola vez en todo el curso):** para que la Terminal ignore comentarios `#` al pegar comandos en cualquier ventana futura, ejecuta una vez:
-
-```bash
-echo 'setopt interactivecomments' >> ~/.zshrc && source ~/.zshrc
-```
-
 ## Cómo empezar aquí
 
 ¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#term)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
 
 Este curso se trabaja en la **terminal** con sus comandos; los archivos de configuración (`.yaml`, `.json`) se editan en VS Code. Lo que debes instalar está más abajo en este módulo.
+
+**Si usas Mac (una sola vez en todo el curso):** para que la Terminal ignore comentarios `#` al pegar comandos en cualquier ventana futura, ejecuta una vez:
+
+```bash
+echo 'setopt interactivecomments' >> ~/.zshrc && source ~/.zshrc
+```
 
 ## Aprende construyendo
 
