@@ -14,6 +14,8 @@ En Matemáticas Base resolviste sistemas 2×2 y 3×3 eliminando a mano. Aquí co
 
 #### Explicación
 
+![Las tres operaciones elementales de fila sobre la matriz aumentada [A|b] que conservan exactamente el conjunto solución](/content/figures/math-editorial/al-m2-operaciones-elementales.svg)
+
 > 📖 Lay 1.1 (PDF 20–29): sistemas, matriz aumentada y operaciones elementales de fila. Estudia el **Ejemplo 1.1.1**.
 
 **Para qué sirve:** dejar de arrastrar las letras \(x, y, z\) y trabajar solo con los números, que es lo que hace una computadora.
@@ -52,6 +54,8 @@ Aplica \(F_2 \leftarrow F_2 - 2F_1\) a la matriz de arriba.
 ### Tema 2: Eliminación de Gauss y sustitución hacia atrás · Aplicación · 50 min
 
 #### Explicación
+
+![Flujo de eliminación gaussiana hacia adelante hasta matriz triangular superior U y sustitución hacia atrás](/content/figures/math-editorial/al-m2-gauss-sustitucion.svg)
 
 > 📖 Lay 1.2 (PDF 30–39): reducción por filas y formas escalonadas. Estudia los **Ejemplos 1.2.1–1.2.4**; el 1.2.3 es el algoritmo completo, paso a paso.
 
@@ -109,6 +113,8 @@ Ambas anulan el 1 de la columna 2 (la segunda da \(1 - 1 = 0\)), pero la primera
 ### Tema 3: Cuántas soluciones: única, ninguna o infinitas · Aplicación · 40 min
 
 #### Explicación
+
+![Los tres casos geométricos de un sistema lineal 2x2: solución única (cruce), sin solución (paralelas) e infinitas (coincidentes)](/content/figures/math-editorial/al-m2-tres-casos-solucion.svg)
 
 > 📖 Lay 1.1 y 1.2 (PDF 25–26 y 38): existencia y unicidad. Estudia los **Ejemplos 1.1.2–1.1.3** y **1.2.5**; en 1.5 (PDF 61–66) ves la forma de las soluciones infinitas (forma paramétrica).
 

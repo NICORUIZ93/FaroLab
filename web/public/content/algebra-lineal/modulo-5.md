@@ -65,6 +65,8 @@ Halla los autovalores de \(\begin{pmatrix} 2 & 0 \\ 0 & -3 \end{pmatrix}\).
 
 #### Explicación
 
+![Diagonalización A = PDP⁻¹: elevar A a la potencia k se reduce a elevar cada autovalor en la diagonal D^k](/content/figures/math-editorial/al-m5-diagonalizacion-potencias.svg)
+
 > 📖 Lay 5.3 (PDF 299–305). Estudia los **Ejemplos 5.3.2** (potencias con \(PDP^{-1}\)) y **5.3.3–5.3.6** (diagonalizar o descubrir que no se puede). Los autovalores complejos están en 5.5 (PDF 313–318).
 
 **Para qué sirve:** cambiar a la base de autovectores convierte una matriz complicada en una diagonal, donde todo es fácil: potencias, exponenciales, sistemas desacoplados. Es lo que se hace en Control al pasar a la **forma modal**.
@@ -158,6 +160,8 @@ Es triangular: autovalores \(-3\) y \(-2\), ambos negativos. **Estable**, y sin 
 
 #### Explicación
 
+![Cálculo de la exponencial matricial e^(At) mediante serie de potencias y mediante diagonalización P·diag(e^(λt))·P⁻¹](/content/figures/math-editorial/al-m5-exponencial-matriz.svg)
+
 **Para qué sirve:** es la solución de \(\dot{\mathbf{x}} = A\mathbf{x}\), la ecuación de estado que usarás en control moderno.
 
 **Definición.** La misma serie de \(e^{x}\), con matrices:
@@ -202,6 +206,8 @@ Calcula \(e^{At}\) para \(A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\).
 ### Tema 5: Descomposición en valores singulares (SVD) · Experto · 45 min
 
 #### Explicación
+
+![Geometría de la descomposición SVD A = UΣVᵀ: rotación Vᵀ del círculo unitario, estiramiento por valores singulares σ₁, σ₂ y rotación U](/content/figures/math-editorial/al-m5-svd-geometria.svg)
 
 **Para qué sirve:** dice cuánto estira una matriz en cada dirección. Con eso se mide si un sistema está mal condicionado y se comprimen datos. Funciona con **cualquier** matriz, también rectangular.
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 195" width="780" height="195" role="img" aria-label="Diagonalización y potencias A^k">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1E40AF"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="780" height="195" rx="12"/>
+  <rect x="0.75" y="0.75" width="778.5" height="193.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <text x="24" y="30" class="t">Diagonalización A = P D P⁻¹: potencias Aᵏ en un solo paso</text>
+      <text x="24" y="48" class="s">En la base de autovectores P, la matriz A actúa simplemente multiplicando cada eje por su autovalor λᵢ</text>
+      <rect x="24" y="76" width="152" height="74" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="100" y="108" text-anchor="middle" class="l">P⁻¹ · x</text><text x="100" y="125" text-anchor="middle" class="ls">Pasa a base propia</text>
+      <line x1="176" y1="113" x2="218" y2="113" class="w" marker-end="url(#arr)"/>
+      <rect x="220" y="76" width="240" height="74" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/><text x="340" y="108" text-anchor="middle" class="l">Dᵏ = diag(λ₁ᵏ, λ₂ᵏ, …)</text><text x="340" y="125" text-anchor="middle" class="ls">Escala cada eje independiente</text>
+      <line x1="460" y1="113" x2="502" y2="113" class="w" marker-end="url(#arr)"/>
+      <rect x="504" y="76" width="252" height="74" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="630" y="108" text-anchor="middle" class="l">P · Dᵏ · P⁻¹ = Aᵏ</text><text x="630" y="125" text-anchor="middle" class="ls">Vuelve a base original (O(1) en k)</text>
+    </svg>

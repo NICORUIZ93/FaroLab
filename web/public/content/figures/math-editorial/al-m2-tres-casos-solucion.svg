@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 225" width="780" height="225" role="img" aria-label="Tres casos de solución de un sistema lineal">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1E40AF"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="780" height="225" rx="12"/>
+  <rect x="0.75" y="0.75" width="778.5" height="223.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <text x="24" y="30" class="t">Un sistema lineal Ax = b solo tiene tres posibilidades</text>
+      <text x="24" y="48" class="s">Nunca puede tener exactamente 2 o 3 soluciones: es 1, 0 o infinitas</text>
+      <!-- Única -->
+      <rect x="24" y="68" width="228" height="136" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <line x1="56" y1="162" x2="216" y2="88" stroke="#1E40AF" stroke-width="2.4"/>
+      <line x1="56" y1="96" x2="216" y2="156" stroke="#059669" stroke-width="2.4"/>
+      <circle cx="136" cy="126" r="5" fill="#DC2626"/>
+      <text x="138" y="192" text-anchor="middle" class="m" style="fill:#059669">Solución única (det A ≠ 0)</text>
+      <!-- Ninguna -->
+      <rect x="276" y="68" width="228" height="136" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <line x1="308" y1="150" x2="468" y2="90" stroke="#1E40AF" stroke-width="2.4"/>
+      <line x1="308" y1="172" x2="468" y2="112" stroke="#DC2626" stroke-width="2.4"/>
+      <text x="390" y="192" text-anchor="middle" class="m" style="fill:#DC2626">Sin solución (fila 0 = c ≠ 0)</text>
+      <!-- Infinitas -->
+      <rect x="528" y="68" width="228" height="136" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <line x1="560" y1="160" x2="720" y2="92" stroke="#1E40AF" stroke-width="5" opacity="0.35"/>
+      <line x1="560" y1="160" x2="720" y2="92" stroke="#059669" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="642" y="192" text-anchor="middle" class="m">Infinitas (variables libres)</text>
+    </svg>

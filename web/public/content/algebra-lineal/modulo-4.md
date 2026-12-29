@@ -14,6 +14,8 @@ Este capítulo responde una pregunta que en Control decide si un diseño es posi
 
 #### Explicación
 
+![Comparación entre vectores linealmente independientes (cubren un plano) y linealmente dependientes (colineales en una recta)](/content/figures/math-editorial/al-m4-independencia-lineal.svg)
+
 > 📖 Lay 1.7 (PDF 73–79). Estudia los **Ejemplos 1.7.1–1.7.3** (dependencia por reducción de filas) y **1.7.5–1.7.6** (por inspección).
 
 **Para qué sirve:** saber si unas ecuaciones, sensores o actuadores aportan información nueva o repiten la que ya tienes.
@@ -50,6 +52,8 @@ A\mathbf{x} = \mathbf{b} \text{ tiene solución} \iff \mathbf{b} \text{ es combi
 ### Tema 2: Rango, espacio columna y espacio nulo · Aplicación · 45 min
 
 #### Explicación
+
+![Teorema de rango-nulidad: las n columnas de A se reparten entre r dimensiones del espacio fila/columna y (n-r) del espacio nulo](/content/figures/math-editorial/al-m4-rango-nulidad.svg)
 
 > 📖 Lay 2.8 y 2.9 (PDF 164–177). Estudia los **Ejemplos 2.8.4–2.8.7** (espacio nulo y columna) y **2.9.3** (rango); en 4.6 (PDF 248–256), el **Ejemplo 4.6.2** y el teorema del rango.
 
@@ -92,6 +96,8 @@ La fila 3 es la suma de las filas 1 y 2: al eliminar queda una fila de ceros. **
 
 #### Explicación
 
+![Un mismo vector geométrico v expresado en la base canónica y en una base alternativa B mediante cambio de coordenadas](/content/figures/math-editorial/al-m4-bases-coordenadas.svg)
+
 > 📖 Lay 2.9 y 4.4 (PDF 171–173 y 234–239). Estudia los **Ejemplos 2.9.1** (coordenadas en una base) y **4.4.1–4.4.4** (sistemas de coordenadas).
 
 **Para qué sirve:** describir un vector con respecto a los ejes que más te convengan. En Control, elegir bien las variables de estado (la base) simplifica enormemente el sistema; el Capítulo 5 elige la base de los autovectores.
@@ -120,6 +126,8 @@ Como columnas forman una matriz triangular con diagonal \((1, 1, 1)\): \(\det = 
 ### Tema 4: Espacios vectoriales y subespacios · Aplicación · 40 min
 
 #### Explicación
+
+![Las tres condiciones obligatorias de un subespacio vectorial: contiene al cero, cerrado bajo suma y cerrado bajo multiplicación escalar](/content/figures/math-editorial/al-m4-subespacios-axiomas.svg)
 
 **Para qué sirve:** las señales, los polinomios y las soluciones de una ecuación diferencial se suman y se escalan igual que las flechas. Al verlos como vectores, todo lo aprendido sirve también para ellos.
 
@@ -157,6 +165,8 @@ No. \((1,0)\) está dentro, pero \(-1\cdot(1,0) = (-1,0)\) queda fuera: no es ce
 ### Tema 5: Transformaciones lineales · Aplicación · 40 min
 
 #### Explicación
+
+![Una transformación lineal T(x) = Ax preserva el origen, las líneas rectas y el paralelismo, y queda definida por T(e1) y T(e2)](/content/figures/math-editorial/al-m4-transformacion-lineal.svg)
 
 **Para qué sirve:** un sistema es lineal cuando la respuesta a una suma de entradas es la suma de las respuestas. Es la condición que permite usar matrices y función de transferencia.
 
@@ -196,6 +206,8 @@ Sí: cada salida es una combinación de \(x\) e \(y\) sin constantes ni potencia
 ### Tema 6: Ortogonalización de Gram-Schmidt · Integración · 40 min
 
 #### Explicación
+
+![Proceso de Gram-Schmidt: al restar de v2 su proyección sobre u1 se obtiene un vector u2 perpendicular a u1](/content/figures/math-editorial/al-m4-gram-schmidt.svg)
 
 **Para qué sirve:** convierte una base cualquiera en una con vectores perpendiculares, donde cada coordenada se calcula por separado con un producto punto.
 

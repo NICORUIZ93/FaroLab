@@ -77,6 +77,8 @@ Con \(\mathbf{a} = (2, -1, 2)\), calcula \(3\mathbf{a}\), \(\|\mathbf{a}\|\) y e
 
 #### Explicación
 
+![Interpretación geométrica del producto punto u·v = |u||v|cos(θ): positivo en ángulo agudo, cero en 90° y negativo en ángulo obtuso](/content/figures/math-editorial/al-m0-producto-punto.svg)
+
 > 📖 Lay 6.1 (PDF 348–355): producto interior, longitud, distancia y ortogonalidad. Estudia los **Ejemplos 6.1.1–6.1.4**; el ángulo entre vectores está al final de la sección (PDF 353).
 
 **Para qué sirve:** calcular el trabajo de una fuerza, la potencia, la componente de una fuerza en una dirección y saber si dos direcciones son perpendiculares. En procesamiento de señales mide cuánto se parecen dos señales.

@@ -14,6 +14,8 @@ Una matriz es una tabla de números, pero lo importante es lo que **hace**: tran
 
 #### Explicación
 
+![Producto Ax como combinación lineal de las columnas de A ponderadas por las componentes de x](/content/figures/math-editorial/al-m1-matriz-por-vector.svg)
+
 > 📖 Lay 1.4 (PDF 52–60): el producto \(A\mathbf{x}\) como combinación de columnas. Estudia los **Ejemplos 1.4.1** y **1.4.4** (regla fila-vector).
 
 **Para qué sirve:** escribir un sistema de ecuaciones entero como \(A\mathbf{x} = \mathbf{b}\), y aplicar una transformación a un punto.

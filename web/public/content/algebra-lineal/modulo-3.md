@@ -14,6 +14,8 @@ El determinante es un solo número que resume una matriz cuadrada: cuánto agran
 
 #### Explicación
 
+![Significado geométrico del determinante 2x2: factor de escala de área del cuadrado unitario al paralelogramo generado por las columnas de A](/content/figures/math-editorial/al-m3-determinante-area.svg)
+
 > 📖 Lay 3.1 y 3.2 (PDF 182–194). Estudia los **Ejemplos 3.1.1–3.1.3** (cofactores) y **3.2.1–3.2.3** (por reducción de filas); en 3.3 (PDF 199–201) el **Ejemplo 3.3.4** muestra el determinante como área.
 
 **Para qué sirve:** saber al instante si un sistema \(A\mathbf{x} = \mathbf{b}\) tiene solución única (\(\det A \neq 0\)), calcular inversas y, en Control, hallar autovalores (Capítulo 5).
@@ -65,6 +67,8 @@ Calcula \(\det\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}\) e interpreta.
 ### Tema 2: La matriz inversa · Aplicación · 45 min
 
 #### Explicación
+
+![La matriz inversa A⁻¹ deshace la transformación de A: A⁻¹(Ax) = x y se calcula reduciendo [A|I] a [I|A⁻¹]](/content/figures/math-editorial/al-m3-matriz-inversa.svg)
 
 > 📖 Lay 2.2 (PDF 120–128). Estudia los **Ejemplos 2.2.1–2.2.2** (inversa de 2×2) y **2.2.7** (algoritmo con \([A \mid I]\)). En 3.3, el **Ejemplo 3.3.1** es la regla de Cramer.
 

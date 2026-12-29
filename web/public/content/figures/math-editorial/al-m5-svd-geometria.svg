@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 220" width="780" height="220" role="img" aria-label="Geometría de la descomposición SVD">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1E40AF"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1E40AF; }
+      .w { fill: none; stroke: #334155; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="780" height="220" rx="12"/>
+  <rect x="0.75" y="0.75" width="778.5" height="218.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <text x="24" y="30" class="t">Descomposición en valores singulares (SVD): A = U Σ Vᵀ</text>
+      <text x="24" y="48" class="s">Cualquier matriz m × n (incluso rectangular) equivale a rotar (Vᵀ), estirar por ejes perpendiculares (Σ) y rotar (U)</text>
+      <!-- Circle -->
+      <circle cx="104" cy="134" r="44" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.2"/>
+      <line x1="104" y1="134" x2="148" y2="134" stroke="#1E40AF" stroke-width="2"/>
+      <line x1="104" y1="134" x2="104" y2="90" stroke="#059669" stroke-width="2"/>
+      <text x="104" y="198" text-anchor="middle" class="ls">Círculo unitario</text>
+      <line x1="164" y1="134" x2="226" y2="134" class="w" marker-end="url(#arr)"/>
+      <text x="195" y="124" text-anchor="middle" class="m">Vᵀ (rota)</text>
+      <!-- Stretched ellipse horizontal -->
+      <ellipse cx="322" cy="134" rx="74" ry="26" fill="#FFFBEB" stroke="#B45309" stroke-width="2.2"/>
+      <text x="322" y="138" text-anchor="middle" class="m" style="fill:#B45309">σ₁ ≥ σ₂ ≥ 0</text>
+      <text x="322" y="198" text-anchor="middle" class="ls">Σ estira cada eje</text>
+      <line x1="412" y1="134" x2="474" y2="134" class="w" marker-end="url(#arr)"/>
+      <text x="443" y="124" text-anchor="middle" class="m">U (rota)</text>
+      <!-- Tilted ellipse -->
+      <g transform="translate(610,134) rotate(-25)">
+        <ellipse cx="0" cy="0" rx="74" ry="26" fill="#ECFDF5" stroke="#059669" stroke-width="2.4"/>
+        <line x1="0" y1="0" x2="74" y2="0" stroke="#059669" stroke-width="2"/>
+        <line x1="0" y1="0" x2="0" y2="-26" stroke="#1E40AF" stroke-width="2"/>
+      </g>
+      <text x="610" y="198" text-anchor="middle" class="ls">Imagen elíptica de A</text>
+    </svg>
