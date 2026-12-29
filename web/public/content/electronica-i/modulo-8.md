@@ -169,6 +169,9 @@ Ganancia y calidad se cambian una por otra. Con \(R_E\) tienes poca ganancia, ca
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Parámetros g_m y r_π](/content/figures/circuitos/electronica-i-m8-fig2-594.svg)
@@ -269,6 +272,8 @@ En un seguidor de emisor, ¿cuál es aproximadamente su ganancia de voltaje \(A_
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice qué ocurre con los capacitores de acoplamiento en el modelo de pequeña señal AC.
 
@@ -287,8 +292,6 @@ Un alumno dejó la fuente \(+V_{CC}\) en el circuito de pequeña señal. ¿Dónd
 <summary>Ver el error y la corrección</summary>
 
 En pequeña señal solo se miran los **cambios**. La fuente es constante: su cambio es cero, o sea 0 V, y eso es tierra. Por eso \(R_C\), que físicamente va a \(V_{CC}\), aparece entre el colector y tierra.
-
-#### Ejemplos
 
 </details>
 

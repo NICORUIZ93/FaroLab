@@ -157,6 +157,9 @@ La fórmula exagera un poco el rizado, porque supone que el capacitor se descarg
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Diodo en directa](/content/figures/circuitos/e6-ej1-diodo-directa.svg)
@@ -292,6 +295,8 @@ En un rectificador en puente completo (conducen 2 diodos de \(0.7\,\text{V}\) en
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice si un Zener de \(5.1\,\text{V}\) regula cuando el divisor sin él entrega solo \(4.0\,\text{V}\).
 
@@ -310,8 +315,6 @@ Un compañero conectó el Zener de 5.1 V con el cátodo a tierra y el ánodo a \
 <summary>Ver el error y la corrección</summary>
 
 Quedó al revés: en directa se comporta como un diodo común. Para que regule va en **inversa**: el cátodo (la raya) hacia el positivo y el ánodo a tierra.
-
-#### Ejemplos
 
 </details>
 

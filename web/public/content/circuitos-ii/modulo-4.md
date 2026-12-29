@@ -285,6 +285,9 @@ potencia total en el tiempo: entre 2596 y 2596 W
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Voltaje de línea desde fase](/content/figures/circuitos/circuitos-ii-m4-fig2-894.svg)
@@ -405,6 +408,8 @@ Para el motor anterior (\(P = 16.67\,\text{kW}, \text{fp}=0.8\)), ¿qué potenci
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice la corriente que regresa por el cable neutro en una carga Y–Y perfectamente balanceada.
 
@@ -423,8 +428,6 @@ Un alumno escribió \(P_{3\phi} = V_L I_L\cos\theta\) para una carga trifásica 
 <summary>Ver el error y la corrección</summary>
 
 Falta \(\sqrt3\). Cada fase da \(V_fI_f\cos\theta\) y son tres. En estrella \(V_f = \frac{V_L}{\sqrt3}\), así que \(3\cdot\frac{V_L}{\sqrt3}I_L\cos\theta = \sqrt3\,V_LI_L\cos\theta\). Olvidarlo deja la potencia un 42 % por debajo.
-
-#### Ejemplos
 
 </details>
 

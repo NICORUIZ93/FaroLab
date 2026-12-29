@@ -266,6 +266,9 @@ Mira el precio: la curva filtrada llega tarde al salto. Un número más cercano 
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Frecuencia mínima de muestreo](/content/figures/senales/senales-sistemas-m11-fig2-187.svg)
@@ -324,6 +327,8 @@ Un polo continuo está en \(s = -2\) y se muestrea cada \(T = 0.1\,\text{s}\). �
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice dónde cae en el plano \(z\) un polo continuo estable \(s = -2\) tras muestrear con \(T = 0.1\,\text{s}\).
 
@@ -342,8 +347,6 @@ Un alumno muestreó una senoide de \(6\,\text{kHz}\) a \(8\,\text{kHz}\) y crey�
 <summary>Ver el error y la corrección</summary>
 
 Hace falta **más del doble**: más de 12 kHz. A 8 kHz las muestras son idénticas a las de una senoide de \(\lvert6-8\rvert = 2\) kHz, y ningún programa puede distinguirlas después. El filtro va **antes** de muestrear.
-
-#### Ejemplos
 
 </details>
 

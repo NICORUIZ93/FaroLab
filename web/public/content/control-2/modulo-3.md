@@ -165,6 +165,16 @@ paso: \(0{,}2\cdot 1/0{,}1=2\).
 
 Cuando el actuador **se satura** (llega a su límite físico), el integrador sigue acumulando error aunque la salida ya no pueda crecer: eso es **windup integral**, y provoca un sobrepico grande al desaturar. El **anti-windup por *clamping*** congela la suma integral mientras el actuador esté saturado.
 
+
+#### Ejemplos
+
+**Ejemplo numérico (clamping ante saturación de actuador):**
+Un actuador satura en \(u_{\max} = 10\,\text{V}\). Con error \(e[k] = 2\,\text{V}\), \(K_p = 4\) y acumulador integral \(I[k-1] = 3\,\text{V}\):
+1. Salida sin limitar: \(v[k] = 4(2) + 3 = 11\,\text{V} > 10\,\text{V}\) → se aplica \(u[k] = 10\,\text{V}\).
+2. Como el error sigue empujando en el mismo sentido de saturación, el *clamping* congela \(I[k] = I[k-1] = 3\,\text{V}\) en lugar de seguir sumando.
+
+#### Comprueba que funciona
+
 **Práctica guiada**
 
 ¿Por qué se congela la suma integral cuando el actuador alcanza la saturación?
@@ -173,8 +183,6 @@ Cuando el actuador **se satura** (llega a su límite físico), el integrador sig
 <summary>Comprobar</summary>
 
 Para evitar el *windup*: si el integrador siguiera acumulando durante la saturación, al salir de ella tardaría en "descargarse" y causaría un sobrepico. Congelarlo mantiene el lazo listo para responder. \(\checkmark\)
-
-#### Ejemplos
 
 </details>
 

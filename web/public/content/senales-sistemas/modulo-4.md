@@ -135,6 +135,9 @@ En el sistema lineal, «suma» y «juntas» son iguales. En el no lineal son dis
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Entrada cero vs estado cero](/content/figures/senales/senales-sistemas-m4-fig2-813.svg)
@@ -187,6 +190,8 @@ Calcula la respuesta al escalón \(y(t) = \int_0^t h(\tau)\,d\tau\) para \(h(t) 
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice qué parte tiende a cero en todo sistema estable.
 
@@ -205,8 +210,6 @@ Un compañero halló la respuesta de un sistema **no lineal** sumando la de entr
 <summary>Ver el error y la corrección</summary>
 
 Sumar efectos por separado es superposición, y solo la cumplen los lineales. Con \(\dot y = -y^2\), partir de \(y(0) = 2\) no da el doble que partir de 1: en \(t = 1\) valen \(\frac{2}{3}\) y \(\frac12\).
-
-#### Ejemplos
 
 </details>
 

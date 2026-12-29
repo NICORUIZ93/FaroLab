@@ -42,9 +42,8 @@ Si \(\beta I_B\) supera el límite de saturación \(I_{C,\text{sat}} \approx \fr
 **Método seguro para resolver cualquier circuito BJT en DC (3 pasos)**
 1. **Supón región activa:** \(V_{BE} = 0.7\,\text{V}\) e \(I_C = \beta I_B\) (si hay divisor de voltaje en la base, reduce primero \(R_1, R_2\) con **Thévenin** para obtener \(V_{\text{th}}\) y \(R_{\text{th}}\)).
 2. **Aplica LKV en la malla base-emisor** para despejar \(I_B\) (recuerda que por \(R_E\) baja \(I_E = (\beta + 1)I_B\)).
-3.
 
-**Comprueba la hipótesis en la malla colector-emisor:** calcula \(V_{CE} = V_{CC} - I_C R_C - I_E R_E\). Si \(V_{CE} > 0.2\,\text{V}\), la suposición activa es correcta; si sale \(\le 0.2\,\text{V}\) (o negativo), el BJT está **saturado**, fija \(V_{CE,\text{sat}} = 0.2\,\text{V}\) y recalcula \(I_{C,\text{sat}}\).
+3. **Comprueba la hipótesis en la malla colector-emisor:** calcula \(V_{CE} = V_{CC} - I_C R_C - I_E R_E\). Si \(V_{CE} > 0.2\,\text{V}\), la suposición activa es correcta; si sale \(\le 0.2\,\text{V}\) (o negativo), el BJT está **saturado**, fija \(V_{CE,\text{sat}} = 0.2\,\text{V}\) y recalcula \(I_{C,\text{sat}}\).
 
 #### Comprueba que funciona
 
@@ -209,6 +208,9 @@ con divisor y RE, β = 250: Ic = 1.96 mA   Vce = 6.34 V
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Polarización fija](/content/figures/circuitos/electronica-i-m7-fig2-594.svg)
@@ -331,6 +333,8 @@ Dos NPN idénticos en Darlington (\(\beta_1 = \beta_2 = 100\), \(V_{BE,\text{tot
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice qué pasa si \(\beta I_B\) calculada supera \(V_{CC}/R_C\).
 
@@ -349,8 +353,6 @@ Un compañero calculó \(I_C = \beta I_B\) y obtuvo \(V_{CE} = -5\,\text{V}\). �
 <summary>Ver el error y la corrección</summary>
 
 Con una sola fuente positiva, \(V_{CE}\) no puede ser negativa. El resultado avisa que el transistor está **saturado**: \(V_{CE}\approx0.2\) V, y la corriente la fija la resistencia, \(I_C = \frac{V_{CC}-0.2}{R_C}\), no \(\beta\).
-
-#### Ejemplos
 
 </details>
 

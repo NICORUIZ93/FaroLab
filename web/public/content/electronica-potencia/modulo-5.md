@@ -80,9 +80,8 @@ Diseña un convertidor Boost en CCM para elevar \(V_i = 12\ \text{V}\) a \(V_o =
 2. **Inductancia y capacitancia:**
    $$\Delta I_L = 0{,}25 \times 6{,}0 = 1{,}50\ \text{A} \implies L = \frac{V_i D}{\Delta I_L f_s} = \frac{12 \times (2/3)}{1{,}50 \times 100\times 10^3} \approx 53{,}33\ \mu\text{H}$$
    $$C \ge \frac{I_o D}{\Delta V_o f_s} = \frac{2{,}0 \times (2/3)}{0{,}10 \times 100\times 10^3} \approx 133{,}33\ \mu\text{F}$$
-3.
 
-**Frecuencia del cero en el semiplano derecho (usando \(L = 53{,}33\ \mu\text{H}\)):**
+3. **Frecuencia del cero en el semiplano derecho (usando \(L = 53{,}33\ \mu\text{H}\)):**
    $$f_{z,\text{RHP}} = \frac{R (1 - D)^2}{2\pi L} = \frac{18 \times (1/3)^2}{2\pi \times 53{,}33\times 10^{-6}} = \frac{2{,}0}{3{,}351\times 10^{-4}} \approx 5968\ \text{Hz} \approx 5{,}97\ \text{kHz}$$
 
 **Comprobación física:** La potencia de entrada \(12\ \text{V} \times 6{,}0\ \text{A} = 72\ \text{W}\) iguala a \(P_o\). El lazo de control no debe superar \(f_{z,\text{RHP}}/4 \approx 1{,}49\ \text{kHz}\) de ancho de banda para mantener margen de fase positivo.

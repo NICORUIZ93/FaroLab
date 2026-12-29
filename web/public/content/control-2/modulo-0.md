@@ -58,6 +58,8 @@ paso: \(1/0{,}02=50\) Hz.
 
 Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empieza el módulo 1. Si fallas alguna, el enlace te lleva justo al tema que te falta: repásalo y vuelve.
 
+
+#### Ejemplos
 **Pregunta 1**
 Un polo está en \(s = -3+4j\). ¿El sistema es estable? ¿Cuál es su frecuencia natural?
 
@@ -175,8 +177,6 @@ Una señal tiene 10 Hz. ¿Con cuántas muestras por segundo, como mínimo, hay q
 Más de 20. Con 20 o menos, se confunde con una señal más lenta.
 
 **Si fallaste:** [Señales y Sistemas, módulo 11](/curso/senales-sistemas/11).
-
-#### Ejemplos
 
 </details>
 ## Autoevaluación del capítulo

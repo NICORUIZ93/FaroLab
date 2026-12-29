@@ -152,6 +152,9 @@ mayor diferencia en g(t): 1.8e-15
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Polos reales distintos](/content/figures/senales/senales-sistemas-m7-fig2-704.svg)
@@ -223,6 +226,8 @@ Luego \(\frac{2}{s} - \frac{2(s+1) + 2}{(s+1)^2+2^2} \implies \mathbf{\bigl[2 - 
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice qué forma temporal produce un polo complejo en \(s = -2 \pm j3\).
 
@@ -241,8 +246,6 @@ Un alumno invirtió \(\frac{1}{(s+2)^2}\) como \(e^{-2t}\). ¿Dónde está el er
 <summary>Ver el error y la corrección</summary>
 
 \(e^{-2t}\) viene de \(\frac{1}{s+2}\). El polo repetido trae una \(t\): \(t\,e^{-2t}\). Comprueba en \(t = 0\): \(\lim_{s\to\infty}\frac{s}{(s+2)^2} = 0\), y \(t\,e^{-2t}\) vale 0, mientras que \(e^{-2t}\) vale 1.
-
-#### Ejemplos
 
 </details>
 

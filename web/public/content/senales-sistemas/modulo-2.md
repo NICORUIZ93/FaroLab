@@ -133,6 +133,9 @@ El programa solo puede **refutar**: un contraejemplo basta para decir «no». Pa
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Prueba de linealidad](/content/figures/senales/senales-sistemas-m2-fig2-44.svg)
@@ -208,6 +211,8 @@ Analiza linealidad, invarianza, causalidad y estabilidad BIBO de \(y(t) = 3x(t -
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice si \(y(t) = 2x(t) + 3\) es lineal.
 
@@ -226,8 +231,6 @@ Un compañero dijo que \(y(t) = t\,x(t)\) es invariante en el tiempo porque es l
 <summary>Ver el error y la corrección</summary>
 
 Son propiedades distintas. Retrasa la entrada 1 s: la salida es \(t\,x(t-1)\). Retrasa la salida 1 s: \((t-1)\,x(t-1)\). No coinciden, así que **no** es invariante. Es un amplificador cuya ganancia crece con el reloj.
-
-#### Ejemplos
 
 </details>
 

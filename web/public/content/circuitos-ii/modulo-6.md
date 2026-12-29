@@ -24,12 +24,19 @@ Aquí usas los cinco módulos en un caso que un técnico electricista resuelve e
 
 #### Explicación
 
+Corregir el factor de potencia añade un banco de capacitores en paralelo para compensar parte de la potencia reactiva inductiva sin alterar la potencia activa \(P\).
+
+#### Ejemplos
+
 **Procedimiento y ejemplo resuelto paso a paso**
 
 Carga de \(P = 10\,\text{kW}\) a \(220\,\text{V}_{\text{rms}}\), \(60\,\text{Hz}\), \(\text{FP}_1 = 0.8\) inductivo; llevar a \(\text{FP}_2 = 0.95\).
 - **Paso 1:** \(Q_1 = P\tan(\arccos 0.8) = 10(0.75) = 7.5\,\text{kVAR}\).
 - **Paso 2:** \(Q_2 = 10\tan(\arccos 0.95) \approx 3.29\,\text{kVAR}\).
 - **Paso 3:** \(Q_C = Q_1 - Q_2 = 4.21\,\text{kVAR} \implies C = \frac{Q_C}{\omega V^2} \approx \mathbf{231\,\mu\text{F}}\).
+
+
+#### Comprueba que funciona
 
 **Práctica guiada (predice antes de desplegar)**
 Al corregir el FP de 0.8 a 0.95 manteniendo constante \(P\), ¿sube o baja la corriente tomada de la red?
@@ -49,8 +56,6 @@ Un técnico conectó el banco de capacitores **en serie** con el motor para corr
 <summary>Ver el error y la corrección</summary>
 
 En serie, la corriente del motor pasa por el banco y la tensión se reparte entre los dos: el motor ya no recibe su tensión nominal, y puede haber sobretensión por resonancia. En **paralelo** el motor sigue igual, y el banco solo entrega los reactivos que antes traía la red.
-
-#### Ejemplos
 
 </details>
 

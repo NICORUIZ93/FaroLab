@@ -253,6 +253,9 @@ Por eso una conexión rápida necesita más ancho de banda: mandar más datos po
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Fourier de exponencial causal](/content/figures/senales/senales-sistemas-m10-fig2-813.svg)
@@ -307,6 +310,8 @@ Una señal \(x(t) = 4 + 6\cos(10t) + 2\cos(500t)\) pasa por un filtro pasa-bajas
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice qué ancho de espectro requiere un pulso temporal cada vez más estrecho.
 
@@ -325,8 +330,6 @@ Un compañero evaluó \(X(s) = \frac{1}{s-2}\) en \(s = j\omega\) y dijo que esa
 <summary>Ver el error y la corrección</summary>
 
 La señal crece sin límite y la integral de Fourier no converge: no existe. Laplace sí funciona, porque multiplica por \(e^{-\sigma t}\), pero solo con \(\sigma>2\). El cambio \(s = j\omega\) (\(\sigma = 0\)) vale únicamente si el eje imaginario está dentro de la región de convergencia.
-
-#### Ejemplos
 
 </details>
 

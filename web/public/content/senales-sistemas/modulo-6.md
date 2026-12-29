@@ -142,6 +142,9 @@ simulada: [1.     1.6321 2.    ]   fórmula: [1.0, 1.6321, 2.0]
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Desplazamiento en s](/content/figures/senales/s07-plano-s.svg)
@@ -211,6 +214,8 @@ Transforma la EDO \(y'' + 5y' + 6y = 12u(t)\) con \(y(0^-) = 1, y'(0^-) = 2\) al
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice si puedes usar el Teorema del Valor Final en \(F(s) = \frac{1}{s^2 + 4}\).
 
@@ -229,8 +234,6 @@ Un compañero aplicó el teorema del valor final a \(X(s) = \frac{1}{s(s-1)}\) y
 <summary>Ver el error y la corrección</summary>
 
 La cuenta da \(-1\), pero \(x(t) = e^t-1\) crece sin límite. El teorema solo vale si todos los polos de \(sX(s)\) tienen parte real negativa, y aquí hay uno en \(+1\). Revisa los polos **antes** de usarlo.
-
-#### Ejemplos
 
 </details>
 

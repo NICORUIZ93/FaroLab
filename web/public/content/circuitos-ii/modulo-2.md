@@ -174,6 +174,9 @@ El balance de potencia es la mejor revisión en cualquier circuito: lo que entre
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Análisis nodal en AC](/content/figures/circuitos/circuitos-ii-m2-fig2-510.svg)
@@ -296,6 +299,8 @@ Un puente de Wheatstone AC tiene en sus 4 brazos \(Z_1 = 10\,\Omega\), \(Z_2 = 2
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice si puedes sumar directamente los fasores de una fuente DC y una fuente AC de \(60\,\text{Hz}\).
 
@@ -314,8 +319,6 @@ Un compañero calculó la admitancia de un capacitor con \(X_C = 20\ \Omega\) y 
 <summary>Ver el error y la corrección</summary>
 
 Falta invertir también la \(j\). \(\frac{1}{-j20} = \frac{j}{20} = +j0.05\) S, porque \(\frac{1}{-j} = \frac{j}{-j\cdot j} = \frac{j}{1} = j\). Regla rápida: la impedancia del capacitor es negativa y su admitancia, positiva.
-
-#### Ejemplos
 
 </details>
 

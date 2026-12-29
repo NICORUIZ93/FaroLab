@@ -88,9 +88,8 @@ Un puente rectificador trifásico de 6 pulsos (diodos con caída \(V_F = 1{,}0\ 
    $$V_{\text{dc}} = 540{,}19 - 2(1{,}0) = 538{,}19\ \text{V}$$
 2. **Corriente en cada diodo y potencia DC:**
    $$I_{D,\text{rms}} = \frac{40}{\sqrt{3}} \approx 23{,}094\ \text{A}, \qquad P_{\text{dc}} = 538{,}19 \times 40 = 21\,527{,}6\ \text{W} \approx 21{,}53\ \text{kW}$$
-3.
 
-**Corriente de línea y factor de potencia:**
+3. **Corriente de línea y factor de potencia:**
 
    $$I_{L,\text{rms}} = 40\sqrt{\frac{2}{3}} \approx 32{,}660\ \text{A}$$
    $$S = \sqrt{3} \cdot V_{LL,\text{rms}} \cdot I_{L,\text{rms}} = \sqrt{3} \times 400 \times 32{,}660 \approx 22\,627{,}4\ \text{VA}$$

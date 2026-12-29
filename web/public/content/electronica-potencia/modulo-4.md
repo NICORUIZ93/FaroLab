@@ -83,9 +83,8 @@ Diseña un convertidor Buck en CCM con \(V_i = 48\ \text{V}\), \(V_o = 12\ \text
    $$D = \frac{V_o}{V_i} = \frac{12}{48} = 0{,}25, \qquad \Delta I_L = 0{,}30 \times 5{,}0 = 1{,}50\ \text{A}$$
 2. **Inductancia requerida:**
    $$L = \frac{(V_i - V_o) D}{\Delta I_L \cdot f_s} = \frac{(48 - 12) \times 0{,}25}{1{,}50 \times 100\times 10^3} = \frac{9{,}0}{150\,000} = 60{,}0\ \mu\text{H}$$
-3.
 
-**Capacitancia mínima ideal:**
+3. **Capacitancia mínima ideal:**
    $$C_{\min} = \frac{\Delta I_L}{8 \, \Delta V_{o,C} \, f_s} = \frac{1{,}50}{8 \times 0{,}024 \times 100\times 10^3} = 78{,}125\ \mu\text{F}$$
 4. **Verificación con \(C = 100\ \mu\text{F}\) y \(\text{ESR} = 10\ \text{m}\Omega\):**
    $$\Delta V_{o,C} = \frac{1{,}50}{8 \times 100\times 10^{-6} \times 100\times 10^3} = 18{,}75\ \text{mV}$$

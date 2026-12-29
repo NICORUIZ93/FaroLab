@@ -201,6 +201,9 @@ Lee las columnas hacia abajo. La energía del golpe se detiene en 4 y su potenci
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Energía de exponencial causal](/content/figures/senales/senales-sistemas-m0-fig2-68.svg)
@@ -276,6 +279,8 @@ Calcula la energía de \(x[n] = (0.5)^n u[n]\).
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice si una senoide infinita tiene energía finita o infinita.
 
@@ -294,8 +299,6 @@ Un compañero calculó la energía del escalón \(u(t)\) integrando de \(0\) a \
 <summary>Ver el error y la corrección</summary>
 
 El escalón no se apaga en \(t = 1\). La energía hasta \(T\) es \(T\), que crece sin límite. Lo que sí es finito es su potencia media: \(\frac{1}{2T}\int_{-T}^{T}u^2\,dt = \frac12\). Es una señal de **potencia**.
-
-#### Ejemplos
 
 </details>
 

@@ -224,6 +224,9 @@ con 2,2 µF: el programa cuenta 1 pulsaciones
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Constante de tiempo RC](/content/figures/circuitos/electronica-i-m4-fig2-700.svg)
@@ -336,6 +339,8 @@ Un capacitor de \(10\,\mu\text{F}\) cargado a \(100\,\text{V}\) se descarga tota
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 
 Predice cuál es el valor de \(v_C(0^+)\) justo tras cerrar el interruptor si antes valía \(4\,\text{V}\).
@@ -355,8 +360,6 @@ Un alumno calculó \(\tau = R_1C\) en un circuito donde el capacitor está en pa
 <summary>Ver el error y la corrección</summary>
 
 El capacitor se carga a través de todo lo que ve desde sus terminales. Apaga la fuente (un cable) y mira: \(R_1\) y \(R_2\) quedan en paralelo. \(R_{th} = \frac{R_1R_2}{R_1+R_2}\) y \(\tau = R_{th}C\). Con dos de 10 kΩ, \(\tau\) es la mitad de lo que calculó.
-
-#### Ejemplos
 
 </details>
 

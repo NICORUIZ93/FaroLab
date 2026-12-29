@@ -81,6 +81,15 @@ paso: El deseado es \(s^2+6s+18\), así que \(2+k_p=6\) y \(k_p=4\) (con \(k_i=1
 
 La solución existe solo si el numerador \(B(s)\) y el denominador \(A(s)\) de la planta no comparten factores. Y hay una trampa: **nunca** cancelar un polo inestable de la planta con un cero del controlador. Aunque la transferencia entrada-salida \(Y/R\) parezca estable, el modo inestable queda **oculto** y diverge ante cualquier perturbación o ruido (inestabilidad interna).
 
+
+#### Ejemplos
+
+**Ejemplo numérico (cancelación peligrosa en RHP):**
+Si la planta es \(G(s) = \frac{1}{s - 2}\) (polo inestable en \(s = +2\)) y un controlador incluye el cero \((s - 2)\):
+- Aunque \((s - 2)\) se simplifique en \(G(s)C(s)\), la transferencia desde una perturbación a la entrada de la planta conserva el polo en \(s = +2\) y la señal interna crece como \(e^{2t}\).
+
+#### Comprueba que funciona
+
 **Práctica guiada**
 
 ¿Qué pasa si intentas cancelar un polo inestable de la planta con un cero del controlador?
@@ -89,8 +98,6 @@ La solución existe solo si el numerador \(B(s)\) y el denominador \(A(s)\) de l
 <summary>Comprobar</summary>
 
 El modo inestable desaparece de \(Y/R\) pero sigue vivo en las transferencias internas (desde perturbaciones o ruido hacia \(U\)): el sistema es **internamente inestable** y diverge ante cualquier perturbación.
-
-#### Ejemplos
 
 </details>
 

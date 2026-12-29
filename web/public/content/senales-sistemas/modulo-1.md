@@ -169,6 +169,9 @@ Al estrechar el pulso, la lectura se acerca a 1,5. Eso es lo que quiere decir «
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Propiedad de muestreo del impulso](/content/figures/senales/senales-sistemas-m1-fig2-44.svg)
@@ -244,6 +247,8 @@ Usa \(\delta(a t) = \frac{1}{\lvert a\rvert}\delta(t)\) para evaluar \(\int_{-\i
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice \(\int_{-\infty}^\infty (t^2 + 3)\delta(t - 2)\,dt\).
 
@@ -262,8 +267,6 @@ Un alumno graficó \(x(t - 3)\) moviendo \(x(t)\) hacia la izquierda. ¿Dónde e
 <summary>Ver el error y la corrección</summary>
 
 Busca cuándo ocurre lo que antes pasaba en \(t = 0\): hace falta \(t-3 = 0\), o sea \(t = 3\). Pasa 3 segundos **después**: se mueve a la derecha. Restar retrasa y sumar adelanta.
-
-#### Ejemplos
 
 </details>
 

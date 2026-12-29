@@ -53,6 +53,8 @@ paso: \((5-2)/300=10\) mA.
 
 Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empieza el módulo 1. Si fallas alguna, el enlace te lleva justo al tema que te falta: repásalo y vuelve.
 
+
+#### Ejemplos
 **Pregunta 1**
 Una fuente de 10 V alimenta \(R_1 = 2\ \text{k}\Omega\) en serie con \(R_2 = 3\ \text{k}\Omega\). ¿Qué tensión hay en \(R_2\)?
 
@@ -170,8 +172,6 @@ Despeja \(V_o\) de \(\frac{V_i - 0}{R_1} = \frac{0 - V_o}{R_f}\).
 \(20\log_{10}10 = 20\ \text{dB}\).
 
 **Repaso #10 si fallaste:** [Matemáticas Base, módulo 6](/curso/matematicas-base/6).
-
-#### Ejemplos
 
 </details>
 ## Autoevaluación del capítulo

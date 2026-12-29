@@ -184,6 +184,9 @@ R = 0.632: zeta = 1.00   pico = 5.00 V
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Cálculo de α y ω₀ en RLC serie](/content/figures/circuitos/electronica-i-m5-fig2-72.svg)
@@ -306,6 +309,8 @@ Si en el ejercicio 1 hacemos \(R \to 0\), ¿cómo queda la respuesta natural?
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice si un RLC serie con \(R = 0\) se amortigua o oscila para siempre.
 
@@ -324,8 +329,6 @@ Un compañero usó \(\alpha = \frac{R}{2L}\) en un RLC **paralelo**. ¿Dónde es
 <summary>Ver el error y la corrección</summary>
 
 Esa es la del RLC en serie. En paralelo es \(\alpha = \frac{1}{2RC}\). Se recuerda pensando en quién frena: en serie frena más una \(R\) **grande**; en paralelo frena más una \(R\) **pequeña**, porque deja pasar más corriente.
-
-#### Ejemplos
 
 </details>
 

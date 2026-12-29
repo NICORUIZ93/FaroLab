@@ -54,6 +54,16 @@ Más cerca de 0 → más rápido.
 
 La condición de estabilidad discreta: **todos los polos con \(|z| < 1\)** (dentro del círculo unitario).
 
+
+#### Ejemplos
+
+**Ejemplo numérico (comparación de polos reales):**
+Comparemos \(p_1 = 0{,}5\) frente a \(p_2 = -0{,}8\) con condición inicial \(y[0] = 1\):
+- Para \(p_1 = 0{,}5\): \(y[k] = 1,\, 0{,}5,\, 0{,}25,\, 0{,}125\dots\) decae rápido sin oscilar.
+- Para \(p_2 = -0{,}8\): \(y[k] = 1,\, -0{,}8,\, 0{,}64,\, -0{,}512\dots\) alterna signo en cada muestra (oscilación a la frecuencia de Nyquist) y tarda más en extinguirse.
+
+#### Comprueba que funciona
+
 **Práctica guiada**
 
 ¿Qué ocurre en el tiempo si un polo discreto está en \(z = -0{,}8\)?
@@ -62,8 +72,6 @@ La condición de estabilidad discreta: **todos los polos con \(|z| < 1\)** (dent
 <summary>Comprobar</summary>
 
 Oscila alternando signo cada muestra (frecuencia de Nyquist) mientras decae como \((-0{,}8)^{k}\): \(1,\ -0{,}8,\ 0{,}64,\ -0{,}512,\dots \to 0\). Como \(|-0{,}8|<1\), es estable.
-
-#### Ejemplos
 
 </details>
 

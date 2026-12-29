@@ -55,6 +55,8 @@ paso: \(170/\sqrt2\approx120{,}2\) V.
 
 Resuelve cada una en papel **antes** de abrir la respuesta. Con 8 o más, empieza el módulo 1. Si fallas alguna, el enlace te lleva justo al tema que te falta: repásalo y vuelve.
 
+
+#### Ejemplos
 **Pregunta 1**
 ¿Cuántos radianes por segundo son 60 Hz?
 
@@ -172,8 +174,6 @@ En un capacitor, ¿qué relación hay entre corriente y tensión?
 \(-5\cdot 377\operatorname{sen}(377t) = -1885\operatorname{sen}(377t)\). La derivada de una senoide es otra senoide de la misma frecuencia: por eso funcionan los fasores.
 
 **Repaso #10 si fallaste:** [Cálculo, módulo 1](/curso/calculo/1).
-
-#### Ejemplos
 
 </details>
 ## Autoevaluación del capítulo

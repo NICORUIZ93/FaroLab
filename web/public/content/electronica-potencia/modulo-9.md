@@ -60,9 +60,8 @@ Se diseña un prototipo preliminar con batería \(V_i = 48\ \text{V}\), bus regu
 **Solución paso a paso:**
 1. **Presupuesto de potencia y corriente del bus:**
    $$P_{\text{bus}} = \frac{P_{\text{ac}}}{\eta_{\text{inv}}} = \frac{60}{0{,}95} \approx 63{,}16\ \text{W}, \qquad I_{\text{bus}} = \frac{63{,}16}{24} \approx 2{,}632\ \text{A}$$
-2.
 
-**Dimensionamiento del Buck:**
+2. **Dimensionamiento del Buck:**
    $$D = \frac{V_{\text{bus}}}{V_i} = \frac{24}{48} = 0{,}50, \qquad L = \frac{(48 - 24) \times 0{,}50}{0{,}80 \times 100\times 10^3} = 150{,}0\ \mu\text{H}$$
    $$\Delta V_{o,C} = \frac{0{,}80}{8 \times 100\times 10^{-6} \times 100\times 10^3} = 10{,}0\ \text{mV}, \qquad \Delta V_{o,\text{ESR}} = 0{,}80 \times 0{,}015 = 12{,}0\ \text{mV}$$
 3. **Índice de modulación del inversor:**

@@ -82,9 +82,8 @@ Un convertidor Buck en VMC tiene \(V_i = 24\ \text{V}\), \(V_o = 5{,}0\ \text{V}
 2. **Frecuencias características:**
    $$f_0 = \frac{1}{2\pi \sqrt{22\times 10^{-6} \times 100\times 10^{-6}}} \approx 3393{,}2\ \text{Hz} \approx 3{,}39\ \text{kHz}$$
    $$f_{z,\text{ESR}} = \frac{1}{2\pi \times 0{,}020 \times 100\times 10^{-6}} \approx 79\,577\ \text{Hz} \approx 79{,}6\ \text{kHz}$$
-3.
 
-**Ganancia en \(f_c = 20\ \text{kHz}\):**
+3. **Ganancia en \(f_c = 20\ \text{kHz}\):**
 
    Como \(f_0 < f_c < f_{z,\text{ESR}}\), la pendiente es \(-40\ \text{dB/década}\):
    $$|F_m G_{vd}(f_c)|_{\text{dB}} \approx 21{,}58 - 40 \log_{10}\left(\frac{20\,000}{3393{,}2}\right) = 21{,}58 - 30{,}82 = -9{,}23\ \text{dB}$$

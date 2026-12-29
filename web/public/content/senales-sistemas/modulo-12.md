@@ -67,6 +67,9 @@ paso: \(kx=F\), así que \(x=50/25=2\) m.
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Examen · Mecánica)**
 
 ![Masa-resorte-amortiguador](/content/figures/senales/senales-sistemas-m12-fig2-611.svg)
@@ -121,6 +124,8 @@ En la analogía fuerza-voltaje entre sistema mecánico y circuito RLC serie, ¿a
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice el efecto sobre la salida si la ganancia del lazo abierto \(GH \gg 1\).
 
@@ -139,8 +144,6 @@ Un compañero usó \(\frac{G}{1 - GH}\) para un lazo con realimentación negativ
 <summary>Ver el error y la corrección</summary>
 
 Sigue las señales: \(E = R-HY\) y \(Y = GE\). Entonces \(Y = GR-GHY\), \(Y(1+GH) = GR\) y \(\frac YR = \frac{G}{1+GH}\). El menos del sumador se vuelve más al pasar al otro lado.
-
-#### Ejemplos
 
 </details>
 

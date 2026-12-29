@@ -136,6 +136,9 @@ corriente máxima: 1.000 A en t = 0.35 s   (a mano: ln(2)/2 = 0.347 s)
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Función de transferencia RLC](/content/figures/senales/senales-sistemas-m8-fig2-719.svg)
@@ -195,6 +198,8 @@ Un inductor \(L = 0.5\,\text{H}\) con \(i_L(0^-) = 4\,\text{A}\) se conecta en \
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice dónde están los polos de un sistema estable en el plano \(s\).
 
@@ -213,8 +218,6 @@ Un compañero pasó a Laplace un circuito cuya bobina ya llevaba 2 A, y la reemp
 <summary>Ver el error y la corrección</summary>
 
 Perdió la energía guardada. \(\mathcal{L}\{L\frac{di}{dt}\} = sLI(s)-Li(0^-)\): además de \(sL\) va una fuente de valor \(Li(0^-)\) en serie. En el capacitor, una fuente \(\frac{v(0^-)}{s}\) en serie, o \(Cv(0^-)\) de corriente en paralelo.
-
-#### Ejemplos
 
 </details>
 

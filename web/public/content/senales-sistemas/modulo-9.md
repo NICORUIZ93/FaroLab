@@ -156,6 +156,9 @@ Los picos junto a cada salto no desaparecen por más armónicos que sumes; solo 
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Componente DC (a₀)](/content/figures/senales/senales-sistemas-m9-fig2-742.svg)
@@ -210,6 +213,8 @@ La onda cuadrada anterior (\(\omega_0 = 100\,\text{rad/s}\)) entra a un filtro p
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice si una onda cuadrada impar tiene términos coseno \(a_n\).
 
@@ -228,8 +233,6 @@ Un alumno escribió que el término constante de Fourier es cero para un tren de
 <summary>Ver el error y la corrección</summary>
 
 El término constante es el promedio: \(\frac{5\cdot\frac T2+0}{T} = 2{,}5\) V. Solo es cero si la onda pasa tanto por encima como por debajo del eje, por ejemplo entre \(-2{,}5\) y \(+2{,}5\) V.
-
-#### Ejemplos
 
 </details>
 

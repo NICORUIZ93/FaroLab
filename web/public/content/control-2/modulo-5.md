@@ -52,6 +52,16 @@ e^{At} = \sum_{k=0}^{\infty} \frac{(At)^k}{k!} = I + At + \frac{(At)^2}{2!} + \d
 
 **Propiedades clave:** \(\Phi(0) = I\); \(\Phi(t_1+t_2) = \Phi(t_1)\Phi(t_2)\); \(\Phi(t)^{-1} = \Phi(-t)\); y \(\dfrac{d}{dt}\Phi(t) = A\,\Phi(t)\).
 
+
+#### Ejemplos
+
+**Ejemplo numérico (matriz diagonal \(e^{At}\)):**
+Para \(A = \operatorname{diag}(-1,\,-3)\) y estado inicial \(\mathbf{x}(0) = [2,\,4]^T\):
+1. Matriz de transición: \(\Phi(t) = e^{At} = \operatorname{diag}(e^{-t},\,e^{-3t})\).
+2. En \(t = 1\,\text{s}\): \(\mathbf{x}(1) = [2e^{-1},\,4e^{-3}]^T \approx [0{,}736,\,0{,}199]^T\).
+
+#### Comprueba que funciona
+
 **Práctica guiada**
 
 ¿Cuánto vale \(\Phi(0) = e^{A\cdot 0}\) para cualquier matriz \(A\)?
@@ -60,8 +70,6 @@ e^{At} = \sum_{k=0}^{\infty} \frac{(At)^k}{k!} = I + At + \frac{(At)^2}{2!} + \d
 <summary>Comprobar</summary>
 
 La identidad \(I\): en la serie, todos los términos con \(t^k\) para \(k\ge 1\) se anulan en \(t=0\). Tiene sentido físico: en \(t=0\) el estado es el inicial, \(\mathbf{x}(0)=I\,\mathbf{x}(0)\).
-
-#### Ejemplos
 
 </details>
 

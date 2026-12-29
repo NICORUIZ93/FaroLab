@@ -20,6 +20,9 @@ Estos dos parciales integran el recorrido completo de Control 1: identificación
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 3 · Tipo Parcial) — Elementos del lazo**
 
 **Enunciado.** Un tanque se llena por una válvula motorizada. Un sensor de presión mide el nivel y un controlador digital compara con la consigna de \(1.5\,\text{m}\). Describe los elementos del lazo y explica por qué es de lazo cerrado.
@@ -118,8 +121,6 @@ Queda un \(11.1\%\) del escalón sin corregir.
 - **D:** con \(T_d=0.1\,\text{s}\) agrega un cero en \(-10\). No cambia el error estacionario (la derivada de un error constante es cero), pero reduce el sobrepico y adelanta la respuesta.
 - **Ruido:** D amplifica el ruido \(\omega\) veces; con sensor ruidoso hay que filtrarlo.
 - **Comprobación:** En el lazo cerrado con P, \(T(s)=\frac{8}{s+9}\), cuya ganancia DC es \(8/9\) y \(e_{ss}=1-8/9=1/9\). \(\checkmark\)
-
-#### Ejemplos
 
 </details>
 

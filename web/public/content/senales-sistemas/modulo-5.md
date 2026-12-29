@@ -146,6 +146,8 @@ Fíjate en lo que es \(F(s)\): para cada valor de \(s\) hay **un número**, el �
 
 > **Guía de lectura en Laplace bilateral/unilateral:** (1) Factoriza el denominador para ubicar todos los polos; (2) Si existen polos repetidos \((s-p)^k\), incluye **todas** las potencias desde \(1\) hasta \(k\); (3) Verifica la Región de Convergencia (ROC): un sistema causal y estable exige que todos los polos estén estrictamente en \(\operatorname{Re}\{s\} < 0\).
 
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Linealidad de Laplace](/content/figures/senales/senales-sistemas-m5-fig2-704.svg)
@@ -211,6 +213,8 @@ Deduce \(\mathcal{L}\{\operatorname{senh}(at)\}\) usando \(\operatorname{senh}(a
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice la región de convergencia de \(\mathcal{L}\{e^{2t}u(t)\}\).
 
@@ -229,8 +233,6 @@ Un alumno escribió \(\mathcal{L}\{\cos\omega t\} = \frac{\omega}{s^2+\omega^2}\
 <summary>Ver el error y la corrección</summary>
 
 Esa es la del seno. La del coseno es \(\frac{s}{s^2+\omega^2}\). Para no dudar usa el valor inicial, \(\lim_{s\to\infty}sX(s)\): con \(s\) arriba da \(1 = \cos 0\); con \(\omega\) arriba da \(0 = \operatorname{sen} 0\).
-
-#### Ejemplos
 
 </details>
 

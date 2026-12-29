@@ -192,6 +192,9 @@ python3 taller2.py
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Corriente en un capacitor](/content/figures/circuitos/electronica-i-m2-fig2-727.svg)
@@ -302,6 +305,8 @@ Si \(v_C(t) = 10\operatorname{sen}(100t)\,\text{V}\) en \(C = 50\,\mu\text{F}\),
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice si el voltaje de un capacitor puede saltar instantáneamente de \(0\,\text{V}\) a \(10\,\text{V}\).
 
@@ -320,8 +325,6 @@ Un compañero conectó en serie \(3\,\mu\text{F}\) y \(6\,\mu\text{F}\) y los su
 <summary>Ver el error y la corrección</summary>
 
 Los capacitores van al revés que las resistencias: en serie se usa \(\frac{3\cdot6}{3+6} = 2\,\mu\text{F}\), menor que el más pequeño. Los \(9\,\mu\text{F}\) serían en paralelo, donde las placas se suman.
-
-#### Ejemplos
 
 </details>
 

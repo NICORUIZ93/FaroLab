@@ -74,9 +74,8 @@ Diseña un Flyback en CCM con \(V_i = 150\ \text{V}\), \(V_o = 12\ \text{V}\), \
    $$\frac{V_o}{V_i} = \frac{12}{150} = 0{,}08 = \frac{D}{10(1 - D)} \implies 0{,}8(1 - D) = D \implies 1{,}8 D = 0{,}8 \implies D = \frac{4}{9} \approx 0{,}4444$$
 2. **Tensión reflejada y esfuerzo ideal en el MOSFET:**
    $$V_{RO} = n V_o = 10 \times 12 = 120\ \text{V} \implies V_{DS,\text{ideal}} = 150 + 120 = 270\ \text{V}$$
-3.
 
-**Corriente magnetizante e inductancia \(L_m\):**
+3. **Corriente magnetizante e inductancia \(L_m\):**
    Con \(P_i = P_o = 36\ \text{W}\), \(I_{i,\text{avg}} = \frac{36}{150} = 0{,}24\ \text{A}\). Como \(I_{i,\text{avg}} = D I_{Lm}\):
    $$I_{Lm} = \frac{0{,}24}{4/9} = 0{,}54\ \text{A}, \qquad \Delta I_{Lm} = 0{,}40 \times 0{,}54 = 0{,}216\ \text{A}$$
    $$L_m = \frac{V_i D}{\Delta I_{Lm} f_s} = \frac{150 \times (4/9)}{0{,}216 \times 100\times 10^3} = \frac{66{,}67}{21\,600} \approx 3{,}086\ \text{mH}$$

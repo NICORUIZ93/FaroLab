@@ -234,6 +234,9 @@ La última línea de la salida sorprende: 1 mV de antena produce 100 mV en el ca
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Frecuencia de corte de filtro RC](/content/figures/circuitos/circuitos-ii-m5-fig2-206.svg)
@@ -355,6 +358,8 @@ En el RLC serie del ejercicio 4 (\(Q = 40\)) alimentado con \(10\,\text{V}\) a \
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice la pendiente asintótica de un filtro de primer orden pasado \(\omega_c\).
 
@@ -373,8 +378,6 @@ Un compañero leyó \(-3\ \text{dB}\) y dijo que la amplitud cae a la mitad. ¿D
 <summary>Ver el error y la corrección</summary>
 
 Lo que cae a la mitad es la **potencia**. La amplitud queda en \(10^{-3/20} = 0.708\), cerca de \(\frac{1}{\sqrt2}\). La amplitud a la mitad corresponde a \(-6\) dB.
-
-#### Ejemplos
 
 </details>
 

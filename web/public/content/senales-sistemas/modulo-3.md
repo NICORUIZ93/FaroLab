@@ -178,6 +178,9 @@ Es la curva de carga y descarga de un capacitor. No es coincidencia: un circuito
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Convolución con impulso desplazado](/content/figures/senales/senales-sistemas-m3-fig2-813.svg)
@@ -247,6 +250,8 @@ Calcula \(y[n] = x[n] * h[n]\) para \(x[n] = \{1, 2, 1\}\) y \(h[n] = \{1, -1\}\
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice \(x(t) * \delta(t - 3)\) antes de integrar.
 
@@ -265,8 +270,6 @@ Un alumno hizo la convolución gráfica deslizando \(h(\tau)\) sin voltearla. ¿
 <summary>Ver el error y la corrección</summary>
 
 Lo que entró en el instante \(\tau\) lleva actuando \(t-\tau\) segundos, y por eso se multiplica por \(h(t-\tau)\). Visto en el eje \(\tau\), el signo menos es el volteo. Sin él, lo más antiguo pesaría como si fuera lo más reciente.
-
-#### Ejemplos
 
 </details>
 

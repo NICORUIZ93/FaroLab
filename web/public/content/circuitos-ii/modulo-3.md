@@ -211,6 +211,9 @@ Las zonas naranja son la reactiva vista de cerca: energía que el motor pide pre
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Potencia activa, reactiva y aparente](/content/figures/circuitos/circuitos-ii-m3-fig2-786.svg)
@@ -318,6 +321,8 @@ Una corriente vale \(i(t) = 3 + 4\cos(100t)\,\text{A}\). Calcula \(I_{\text{rms}
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice qué signo tiene la potencia reactiva \(Q\) de un capacitor frente a un inductor.
 
@@ -336,8 +341,6 @@ Un compañero calculó la potencia media en una resistencia con \(P = \frac{V_m^
 <summary>Ver el error y la corrección</summary>
 
 La potencia sube y baja entre \(0\) y \(\frac{V_m^2}{R}\), y su promedio es la mitad: \(P = \frac{V_m^2}{2R} = \frac{V_{rms}^2}{R}\). Con 170 V de pico y 100 Ω son 144.5 W, no 289 W.
-
-#### Ejemplos
 
 </details>
 

@@ -49,6 +49,16 @@ Un controlador digital no ve la señal continua \(y(t)\): la mide cada \(T_s\) s
 
 Si se muestrea demasiado lento, aparece **aliasing**: frecuencias altas se disfrazan de bajas y el control se vuelve inestable. En la práctica de control se suele muestrear entre 10 y 30 veces el ancho de banda deseado del lazo cerrado.
 
+
+#### Ejemplos
+
+**Ejemplo numérico (frecuencia de muestreo y Nyquist):**
+Si una señal contiene componentes hasta \(f_{\max} = 8\,\text{Hz}\) y se muestrea con \(T_s = 0{,}02\,\text{s}\):
+1. Frecuencia de muestreo: \(f_s = 1/0{,}02 = 50\,\text{Hz}\) (\(\omega_s = 100\pi \approx 314{,}2\,\text{rad/s}\)).
+2. Frecuencia de Nyquist: \(f_s/2 = 25\,\text{Hz} > 8\,\text{Hz}\), cumpliendo \(f_s > 2f_{\max}\) con margen anti-aliasing.
+
+#### Comprueba que funciona
+
 **Práctica guiada**
 
 Con \(T_s = 0{,}1\,\text{s}\), ¿cuál es la frecuencia de muestreo y la frecuencia de Nyquist (la máxima representable)?
@@ -57,8 +67,6 @@ Con \(T_s = 0{,}1\,\text{s}\), ¿cuál es la frecuencia de muestreo y la frecuen
 <summary>Comprobar</summary>
 
 \(\omega_s = 2\pi/0{,}1 \approx 62{,}83\,\text{rad/s}\); la de Nyquist es la mitad, \(\omega_s/2 = \pi/0{,}1 \approx 31{,}42\,\text{rad/s}\).
-
-#### Ejemplos
 
 </details>
 
@@ -122,6 +130,16 @@ Consecuencias de este mapeo:
 
 Por eso, en discreto, la condición de estabilidad es **todos los polos dentro del círculo unitario**.
 
+
+#### Ejemplos
+
+**Ejemplo numérico (mapeo \(z = e^{sT_s}\)):**
+Para un polo continuo \(s = -2 \pm j4\,\text{rad/s}\) muestreado con \(T_s = 0{,}1\,\text{s}\):
+1. Magnitud en el plano \(z\): \(|z| = e^{-2(0{,}1)} = e^{-0{,}2} \approx 0{,}819 < 1\) (estable).
+2. Ángulo: \(\theta = \pm 4(0{,}1) = \pm 0{,}4\,\text{rad} \approx \pm 22{,}9^\circ\), ubicado dentro del círculo unitario.
+
+#### Comprueba que funciona
+
 **Práctica guiada**
 
 ¿A qué punto del plano \(z\) se mapea un polo continuo en \(s = -2\) con \(T_s = 0{,}1\,\text{s}\)?
@@ -130,8 +148,6 @@ Por eso, en discreto, la condición de estabilidad es **todos los polos dentro d
 <summary>Comprobar</summary>
 
 \(z = e^{-2(0{,}1)} = e^{-0{,}2} \approx 0{,}8187\). Es real y \(|z| < 1\): estable y sin oscilación.
-
-#### Ejemplos
 
 </details>
 

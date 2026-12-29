@@ -84,9 +84,8 @@ Un MOSFET en encapsulado TO-247 disipa \(P_D = 24\ \text{W}\) en un gabinete con
    $$R_{\theta JA,\max} = \frac{T_{J,\text{diseño}} - T_A}{P_D} = \frac{125 - 45}{24} = 3{,}333^\circ\text{C/W}$$
 2. **Resistencia máxima del disipador:**
    $$R_{\theta SA,\max} = R_{\theta JA,\max} - R_{\theta JC} - R_{\theta CS} = 3{,}333 - 0{,}8 - 0{,}5 = 2{,}033^\circ\text{C/W}$$
-3.
 
-**Verificación con el disipador elegido (\(R_{\theta SA} = 1{,}8^\circ\text{C/W}\)):**
+3. **Verificación con el disipador elegido (\(R_{\theta SA} = 1{,}8^\circ\text{C/W}\)):**
 
    $$T_S = T_A + P_D R_{\theta SA} = 45 + 24(1{,}8) = 88{,}2^\circ\text{C}$$
    $$T_C = T_S + P_D R_{\theta CS} = 88{,}2 + 24(0{,}5) = 100{,}2^\circ\text{C}$$

@@ -215,6 +215,9 @@ sin protección, cortando en 1 µs: 36000 V en teoría
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Voltaje inducido en bobina](/content/figures/circuitos/electronica-i-m3-fig2-959.svg)
@@ -329,6 +332,8 @@ Un relé de \(L = 0.5\,\text{H}\) conduce \(2\,\text{A}\) y se abre abruptamente
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice el voltaje \(v_L\) si por \(L = 20\,\text{mH}\) circula una corriente constante de \(3\,\text{A}\).
 
@@ -347,8 +352,6 @@ Un alumno abrió de golpe el circuito de un relé y supuso que \(i_L\) pasa a ce
 <summary>Ver el error y la corrección</summary>
 
 La corriente de una bobina no puede saltar, porque \(v = L\frac{di}{dt}\) sería infinita. Con 0.1 H y 100 mA cortados en 10 µs, \(v = 0.1\cdot\frac{0.1}{10^{-5}} = 1000\) V: salta una chispa o se rompe el transistor. En el primer instante \(i_L(0^+) = i_L(0^-)\).
-
-#### Ejemplos
 
 </details>
 

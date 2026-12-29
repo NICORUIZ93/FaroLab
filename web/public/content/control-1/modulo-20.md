@@ -20,6 +20,9 @@ Este simulacro final evalúa la integración entre el enfoque frecuencial (márg
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 3 · Tipo Parcial)**
 
 Para \(L_1(s)=\dfrac{8}{s(s^2+6s+8)}\), halla \(\omega_{pc}\), el margen de ganancia, \(\omega_{gc}\) y el margen de fase.
@@ -123,8 +126,6 @@ C(s) &= \frac{1+0.201s}{1+0.0677s}
 
 Verificación: fase del adelanto \(29.7^\circ\), fase de \(G\) \(-160.7^\circ\), total \(-131^\circ\): MF \(=49^\circ\), cercano a \(50^\circ\). \(K_v\) no cambia porque \(C(0)=1\).
 - **Comprobación:** En \(\omega_m=8.56\,\text{rad/s}\), \(|KG_3(j\omega_m)C(j\omega_m)| = 0.580 \cdot \sqrt{2.976} = 1.00\), confirmando la nueva frecuencia de cruce. \(\checkmark\)
-
-#### Ejemplos
 
 </details>
 

@@ -178,6 +178,8 @@ La ecuación diferencial da el mismo pico que el fasor. La diferencia es que el 
 
 > **Chequeo de continuidad en transitorios RC/RL:** la tensión en un condensador \(v_C(t)\) y la corriente en una bobina \(i_L(t)\) **no pueden saltar instantáneamente** (salvo impulsos ideales). Por eso siempre cumples tres fotos: \(t=0^-\) (régimen DC previo), \(t=0^+\) (reemplaza \(C\) por fuente \(v_C(0^-)\) y \(L\) por fuente \(i_L(0^-)\)) y \(t\to\infty\) (nuevo régimen DC).
 
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Impedancia equivalente RLC serie](/content/figures/circuitos/circuitos-ii-m1-fig2-510.svg)
@@ -300,6 +302,8 @@ Una fuente \(i_s(t) = 5\cos(200t + 15^\circ)\,\text{A}\) entra a un paralelo de 
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice el ángulo de impedancia de un inductor puro \(Z_L = j\omega L\) frente a un capacitor \(Z_C = -j/(\omega C)\).
 
@@ -318,8 +322,6 @@ Un alumno sumó \(R = 3\,\Omega\) y \(X_L = 4\,\Omega\) y dijo que \(Z = 7\,\Ome
 <summary>Ver el error y la corrección</summary>
 
 Las tensiones de la resistencia y la bobina no llegan al máximo a la vez: están a 90°. Se suman como los catetos de un triángulo: \(Z = 3+j4\), con módulo \(\sqrt{9+16} = 5\ \Omega\) y ángulo \(\arctan\frac43 = 53.13^\circ\).
-
-#### Ejemplos
 
 </details>
 

@@ -103,6 +103,8 @@ Polo en \(s=-1/(RC)\). La constante de tiempo \(\tau=RC\) fija la rapidez de car
 \end{aligned}
 \]
 
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 Para \(R=1\,\text{k}\Omega\) y \(C=1\,\mu\text{F}\), halla el polo del RC pasa-bajos y su constante de tiempo.
@@ -117,8 +119,6 @@ s &= -\frac{1}{RC} = -1000\,\text{rad/s}
 \end{aligned}
 \]
 - **Comprobación:** El polo es real negativo (\(-1000\,\text{rad/s}\)) y en continua (\(s=0\)) el filtro tiene ganancia unitaria \(G(0)=1\).
-
-#### Ejemplos
 
 </details>
 

@@ -169,6 +169,9 @@ B (logic level) con 3,3 V: corriente = 4.95 A   Vds = 0.12 V   calor = 0.59 W
 
 #### Explicación
 
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
 ![Corriente en saturación MOSFET](/content/figures/circuitos/electronica-i-m9-fig2-167.svg)
@@ -263,6 +266,8 @@ Con \(g_m = 12\,\text{mS}\) y \(R_D \parallel R_L = 2\,\text{k}\Omega\), calcula
 
 </details>
 
+#### Comprueba que funciona
+
 **Práctica guiada (predice antes de desplegar)**
 Predice por qué un MOSFET consume prácticamente \(0\,\text{A}\) en la compuerta en DC.
 
@@ -281,8 +286,6 @@ Un alumno controló una bobina con un MOSFET sin poner el diodo en paralelo con 
 <summary>Ver el error y la corrección</summary>
 
 Al apagar, la bobina empuja su corriente como sea y sube la tensión del drenador hasta que algo ceda: el MOSFET entra en avalancha a su tensión máxima (por ejemplo 60 V) y absorbe \(\frac12LI^2\) en cada apagado. Con el diodo, el drenador se queda en \(V_{CC}+0.7\) V.
-
-#### Ejemplos
 
 </details>
 

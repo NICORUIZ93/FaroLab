@@ -119,6 +119,15 @@ Al unir controlador y observador (se usa \(u = -K\hat{\mathbf{x}}\) con el estad
 
 Esto es el **principio de separación**: se diseñan \(K\) y \(L\) **por separado** y al juntarlos cada uno conserva sus polos.
 
+
+#### Ejemplos
+
+**Ejemplo numérico (autovalores combinados):**
+Si el regulador \(A - BK\) ubica sus polos en \(\{-2,\,-3\}\) y el observador \(A - LC\) ubica los suyos 4 veces más rápidos en \(\{-8,\,-12\}\):
+- El sistema acoplado planta + observador + realimentación tiene exactamente los 4 autovalores \(\{-2,\,-3,\,-8,\,-12\}\) sin interferencia mutua.
+
+#### Comprueba que funciona
+
 **Práctica guiada**
 
 ¿Cambia el diseño de \(K\) si cambias la matriz \(L\) del observador?
@@ -127,8 +136,6 @@ Esto es el **principio de separación**: se diseñan \(K\) y \(L\) **por separad
 <summary>Comprobar</summary>
 
 **No.** En sistemas lineales, el error \(\dot{\mathbf{e}} = (A-LC)\mathbf{e}\) no depende de \(K\) ni de \(u\), y los polos totales son la unión de \(\operatorname{eig}(A-BK)\) y \(\operatorname{eig}(A-LC)\): controlador y observador se diseñan por separado.
-
-#### Ejemplos
 
 </details>
 
