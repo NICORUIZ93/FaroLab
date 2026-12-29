@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Pipeline de seguridad en la API: defensa en capas">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Pipeline de seguridad en la API: defensa en capas</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Corta abusos y peticiones no autorizadas antes de tocar la lógica de negocio o la BD</text>
+  <rect x="24" y="102" width="152" height="84" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="100" y="138.96" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">1. Rate Limit</text>
+  <text x="100" y="162.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">429 Too Many Req</text>
+  <rect x="204" y="102" width="156" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="282" y="138.96" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">2. Auth JWT</text>
+  <text x="282" y="162.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">401 Token inválido</text>
+  <rect x="388" y="102" width="156" height="84" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="466" y="138.96" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">3. RBAC / Scope</text>
+  <text x="466" y="162.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">403 Sin permiso</text>
+  <rect x="572" y="102" width="164" height="84" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="654" y="138.96" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">4. Controlador</text>
+  <text x="654" y="162.48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Validación + negocio</text>
+  <line x1="176" y1="144" x2="200" y2="144" stroke="#ef4444" stroke-width="2" marker-end="url(#arr-r)"/>
+  <line x1="360" y1="144" x2="384" y2="144" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-a)"/>
+  <line x1="544" y1="144" x2="568" y2="144" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="95" y="222" width="570" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <text x="380" y="255.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Contraseñas siempre con scrypt + sal única y comparación en tiempo constante (timingSafeEqual)</text>
+  
+</svg>

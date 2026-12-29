@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Permisos Linux: anatomía de -rwxr-xr-- (octal 754)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Permisos Linux: anatomía de -rwxr-xr-- (octal 754)</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Cada trío suma r = 4 (leer), w = 2 (escribir) y x = 1 (ejecutar)</text>
+  <rect x="40" y="82" width="90" height="74" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="85" y="114.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Tipo</text>
+  <text x="85" y="135.28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">- archivo / d dir</text>
+  <rect x="155" y="82" width="170" height="74" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="240" y="114.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">r w x  (u)</text>
+  <text x="240" y="135.28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Propietario: 4+2+1 = 7</text>
+  <rect x="350" y="82" width="170" height="74" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="435" y="114.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">r - x  (g)</text>
+  <text x="435" y="135.28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Grupo: 4+0+1 = 5</text>
+  <rect x="545" y="82" width="175" height="74" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="632.5" y="114.56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">r - -  (o)</text>
+  <text x="632.5" y="135.28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Otros: 4+0+0 = 4</text>
+  <rect x="95" y="196" width="570" height="82" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="380" y="232.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">chmod 754 script.sh   |   chown usuario:grupo script.sh</text>
+  <text x="380" y="255.04" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Principio de mínimo privilegio: evita chmod 777 en servidores</text>
+  <line x1="240" y1="156" x2="240" y2="192" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="435" y1="156" x2="435" y2="192" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="630" y1="156" x2="550" y2="192" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-a)"/>
+</svg>

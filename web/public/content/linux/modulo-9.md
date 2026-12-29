@@ -38,6 +38,8 @@ lista
 
 #### Explicación
 
+![Ciclo de operación de un servicio gestionado por systemd y sus logs en journalctl](/content/figures/sw-editorial/linux-m9-systemd-ciclo.svg)
+
 **systemd** es el primer proceso del sistema y administra los **servicios**: los arranca al encender y los reinicia si caen.
 
 Un archivo `.service` tiene `[Unit]` (qué es), `[Service]` (cómo se ejecuta) e `[Install]` (cuándo arranca).

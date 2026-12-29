@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![Pipeline de red en iOS con URLSession, validación HTTP y decodificación Decodable](/content/figures/sw-editorial/ios-m5-urlsession-pipeline.svg)
+
 La app de la ruta pide la lista de envíos del día a un servidor. El servidor responde bytes (JSON). Hay que bajarlos, convertirlos a valores de Swift y, si algo no coincide, enterarse **con claridad** de qué campo falló.
 
 **Para qué sirve:** convertir una respuesta de red en `struct` tipadas, sin recorrer diccionarios a mano.

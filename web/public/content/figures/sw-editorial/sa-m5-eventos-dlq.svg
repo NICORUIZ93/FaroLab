@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Eventos resilientes: reintentos con backoff y Dead Letter Queue (DLQ)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Eventos resilientes: reintentos con backoff y Dead Letter Queue (DLQ)</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Un mensaje defectuoso nunca debe atascar infinitamente al consumidor ni perderse en silencio</text>
+  <rect x="28" y="102" width="150" height="82" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="103" y="138.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Productor</text>
+  <text x="103" y="161.04" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Publica evento</text>
+  <rect x="212" y="102" width="152" height="82" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="288" y="138.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Cola principal</text>
+  <text x="288" y="161.04" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Idempotency key</text>
+  <rect x="398" y="102" width="154" height="82" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="475" y="138.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Consumidor</text>
+  <text x="475" y="161.04" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Backoff: 1s · 2s · 4s</text>
+  <rect x="586" y="102" width="146" height="82" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="659" y="138.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">DLQ</text>
+  <text x="659" y="161.04" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Inspección y replay</text>
+  <line x1="178" y1="143" x2="208" y2="143" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="364" y1="143" x2="394" y2="143" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="552" y1="143" x2="582" y2="143" stroke="#ef4444" stroke-width="2" marker-end="url(#arr-r)"/>
+  <text x="568" y="92" text-anchor="middle" font-size="10" fill="#f87171">Tras N fallos</text>
+  <rect x="95" y="222" width="570" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <text x="380" y="255.6" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Garantía at-least-once: el consumidor debe ser idempotente para tolerar duplicados</text>
+  
+</svg>

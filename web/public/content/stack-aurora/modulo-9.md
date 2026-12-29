@@ -87,6 +87,8 @@ typescript@5.9.3
 
 #### Explicación
 
+![Los tres pilares de observabilidad en producción: logs JSON, métricas RED y trazas distribuidas](/content/figures/sw-editorial/sa-m9-observabilidad-pilares.svg)
+
 Un `console.log` es texto libre: difícil de buscar entre millones de líneas. Un **log estructurado** es un objeto JSON por línea, con campos que se filtran.
 
 El **nivel** indica gravedad (`debug`, `info`, `warn`, `error`). El nivel configurado oculta lo que esté por debajo.

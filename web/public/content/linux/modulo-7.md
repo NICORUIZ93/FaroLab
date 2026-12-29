@@ -38,6 +38,8 @@ lista
 
 #### Explicación
 
+![Autenticación SSH con llaves asimétricas Ed25519 entre cliente local y servidor remoto](/content/figures/sw-editorial/linux-m7-ssh-llaves.svg)
+
 **SSH** abre una terminal cifrada en otro equipo. La **llave privada** se queda contigo; la **pública** se copia al servidor en `~/.ssh/authorized_keys`.
 
 `~/.ssh/config` da un alias a cada servidor. En el servidor, `sshd_config` define qué se permite: sin contraseñas y sin entrar como root.

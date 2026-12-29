@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![Concurrencia estructurada en Swift: MainActor para UI, tareas async en segundo plano y actors](/content/figures/sw-editorial/ios-m4-concurrencia-swift.svg)
+
 Consultar el estado de un envío tarda: hay que pedirlo a un servidor. Si el programa se queda quieto esperando la respuesta, la pantalla se congela. Y si hay tres envíos por consultar, esperarlos uno tras otro triplica la espera sin necesidad.
 
 **Para qué sirve:** `async`/`await` permite **pausar** una función mientras espera, dejando que el hilo haga otra cosa, y retomarla cuando llega la respuesta, sin callbacks anidados.

@@ -12,6 +12,8 @@
 
 #### Explicación
 
+![Arquitectura de prueba de carga distribuida con varios generadores hacia un balanceador y réplicas](/content/figures/sw-editorial/pc-m6-distribucion-carga.svg)
+
 Cada petición que calcula algo ocupa el **procesador**. Cuando está al 100 %, las demás esperan turno, aunque la base de datos y la red estén descansando.
 
 La señal es clara: `docker stats` muestra la aplicación cerca del 100 % de un procesador y las peticiones por segundo dejan de subir aunque entren más usuarios.

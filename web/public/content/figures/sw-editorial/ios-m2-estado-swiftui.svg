@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Flujo unidireccional de estado en SwiftUI">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Flujo unidireccional de estado en SwiftUI</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Una sola fuente de verdad: el estado baja y las acciones del usuario suben</text>
+  <rect x="34" y="96" width="185" height="86" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="126.5" y="133.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">@State / @Observable</text>
+  <text x="126.5" y="157.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Fuente única de verdad</text>
+  <rect x="276" y="96" width="198" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="375" y="133.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Vista SwiftUI (body)</text>
+  <text x="375" y="157.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Función pura del estado</text>
+  <rect x="530" y="96" width="196" height="86" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="628" y="133.84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Vista hija (@Binding)</text>
+  <text x="628" y="157.92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Lee y muta sin duplicar</text>
+  <line x1="219" y1="139" x2="272" y2="139" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="474" y1="139" x2="526" y2="139" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M628,182 L628,236 L126,236 L126,186" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-a)"/>
+  <text x="380" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#fbbf24">Evento del usuario (tap / texto) → actualiza estado → SwiftUI recalcula solo las vistas afectadas</text>
+</svg>

@@ -38,6 +38,8 @@ lista
 
 #### Explicación
 
+![Flujo de diagnóstico de red en Linux por capas: DNS dig, ping, puertos ss y HTTP curl](/content/figures/sw-editorial/linux-m6-red-diagnostico.svg)
+
 Una dirección **IP** identifica la máquina y un **puerto**, el programa. `ip addr` muestra las interfaces y `ss -ltnp` qué programas **escuchan**.
 
 `127.0.0.1` solo acepta conexiones de la propia máquina. `0.0.0.0` acepta desde cualquier interfaz.

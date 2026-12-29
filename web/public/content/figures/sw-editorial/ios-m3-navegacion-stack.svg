@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Navegación declarativa: NavigationStack y NavigationPath">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Navegación declarativa: NavigationStack y NavigationPath</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">La pantalla visible siempre refleja exactamente el contenido del arreglo de rutas</text>
+  <rect x="34" y="102" width="170" height="82" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="119" y="138.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Ruta raíz</text>
+  <text x="119" y="161.04" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Catálogo (path = [])</text>
+  <rect x="242" y="102" width="170" height="82" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="327" y="138.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Detalle(id: 42)</text>
+  <text x="327" y="161.04" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">path.append(ruta)</text>
+  <rect x="450" y="102" width="170" height="82" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="535" y="138.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Checkout</text>
+  <text x="535" y="161.04" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">path.append(.pago)</text>
+  <line x1="204" y1="143" x2="238" y2="143" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="412" y1="143" x2="446" y2="143" stroke="#22c55e" stroke-width="2" marker-end="url(#arr-g)"/>
+  <path d="M535,184 L535,232 L119,232 L119,188" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+  <text x="380" y="252" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">popToRoot(): vaciar path vuelve a la raíz al instante (y permite deep links en 1 línea)</text>
+  <rect x="640" y="102" width="92" height="82" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.8"/>
+  <text x="686" y="138.07999999999998" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">enum Ruta</text>
+  <text x="686" y="161.04" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">Hashable</text>
+</svg>

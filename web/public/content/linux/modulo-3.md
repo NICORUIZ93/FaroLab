@@ -38,6 +38,8 @@ lista
 
 #### Explicación
 
+![Anatomía de permisos Linux rwx y equivalencia octal 754 por propietario, grupo y otros](/content/figures/sw-editorial/linux-m3-permisos-rwx.svg)
+
 Cada archivo tiene permisos para tres grupos: **dueño**, **grupo** y **otros**. `r` leer (4), `w` escribir (2), `x` ejecutar o entrar en carpetas (1).
 
 Se suman por grupo: `600` = el dueño lee y escribe; `644` = los demás solo leen; `755` = todos ejecutan.

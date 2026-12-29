@@ -12,6 +12,8 @@
 
 #### Explicación
 
+![Flujo realista de usuario virtual con correlación de token JWT, pausa humana y validación](/content/figures/sw-editorial/pc-m3-correlacion-flujo.svg)
+
 Casi ninguna aplicación real deja comprar sin identificarse. La prueba tiene que hacer lo mismo que el navegador: entrar, guardar lo que le devuelven y enviarlo en los pedidos siguientes.
 
 Ese papelito que demuestra quién eres se llama **token**. Se envía en una cabecera llamada `Authorization`, con la palabra `Bearer` delante.

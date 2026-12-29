@@ -12,6 +12,8 @@
 
 #### Explicación
 
+![Los tres cuellos de botella clásicos de base de datos bajo carga: pool agotado, N+1 y falta de índice](/content/figures/sw-editorial/pc-m5-cuellos-bd.svg)
+
 Hasta ahora la tienda fingía trabajar esperando 100 milisegundos. En las aplicaciones reales, gran parte de esa espera ocurre en la **base de datos**.
 
 Vas a levantar **PostgreSQL** con un millón de pedidos y una aplicación Java que lo consulta. La aplicación usa una extensión llamada `pg_stat_statements`, que anota cuánto tarda cada consulta.

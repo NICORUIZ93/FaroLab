@@ -12,6 +12,8 @@
 
 #### Explicación
 
+![Gráfica de rodilla de saturación: throughput estable y latencia p95 disparada al superar la capacidad](/content/figures/sw-editorial/pc-m7-rodilla-saturacion.svg)
+
 «Que aguante mucho» no se puede comprobar. La **meta** de este proyecto es concreta: con 1.000 personas a la vez, cada página responde en menos de 500 ms el 95 % de las veces y falla menos del 1 %.
 
 Una persona no hace clic sin parar: lee. La prueba espera entre 1 y 3 segundos entre páginas, así que 1.000 personas son unas 500 peticiones por segundo.

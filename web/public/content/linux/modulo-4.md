@@ -38,6 +38,8 @@ lista
 
 #### Explicación
 
+![Ciclo de vida de procesos Linux y diferencia entre SIGTERM 15 y SIGKILL 9](/content/figures/sw-editorial/linux-m4-procesos-senales.svg)
+
 Un **proceso** es un programa en ejecución. Tiene un número (**PID**) y el de su padre (**PPID**). `ps` los lista y `&` lanza uno en segundo plano; `$!` es su PID.
 
 Las **señales** son avisos. `SIGTERM` (`kill PID`) pide terminar y el programa puede guardar antes de salir. `SIGKILL` (`kill -9`) lo corta sin avisarle.

@@ -94,6 +94,8 @@ MongoDB listo
 
 #### Explicación
 
+![Patrón Cache-Aside con Redis y MongoDB mostrando acierto rápido HIT y fallo MISS con TTL](/content/figures/sw-editorial/sa-m2-redis-cache-aside.svg)
+
 Un **documento** es un objeto tipo JSON y una **colección** es un conjunto de documentos. Los artículos del pedido van **dentro** del pedido (subdocumentos), porque siempre se leen juntos y no cambian después.
 
 MongoDB acepta casi cualquier cosa, así que las reglas las pone el **esquema** de Mongoose: tipos, campos obligatorios, mínimos y valores permitidos. Un **modelo** es la clase que guarda y consulta documentos con ese esquema.

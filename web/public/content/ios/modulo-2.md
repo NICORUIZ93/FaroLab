@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![Flujo unidireccional de datos en SwiftUI entre @State, @Binding, @Observable y la vista](/content/figures/sw-editorial/ios-m2-estado-swiftui.svg)
+
 Una vista de SwiftUI es una `struct`: se crea y se descarta muchas veces. Si un contador de paquetes entregados viviera en una variable normal de esa `struct`, se perdería en cada recreación. Hace falta un lugar **fuera** de la `struct` donde el dato sobreviva.
 
 **Para qué sirve:** `@State` guarda un valor que pertenece a una vista y le pide a SwiftUI que vuelva a evaluar `body` cuando cambia.

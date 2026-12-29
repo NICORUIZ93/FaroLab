@@ -89,6 +89,8 @@ typescript@5.9.3
 
 #### Explicación
 
+![Pipeline defensivo de API en Stack Aurora: Rate Limit 429, validación JWT, RBAC y controlador](/content/figures/sw-editorial/sa-m3-auth-rate-limit.svg)
+
 Un **JWT** es un texto en tres partes: cabecera, datos y **firma**. El servidor firma con un secreto; después reconoce sus propios tokens sin guardar sesiones.
 
 Firmado **no** significa cifrado: cualquiera puede leer los datos, así que no metas contraseñas. Lo que no puede hacer sin el secreto es cambiarlos, porque la firma deja de coincidir.

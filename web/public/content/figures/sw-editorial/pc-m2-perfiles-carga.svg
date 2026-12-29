@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Los 5 perfiles de pruebas de rendimiento (usuarios virtuales vs. tiempo)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Los 5 perfiles de pruebas de rendimiento (usuarios virtuales vs. tiempo)</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Cada prueba responde una pregunta distinta sobre tu sistema</text>
+  <rect x="26" y="84" width="132" height="142" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+         <polyline points="40,192 56,174 128,174 144,192" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+         <text x="92" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Humo</text>
+         <text x="92" y="214" text-anchor="middle" font-size="10" fill="#94a3b8">1–5 VUs · valida script</text>
+  <rect x="170" y="84" width="132" height="142" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.4"/>
+         <polyline points="184,192 204,136 270,136 290,192" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+         <text x="236" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Carga</text>
+         <text x="236" y="214" text-anchor="middle" font-size="10" fill="#94a3b8">Tráfico normal esperado</text>
+  <rect x="314" y="84" width="132" height="142" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.4"/>
+         <polyline points="328,192 356,166 382,140 408,116 434,116" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+         <text x="380" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Estrés</text>
+         <text x="380" y="214" text-anchor="middle" font-size="10" fill="#94a3b8">Busca el punto de quiebre</text>
+  <rect x="458" y="84" width="132" height="142" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.4"/>
+         <polyline points="472,192 496,184 510,114 532,114 544,184 576,192" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+         <text x="524" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Pico (Spike)</text>
+         <text x="524" y="214" text-anchor="middle" font-size="10" fill="#94a3b8">Subida súbita (campaña)</text>
+  <rect x="602" y="84" width="132" height="142" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.4"/>
+         <polyline points="616,192 630,148 708,148 722,192" fill="none" stroke="#a855f7" stroke-width="2.5"/>
+         <text x="668" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">Resistencia</text>
+         <text x="668" y="214" text-anchor="middle" font-size="10" fill="#94a3b8">Horas · detecta fugas</text>
+  <rect x="100" y="246" width="560" height="52" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.8"/>
+  <text x="380" y="275.12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Regla de oro: ejecuta siempre Humo antes de lanzar Carga o Estrés</text>
+  
+</svg>

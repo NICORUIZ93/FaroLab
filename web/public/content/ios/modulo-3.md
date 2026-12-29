@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![Navegación declarativa en SwiftUI mediante NavigationStack y pila tipada NavigationPath](/content/figures/sw-editorial/ios-m3-navegacion-stack.svg)
+
 La app de la ruta tiene una lista de envíos, un detalle por envío y un mapa por envío. Con los enlaces antiguos, cada pantalla sabía a cuál ir y nadie podía decir «lleva al usuario directo al mapa de EN-4472» ni «vuelve al inicio» desde el código.
 
 **Para qué sirve:** guardar **dónde está el usuario** como un dato que el código puede leer, cambiar y probar.

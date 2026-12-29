@@ -16,6 +16,8 @@
 
 #### Explicación
 
+![Arquitectura de persistencia local en iOS con SwiftData: Model, ModelContainer, ModelContext y Query](/content/figures/sw-editorial/ios-m6-swiftdata-capas.svg)
+
 La app de la ruta descarga los envíos del día. Si el repartidor cierra la app, o el teléfono se queda sin batería, esos datos y lo que ya marcó como entregado no pueden desaparecer.
 
 **Para qué sirve:** SwiftData guarda objetos de Swift en un almacén en el disco y los devuelve al reabrir la app, sin escribir SQL ni mapear columnas a mano.

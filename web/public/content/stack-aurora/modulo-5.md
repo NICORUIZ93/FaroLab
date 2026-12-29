@@ -85,6 +85,8 @@ typescript@5.9.3
 
 #### Explicación
 
+![Flujo de mensajería asíncrona con backoff exponencial y Dead Letter Queue DLQ](/content/figures/sw-editorial/sa-m5-eventos-dlq.svg)
+
 Un **evento** es un hecho ya ocurrido, nombrado en pasado: `pedido.pagado`. Quien lo publica no sabe quién escucha.
 
 Añadir un consumidor nuevo no toca al productor. Ese es el beneficio. El precio es que ya no ves la secuencia completa en un solo sitio.

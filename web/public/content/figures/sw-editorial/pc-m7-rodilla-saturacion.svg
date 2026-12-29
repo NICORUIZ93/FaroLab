@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="La rodilla de saturación: capacidad real vs. colapso">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="14" fill="#0f172a"/>
+  <text x="380" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">La rodilla de saturación: capacidad real vs. colapso</text>
+  <text x="380" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#94a3b8">Al superar la capacidad del sistema, el throughput se estanca y la latencia p95 se dispara</text>
+  <line x1="76" y1="250" x2="700" y2="250" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="76" y1="78" x2="76" y2="250" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="450" y1="78" x2="450" y2="250" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="450" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#fbbf24">Rodilla de saturación (límite seguro)</text>
+  <path d="M76,248 L220,185 L360,132 L450,115 L560,113 L680,116" fill="none" stroke="#22c55e" stroke-width="3"/>
+  <text x="682" y="110" text-anchor="end" font-size="11" font-weight="700" fill="#4ade80">Throughput (req/s)</text>
+  <path d="M76,238 L220,234 L360,224 L450,206 L530,152 L610,98 L680,82" fill="none" stroke="#ef4444" stroke-width="3"/>
+  <text x="682" y="96" text-anchor="end" font-size="11" font-weight="700" fill="#f87171">Latencia p95 (ms)</text>
+  <text x="388" y="280" text-anchor="middle" font-size="11.5" fill="#94a3b8">Usuarios concurrentes crecientes →</text>
+</svg>

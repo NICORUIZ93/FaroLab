@@ -12,6 +12,8 @@
 
 #### Explicación
 
+![Comparación visual de los cinco perfiles de prueba de carga: humo, carga, estrés, pico y resistencia](/content/figures/sw-editorial/pc-m2-perfiles-carga.svg)
+
 No existe «la» prueba de carga. Hay varias y cada una responde una pregunta distinta. La primera es la de **humo** (*smoke test*): ¿funciona con casi nada de carga?
 
 Usa un usuario durante unos segundos. Sirve para descubrir que la dirección está mal o que la aplicación no arrancó, antes de gastar diez minutos en una prueba grande.

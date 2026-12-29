@@ -85,6 +85,8 @@ typescript@5.9.3
 
 #### Explicación
 
+![Arquitectura del Event Loop de Node.js: pila síncrona, microtasks, fases de E/S y Worker Threads](/content/figures/sw-editorial/sa-m1-event-loop-node.svg)
+
 **Node.js** ejecuta JavaScript fuera del navegador. **TypeScript** es JavaScript con tipos: avisa de errores antes de ejecutar. **Express** es la librería que recibe peticiones HTTP.
 
 Una **ruta** une un método y una dirección (`GET /pedidos`) con una función. Esa función lee la petición (`req`) y contesta (`res`).
