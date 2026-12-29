@@ -52,7 +52,7 @@ Para un sistema \(\tau \dot{y} + y = K\,u(t)\) en reposo inicial, si \(u(t) = \d
 
 ```practica
 id: ap-senales-sistemas-4-1
-pregunta: Para \(y\'+5y=10x(t)\), ¿cuánto vale la respuesta al impulso en \(t=0^+\)?
+pregunta: Para \(y'+5y=10x(t)\), ¿cuánto vale la respuesta al impulso en \(t=0^+\)?
 respuesta: 10
 tolerancia: 1%
 pista: Escribe \(H(s)\) y halla su transformada inversa.

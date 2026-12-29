@@ -74,9 +74,9 @@ id: ap-control-1-6-1
 pregunta: Linealiza \(f(x)=x^3\) en \(x_0=2\) y estima \(f(2{,}1)\).
 respuesta: 9,2
 tolerancia: 1%
-pista: Usa \(f(x_0)+f\'(x_0)\Delta x\).
+pista: Usa \(f(x_0)+f'(x_0)\Delta x\).
 solucion: \(8+12\cdot 0{,}1=9{,}2\). El valor exacto es 9,261.
-paso: Usa \(f(x_0)+f\'(x_0)\Delta x\).
+paso: Usa \(f(x_0)+f'(x_0)\Delta x\).
 paso: \(8+12\cdot 0{,}1=9{,}2\). El valor exacto es 9,261.
 ```
 

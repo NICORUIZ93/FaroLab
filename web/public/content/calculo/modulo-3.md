@@ -41,7 +41,7 @@ Una función \(F(x)\) es una **antiderivada** de \(f(x)\) si \(F'(x) = f(x)\). C
 
 ```practica
 id: ap-calculo-3-1
-pregunta: Si \(F\'(x)=6x^2+2\) y \(F(0)=5\), ¿cuánto vale \(F(2)\)?
+pregunta: Si \(F'(x)=6x^2+2\) y \(F(0)=5\), ¿cuánto vale \(F(2)\)?
 respuesta: 25
 tolerancia: 1%
 pista: Busca una función cuya derivada sea \(6x^2+2\) y usa \(F(0)\) para hallar \(C\).
@@ -191,13 +191,13 @@ Define la función área acumulada \(A(x) = \int_a^x f(t)\,dt\). Cuando \(x\) au
 
 ```practica
 id: ap-calculo-3-5
-pregunta: Si \(G(x)=\int_0^x (t^2+1)\,dt\), ¿cuánto vale \(G\'(3)\)?
+pregunta: Si \(G(x)=\int_0^x (t^2+1)\,dt\), ¿cuánto vale \(G'(3)\)?
 respuesta: 10
 tolerancia: 1%
 pista: El teorema fundamental dice que derivar la integral devuelve el integrando.
-solucion: \(G\'(x)=x^2+1\), así que \(G\'(3)=10\). No hace falta integrar.
+solucion: \(G'(x)=x^2+1\), así que \(G'(3)=10\). No hace falta integrar.
 paso: El teorema fundamental dice que derivar la integral devuelve el integrando.
-paso: \(G\'(x)=x^2+1\), así que \(G\'(3)=10\). No hace falta integrar.
+paso: \(G'(x)=x^2+1\), así que \(G'(3)=10\). No hace falta integrar.
 ```
 
 ### Tema 6: Área entre curvas, valor medio y valor eficaz (RMS) deducidos · Aplicación · 35 min

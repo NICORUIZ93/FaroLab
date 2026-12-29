@@ -37,7 +37,7 @@ Una **ecuación diferencial ordinaria (EDO)** relaciona una función desconocida
 
 ```practica
 id: ap-calculo-7-1
-pregunta: Resuelve \(y\'=2ty\) con \(y(0)=3\). ¿Cuánto vale \(y(1)\)?
+pregunta: Resuelve \(y'=2ty\) con \(y(0)=3\). ¿Cuánto vale \(y(1)\)?
 respuesta: 8,155
 tolerancia: 1%
 pista: Separa: \(dy/y=2t\,dt\).
@@ -73,13 +73,13 @@ Para que coincida con \(\mu y' + \mu' y\), exigimos \(\mu' = \mu P(t) \implies \
 
 ```practica
 id: ap-calculo-7-2
-pregunta: Resuelve \(y\'+2y=6\) con \(y(0)=0\). ¿Cuánto vale \(y(1)\)?
+pregunta: Resuelve \(y'+2y=6\) con \(y(0)=0\). ¿Cuánto vale \(y(1)\)?
 respuesta: 2,594
 tolerancia: 1%
 pista: El factor integrante es \(e^{2t}\).
-solucion: \((e^{2t}y)\'=6e^{2t}\), de donde \(y=3(1-e^{-2t})\) y \(y(1)\approx 2{,}594\).
+solucion: \((e^{2t}y)'=6e^{2t}\), de donde \(y=3(1-e^{-2t})\) y \(y(1)\approx 2{,}594\).
 paso: El factor integrante es \(e^{2t}\).
-paso: \((e^{2t}y)\'=6e^{2t}\), de donde \(y=3(1-e^{-2t})\) y \(y(1)\approx 2{,}594\).
+paso: \((e^{2t}y)'=6e^{2t}\), de donde \(y=3(1-e^{-2t})\) y \(y(1)\approx 2{,}594\).
 ```
 
 ### Tema 3: Deducción de x(t) = x(∞) + [x(0) - x(∞)] e^{-t/τ} · Aplicación · 35 min
@@ -161,7 +161,7 @@ Como \(e^{rt} \neq 0\) siempre, la exponencial se cancela y queda la **ecuación
 
 ```practica
 id: ap-calculo-7-4
-pregunta: Para \(y\'\'+7y\'+10y=0\), ¿cuál es la raíz de la ecuación característica con mayor valor absoluto?
+pregunta: Para \(y''+7y'+10y=0\), ¿cuál es la raíz de la ecuación característica con mayor valor absoluto?
 respuesta: -5
 tolerancia: 1%
 pista: Factoriza el polinomio característico que sale de \(y=e^{rt}\).
@@ -200,7 +200,7 @@ Al sustituir \(e^{(\sigma \pm j\omega)t} = e^{\sigma t} e^{\pm j\omega t}\) y ap
 
 ```practica
 id: ap-calculo-7-5
-pregunta: Para \(y\'\'+4y\'+13y=0\), las raíces son \(\alpha\pm j\beta\). ¿Cuánto vale \(\beta\)?
+pregunta: Para \(y''+4y'+13y=0\), las raíces son \(\alpha\pm j\beta\). ¿Cuánto vale \(\beta\)?
 respuesta: 3
 tolerancia: 1%
 pista: Usa la fórmula cuadrática y mira el discriminante.
@@ -225,7 +225,7 @@ La solución total de \(a y'' + b y' + c y = g(t)\) es \(y(t) = y_h(t) + y_p(t)\
 
 ```practica
 id: ap-calculo-7-6
-pregunta: Para \(y\'\'+3y\'+2y=8\), ¿cuánto vale la solución particular constante \(y_p\)?
+pregunta: Para \(y''+3y'+2y=8\), ¿cuánto vale la solución particular constante \(y_p\)?
 respuesta: 4
 tolerancia: 1%
 pista: Si \(y_p\) es constante, sus derivadas son cero.

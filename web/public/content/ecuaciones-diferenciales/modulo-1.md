@@ -66,7 +66,7 @@ Si al otro lado aparece \(y\) (como en \(y' = xy\)), **no** es integración dire
 
 ```practica
 id: ap-ecuaciones-diferenciales-1-2
-pregunta: Resuelve \(y\'=\cos x\) con \(y(0)=2\). ¿Cuánto vale \(y(\pi/2)\)?
+pregunta: Resuelve \(y'=\cos x\) con \(y(0)=2\). ¿Cuánto vale \(y(\pi/2)\)?
 respuesta: 3
 tolerancia: 1%
 pista: Integra ambos lados y usa la condición inicial.
@@ -121,7 +121,7 @@ La gravedad da \(h'' = -9{,}8\). Integrando: \(h' = -9{,}8t + 20\) (porque \(h'(
 
 ```practica
 id: ap-ecuaciones-diferenciales-1-3
-pregunta: Resuelve \(y\'=4x^3-2x\) con \(y(1)=5\). ¿Cuánto vale \(y(2)\)?
+pregunta: Resuelve \(y'=4x^3-2x\) con \(y(1)=5\). ¿Cuánto vale \(y(2)\)?
 respuesta: 17
 tolerancia: 1%
 pista: Integra y halla \(C\) con el punto dado.

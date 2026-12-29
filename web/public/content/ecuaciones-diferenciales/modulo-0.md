@@ -67,7 +67,7 @@ paso: Resultado comprobado: 2x.
 
 ```practica
 id: ap-ecuaciones-diferenciales-0-2
-pregunta: La familia \(y=Ce^{2x}\) resuelve \(y\'=2y\). Si \(y(0)=7\), ¿cuánto vale \(C\)?
+pregunta: La familia \(y=Ce^{2x}\) resuelve \(y'=2y\). Si \(y(0)=7\), ¿cuánto vale \(C\)?
 respuesta: 7
 tolerancia: 1%
 pista: Sustituye \(x=0\) en la familia.
@@ -122,13 +122,13 @@ La derivada más alta es \(y''\). **Orden 2.**
 
 ```practica
 id: ap-ecuaciones-diferenciales-0-3
-pregunta: Para comprobar que \(y=x^2+3\) resuelve \(y\'=2x\), calcula \(y\'\) en \(x=4\).
+pregunta: Para comprobar que \(y=x^2+3\) resuelve \(y'=2x\), calcula \(y'\) en \(x=4\).
 respuesta: 8
 tolerancia: 1%
 pista: Deriva la función propuesta.
-solucion: \(y\'=2x\), que en 4 vale 8: coincide con la ecuación.
+solucion: \(y'=2x\), que en 4 vale 8: coincide con la ecuación.
 paso: Deriva la función propuesta.
-paso: \(y\'=2x\), que en 4 vale 8: coincide con la ecuación.
+paso: \(y'=2x\), que en 4 vale 8: coincide con la ecuación.
 ```
 
 ### Tema 4: Tu escalera · Fundamentos · 35 min
