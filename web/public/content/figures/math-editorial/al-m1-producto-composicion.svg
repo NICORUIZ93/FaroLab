@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Producto de matrices A·B: componer transformaciones (primero B, luego A)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Producto de matrices A·B: componer transformaciones (primero B, luego A)</text>
+
+  <rect x="40" y="94" width="120" height="74" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="100" y="127.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Vector</text>
+  <text x="100" y="144.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">x ∈ ℝⁿ</text>
+  <line x1="160" y1="131" x2="224" y2="131" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrB)"/>
+  <rect x="226" y="84" width="150" height="94" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="301" y="119" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Matriz B</text>
+  <text x="301" y="136" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">(p × n)</text>
+  <text x="301" y="153" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">aplica 1.º</text>
+  <line x1="376" y1="131" x2="440" y2="131" stroke="#d97706" stroke-width="2.4" marker-end="url(#arrA)"/>
+  <rect x="442" y="84" width="150" height="94" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="517" y="119" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Matriz A</text>
+  <text x="517" y="136" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">(m × p)</text>
+  <text x="517" y="153" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">aplica 2.º</text>
+  <line x1="592" y1="131" x2="654" y2="131" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arrT)"/>
+  <rect x="656" y="94" width="126" height="74" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="719" y="127.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Resultado</text>
+  <text x="719" y="144.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">A(Bx) = (AB)x</text>
+  <rect x="40" y="214" width="742" height="92" rx="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="411" y="256.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Dimensiones compatibles: (m × p) · (p × n) = (m × n)   — los índices internos p deben coincidir</text>
+  <text x="411" y="273.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">En general A·B ≠ B·A (el orden de las transformaciones importa: rotar luego estirar ≠ estirar luego rotar)</text>
+</svg>

@@ -152,6 +152,8 @@ X[k] = \sum_{n=0}^{N-1} x[n]\,e^{-j2\pi kn/N}
 
 El índice \(k\) corresponde a \(k f_s/N\) Hz.
 
+![Comparación de complejidad computacional entre la DFT directa O(N²) y el algoritmo rápido FFT de Cooley-Tukey O(N log2 N)](/content/figures/eng-editorial/ss-m11-dft-vs-fft.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(x = \{1, 0, -1, 0\}\) es un coseno de un cuarto de \(f_s\).

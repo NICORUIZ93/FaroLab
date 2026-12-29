@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Teorema de Norton y conversión directa con Thévenin">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Teorema de Norton y conversión directa con Thévenin</text>
+
+  <rect x="36" y="70" width="326" height="152" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="199" y="117" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Equivalente de Thévenin</text>
+  <text x="199" y="134" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a"></text>
+  <text x="199" y="151" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Fuente V_Th en SERIE con R_Th</text>
+  <text x="199" y="168" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a"></text>
+  <text x="199" y="185" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">V_Th = v_ab (circuito abierto)</text>
+  <line x1="362" y1="130" x2="456" y2="130" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="456" y1="162" x2="362" y2="162" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="409" y="120" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">I_N = V_Th / R_Th</text>
+  <text x="409" y="182" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">V_Th = I_N · R_N</text>
+  <rect x="458" y="70" width="326" height="152" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="621" y="117" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Equivalente de Norton</text>
+  <text x="621" y="134" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a"></text>
+  <text x="621" y="151" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Fuente I_N en PARALELO con R_N</text>
+  <text x="621" y="168" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a"></text>
+  <text x="621" y="185" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">I_N = i_sc (cortocircuito en a–b)</text>
+  <rect x="36" y="244" width="748" height="72" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="410" y="285" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Siempre se cumple:  R_N = R_Th = V_Th / I_N   (misma resistencia vista desde los terminales a–b)</text>
+</svg>

@@ -124,6 +124,8 @@ Omitió dos corrientes críticas del filtro capacitivo:
 Se requiere un termistor NTC o precarga.
 2. **Picos repetitivos de recarga:** en régimen permanente, el diodo solo conduce durante un ángulo muy estrecho cerca del pico de la senoidal, por lo que \(I_{D,\text{pico}}\) y \(I_{D,\text{rms}}\) son varias veces mayores que \(I_{\text{dc}}\).
 
+![Rectificador trifásico de 6 pulsos: envolvente de tensión de salida con 6 picos por ciclo y tensión media Vdc = 1.35 V_LL](/content/figures/eng-editorial/ep-m3-puente-trifasico-6pulsos.svg)
+
 #### Ejemplos
 
 ---
@@ -143,6 +145,8 @@ FP = \frac{\cos\phi_1}{\sqrt{1 + THD^2}}
 donde \(\phi_1\) es el desfase de la fundamental y \(THD\) la distorsión de la corriente.
 
 **PFC activo.** Un convertidor boost después del puente obliga a la corriente media a seguir la forma del voltaje. Su salida típica está cerca de 400 V, por encima del pico de la red.
+
+![Etapa Boost PFC activa moldeando la corriente de entrada en senoide en fase con la tensión de red para lograr FP > 0.99](/content/figures/eng-editorial/ep-m3-correccion-pfc.svg)
 
 #### Ejemplos
 
@@ -295,6 +299,8 @@ Un puente trifásico controlado de \(400\ \text{V}_{LL,\text{rms}}\) (\(50\ \tex
 4. **Comprobación física:** La regulación de carga es \(12{,}0 / 467{,}82 \approx 2{,}57\%\) y \(u = 4{,}75^\circ \ll 60^\circ\), por lo que el puente opera en modo de conmutación normal (2 y 3 dispositivos alternados).
 
 </details>
+
+![Mapa de fórmulas y verificación para practicar rectificadores monofásicos, trifásicos y corrección PFC](/content/figures/eng-editorial/ep-m3-guia-rectificadores-pfc.svg)
 
 #### Ejemplos
 

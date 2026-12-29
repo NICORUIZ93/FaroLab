@@ -140,6 +140,8 @@ v(t) = \frac{4V}{\pi}\left(\operatorname{sen}\omega_0 t + \tfrac13 \operatorname
 
 **Método.** Se calcula la salida para cada armónico y se suman en el tiempo (superposición).
 
+![Análisis de un circuito lineal excitado por una señal periódica no senoidal usando series de Fourier y superposición armónica](/content/figures/eng-editorial/cii-m5-fourier-circuitos.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(V = 5\) entra a un filtro RC pasa-bajas cuyo corte coincide con la fundamental.

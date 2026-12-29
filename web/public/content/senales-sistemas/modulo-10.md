@@ -161,6 +161,8 @@ w[n] = 0{,}5 - 0{,}5\cos\frac{2\pi n}{N-1}
 | Hann | más ancho | bajos (−31 dB) |
 | Hamming | más ancho | primero muy bajo (−41 dB) |
 
+![Comparación entre ventana rectangular (lóbulo principal estrecho, fuga lateral alta) y ventana de Hann (lóbulo más ancho, fuga muy baja)](/content/figures/eng-editorial/ss-m10-ventanas-fuga-espectral.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Con \(N = 5\), la ventana de Hann es \(0;\ 0{,}5;\ 1;\ 0{,}5;\ 0\).

@@ -157,6 +157,8 @@ paso: Resultado comprobado: 2.
 - Si la fuente está en una rama que pertenece a **una sola malla**, esa corriente de malla ya está resuelta: es la de la fuente.
 - Si está **entre dos mallas**, se forma una **supermalla**: se escribe la LKV por el contorno que rodea a las dos (evitando la fuente) y se añade \(i_a - i_b = I_s\).
 
+![Análisis de mallas con fuente de corriente compartida entre dos mallas formando una supermalla más ecuación de restricción](/content/figures/eng-editorial/ci-m2-supermalla.svg)
+
 #### Ejemplos
 
 ```practica
@@ -187,6 +189,8 @@ paso: Resultado comprobado: 5.
 - Si buscas una **tensión**, suele convenir nodal; si buscas una **corriente**, mallas.
 
 > **Error común:** usar «por inspección» con fuentes dependientes. La matriz deja de ser simétrica y hay que plantear las ecuaciones normalmente.
+
+![Criterio de decisión para elegir entre análisis nodal, análisis de mallas o inspección directa de matrices G y R](/content/figures/eng-editorial/ci-m2-nodos-vs-mallas.svg)
 
 #### Ejemplos
 

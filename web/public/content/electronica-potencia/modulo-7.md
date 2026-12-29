@@ -113,6 +113,8 @@ Un ingeniero implementa un convertidor Buck en modo corriente pico con \(D = 0{,
 
 Es **inestabilidad subarmónica**: para \(D > 0{,}5\), \(m_2 > m_1\) y cualquier perturbación en la corriente del inductor se amplifica por un factor \(|\alpha| = m_2/m_1 > 1\) en cada periodo. La solución es añadir una rampa de compensación \(m_a \ge 0{,}5\,m_2\).
 
+![Lazo cerrado de tensión de un convertidor conmutado: divisor sensor, compensador Tipo II/III, modulador PWM 1/Vpp y planta LC](/content/figures/eng-editorial/ep-m7-ganancia-pwm-compensacion.svg)
+
 #### Ejemplos
 
 ---
@@ -130,6 +132,8 @@ Es **inestabilidad subarmónica**: para \(D > 0{,}5\), \(m_2 > m_1\) y cualquier
 | Conducida de modo diferencial | ida y vuelta por los dos cables | capacitor X y bobina en serie |
 | Conducida de modo común | por los dos cables y vuelve por tierra | choque de modo común y capacitor Y |
 | Radiada | por el aire | lazos cortos y blindaje |
+
+![Interferencia electromagnética EMI en convertidores conmutados: ruido diferencial frente a ruido en modo común y filtro de entrada](/content/figures/eng-editorial/ep-m7-emi-modo-comun-diferencial.svg)
 
 #### Ejemplos
 
@@ -276,6 +280,8 @@ Se diseña un compensador Tipo II con el método del factor \(k\) a una frecuenc
 3. **Comprobación física:** \(C_1 / C_2 = 799{,}5 / 88{,}83 = 9{,}0 = k^2\), y \(f_c = \sqrt{f_z f_p} = \sqrt{5 \times 45} = 15\ \text{kHz}\), asegurando que el máximo de fase cae exactamente en el cruce.
 
 </details>
+
+![Hoja de verificación para prácticas de modulación PWM, compensación en lazo cerrado y control de EMI](/content/figures/eng-editorial/ep-m7-guia-pwm-control.svg)
 
 #### Ejemplos
 

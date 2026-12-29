@@ -177,6 +177,8 @@ La tensión siempre se mide **entre dos puntos**, nunca en uno solo. La corrient
 
 > **Error común:** decir «la tensión de un punto». Cuando se habla así, se sobreentiende un punto de referencia (tierra o masa), que en los esquemas se dibuja con el símbolo de tierra.
 
+![Concepto de tensión eléctrica como diferencia de potencial entre dos nodos A y B con polaridad de referencia más y menos](/content/figures/eng-editorial/ci-m0-tension-referencia.svg)
+
 #### Ejemplos
 
 ```practica

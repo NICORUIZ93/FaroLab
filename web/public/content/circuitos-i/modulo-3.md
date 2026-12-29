@@ -156,6 +156,8 @@ Es la transformación de fuentes aplicada al equivalente de Thévenin. Con la fi
 
 **Una regla práctica:** basta conocer dos de estos tres datos, \(V_{Th}\) (abierto), \(I_N\) (corto) y \(R_{Th}\); el tercero sale de \(V_{Th} = I_N R_{Th}\). Así se mide en el laboratorio la resistencia interna de una fuente o de un sensor.
 
+![Equivalencia entre el circuito de Norton (fuente IN en paralelo con RN) y el circuito de Thévenin (VTh en serie con RTh)](/content/figures/eng-editorial/ci-m3-norton-thevenin.svg)
+
 #### Ejemplos
 
 ```practica

@@ -109,6 +109,8 @@ Un estudiante necesita elevar \(5\ \text{V}\) a \(60\ \text{V}\) (ganancia \(12\
 
 Con \(D = 0{,}917\), \((1-D)^2 = 0{,}00694\), lo que amplifica el término de pérdidas \(R_L / [R(1-D)^2]\) por un factor de \(144\). Incluso una resistencia parásita pequeña destruye la ganancia y la eficiencia. Para relaciones de elevación mayores a \(4\times\text{–}5\times\) se utilizan topologías aisladas (Flyback/Forward) o Boost con inductor acoplado.
 
+![Dimensionamiento de un convertidor Boost elevador: relación Vo/Vi = 1/(1-D), corriente de entrada mayor y rizado en capacitor](/content/figures/eng-editorial/ep-m5-dimensionamiento-boost.svg)
+
 #### Ejemplos
 
 ---
@@ -126,6 +128,8 @@ Con \(D = 0{,}917\), \((1-D)^2 = 0{,}00694\), lo que amplifica el término de p�
 1. Cambia un poco el voltaje de trabajo.
 2. Mide la potencia.
 3. Si subió, sigue en el mismo sentido; si bajó, invierte.
+
+![Curva potencia-tensión P(V) de un panel solar mostrando el punto de máxima potencia MPP y el algoritmo Perturb and Observe](/content/figures/eng-editorial/ep-m5-mppt-curva-pv.svg)
 
 #### Ejemplos
 
@@ -274,6 +278,8 @@ Un Boost con \(V_i = 24\ \text{V}\), \(V_o = 48\ \text{V}\), \(f_s = 100\ \text{
 4. **Comprobación física:** \(I_{L,\min} = 2{,}0 - 1{,}5 = 0{,}50\ \text{A} > 0\), confirmando operación en CCM cerca de la frontera.
 
 </details>
+
+![Cuadro comparativo de ecuaciones de diseño para convertidores Boost y Buck-Boost inversor](/content/figures/eng-editorial/ep-m5-guia-boost-buckboost.svg)
 
 #### Ejemplos
 

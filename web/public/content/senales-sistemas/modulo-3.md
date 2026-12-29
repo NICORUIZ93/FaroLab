@@ -72,6 +72,8 @@ paso: \(y=1-e^{-2t}\), y en 1 vale 0,8647.
 
 Para evaluar \(\int x(\tau)h(t-\tau)\,d\tau\) gráficamente: (1) dibuja \(x(\tau)\) y \(h(\tau)\); (2) **voltea** \(h(-\tau)\); (3) **desplaza** a \(h(t-\tau)\); (4) **multiplica e integra** el área superpuesta según los intervalos de \(t\). Además, un sistema LTI es BIBO estable si y solo si su respuesta al impulso es absolutamente integrable: \(\boxed{\,\int_{-\infty}^\infty \lvert h(t)\rvert\,dt < \infty\,}\).
 
+![Los cuatro pasos de la convolución gráfica (reflejar, desplazar, multiplicar e integrar) y criterio de estabilidad BIBO ∫|h(t)|dt < ∞](/content/figures/eng-editorial/ss-m3-convolucion-grafica-bibo.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto paso a paso: Convolución gráfica de dos pulsos**

@@ -14,7 +14,7 @@ En Matemáticas Base resolviste sistemas 2×2 y 3×3 eliminando a mano. Aquí co
 
 #### Explicación
 
-![Las tres operaciones elementales de fila sobre la matriz aumentada [A|b] que conservan exactamente el conjunto solución](/content/figures/math-editorial/al-m2-operaciones-elementales.svg)
+![Las tres operaciones elementales de fila sobre la matriz aumentada (A|b) que conservan exactamente el conjunto solución](/content/figures/math-editorial/al-m2-operaciones-elementales.svg)
 
 > 📖 Lay 1.1 (PDF 20–29): sistemas, matriz aumentada y operaciones elementales de fila. Estudia el **Ejemplo 1.1.1**.
 

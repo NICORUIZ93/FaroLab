@@ -105,6 +105,8 @@ Un diseñador construye un transformador Flyback sin entrehierro (*air gap*) en 
 
 La ferrita tiene una permeabilidad muy alta (\(\mu_r \approx 2000\)) y una densidad de flujo de saturación baja (\(B_{\text{sat}} \approx 0{,}35\ \text{T}\)). En un Flyback existe corriente DC neta (\(I_{Lm}\)) que satura la ferrita con pocos amperio-vuelta si no hay entrehierro. El **entrehierro** almacena la mayor parte de la energía magnética y eleva la corriente de saturación.
 
+![Convertidor aislado Flyback mostrando la relación de espiras n = Np/Ns, la tensión reflejada VOR y el snubber RCD contra picos de fuga](/content/figures/eng-editorial/ep-m6-flyback-espiras-snubber.svg)
+
 #### Ejemplos
 
 ---
@@ -237,6 +239,8 @@ Un Flyback en DCM entrega \(P_o = 25\ \text{W}\) con eficiencia \(\eta = 85\%\),
 4. **Comprobación física:** Con \(N_p = 30\) espiras, \(V_{i,\min} D_{\max} / (N_p f_s A_e) = 0{,}25\ \text{T} < B_{\text{sat}} \approx 0{,}35\ \text{T}\) de la ferrita a \(100^\circ\text{C}\).
 
 </details>
+
+![Comparación técnica entre topologías aisladas Flyback y Forward: almacenamiento de energía, rango de potencia y reset del núcleo](/content/figures/eng-editorial/ep-m6-guia-flyback-forward.svg)
 
 #### Ejemplos
 

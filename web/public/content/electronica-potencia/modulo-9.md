@@ -148,6 +148,8 @@ El bus de \(24\ \text{V}\) alimenta el puente H SPWM entregando \(P_{\text{ac}} 
 
 </details>
 
+![Arquitectura en cascada del proyecto integrador de fuente industrial de 240 W: filtro EMI, PFC 400 V, etapa aislada y control térmico](/content/figures/eng-editorial/ep-m9-proyecto-240w-arquitectura.svg)
+
 #### Ejemplos
 
 ---

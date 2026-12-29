@@ -101,6 +101,8 @@ paso: \(0{,}5\cdot470\times10^{-6}\cdot400=94\) mJ.
 - **En paralelo** comparten voltaje \(v\): \(i = \sum C_k \frac{dv}{dt} \implies \boxed{\,C_{\text{eq}} = C_1 + C_2 + \dots\,}\) (suman, al revés que resistencias).
 - **En serie** comparten corriente \(i\): \(v = \sum \frac{1}{C_k}\int i\,dt \implies \boxed{\,\frac{1}{C_{\text{eq}}} = \frac{1}{C_1} + \frac{1}{C_2} + \dots\,}\).
 
+![Asociación de capacitores en paralelo (suman capacidad) y en serie (dividen tensión y soportan mayor voltaje total)](/content/figures/eng-editorial/ei-m2-capacitores-asociacion.svg)
+
 #### Ejemplos
 
 Aplica **Capacitores en serie y en paralelo** sobre un caso numérico con unidades explícitas y verifica el signo y orden de magnitud del resultado.

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Fuente de corriente compartida entre dos mallas → Supermalla + restricción">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Fuente de corriente compartida entre dos mallas → Supermalla + restricción</text>
+
+  <rect x="36" y="60" width="420" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Outer supermesh dashed box -->
+  <rect x="76" y="88" width="340" height="196" rx="12" fill="#ecfdf5" opacity="0.55" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <!-- Two inner mesh frames -->
+  <rect x="96" y="108" width="150" height="156" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <rect x="246" y="108" width="150" height="156" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <!-- Shared current source on center branch -->
+  <circle cx="246" cy="186" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+  <line x1="246" y1="198" x2="246" y2="174" stroke="#d97706" stroke-width="2.4" marker-end="url(#arrA)"/>
+  <text x="171" y="192" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#2563eb">i₁ ↻</text>
+  <text x="321" y="192" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#7c3aed">i₂ ↻</text>
+  <text x="246" y="308" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f766e">Lazo exterior (supermalla): rodea sin pasar por la fuente I_s</text>
+  <rect x="480" y="68" width="306" height="114" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="633" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Ecuación 1: LVK en la supermalla</text>
+  <text x="633" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Recorre todo el perímetro externo</text>
+  <text x="633" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">evitando la rama de la fuente de corriente</text>
+  <text x="633" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">(cuya tensión es desconocida)</text>
+  <rect x="480" y="200" width="306" height="114" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="633" y="245" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Ecuación 2: Restricción (LCK)</text>
+  <text x="633" y="262" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">i₂ − i₁ = I_s   (según sentido de la flecha)</text>
+  <text x="633" y="279" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Juntas forman un sistema 2×2 exacto</text>
+</svg>

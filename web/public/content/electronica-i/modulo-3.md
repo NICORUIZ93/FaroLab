@@ -124,6 +124,8 @@ Integramos la potencia instantánea \(p(t) = v_L\,i_L = \left(L\frac{di_L}{dt}\r
 w_L(t) = \int_{-\infty}^t \left(L\frac{di_L}{d\tau}\right)i_L\,d\tau = L\int_0^{i_L(t)} i\,di = \boxed{\,\frac{1}{2}L\,i_L^2(t)\,}
 \]
 
+![Energía magnética almacenada w = ½ L i², continuidad obligatoria de corriente i(0+) = i(0-) y comportamiento de corto en DC estable](/content/figures/eng-editorial/ei-m3-energia-inductor-dc.svg)
+
 #### Ejemplos
 
 **Consecuencias que se leen directamente de \(v_L = L\,di_L/dt\):**

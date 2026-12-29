@@ -125,6 +125,8 @@ Manda \((1, 0)\) a \((0, 1)\) y viceversa: intercambia las coordenadas. \((3, 1)
 
 **Transpuesta** \(A^T\): las filas pasan a ser columnas. \(\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}^T = \begin{pmatrix} 1 & 3 \\ 2 & 4 \end{pmatrix}\). Para una rotación, \(R^T\) es la rotación inversa (gira hacia atrás).
 
+![Producto matricial AB visto como composición secuencial de transformaciones lineales: primero actúa B y luego A](/content/figures/math-editorial/al-m1-producto-composicion.svg)
+
 #### Ejemplos
 
 > **Error común:** multiplicar elemento a elemento (\(\begin{pmatrix} 1\cdot 0 & 2\cdot 1 \\ 3\cdot 1 & 4\cdot 0 \end{pmatrix}\)). El producto de matrices es **fila por columna**.

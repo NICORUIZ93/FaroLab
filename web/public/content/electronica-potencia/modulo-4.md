@@ -113,6 +113,8 @@ Un ingeniero sustituye el capacitor de salida por uno de \(470\ \mu\text{F}\) pa
 
 Porque en ese punto de diseño el rizado está dominado por \(\Delta V_{o,\text{ESR}} = \Delta I_L \cdot \text{ESR}\), no por \(\Delta V_{o,C}\). Aumentar la capacitancia sin bajar la ESR (o sin poner capacitores cerámicos MLCC en paralelo) no reduce el escalón de tensión generado por la corriente triangular sobre la ESR.
 
+![Dimensionamiento completo de inductor L y capacitor C de un convertidor Buck a partir del rizado de corriente ΔIL y de tensión ΔVo](/content/figures/eng-editorial/ep-m4-diseno-lc-buck.svg)
+
 #### Ejemplos
 
 ---
@@ -251,6 +253,8 @@ Un Buck síncrono con \(V_i = 24\ \text{V}\) entrega \(V_o = 5{,}0\ \text{V}\) a
 4. **Comprobación física:** El ciclo útil sube de \(0{,}2083\) (ideal) a \(0{,}2271\) para compensar la caída de \(0{,}45\ \text{V}\).
 
 </details>
+
+![Checklist de verificación para diseño y rizado en convertidores Buck: CCM vs DCM, esfuerzos de tensión y potencia](/content/figures/eng-editorial/ep-m4-guia-practica-buck.svg)
 
 #### Ejemplos
 

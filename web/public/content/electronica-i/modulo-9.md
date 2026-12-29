@@ -73,6 +73,8 @@ paso: \(2\cdot 2^2=8\) mA.
 
 **Método.** Diseña con el **peor caso** (mínimo o máximo), no con el típico, y deja margen.
 
+![Mapa de lectura de una hoja de datos (datasheet): límites absolutos, características eléctricas, curvas SOA y empaquetado térmico](/content/figures/eng-editorial/ei-m9-lectura-datasheet.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Un transistor con \(R_{\theta JA} = 200\ ^\circ\text{C/W}\) disipa 0,3 W a 25 °C de ambiente.

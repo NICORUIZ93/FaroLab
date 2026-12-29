@@ -71,6 +71,8 @@ paso: \(2/0{,}025=80\) mA/V.
 
 **Distorsión de cruce.** En clase B, con la señal cerca de cero ningún transistor conduce porque \(V_{BE}\) no llega a 0,7 V. La clase AB pone dos diodos que los dejan apenas encendidos.
 
+![Comparación de etapas de potencia clases A, B y AB: ángulo de conducción, eficiencia máxima y distorsión por cruce](/content/figures/eng-editorial/ei-m8-clases-amplificadores.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Clase B con \(\pm 12\) V, 8 Ω y 10 V de pico a la salida.

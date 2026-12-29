@@ -110,6 +110,8 @@ Un estudiante mide la tensión de salida de un inversor SPWM sin filtro con un m
 
 Un multímetro True-RMS de ancho de banda amplio mide **la fundamental más todos los armónicos de alta frecuencia** de la conmutación PWM (cuyo valor RMS total en SPWM bipolar vale siempre \(V_{DC}\)). Para leer solo la fundamental de \(50/60\ \text{Hz}\) se requiere medir después del filtro \(LC\) o usar un analizador con filtro pasa-bajos.
 
+![Espectro armónico de un inversor SPWM bipolar: fundamental proporcional al índice ma y armónicos desplazados a bandas laterales de mf](/content/figures/eng-editorial/ep-m8-spwm-espectro.svg)
+
 #### Ejemplos
 
 ---
@@ -236,6 +238,8 @@ Un inversor puente H con SPWM unipolar (\(V_{DC} = 400\ \text{V}\), \(m_a = 0{,}
 3. **Comprobación física:** \(V_{1,\text{rms}} I_{1,\text{rms}} \cos\phi_1 = 226{,}27 \times 20{,}468 \times 0{,}9046 = 4189{,}5\ \text{W}\), y la reactancia de la carga a \(40\ \text{kHz}\) es \(X_{L,40\text{k}} = 3770\ \Omega\), filtrando casi por completo la corriente de conmutación.
 
 </details>
+
+![Cuadro resumen de inversores monofásicos y trifásicos: modulación cuadrada, SPWM bipolar, unipolar y tiempo muerto](/content/figures/eng-editorial/ep-m8-guia-inversores.svg)
 
 #### Ejemplos
 

@@ -68,7 +68,7 @@ Calcula \(\det\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}\) e interpreta.
 
 #### Explicación
 
-![La matriz inversa A⁻¹ deshace la transformación de A: A⁻¹(Ax) = x y se calcula reduciendo [A|I] a [I|A⁻¹]](/content/figures/math-editorial/al-m3-matriz-inversa.svg)
+![La matriz inversa A⁻¹ deshace la transformación de A: A⁻¹(Ax) = x y se calcula reduciendo (A|I) a (I|A⁻¹)](/content/figures/math-editorial/al-m3-matriz-inversa.svg)
 
 > 📖 Lay 2.2 (PDF 120–128). Estudia los **Ejemplos 2.2.1–2.2.2** (inversa de 2×2) y **2.2.7** (algoritmo con \([A \mid I]\)). En 3.3, el **Ejemplo 3.3.1** es la regla de Cramer.
 
@@ -120,6 +120,8 @@ Halla la inversa de \(\begin{pmatrix} 3 & 1 \\ 2 & 1 \end{pmatrix}\).
 **La idea gráfica.** Dos rectas casi paralelas se cruzan en un punto que «baila» muchísimo si mueves una de ellas un poquito. Su determinante es casi cero.
 
 **El número de condición** \(\kappa(A)\) mide esa sensibilidad: un error relativo en \(\mathbf{b}\) puede amplificarse hasta \(\kappa\) veces en \(\mathbf{x}\). Con \(\kappa \approx 10\) estás tranquilo; con \(\kappa \approx 10^4\) pierdes unas 4 cifras de precisión.
+
+![Sistema lineal mal condicionado con rectas casi paralelas donde una perturbación mínima en b desplaza enormemente la intersección x](/content/figures/math-editorial/al-m3-mal-condicionado.svg)
 
 #### Ejemplos
 

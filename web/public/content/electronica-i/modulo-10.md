@@ -202,6 +202,8 @@ La amplitud crece hasta recortarse contra las fuentes y la onda deja de ser seno
 
 **Fórmulas.** Sin distorsión hace falta \(SR \ge 2\pi f V_p\). El ancho de banda es \(GBW/G\).
 
+![Limitaciones reales de un amplificador operacional: tensión de offset VOS, velocidad de subida (slew rate), GBW y rechazo en modo común CMRR](/content/figures/eng-editorial/ei-m10-opamp-real-limites.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** SR de 0,5 V/µs, GBW de 1 MHz, ganancia 100.

@@ -127,6 +127,8 @@ Un estudiante calcula las pérdidas de conducción de un MOSFET usando \(R_{DS(\
 1. **Error cuadrático (\(I_{\text{avg}}\) vs \(I_{\text{rms}}\)):** la potencia óhmica es \(I^2 R\), proporcional al valor **RMS al cuadrado** (\(D I_L^2\)), nunca al cuadrado de la media (\(D^2 I_L^2\)). Con \(D = 0{,}25\), subestimaría las pérdidas por un factor de \(4\).
 2. **Error térmico:** en silicio y SiC, \(R_{DS(\text{on})}\) crece con la temperatura (típicamente \(1{,}5\times\text{ a }2{,}0\times\) entre \(25^\circ\text{C}\) y \(125^\circ\text{C}\)). Diseñar con el valor de \(25^\circ\text{C}\) provoca embalamiento térmico.
 
+![Desglose de pérdidas totales de un MOSFET de potencia: conducción I_rms² R_DS(on) más conmutación durante encendido y apagado](/content/figures/eng-editorial/ep-m1-perdidas-mosfet.svg)
+
 #### Ejemplos
 
 ---

@@ -114,6 +114,8 @@ Un diseñador conecta un MOSFET de lado alto con un driver *bootstrap* a \(100\%
 
 Porque el capacitor de *bootstrap* solo se recarga cuando el interruptor de lado bajo conduce (o el nodo de fase \(V_S\) baja a \(0\ \text{V}\)). Con \(D = 1{,}0\), \(C_{\text{boot}}\) se descarga lentamente por \(I_{qbs}\), \(V_{GS}\) cae por debajo de la meseta, el MOSFET entra en zona lineal con alta \(V_{DS}\) e \(I_D\) y se destruye térmicamente (o se dispara el UVLO si el driver lo incluye). Para \(D = 100\%\) se requiere bomba de carga (*charge pump*) o fuente aislada.
 
+![Circuito térmico equivalente en serie unión-encapsulado-disipador-ambiente para dimensionar RθSA y limitar TJ](/content/figures/eng-editorial/ep-m2-modelo-termico-disipador.svg)
+
 #### Ejemplos
 
 ---
