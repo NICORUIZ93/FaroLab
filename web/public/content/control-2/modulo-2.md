@@ -54,6 +54,10 @@ Más cerca de 0 → más rápido.
 
 La condición de estabilidad discreta: **todos los polos con \(|z| < 1\)** (dentro del círculo unitario).
 
+```animacion
+polos-z-simulador
+```
+
 
 #### Ejemplos
 

@@ -130,6 +130,10 @@ Consecuencias de este mapeo:
 
 Por eso, en discreto, la condición de estabilidad es **todos los polos dentro del círculo unitario**.
 
+```animacion
+polos-z-simulador
+```
+
 
 #### Ejemplos
 

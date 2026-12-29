@@ -1,0 +1,87 @@
+<div class="pz-card" role="region" aria-label="Simulador interactivo de polos en el plano z, círculo unitario y respuesta discreta">
+  <div class="pz-presets" aria-label="Escenarios rápidos">
+    <button type="button" (click)="preset('complex')">Complejo estable (0,8∠±45°)</button>
+    <button type="button" (click)="preset('realPos')">Real positivo (+0,6)</button>
+    <button type="button" (click)="preset('nyquist')">Nyquist (−0,8)</button>
+    <button type="button" (click)="preset('marginal')">Marginal (|z| = 1)</button>
+    <button type="button" (click)="preset('unstable')">Inestable (|z| &gt; 1)</button>
+  </div>
+
+  <div class="pz-grid">
+    <div class="pz-controls">
+      <label class="ctrl">
+        <span>Radio |z| = r: <strong>{{ fmt(r(), 2) }}</strong></span>
+        <input type="range" min="0.1" max="1.3" step="0.05" [value]="r()" (input)="onSlide('r', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Ángulo θ: <strong>{{ fmt(theta(), 0) }}°</strong></span>
+        <input type="range" min="0" max="180" step="5" [value]="theta()" (input)="onSlide('theta', $event)" />
+      </label>
+
+      <div class="readouts">
+        <div class="metric" [class.ok]="sim().status === 'estable'" [class.warn]="sim().status === 'marginal'" [class.bad]="sim().status === 'inestable'">
+          <span class="k">Estabilidad</span>
+          <span class="v">{{ statusLabel() }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Polos en z</span>
+          <span class="v">{{ fmtPole() }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Polinomio P(z)</span>
+          <span class="v">z² {{ sim().a1 >= 0 ? '+' : '−' }} {{ fmt(Math.abs(sim().a1), 2) }}z + {{ fmt(sim().a0, 2) }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Criterio de Jury</span>
+          <span class="v">{{ sim().juryOk ? 'Cumple (|a₀| < 1)' : 'No cumple' }}</span>
+        </div>
+      </div>
+
+      <p class="nota">
+        Dentro de |z| &lt; 1 la respuesta decae a cero; sobre |z| = 1 oscila sin apagarse; fuera de |z| &gt; 1 diverge. En θ = 180° alterna de signo cada muestra (Nyquist).
+      </p>
+    </div>
+
+    <div class="pz-plots">
+      <svg viewBox="0 0 150 166" role="img" aria-label="Plano z con círculo unitario y posición de los polos">
+        <rect x="0" y="0" width="150" height="166" rx="10" fill="#0f172a"/>
+        <!-- Stability region |z| < 1 -->
+        <circle cx="75" cy="75" r="46" fill="rgba(34, 197, 94, 0.12)" stroke="#22c55e" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <line x1="12" y1="75" x2="138" y2="75" stroke="#334155" stroke-width="1"/>
+        <line x1="75" y1="12" x2="75" y2="138" stroke="#334155" stroke-width="1"/>
+        <text x="136" y="70" text-anchor="end" font-size="8" fill="#64748b">Re</text>
+        <text x="80" y="20" font-size="8" fill="#64748b">Im</text>
+        <text x="122" y="85" font-size="7.5" fill="#4ade80">1</text>
+
+        <!-- Pole 1 -->
+        <g [attr.stroke]="sim().status === 'estable' ? '#38bdf8' : sim().status === 'marginal' ? '#f59e0b' : '#ef4444'" stroke-width="2.4">
+          <line [attr.x1]="pole1().x - 4.5" [attr.y1]="pole1().y - 4.5" [attr.x2]="pole1().x + 4.5" [attr.y2]="pole1().y + 4.5"/>
+          <line [attr.x1]="pole1().x - 4.5" [attr.y1]="pole1().y + 4.5" [attr.x2]="pole1().x + 4.5" [attr.y2]="pole1().y - 4.5"/>
+          @if (sim().isComplexPair) {
+            <line [attr.x1]="pole2().x - 4.5" [attr.y1]="pole2().y - 4.5" [attr.x2]="pole2().x + 4.5" [attr.y2]="pole2().y + 4.5"/>
+            <line [attr.x1]="pole2().x - 4.5" [attr.y1]="pole2().y + 4.5" [attr.x2]="pole2().x + 4.5" [attr.y2]="pole2().y - 4.5"/>
+          }
+        </g>
+
+        <text x="75" y="156" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Plano z (círculo |z| = 1)</text>
+      </svg>
+
+      <svg viewBox="0 0 194 166" role="img" aria-label="Respuesta natural discreta y[k] frente a la muestra k">
+        <rect x="0" y="0" width="194" height="166" rx="10" fill="#0f172a"/>
+        <line x1="14" y1="78" x2="184" y2="78" stroke="#475569" stroke-width="1"/>
+        <line x1="18" y1="20" x2="18" y2="136" stroke="#334155" stroke-width="1"/>
+
+        @for (st of stems(); track st.k) {
+          <line [attr.x1]="st.x" y1="78" [attr.x2]="st.x" [attr.y2]="st.y"
+                [attr.stroke]="sim().status === 'estable' ? '#38bdf8' : sim().status === 'marginal' ? '#f59e0b' : '#ef4444'"
+                stroke-width="1.8"/>
+          <circle [attr.cx]="st.x" [attr.cy]="st.y" r="3"
+                  [attr.fill]="sim().status === 'estable' ? '#38bdf8' : sim().status === 'marginal' ? '#f59e0b' : '#ef4444'"/>
+        }
+
+        <text x="100" y="146" text-anchor="middle" font-size="8" fill="#94a3b8">Muestra k = 0 … 16</text>
+        <text x="100" y="157" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Respuesta discreta y[k] = rᵏ cos(kθ)</text>
+      </svg>
+    </div>
+  </div>
+</div>
