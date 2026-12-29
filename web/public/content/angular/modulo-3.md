@@ -253,7 +253,7 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('mi-primera-app');
+  protected readonly title = signal('mi-primera-app');  // signal: al cambiar su valor, la plantilla se actualiza sola
 }
 ```
 
@@ -319,7 +319,7 @@ import { Component } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 
 @Component({
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe],  // sin esta importación la plantilla no conoce el pipe currency
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -637,7 +637,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-saludo',
-  standalone: false,
+  standalone: false,  // componente de estilo antiguo: se declara en un NgModule
   styleUrl: './saludo.css',
   templateUrl: './saludo.html',
 })

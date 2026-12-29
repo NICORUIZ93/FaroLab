@@ -152,7 +152,7 @@ import { Component, OnDestroy } from '@angular/core';
   templateUrl: './oferta.html',
 })
 export class Oferta implements OnDestroy {
-  ngOnDestroy() {
+  ngOnDestroy() {  // Angular lo llama justo antes de quitar el componente
     console.log('Oferta cerrada');
   }
 }

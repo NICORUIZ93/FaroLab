@@ -603,8 +603,8 @@ import { Component, input } from '@angular/core';
   templateUrl: './producto.html',
 })
 export class Producto {
-  nombre = input.required<string>();
-  precio = input(0);
+  nombre = input.required<string>();  // obligatorio: el padre debe enviar el nombre
+  precio = input(0);  // opcional: vale 0 si el padre no lo envía
 }
 ```
 
@@ -771,10 +771,10 @@ import { Component, ElementRef, viewChild } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  campo = viewChild.required<ElementRef<HTMLInputElement>>('campo');
+  campo = viewChild.required<ElementRef<HTMLInputElement>>('campo');  // busca en la plantilla el elemento marcado con #campo
 
   escribirNota() {
-    this.campo().nativeElement.focus();
+    this.campo().nativeElement.focus();  // nativeElement es el input real del navegador
   }
 }
 ```

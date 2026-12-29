@@ -48,10 +48,10 @@ interface Producto {
 export class App {
   productos = signal<Producto[]>([]);
   carrito = signal<Producto[]>([]);
-  total = computed(() => this.carrito().reduce((suma, p) => suma + p.precio, 0));
+  total = computed(() => this.carrito().reduce((suma, p) => suma + p.precio, 0));  // se recalcula solo cuando cambia el carrito
 
   constructor() {
-    setTimeout(() => this.productos.set([
+    setTimeout(() => this.productos.set([  // simula que el catálogo llega 1 segundo después
       { id: 1, nombre: 'Pan de bono', precio: 2500 },
       { id: 2, nombre: 'Almojábana', precio: 2200 },
       { id: 3, nombre: 'Mantecada', precio: 3000 },
@@ -182,7 +182,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
-  use: { baseURL: 'http://localhost:4200' },
+  use: { baseURL: 'http://localhost:4200' },  // permite escribir page.goto('/') en las pruebas
 });
 ```
 
@@ -516,9 +516,9 @@ export default defineConfig({
 ```ts
 describe('tienda', () => {
   it('agregar un pan de bono', () => {
-    cy.visit('/');
+    cy.visit('/');  // abre la app en el navegador de Cypress
     cy.contains('button', 'Agregar Pan de bono').click();
-    cy.contains('Total: 2500');
+    cy.contains('Total: 2500');  // reintenta hasta que aparezca o se agote el tiempo
   });
 });
 ```

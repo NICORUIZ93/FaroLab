@@ -725,7 +725,7 @@ import { Component } from '@angular/core';
 import { TarjetaProducto } from './tarjeta-producto/tarjeta-producto';
 
 @Component({
-  imports: [TarjetaProducto],
+  imports: [TarjetaProducto],  // para usar un componente hijo hay que importarlo aquí
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -930,7 +930,7 @@ npx ng add @angular/material --skip-confirmation --defaults
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
+import { MatButtonModule } from '@angular/material/button';  // cada pieza de Material se importa por separado
 import { MatToolbarModule } from '@angular/material/toolbar';
 
 @Component({
@@ -945,7 +945,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 export class App {
   protected readonly unidades = signal(0);
   sumar() {
-    this.unidades.update((n) => n + 1);
+    this.unidades.update((n) => n + 1);  // update calcula el valor nuevo a partir del anterior
   }
 }
 ```
@@ -960,9 +960,9 @@ it('suma al pulsar el botón de Material', async () => {
   const vista = TestBed.createComponent(App);
   await vista.whenStable();
   const html: HTMLElement = vista.nativeElement;
-  html.querySelector('button')!.click();
+  html.querySelector('button')!.click();  // simula el clic de una persona
   await vista.whenStable();
-  console.log(html.querySelector('button')!.className.includes('mat-mdc-button-base'));
+  console.log(html.querySelector('button')!.className.includes('mat-mdc-button-base'));  // confirma que Material sí transformó el botón
   expect(html.querySelector('p')!.textContent).toContain('Carrito: 1');
 });
 ```

@@ -586,7 +586,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
-  use: { baseURL: 'http://localhost:4200' },
+  use: { baseURL: 'http://localhost:4200' },  // dirección base de la app que se prueba
 });
 ```
 

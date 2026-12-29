@@ -54,7 +54,7 @@ export class App {
   verPedidos() {
     this.http.get<Pedido[]>('http://localhost:4416/api/pedidos').subscribe({
       next: pedidos => this.mensaje.set(`${pedidos.length} pedido, total ${pedidos[0].total}`),
-      error: (e: HttpErrorResponse) => this.mensaje.set(`Error ${e.status}`),
+      error: (e: HttpErrorResponse) => this.mensaje.set(`Error ${e.status}`),  // si el servidor rechaza la petición, aquí llega el código
     });
   }
 }
@@ -350,7 +350,7 @@ interface Pedido {
 })
 export class App {
   private http = inject(HttpClient);
-  sesion = inject(Sesion);
+  sesion = inject(Sesion);  // sin private porque la plantilla también la usa
   mensaje = signal('');
 
   verPedidos() {
@@ -546,7 +546,7 @@ export class App {
   }
 
   verProductosLento() {
-    this.http.get<unknown[]>('http://localhost:4416/api/productos?espera=1200')
+    this.http.get<unknown[]>('http://localhost:4416/api/productos?espera=1200')  // petición lenta para observar qué pasa mientras está en curso
       .subscribe(productos => this.mensaje.set(`${productos.length} productos`));
   }
 }

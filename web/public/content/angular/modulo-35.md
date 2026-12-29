@@ -940,7 +940,7 @@ import { Carrito } from '../carrito';
 export class Pedido {
   carrito = inject(Carrito);
   modelo = signal({ nombre: '', correo: '' });
-  datos = form(this.modelo, (campo) => {
+  datos = form(this.modelo, (campo) => {  // las reglas se declaran junto al formulario
     required(campo.nombre);
     required(campo.correo);
     email(campo.correo);
@@ -949,7 +949,7 @@ export class Pedido {
 
   enviar() {
     this.mensaje.set('Gracias, ' + this.modelo().nombre + '. Tu pedido de ' + this.carrito.total() + ' va en camino.');
-    this.carrito.vaciar();
+    this.carrito.vaciar();  // tras enviar, se limpia el carrito y el formulario
     this.modelo.set({ nombre: '', correo: '' });
   }
 }
@@ -966,7 +966,7 @@ export class Pedido {
   <label>Nombre <input [formField]="datos.nombre" /></label>
   <label>Correo <input type="email" [formField]="datos.correo" /></label>
   @if (datos.correo().invalid() && datos.correo().touched()) { <p>Escribe un correo válido</p> }
-  <button [disabled]="datos().invalid() || carrito.items().length === 0" (click)="enviar()">Enviar pedido</button>
+  <button [disabled]="datos().invalid() || carrito.items().length === 0" (click)="enviar()">Enviar pedido</button>  <!-- no deja enviar datos inválidos ni un carrito vacío -->
 }
 ```
 

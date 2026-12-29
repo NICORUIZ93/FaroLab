@@ -869,7 +869,7 @@ export const estadoInicial: CarritoState = { items: [], productos: [] };
 
 export const carritoReducer = createReducer(
   estadoInicial,
-  on(agregarProducto, (state, { producto }) => ({ ...state, items: [...state.items, producto] })),
+  on(agregarProducto, (state, { producto }) => ({ ...state, items: [...state.items, producto] })),  // devuelve un estado nuevo, sin modificar el anterior
   on(productosCargados, (state, { productos }) => ({ ...state, productos })),
 );
 ```

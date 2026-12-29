@@ -253,7 +253,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  panes = signal(['Pan de bono', 'Almojábana', 'Mantecada']);
+  panes = signal(['Pan de bono', 'Almojábana', 'Mantecada']);  // lista en una signal para que @for reaccione a los cambios
 }
 ```
 

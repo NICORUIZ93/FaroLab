@@ -114,7 +114,7 @@ import { App } from './app.ts';
 
 test('ver lo que recibe el teléfono', async () => {
   await render(App);
-  screen.debug();
+  screen.debug();  // imprime el árbol de vistas nativas, no HTML
 });
 ```
 
@@ -579,7 +579,7 @@ import { App } from './app.ts';
 
 test('el botón se llama «Agregar pan de bono»', async () => {
   await render(App);
-  await userEvent.setup().press(screen.getByRole('button', { name: 'Agregar pan de bono' }));
+  await userEvent.setup().press(screen.getByRole('button', { name: 'Agregar pan de bono' }));  // busca como lo haría un lector de pantalla
   expect(screen.getByText('Panes de bono: 1')).toBeTruthy();
   screen.debug();
 });
@@ -677,7 +677,7 @@ Antes de correr, limpia: borra `src/app/ver.test.ts`, borra `src/app/tres.test.t
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { Pressable, Text, View } from '@ng-native/components';
+import { Pressable, Text, View } from '@ng-native/components';  // componentes nativos en lugar de div y button
 
 @Component({
   selector: 'app-root',
@@ -752,7 +752,7 @@ import { App } from './app.ts';
 test('cuenta los pedidos', async () => {
   await render(App);
 
-  await userEvent.setup().press(screen.getByRole('button', { name: 'Pedidos: 0' }));
+  await userEvent.setup().press(screen.getByRole('button', { name: 'Pedidos: 0' }));  // press equivale a tocar la pantalla
 
   expect(screen.getByText('Pedidos: 1')).toBeTruthy();
 });

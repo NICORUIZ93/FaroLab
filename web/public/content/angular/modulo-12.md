@@ -601,8 +601,8 @@ import { map } from 'rxjs';
 export class App {
   cantidad = signal(1);
   precio = toSignal(
-    toObservable(this.cantidad).pipe(map(c => c * 2500)),
-    { initialValue: 2500 },
+    toObservable(this.cantidad).pipe(map(c => c * 2500)),  // de signal a Observable, se transforma y vuelve a signal
+    { initialValue: 2500 },  // valor mientras el Observable no ha emitido
   );
 }
 ```

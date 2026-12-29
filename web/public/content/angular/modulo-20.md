@@ -106,7 +106,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
   templateUrl: './app.html',
 })
 export class App {
-  cantidad = new FormControl(1);
+  cantidad = new FormControl(1);  // guarda el valor y el estado de un solo campo
 }
 ```
 
@@ -400,9 +400,9 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
   templateUrl: './app.html',
 })
 export class App {
-  private fb = inject(NonNullableFormBuilder);
+  private fb = inject(NonNullableFormBuilder);  // con este constructor, reset vuelve al valor inicial y no a null
   pedido = this.fb.group({
-    nombre: ['', Validators.required],
+    nombre: ['', Validators.required],  // el campo es inválido mientras esté vacío
   });
 }
 ```
@@ -775,11 +775,11 @@ import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 export class App {
   private fb = inject(NonNullableFormBuilder);
   pedido = this.fb.group({
-    productos: this.fb.array(['Pan de bono']),
+    productos: this.fb.array(['Pan de bono']),  // lista de campos que puede crecer
   });
 
   agregar() {
-    this.pedido.controls.productos.push(this.fb.control(''));
+    this.pedido.controls.productos.push(this.fb.control(''));  // añade un campo nuevo a la lista
   }
 }
 ```

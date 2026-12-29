@@ -1028,7 +1028,7 @@ import { App } from './app';
 describe('App', () => {
   it('al tocar el botón el total sube a 2500', async () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
+    await fixture.whenStable();  // espera el primer pintado
     const pagina = fixture.nativeElement as HTMLElement;
     pagina.querySelector('button')!.click();
     expect(pagina.textContent).toContain('Total: 2500');

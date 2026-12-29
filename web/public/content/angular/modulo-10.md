@@ -40,7 +40,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  carrito = signal<string[]>([]);
+  carrito = signal<string[]>([]);  // el tipo se indica porque una lista vacía no lo deja adivinar
 }
 ```
 

@@ -819,12 +819,12 @@ El arreglo: un método `vaciar()` dentro de la clase, que sí puede tocar `items
 import { computed, signal } from '@angular/core';
 
 export class Carrito {
-  private items = signal<string[]>([]);
-  lista = this.items.asReadonly();
+  private items = signal<string[]>([]);  // privada: desde fuera no se puede escribir
+  lista = this.items.asReadonly();  // copia de solo lectura para quien consulta
   total = computed(() => this.items().length);
 
   agregar(nombre: string) {
-    this.items.update(lista => [...lista, nombre]);
+    this.items.update(lista => [...lista, nombre]);  // crea una lista nueva; la signal no ve cambios hechos sobre la misma
   }
 
   vaciar() {
@@ -895,10 +895,10 @@ export class App {
   id = signal('pan-de-bono');
 
   producto = resource({
-    params: () => this.id(),
+    params: () => this.id(),  // si id cambia, el loader se ejecuta otra vez
     loader: async ({ params }) => {
       const respuesta = await fetch(`/productos/${params}.json`);
-      if (!respuesta.ok) {
+      if (!respuesta.ok) {  // fetch no falla solo con un 404: hay que revisarlo
         throw new Error('No existe ' + params);
       }
       return (await respuesta.json()) as Producto;

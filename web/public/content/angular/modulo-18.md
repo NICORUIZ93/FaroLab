@@ -127,7 +127,7 @@ import { Inicio } from './inicio/inicio';
 import { Productos } from './productos/productos';
 
 export const routes: Routes = [
-  { path: '', component: Inicio, title: 'La Espiga' },
+  { path: '', component: Inicio, title: 'La Espiga' },  // ruta raíz; title cambia el título de la pestaña
   { path: 'productos', component: Productos, title: 'Productos | La Espiga' },
 ];
 ```
@@ -279,7 +279,7 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],  // RouterOutlet pinta la página; RouterLink navega sin recargar
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -871,8 +871,8 @@ import { Productos } from './productos/productos';
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'productos', component: Productos },
-  { path: 'productos/:id', component: Detalle },
-  { path: 'tienda', redirectTo: 'productos' },
+  { path: 'productos/:id', component: Detalle },  // :id es un parámetro: acepta cualquier valor
+  { path: 'tienda', redirectTo: 'productos' },  // la dirección antigua sigue funcionando
 ];
 ```
 
@@ -922,7 +922,7 @@ import { Inicio } from './inicio/inicio';
 import { Productos } from './productos/productos';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'inicio', pathMatch: 'full' },
+  { path: '', redirectTo: 'inicio', pathMatch: 'full' },  // redirige solo si la dirección está vacía del todo
   { path: 'inicio', component: Inicio },
   { path: 'productos', component: Productos },
   { path: 'productos/:id', component: Detalle },

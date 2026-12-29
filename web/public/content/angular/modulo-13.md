@@ -439,9 +439,9 @@ import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
+    provideBrowserGlobalErrorListeners(),  // envía a Angular los errores no capturados del navegador
     provideZoneChangeDetection(),
-    provideRouter(routes)
+    provideRouter(routes)  // activa el enrutador con las rutas de app.routes
   ]
 };
 ```
@@ -570,7 +570,7 @@ export class App {
   mensaje = signal('Cargando…');
 
   constructor() {
-    setTimeout(() => this.mensaje.set('Listo'), 1000);
+    setTimeout(() => this.mensaje.set('Listo'), 1000);  // simula una respuesta que llega 1 segundo después
   }
 }
 ```

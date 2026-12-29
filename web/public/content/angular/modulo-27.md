@@ -115,7 +115,7 @@ import { CarritoService } from './core/carrito.service';
   templateUrl: './app.html',
 })
 export class App {
-  carrito = inject(CarritoService);
+  carrito = inject(CarritoService);  // el servicio de core es compartido por toda la app
 }
 ```
 
@@ -250,7 +250,7 @@ El catálogo trae su propio archivo de rutas, y `app.routes.ts` solo le entrega 
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-lista-productos',
+  selector: 'app-lista-productos',  // página del catálogo
   template: `
     <h2>Catálogo</h2>
     <ul>
@@ -377,7 +377,7 @@ import { ListaProductos } from './lista-productos';
 
 export const CATALOGO_ROUTES: Routes = [
   { path: '', component: ListaProductos },
-  { path: ':id', component: DetalleProducto },
+  { path: ':id', component: DetalleProducto },  // detalle de un producto dentro del catálogo
 ];
 ```
 
@@ -530,7 +530,7 @@ export class TarjetaProducto {
 
 ```ts
 import { Component } from '@angular/core';
-import { TarjetaProducto } from '../../shared/tarjeta-producto';
+import { TarjetaProducto } from '../../shared/tarjeta-producto';  // lo compartido entre funciones vive en shared
 
 @Component({
   selector: 'app-resumen-pedido',
@@ -893,7 +893,7 @@ import { PrecioPipe } from './shared/precio-pipe';
 
 @Component({
   selector: 'app-root',
-  imports: [PrecioPipe],
+  imports: [PrecioPipe],  // los pipes propios también se importan
   templateUrl: './app.html',
 })
 export class App {

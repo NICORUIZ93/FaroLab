@@ -393,7 +393,7 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [],
-  selector: 'app-producto',
+  selector: 'app-producto',  // nombre de la etiqueta con la que se usa: <app-producto>
   styleUrl: './tarjeta-producto.css',
   templateUrl: './tarjeta-producto.html',
 })

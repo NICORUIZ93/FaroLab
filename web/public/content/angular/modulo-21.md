@@ -193,7 +193,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-<input [formField]="pedido.nombre" />
+<input [formField]="pedido.nombre" />  <!-- cada campo se enlaza con su parte del modelo -->
 <input type="number" [formField]="pedido.cantidad" />
 <select [formField]="pedido.producto">
   <option>Pan de bono</option>
@@ -462,7 +462,7 @@ import { Cliente, reglasCliente } from './reglas-cliente';
 })
 export class App {
   modelo = signal<Cliente>({ nombre: '', correo: '' });
-  registro = form(this.modelo, reglasCliente);
+  registro = form(this.modelo, reglasCliente);  // el formulario usa la signal como datos y aplica las reglas
 }
 ```
 

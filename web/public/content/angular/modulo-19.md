@@ -386,7 +386,7 @@ export class Entrar {
 
   entrar() {
     this.sesion.activa.set(true);
-    this.router.navigateByUrl('/cuenta');
+    this.router.navigateByUrl('/cuenta');  // navega desde el código después de iniciar sesión
   }
 }
 ```
@@ -469,7 +469,7 @@ import { Component, signal } from '@angular/core';
   `,
 })
 export class Pedido {
-  sinGuardar = signal(false);
+  sinGuardar = signal(false);  // indica si hay cambios que se perderían al salir
 }
 ```
 
@@ -716,8 +716,8 @@ export interface Producto {
   precio: number;
 }
 
-export const productoResolver: ResolveFn<Producto> = (route, state) => {
-  const id = route.paramMap.get('id');
+export const productoResolver: ResolveFn<Producto> = (route, state) => {  // se ejecuta antes de mostrar la ruta
+  const id = route.paramMap.get('id');  // lee el :id de la dirección
   return inject(HttpClient).get<Producto>(`http://localhost:4416/api/productos/${id}`);
 };
 ```
@@ -733,7 +733,7 @@ import { Producto } from '../producto-resolver';
   template: '<h1>{{ producto().nombre }}: {{ producto().precio }}</h1>',
 })
 export class Detalle {
-  producto = input.required<Producto>();
+  producto = input.required<Producto>();  // el enrutador llena esta entrada con el dato resuelto
 }
 ```
 
@@ -768,11 +768,11 @@ import { productoResolver } from './producto-resolver';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
-  { path: 'productos', loadComponent: () => import('./productos/productos').then(m => m.Productos) },
+  { path: 'productos', loadComponent: () => import('./productos/productos').then(m => m.Productos) },  // el código de esta página se descarga solo al visitarla
   {
     path: 'productos/:id',
     loadComponent: () => import('./detalle/detalle').then(m => m.Detalle),
-    resolve: { producto: productoResolver },
+    resolve: { producto: productoResolver },  // espera el dato y lo entrega en la entrada producto
   },
 ];
 ```
@@ -819,7 +819,7 @@ export interface Producto {
 
 export const productoResolver: ResolveFn<Producto> = (route, state) => {
   const id = route.paramMap.get('id');
-  return inject(HttpClient).get<Producto>(`http://localhost:4416/api/productos/${id}?espera=800`);
+  return inject(HttpClient).get<Producto>(`http://localhost:4416/api/productos/${id}?espera=800`);  // retraso a propósito para notar la espera del resolver
 };
 ```
 

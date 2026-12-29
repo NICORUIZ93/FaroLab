@@ -43,7 +43,7 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './app.html',
 })
 export class App {
-  private http = inject(HttpClient);
+  private http = inject(HttpClient);  // pide el cliente HTTP al inyector de Angular
   mensaje = 'HttpClient está listo';
 }
 ```
@@ -120,7 +120,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient(withXhr()),
+    provideHttpClient(withXhr()),  // withXhr usa XMLHttpRequest en lugar de fetch
   ]
 };
 ```
@@ -257,7 +257,7 @@ const API = 'http://localhost:4416/api/productos';
 })
 export class App {
   private http = inject(HttpClient);
-  productos = toSignal(this.http.get<Producto[]>(API), { initialValue: [] });
+  productos = toSignal(this.http.get<Producto[]>(API), { initialValue: [] });  // convierte la respuesta en signal; empieza como lista vacía
 }
 ```
 
@@ -303,7 +303,7 @@ const API = 'http://localhost:4416/api/productos';
 })
 export class App {
   private http = inject(HttpClient);
-  productos = toSignal(this.http.get<Producto[]>(`${API}?espera=2000`), { initialValue: [] });
+  productos = toSignal(this.http.get<Producto[]>(`${API}?espera=2000`), { initialValue: [] });  // el servidor de práctica tarda 2 s: así se ve el valor inicial
 }
 ```
 
@@ -373,7 +373,7 @@ export class App {
 
   crear() {
     this.http.post<Producto>(API, { nombre: 'Roscón', precio: 4000 })
-      .subscribe(p => this.mensaje.set(`Creado: ${p.id} ${p.nombre}`));
+      .subscribe(p => this.mensaje.set(`Creado: ${p.id} ${p.nombre}`));  // sin subscribe la petición no se envía
   }
 }
 ```
@@ -465,12 +465,12 @@ export class App {
   }
 
   actualizar() {
-    this.http.put<Producto>(`${API}/1`, { nombre: 'Pan de bono', precio: 2800 })
+    this.http.put<Producto>(`${API}/1`, { nombre: 'Pan de bono', precio: 2800 })  // PUT reemplaza el producto completo
       .subscribe(p => this.mensaje.set(`Actualizado: ${p.nombre} ${p.precio}`));
   }
 
   borrar() {
-    this.http.delete(`${API}/3`)
+    this.http.delete(`${API}/3`)  // DELETE solo necesita el id en la dirección
       .subscribe(() => this.mensaje.set('Borrado: Mantecada'));
   }
 }
@@ -550,7 +550,7 @@ const API = 'http://localhost:4416/api/productos';
   templateUrl: './app.html',
 })
 export class App {
-  productos = httpResource<Producto[]>(() => API);
+  productos = httpResource<Producto[]>(() => API);  // pide solo y expone value, isLoading y error como signals
 }
 ```
 
@@ -592,7 +592,7 @@ const API = 'http://localhost:4416/api/productos';
   templateUrl: './app.html',
 })
 export class App {
-  productos = httpResource<Producto[]>(() => `${API}?espera=1500`);
+  productos = httpResource<Producto[]>(() => `${API}?espera=1500`);  // respuesta lenta a propósito para ver el estado de carga
 }
 ```
 
@@ -682,7 +682,7 @@ const API = 'http://localhost:4416/api/productos';
 })
 export class App {
   id = signal(1);
-  producto = httpResource<Producto>(() => `${API}/${this.id()}`);
+  producto = httpResource<Producto>(() => `${API}/${this.id()}`);  // al cambiar id() se vuelve a pedir automáticamente
 }
 ```
 
@@ -768,7 +768,7 @@ export class App {
   pedir() {
     this.http.get('http://localhost:4416/api/falla').subscribe({
       next: () => this.mensaje.set('Llegó la respuesta'),
-      error: (e: HttpErrorResponse) => this.mensaje.set(`Error ${e.status}: ${e.error.mensaje}`),
+      error: (e: HttpErrorResponse) => this.mensaje.set(`Error ${e.status}: ${e.error.mensaje}`),  // e.status es el código HTTP; e.error, el cuerpo que envió el servidor
     });
   }
 }
@@ -863,7 +863,7 @@ interface Producto {
   templateUrl: './app.html',
 })
 export class App {
-  producto = httpResource<Producto>(() => 'http://localhost:4416/api/productos/99');
+  producto = httpResource<Producto>(() => 'http://localhost:4416/api/productos/99');  // producto que no existe: sirve para ver el estado de error
 }
 ```
 

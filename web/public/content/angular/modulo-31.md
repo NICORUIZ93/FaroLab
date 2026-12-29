@@ -128,7 +128,7 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  descripcion = signal('<b>Pan de bono</b> recién horneado, con <i>queso costeño</i>.');
+  descripcion = signal('<b>Pan de bono</b> recién horneado, con <i>queso costeño</i>.');  // texto con etiquetas HTML, para probar cómo lo trata Angular
 }
 ```
 
@@ -257,7 +257,7 @@ export class App {
     'https://laespiga.co/ofertas',
     'mailto:pedidos@laespiga.co',
     '/productos',
-    'javascript:alert(1)',
+    'javascript:alert(1)',  // dirección peligrosa: Angular la neutraliza al enlazarla
   ]);
 }
 ```
@@ -717,7 +717,7 @@ export class App {
     this.http.post('/api/pedidos', { producto: 'Pan de bono' }).subscribe();
   }
 
-  enviarAOtroSitio() {
+  enviarAOtroSitio() {  // otro dominio: compara qué cabeceras salen
     this.http.post('https://api.ejemplo.co/pedidos', { producto: 'Pan de bono' }).subscribe();
   }
 }

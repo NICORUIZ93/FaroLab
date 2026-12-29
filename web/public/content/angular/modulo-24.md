@@ -266,10 +266,10 @@ export class App {
 
   async entrar(clave: string) {
     try {
-      const respuesta = await firstValueFrom(
+      const respuesta = await firstValueFrom(  // convierte el Observable en promesa para usar await
         this.http.post<{ token: string }>('http://127.0.0.1:4420/api/login', { correo: 'ana@espiga.co', clave }),
       );
-      this.mensaje.set('Token recibido: ' + respuesta.token.slice(0, 20) + '…');
+      this.mensaje.set('Token recibido: ' + respuesta.token.slice(0, 20) + '…');  // muestra solo el comienzo del token
     } catch {
       this.mensaje.set('Correo o clave incorrectos');
     }
@@ -337,7 +337,7 @@ export interface DatosToken {
   exp: number;
 }
 
-export function leerPayload(token: string): DatosToken {
+export function leerPayload(token: string): DatosToken {  // lee los datos del token; no verifica su firma
   const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
   return JSON.parse(atob(payload));
 }
@@ -347,7 +347,7 @@ export class Sesion {
   private http = inject(HttpClient);
 
   readonly token = signal<string | null>(null);
-  readonly usuario = computed(() => {
+  readonly usuario = computed(() => {  // se deriva del token: no hay que actualizarlo aparte
     const t = this.token();
     return t ? leerPayload(t) : null;
   });
@@ -437,7 +437,7 @@ export function leerPayload(token: string): DatosToken {
 export class Sesion {
   private http = inject(HttpClient);
 
-  readonly token = signal<string | null>(localStorage.getItem('token'));
+  readonly token = signal<string | null>(localStorage.getItem('token'));  // recupera la sesión al recargar; un script inyectado también podría leerlo
   readonly usuario = computed(() => {
     const t = this.token();
     return t ? leerPayload(t) : null;
@@ -543,7 +543,7 @@ export class App {
 `src/app/app.html`
 
 ```html
-@if (sesion.usuario(); as u) {
+@if (sesion.usuario(); as u) {  <!-- guarda el usuario en u para no repetir la llamada -->
   <p>Hola, {{ u.nombre }} ({{ u.sub }})</p>
   <button (click)="verPedidos()">Ver pedidos</button>
 } @else {
@@ -684,7 +684,7 @@ export class Sesion {
 
   vigente(): boolean {
     const u = this.usuario();
-    return u !== null && u.exp * 1000 > Date.now();
+    return u !== null && u.exp * 1000 > Date.now();  // exp viene en segundos y Date.now() en milisegundos
   }
 
   async iniciar(correo: string, clave: string) {

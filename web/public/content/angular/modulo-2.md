@@ -423,7 +423,7 @@ Una caja que guarda cosas de un solo tipo, elegido al crearla.
 `ejemplo.ts`
 
 ```ts
-class Caja<T> {
+class Caja<T> {  // T se decide al crear cada caja
   private items: T[] = [];
 
   agregar(item: T) {
@@ -435,7 +435,7 @@ class Caja<T> {
   }
 }
 
-const caja = new Caja<string>();
+const caja = new Caja<string>();  // desde aquí esta caja solo acepta textos
 caja.agregar('Pan de bono');
 caja.agregar('Mantecada');
 console.log(caja.cantidad());

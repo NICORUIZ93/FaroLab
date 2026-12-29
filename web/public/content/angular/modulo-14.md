@@ -331,8 +331,8 @@ export class Precios {
   }
 }
 
-export class PreciosNavidad extends Precios {
-  override pan() {
+export class PreciosNavidad extends Precios {  // mismo tipo que Precios: puede inyectarse en su lugar
+  override pan() {  // override avisa al compilador que reemplaza un método del padre
     return 2000;
   }
 }
@@ -743,7 +743,7 @@ import { Contador } from './contador';
 
 @Component({
   selector: 'app-caja',
-  providers: [Contador],
+  providers: [Contador],  // cada <app-caja> recibe su propio Contador
   template: `
     <button (click)="contador.vender()">Vendidos: {{ contador.vendidos() }}</button>
   `,
@@ -1145,7 +1145,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    { provide: NOMBRE_TIENDA, useValue: 'Panadería La Espiga' },
+    { provide: NOMBRE_TIENDA, useValue: 'Panadería La Espiga' },  // quien inyecte NOMBRE_TIENDA recibirá este texto
     { provide: TELEFONO, useValue: '601 555 0101' },
   ]
 };

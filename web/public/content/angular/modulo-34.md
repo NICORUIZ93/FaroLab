@@ -127,7 +127,7 @@ export class App {
 <button (click)="quitar()">Quitar</button>
 <ul>
   @for (pan of panes(); track $index) {
-    <li animate.enter="entra" animate.leave="sale">{{ pan }}</li>
+    <li animate.enter="entra" animate.leave="sale">{{ pan }}</li>  <!-- clases CSS que se aplican al entrar y al salir -->
   }
 </ul>
 ```

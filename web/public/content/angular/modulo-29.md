@@ -286,7 +286,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideClientHydration(withIncrementalHydration()),
+    provideClientHydration(withIncrementalHydration()),  // activa en el navegador cada parte cuando hace falta
   ]
 };
 ```
@@ -480,7 +480,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideClientHydration(withNoHttpTransferCache()),
+    provideClientHydration(withNoHttpTransferCache()),  // el navegador repite las peticiones que ya hizo el servidor
   ],
 };
 ```
@@ -700,7 +700,7 @@ import { Component, input } from '@angular/core';
   template: `<h2>Producto {{ id() }}</h2>`,
 })
 export class Producto {
-  id = input<string>();
+  id = input<string>();  // llega desde la ruta si está activo el enlace de parámetros a entradas
 }
 ```
 

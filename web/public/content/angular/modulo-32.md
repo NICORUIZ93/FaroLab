@@ -398,7 +398,7 @@ La tienda, en `src/`, usa la misma librería con otro producto.
 
 ```ts
 import { Component } from '@angular/core';
-import { TarjetaProducto } from 'ui-espiga';
+import { TarjetaProducto } from 'ui-espiga';  // la librería se importa por su nombre, como un paquete
 
 @Component({
   selector: 'app-root',
@@ -495,7 +495,7 @@ export class TarjetaProducto {
 
 ```ts
 import { Component } from '@angular/core';
-import { TarjetaProducto } from '@org/ui-espiga';
+import { TarjetaProducto } from '@org/ui-espiga';  // el mismo componente, publicado con un ámbito (@org)
 
 @Component({
   selector: 'app-root',
