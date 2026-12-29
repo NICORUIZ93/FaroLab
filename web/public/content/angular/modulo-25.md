@@ -12,7 +12,7 @@ En cada ejemplo está el código completo: escríbelo en tu aplicación (carpeta
 
 ## Aprende construyendo
 
-### Tema 1: ng build y la carpeta dist/<app>/browser · Fundamentos · 15 min
+### Tema 1: ng build y la carpeta `dist/<app>/browser` · Fundamentos · 15 min
 
 #### Explicación
 

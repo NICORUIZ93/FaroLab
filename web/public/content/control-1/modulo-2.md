@@ -55,6 +55,14 @@ El error relativo queda \(e/r = 1/(1+G)\). Con \(G=100\), el error es \(1/101 \a
 
 ![Lazo cerrado con referencia, error, controlador, planta y sensor](/content/figures/control-1/lazo-cerrado.svg)
 
+**Ejemplo resuelto.** Una planta de ganancia 50 con realimentación unitaria debe seguir una referencia de 10.
+
+1. Ganancia de lazo cerrado: \(50/51 = 0{,}980\).
+2. Salida: \(10\cdot 0{,}980 = 9{,}80\).
+3. Error: \(10 - 9{,}80 = 0{,}20\).
+
+Si la planta se desgasta y su ganancia baja a 40, la salida es \(10\cdot 40/41 = 9{,}76\). La planta perdió un 20 % y la salida apenas cambió: eso aporta la realimentación.
+
 #### Comprueba que funciona
 
 ```practica

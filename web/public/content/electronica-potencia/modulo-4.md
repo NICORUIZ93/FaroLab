@@ -80,6 +80,8 @@ paso: \(D=9/24=0{,}375\).
 
 #### Explicación
 
+#### Ejemplos
+
 Diseña un convertidor Buck en CCM con \(V_i = 48\ \text{V}\), \(V_o = 12\ \text{V}\), \(I_o = 5{,}0\ \text{A}\) y \(f_s = 100\ \text{kHz}\). Se especifica un rizado de corriente \(\Delta I_L = 30\%\) de \(I_o\) y un rizado capacitivo \(\Delta V_{o,C} \le 24\ \text{mV}\). Después, verifica el rizado real usando un capacitor comercial de \(100\ \mu\text{F}\) con \(\text{ESR} = 10\ \text{m}\Omega\).
 
 **Solución paso a paso:**
@@ -97,6 +99,8 @@ Diseña un convertidor Buck en CCM con \(V_i = 48\ \text{V}\), \(V_o = 12\ \text
 **Comprobación física:** La corriente mínima del inductor es \(I_{L,\min} = I_o - \Delta I_L/2 = 5{,}0 - 0{,}75 = 4{,}25\ \text{A} > 0\), confirmando CCM con amplio margen. Nótese que la ESR aporta casi tanto rizado (\(15\ \text{mV}\)) como la propia capacitancia (\(18{,}75\ \text{mV}\)).
 
 ---
+
+#### Comprueba que funciona
 
 **Práctica guiada (predice antes de desplegar)**
 
@@ -119,13 +123,13 @@ Porque en ese punto de diseño el rizado está dominado por \(\Delta V_{o,\text{
 
 ![Dimensionamiento completo de inductor L y capacitor C de un convertidor Buck a partir del rizado de corriente ΔIL y de tensión ΔVo](/content/figures/eng-editorial/ep-m4-diseno-lc-buck.svg)
 
-#### Ejemplos
-
 ---
 
 ### Tema 3: Práctica de diseño y rizado en convertidores Buck · Aplicación · 40 min
 
 #### Explicación
+
+#### Ejemplos
 
 **Ejercicio 1 (Nivel 1 · Inductancia crítica CCM/DCM)**
 Un convertidor Buck con \(V_i = 24\ \text{V}\), \(V_o = 12\ \text{V}\) y \(f_s = 200\ \text{kHz}\) debe permanecer en CCM hasta una corriente de carga mínima \(I_{o,\min} = 0{,}50\ \text{A}\) (\(R_{\max} = 24\ \Omega\)). Calcula la inductancia crítica \(L_{\text{crit}}\).
@@ -160,6 +164,8 @@ El Buck del Ejercicio 1 se arma con \(L = 10\ \mu\text{H}\) (\(< L_{\text{crit}}
 
 </details>
 
+#### Comprueba que funciona
+
 **Ejercicio 3 (Nivel 3 · Buck síncrono con pérdidas parásitas)**
 Un Buck síncrono con \(V_i = 24\ \text{V}\) entrega \(V_o = 5{,}0\ \text{V}\) a \(I_o = 10\ \text{A}\). El inductor tiene \(R_L = 30\ \text{m}\Omega\) y ambos MOSFETs tienen \(R_{DS(\text{on})} = 15\ \text{m}\Omega\). Calcula el ciclo útil real \(D\) necesario para mantener \(V_o = 5{,}0\ \text{V}\) y la eficiencia considerando pérdidas de conducción \(\eta_{\text{cond}}\).
 
@@ -179,8 +185,6 @@ Un Buck síncrono con \(V_i = 24\ \text{V}\) entrega \(V_o = 5{,}0\ \text{V}\) a
 </details>
 
 ![Checklist de verificación para diseño y rizado en convertidores Buck: CCM vs DCM, esfuerzos de tensión y potencia](/content/figures/eng-editorial/ep-m4-guia-practica-buck.svg)
-
-#### Ejemplos
 
 ---
 

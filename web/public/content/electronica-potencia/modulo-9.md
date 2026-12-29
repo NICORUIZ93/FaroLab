@@ -57,6 +57,8 @@ paso: \(240/(0{,}92\cdot0{,}95)\approx274{,}6\) W.
 
 ![Balance de potencia y verificación térmica del prototipo integrador de 60 W](/content/figures/eng-editorial/epot-m9-presupuesto-60w.svg)
 
+#### Ejemplos
+
 Se diseña un prototipo preliminar con batería \(V_i = 48\ \text{V}\), bus regulado \(V_{\text{bus}} = 24\ \text{V}\), carga AC de \(P_{\text{ac}} = 60\ \text{W}\) a \(V_{1,\text{rms}} = 12\ \text{V}\) (\(50\ \text{Hz}\)) e inversor con eficiencia \(\eta_{\text{inv}} = 95\%\). El Buck conmuta a \(f_s = 100\ \text{kHz}\) con \(\Delta I_L = 0{,}80\ \text{A}\) y usa \(C = 100\ \mu\text{F}\) (\(\text{ESR} = 15\ \text{m}\Omega\)). Calcula \(P_{\text{bus}}\), \(I_{\text{bus}}\), \(D\), \(L\), el rizado de tensión del Buck y \(m_a\) del inversor.
 
 **Solución paso a paso:**
@@ -72,6 +74,8 @@ Se diseña un prototipo preliminar con batería \(V_i = 48\ \text{V}\), bus regu
 **Comprobación física:** El Buck opera en CCM (\(I_{\text{bus}} = 2{,}632\ \text{A} > \Delta I_L / 2 = 0{,}40\ \text{A}\)) y el inversor tiene un margen lineal del \(29{,}3\%\) respecto a \(m_a = 1\).
 
 ---
+
+#### Comprueba que funciona
 
 **Práctica guiada (predice antes de desplegar)**
 
@@ -92,13 +96,13 @@ En el proyecto integrador, un estudiante ajusta el ancho de banda del Buck a \(5
 
 Un lazo de \(50\ \text{Hz}\) no responde a la perturbación de \(100\ \text{Hz}\), dejando toda la energía pulsante sobre \(C_{\text{bus}}\). O bien se aumenta \(C_{\text{bus}}\) (desacoplo pasivo de \(100\ \text{Hz}\)), o se diseña el lazo del Buck con ancho de banda alto (\(f_c \approx 5\text{–}10\ \text{kHz}\)) si la batería puede absorber la corriente pulsante.
 
-#### Ejemplos
-
 ---
 
 ### Tema 3: Ejercicios del Proyecto Integrador (sistema de 240 W) · Experto · 40 min
 
 #### Explicación
+
+#### Ejemplos
 
 **Ejercicio 1 (Nivel 1 · Etapa Buck de 240 W)**
 Escala el proyecto para un bus de \(V_{\text{bus}} = 24\ \text{V}\), \(P_{\text{bus}} = 240\ \text{W}\) (\(I_{\text{bus}} = 10{,}0\ \text{A}\)) desde \(V_i = 48\ \text{V}\) a \(f_s = 100\ \text{kHz}\). Se especifica \(\Delta I_L = 2{,}0\ \text{A}\) y \(\Delta V_{o,C} \le 25\ \text{mV}\). Calcula \(D\), \(L\) y \(C_{\min}\).
@@ -133,6 +137,8 @@ Para el Buck del Ejercicio 1 (\(I_{\text{bus}} = 10\ \text{A}\), \(D = 0{,}50\),
 
 </details>
 
+#### Comprueba que funciona
+
 **Ejercicio 3 (Nivel 3 · Etapa inversora y rizado de \(2 f_1\) en el bus)**
 El bus de \(24\ \text{V}\) alimenta el puente H SPWM entregando \(P_{\text{ac}} = 200\ \text{W}\) a una carga resistiva con \(V_{1,\text{rms}} = 12\ \text{V}\) a \(f_1 = 50\ \text{Hz}\). Calcula: (a) \(m_a\), (b) \(I_{\text{ac,rms}}\) y \(R_{\text{carga}}\), y (c) el rizado pico a pico de \(100\ \text{Hz}\) en el bus \(\Delta V_{\text{bus,pp}} \approx \dfrac{P_{\text{ac}}}{2 \pi f_1 C_{\text{bus}} V_{\text{bus}}}\) si \(C_{\text{bus}} = 4700\ \mu\text{F}\).
 
@@ -149,8 +155,6 @@ El bus de \(24\ \text{V}\) alimenta el puente H SPWM entregando \(P_{\text{ac}} 
 </details>
 
 ![Arquitectura en cascada del proyecto integrador de fuente industrial de 240 W: filtro EMI, PFC 400 V, etapa aislada y control térmico](/content/figures/eng-editorial/ep-m9-proyecto-240w-arquitectura.svg)
-
-#### Ejemplos
 
 ---
 

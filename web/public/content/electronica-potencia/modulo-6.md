@@ -69,6 +69,8 @@ paso: \(15\cdot0{,}4/0{,}6=10\) V, con polaridad invertida.
 
 #### Explicación
 
+#### Ejemplos
+
 Diseña un Flyback en CCM con \(V_i = 150\ \text{V}\), \(V_o = 12\ \text{V}\), \(P_o = 36\ \text{W}\) (\(I_o = 3{,}0\ \text{A}\)), \(f_s = 100\ \text{kHz}\) y \(n = N_p/N_s = 10\). Calcula \(D\), \(V_{DS,\text{ideal}}\), \(I_{Lm}\) y \(L_m\) para \(\Delta I_{Lm} = 40\%\) de \(I_{Lm}\).
 
 **Solución paso a paso:**
@@ -85,6 +87,8 @@ Diseña un Flyback en CCM con \(V_i = 150\ \text{V}\), \(V_o = 12\ \text{V}\), \
 **Comprobación física:** \(I_{Lm,\min} = 0{,}54 - 0{,}108 = 0{,}432\ \text{A} > 0\) (CCM confirmado). Con el pico de \(L_{lk}\), se debe elegir un MOSFET de al menos \(500\text{–}600\ \text{V}\).
 
 ---
+
+#### Comprueba que funciona
 
 **Práctica guiada (predice antes de desplegar)**
 
@@ -107,13 +111,13 @@ La ferrita tiene una permeabilidad muy alta (\(\mu_r \approx 2000\)) y una densi
 
 ![Convertidor aislado Flyback mostrando la relación de espiras n = Np/Ns, la tensión reflejada VOR y el snubber RCD contra picos de fuga](/content/figures/eng-editorial/ep-m6-flyback-espiras-snubber.svg)
 
-#### Ejemplos
-
 ---
 
 ### Tema 3: Práctica de convertidores aislados Flyback y Forward · Integración · 40 min
 
 #### Explicación
+
+#### Ejemplos
 
 **Ejercicio 1 (Nivel 1 · Convertidor Forward)**
 Un convertidor Forward con \(V_i = 48\ \text{V}\), \(V_o = 5{,}0\ \text{V}\), \(I_o = 20\ \text{A}\), \(N_p/N_s = 4\), \(N_r = N_p\) y \(f_s = 150\ \text{kHz}\) requiere un rizado en el inductor de salida de \(\Delta I_{Lo} = 4{,}0\ \text{A}\). Calcula \(D\), \(V_{DS,\max}\) y \(L_o\).
@@ -146,6 +150,8 @@ Un Flyback tiene \(n V_o = 100\ \text{V}\), \(L_{lk} = 12\ \mu\text{H}\), \(I_{\
 
 </details>
 
+#### Comprueba que funciona
+
 **Ejercicio 3 (Nivel 3 · Núcleo magnético para Flyback en DCM)**
 Un Flyback en DCM entrega \(P_o = 25\ \text{W}\) con eficiencia \(\eta = 85\%\), \(V_{i,\min} = 100\ \text{V}\), \(D_{\max} = 0{,}45\) y \(f_s = 100\ \text{kHz}\). Se utiliza un núcleo con área efectiva \(A_e = 60\ \text{mm}^2\) y densidad de flujo pico \(B_{\text{pk}} = 0{,}25\ \text{T}\). Calcula \(P_i\), \(L_m\), \(I_{\text{pk}}\) y el número mínimo de espiras primarias \(N_{p,\min}\).
 
@@ -165,8 +171,6 @@ Un Flyback en DCM entrega \(P_o = 25\ \text{W}\) con eficiencia \(\eta = 85\%\),
 </details>
 
 ![Comparación técnica entre topologías aisladas Flyback y Forward: almacenamiento de energía, rango de potencia y reset del núcleo](/content/figures/eng-editorial/ep-m6-guia-flyback-forward.svg)
-
-#### Ejemplos
 
 ---
 

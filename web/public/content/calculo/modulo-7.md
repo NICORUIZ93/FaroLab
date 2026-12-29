@@ -120,6 +120,14 @@ Observa que cuando \(t \to \infty\), \(e^{-t/\tau} \to 0\), por lo que \(K = x(\
 
 ![Respuesta de primer orden](/content/figures/calculo/m12-edo-primer-orden.svg)
 
+**Ejemplo resuelto.** Un agua está a 20 °C y se calienta hasta 100 °C, con \(\tau = 4\) min. ¿Qué temperatura tiene a los 4 min?
+
+1. Identifica: \(x(0) = 20\), \(x(\infty) = 100\), \(t = \tau = 4\).
+2. Sustituye: \(x(4) = 100 + (20 - 100)\,e^{-1}\).
+3. Como \(e^{-1} = 0{,}368\): \(x(4) = 100 - 80\cdot 0{,}368 = 70{,}6\) °C.
+
+En un tiempo \(\tau\) recorrió el 63 % del camino de 20 a 100.
+
 #### Comprueba que funciona
 
 ```practica
@@ -163,6 +171,14 @@ Como \(e^{rt} \neq 0\) siempre, la exponencial se cancela y queda la **ecuación
 \boxed{\,a r^2 + b r + c = 0\,}
 \]
 
+**Ejemplo resuelto.** Resuelve \(y'' + 5y' + 6y = 0\).
+
+1. Cambia cada derivada por una potencia de \(r\): \(r^2 + 5r + 6 = 0\).
+2. Factoriza: \((r+2)(r+3) = 0\), así que \(r = -2\) y \(r = -3\).
+3. La solución es \(y = C_1 e^{-2t} + C_2 e^{-3t}\).
+
+Las dos raíces son negativas, así que la respuesta se apaga sin oscilar.
+
 #### Comprueba que funciona
 
 ```practica
@@ -201,6 +217,16 @@ Al sustituir \(e^{(\sigma \pm j\omega)t} = e^{\sigma t} e^{\pm j\omega t}\) y ap
 #### Ejemplos
 
 ![Tres casos de la EDO de 2.º orden](/content/figures/calculo/m13-edo-segundo-orden.svg)
+
+**Ejemplo resuelto.** Un caso de cada tipo.
+
+| Ecuación | Raíces | Solución |
+|---|---|---|
+| \(y'' + 3y' + 2y = 0\) | \(-1\) y \(-2\) | \(C_1 e^{-t} + C_2 e^{-2t}\) |
+| \(y'' + 4y' + 4y = 0\) | \(-2\) repetida | \((C_1 + C_2 t)\,e^{-2t}\) |
+| \(y'' + 2y' + 5y = 0\) | \(-1 \pm 2j\) | \(e^{-t}(A\cos 2t + B\operatorname{sen} 2t)\) |
+
+Para saber en qué caso estás, mira \(b^2 - 4ac\): positivo, cero o negativo.
 
 #### Comprueba que funciona
 

@@ -80,6 +80,12 @@ Aplicando la regla \(\frac{d}{dt} \leftrightarrow j\omega\) a las leyes de cada 
 
 ![Diagrama de impedancia Z = R + jX](/content/figures/circuitos/c14-diagrama-z.svg)
 
+**Ejemplo resuelto.** Halla la impedancia de una bobina de 0,1 H y de un capacitor de 10 µF a 60 Hz.
+
+1. Frecuencia angular: \(\omega = 2\pi\cdot 60 = 377\) rad/s.
+2. Bobina: \(Z_L = j\omega L = j\,377\cdot 0{,}1 = j37{,}7\ \Omega\).
+3. Capacitor: \(Z_C = -j\dfrac{1}{\omega C} = -j\dfrac{1}{377\cdot 10\times10^{-6}} = -j265{,}3\ \Omega\).
+
 #### Comprueba que funciona
 
 ```practica

@@ -222,6 +222,14 @@ Al evaluar en \(x = 0\), solo sobrevive \(c_0 = f(0)\). Derivamos término a té
 
 ![Aproximación de sen(x) mediante polinomios de Taylor](/content/figures/calculo/m10-taylor-seno.svg)
 
+**Ejemplo resuelto.** Aproxima \(e^{0{,}5}\) con los cuatro primeros términos.
+
+1. Todas las derivadas de \(e^x\) son \(e^x\), y en 0 valen 1.
+2. El polinomio queda \(1 + x + \dfrac{x^2}{2} + \dfrac{x^3}{6}\).
+3. Con \(x = 0{,}5\): \(1 + 0{,}5 + 0{,}125 + 0{,}0208 = 1{,}6458\).
+
+La calculadora da \(1{,}6487\). El error es de 3 milésimas, y baja si agregas más términos.
+
 #### Comprueba que funciona
 
 ```practica

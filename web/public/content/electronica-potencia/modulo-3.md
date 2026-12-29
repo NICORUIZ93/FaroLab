@@ -79,6 +79,8 @@ paso: \(V_m=169{,}7\) V y \(V_{dc}\approx108\) V.
 
 #### Explicación
 
+#### Ejemplos
+
 Un puente rectificador trifásico de 6 pulsos (diodos con caída \(V_F = 1{,}0\ \text{V}\) cada uno) se alimenta de una red de \(V_{LL,\text{rms}} = 400\ \text{V}\) a \(50\ \text{Hz}\) (\(L_c \approx 0\)) y alimenta una carga altamente inductiva con \(I_{\text{dc}} = 40\ \text{A}\). Calcula \(V_{\text{dc}}\), \(I_{D,\text{rms}}\), \(P_{\text{dc}}\), \(I_{L,\text{rms}}\) y el factor de potencia ideal \(\text{PF}\) (sin contar las caídas \(V_F\)).
 
 **Solución paso a paso:**
@@ -100,6 +102,8 @@ Un puente rectificador trifásico de 6 pulsos (diodos con caída \(V_F = 1{,}0\ 
 **Comprobación física:** El valor obtenido \(0{,}9549\) coincide exactamente con el límite teórico \(\frac{3}{\pi} = 0{,}95493\). La potencia perdida en los 6 diodos es \(2 V_F I_{\text{dc}} = 2(1)(40) = 80\ \text{W}\) (\(0{,}37\%\) de \(P_{\text{dc}}\)).
 
 ---
+
+#### Comprueba que funciona
 
 **Práctica guiada (predice antes de desplegar)**
 
@@ -125,8 +129,6 @@ Se requiere un termistor NTC o precarga.
 2. **Picos repetitivos de recarga:** en régimen permanente, el diodo solo conduce durante un ángulo muy estrecho cerca del pico de la senoidal, por lo que \(I_{D,\text{pico}}\) y \(I_{D,\text{rms}}\) son varias veces mayores que \(I_{\text{dc}}\).
 
 ![Rectificador trifásico de 6 pulsos: envolvente de tensión de salida con 6 picos por ciclo y tensión media Vdc = 1.35 V_LL](/content/figures/eng-editorial/ep-m3-puente-trifasico-6pulsos.svg)
-
-#### Ejemplos
 
 ---
 
@@ -173,6 +175,8 @@ Con \(\cos\phi_1 = 1\) y \(THD = 75\%\), ¿cuál es el FP?
 
 #### Explicación
 
+#### Ejemplos
+
 **Ejercicio 1 (Nivel 1 · Puente monofásico con filtro capacitivo)**
 
 Un puente rectificador monofásico (\(V_F = 0{,}8\ \text{V}\) por diodo) se conecta a \(120\ \text{V}_{\text{rms}}\) a \(60\ \text{Hz}\) y alimenta una carga de \(I_{\text{dc}} = 1{,}5\ \text{A}\). Calcula la capacitancia mínima \(C\) para limitar el rizado pico a pico a \(\Delta V_{\text{pp}} \le 5{,}0\ \text{V}\) y estima la tensión continua promedio \(V_{\text{dc}}\).
@@ -211,6 +215,8 @@ Un puente monofásico totalmente controlado alimentado por \(230\ \text{V}_{\tex
 
 </details>
 
+#### Comprueba que funciona
+
 **Ejercicio 3 (Nivel 3 · Traslape por inductancia de conmutación \(L_c\))**
 
 Un puente trifásico controlado de \(400\ \text{V}_{LL,\text{rms}}\) (\(50\ \text{Hz}\)) tiene una inductancia de conmutación \(L_c = 0{,}8\ \text{mH}\) por fase. Opera con \(\alpha = 30^\circ\) e \(I_{\text{dc}} = 50\ \text{A}\). Calcula la caída de tensión por traslape \(\Delta V_u\), la tensión DC real \(V_{\text{dc}}\) y el ángulo de traslape \(u\).
@@ -232,8 +238,6 @@ Un puente trifásico controlado de \(400\ \text{V}_{LL,\text{rms}}\) (\(50\ \tex
 </details>
 
 ![Mapa de fórmulas y verificación para practicar rectificadores monofásicos, trifásicos y corrección PFC](/content/figures/eng-editorial/ep-m3-guia-rectificadores-pfc.svg)
-
-#### Ejemplos
 
 ---
 

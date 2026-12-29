@@ -62,6 +62,14 @@ K &= \frac{1}{|G_0(s)|}
 \end{aligned}
 \]
 
+**Ejemplo resuelto.** Con \(G_0(s) = \dfrac{1}{s(s+2)}\), ¿el punto \(s = -1 + j\) está en el lugar de raíces? ¿Con qué \(K\)?
+
+1. Ángulo de \(s = -1 + j\): \(135^\circ\).
+2. Ángulo de \(s + 2 = 1 + j\): \(45^\circ\).
+3. Los dos están en el denominador: \(\angle G_0 = -135^\circ - 45^\circ = -180^\circ\). Sí está en el lugar.
+4. Módulos: \(|s| = \sqrt2\) y \(|s+2| = \sqrt2\).
+5. \(K = |s|\cdot|s+2| = 2\).
+
 #### Comprueba que funciona
 
 ```practica

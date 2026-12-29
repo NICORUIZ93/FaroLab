@@ -197,6 +197,15 @@ Define la función área acumulada \(A(x) = \int_a^x f(t)\,dt\). Cuando \(x\) au
 \boxed{\,\int_a^b f(x)\,dx = F(b) - F(a)\,}
 \]
 
+**Ejemplo resuelto.** Calcula \(\int_1^3 2t\,dt\).
+
+1. Busca una función cuya derivada sea \(2t\): \(F(t) = t^2\).
+2. Evalúa arriba: \(F(3) = 9\).
+3. Evalúa abajo: \(F(1) = 1\).
+4. Resta: \(9 - 1 = 8\).
+
+Comprobación con un dibujo: bajo la recta \(2t\) entre 1 y 3 hay un trapecio de base 2 y alturas 2 y 6, con área \((2+6)/2\cdot 2 = 8\).
+
 #### Comprueba que funciona
 
 ```practica

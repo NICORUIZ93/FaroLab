@@ -152,6 +152,13 @@ El signo menos viene de que la entrada está en el terminal inversor.
 
 ![Op-amp inversor con \(Z_1\) a la entrada y \(Z_2\) en la realimentación](/content/figures/control-1/opamp-inversor.svg)
 
+**Ejemplo resuelto.** Inversor con \(Z_1 = 2\ \text{k}\Omega\), \(Z_2 = 20\ \text{k}\Omega\) y \(V_i = 0{,}5\) V.
+
+1. Ganancia: \(-Z_2/Z_1 = -20/2 = -10\).
+2. Salida: \(V_o = -10\cdot 0{,}5 = -5\) V.
+3. Corriente por \(Z_1\): \(0{,}5\ \text{V}/2\ \text{k}\Omega = 0{,}25\) mA.
+4. Esa misma corriente pasa por \(Z_2\): \(0{,}25\ \text{mA}\cdot 20\ \text{k}\Omega = 5\) V.
+
 #### Comprueba que funciona
 
 ```practica

@@ -64,6 +64,15 @@ paso: \(y' = 2x\). Ya está: la igualdad \(y' = 2x\) es una ecuación diferencia
 
 ![Familia de soluciones de y′ = −y y la que pasa por (0, 4)](/content/figures/ecuaciones-diferenciales/familia-soluciones.svg)
 
+**Ejemplo resuelto.** Comprueba que \(y = 3e^{2x}\) resuelve \(y' = 2y\) con \(y(0) = 3\).
+
+1. Deriva: \(y' = 6e^{2x}\).
+2. Calcula el otro lado: \(2y = 6e^{2x}\).
+3. Son iguales, así que es solución.
+4. Dato inicial: \(y(0) = 3e^0 = 3\).
+
+Es de orden 1, porque solo aparece \(y'\), y es lineal.
+
 #### Comprueba que funciona
 
 ```practica

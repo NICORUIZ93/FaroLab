@@ -77,6 +77,8 @@ paso: \(12/0{,}4=30\) V.
 
 #### Explicación
 
+#### Ejemplos
+
 Diseña un convertidor Boost en CCM para elevar \(V_i = 12\ \text{V}\) a \(V_o = 36\ \text{V}\) con \(P_o = 72\ \text{W}\) (\(I_o = 2{,}0\ \text{A}\), \(R = 18\ \Omega\)) a \(f_s = 100\ \text{kHz}\). Especifica \(\Delta I_L = 25\%\) de \(I_L\) y \(\Delta V_o \le 0{,}10\ \text{V}\). Calcula \(D\), \(I_L\), \(L\), \(C\) y la frecuencia del RHPZ.
 
 **Solución paso a paso:**
@@ -93,6 +95,8 @@ Diseña un convertidor Boost en CCM para elevar \(V_i = 12\ \text{V}\) a \(V_o =
 **Comprobación física:** La potencia de entrada \(12\ \text{V} \times 6{,}0\ \text{A} = 72\ \text{W}\) iguala a \(P_o\). El lazo de control no debe superar \(f_{z,\text{RHP}}/4 \approx 1{,}49\ \text{kHz}\) de ancho de banda para mantener margen de fase positivo.
 
 ---
+
+#### Comprueba que funciona
 
 **Práctica guiada (predice antes de desplegar)**
 
@@ -114,8 +118,6 @@ Un estudiante necesita elevar \(5\ \text{V}\) a \(60\ \text{V}\) (ganancia \(12\
 Con \(D = 0{,}917\), \((1-D)^2 = 0{,}00694\), lo que amplifica el término de pérdidas \(R_L / [R(1-D)^2]\) por un factor de \(144\). Incluso una resistencia parásita pequeña destruye la ganancia y la eficiencia. Para relaciones de elevación mayores a \(4\times\text{–}5\times\) se utilizan topologías aisladas (Flyback/Forward) o Boost con inductor acoplado.
 
 ![Dimensionamiento de un convertidor Boost elevador: relación Vo/Vi = 1/(1-D), corriente de entrada mayor y rizado en capacitor](/content/figures/eng-editorial/ep-m5-dimensionamiento-boost.svg)
-
-#### Ejemplos
 
 ---
 
@@ -165,6 +167,8 @@ Seguir bajando el voltaje.
 
 #### Explicación
 
+#### Ejemplos
+
 **Ejercicio 1 (Nivel 1 · Convertidor Buck-Boost)**
 Un convertidor Buck-Boost ideal opera con \(V_i = 15\ \text{V}\), \(V_o = -24\ \text{V}\), carga \(R = 12\ \Omega\) y \(f_s = 50\ \text{kHz}\). Calcula el ciclo útil \(D\), la corriente media del inductor \(I_L\) y la inductancia \(L\) para un rizado \(\Delta I_L = 1{,}20\ \text{A}\).
 
@@ -197,6 +201,8 @@ Un Boost con \(V_i = 12\ \text{V}\), \(R = 20\ \Omega\) y resistencia de devanad
 
 </details>
 
+#### Comprueba que funciona
+
 **Ejercicio 3 (Nivel 3 · Frontera CCM/DCM y esfuerzos en Boost)**
 Un Boost con \(V_i = 24\ \text{V}\), \(V_o = 48\ \text{V}\), \(f_s = 100\ \text{kHz}\) y \(L = 40\ \mu\text{H}\) alimenta una carga \(I_o = 1{,}0\ \text{A}\). Calcula la corriente crítica \(I_{o,\text{crit}}\), verifica el modo de operación y determina la corriente pico \(I_{L,\text{pico}}\) y la tensión de bloqueo en MOSFET y diodo.
 
@@ -216,8 +222,6 @@ Un Boost con \(V_i = 24\ \text{V}\), \(V_o = 48\ \text{V}\), \(f_s = 100\ \text{
 </details>
 
 ![Cuadro comparativo de ecuaciones de diseño para convertidores Boost y Buck-Boost inversor](/content/figures/eng-editorial/ep-m5-guia-boost-buckboost.svg)
-
-#### Ejemplos
 
 ---
 

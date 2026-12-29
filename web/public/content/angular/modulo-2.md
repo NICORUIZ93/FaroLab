@@ -609,7 +609,7 @@ Saludo se dibuja en <app-saludo>
 
 **Si no ves eso:** ejecutaste `node ejemplo.ts` y sale un error de sintaxis en el `@` → Node no ejecuta decoradores; primero `tsc` y después `node ejemplo.js` (con `.js`). Sale la salida del ejemplo 1 en el ejemplo 2 → no volviste a correr `tsc`, así que `ejemplo.js` es el viejo.
 
-### Tema 8: async/await con tipos: Promise<T> · Aplicación · 15 min
+### Tema 8: async/await con tipos: `Promise<T>` · Aplicación · 15 min
 
 #### Explicación
 
@@ -689,7 +689,7 @@ ejemplo.ts(15,38): error TS2551: Property 'nombr' does not exist on type 'Produc
 
 Como el tipo de lo que llega se conoce, `tsc` encuentra el error antes de ejecutar y hasta sugiere `nombre`.
 
-**Ejemplo 3 · Promise<void>: una espera sin dato**
+**Ejemplo 3 · `Promise<void>`: una espera sin dato**
 
 Una espera de un segundo que no devuelve nada.
 

@@ -54,6 +54,13 @@ G(X+Z) &= GX+GZ
 
 ![Diagrama de bloques de un lazo cerrado](/content/figures/control-1/lazo-cerrado.svg)
 
+**Ejemplo resuelto.** Un bloque \(G = 5\) y después una suma: \(Y = 5X + Z\). Quieres pasar la suma antes del bloque.
+
+1. Lo que entre antes del bloque saldrá multiplicado por 5.
+2. Para que \(Z\) llegue igual, divídela: entra \(Z/5\).
+3. Queda \(Y = 5\,(X + Z/5) = 5X + Z\).
+4. Con números, \(X = 2\) y \(Z = 10\): antes daba \(5\cdot 2 + 10 = 20\); ahora da \(5\cdot(2 + 2) = 20\).
+
 #### Comprueba que funciona
 
 ```practica

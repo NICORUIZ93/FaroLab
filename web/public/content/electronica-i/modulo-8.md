@@ -43,6 +43,15 @@ En emisor común (con \(R_E\) puenteada por un capacitor en AC), el voltaje de s
 
 ![Amplificador BJT en pequeña señal](/content/figures/circuitos/c20-bjt-divisor.svg)
 
+**Ejemplo resuelto.** \(I_{CQ} = 1\) mA, \(\beta = 100\), \(R_C = 4{,}7\ \text{k}\Omega\) y \(R_L = 10\ \text{k}\Omega\).
+
+1. \(g_m = I_{CQ}/V_T = 1/25{,}8 = 38{,}8\) mA/V.
+2. \(r_\pi = \beta/g_m = 100/38{,}8 = 2{,}58\ \text{k}\Omega\).
+3. Resistencias en paralelo: \(R_C \parallel R_L = 3{,}2\ \text{k}\Omega\).
+4. Ganancia: \(A_v = -38{,}8\cdot 3{,}2 = -124\).
+
+Una señal de 5 mV sale de unos 620 mV, con la fase invertida.
+
 #### Comprueba que funciona
 
 ```practica

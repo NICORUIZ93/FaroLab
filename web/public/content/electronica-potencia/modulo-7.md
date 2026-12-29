@@ -75,6 +75,8 @@ paso: \(4\cdot200/(\pi\sqrt2)\approx180{,}1\) V.
 
 #### Explicación
 
+#### Ejemplos
+
 Un convertidor Buck en VMC tiene \(V_i = 24\ \text{V}\), \(V_o = 5{,}0\ \text{V}\), \(L = 22\ \mu\text{H}\), \(C = 100\ \mu\text{F}\), \(\text{ESR} = 20\ \text{m}\Omega\), \(f_s = 200\ \text{kHz}\) y portadora \(V_M = 2{,}0\ \text{V}\). Calcula: (a) la ganancia DC combinada \(F_m G_{vd0}\), (b) \(f_0\) y \(f_{z,\text{ESR}}\), y (c) la ganancia aproximada de la planta+modulador en \(f_c = 20\ \text{kHz}\).
 
 **Solución paso a paso:**
@@ -93,6 +95,8 @@ Un convertidor Buck en VMC tiene \(V_i = 24\ \text{V}\), \(V_o = 5{,}0\ \text{V}
 **Comprobación física:** Para cruzar \(0\ \text{dB}\) a \(f_c = 20\ \text{kHz}\) (\(f_s/10\)), el compensador debe aportar exactamente \(+9{,}23\ \text{dB}\) de ganancia y un adelanto de fase positivo a \(20\ \text{kHz}\).
 
 ---
+
+#### Comprueba que funciona
 
 **Práctica guiada (predice antes de desplegar)**
 
@@ -114,8 +118,6 @@ Un ingeniero implementa un convertidor Buck en modo corriente pico con \(D = 0{,
 Es **inestabilidad subarmónica**: para \(D > 0{,}5\), \(m_2 > m_1\) y cualquier perturbación en la corriente del inductor se amplifica por un factor \(|\alpha| = m_2/m_1 > 1\) en cada periodo. La solución es añadir una rampa de compensación \(m_a \ge 0{,}5\,m_2\).
 
 ![Lazo cerrado de tensión de un convertidor conmutado: divisor sensor, compensador Tipo II/III, modulador PWM 1/Vpp y planta LC](/content/figures/eng-editorial/ep-m7-ganancia-pwm-compensacion.svg)
-
-#### Ejemplos
 
 ---
 
@@ -158,6 +160,8 @@ Baja a la mitad, 5 V, a cambio de más pérdidas de conmutación.
 
 #### Explicación
 
+#### Ejemplos
+
 **Ejercicio 1 (Nivel 1 · Modulador PWM analógico y resolución DPWM)**
 
 Un modulador PWM analógico usa una portadora de \(V_M = 3{,}3\ \text{V}\) y una señal de control \(v_c = 1{,}32\ \text{V}\) en un Buck de \(V_i = 20\ \text{V}\). (a) Calcula \(D\) y \(V_o\). (b) Si se implementa digitalmente con un reloj de \(f_{\text{clk}} = 80\ \text{MHz}\) a \(f_s = 200\ \text{kHz}\), calcula el número de conteos por periodo, los bits efectivos de resolución y el escalón mínimo \(\Delta V_{o,\text{paso}}\).
@@ -192,6 +196,8 @@ Un Buck en CMC opera con \(V_i = 12\ \text{V}\), \(V_o = 8{,}0\ \text{V}\), \(L 
 
 </details>
 
+#### Comprueba que funciona
+
 **Ejercicio 3 (Nivel 3 · Síntesis de compensador Tipo II)**
 
 Se diseña un compensador Tipo II con el método del factor \(k\) a una frecuencia de cruce \(f_c = 15\ \text{kHz}\), con \(k = 3{,}0\) (correspondiente a un refuerzo de fase \(\phi_{\text{boost}} = 53{,}13^\circ\)), \(R_1 = 10\ \text{k}\Omega\) y ganancia requerida de \(+12\ \text{dB}\) (\(3{,}981\ \text{V/V}\)) en \(f_c\). Calcula \(R_2\), \(f_z\), \(f_p\), \(C_1\) y \(C_2\).
@@ -210,8 +216,6 @@ Se diseña un compensador Tipo II con el método del factor \(k\) a una frecuenc
 </details>
 
 ![Hoja de verificación para prácticas de modulación PWM, compensación en lazo cerrado y control de EMI](/content/figures/eng-editorial/ep-m7-guia-pwm-control.svg)
-
-#### Ejemplos
 
 ---
 

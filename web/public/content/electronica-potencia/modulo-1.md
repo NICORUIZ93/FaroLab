@@ -90,6 +90,8 @@ paso: \(0{,}5\cdot48\cdot5\cdot40\times10^{-9}\cdot10^5=0{,}48\) W.
 
 #### Explicación
 
+#### Ejemplos
+
 Un MOSFET de SiC opera en un convertidor con carga inductiva enclavada a \(V_{DC} = 400\ \text{V}\), corriente de inductor constante \(I_L = 20\ \text{A}\), ciclo útil \(D = 0{,}60\) y frecuencia de conmutación \(f_s = 50\ \text{kHz}\). A \(T_J = 125^\circ\text{C}\), su resistencia es \(R_{DS(\text{on})} = 45\ \text{m}\Omega\), y los tiempos efectivos de cruce tensión-corriente son \(t_{\text{on,sw}} = 25\ \text{ns}\) y \(t_{\text{off,sw}} = 35\ \text{ns}\). El diodo complementario es Schottky de SiC (\(Q_{rr} \approx 0\)). Calcula \(I_{D,\text{rms}}\), \(P_{\text{cond}}\), \(P_{\text{sw}}\) y \(P_{\text{total}}\).
 
 **Solución paso a paso:**
@@ -105,6 +107,8 @@ Un MOSFET de SiC opera en un convertidor con carga inductiva enclavada a \(V_{DC
 **Comprobación física:** Las pérdidas están bien balanceadas (\(47{,}4\%\) conducción, \(52{,}6\%\) conmutación), lo que indica que \(f_s = 50\ \text{kHz}\) es una frecuencia óptima para este dispositivo.
 
 ---
+
+#### Comprueba que funciona
 
 **Práctica guiada (predice antes de desplegar)**
 
@@ -129,8 +133,6 @@ Un estudiante calcula las pérdidas de conducción de un MOSFET usando \(R_{DS(\
 
 ![Desglose de pérdidas totales de un MOSFET de potencia: conducción I_rms² R_DS(on) más conmutación durante encendido y apagado](/content/figures/eng-editorial/ep-m1-perdidas-mosfet.svg)
 
-#### Ejemplos
-
 ---
 
 ### Tema 3: Práctica de selección de MOSFET, IGBT y SiC/GaN · Integración · 40 min
@@ -138,6 +140,8 @@ Un estudiante calcula las pérdidas de conducción de un MOSFET usando \(R_{DS(\
 #### Explicación
 
 ![Mapa de selección de MOSFET Si, GaN, SiC e IGBT según frecuencia y tensión](/content/figures/eng-editorial/epot-m1-mapa-dispositivos.svg)
+
+#### Ejemplos
 
 **Ejercicio 1 (Nivel 1 · Conducción en diodo de rueda libre)**
 El diodo rápido de rueda libre de un convertidor Buck conduce una corriente constante \(I_L = 16\ \text{A}\) durante un intervalo \(1 - D = 0{,}35\). Su modelo lineal a \(125^\circ\text{C}\) es \(V_{F0} = 0{,}90\ \text{V}\) y \(r_d = 15\ \text{m}\Omega\). Calcula \(I_{D,\text{avg}}\), \(I_{D,\text{rms}}\) y \(P_{\text{cond}}\).
@@ -168,6 +172,8 @@ En un convertidor Boost a \(V_{DC} = 400\ \text{V}\) y \(f_s = 80\ \text{kHz}\),
 
 </details>
 
+#### Comprueba que funciona
+
 **Ejercicio 3 (Nivel 3 · Selección IGBT vs MOSFET SiC y frecuencia de cruce)**
 Para un inversor de \(V_{DC} = 600\ \text{V}\), \(I_L = 30\ \text{A}\), \(D = 0{,}50\) y \(f_s = 25\ \text{kHz}\), comparas dos dispositivos a \(T_J = 125^\circ\text{C}\):
 - **IGBT:** \(V_{CE0} = 1{,}2\ \text{V}\), \(r_{ce} = 20\ \text{m}\Omega\), \(E_{\text{on}} + E_{\text{off}} = 2{,}4\ \text{mJ}\).
@@ -194,8 +200,6 @@ Calcula las pérdidas totales de ambos a \(25\ \text{kHz}\) y determina la frecu
 5. **Comprobación física:** En DC (\(f_s \to 0\)) el IGBT conduce mejor (\(27\ \text{W} < 36\ \text{W}\)), pero su alta energía de conmutación (\(2{,}4\ \text{mJ}\)) hace que a partir de \(4{,}62\ \text{kHz}\) el MOSFET SiC sea superior. A \(25\ \text{kHz}\), el SiC ahorra casi \(40\ \text{W}\) por interruptor.
 
 </details>
-
-#### Ejemplos
 
 ---
 

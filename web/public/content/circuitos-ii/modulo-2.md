@@ -34,6 +34,15 @@ Todas las leyes de Kirchhoff y teoremas de red que aprendiste en DC (nodos, mall
 
 ![Circuito AC para análisis nodal y de mallas](/content/figures/circuitos/c14-fasor-rlc.svg)
 
+**Ejemplo resuelto.** Una fuente de \(10\angle 0^\circ\) V alimenta en serie \(4\ \Omega\) y un capacitor de \(-j3\ \Omega\).
+
+1. Impedancia total: \(Z = 4 - j3 = 5\angle{-36{,}87^\circ}\ \Omega\).
+2. Corriente: \(I = \dfrac{10\angle 0^\circ}{5\angle{-36{,}87^\circ}} = 2\angle 36{,}87^\circ\) A.
+3. Tensión en la resistencia: \(V_R = 4I = 8\angle 36{,}87^\circ\) V.
+4. Tensión en el capacitor: \(V_C = (-j3)\,I = 6\angle{-53{,}13^\circ}\) V.
+
+Comprobación: 8 V y 6 V están a 90° entre sí, y \(\sqrt{8^2 + 6^2} = 10\) V. No se suman como números corrientes.
+
 #### Comprueba que funciona
 
 ```practica

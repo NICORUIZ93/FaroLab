@@ -97,6 +97,13 @@ Para un **solenoide** largo de longitud \(\ell\), área \(A\), \(N\) espiras y p
 
 ![Circuito RL con inductor](/content/figures/circuitos/c11-inductor.svg)
 
+**Ejemplo resuelto.** Un solenoide de 100 espiras, 10 cm de largo y \(1\ \text{cm}^2\) de área, con núcleo de aire (\(\mu = 4\pi\times10^{-7}\) H/m).
+
+1. Pasa a metros: \(\ell = 0{,}1\) m y \(A = 10^{-4}\ \text{m}^2\).
+2. Inductancia: \(L = N^2\mu A/\ell = 100^2\cdot 4\pi\times10^{-7}\cdot 10^{-4}/0{,}1 = 12{,}6\ \mu\text{H}\).
+3. La corriente sube de 0 a 2 A en 1 ms: \(di/dt = 2000\) A/s.
+4. Tensión: \(v = L\,di/dt = 12{,}6\times10^{-6}\cdot 2000 = 25\) mV.
+
 #### Comprueba que funciona
 
 ```practica

@@ -79,6 +79,8 @@ paso: \(0{,}8\cdot400=320\) V.
 
 #### Explicación
 
+#### Ejemplos
+
 Un inversor trifásico alimentado desde un bus de \(V_{DC} = 600\ \text{V}\) debe alimentar un motor trifásico de \(400\ \text{V}_{LL,\text{rms}}\) a \(50\ \text{Hz}\). (a) Verifica si es posible lograr \(400\ \text{V}\) en zona lineal con SPWM y con SVPWM. (b) Calcula \(m_{sv}\) necesario en SVPWM y la corriente media del bus \(I_{DC}\) si la carga demanda \(P_o = 15\ \text{kW}\) con eficiencia \(\eta = 96\%\).
 
 **Solución paso a paso:**
@@ -94,6 +96,8 @@ Un inversor trifásico alimentado desde un bus de \(V_{DC} = 600\ \text{V}\) deb
 **Comprobación física:** Con SVPWM queda aún un \(5{,}7\%\) de margen de tensión antes de entrar en sobremodulación, evitando saturar los lazos de corriente ante caídas del bus DC.
 
 ---
+
+#### Comprueba que funciona
 
 **Práctica guiada (predice antes de desplegar)**
 
@@ -116,13 +120,13 @@ Un multímetro True-RMS de ancho de banda amplio mide **la fundamental más todo
 
 ![Espectro armónico de un inversor SPWM bipolar: fundamental proporcional al índice ma y armónicos desplazados a bandas laterales de mf](/content/figures/eng-editorial/ep-m8-spwm-espectro.svg)
 
-#### Ejemplos
-
 ---
 
 ### Tema 3: Práctica de inversores monofásicos y trifásicos · Experto · 40 min
 
 #### Explicación
+
+#### Ejemplos
 
 **Ejercicio 1 (Nivel 1 · Puente H monofásico SPWM)**
 
@@ -155,6 +159,8 @@ Un puente H en modo onda cuadrada (\(\pm V_{DC}\)) con \(V_{DC} = 48\ \text{V}\)
 
 </details>
 
+#### Comprueba que funciona
+
 **Ejercicio 3 (Nivel 3 · Puente H unipolar sobre carga R-L)**
 
 Un inversor puente H con SPWM unipolar (\(V_{DC} = 400\ \text{V}\), \(m_a = 0{,}80\), \(f_1 = 50\ \text{Hz}\), \(f_s = 20\ \text{kHz}\)) alimenta una carga \(R = 10\ \Omega\) en serie con \(L = 15\ \text{mH}\). Calcula: (a) la frecuencia del primer grupo armónico dominante, (b) \(V_{1,\text{rms}}\), \(I_{1,\text{rms}}\), el factor de potencia \(\cos\phi_1\) y la potencia activa \(P\).
@@ -174,8 +180,6 @@ Un inversor puente H con SPWM unipolar (\(V_{DC} = 400\ \text{V}\), \(m_a = 0{,}
 </details>
 
 ![Cuadro resumen de inversores monofásicos y trifásicos: modulación cuadrada, SPWM bipolar, unipolar y tiempo muerto](/content/figures/eng-editorial/ep-m8-guia-inversores.svg)
-
-#### Ejemplos
 
 ---
 

@@ -43,6 +43,14 @@ Derivando ambos lados respecto al tiempo \(t\) (como \(C\) es constante y \(i = 
 
 ![Circuito RC en corriente continua](/content/figures/circuitos/c10-capacitor.svg)
 
+**Ejemplo resuelto.** Dos placas de \(0{,}01\ \text{m}^2\) separadas 0,1 mm con aire (\(\varepsilon = 8{,}85\times10^{-12}\) F/m).
+
+1. Capacidad: \(C = \varepsilon A/d = 8{,}85\times10^{-12}\cdot 0{,}01/0{,}0001 = 885\) pF.
+2. La tensión sube 10 V en 1 µs: \(dv/dt = 10^7\) V/s.
+3. Corriente: \(i = C\,dv/dt = 885\times10^{-12}\cdot 10^7 = 8{,}85\) mA.
+
+Si la tensión deja de cambiar, \(dv/dt = 0\) y la corriente es cero.
+
 #### Comprueba que funciona
 
 ```practica

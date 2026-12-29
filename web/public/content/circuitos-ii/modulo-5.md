@@ -42,6 +42,16 @@ En escala de decibeles ([Matemáticas Base, capítulo 6](/curso/matematicas-base
 
 ![Diagrama de Bode de un filtro pasa-bajas RC](/content/figures/circuitos/c18-bode-rc.svg)
 
+**Ejemplo resuelto.** Filtro RC con \(R = 1\ \text{k}\Omega\) y \(C = 1\ \mu\text{F}\), a \(\omega = 2000\) rad/s.
+
+1. Frecuencia de corte: \(\omega_c = 1/(RC) = 1000\) rad/s.
+2. Divide: \(\omega/\omega_c = 2\).
+3. Magnitud: \(|H| = 1/\sqrt{1 + 2^2} = 0{,}447\).
+4. En decibeles: \(20\log_{10}0{,}447 = -7\) dB.
+5. Fase: \(-\arctan 2 = -63{,}4^\circ\).
+
+De una entrada de 10 V salen 4,47 V, atrasados.
+
 #### Comprueba que funciona
 
 ```practica

@@ -76,6 +76,8 @@ paso: \(40+10\cdot5{,}5=95\) °C.
 
 #### Explicación
 
+#### Ejemplos
+
 Un MOSFET en encapsulado TO-247 disipa \(P_D = 24\ \text{W}\) en un gabinete con \(T_A = 45^\circ\text{C}\). Sus datos térmicos son \(R_{\theta JC} = 0{,}8^\circ\text{C/W}\) y se monta con un aislador térmico de \(R_{\theta CS} = 0{,}5^\circ\text{C/W}\). Si el límite de diseño es \(T_J \le 125^\circ\text{C}\), calcula: (a) la resistencia térmica máxima \(R_{\theta SA,\max}\) del disipador, y (b) las temperaturas \(T_S\), \(T_C\) y \(T_J\) si eliges un disipador comercial de \(R_{\theta SA} = 1{,}8^\circ\text{C/W}\).
 
 **Solución paso a paso:**
@@ -94,6 +96,8 @@ Un MOSFET en encapsulado TO-247 disipa \(P_D = 24\ \text{W}\) en un gabinete con
 **Comprobación física:** \(T_J = 119{,}4^\circ\text{C} < 125^\circ\text{C}\) (margen de \(5{,}6^\circ\text{C}\) respecto al objetivo de diseño y \(30{,}6^\circ\text{C}\) bajo \(150^\circ\text{C}\)). Además \(T_A < T_S < T_C < T_J\), consistente con el flujo de calor hacia el ambiente.
 
 ---
+
+#### Comprueba que funciona
 
 **Práctica guiada (predice antes de desplegar)**
 
@@ -116,8 +120,6 @@ Porque el capacitor de *bootstrap* solo se recarga cuando el interruptor de lado
 
 ![Circuito térmico equivalente en serie unión-encapsulado-disipador-ambiente para dimensionar RθSA y limitar TJ](/content/figures/eng-editorial/ep-m2-modelo-termico-disipador.svg)
 
-#### Ejemplos
-
 ---
 
 ### Tema 3: Práctica de cálculo térmico y circuitos de disparo · Aplicación · 40 min
@@ -125,6 +127,8 @@ Porque el capacitor de *bootstrap* solo se recarga cuando el interruptor de lado
 #### Explicación
 
 ![Lista de verificación en 4 pasos para diseño térmico y circuitos de disparo](/content/figures/eng-editorial/epot-practica-verificacion.svg)
+
+#### Ejemplos
 
 **Ejercicio 1 (Nivel 1 · Consumo de un Gate Driver)**
 
@@ -159,6 +163,8 @@ Un medio puente con driver de lado alto opera con \(V_{CC} = 15\ \text{V}\), dio
 
 </details>
 
+#### Comprueba que funciona
+
 **Ejercicio 3 (Nivel 3 · Resistencia de compuerta, tiempo muerto y pérdida en diodo de cuerpo)**
 
 Un medio puente a \(V_{DC} = 400\ \text{V}\) y \(f_s = 50\ \text{kHz}\) conmuta \(I_L = 12\ \text{A}\). El MOSFET tiene \(t_{d(\text{off})} = 38\ \text{ns}\), \(t_f = 22\ \text{ns}\), \(t_{d(\text{on})} = 18\ \text{ns}\), \(R_{g(\text{int})} = 1{,}5\ \Omega\) y diodo de cuerpo con \(V_{SD} = 1{,}1\ \text{V}\).
@@ -178,8 +184,6 @@ Se usa \(R_{g(\text{ext})} = 4{,}7\ \Omega\) y un driver \(+15\ \text{V}/0\ \tex
 4. **Comprobación física:** \(90\ \text{ns}\) supera ampliamente el tiempo real de apagado neto \((38 + 22 - 18 = 42\ \text{ns})\), garantizando cero *shoot-through* con una penalización térmica despreciable (\(0{,}12\ \text{W}\)).
 
 </details>
-
-#### Ejemplos
 
 ---
 
