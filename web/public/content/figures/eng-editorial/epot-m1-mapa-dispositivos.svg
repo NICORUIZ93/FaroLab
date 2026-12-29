@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 210" width="780" height="210" role="img" aria-label="Mapa de selección de semiconductores de potencia por frecuencia y tensión">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #B45309; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="780" height="210" rx="12"/>
+  <rect x="0.75" y="0.75" width="778.5" height="208.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+    <text x="24" y="30" class="t">Mapa de selección: MOSFET Si, GaN, SiC e IGBT según frecuencia y potencia</text>
+    <text x="24" y="48" class="s">Compara pérdidas de conducción (I²·RDS(on) vs VCE(sat)·I) contra pérdidas de conmutación (fs)</text>
+    <rect x="24" y="72" width="174" height="112" rx="8" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8"/><text x="111" y="123" text-anchor="middle" class="l">MOSFET Si</text><text x="111" y="139" text-anchor="middle" class="ls">≤ 200 V · 50–300 kHz</text>
+    <text x="111" y="166" text-anchor="middle" class="ls">Fuentes 12–48 V</text>
+    <rect x="212" y="72" width="174" height="112" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/><text x="299" y="123" text-anchor="middle" class="l">GaN HEMT</text><text x="299" y="139" text-anchor="middle" class="ls">≤ 650 V · 200 kHz–2 MHz</text>
+    <text x="299" y="166" text-anchor="middle" class="ls">Qrr ≈ 0 · cargadores</text>
+    <rect x="400" y="72" width="174" height="112" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/><text x="487" y="123" text-anchor="middle" class="l">SiC MOSFET</text><text x="487" y="139" text-anchor="middle" class="ls">650–1700 V · 20–200 kHz</text>
+    <text x="487" y="166" text-anchor="middle" class="ls">EV, solar, inversores</text>
+    <rect x="588" y="72" width="168" height="112" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/><text x="672" y="123" text-anchor="middle" class="l">IGBT</text><text x="672" y="139" text-anchor="middle" class="ls">600–6500 V · 1–20 kHz</text>
+    <text x="672" y="166" text-anchor="middle" class="ls">Alta corriente · motores</text>
+  </svg>

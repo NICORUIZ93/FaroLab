@@ -23,6 +23,8 @@
 
 #### Explicación
 
+![Curva de ganancia real frente a ideal del convertidor Boost con resistencia parásita RL](/content/figures/eng-editorial/epot-m5-boost-ganancia-real.svg)
+
 **1.1 Convertidor Elevador (Boost) en CCM**
 Cuando el interruptor está en ON (\(D T_s\)), el inductor se carga con \(V_i\); cuando está en OFF (\((1-D)T_s\)), el inductor se descarga en serie con \(V_i\) hacia la salida (\(V_o - V_i\)). Del balance volt-segundo:
 $$V_i D T_s + (V_i - V_o)(1 - D) T_s = 0 \implies V_o = \frac{V_i}{1 - D}$$
@@ -70,6 +72,8 @@ paso: \(12/0{,}4=30\) V.
 ### Tema 2: Dimensionamiento de un convertidor Boost elevador · Integración · 25 min
 
 #### Explicación
+
+![Límite práctico de ciclo útil D en el dimensionamiento de un convertidor Boost](/content/figures/eng-editorial/epot-m5-boost-ganancia-real.svg)
 
 Diseña un convertidor Boost en CCM para elevar \(V_i = 12\ \text{V}\) a \(V_o = 36\ \text{V}\) con \(P_o = 72\ \text{W}\) (\(I_o = 2{,}0\ \text{A}\), \(R = 18\ \Omega\)) a \(f_s = 100\ \text{kHz}\). Especifica \(\Delta I_L = 25\%\) de \(I_L\) y \(\Delta V_o \le 0{,}10\ \text{V}\). Calcula \(D\), \(I_L\), \(L\), \(C\) y la frecuencia del RHPZ.
 
@@ -222,6 +226,8 @@ Un control que ve la salida baja y sube \(D\) sin límite puede pasar al otro la
 ### Tema 4: Práctica de convertidores Boost y Buck-Boost · Integración · 40 min
 
 #### Explicación
+
+![Chequeo de diseño para convertidores Boost y Buck-Boost](/content/figures/eng-editorial/epot-practica-verificacion.svg)
 
 **Ejercicio 1 (Nivel 1 · Convertidor Buck-Boost)**
 Un convertidor Buck-Boost ideal opera con \(V_i = 15\ \text{V}\), \(V_o = -24\ \text{V}\), carga \(R = 12\ \Omega\) y \(f_s = 50\ \text{kHz}\). Calcula el ciclo útil \(D\), la corriente media del inductor \(I_L\) y la inductancia \(L\) para un rizado \(\Delta I_L = 1{,}20\ \text{A}\).

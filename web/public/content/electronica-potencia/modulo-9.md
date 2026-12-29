@@ -55,6 +55,8 @@ paso: \(240/(0{,}92\cdot0{,}95)\approx274{,}6\) W.
 
 #### Explicación
 
+![Balance de potencia y verificación térmica del prototipo integrador de 60 W](/content/figures/eng-editorial/epot-m9-presupuesto-60w.svg)
+
 Se diseña un prototipo preliminar con batería \(V_i = 48\ \text{V}\), bus regulado \(V_{\text{bus}} = 24\ \text{V}\), carga AC de \(P_{\text{ac}} = 60\ \text{W}\) a \(V_{1,\text{rms}} = 12\ \text{V}\) (\(50\ \text{Hz}\)) e inversor con eficiencia \(\eta_{\text{inv}} = 95\%\). El Buck conmuta a \(f_s = 100\ \text{kHz}\) con \(\Delta I_L = 0{,}80\ \text{A}\) y usa \(C = 100\ \mu\text{F}\) (\(\text{ESR} = 15\ \text{m}\Omega\)). Calcula \(P_{\text{bus}}\), \(I_{\text{bus}}\), \(D\), \(L\), el rizado de tensión del Buck y \(m_a\) del inversor.
 
 **Solución paso a paso:**

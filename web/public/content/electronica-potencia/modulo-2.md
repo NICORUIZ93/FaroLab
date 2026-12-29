@@ -198,6 +198,8 @@ La tercera línea de la salida es el embalamiento térmico: si \(R_\theta\) es d
 
 #### Explicación
 
+![Lista de verificación en 4 pasos para diseño térmico y circuitos de disparo](/content/figures/eng-editorial/epot-practica-verificacion.svg)
+
 **Ejercicio 1 (Nivel 1 · Consumo de un Gate Driver)**
 
 Un MOSFET con carga total de compuerta \(Q_g = 65\ \text{nC}\) (medida a \(V_{GS} = 12\ \text{V}\)) conmuta a \(f_s = 100\ \text{kHz}\) con un driver de \(0\text{ V}\) a \(12\ \text{V}\). Calcula la corriente media que debe suministrar el regulador del driver \(I_{\text{drv}}\) y la potencia total \(P_{\text{drv}}\) disipada en el lazo de compuerta.

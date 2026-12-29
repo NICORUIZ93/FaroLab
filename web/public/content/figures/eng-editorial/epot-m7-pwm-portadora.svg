@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Generación de señal PWM comparando señal de control vc con portadora triangular VM">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .t { font: 700 14.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .s { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .l { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0F172A; }
+      .ls { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .m { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #B45309; }
+      .w { fill: none; stroke: #334155; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="760" height="225" rx="12"/>
+  <rect x="0.75" y="0.75" width="758.5" height="223.5" rx="11.5" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+    <text x="24" y="30" class="t">Modulación PWM: comparación entre control vc y portadora triangular VM</text>
+    <text x="24" y="48" class="s">Mientras vc &gt; v_tri la salida PWM está en alto (D = vc / VM); el lazo cerrado ajusta vc para regular Vo</text>
+    <line x1="60" y1="138" x2="710" y2="138" stroke="#64748B" stroke-width="1.4"/>
+    <!-- Triangular carrier -->
+    <path d="M 60 138 L 140 72 L 220 138 L 300 72 L 380 138 L 460 72 L 540 138 L 620 72 L 700 138" fill="none" stroke="#1E40AF" stroke-width="2"/>
+    <!-- Control voltage line -->
+    <line x1="60" y1="104" x2="700" y2="104" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <text x="54" y="108" text-anchor="end" class="ls" style="fill:#DC2626;font-weight:700">vc</text>
+    <text x="54" y="76" text-anchor="end" class="ls" style="fill:#1E40AF;font-weight:700">VM</text>
+    <!-- PWM output pulses -->
+    <line x1="60" y1="204" x2="710" y2="204" stroke="#64748B" stroke-width="1.3"/>
+    <path d="M 60 166 L 101 166 L 101 204 L 179 204 L 179 166 L 261 166 L 261 204 L 339 204 L 339 166 L 421 166 L 421 204 L 499 204 L 499 166 L 581 166 L 581 204 L 659 204 L 659 166 L 700 166" fill="none" stroke="#059669" stroke-width="2.5"/>
+    <text x="54" y="172" text-anchor="end" class="ls" style="fill:#059669;font-weight:700">PWM</text>
+  </svg>

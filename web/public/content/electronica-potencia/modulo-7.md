@@ -23,6 +23,8 @@ Hasta aquí \(D\) era un número fijo. En la realidad la batería se gasta y la 
 
 #### Explicación
 
+![Generación de pulsos PWM comparando tensión de control vc con portadora triangular VM](/content/figures/eng-editorial/epot-m7-pwm-portadora.svg)
+
 **1.1 Modulador PWM**
 
 Al comparar una señal de control \(v_c(t)\) con una portadora triangular de amplitud pico a pico \(V_M\), el ciclo útil es \(D = v_c / V_M\) y la ganancia de pequeña señal del modulador es:
@@ -72,6 +74,8 @@ paso: \(4\cdot200/(\pi\sqrt2)\approx180{,}1\) V.
 ### Tema 2: Cálculo de ganancia PWM y compensación · Integración · 25 min
 
 #### Explicación
+
+![Ganancia del modulador PWM y ajuste del lazo cerrado](/content/figures/eng-editorial/epot-m7-pwm-portadora.svg)
 
 Un convertidor Buck en VMC tiene \(V_i = 24\ \text{V}\), \(V_o = 5{,}0\ \text{V}\), \(L = 22\ \mu\text{H}\), \(C = 100\ \mu\text{F}\), \(\text{ESR} = 20\ \text{m}\Omega\), \(f_s = 200\ \text{kHz}\) y portadora \(V_M = 2{,}0\ \text{V}\). Calcula: (a) la ganancia DC combinada \(F_m G_{vd0}\), (b) \(f_0\) y \(f_{z,\text{ESR}}\), y (c) la ganancia aproximada de la planta+modulador en \(f_c = 20\ \text{kHz}\).
 
@@ -223,6 +227,8 @@ El promedio de salida apenas cambia, así que un multímetro no lo delata. Se no
 ### Tema 4: Práctica de modulación PWM y control del convertidor · Integración · 40 min
 
 #### Explicación
+
+![Chequeo de diseño para modulación PWM y compensación de lazo](/content/figures/eng-editorial/epot-practica-verificacion.svg)
 
 **Ejercicio 1 (Nivel 1 · Modulador PWM analógico y resolución DPWM)**
 

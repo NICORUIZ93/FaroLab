@@ -102,6 +102,10 @@ paso: \(40/4=10\ \text{s}^{-1}\).
 
 #### Ejemplos
 
+```animacion
+rlc-bode-simulador
+```
+
 En un **RLC paralelo** (aplicando LKC en el nodo común y derivando respecto al tiempo) se obtiene \(s^2 + \frac{1}{RC}s + \frac{1}{LC} = 0\), de donde \(\boxed{\,\alpha_{\text{paralelo}} = \frac{1}{2RC}\,}\) y la misma \(\omega_0 = \frac{1}{\sqrt{LC}}\).
 
 #### Comprueba que funciona

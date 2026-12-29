@@ -1,0 +1,67 @@
+<div class="rlc-card" role="region" aria-label="Simulador interactivo RLC serie y diagrama de Bode">
+  <div class="rlc-modes" role="tablist" aria-label="Salida del circuito RLC">
+    <button type="button" role="tab" [attr.aria-selected]="mode() === 'vr-bandpass'" [class.active]="mode() === 'vr-bandpass'" (click)="setMode('vr-bandpass')">Pasa-banda (V_R)</button>
+    <button type="button" role="tab" [attr.aria-selected]="mode() === 'vc-lowpass'" [class.active]="mode() === 'vc-lowpass'" (click)="setMode('vc-lowpass')">Pasa-bajas (V_C)</button>
+    <button type="button" role="tab" [attr.aria-selected]="mode() === 'vl-highpass'" [class.active]="mode() === 'vl-highpass'" (click)="setMode('vl-highpass')">Pasa-altas (V_L)</button>
+  </div>
+
+  <div class="rlc-grid">
+    <div class="rlc-controls">
+      <label class="ctrl">
+        <span>Resistencia R: <strong>{{ rOhm() }} Ω</strong></span>
+        <input type="range" min="1" max="100" step="1" [value]="rOhm()" (input)="onSlide('r', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Inductancia L: <strong>{{ lMh() }} mH</strong></span>
+        <input type="range" min="1" max="50" step="1" [value]="lMh()" (input)="onSlide('l', $event)" />
+      </label>
+      <label class="ctrl">
+        <span>Capacitancia C: <strong>{{ cUf() }} µF</strong></span>
+        <input type="range" min="1" max="100" step="1" [value]="cUf()" (input)="onSlide('c', $event)" />
+      </label>
+
+      <div class="readouts">
+        <div class="metric">
+          <span class="k">Resonancia f₀</span>
+          <span class="v">{{ fmt(summary().f0Hz, 1) }} Hz</span>
+        </div>
+        <div class="metric">
+          <span class="k">Factor de calidad Q</span>
+          <span class="v">{{ fmt(summary().qFactor, 2) }}</span>
+        </div>
+        <div class="metric">
+          <span class="k">Ancho de banda B</span>
+          <span class="v">{{ fmt(summary().bandwidthHz, 1) }} Hz</span>
+        </div>
+        <div class="metric">
+          <span class="k">Amortiguamiento ζ</span>
+          <span class="v">{{ fmt(summary().zeta, 2) }} ({{ summary().regime }})</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rlc-plot">
+      <svg viewBox="0 0 300 212" role="img" aria-label="Diagrama de Bode de magnitud en decibelios centrado en f0">
+        <rect x="0" y="0" width="300" height="212" rx="10" fill="#0f172a"/>
+        <!-- Axes -->
+        <line x1="40" y1="24" x2="40" y2="184" stroke="#475569" stroke-width="1.2"/>
+        <line x1="40" y1="184" x2="280" y2="184" stroke="#475569" stroke-width="1.2"/>
+        <!-- 0 dB & -3 dB lines -->
+        <line x1="40" [attr.y1]="zeroDbY()" x2="280" [attr.y2]="zeroDbY()" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="36" [attr.y]="zeroDbY() + 3" text-anchor="end" font-size="9" fill="#94a3b8">0 dB</text>
+        <line x1="40" [attr.y1]="minus3DbY()" x2="280" [attr.y2]="minus3DbY()" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="282" [attr.y]="minus3DbY() + 3" font-size="8.5" fill="#fbbf24">−3</text>
+        <!-- f0 vertical line -->
+        <line x1="160" y1="24" x2="160" y2="184" stroke="#22c55e" stroke-width="1.1" stroke-dasharray="4 4"/>
+        <!-- Magnitude curve -->
+        <path [attr.d]="magPath()" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Resonance dot -->
+        <circle [attr.cx]="resPoint().x" [attr.cy]="resPoint().y" r="5" fill="#4ade80" stroke="#ffffff" stroke-width="1.5"/>
+        <text x="160" y="15" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Bode |H(jω)| [dB] · en f₀: {{ fmt(resPoint().db, 1) }} dB</text>
+        <text x="44" y="200" font-size="9" fill="#94a3b8">f₀/20</text>
+        <text x="160" y="200" text-anchor="middle" font-size="9.5" fill="#4ade80">f₀ = {{ fmt(summary().f0Hz, 0) }} Hz</text>
+        <text x="278" y="200" text-anchor="end" font-size="9" fill="#94a3b8">20·f₀</text>
+      </svg>
+    </div>
+  </div>
+</div>

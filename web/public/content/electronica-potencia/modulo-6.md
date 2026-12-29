@@ -23,6 +23,8 @@ El cargador de tu teléfono toma la tensión del tomacorriente y aun así puedes
 
 #### Explicación
 
+![Topología aislada Flyback con transformador acoplado y red snubber RCD](/content/figures/eng-editorial/epot-m6-flyback-snubber.svg)
+
 El aislamiento galvánico de alta frecuencia (\(20\text{–}200\ \text{kHz}\)) reduce drásticamente el tamaño del núcleo respecto a los transformadores de \(50/60\ \text{Hz}\).
 
 **1.1 Convertidor Flyback (Buck-Boost aislado)**
@@ -66,6 +68,8 @@ paso: \(15\cdot0{,}4/0{,}6=10\) V, con polaridad invertida.
 ### Tema 2: Cálculo de relación de espiras y snubber en fuente Flyback · Integración · 25 min
 
 #### Explicación
+
+![Cálculo de relación de espiras y tensión reflejada en fuente Flyback con snubber](/content/figures/eng-editorial/epot-m6-flyback-snubber.svg)
 
 Diseña un Flyback en CCM con \(V_i = 150\ \text{V}\), \(V_o = 12\ \text{V}\), \(P_o = 36\ \text{W}\) (\(I_o = 3{,}0\ \text{A}\)), \(f_s = 100\ \text{kHz}\) y \(n = N_p/N_s = 10\). Calcula \(D\), \(V_{DS,\text{ideal}}\), \(I_{Lm}\) y \(L_m\) para \(\Delta I_{Lm} = 40\%\) de \(I_{Lm}\).
 
@@ -186,6 +190,8 @@ La última parte muestra el equilibrio: con \(n\) grande sufre el MOSFET, con \(
 ### Tema 3: Práctica de convertidores aislados Flyback y Forward · Integración · 40 min
 
 #### Explicación
+
+![Chequeo de diseño para convertidores aislados Flyback y Forward](/content/figures/eng-editorial/epot-practica-verificacion.svg)
 
 **Ejercicio 1 (Nivel 1 · Convertidor Forward)**
 Un convertidor Forward con \(V_i = 48\ \text{V}\), \(V_o = 5{,}0\ \text{V}\), \(I_o = 20\ \text{A}\), \(N_p/N_s = 4\), \(N_r = N_p\) y \(f_s = 150\ \text{kHz}\) requiere un rizado en el inductor de salida de \(\Delta I_{Lo} = 4{,}0\ \text{A}\). Calcula \(D\), \(V_{DS,\max}\) y \(L_o\).

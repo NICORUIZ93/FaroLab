@@ -211,6 +211,8 @@ Por eso los trenes y los variadores grandes usan IGBT a pocos kilohertz, y los c
 
 #### Explicación
 
+![Mapa de selección de MOSFET Si, GaN, SiC e IGBT según frecuencia y tensión](/content/figures/eng-editorial/epot-m1-mapa-dispositivos.svg)
+
 **Ejercicio 1 (Nivel 1 · Conducción en diodo de rueda libre)**
 El diodo rápido de rueda libre de un convertidor Buck conduce una corriente constante \(I_L = 16\ \text{A}\) durante un intervalo \(1 - D = 0{,}35\). Su modelo lineal a \(125^\circ\text{C}\) es \(V_{F0} = 0{,}90\ \text{V}\) y \(r_d = 15\ \text{m}\Omega\). Calcula \(I_{D,\text{avg}}\), \(I_{D,\text{rms}}\) y \(P_{\text{cond}}\).
 

@@ -70,6 +70,10 @@ En un RLC serie, la reactancia total \(X(\omega) = \omega L - \frac{1}{\omega C}
 \boxed{\,Q = \frac{\omega_0 L}{R} = \frac{1}{\omega_0 R C}, \qquad B = \frac{R}{L} = \frac{\omega_0}{Q}\,}
 \]
 
+```animacion
+rlc-bode-simulador
+```
+
 #### Comprueba que funciona
 
 ```practica
