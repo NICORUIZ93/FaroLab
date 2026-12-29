@@ -149,7 +149,7 @@ Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica u
 #### Ejemplos
 **Ejercicio 1 (Nivel 1 · Básico)**
 
-![Desplazamiento en s](/content/figures/senales/s07-plano-s.svg)
+![Desplazamiento en s](/content/figures/senales/senales-sistemas-m6-fig1-desplazamiento.svg)
 
 Calcula \(\mathcal{L}\{e^{-3t}\cos(4t)\}\) y \(\mathcal{L}\{t^2 e^{-2t}\}\) usando desplazamiento en \(s\).
 
