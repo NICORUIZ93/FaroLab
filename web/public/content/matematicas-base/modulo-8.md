@@ -32,6 +32,8 @@ Las identidades son igualdades que se cumplen para **cualquier** ángulo. No son
 
 donde \(\sec\theta = \frac{1}{\cos\theta}\), \(\csc\theta = \frac{1}{\operatorname{sen}\theta}\) y \(\cot\theta = \frac{1}{\tan\theta}\).
 
+![Círculo unitario mostrando el triángulo rectángulo (cos θ, sen θ, 1) del que nacen las tres identidades pitagóricas](/content/figures/math-editorial/mb-m8-identidad-pitagorica.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Si \(\operatorname{sen}\theta = 0{,}6\) y \(\theta\) está en el primer cuadrante, halla \(\cos\theta\) y \(\tan\theta\).
@@ -85,6 +87,8 @@ Dos complejos son iguales si sus partes reales e imaginarias lo son. Igualando:
 
 (La versión con resta sale cambiando \(b\) por \(-b\), usando que \(\cos(-b) = \cos b\) y \(\operatorname{sen}(-b) = -\operatorname{sen}b\)). Si olvidas una fórmula, puedes deducirla otra vez en un minuto.
 
+![Deducción de cos(α+β) y sen(α+β) multiplicando rotaciones unitarias e^(iα)·e^(iβ) = e^(i(α+β)) en el círculo unitario](/content/figures/math-editorial/mb-m8-suma-angulos-euler.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Valor exacto de \(\cos 15°\).
@@ -132,6 +136,8 @@ Usando la pitagórica, \(\cos 2a\) tiene otras dos formas: \(1 - 2\operatorname{
 
 **Lo que dice en palabras:** \(\operatorname{sen}^2\) es una constante \(\frac{1}{2}\) más una oscilación al **doble** de frecuencia. Como la oscilación promedia cero en un periodo, **el promedio de \(\operatorname{sen}^2\) es \(\frac{1}{2}\)**. Guárdalo: es la clave del Taller 8.
 
+![Gráfica de cos²(t) = ½ + ½ cos(2t) mostrando cómo elevar al cuadrado duplica la frecuencia y agrega una componente continua de ½](/content/figures/math-editorial/mb-m8-angulo-doble-potencia.svg)
+
 #### Ejemplos
 
 **Ejemplo.** Comprueba \(\operatorname{sen}2a = 2\operatorname{sen}a\cos a\) con \(a = 30°\): izquierda \(\operatorname{sen}60° \approx 0{,}866\); derecha \(2(0{,}5)(0{,}866) = 0{,}866\). ✓
@@ -164,6 +170,8 @@ Escribe \(\cos^2 x\) sin cuadrados y di su valor promedio.
 \]
 
 **Por qué:** desarrolla el lado derecho con el Tema 2: \(R\operatorname{sen}\omega t\cos\varphi + R\cos\omega t\operatorname{sen}\varphi\). Para que coincida con el izquierdo, \(R\cos\varphi = A\) y \(R\operatorname{sen}\varphi = B\). Eso es pasar el complejo \(A + jB\) a polar: \(R\) es el módulo y \(\varphi\) el ángulo (Capítulo 7, con cuidado del cuadrante).
+
+![Suma de dos senoides de igual frecuencia A cos(ωt) + B sen(ωt) = R cos(ωt - φ) mediante suma de vectores ortogonales](/content/figures/math-editorial/mb-m8-suma-senoides-fasor.svg)
 
 #### Ejemplos
 

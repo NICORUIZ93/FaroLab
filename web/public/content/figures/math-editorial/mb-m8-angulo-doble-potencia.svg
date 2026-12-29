@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Reducción de potencias: cos²(t) = ½ + ½ cos(2t) (potencia en CA)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Reducción de potencias: cos²(t) = ½ + ½ cos(2t) (potencia en CA)</text>
+
+  <rect x="36" y="60" width="440" height="274" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="72" y1="226" x2="452" y2="226" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="72" y1="312" x2="72" y2="86" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <!-- Mean value 1/2 -->
+  <line x1="72" y1="168" x2="444" y2="168" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="64" y="172" text-anchor="end" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#d97706">½</text>
+  <!-- cos(t) dashed -->
+  <polyline points="72.0,110.0 76.6,110.4 81.1,111.4 85.7,113.2 90.2,115.7 94.8,118.8 99.3,122.6 103.9,127.1 108.4,132.2 113.0,137.8 117.6,144.0 122.1,150.7 126.7,157.8 131.2,165.4 135.8,173.3 140.3,181.6 144.9,190.2 149.4,198.9 154.0,207.9 158.6,216.9 163.1,226.0 167.7,235.1 172.2,244.1 176.8,253.1 181.3,261.8 185.9,270.4 190.4,278.7 195.0,286.6 199.5,294.2 204.1,301.3 208.7,308.0 213.2,314.2 217.8,319.8 222.3,324.9 226.9,329.4 231.4,333.2 236.0,336.3 240.5,338.8 245.1,340.6 249.7,341.6 254.2,342.0 258.8,341.6 263.3,340.6 267.9,338.8 272.4,336.3 277.0,333.2 281.5,329.4 286.1,324.9 290.7,319.8 295.2,314.2 299.8,308.0 304.3,301.3 308.9,294.2 313.4,286.6 318.0,278.7 322.5,270.4 327.1,261.8 331.7,253.1 336.2,244.1 340.8,235.1 345.3,226.0 349.9,216.9 354.4,207.9 359.0,198.9 363.5,190.2 368.1,181.6 372.7,173.3 377.2,165.4 381.8,157.8 386.3,150.7 390.9,144.0 395.4,137.8 400.0,132.2 404.5,127.1 409.1,122.6 413.6,118.8 418.2,115.7 422.8,113.2 427.3,111.4 431.9,110.4 436.4,110.0" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- cos^2(t) solid -->
+  <polyline points="72.0,110.0 76.6,110.7 81.1,112.8 85.7,116.3 90.2,121.1 94.8,127.0 99.3,133.9 103.9,141.7 108.4,150.1 113.0,158.9 117.6,168.0 122.1,177.1 126.7,185.9 131.2,194.3 135.8,202.1 140.3,209.0 144.9,214.9 149.4,219.7 154.0,223.2 158.6,225.3 163.1,226.0 167.7,225.3 172.2,223.2 176.8,219.7 181.3,214.9 185.9,209.0 190.4,202.1 195.0,194.3 199.5,185.9 204.1,177.1 208.7,168.0 213.2,158.9 217.8,150.1 222.3,141.7 226.9,133.9 231.4,127.0 236.0,121.1 240.5,116.3 245.1,112.8 249.7,110.7 254.2,110.0 258.8,110.7 263.3,112.8 267.9,116.3 272.4,121.1 277.0,127.0 281.5,133.9 286.1,141.7 290.7,150.1 295.2,158.9 299.8,168.0 304.3,177.1 308.9,185.9 313.4,194.3 318.0,202.1 322.5,209.0 327.1,214.9 331.7,219.7 336.2,223.2 340.8,225.3 345.3,226.0 349.9,225.3 354.4,223.2 359.0,219.7 363.5,214.9 368.1,209.0 372.7,202.1 377.2,194.3 381.8,185.9 386.3,177.1 390.9,168.0 395.4,158.9 400.0,150.1 404.5,141.7 409.1,133.9 413.6,127.0 418.2,121.1 422.8,116.3 427.3,112.8 431.9,110.7 436.4,110.0" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <text x="206" y="108" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2563eb">cos²(t): frecuencia 2ω, media ½</text>
+  <text x="210" y="302" font-family="system-ui,sans-serif" font-size="11.5" fill="#64748b">cos(t): frecuencia ω, media 0</text>
+  <rect x="500" y="68" width="286" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="643" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Ángulo doble (α = β = θ)</text>
+  <text x="643" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">sen(2θ) = 2·sen θ·cos θ</text>
+  <text x="643" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">cos(2θ) = cos²θ − sen²θ</text>
+  <text x="643" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">= 2cos²θ − 1 = 1 − 2sen²θ</text>
+  <rect x="500" y="200" width="286" height="118" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="643" y="230" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Reducción de potencias</text>
+  <text x="643" y="247" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">cos²θ = ½ (1 + cos 2θ)</text>
+  <text x="643" y="264" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">sen²θ = ½ (1 − cos 2θ)</text>
+  <text x="643" y="281" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Indispensable para integrar</text>
+  <text x="643" y="298" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">y para calcular potencia RMS</text>
+</svg>

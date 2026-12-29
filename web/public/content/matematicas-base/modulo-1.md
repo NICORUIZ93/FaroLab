@@ -33,6 +33,8 @@ En ingeniería los números son o muy grandes (frecuencias de GHz) o muy pequeñ
 
 **¿Por qué \(a^{-n} = \dfrac{1}{a^n}\)?** Con la misma ley: \(\dfrac{a^2}{a^5} = a^{2-5} = a^{-3}\). Contando factores, \(\dfrac{a\cdot a}{a\cdot a\cdot a\cdot a\cdot a} = \dfrac{1}{a^3}\). Así que \(2^{-3} = \dfrac{1}{8} = 0{,}125\). Un exponente negativo **no hace negativo al número**: lo pasa al denominador.
 
+![Mapa de las seis leyes de los exponentes enteros: producto, cociente, potencia de potencia, exponente cero y negativo](/content/figures/math-editorial/mb-m1-leyes-exponentes.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Simplifica \(\dfrac{(x^2)^3 \cdot x^{-1}}{x^4}\).
@@ -71,6 +73,8 @@ Numerador: \(10^{-2+5} = 10^{3}\). Cociente: \(10^{3-(-4)} = 10^{7}\). Restar un
 \]
 
 Esto convierte **toda** raíz en una potencia, y entonces sirven las mismas leyes del Tema 1.
+
+![Equivalencia entre radicales y exponentes fraccionarios a^(m/n) = (ⁿ√a)^m y proceso de racionalización](/content/figures/math-editorial/mb-m1-raices-exponentes-fraccionarios.svg)
 
 #### Ejemplos
 
@@ -140,6 +144,8 @@ Van de 1000 en 1000: cada salto entre filas multiplica o divide por \(10^3\).
 \]
 
 **Raíz de una potencia de 10:** busca que el exponente sea par. \(\sqrt{9\times 10^{-8}} = \sqrt{9}\times 10^{-4} = 3\times 10^{-4}\).
+
+![Escalera de prefijos del Sistema Internacional desde pico (10^-12) hasta giga (10^9) en saltos de tres potencias de diez](/content/figures/math-editorial/mb-m1-escala-prefijos-si.svg)
 
 #### Ejemplos
 

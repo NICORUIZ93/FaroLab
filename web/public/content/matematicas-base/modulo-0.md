@@ -115,6 +115,8 @@ Como \((-a)(b) = -ab\), queda \((-a)(-b) - ab = 0\), y entonces \((-a)(-b) = ab\
 (-3)^2 = (-3)(-3) = 9, \qquad -3^2 = -(3\cdot 3) = -9, \qquad (-2)^3 = -8
 \]
 
+![Ley de signos en multiplicación y división y diferencia crítica entre (-a)^2 y -a^2](/content/figures/math-editorial/mb-m0-ley-signos-potencias.svg)
+
 #### Ejemplos
 
 > **Error común:** escribir \(-3^2 = 9\). En una calculadora, escribe siempre `(-3)^2` con paréntesis si quieres elevar el negativo.
@@ -156,6 +158,8 @@ Calcula \((-2)^4\) y \(-2^4\).
 2. Convierte cada fracción a ese denominador.
 3. Suma o resta los numeradores; el denominador se mantiene.
 4. Simplifica al final.
+
+![Representación visual de fracciones equivalentes y suma con denominador común mediante barras fraccionarias](/content/figures/math-editorial/mb-m0-fracciones-equivalencia.svg)
 
 #### Ejemplos
 
@@ -212,6 +216,8 @@ MCM(4, 6) = 12. \(\dfrac{9}{12} - \dfrac{10}{12} = \mathbf{-\dfrac{1}{12}}\). El
 \frac{1 + \frac{1}{2}}{1 - \frac{1}{3}} = \frac{\frac{3}{2}}{\frac{2}{3}} = \frac{3}{2}\cdot\frac{3}{2} = \mathbf{\frac{9}{4}}
 \]
 
+![Multiplicación, división por recíproco y simplificación de una fracción compuesta como resistencias en paralelo](/content/figures/math-editorial/mb-m0-fracciones-compuestas.svg)
+
 #### Ejemplos
 
 > **Error común:** «cancelar» sumandos: en \(\frac{2 + 3}{2}\) **no** puedes tachar los 2 (da 3, pero el valor real es 2,5). Solo se cancelan **factores** (cosas que multiplican a todo el numerador y a todo el denominador).
@@ -242,6 +248,8 @@ Numerador: \(\frac{3}{6} + \frac{2}{6} = \frac{5}{6}\). Denominador: \(\frac{3}{
 **Regla de tres inversa.** Si al duplicar una se reduce la otra a la mitad, lo que se conserva es el **producto**: \(a\,b = c\,x \Rightarrow x = \dfrac{a\,b}{c}\).
 
 **Por qué funciona.** En una proporción directa el cociente es constante, y en una inversa el producto es constante. La regla de tres solo despeja esa constante.
+
+![Porcentajes como factores multiplicativos y escalado lineal de un sensor industrial de 4 a 20 mA](/content/figures/math-editorial/mb-m0-porcentajes-regla-tres.svg)
 
 #### Ejemplos
 

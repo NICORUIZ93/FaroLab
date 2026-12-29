@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Ecuaciones con raíces: por qué elevar al cuadrado introduce soluciones falsas">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Ecuaciones con raíces: por qué elevar al cuadrado introduce soluciones falsas</text>
+
+  <rect x="36" y="60" width="430" height="274" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Axes: origin at (210, 206), scale=52 -->
+  <line x1="60" y1="206" x2="444" y2="206" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="210" y1="322" x2="210" y2="82" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- y = +sqrt(x+2) (real curve) -->
+  <polyline points="106.0,206.0 110.3,192.2 114.6,186.5 118.9,182.1 123.2,178.4 127.5,175.1 131.9,172.2 136.2,169.4 140.5,166.9 144.8,164.5 149.1,162.3 153.4,160.2 157.7,158.1 162.0,156.2 166.3,154.3 170.6,152.5 174.9,150.7 179.2,149.0 183.6,147.4 187.9,145.8 192.2,144.2 196.5,142.7 200.8,141.2 205.1,139.7 209.4,138.3 213.7,136.9 218.0,135.5 222.3,134.2 226.6,132.9 230.9,131.6 235.3,130.3 239.6,129.1 243.9,127.8 248.2,126.6 252.5,125.4 256.8,124.3 261.1,123.1 265.4,122.0 269.7,120.8 274.0,119.7 278.3,118.6 282.7,117.5 287.0,116.5 291.3,115.4 295.6,114.3 299.9,113.3 304.2,112.3 308.5,111.3 312.8,110.3 317.1,109.3 321.4,108.3 325.7,107.3 330.0,106.4 334.4,105.4 338.7,104.5 343.0,103.5 347.3,102.6 351.6,101.7 355.9,100.8 360.2,99.9 364.5,99.0 368.8,98.1 373.1,97.2 377.4,96.3 381.7,95.5 386.1,94.6 390.4,93.8 394.7,92.9 399.0,92.1 403.3,91.2 407.6,90.4" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <!-- y = -sqrt(x+2) (ghost branch created by squaring) -->
+  <polyline points="106.0,206.0 110.3,219.8 114.6,225.5 118.9,229.9 123.2,233.6 127.5,236.9 131.9,239.8 136.2,242.6 140.5,245.1 144.8,247.5 149.1,249.7 153.4,251.8 157.7,253.9 162.0,255.8 166.3,257.7 170.6,259.5 174.9,261.3 179.2,263.0 183.6,264.6 187.9,266.2 192.2,267.8 196.5,269.3 200.8,270.8 205.1,272.3 209.4,273.7 213.7,275.1 218.0,276.5 222.3,277.8 226.6,279.1 230.9,280.4 235.3,281.7 239.6,282.9 243.9,284.2 248.2,285.4 252.5,286.6 256.8,287.7 261.1,288.9 265.4,290.0 269.7,291.2 274.0,292.3 278.3,293.4 282.7,294.5 287.0,295.5 291.3,296.6 295.6,297.7 299.9,298.7 304.2,299.7 308.5,300.7 312.8,301.7 317.1,302.7 321.4,303.7 325.7,304.7 330.0,305.6 334.4,306.6 338.7,307.5 343.0,308.5 347.3,309.4 351.6,310.3 355.9,311.2 360.2,312.1 364.5,313.0 368.8,313.9 373.1,314.8 377.4,315.7 381.7,316.5 386.1,317.4 390.4,318.2 394.7,319.1 399.0,319.9 403.3,320.8 407.6,321.6" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- y = x -->
+  <line x1="106" y1="302" x2="366" y2="62" stroke="#0d9488" stroke-width="2.4"/>
+  <!-- Valid intersection (2, 2) -->
+  <circle cx="314" cy="110" r="6" fill="#0d9488"/>
+  <text x="326" y="106" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">x = 2 ✓ (real)</text>
+  <!-- Extraneous intersection (-1, -1) -->
+  <circle cx="158" cy="254" r="6" fill="#dc2626"/>
+  <text x="148" y="274" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">x = −1 ✗ (extraña)</text>
+  <text x="348" y="154" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">y = √(x+2)</text>
+  <text x="348" y="276" font-family="system-ui,sans-serif" font-size="11" fill="#64748b">rama fantasma −√(x+2)</text>
+  <rect x="490" y="68" width="296" height="118" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="638" y="106.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Ejemplo: √(x + 2) = x</text>
+  <text x="638" y="123.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Al elevar al cuadrado: x + 2 = x²</text>
+  <text x="638" y="140.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">x² − x − 2 = 0  →  x = 2  o  x = −1</text>
+  <text x="638" y="157.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Pero √(−1+2) = +1 ≠ −1</text>
+  <rect x="490" y="204" width="296" height="118" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="638" y="234" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Regla obligatoria</text>
+  <text x="638" y="251" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1. Aísla la raíz antes de elevar</text>
+  <text x="638" y="268" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">2. Sustituye SIEMPRE cada candidata</text>
+  <text x="638" y="285" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">   en la ecuación ORIGINAL</text>
+  <text x="638" y="302" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">3. Descarta las que no cumplan</text>
+</svg>

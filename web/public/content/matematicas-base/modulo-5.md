@@ -130,6 +130,8 @@ Multiplica por el conjugado: \(\dfrac{10(3 - 4j)}{9 + 16} = \dfrac{30 - 40j}{25}
 
 **Con \(j\), la raíz de un negativo existe:** \(\sqrt{-16} = \sqrt{16}\cdot\sqrt{-1} = 4j\).
 
+![Parábola con discriminante negativo sin cruces en el eje real y su par de raíces complejas conjugadas en el plano complejo](/content/figures/math-editorial/mb-m5-raices-complejas-cuadratica.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(s^2 + 2s + 5 = 0\).

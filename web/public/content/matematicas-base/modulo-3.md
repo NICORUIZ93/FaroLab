@@ -20,6 +20,8 @@ Una ecuación es una pregunta: ¿qué valor hace verdadera esta igualdad? En ing
 
 **La idea de la balanza.** Una ecuación es una balanza en equilibrio. Puedes hacer **lo mismo a ambos lados** y sigue en equilibrio: sumar, restar, multiplicar o dividir (por algo distinto de cero). El objetivo es dejar la incógnita sola en un lado.
 
+![Equivalencia de una ecuación lineal como balanza en equilibrio: toda operación se aplica a ambos miembros](/content/figures/math-editorial/mb-m3-ecuacion-balanza.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(3x - 7 = x + 5\).
@@ -57,6 +59,8 @@ Distribuye: \(2x - 2 - 6 + 3x = 7 \Rightarrow 5x - 8 = 7 \Rightarrow 5x = 15 \Ri
 **Para qué sirve:** es la habilidad que más usarás en la carrera. La fórmula del libro tiene una letra despejada, pero tu problema pide otra.
 
 **Método: deshacer en orden inverso.** Mira qué operaciones le hacen a la letra que buscas y deshazlas de **afuera hacia adentro**, como quitarte primero la chaqueta y después el saco.
+
+![Método de capas inversas para despejar una variable en una fórmula física desmontando de afuera hacia adentro](/content/figures/math-editorial/mb-m3-despeje-capas.svg)
 
 #### Ejemplos
 
@@ -106,6 +110,8 @@ Despeja \(C\) en \(\tau = RC\), y \(I\) en \(P = I^2 R\).
 
 **Por qué aparecen soluciones falsas.** Elevar al cuadrado no es reversible: \(3 = 3\) y \(-3 \neq 3\), pero \(3^2 = (-3)^2\). Al elevar, una ecuación falsa puede volverse verdadera.
 
+![Gráfica de y = √(x+2) frente a y = x mostrando por qué elevar al cuadrado crea una solución extraña en la rama negativa](/content/figures/math-editorial/mb-m3-raices-solucion-extrana.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(\sqrt{x + 3} = x - 3\).
@@ -143,6 +149,8 @@ Aísla: \(\sqrt{x + 5} = x - 1\). Eleva: \(x + 5 = x^2 - 2x + 1 \Rightarrow x^2 
 **Método.** Se despeja igual que una ecuación, con **una regla nueva**: al multiplicar o dividir por un número negativo, el signo de la desigualdad **se invierte**.
 
 **Por qué se invierte.** \(2 < 5\) es verdad. Al multiplicar por \(-1\) quedan \(-2\) y \(-5\), y en la recta \(-2\) está a la derecha: \(-2 > -5\).
+
+![Representación en la recta real de intervalos abiertos, cerrados y semiabiertos e inversión del signo al multiplicar por negativo](/content/figures/math-editorial/mb-m3-desigualdades-intervalos.svg)
 
 #### Ejemplos
 

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Notación científica y escalera de prefijos SI (saltos de 10³)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Notación científica y escalera de prefijos SI (saltos de 10³)</text>
+
+  <rect x="36" y="60" width="750" height="162" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="68" y1="146" x2="754" y2="146" stroke="#2563eb" stroke-width="3.5"/>
+  <circle cx="82" cy="146" r="8" fill="#7c3aed"/><text x="82" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#7c3aed">p</text><text x="82" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">pico</text><text x="82" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">10⁻¹²</text><circle cx="176" cy="146" r="8" fill="#2563eb"/><text x="176" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#2563eb">n</text><text x="176" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">nano</text><text x="176" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">10⁻⁹</text><circle cx="270" cy="146" r="8" fill="#0d9488"/><text x="270" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#0d9488">μ</text><text x="270" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">micro</text><text x="270" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">10⁻⁶</text><circle cx="364" cy="146" r="8" fill="#0d9488"/><text x="364" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#0d9488">m</text><text x="364" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">mili</text><text x="364" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">10⁻³</text><circle cx="458" cy="146" r="8" fill="#0f172a"/><text x="458" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#0f172a">1</text><text x="458" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">unidad</text><text x="458" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">10⁰</text><circle cx="552" cy="146" r="8" fill="#d97706"/><text x="552" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#d97706">k</text><text x="552" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">kilo</text><text x="552" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">10³</text><circle cx="646" cy="146" r="8" fill="#dc2626"/><text x="646" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#dc2626">M</text><text x="646" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">mega</text><text x="646" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">10⁶</text><circle cx="740" cy="146" r="8" fill="#dc2626"/><text x="740" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#dc2626">G</text><text x="740" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">giga</text><text x="740" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">10⁹</text>
+  <text x="411" y="206" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#475569">Cada paso a la derecha multiplica por 1000 (10³); cada paso a la izquierda divide por 1000</text>
+  <rect x="36" y="240" width="366" height="86" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="219" y="271" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Notación científica normalizada</text>
+  <text x="219" y="288" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">a × 10ⁿ   con   1 ≤ |a| &lt; 10</text>
+  <text x="219" y="305" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Ej.: 0,000047 F = 4,7 × 10⁻⁵ F = 47 μF</text>
+  <rect x="420" y="240" width="366" height="86" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="603" y="271" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Atajo en circuitos (mA · kΩ = V)</text>
+  <text x="603" y="288" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">10⁻³ · 10³ = 10⁰ = 1</text>
+  <text x="603" y="305" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Ej.: 2 mA × 4,7 kΩ = 9,4 V directo</text>
+</svg>

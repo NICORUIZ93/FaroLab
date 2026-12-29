@@ -26,6 +26,8 @@ La geometría analítica describe formas con ecuaciones: una circunferencia es \
 
 **Punto medio:** el promedio de las coordenadas, \(M = \left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)\).
 
+![Distancia entre dos puntos por Pitágoras, punto medio y criterio de pendientes para rectas paralelas y perpendiculares](/content/figures/math-editorial/mb-m9-distancia-rectas.svg)
+
 #### Ejemplos
 
 **Ejemplo.** De \(A = (1, 2)\) a \(B = (7, 10)\): \(d = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\); punto medio \(M = (4, 6)\).
@@ -70,6 +72,8 @@ Halla la recta perpendicular a \(y = 2x + 1\) que pasa por \((4, 6)\).
 **Dentro, sobre o fuera.** Para un punto \((x_0, y_0)\), compara \((x_0 - h)^2 + (y_0 - k)^2\) con \(r^2\): menor → dentro; igual → sobre la circunferencia; mayor → fuera.
 
 **Ecuación «desordenada»: completa el cuadrado** (Capítulo 5), una vez para \(x\) y otra para \(y\).
+
+![Circunferencia de centro (h, k) y radio r en el plano cartesiano con su ecuación ordinaria (x-h)² + (y-k)² = r²](/content/figures/math-editorial/mb-m9-circunferencia-centro-radio.svg)
 
 #### Ejemplos
 

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Sistemas 3×3: escalonar a forma triangular y sustituir hacia atrás">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Sistemas 3×3: escalonar a forma triangular y sustituir hacia atrás</text>
+
+  <rect x="36" y="76" width="210" height="140" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="141" y="125.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Sistema original 3×3</text>
+  <text x="141" y="142.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">a₁x + b₁y + c₁z = d₁</text>
+  <text x="141" y="159.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">a₂x + b₂y + c₂z = d₂</text>
+  <text x="141" y="176.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">a₃x + b₃y + c₃z = d₃</text>
+  <line x1="246" y1="146" x2="294" y2="146" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="270" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#475569">Eliminar</text>
+  <rect x="296" y="76" width="224" height="140" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="408" y="125.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Forma escalonada</text>
+  <text x="408" y="142.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">a₁x + b₁y + c₁z = d₁</text>
+  <text x="408" y="159.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">      b₂'y + c₂'z = d₂'</text>
+  <text x="408" y="176.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">            c₃''z = d₃''</text>
+  <line x1="520" y1="146" x2="568" y2="146" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/>
+  <text x="544" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0f766e">Subir</text>
+  <rect x="570" y="76" width="216" height="140" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="678" y="125.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Sustitución atrás</text>
+  <text x="678" y="142.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1) Despeja z de Fila 3</text>
+  <text x="678" y="159.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">2) Mete z en Fila 2 → y</text>
+  <text x="678" y="176.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">3) Mete y, z en Fila 1 → x</text>
+  <rect x="36" y="240" width="750" height="82" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="411" y="269" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">¿Qué pasa si aparece una fila de ceros?</text>
+  <text x="411" y="286" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• 0 = 0 (identidad): sobra una ecuación → infinitas soluciones (parámetro libre t)</text>
+  <text x="411" y="303" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• 0 = 5 (contradicción): sistema inconsistente → sin solución</text>
+</svg>

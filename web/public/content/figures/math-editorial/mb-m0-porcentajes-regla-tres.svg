@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Porcentajes como factores multiplicativos y proporcionalidad directa">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Porcentajes como factores multiplicativos y proporcionalidad directa</text>
+
+  <rect x="36" y="66" width="356" height="116" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="214" y="103.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Aumentos y descuentos (usa factores)</text>
+  <text x="214" y="120.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• +p %  →  multiplica por (1 + p/100)</text>
+  <text x="214" y="137.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• −p %  →  multiplica por (1 − p/100)</text>
+  <text x="214" y="154.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Ej.: +20 % luego −20 % = 1,20 × 0,80 = 0,96 (−4 %)</text>
+  <rect x="420" y="66" width="366" height="116" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="603" y="103.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Regla de tres directa vs. inversa</text>
+  <text x="603" y="120.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• Directa (más A ⇒ más B):  a/b = c/x  ⇒  x = b·c/a</text>
+  <text x="603" y="137.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• Inversa (más A ⇒ menos B):  a·b = c·x  ⇒  x = a·b/c</text>
+  <text x="603" y="154.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">(Ej. inversa: más obreros ⇒ menos días)</text>
+  <!-- Bottom bar: 4-20 mA industrial sensor mapping -->
+  <rect x="36" y="204" width="750" height="118" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="411" y="228" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Aplicación real: lazo de sensor industrial 4–20 mA (escala 0 % a 100 %)</text>
+  <line x1="96" y1="268" x2="726" y2="268" stroke="#2563eb" stroke-width="4"/>
+  <circle cx="96" cy="268" r="6" fill="#0d9488"/><text x="96" y="254" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">4 mA</text><text x="96" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">0 %</text><circle cx="253.5" cy="268" r="6" fill="#0d9488"/><text x="253.5" y="254" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">8 mA</text><text x="253.5" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">25 %</text><circle cx="411" cy="268" r="6" fill="#0d9488"/><text x="411" y="254" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">12 mA</text><text x="411" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">50 %</text><circle cx="568.5" cy="268" r="6" fill="#0d9488"/><text x="568.5" y="254" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">16 mA</text><text x="568.5" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">75 %</text><circle cx="726" cy="268" r="6" fill="#0d9488"/><text x="726" y="254" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">20 mA</text><text x="726" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">100 %</text>
+</svg>

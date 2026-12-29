@@ -72,6 +72,8 @@ Los coeficientes de \(y\) ya son opuestos: suma directamente. \(8x = 32 \Rightar
 
 **Estrategia (eliminación de Gauss):** usa una ecuación para eliminar la **misma** incógnita de las otras dos. Te queda un sistema 2×2, que ya sabes resolver. Luego sustituyes hacia atrás.
 
+![Esquema escalonado triangular para resolver un sistema lineal 3×3 y sustitución hacia atrás desde z hasta x](/content/figures/math-editorial/mb-m4-eliminacion-3x3.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.**
@@ -131,6 +133,8 @@ y = \frac{\begin{vmatrix} a & e \\ c & f \end{vmatrix}}{D}
 Para \(x\), sustituye la **columna de \(x\)** por la columna de resultados; para \(y\), la de \(y\).
 
 **Por qué funciona:** si haces la eliminación del Tema 1 con letras en vez de números, llegas exactamente a estas fórmulas. Cramer es la eliminación ya hecha de una vez para siempre.
+
+![Regla de Cramer 2×2: sustitución de columnas por el vector independiente para obtener Δ, Δx y Δy](/content/figures/math-editorial/mb-m4-regla-cramer-2x2.svg)
 
 #### Ejemplos
 

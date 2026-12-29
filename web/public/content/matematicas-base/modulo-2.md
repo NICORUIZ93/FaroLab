@@ -34,6 +34,8 @@ Piensa en unidades: 3 resistencias más 5 resistencias son 8 resistencias; pero 
 a(b + c) = ab + ac
 \]
 
+![Modelo de áreas rectangulares ilustrando la propiedad distributiva a(b + c) = ab + ac y agrupación de términos semejantes](/content/figures/math-editorial/mb-m2-distributiva-area.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Simplifica \(3(x - 2) - 2(4 - x)\).
@@ -124,6 +126,8 @@ Expande \((3y - 1)^2\) y \((5 + 2t)(5 - 2t)\).
    \(x^2 - x - 12\): \(-4\cdot 3 = -12\) y \(-4 + 3 = -1\) → \((x - 4)(x + 3)\).
 5. **Trinomio \(ax^2 + bx + c\) (método ac).** Busca dos números que multiplicados den \(a\cdot c\) y sumados \(b\); con ellos parte el término del medio y factoriza por grupos.
 
+![Árbol de decisión en cuatro pasos para elegir la técnica correcta de factorización de polinomios](/content/figures/math-editorial/mb-m2-arbol-factorizacion.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto (método ac).** \(6x^2 - x - 2\).
@@ -168,6 +172,8 @@ Factoriza \(2x^2 + 7x + 3\).
 2. Baja el primero.
 3. Multiplícalo por \(a\) y súmalo al siguiente. Repite hasta el final.
 4. El último número es el residuo; los anteriores son el cociente.
+
+![Esquema paso a paso de la división sintética de Ruffini y relación con el teorema del residuo P(c) = R](/content/figures/math-editorial/mb-m2-division-sintetica.svg)
 
 #### Ejemplos
 

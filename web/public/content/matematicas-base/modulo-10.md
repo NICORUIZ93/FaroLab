@@ -22,6 +22,8 @@
 
 **El método en cuatro pasos:** (1) escribe lo que te dan y lo que piden, con unidades; (2) dibuja; (3) elige la herramienta que conecta dato con incógnita (¿triángulo? → leyes de seno/coseno; ¿algo que crece o decae? → exponencial; ¿proporción enorme? → logaritmo); (4) resuelve y **verifica el orden de magnitud**.
 
+![Flujo en cuatro fases para resolver problemas matemáticos de varios pasos: traducir, elegir herramienta, ejecutar y verificar](/content/figures/math-editorial/mb-m10-estrategia-resolucion.svg)
+
 #### Ejemplos
 
 **Ejemplo encadenado.** Un triángulo tiene lados \(a=5\) y \(b=7\) con ángulo \(C=60°\) entre ellos. ¿Cuánto mide el tercer lado?
@@ -40,6 +42,8 @@ Si el ángulo fuera \(90°\), ¿qué fórmula queda y cuánto da \(c\)? (Pista: 
 
 **De rectangular a polar:** \(r=\sqrt{a^2+b^2}\), \(\theta=\arctan(b/a)\). Ejemplo: \(3+4j\) tiene \(r=\sqrt{9+16}=5\) y \(\theta=53{,}13°\), es decir \(5\angle53{,}13°\).
 
+![Conversión entre forma rectangular a + jb y forma polar r∠θ de un número complejo o fasor en el plano complejo](/content/figures/math-editorial/mb-m10-fasores-rect-polar.svg)
+
 #### Ejemplos
 
 **Suma de fasores (en rectangular).** \(10\angle0° + 10\angle90° = (10+0j)+(0+10j)=10+10j\). Pasado a polar: \(r=\sqrt{200}\approx14{,}14\), \(\theta=45°\). Dos senoides de \(10\) desfasadas \(90°\) se suman en una de \(14{,}14\), no de \(20\): ese es el error clásico que este módulo te enseña a no cometer.
@@ -57,6 +61,8 @@ Convierte \(-1+2j\) a forma polar (ojo con el cuadrante).
 **Logaritmo (decibeles).** Una etapa amplifica \(100\) veces. En decibelios: \(20\log_{10}(100)=20\cdot2=40\ \text{dB}\). El log convierte «multiplicar por 100» en «sumar 40 dB».
 
 **Exponencial (descarga).** Un capacitor descarga según \(v(t)=100\,e^{-t/\tau}\) con \(\tau=2\ \text{s}\). En \(t=4\ \text{s}\): \(v=100\,e^{-2}\approx13{,}53\ \text{V}\) (quedó ~13,5 %, coherente con «tras \(2\tau\) queda poco»).
+
+![Integración de tres familias de curvas en ingeniería: descarga exponencial, escala logarítmica en decibelios y foco parabólico](/content/figures/math-editorial/mb-m10-exp-log-conicas.svg)
 
 #### Ejemplos
 
@@ -81,6 +87,8 @@ Convierte \(-1+2j\) a forma polar (ojo con el cuadrante).
 **Combinación (el orden no importa):** \(C(n,k) = \dfrac{n!}{k!\,(n-k)!}\).
 
 **Por qué se divide entre \(k!\).** Cada grupo de \(k\) elementos aparece \(k!\) veces entre las permutaciones, una por cada orden posible. Dividir entre \(k!\) lo cuenta una sola vez.
+
+![Árbol de decisión de conteo combinatorio según si importa el orden y si se permite repetición](/content/figures/math-editorial/mb-m10-conteo-permutaciones-combinaciones.svg)
 
 #### Ejemplos
 
