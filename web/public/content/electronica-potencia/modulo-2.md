@@ -120,6 +120,69 @@ Porque el capacitor de *bootstrap* solo se recarga cuando el interruptor de lado
 
 ---
 
+### Tema 3: Práctica de cálculo térmico y circuitos de disparo · Aplicación · 40 min
+
+#### Explicación
+
+![Lista de verificación en 4 pasos para diseño térmico y circuitos de disparo](/content/figures/eng-editorial/epot-practica-verificacion.svg)
+
+**Ejercicio 1 (Nivel 1 · Consumo de un Gate Driver)**
+
+Un MOSFET con carga total de compuerta \(Q_g = 65\ \text{nC}\) (medida a \(V_{GS} = 12\ \text{V}\)) conmuta a \(f_s = 100\ \text{kHz}\) con un driver de \(0\text{ V}\) a \(12\ \text{V}\). Calcula la corriente media que debe suministrar el regulador del driver \(I_{\text{drv}}\) y la potencia total \(P_{\text{drv}}\) disipada en el lazo de compuerta.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Corriente media del driver:**
+   $$I_{\text{drv}} = Q_g \cdot f_s = 65\times 10^{-9} \times 100\times 10^3 = 6{,}5\times 10^{-3}\ \text{A} = 6{,}5\ \text{mA}$$
+2. **Potencia disipada en el circuito de compuerta:**
+   $$P_{\text{drv}} = Q_g \cdot V_{GS} \cdot f_s = 65\times 10^{-9} \times 12 \times 100\times 10^3 = 0{,}078\ \text{W} = 78\ \text{mW}$$
+3. **Comprobación física:** \(P_{\text{drv}} = I_{\text{drv}} \cdot V_{GS} = 6{,}5\ \text{mA} \times 12\ \text{V} = 78\ \text{mW}\). Nótese que esta potencia se reparte entre el driver y \(R_g\) independientemente del valor de \(R_g\).
+
+</details>
+
+**Ejercicio 2 (Nivel 2 · Dimensionado del capacitor de bootstrap)**
+
+Un medio puente con driver de lado alto opera con \(V_{CC} = 15\ \text{V}\), diodo bootstrap con \(V_{D,\text{boot}} = 0{,}8\ \text{V}\) y umbral mínimo aceptable \(V_{GS,\min} = 10{,}5\ \text{V}\). El MOSFET tiene \(Q_g = 90\ \text{nC}\), la corriente quiescente del canal alto es \(I_{qbs} = 150\ \mu\text{A}\), \(f_s = 20\ \text{kHz}\) y el ciclo útil máximo es \(D_{\max} = 0{,}90\). Calcula la carga requerida por ciclo y \(C_{\text{boot},\min}\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Tiempo máximo de conducción del lado alto:**
+   $$t_{\text{on},\max} = \frac{D_{\max}}{f_s} = \frac{0{,}90}{20000} = 45\ \mu\text{s}$$
+2. **Carga total consumida por ciclo:**
+   $$Q_{\text{total}} = Q_g + I_{qbs} t_{\text{on},\max} = 90\ \text{nC} + (150\times 10^{-6}\ \text{A})(45\times 10^{-6}\ \text{s}) = 90 + 6{,}75 = 96{,}75\ \text{nC}$$
+3. **Caída máxima permitida y capacitancia mínima:**
+   $$\Delta V_{\text{boot},\max} = V_{CC} - V_{D,\text{boot}} - V_{GS,\min} = 15 - 0{,}8 - 10{,}5 = 3{,}7\ \text{V}$$
+   $$C_{\text{boot},\min} = \frac{Q_{\text{total}}}{\Delta V_{\text{boot},\max}} = \frac{96{,}75\times 10^{-9}}{3{,}7} \approx 26{,}15\ \text{nF}$$
+4. **Comprobación física:** En diseño real se multiplica por un factor de seguridad \(\ge 10\times\) para absorber la pérdida de capacitancia por polarización DC en cerámicos X7R, eligiendo \(C_{\text{boot}} = 270\ \text{nF}\) o \(470\ \text{nF}\).
+
+</details>
+
+**Ejercicio 3 (Nivel 3 · Resistencia de compuerta, tiempo muerto y pérdida en diodo de cuerpo)**
+
+Un medio puente a \(V_{DC} = 400\ \text{V}\) y \(f_s = 50\ \text{kHz}\) conmuta \(I_L = 12\ \text{A}\). El MOSFET tiene \(t_{d(\text{off})} = 38\ \text{ns}\), \(t_f = 22\ \text{ns}\), \(t_{d(\text{on})} = 18\ \text{ns}\), \(R_{g(\text{int})} = 1{,}5\ \Omega\) y diodo de cuerpo con \(V_{SD} = 1{,}1\ \text{V}\).
+
+Se usa \(R_{g(\text{ext})} = 4{,}7\ \Omega\) y un driver \(+15\ \text{V}/0\ \text{V}\) con \(R_{\text{drv,sink}} = 1{,}8\ \Omega\) y tensión de meseta \(V_{GS(\text{pl})} = 4{,}5\ \text{V}\). Calcula: (a) \(I_{g,\text{off}}\) en la meseta Miller, (b) \(t_{\text{dead}}\) usando el criterio conservador \(1{,}5\,(t_{d(\text{off})} + t_f)\), y (c) la pérdida en el diodo de cuerpo por tiempo muerto \(P_{\text{dt}}\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Corriente de descarga en la meseta Miller:**
+   $$R_{g,\text{total}} = R_{g(\text{int})} + R_{g(\text{ext})} + R_{\text{drv,sink}} = 1{,}5 + 4{,}7 + 1{,}8 = 8{,}0\ \Omega$$
+   $$I_{g,\text{off}} = \frac{V_{GS(\text{pl})} - 0}{R_{g,\text{total}}} = \frac{4{,}5}{8{,}0} = 0{,}5625\ \text{A}$$
+2. **Tiempo muerto conservador:**
+   $$t_{\text{dead}} = 1{,}5 \cdot (38 + 22)\ \text{ns} = 1{,}5 \times 60\ \text{ns} = 90\ \text{ns}$$
+3. **Pérdida en el diodo de cuerpo durante el tiempo muerto (2 transiciones por periodo):**
+   $$P_{\text{dt}} = 2 \cdot V_{SD} \cdot I_L \cdot t_{\text{dead}} \cdot f_s = 2 \times 1{,}1 \times 12 \times 90\times 10^{-9} \times 50\times 10^3 = 0{,}1188\ \text{W}$$
+4. **Comprobación física:** \(90\ \text{ns}\) supera ampliamente el tiempo real de apagado neto \((38 + 22 - 18 = 42\ \text{ns})\), garantizando cero *shoot-through* con una penalización térmica despreciable (\(0{,}12\ \text{W}\)).
+
+</details>
+
+#### Ejemplos
+
+---
+
 ## Taller 2: El disipador que alcanzaba y no alcanzaba
 
 > **Qué vas a resolver:** un MOSFET disipa 15 W a 25 °C de chip. Eliges el disipador, y descubres que al calentarse disipa **más**.
@@ -195,69 +258,6 @@ La tercera línea de la salida es el embalamiento térmico: si \(R_\theta\) es d
 | \(R_{\theta SA} = 5{,}67\) | Olvidaste restar 1,2 | El disipador es solo **una** de las tres resistencias. |
 | En la mesa funciona y en la caja se quema | Usaste 25 °C de ambiente | \(T_A\) es el aire dentro de la caja cerrada. |
 | Con dos MOSFET en un disipador calculas uno | Cada uno aporta su calor | Por el disipador pasa la **suma** de los dos. |
-
-### Tema 3: Práctica de cálculo térmico y circuitos de disparo · Aplicación · 40 min
-
-#### Explicación
-
-![Lista de verificación en 4 pasos para diseño térmico y circuitos de disparo](/content/figures/eng-editorial/epot-practica-verificacion.svg)
-
-**Ejercicio 1 (Nivel 1 · Consumo de un Gate Driver)**
-
-Un MOSFET con carga total de compuerta \(Q_g = 65\ \text{nC}\) (medida a \(V_{GS} = 12\ \text{V}\)) conmuta a \(f_s = 100\ \text{kHz}\) con un driver de \(0\text{ V}\) a \(12\ \text{V}\). Calcula la corriente media que debe suministrar el regulador del driver \(I_{\text{drv}}\) y la potencia total \(P_{\text{drv}}\) disipada en el lazo de compuerta.
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Corriente media del driver:**
-   $$I_{\text{drv}} = Q_g \cdot f_s = 65\times 10^{-9} \times 100\times 10^3 = 6{,}5\times 10^{-3}\ \text{A} = 6{,}5\ \text{mA}$$
-2. **Potencia disipada en el circuito de compuerta:**
-   $$P_{\text{drv}} = Q_g \cdot V_{GS} \cdot f_s = 65\times 10^{-9} \times 12 \times 100\times 10^3 = 0{,}078\ \text{W} = 78\ \text{mW}$$
-3. **Comprobación física:** \(P_{\text{drv}} = I_{\text{drv}} \cdot V_{GS} = 6{,}5\ \text{mA} \times 12\ \text{V} = 78\ \text{mW}\). Nótese que esta potencia se reparte entre el driver y \(R_g\) independientemente del valor de \(R_g\).
-
-</details>
-
-**Ejercicio 2 (Nivel 2 · Dimensionado del capacitor de bootstrap)**
-
-Un medio puente con driver de lado alto opera con \(V_{CC} = 15\ \text{V}\), diodo bootstrap con \(V_{D,\text{boot}} = 0{,}8\ \text{V}\) y umbral mínimo aceptable \(V_{GS,\min} = 10{,}5\ \text{V}\). El MOSFET tiene \(Q_g = 90\ \text{nC}\), la corriente quiescente del canal alto es \(I_{qbs} = 150\ \mu\text{A}\), \(f_s = 20\ \text{kHz}\) y el ciclo útil máximo es \(D_{\max} = 0{,}90\). Calcula la carga requerida por ciclo y \(C_{\text{boot},\min}\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Tiempo máximo de conducción del lado alto:**
-   $$t_{\text{on},\max} = \frac{D_{\max}}{f_s} = \frac{0{,}90}{20000} = 45\ \mu\text{s}$$
-2. **Carga total consumida por ciclo:**
-   $$Q_{\text{total}} = Q_g + I_{qbs} t_{\text{on},\max} = 90\ \text{nC} + (150\times 10^{-6}\ \text{A})(45\times 10^{-6}\ \text{s}) = 90 + 6{,}75 = 96{,}75\ \text{nC}$$
-3. **Caída máxima permitida y capacitancia mínima:**
-   $$\Delta V_{\text{boot},\max} = V_{CC} - V_{D,\text{boot}} - V_{GS,\min} = 15 - 0{,}8 - 10{,}5 = 3{,}7\ \text{V}$$
-   $$C_{\text{boot},\min} = \frac{Q_{\text{total}}}{\Delta V_{\text{boot},\max}} = \frac{96{,}75\times 10^{-9}}{3{,}7} \approx 26{,}15\ \text{nF}$$
-4. **Comprobación física:** En diseño real se multiplica por un factor de seguridad \(\ge 10\times\) para absorber la pérdida de capacitancia por polarización DC en cerámicos X7R, eligiendo \(C_{\text{boot}} = 270\ \text{nF}\) o \(470\ \text{nF}\).
-
-</details>
-
-**Ejercicio 3 (Nivel 3 · Resistencia de compuerta, tiempo muerto y pérdida en diodo de cuerpo)**
-
-Un medio puente a \(V_{DC} = 400\ \text{V}\) y \(f_s = 50\ \text{kHz}\) conmuta \(I_L = 12\ \text{A}\). El MOSFET tiene \(t_{d(\text{off})} = 38\ \text{ns}\), \(t_f = 22\ \text{ns}\), \(t_{d(\text{on})} = 18\ \text{ns}\), \(R_{g(\text{int})} = 1{,}5\ \Omega\) y diodo de cuerpo con \(V_{SD} = 1{,}1\ \text{V}\).
-
-Se usa \(R_{g(\text{ext})} = 4{,}7\ \Omega\) y un driver \(+15\ \text{V}/0\ \text{V}\) con \(R_{\text{drv,sink}} = 1{,}8\ \Omega\) y tensión de meseta \(V_{GS(\text{pl})} = 4{,}5\ \text{V}\). Calcula: (a) \(I_{g,\text{off}}\) en la meseta Miller, (b) \(t_{\text{dead}}\) usando el criterio conservador \(1{,}5\,(t_{d(\text{off})} + t_f)\), y (c) la pérdida en el diodo de cuerpo por tiempo muerto \(P_{\text{dt}}\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Corriente de descarga en la meseta Miller:**
-   $$R_{g,\text{total}} = R_{g(\text{int})} + R_{g(\text{ext})} + R_{\text{drv,sink}} = 1{,}5 + 4{,}7 + 1{,}8 = 8{,}0\ \Omega$$
-   $$I_{g,\text{off}} = \frac{V_{GS(\text{pl})} - 0}{R_{g,\text{total}}} = \frac{4{,}5}{8{,}0} = 0{,}5625\ \text{A}$$
-2. **Tiempo muerto conservador:**
-   $$t_{\text{dead}} = 1{,}5 \cdot (38 + 22)\ \text{ns} = 1{,}5 \times 60\ \text{ns} = 90\ \text{ns}$$
-3. **Pérdida en el diodo de cuerpo durante el tiempo muerto (2 transiciones por periodo):**
-   $$P_{\text{dt}} = 2 \cdot V_{SD} \cdot I_L \cdot t_{\text{dead}} \cdot f_s = 2 \times 1{,}1 \times 12 \times 90\times 10^{-9} \times 50\times 10^3 = 0{,}1188\ \text{W}$$
-4. **Comprobación física:** \(90\ \text{ns}\) supera ampliamente el tiempo real de apagado neto \((38 + 22 - 18 = 42\ \text{ns})\), garantizando cero *shoot-through* con una penalización térmica despreciable (\(0{,}12\ \text{W}\)).
-
-</details>
-
-#### Ejemplos
-
----
 
 ## 6. Resumen de fórmulas
 

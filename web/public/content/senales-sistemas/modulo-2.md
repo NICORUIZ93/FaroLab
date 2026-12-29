@@ -54,81 +54,6 @@ paso: Un sistema lineal debe dar cero ante entrada cero.
 paso: \(y=5\neq0\), por eso falla la linealidad.
 ```
 
-## Taller 2: Interrogar cuatro cajas
-
-> **Qué vas a resolver:** aplicar las cuatro preguntas a cuatro sistemas reales, primero con lápiz y después con un programa que busca contraejemplos.
-
-### Paso 1. La receta para linealidad
-
-Escribe la salida para \(a\,x_1 + b\,x_2\) y compárala con \(a\,y_1 + b\,y_2\). Con el amplificador que se satura no hace falta cuenta: si 1 V da 10 V y 2 V también da 10 V (porque llegó al límite), no es lineal.
-
-### Paso 2. La receta para invarianza
-
-Hay dos caminos y deben coincidir:
-
-1. Atrasar la entrada y pasarla por la caja.
-2. Pasar la entrada por la caja y atrasar la salida.
-
-Para el sistema \(y(t) = t\,x(t)\) (un volumen que sube con el tiempo), el camino 1 da \(t\,x(t-t_0)\) y el camino 2 da \((t-t_0)\,x(t-t_0)\). No coinciden: no es invariante.
-
-### Paso 3. Las cuatro cajas
-
-| Sistema | Lineal | Invariante | Causal | Estable |
-|---|---|---|---|---|
-| Promedio de 3 muestras: \(\frac{x[n]+x[n-1]+x[n-2]}{3}\) | sí | sí | sí | sí |
-| Volumen creciente: \(n\,x[n]\) | sí | no | sí | no |
-| Amplificador saturado: \(10x\) con tope ±10 | no | sí | sí | sí |
-| Acumulador: \(y[n] = y[n-1]+x[n]\) | sí | sí | sí | no |
-
-El acumulador no es estable: una entrada constante de 1, que no crece, produce 1, 2, 3, 4… sin fin.
-
-### Paso 4. Un programa que busca contraejemplos
-
-`taller2.py`
-
-```python
-import numpy as np
-
-n = np.arange(400)
-azar = np.random.default_rng(0)
-atrasar = lambda x, k: np.concatenate([np.zeros(k), x[:-k]])
-
-cajas = {
-    "promedio de 3": lambda x: (x + atrasar(x, 1) + atrasar(x, 2)) / 3,
-    "volumen creciente": lambda x: n * x,
-    "amplificador saturado": lambda x: np.clip(10 * x, -10, 10),
-    "acumulador": lambda x: np.cumsum(x),
-}
-a, b = 2.0, -3.0
-for nombre, f in cajas.items():
-    x1, x2 = azar.standard_normal(400), azar.standard_normal(400)
-    lineal = np.allclose(f(a * x1 + b * x2), a * f(x1) + b * f(x2))
-    invariante = np.allclose(f(atrasar(x1, 7)), atrasar(f(x1), 7))
-    crece = abs(f(np.ones(400))).max()
-    print(f"{nombre:>22}: lineal={lineal!s:5} invariante={invariante!s:5} salida máxima con entrada 1: {crece:.0f}")
-```
-
-```bash
-python3 taller2.py
-```
-
-```salida
-         promedio de 3: lineal=True  invariante=True  salida máxima con entrada 1: 1
-     volumen creciente: lineal=True  invariante=False salida máxima con entrada 1: 399
- amplificador saturado: lineal=False invariante=True  salida máxima con entrada 1: 10
-            acumulador: lineal=True  invariante=True  salida máxima con entrada 1: 400
-```
-
-El programa solo puede **refutar**: un contraejemplo basta para decir «no». Para decir «sí» hace falta la demostración del Paso 1, porque ninguna cantidad de pruebas cubre todas las señales posibles.
-
-### Si algo falla
-
-| Concluiste | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(y = 2x + 3\) es lineal | Viste una recta y la llamaste lineal | Prueba con entrada 0: sale 3 y debería salir 0. |
-| El acumulador es estable | Probaste con una entrada que se apaga | Hay que probar con una que **no** se apague, como la constante. |
-| Todo sistema lineal es invariante | Mezclaste dos preguntas distintas | \(n\,x[n]\) es lineal y no es invariante. |
-
 ### Tema 2: Práctica de linealidad, invarianza, causalidad y estabilidad BIBO · Aplicación · 60 min
 
 #### Explicación
@@ -233,6 +158,81 @@ Un compañero dijo que \(y(t) = t\,x(t)\) es invariante en el tiempo porque es l
 Son propiedades distintas. Retrasa la entrada 1 s: la salida es \(t\,x(t-1)\). Retrasa la salida 1 s: \((t-1)\,x(t-1)\). No coinciden, así que **no** es invariante. Es un amplificador cuya ganancia crece con el reloj.
 
 </details>
+
+## Taller 2: Interrogar cuatro cajas
+
+> **Qué vas a resolver:** aplicar las cuatro preguntas a cuatro sistemas reales, primero con lápiz y después con un programa que busca contraejemplos.
+
+### Paso 1. La receta para linealidad
+
+Escribe la salida para \(a\,x_1 + b\,x_2\) y compárala con \(a\,y_1 + b\,y_2\). Con el amplificador que se satura no hace falta cuenta: si 1 V da 10 V y 2 V también da 10 V (porque llegó al límite), no es lineal.
+
+### Paso 2. La receta para invarianza
+
+Hay dos caminos y deben coincidir:
+
+1. Atrasar la entrada y pasarla por la caja.
+2. Pasar la entrada por la caja y atrasar la salida.
+
+Para el sistema \(y(t) = t\,x(t)\) (un volumen que sube con el tiempo), el camino 1 da \(t\,x(t-t_0)\) y el camino 2 da \((t-t_0)\,x(t-t_0)\). No coinciden: no es invariante.
+
+### Paso 3. Las cuatro cajas
+
+| Sistema | Lineal | Invariante | Causal | Estable |
+|---|---|---|---|---|
+| Promedio de 3 muestras: \(\frac{x[n]+x[n-1]+x[n-2]}{3}\) | sí | sí | sí | sí |
+| Volumen creciente: \(n\,x[n]\) | sí | no | sí | no |
+| Amplificador saturado: \(10x\) con tope ±10 | no | sí | sí | sí |
+| Acumulador: \(y[n] = y[n-1]+x[n]\) | sí | sí | sí | no |
+
+El acumulador no es estable: una entrada constante de 1, que no crece, produce 1, 2, 3, 4… sin fin.
+
+### Paso 4. Un programa que busca contraejemplos
+
+`taller2.py`
+
+```python
+import numpy as np
+
+n = np.arange(400)
+azar = np.random.default_rng(0)
+atrasar = lambda x, k: np.concatenate([np.zeros(k), x[:-k]])
+
+cajas = {
+    "promedio de 3": lambda x: (x + atrasar(x, 1) + atrasar(x, 2)) / 3,
+    "volumen creciente": lambda x: n * x,
+    "amplificador saturado": lambda x: np.clip(10 * x, -10, 10),
+    "acumulador": lambda x: np.cumsum(x),
+}
+a, b = 2.0, -3.0
+for nombre, f in cajas.items():
+    x1, x2 = azar.standard_normal(400), azar.standard_normal(400)
+    lineal = np.allclose(f(a * x1 + b * x2), a * f(x1) + b * f(x2))
+    invariante = np.allclose(f(atrasar(x1, 7)), atrasar(f(x1), 7))
+    crece = abs(f(np.ones(400))).max()
+    print(f"{nombre:>22}: lineal={lineal!s:5} invariante={invariante!s:5} salida máxima con entrada 1: {crece:.0f}")
+```
+
+```bash
+python3 taller2.py
+```
+
+```salida
+         promedio de 3: lineal=True  invariante=True  salida máxima con entrada 1: 1
+     volumen creciente: lineal=True  invariante=False salida máxima con entrada 1: 399
+ amplificador saturado: lineal=False invariante=True  salida máxima con entrada 1: 10
+            acumulador: lineal=True  invariante=True  salida máxima con entrada 1: 400
+```
+
+El programa solo puede **refutar**: un contraejemplo basta para decir «no». Para decir «sí» hace falta la demostración del Paso 1, porque ninguna cantidad de pruebas cubre todas las señales posibles.
+
+### Si algo falla
+
+| Concluiste | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(y = 2x + 3\) es lineal | Viste una recta y la llamaste lineal | Prueba con entrada 0: sale 3 y debería salir 0. |
+| El acumulador es estable | Probaste con una entrada que se apaga | Hay que probar con una que **no** se apague, como la constante. |
+| Todo sistema lineal es invariante | Mezclaste dos preguntas distintas | \(n\,x[n]\) es lineal y no es invariante. |
 
 ## Resumen de fórmulas
 Sistema **LTI** = Lineal + Invariante en el tiempo.

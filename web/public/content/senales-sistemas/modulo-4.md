@@ -61,76 +61,6 @@ paso: Escribe \(H(s)\) y halla su transformada inversa.
 paso: \(H(s)=10/(s+5)\), así que \(h=10e^{-5t}u(t)\) y \(h(0^+)=10\).
 ```
 
-## Taller 4: La olla tibia
-
-> **Qué vas a resolver:** \(5\dot y + y = 80\) con \(y(0^-) = 30\) (temperatura por encima del ambiente, tiempo en minutos). Calculas las dos partes, las sumas y compruebas que la separación solo vale si el sistema es lineal.
-
-### Paso 1. Entrada cero: apaga el fuego
-
-\(5\dot y + y = 0\). La raíz es \(5r+1=0 \Rightarrow r=-0{,}2\). Con \(y(0)=30\): \(y_{zi} = 30e^{-0{,}2t}\).
-
-### Paso 2. Estado cero: olla fría, fuego encendido
-
-\(5\dot y + y = 80\) con \(y(0)=0\). El valor final es 80 (cuando \(\dot y=0\)). Con la fórmula de primer orden: \(y_{zs} = 80(1-e^{-0{,}2t})\).
-
-### Paso 3. Sumar
-
-\[
-y = 30e^{-0{,}2t} + 80 - 80e^{-0{,}2t} = 80 - 50e^{-0{,}2t}
-\]
-
-Comprueba los dos extremos: en \(t=0\) da \(80-50 = 30\), y cuando pasa mucho tiempo da 80. Correcto.
-
-Hay otra forma de partir la misma respuesta: \(-50e^{-0{,}2t}\) es la **transitoria** (se apaga) y \(80\) la **permanente** (se queda). Son dos cortes distintos de la misma suma: no los mezcles.
-
-### Paso 4. Compruébalo
-
-`taller4.py`
-
-```python
-import numpy as np
-from scipy.integrate import solve_ivp
-
-t = np.array([0, 5, 10, 25])
-def resolver(f, y0):
-    return solve_ivp(f, (0, 25), [y0], t_eval=t, rtol=1e-9).y[0]
-
-lineal = lambda fuego: (lambda s, y: (fuego - y) / 5)
-memoria, entrada, junto = resolver(lineal(0), 30), resolver(lineal(80), 0), resolver(lineal(80), 30)
-print("memoria :", np.round(memoria, 2))
-print("entrada :", np.round(entrada, 2))
-print("suma    :", np.round(memoria + entrada, 2))
-print("juntas  :", np.round(junto, 2))
-
-# Con pérdidas por radiación (dependen de y⁴) deja de ser lineal
-raro = lambda fuego: (lambda s, y: (fuego - y - 1e-6 * y**4) / 5)
-print("no lineal, suma :", np.round(resolver(raro(0), 30) + resolver(raro(80), 0), 2))
-print("no lineal, junto:", np.round(resolver(raro(80), 30), 2))
-```
-
-```bash
-python3 taller4.py
-```
-
-```salida
-memoria : [30.   11.04  4.06  0.2 ]
-entrada : [ 0.   50.57 69.17 79.46]
-suma    : [30.   61.61 73.23 79.66]
-juntas  : [30.   61.61 73.23 79.66]
-no lineal, suma : [30.   60.13 65.45 63.81]
-no lineal, junto: [30.   57.49 62.76 63.62]
-```
-
-En el sistema lineal, «suma» y «juntas» son iguales. En el no lineal son distintas: sumar por separado daría una temperatura equivocada.
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(y = 110 - 80e^{-0{,}2t}\) | Dejaste los 30 sin que decaigan | La memoria también se apaga: \(30e^{-0{,}2t}\). |
-| Exponente \(-5t\) | Usaste \(\tau\) en vez de \(1/\tau\) | \(r = -1/5 = -0{,}2\). |
-| \(y(0) = 0\) | Olvidaste sumar la entrada cero | La respuesta completa debe cumplir la condición inicial. |
-
 ### Tema 2: Práctica de respuesta entrada cero y estado cero en EDO · Aplicación · 60 min
 
 #### Explicación
@@ -212,6 +142,76 @@ Un compañero halló la respuesta de un sistema **no lineal** sumando la de entr
 Sumar efectos por separado es superposición, y solo la cumplen los lineales. Con \(\dot y = -y^2\), partir de \(y(0) = 2\) no da el doble que partir de 1: en \(t = 1\) valen \(\frac{2}{3}\) y \(\frac12\).
 
 </details>
+
+## Taller 4: La olla tibia
+
+> **Qué vas a resolver:** \(5\dot y + y = 80\) con \(y(0^-) = 30\) (temperatura por encima del ambiente, tiempo en minutos). Calculas las dos partes, las sumas y compruebas que la separación solo vale si el sistema es lineal.
+
+### Paso 1. Entrada cero: apaga el fuego
+
+\(5\dot y + y = 0\). La raíz es \(5r+1=0 \Rightarrow r=-0{,}2\). Con \(y(0)=30\): \(y_{zi} = 30e^{-0{,}2t}\).
+
+### Paso 2. Estado cero: olla fría, fuego encendido
+
+\(5\dot y + y = 80\) con \(y(0)=0\). El valor final es 80 (cuando \(\dot y=0\)). Con la fórmula de primer orden: \(y_{zs} = 80(1-e^{-0{,}2t})\).
+
+### Paso 3. Sumar
+
+\[
+y = 30e^{-0{,}2t} + 80 - 80e^{-0{,}2t} = 80 - 50e^{-0{,}2t}
+\]
+
+Comprueba los dos extremos: en \(t=0\) da \(80-50 = 30\), y cuando pasa mucho tiempo da 80. Correcto.
+
+Hay otra forma de partir la misma respuesta: \(-50e^{-0{,}2t}\) es la **transitoria** (se apaga) y \(80\) la **permanente** (se queda). Son dos cortes distintos de la misma suma: no los mezcles.
+
+### Paso 4. Compruébalo
+
+`taller4.py`
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+
+t = np.array([0, 5, 10, 25])
+def resolver(f, y0):
+    return solve_ivp(f, (0, 25), [y0], t_eval=t, rtol=1e-9).y[0]
+
+lineal = lambda fuego: (lambda s, y: (fuego - y) / 5)
+memoria, entrada, junto = resolver(lineal(0), 30), resolver(lineal(80), 0), resolver(lineal(80), 30)
+print("memoria :", np.round(memoria, 2))
+print("entrada :", np.round(entrada, 2))
+print("suma    :", np.round(memoria + entrada, 2))
+print("juntas  :", np.round(junto, 2))
+
+# Con pérdidas por radiación (dependen de y⁴) deja de ser lineal
+raro = lambda fuego: (lambda s, y: (fuego - y - 1e-6 * y**4) / 5)
+print("no lineal, suma :", np.round(resolver(raro(0), 30) + resolver(raro(80), 0), 2))
+print("no lineal, junto:", np.round(resolver(raro(80), 30), 2))
+```
+
+```bash
+python3 taller4.py
+```
+
+```salida
+memoria : [30.   11.04  4.06  0.2 ]
+entrada : [ 0.   50.57 69.17 79.46]
+suma    : [30.   61.61 73.23 79.66]
+juntas  : [30.   61.61 73.23 79.66]
+no lineal, suma : [30.   60.13 65.45 63.81]
+no lineal, junto: [30.   57.49 62.76 63.62]
+```
+
+En el sistema lineal, «suma» y «juntas» son iguales. En el no lineal son distintas: sumar por separado daría una temperatura equivocada.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(y = 110 - 80e^{-0{,}2t}\) | Dejaste los 30 sin que decaigan | La memoria también se apaga: \(30e^{-0{,}2t}\). |
+| Exponente \(-5t\) | Usaste \(\tau\) en vez de \(1/\tau\) | \(r = -1/5 = -0{,}2\). |
+| \(y(0) = 0\) | Olvidaste sumar la entrada cero | La respuesta completa debe cumplir la condición inicial. |
 
 ## Resumen de fórmulas
 \(y_{\text{total}} = y_{zi} + y_{zs}\); \(h(t) = \frac{K}{\tau}e^{-t/\tau}u(t)\).

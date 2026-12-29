@@ -123,6 +123,67 @@ Porque en ese punto de diseño el rizado está dominado por \(\Delta V_{o,\text{
 
 ---
 
+### Tema 3: Práctica de diseño y rizado en convertidores Buck · Aplicación · 40 min
+
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Inductancia crítica CCM/DCM)**
+Un convertidor Buck con \(V_i = 24\ \text{V}\), \(V_o = 12\ \text{V}\) y \(f_s = 200\ \text{kHz}\) debe permanecer en CCM hasta una corriente de carga mínima \(I_{o,\min} = 0{,}50\ \text{A}\) (\(R_{\max} = 24\ \Omega\)). Calcula la inductancia crítica \(L_{\text{crit}}\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Ciclo útil nominal:**
+   $$D = \frac{V_o}{V_i} = \frac{12}{24} = 0{,}50$$
+2. **Inductancia crítica:**
+   $$L_{\text{crit}} = \frac{(1 - D) R_{\max}}{2 f_s} = \frac{(1 - 0{,}50) \times 24}{2 \times 200\times 10^3} = \frac{12}{400\,000} = 30{,}0\ \mu\text{H}$$
+3. **Comprobación física:** Con \(L = 30\ \mu\text{H}\), \(\Delta I_L = \frac{12 \times 0{,}50}{30\times 10^{-6} \times 200\times 10^3} = 1{,}0\ \text{A}\), por lo que \(I_{o,\text{crit}} = \Delta I_L / 2 = 0{,}50\ \text{A}\). Coincidencia exacta.
+
+</details>
+
+**Ejercicio 2 (Nivel 2 · Análisis en Modo Discontinuo DCM)**
+El Buck del Ejercicio 1 se arma con \(L = 10\ \mu\text{H}\) (\(< L_{\text{crit}}\)) y opera en lazo abierto con \(V_i = 24\ \text{V}\), \(D = 0{,}40\), \(f_s = 200\ \text{kHz}\) y carga \(R = 24\ \Omega\). Verifica que opera en DCM y calcula \(V_o\), la corriente pico \(I_{L,\text{pico}}\) y el intervalo de descarga \(D_2\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Verificación de modo:**
+   $$K = \frac{2 L f_s}{R} = \frac{2 \times 10\times 10^{-6} \times 200\times 10^3}{24} = \frac{4}{24} \approx 0{,}1667$$
+   Como \(K = 0{,}1667 < K_{\text{crit}} = 1 - D = 0{,}60\), el convertidor opera en **DCM**.
+2. **Relación de conversión y tensión de salida:**
+   $$M = \frac{2}{1 + \sqrt{1 + \dfrac{4 K}{D^2}}} = \frac{2}{1 + \sqrt{1 + \dfrac{4(1/6)}{0{,}40^2}}} = \frac{2}{1 + \sqrt{5{,}1667}} = \frac{2}{3{,}2730} \approx 0{,}6111$$
+   $$V_o = M \cdot V_i = 0{,}6111 \times 24 \approx 14{,}67\ \text{V}$$
+3. **Corriente pico e intervalo \(D_2\):**
+   $$I_{L,\text{pico}} = \frac{(V_i - V_o) D}{L f_s} = \frac{(24 - 14{,}665) \times 0{,}40}{10\times 10^{-6} \times 200\times 10^3} \approx 1{,}867\ \text{A}$$
+   $$D_2 = D \frac{V_i - V_o}{V_o} = 0{,}40 \times \frac{9{,}335}{14{,}665} \approx 0{,}2546$$
+4. **Comprobación física:** La corriente media entregada a la carga por el área del triángulo es \(I_o = \frac{I_{L,\text{pico}}}{2}(D + D_2) = 0{,}9335 \times (0{,}40 + 0{,}2546) = 0{,}6110\ \text{A}\), idéntica a \(V_o/R = 14{,}665/24 = 0{,}6110\ \text{A}\). Además \(D + D_2 = 0{,}6546 < 1\).
+
+</details>
+
+**Ejercicio 3 (Nivel 3 · Buck síncrono con pérdidas parásitas)**
+Un Buck síncrono con \(V_i = 24\ \text{V}\) entrega \(V_o = 5{,}0\ \text{V}\) a \(I_o = 10\ \text{A}\). El inductor tiene \(R_L = 30\ \text{m}\Omega\) y ambos MOSFETs tienen \(R_{DS(\text{on})} = 15\ \text{m}\Omega\). Calcula el ciclo útil real \(D\) necesario para mantener \(V_o = 5{,}0\ \text{V}\) y la eficiencia considerando pérdidas de conducción \(\eta_{\text{cond}}\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Resistencia equivalente serie:**
+   En ambos subintervalos (\(D T_s\) y \((1-D)T_s\)), la corriente \(I_o\) atraviesa un MOSFET (\(15\ \text{m}\Omega\)) y el inductor (\(30\ \text{m}\Omega\)), por lo que \(R_{\text{eq}} = 15 + 30 = 45\ \text{m}\Omega = 0{,}045\ \Omega\).
+2. **Balance volt-segundo real:**
+   $$D (V_i - I_o R_{\text{eq}} - V_o) + (1 - D)(-I_o R_{\text{eq}} - V_o) = 0 \implies D V_i = V_o + I_o R_{\text{eq}}$$
+   $$D = \frac{5{,}0 + 10 \times 0{,}045}{24} = \frac{5{,}45}{24} \approx 0{,}2271$$
+3. **Eficiencia de conducción:**
+   $$P_o = 5{,}0 \times 10 = 50{,}0\ \text{W}, \qquad P_{\text{cond}} = I_o^2 R_{\text{eq}} = 10^2 \times 0{,}045 = 4{,}50\ \text{W}$$
+   $$\eta_{\text{cond}} = \frac{P_o}{P_o + P_{\text{cond}}} = \frac{50{,}0}{54{,}50} \approx 91{,}74\%$$
+4. **Comprobación física:** El ciclo útil sube de \(0{,}2083\) (ideal) a \(0{,}2271\) para compensar la caída de \(0{,}45\ \text{V}\).
+
+</details>
+
+![Checklist de verificación para diseño y rizado en convertidores Buck: CCM vs DCM, esfuerzos de tensión y potencia](/content/figures/eng-editorial/ep-m4-guia-practica-buck.svg)
+
+#### Ejemplos
+
+---
+
 ## Taller 4: Un cargador de 12 V a 5 V, de la cuenta a la simulación
 
 > **Qué vas a resolver:** un Buck de 12 V a 5 V y 3 A, a 300 kHz. Eliges bobina y capacitor, y una simulación ciclo por ciclo dice si acertaste.
@@ -202,67 +263,6 @@ Con el mismo \(D\) y poca carga, la salida subió por encima de 5 V. Por eso un 
 | \(L = 10{,}8\) mH | Usaste 300 en vez de 300 000 | Frecuencia en hertz. |
 | La bobina se calienta y el rizado se dispara | Se satura en el pico | Compra por corriente de **saturación**, no por la promedio. |
 | \(V_o\) sube sin carga | Entró en DCM con \(D\) fijo | Hace falta el lazo de control del módulo 7. |
-
-### Tema 3: Práctica de diseño y rizado en convertidores Buck · Aplicación · 40 min
-
-#### Explicación
-
-**Ejercicio 1 (Nivel 1 · Inductancia crítica CCM/DCM)**
-Un convertidor Buck con \(V_i = 24\ \text{V}\), \(V_o = 12\ \text{V}\) y \(f_s = 200\ \text{kHz}\) debe permanecer en CCM hasta una corriente de carga mínima \(I_{o,\min} = 0{,}50\ \text{A}\) (\(R_{\max} = 24\ \Omega\)). Calcula la inductancia crítica \(L_{\text{crit}}\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Ciclo útil nominal:**
-   $$D = \frac{V_o}{V_i} = \frac{12}{24} = 0{,}50$$
-2. **Inductancia crítica:**
-   $$L_{\text{crit}} = \frac{(1 - D) R_{\max}}{2 f_s} = \frac{(1 - 0{,}50) \times 24}{2 \times 200\times 10^3} = \frac{12}{400\,000} = 30{,}0\ \mu\text{H}$$
-3. **Comprobación física:** Con \(L = 30\ \mu\text{H}\), \(\Delta I_L = \frac{12 \times 0{,}50}{30\times 10^{-6} \times 200\times 10^3} = 1{,}0\ \text{A}\), por lo que \(I_{o,\text{crit}} = \Delta I_L / 2 = 0{,}50\ \text{A}\). Coincidencia exacta.
-
-</details>
-
-**Ejercicio 2 (Nivel 2 · Análisis en Modo Discontinuo DCM)**
-El Buck del Ejercicio 1 se arma con \(L = 10\ \mu\text{H}\) (\(< L_{\text{crit}}\)) y opera en lazo abierto con \(V_i = 24\ \text{V}\), \(D = 0{,}40\), \(f_s = 200\ \text{kHz}\) y carga \(R = 24\ \Omega\). Verifica que opera en DCM y calcula \(V_o\), la corriente pico \(I_{L,\text{pico}}\) y el intervalo de descarga \(D_2\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Verificación de modo:**
-   $$K = \frac{2 L f_s}{R} = \frac{2 \times 10\times 10^{-6} \times 200\times 10^3}{24} = \frac{4}{24} \approx 0{,}1667$$
-   Como \(K = 0{,}1667 < K_{\text{crit}} = 1 - D = 0{,}60\), el convertidor opera en **DCM**.
-2. **Relación de conversión y tensión de salida:**
-   $$M = \frac{2}{1 + \sqrt{1 + \dfrac{4 K}{D^2}}} = \frac{2}{1 + \sqrt{1 + \dfrac{4(1/6)}{0{,}40^2}}} = \frac{2}{1 + \sqrt{5{,}1667}} = \frac{2}{3{,}2730} \approx 0{,}6111$$
-   $$V_o = M \cdot V_i = 0{,}6111 \times 24 \approx 14{,}67\ \text{V}$$
-3. **Corriente pico e intervalo \(D_2\):**
-   $$I_{L,\text{pico}} = \frac{(V_i - V_o) D}{L f_s} = \frac{(24 - 14{,}665) \times 0{,}40}{10\times 10^{-6} \times 200\times 10^3} \approx 1{,}867\ \text{A}$$
-   $$D_2 = D \frac{V_i - V_o}{V_o} = 0{,}40 \times \frac{9{,}335}{14{,}665} \approx 0{,}2546$$
-4. **Comprobación física:** La corriente media entregada a la carga por el área del triángulo es \(I_o = \frac{I_{L,\text{pico}}}{2}(D + D_2) = 0{,}9335 \times (0{,}40 + 0{,}2546) = 0{,}6110\ \text{A}\), idéntica a \(V_o/R = 14{,}665/24 = 0{,}6110\ \text{A}\). Además \(D + D_2 = 0{,}6546 < 1\).
-
-</details>
-
-**Ejercicio 3 (Nivel 3 · Buck síncrono con pérdidas parásitas)**
-Un Buck síncrono con \(V_i = 24\ \text{V}\) entrega \(V_o = 5{,}0\ \text{V}\) a \(I_o = 10\ \text{A}\). El inductor tiene \(R_L = 30\ \text{m}\Omega\) y ambos MOSFETs tienen \(R_{DS(\text{on})} = 15\ \text{m}\Omega\). Calcula el ciclo útil real \(D\) necesario para mantener \(V_o = 5{,}0\ \text{V}\) y la eficiencia considerando pérdidas de conducción \(\eta_{\text{cond}}\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Resistencia equivalente serie:**
-   En ambos subintervalos (\(D T_s\) y \((1-D)T_s\)), la corriente \(I_o\) atraviesa un MOSFET (\(15\ \text{m}\Omega\)) y el inductor (\(30\ \text{m}\Omega\)), por lo que \(R_{\text{eq}} = 15 + 30 = 45\ \text{m}\Omega = 0{,}045\ \Omega\).
-2. **Balance volt-segundo real:**
-   $$D (V_i - I_o R_{\text{eq}} - V_o) + (1 - D)(-I_o R_{\text{eq}} - V_o) = 0 \implies D V_i = V_o + I_o R_{\text{eq}}$$
-   $$D = \frac{5{,}0 + 10 \times 0{,}045}{24} = \frac{5{,}45}{24} \approx 0{,}2271$$
-3. **Eficiencia de conducción:**
-   $$P_o = 5{,}0 \times 10 = 50{,}0\ \text{W}, \qquad P_{\text{cond}} = I_o^2 R_{\text{eq}} = 10^2 \times 0{,}045 = 4{,}50\ \text{W}$$
-   $$\eta_{\text{cond}} = \frac{P_o}{P_o + P_{\text{cond}}} = \frac{50{,}0}{54{,}50} \approx 91{,}74\%$$
-4. **Comprobación física:** El ciclo útil sube de \(0{,}2083\) (ideal) a \(0{,}2271\) para compensar la caída de \(0{,}45\ \text{V}\).
-
-</details>
-
-![Checklist de verificación para diseño y rizado en convertidores Buck: CCM vs DCM, esfuerzos de tensión y potencia](/content/figures/eng-editorial/ep-m4-guia-practica-buck.svg)
-
-#### Ejemplos
-
----
 
 ## 6. Resumen de fórmulas
 

@@ -57,81 +57,6 @@ paso: La función de transferencia es \(1/(1+sRC)\).
 paso: \(s=-1/RC=-100\) rad/s.
 ```
 
-## Taller 8: Un RLC con el capacitor ya cargado
-
-> **Qué vas a resolver:** \(R = 6\ \Omega\), \(L = 1\ \text{H}\), \(C = 0{,}125\ \text{F}\) en serie con una fuente de 12 V que se conecta en \(t=0\). El capacitor ya estaba a 4 V.
-
-### Paso 1. El circuito en \(s\)
-
-- Fuente: \(\frac{12}{s}\).
-- Capacitor: \(\frac{1}{0{,}125s} = \frac8s\), más su fuente de carga previa, \(\frac4s\), que se opone.
-
-La corriente es tensión neta entre impedancia total:
-
-\[
-I(s) = \frac{\frac{12}{s}-\frac4s}{6 + s + \frac8s} = \frac{8}{s^2+6s+8} = \frac{8}{(s+2)(s+4)}
-\]
-
-Se multiplicó arriba y abajo por \(s\).
-
-### Paso 2. La corriente en el tiempo
-
-Tapando: \(\frac{8}{(s+2)(s+4)} = \frac{4}{s+2} - \frac{4}{s+4}\). Entonces \(i(t) = 4e^{-2t} - 4e^{-4t}\) A. En \(t=0\) da 0: la bobina no deja que la corriente salte.
-
-### Paso 3. La tensión del capacitor
-
-\(V_C = \frac4s + \frac8s I = \frac4s + \frac{64}{s(s+2)(s+4)}\). Tapando en el segundo término: \(\frac{8}{s} - \frac{16}{s+2} + \frac{8}{s+4}\). En total:
-
-\[
-v_C(t) = 12 - 16e^{-2t} + 8e^{-4t}\ \text{V}
-\]
-
-Extremos: en \(t=0\), \(12-16+8 = 4\) V; al final, 12 V. Correcto.
-
-### Paso 4. Compruébalo
-
-`taller8.py`
-
-```python
-import numpy as np
-from scipy.integrate import solve_ivp
-import matplotlib.pyplot as plt
-
-R, L, C, V = 6.0, 1.0, 0.125, 12.0
-t = np.linspace(0, 3, 301)
-real = solve_ivp(lambda q, x: [(V - R * x[0] - x[1]) / L, x[0] / C], (0, 3), [0, 4], t_eval=t, rtol=1e-9).y
-i = 4 * np.exp(-2 * t) - 4 * np.exp(-4 * t)
-v = 12 - 16 * np.exp(-2 * t) + 8 * np.exp(-4 * t)
-print(f"mayor diferencia: corriente {abs(real[0] - i).max():.1e} A, tensión {abs(real[1] - v).max():.1e} V")
-k = i.argmax()
-print(f"corriente máxima: {i[k]:.3f} A en t = {t[k]:.2f} s   (a mano: ln(2)/2 = {np.log(2) / 2:.3f} s)")
-
-plt.plot(t, v, label="tensión del capacitor (V)")
-plt.plot(t, i, label="corriente (A)")
-plt.xlabel("tiempo (s)")
-plt.legend()
-plt.savefig("m8-rlc.png")
-```
-
-```bash
-python3 taller8.py
-```
-
-```salida
-mayor diferencia: corriente 2.7e-07 A, tensión 4.9e-07 V
-corriente máxima: 1.000 A en t = 0.35 s   (a mano: ln(2)/2 = 0.347 s)
-```
-
-![La tensión del capacitor sube de 4 a 12 voltios; la corriente sube, llega a un máximo y se apaga](./figures/m8-rlc.png)
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(v_C(0) = 0\) | Olvidaste los 4 V guardados | Suma \(\frac4s\) a \(V_C\) y réstalo de la fuente. |
-| \(I = \frac{12}{(s+2)(s+4)}\) | No restaste la carga previa | La tensión que empuja es \(12-4 = 8\) V. |
-| \(i(0) \ne 0\) | Pusiste \(\frac1{sL}\) para la bobina | La bobina es \(sL\); el capacitor es \(\frac{1}{sC}\). |
-
 ### Tema 2: Práctica de circuitos en el dominio s y polos · Integración · 60 min
 
 #### Explicación
@@ -220,6 +145,81 @@ Un compañero pasó a Laplace un circuito cuya bobina ya llevaba 2 A, y la reemp
 Perdió la energía guardada. \(\mathcal{L}\{L\frac{di}{dt}\} = sLI(s)-Li(0^-)\): además de \(sL\) va una fuente de valor \(Li(0^-)\) en serie. En el capacitor, una fuente \(\frac{v(0^-)}{s}\) en serie, o \(Cv(0^-)\) de corriente en paralelo.
 
 </details>
+
+## Taller 8: Un RLC con el capacitor ya cargado
+
+> **Qué vas a resolver:** \(R = 6\ \Omega\), \(L = 1\ \text{H}\), \(C = 0{,}125\ \text{F}\) en serie con una fuente de 12 V que se conecta en \(t=0\). El capacitor ya estaba a 4 V.
+
+### Paso 1. El circuito en \(s\)
+
+- Fuente: \(\frac{12}{s}\).
+- Capacitor: \(\frac{1}{0{,}125s} = \frac8s\), más su fuente de carga previa, \(\frac4s\), que se opone.
+
+La corriente es tensión neta entre impedancia total:
+
+\[
+I(s) = \frac{\frac{12}{s}-\frac4s}{6 + s + \frac8s} = \frac{8}{s^2+6s+8} = \frac{8}{(s+2)(s+4)}
+\]
+
+Se multiplicó arriba y abajo por \(s\).
+
+### Paso 2. La corriente en el tiempo
+
+Tapando: \(\frac{8}{(s+2)(s+4)} = \frac{4}{s+2} - \frac{4}{s+4}\). Entonces \(i(t) = 4e^{-2t} - 4e^{-4t}\) A. En \(t=0\) da 0: la bobina no deja que la corriente salte.
+
+### Paso 3. La tensión del capacitor
+
+\(V_C = \frac4s + \frac8s I = \frac4s + \frac{64}{s(s+2)(s+4)}\). Tapando en el segundo término: \(\frac{8}{s} - \frac{16}{s+2} + \frac{8}{s+4}\). En total:
+
+\[
+v_C(t) = 12 - 16e^{-2t} + 8e^{-4t}\ \text{V}
+\]
+
+Extremos: en \(t=0\), \(12-16+8 = 4\) V; al final, 12 V. Correcto.
+
+### Paso 4. Compruébalo
+
+`taller8.py`
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+
+R, L, C, V = 6.0, 1.0, 0.125, 12.0
+t = np.linspace(0, 3, 301)
+real = solve_ivp(lambda q, x: [(V - R * x[0] - x[1]) / L, x[0] / C], (0, 3), [0, 4], t_eval=t, rtol=1e-9).y
+i = 4 * np.exp(-2 * t) - 4 * np.exp(-4 * t)
+v = 12 - 16 * np.exp(-2 * t) + 8 * np.exp(-4 * t)
+print(f"mayor diferencia: corriente {abs(real[0] - i).max():.1e} A, tensión {abs(real[1] - v).max():.1e} V")
+k = i.argmax()
+print(f"corriente máxima: {i[k]:.3f} A en t = {t[k]:.2f} s   (a mano: ln(2)/2 = {np.log(2) / 2:.3f} s)")
+
+plt.plot(t, v, label="tensión del capacitor (V)")
+plt.plot(t, i, label="corriente (A)")
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m8-rlc.png")
+```
+
+```bash
+python3 taller8.py
+```
+
+```salida
+mayor diferencia: corriente 2.7e-07 A, tensión 4.9e-07 V
+corriente máxima: 1.000 A en t = 0.35 s   (a mano: ln(2)/2 = 0.347 s)
+```
+
+![La tensión del capacitor sube de 4 a 12 voltios; la corriente sube, llega a un máximo y se apaga](./figures/m8-rlc.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(v_C(0) = 0\) | Olvidaste los 4 V guardados | Suma \(\frac4s\) a \(V_C\) y réstalo de la fuente. |
+| \(I = \frac{12}{(s+2)(s+4)}\) | No restaste la carga previa | La tensión que empuja es \(12-4 = 8\) V. |
+| \(i(0) \ne 0\) | Pusiste \(\frac1{sL}\) para la bobina | La bobina es \(sL\); el capacitor es \(\frac{1}{sC}\). |
 
 ## Resumen de fórmulas
 \(G(s) = \frac{Y(s)}{U(s)}\) (con condiciones iniciales nulas); estabilidad \(\iff \operatorname{Re}(\text{polos}) < 0\).

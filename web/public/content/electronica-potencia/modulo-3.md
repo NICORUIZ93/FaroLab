@@ -169,6 +169,74 @@ Con \(\cos\phi_1 = 1\) y \(THD = 75\%\), ¿cuál es el FP?
 
 </details>
 
+### Tema 4: Práctica de rectificadores monofásicos, trifásicos y PFC · Integración · 40 min
+
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Puente monofásico con filtro capacitivo)**
+
+Un puente rectificador monofásico (\(V_F = 0{,}8\ \text{V}\) por diodo) se conecta a \(120\ \text{V}_{\text{rms}}\) a \(60\ \text{Hz}\) y alimenta una carga de \(I_{\text{dc}} = 1{,}5\ \text{A}\). Calcula la capacitancia mínima \(C\) para limitar el rizado pico a pico a \(\Delta V_{\text{pp}} \le 5{,}0\ \text{V}\) y estima la tensión continua promedio \(V_{\text{dc}}\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Tensión pico tras las caídas de los dos diodos:**
+   $$V_{\text{pico}} = 120\sqrt{2} - 2(0{,}8) \approx 169{,}71 - 1{,}60 = 168{,}11\ \text{V}$$
+2. **Capacitancia mínima:**
+   $$C \ge \frac{I_{\text{dc}}}{2 f \Delta V_{\text{pp}}} = \frac{1{,}5}{2 \times 60 \times 5{,}0} = 2{,}50\times 10^{-3}\ \text{F} = 2500\ \mu\text{F}$$
+3. **Tensión DC promedio estimada:**
+   $$V_{\text{dc}} \approx V_{\text{pico}} - \frac{\Delta V_{\text{pp}}}{2} = 168{,}11 - 2{,}50 = 165{,}61\ \text{V}$$
+4. **Comprobación física:** El rizado relativo es \(5{,}0 / 165{,}61 \approx 3{,}0\%\), adecuado para alimentar una etapa DC-DC posterior. El capacitor debe especificarse al menos para \(200\ \text{V}\) o \(250\ \text{V}\).
+
+</details>
+
+**Ejercicio 2 (Nivel 2 · Puente monofásico controlado con SCR)**
+
+Un puente monofásico totalmente controlado alimentado por \(230\ \text{V}_{\text{rms}}\) (\(50\ \text{Hz}\)) opera con un ángulo de disparo \(\alpha = 45^\circ\) sobre una carga altamente inductiva con \(I_{\text{dc}} = 12\ \text{A}\) constante (SCR ideales). Calcula \(V_{\text{dc}}\), la potencia activa \(P_{\text{dc}}\), el factor de potencia real \(\text{PF}\) y la potencia reactiva fundamental \(Q_1\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Tensión DC y potencia activa:**
+   $$V_m = 230\sqrt{2} \approx 325{,}27\ \text{V}$$
+   $$V_{\text{dc}} = \frac{2 V_m}{\pi} \cos(45^\circ) = \frac{2 \times 325{,}27}{\pi} \times 0{,}70711 \approx 146{,}42\ \text{V}$$
+   $$P_{\text{dc}} = 146{,}42 \times 12 \approx 1757{,}06\ \text{W}$$
+2. **Corrientes y factor de potencia:**
+   $$I_{s,\text{rms}} = I_{\text{dc}} = 12\ \text{A}, \qquad S = 230 \times 12 = 2760\ \text{VA}$$
+   $$\text{PF} = \frac{P_{\text{dc}}}{S} = \frac{1757{,}06}{2760} \approx 0{,}6366$$
+3. **Potencia reactiva fundamental:**
+   $$I_{1,\text{rms}} = \frac{2\sqrt{2}}{\pi} I_{\text{dc}} \approx 10{,}804\ \text{A}$$
+   $$Q_1 = V_{s,\text{rms}} I_{1,\text{rms}} \sin(45^\circ) = 230 \times 10{,}804 \times 0{,}70711 \approx 1757{,}06\ \text{var}$$
+4. **Comprobación física:** Con \(\alpha = 45^\circ\), \(\cos\alpha = \sin\alpha\), por lo que \(P_1 = Q_1 = 1757{,}06\) y \(\text{PF} = \frac{2\sqrt{2}}{\pi}\cos 45^\circ = \frac{2}{\pi} \approx 0{,}63662\).
+
+</details>
+
+**Ejercicio 3 (Nivel 3 · Traslape por inductancia de conmutación \(L_c\))**
+
+Un puente trifásico controlado de \(400\ \text{V}_{LL,\text{rms}}\) (\(50\ \text{Hz}\)) tiene una inductancia de conmutación \(L_c = 0{,}8\ \text{mH}\) por fase. Opera con \(\alpha = 30^\circ\) e \(I_{\text{dc}} = 50\ \text{A}\). Calcula la caída de tensión por traslape \(\Delta V_u\), la tensión DC real \(V_{\text{dc}}\) y el ángulo de traslape \(u\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Caída de tensión por traslape:**
+   $$\omega = 2\pi(50) = 314{,}159\ \text{rad/s}$$
+   $$\Delta V_u = \frac{3 \omega L_c I_{\text{dc}}}{\pi} = \frac{3 \times 314{,}159 \times 0{,}8\times 10^{-3} \times 50}{\pi} = 12{,}00\ \text{V}$$
+2. **Tensión DC real:**
+   $$V_{\text{dc0}} = \frac{3 \times 400\sqrt{2}}{\pi} \approx 540{,}19\ \text{V}$$
+   $$V_{\text{dc}} = 540{,}19 \cos(30^\circ) - 12{,}00 = 467{,}82 - 12{,}00 = 455{,}82\ \text{V}$$
+3. **Ángulo de traslape \(u\):**
+   $$\cos(\alpha + u) = \cos(30^\circ) - \frac{2 \omega L_c I_{\text{dc}}}{\sqrt{2} V_{LL,\text{rms}}} = 0{,}86603 - \frac{2 \times 314{,}159 \times 0{,}8\times 10^{-3} \times 50}{565{,}69} = 0{,}82160$$
+   $$\alpha + u = \arccos(0{,}82160) \approx 34{,}75^\circ \implies u = 34{,}75^\circ - 30^\circ = 4{,}75^\circ$$
+4. **Comprobación física:** La regulación de carga es \(12{,}0 / 467{,}82 \approx 2{,}57\%\) y \(u = 4{,}75^\circ \ll 60^\circ\), por lo que el puente opera en modo de conmutación normal (2 y 3 dispositivos alternados).
+
+</details>
+
+![Mapa de fórmulas y verificación para practicar rectificadores monofásicos, trifásicos y corrección PFC](/content/figures/eng-editorial/ep-m3-guia-rectificadores-pfc.svg)
+
+#### Ejemplos
+
+---
+
 ## Taller 3: Un cargador de baterías con tiristores
 
 > **Qué vas a resolver:** desde 120 V eficaces, un puente controlado debe entregar 72 V promedio a una carga inductiva de 10 A. Hallas el ángulo y mides qué tan mal trata a la red.
@@ -237,74 +305,6 @@ En los tramos negativos la bobina devuelve energía a la red. La corriente cuadr
 | \(\alpha = 70{,}5^\circ\) | Usaste la fórmula de carga **resistiva** | Con resistencia es \(\frac{V_m}{\pi}(1+\cos\alpha)\). |
 | \(V_{dc}\) en 76 V con 120 V | Usaste el valor eficaz en vez del pico | \(V_m = 120\sqrt2\). |
 | El tiristor no se apaga | En continua no hay cruce por cero | Se apaga solo cuando su corriente llega a cero. |
-
-### Tema 4: Práctica de rectificadores monofásicos, trifásicos y PFC · Integración · 40 min
-
-#### Explicación
-
-**Ejercicio 1 (Nivel 1 · Puente monofásico con filtro capacitivo)**
-
-Un puente rectificador monofásico (\(V_F = 0{,}8\ \text{V}\) por diodo) se conecta a \(120\ \text{V}_{\text{rms}}\) a \(60\ \text{Hz}\) y alimenta una carga de \(I_{\text{dc}} = 1{,}5\ \text{A}\). Calcula la capacitancia mínima \(C\) para limitar el rizado pico a pico a \(\Delta V_{\text{pp}} \le 5{,}0\ \text{V}\) y estima la tensión continua promedio \(V_{\text{dc}}\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Tensión pico tras las caídas de los dos diodos:**
-   $$V_{\text{pico}} = 120\sqrt{2} - 2(0{,}8) \approx 169{,}71 - 1{,}60 = 168{,}11\ \text{V}$$
-2. **Capacitancia mínima:**
-   $$C \ge \frac{I_{\text{dc}}}{2 f \Delta V_{\text{pp}}} = \frac{1{,}5}{2 \times 60 \times 5{,}0} = 2{,}50\times 10^{-3}\ \text{F} = 2500\ \mu\text{F}$$
-3. **Tensión DC promedio estimada:**
-   $$V_{\text{dc}} \approx V_{\text{pico}} - \frac{\Delta V_{\text{pp}}}{2} = 168{,}11 - 2{,}50 = 165{,}61\ \text{V}$$
-4. **Comprobación física:** El rizado relativo es \(5{,}0 / 165{,}61 \approx 3{,}0\%\), adecuado para alimentar una etapa DC-DC posterior. El capacitor debe especificarse al menos para \(200\ \text{V}\) o \(250\ \text{V}\).
-
-</details>
-
-**Ejercicio 2 (Nivel 2 · Puente monofásico controlado con SCR)**
-
-Un puente monofásico totalmente controlado alimentado por \(230\ \text{V}_{\text{rms}}\) (\(50\ \text{Hz}\)) opera con un ángulo de disparo \(\alpha = 45^\circ\) sobre una carga altamente inductiva con \(I_{\text{dc}} = 12\ \text{A}\) constante (SCR ideales). Calcula \(V_{\text{dc}}\), la potencia activa \(P_{\text{dc}}\), el factor de potencia real \(\text{PF}\) y la potencia reactiva fundamental \(Q_1\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Tensión DC y potencia activa:**
-   $$V_m = 230\sqrt{2} \approx 325{,}27\ \text{V}$$
-   $$V_{\text{dc}} = \frac{2 V_m}{\pi} \cos(45^\circ) = \frac{2 \times 325{,}27}{\pi} \times 0{,}70711 \approx 146{,}42\ \text{V}$$
-   $$P_{\text{dc}} = 146{,}42 \times 12 \approx 1757{,}06\ \text{W}$$
-2. **Corrientes y factor de potencia:**
-   $$I_{s,\text{rms}} = I_{\text{dc}} = 12\ \text{A}, \qquad S = 230 \times 12 = 2760\ \text{VA}$$
-   $$\text{PF} = \frac{P_{\text{dc}}}{S} = \frac{1757{,}06}{2760} \approx 0{,}6366$$
-3. **Potencia reactiva fundamental:**
-   $$I_{1,\text{rms}} = \frac{2\sqrt{2}}{\pi} I_{\text{dc}} \approx 10{,}804\ \text{A}$$
-   $$Q_1 = V_{s,\text{rms}} I_{1,\text{rms}} \sin(45^\circ) = 230 \times 10{,}804 \times 0{,}70711 \approx 1757{,}06\ \text{var}$$
-4. **Comprobación física:** Con \(\alpha = 45^\circ\), \(\cos\alpha = \sin\alpha\), por lo que \(P_1 = Q_1 = 1757{,}06\) y \(\text{PF} = \frac{2\sqrt{2}}{\pi}\cos 45^\circ = \frac{2}{\pi} \approx 0{,}63662\).
-
-</details>
-
-**Ejercicio 3 (Nivel 3 · Traslape por inductancia de conmutación \(L_c\))**
-
-Un puente trifásico controlado de \(400\ \text{V}_{LL,\text{rms}}\) (\(50\ \text{Hz}\)) tiene una inductancia de conmutación \(L_c = 0{,}8\ \text{mH}\) por fase. Opera con \(\alpha = 30^\circ\) e \(I_{\text{dc}} = 50\ \text{A}\). Calcula la caída de tensión por traslape \(\Delta V_u\), la tensión DC real \(V_{\text{dc}}\) y el ángulo de traslape \(u\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Caída de tensión por traslape:**
-   $$\omega = 2\pi(50) = 314{,}159\ \text{rad/s}$$
-   $$\Delta V_u = \frac{3 \omega L_c I_{\text{dc}}}{\pi} = \frac{3 \times 314{,}159 \times 0{,}8\times 10^{-3} \times 50}{\pi} = 12{,}00\ \text{V}$$
-2. **Tensión DC real:**
-   $$V_{\text{dc0}} = \frac{3 \times 400\sqrt{2}}{\pi} \approx 540{,}19\ \text{V}$$
-   $$V_{\text{dc}} = 540{,}19 \cos(30^\circ) - 12{,}00 = 467{,}82 - 12{,}00 = 455{,}82\ \text{V}$$
-3. **Ángulo de traslape \(u\):**
-   $$\cos(\alpha + u) = \cos(30^\circ) - \frac{2 \omega L_c I_{\text{dc}}}{\sqrt{2} V_{LL,\text{rms}}} = 0{,}86603 - \frac{2 \times 314{,}159 \times 0{,}8\times 10^{-3} \times 50}{565{,}69} = 0{,}82160$$
-   $$\alpha + u = \arccos(0{,}82160) \approx 34{,}75^\circ \implies u = 34{,}75^\circ - 30^\circ = 4{,}75^\circ$$
-4. **Comprobación física:** La regulación de carga es \(12{,}0 / 467{,}82 \approx 2{,}57\%\) y \(u = 4{,}75^\circ \ll 60^\circ\), por lo que el puente opera en modo de conmutación normal (2 y 3 dispositivos alternados).
-
-</details>
-
-![Mapa de fórmulas y verificación para practicar rectificadores monofásicos, trifásicos y corrección PFC](/content/figures/eng-editorial/ep-m3-guia-rectificadores-pfc.svg)
-
-#### Ejemplos
-
----
 
 ## 6. Resumen de fórmulas
 

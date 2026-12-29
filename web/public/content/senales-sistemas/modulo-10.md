@@ -180,79 +180,6 @@ Para que no haya saltos bruscos al principio ni al final del tramo.
 
 </details>
 
-## Taller 10: Por qué lo corto en el tiempo es ancho en frecuencia
-
-> **Qué vas a resolver:** el espectro de un pulso de altura 1 y ancho \(a\), y una regla que limita a todas las comunicaciones: a pulsos más cortos, más ancho de banda.
-
-### Paso 1. La integral, sin saltos
-
-El pulso vale 1 entre \(-\frac a2\) y \(\frac a2\):
-
-\[
-X = \int_{-a/2}^{a/2}e^{-j\omega t}dt = \left[\frac{e^{-j\omega t}}{-j\omega}\right]_{-a/2}^{a/2} = \frac{e^{j\omega a/2}-e^{-j\omega a/2}}{j\omega}
-\]
-
-Euler dice que \(e^{j\theta}-e^{-j\theta} = 2j\operatorname{sen}\theta\). La \(j\) se cancela:
-
-\[
-X(j\omega) = \frac{2\operatorname{sen}(\omega a/2)}{\omega}
-\]
-
-### Paso 2. Leer la fórmula
-
-- **En el centro** (\(\omega\to0\)): \(\operatorname{sen}(\omega a/2)\approx\omega a/2\), así que \(X = a\). Es el área del pulso. Siempre es así: \(X(0)\) es el área de la señal.
-- **Primer cero:** \(\omega a/2 = \pi\), o sea \(\omega = \frac{2\pi}{a}\), que en hertz es \(f = \frac1a\).
-
-Con \(a = 1\) ms el primer cero está en 1000 Hz. Con \(a = 0{,}1\) ms, en 10 000 Hz: diez veces más corto, diez veces más ancho.
-
-### Paso 3. Compruébalo con la FFT
-
-La FFT es el método rápido con que las computadoras calculan espectros a partir de muestras.
-
-`taller10.py`
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-fs = 200_000                                   # muestras por segundo
-t = np.arange(-0.05, 0.05, 1 / fs)
-for a in (1e-3, 2e-4):
-    x = np.where(abs(t) < a / 2, 1.0, 0.0)
-    X = abs(np.fft.rfft(x)) / fs               # dividir entre fs aproxima la integral
-    f = np.fft.rfftfreq(len(t), 1 / fs)
-    cero = f[np.where(X < 0.02 * X[0])[0][0]]
-    teo = a * abs(np.sinc(f * a))
-    print(f"pulso de {a * 1000:.1f} ms: X(0) = {X[0] * 1000:.2f} ms (área), primer cero en {cero:.0f} Hz (1/a = {1 / a:.0f}), diferencia máxima = {abs(X - teo).max() / a * 100:.1f} %")
-    plt.plot(f, X / X[0], label=f"pulso de {a * 1000:.1f} ms")
-plt.xlim(0, 10_000)
-plt.xlabel("frecuencia (Hz)")
-plt.ylabel("espectro (normalizado)")
-plt.legend()
-plt.savefig("m10-espectro.png")
-```
-
-```bash
-python3 taller10.py
-```
-
-```salida
-pulso de 1.0 ms: X(0) = 1.00 ms (área), primer cero en 990 Hz (1/a = 1000), diferencia máxima = 0.2 %
-pulso de 0.2 ms: X(0) = 0.20 ms (área), primer cero en 4910 Hz (1/a = 5000), diferencia máxima = 0.9 %
-```
-
-![El pulso corto reparte su energía en un rango de frecuencias cinco veces mayor](./figures/m10-espectro.png)
-
-Por eso una conexión rápida necesita más ancho de banda: mandar más datos por segundo es mandar pulsos más cortos.
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(X(0) = 1\) para cualquier \(a\) | Confundiste altura con área | \(X(0)\) es el área: altura por ancho. |
-| Queda una \(j\) en el resultado | No la cancelaste | \(\frac{2j\operatorname{sen}}{j\omega}\): la \(j\) se va. |
-| Primer cero en \(\frac{\pi}{a}\) | Igualaste \(\omega a = \pi\) | El argumento es \(\omega a/2\): el cero está en \(\frac{2\pi}{a}\). |
-
 ### Tema 5: Práctica de Transformada de Fourier y filtros · Integración · 60 min
 
 #### Explicación
@@ -336,6 +263,79 @@ Un compañero evaluó \(X(s) = \frac{1}{s-2}\) en \(s = j\omega\) y dijo que esa
 La señal crece sin límite y la integral de Fourier no converge: no existe. Laplace sí funciona, porque multiplica por \(e^{-\sigma t}\), pero solo con \(\sigma>2\). El cambio \(s = j\omega\) (\(\sigma = 0\)) vale únicamente si el eje imaginario está dentro de la región de convergencia.
 
 </details>
+
+## Taller 10: Por qué lo corto en el tiempo es ancho en frecuencia
+
+> **Qué vas a resolver:** el espectro de un pulso de altura 1 y ancho \(a\), y una regla que limita a todas las comunicaciones: a pulsos más cortos, más ancho de banda.
+
+### Paso 1. La integral, sin saltos
+
+El pulso vale 1 entre \(-\frac a2\) y \(\frac a2\):
+
+\[
+X = \int_{-a/2}^{a/2}e^{-j\omega t}dt = \left[\frac{e^{-j\omega t}}{-j\omega}\right]_{-a/2}^{a/2} = \frac{e^{j\omega a/2}-e^{-j\omega a/2}}{j\omega}
+\]
+
+Euler dice que \(e^{j\theta}-e^{-j\theta} = 2j\operatorname{sen}\theta\). La \(j\) se cancela:
+
+\[
+X(j\omega) = \frac{2\operatorname{sen}(\omega a/2)}{\omega}
+\]
+
+### Paso 2. Leer la fórmula
+
+- **En el centro** (\(\omega\to0\)): \(\operatorname{sen}(\omega a/2)\approx\omega a/2\), así que \(X = a\). Es el área del pulso. Siempre es así: \(X(0)\) es el área de la señal.
+- **Primer cero:** \(\omega a/2 = \pi\), o sea \(\omega = \frac{2\pi}{a}\), que en hertz es \(f = \frac1a\).
+
+Con \(a = 1\) ms el primer cero está en 1000 Hz. Con \(a = 0{,}1\) ms, en 10 000 Hz: diez veces más corto, diez veces más ancho.
+
+### Paso 3. Compruébalo con la FFT
+
+La FFT es el método rápido con que las computadoras calculan espectros a partir de muestras.
+
+`taller10.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+fs = 200_000                                   # muestras por segundo
+t = np.arange(-0.05, 0.05, 1 / fs)
+for a in (1e-3, 2e-4):
+    x = np.where(abs(t) < a / 2, 1.0, 0.0)
+    X = abs(np.fft.rfft(x)) / fs               # dividir entre fs aproxima la integral
+    f = np.fft.rfftfreq(len(t), 1 / fs)
+    cero = f[np.where(X < 0.02 * X[0])[0][0]]
+    teo = a * abs(np.sinc(f * a))
+    print(f"pulso de {a * 1000:.1f} ms: X(0) = {X[0] * 1000:.2f} ms (área), primer cero en {cero:.0f} Hz (1/a = {1 / a:.0f}), diferencia máxima = {abs(X - teo).max() / a * 100:.1f} %")
+    plt.plot(f, X / X[0], label=f"pulso de {a * 1000:.1f} ms")
+plt.xlim(0, 10_000)
+plt.xlabel("frecuencia (Hz)")
+plt.ylabel("espectro (normalizado)")
+plt.legend()
+plt.savefig("m10-espectro.png")
+```
+
+```bash
+python3 taller10.py
+```
+
+```salida
+pulso de 1.0 ms: X(0) = 1.00 ms (área), primer cero en 990 Hz (1/a = 1000), diferencia máxima = 0.2 %
+pulso de 0.2 ms: X(0) = 0.20 ms (área), primer cero en 4910 Hz (1/a = 5000), diferencia máxima = 0.9 %
+```
+
+![El pulso corto reparte su energía en un rango de frecuencias cinco veces mayor](./figures/m10-espectro.png)
+
+Por eso una conexión rápida necesita más ancho de banda: mandar más datos por segundo es mandar pulsos más cortos.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(X(0) = 1\) para cualquier \(a\) | Confundiste altura con área | \(X(0)\) es el área: altura por ancho. |
+| Queda una \(j\) en el resultado | No la cancelaste | \(\frac{2j\operatorname{sen}}{j\omega}\): la \(j\) se va. |
+| Primer cero en \(\frac{\pi}{a}\) | Igualaste \(\omega a = \pi\) | El argumento es \(\omega a/2\): el cero está en \(\frac{2\pi}{a}\). |
 
 ## Resumen de fórmulas
 \(X(j\omega) = \int_{-\infty}^\infty x(t)e^{-j\omega t}dt\); \(Y(j\omega) = H(j\omega)X(j\omega)\).

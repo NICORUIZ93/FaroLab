@@ -120,6 +120,65 @@ Un multímetro True-RMS de ancho de banda amplio mide **la fundamental más todo
 
 ---
 
+### Tema 3: Práctica de inversores monofásicos y trifásicos · Experto · 40 min
+
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Puente H monofásico SPWM)**
+
+Un puente H monofásico alimentado por \(V_{DC} = 350\ \text{V}\) debe entregar una componente fundamental de \(V_{1,\text{rms}} = 220\ \text{V}\) a \(50\ \text{Hz}\) en zona lineal. Calcula \(V_{1,\text{pico}}\) y el índice de modulación \(m_a\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Tensión pico fundamental y \(m_a\):**
+   $$V_{1,\text{pico}} = 220\sqrt{2} \approx 311{,}13\ \text{V}$$
+   $$m_a = \frac{V_{1,\text{pico}}}{V_{DC}} = \frac{311{,}13}{350} \approx 0{,}8889$$
+2. **Comprobación física:** \(m_a = 0{,}889 < 1\), operando en región lineal sin sobremodulación y dejando \(\sim 11\%\) de reserva para regulación ante caídas del bus.
+
+</details>
+
+**Ejercicio 2 (Nivel 2 · Onda cuadrada y cálculo exacto de THD)**
+
+Un puente H en modo onda cuadrada (\(\pm V_{DC}\)) con \(V_{DC} = 48\ \text{V}\) alimenta una carga. Calcula \(V_{\text{rms}}\), \(V_{1,\text{rms}}\), los armónicos \(V_{3,\text{rms}}\) y \(V_{5,\text{rms}}\), y la \(\text{THD}_V\) total exacta.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Valor RMS total y fundamental:**
+   $$V_{\text{rms}} = V_{DC} = 48{,}0\ \text{V}$$
+   $$V_{1,\text{rms}} = \frac{4 V_{DC}}{\pi \sqrt{2}} = \frac{4 \times 48}{\pi \sqrt{2}} \approx 43{,}215\ \text{V}$$
+2. **Armónicos impares y THD:**
+   $$V_{3,\text{rms}} = \frac{V_{1,\text{rms}}}{3} \approx 14{,}405\ \text{V}, \qquad V_{5,\text{rms}} = \frac{V_{1,\text{rms}}}{5} \approx 8{,}643\ \text{V}$$
+   $$\text{THD}_V = \sqrt{\left(\frac{V_{\text{rms}}}{V_{1,\text{rms}}}\right)^2 - 1} = \sqrt{\left(\frac{48{,}0}{43{,}215}\right)^2 - 1} = \sqrt{\frac{\pi^2}{8} - 1} \approx 0{,}4834 = 48{,}34\%$$
+3. **Comprobación física:** La \(\text{THD}_V\) de una onda cuadrada simétrica es una constante universal (\(48{,}34\%\)), independiente de \(V_{DC}\) o la frecuencia.
+
+</details>
+
+**Ejercicio 3 (Nivel 3 · Puente H unipolar sobre carga R-L)**
+
+Un inversor puente H con SPWM unipolar (\(V_{DC} = 400\ \text{V}\), \(m_a = 0{,}80\), \(f_1 = 50\ \text{Hz}\), \(f_s = 20\ \text{kHz}\)) alimenta una carga \(R = 10\ \Omega\) en serie con \(L = 15\ \text{mH}\). Calcula: (a) la frecuencia del primer grupo armónico dominante, (b) \(V_{1,\text{rms}}\), \(I_{1,\text{rms}}\), el factor de potencia \(\cos\phi_1\) y la potencia activa \(P\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Frecuencia armónica dominante:**
+   En SPWM unipolar los armónicos alrededor de \(f_s\) se cancelan, apareciendo el primer grupo en \(2 f_s = 40\ \text{kHz}\).
+2. **Análisis fundamental a \(50\ \text{Hz}\):**
+   $$V_{1,\text{rms}} = \frac{m_a V_{DC}}{\sqrt{2}} = \frac{0{,}80 \times 400}{\sqrt{2}} \approx 226{,}27\ \text{V}$$
+   $$X_L = 2\pi (50)(0{,}015) \approx 4{,}712\ \Omega, \qquad |Z_1| = \sqrt{10^2 + 4{,}712^2} \approx 11{,}055\ \Omega$$
+   $$I_{1,\text{rms}} = \frac{226{,}27}{11{,}055} \approx 20{,}47\ \text{A}$$
+   $$\cos\phi_1 = \frac{R}{|Z_1|} = \frac{10}{11{,}055} \approx 0{,}9046, \qquad P = I_{1,\text{rms}}^2 R = (20{,}468)^2 \times 10 \approx 4189{,}5\ \text{W}$$
+3. **Comprobación física:** \(V_{1,\text{rms}} I_{1,\text{rms}} \cos\phi_1 = 226{,}27 \times 20{,}468 \times 0{,}9046 = 4189{,}5\ \text{W}\), y la reactancia de la carga a \(40\ \text{kHz}\) es \(X_{L,40\text{k}} = 3770\ \Omega\), filtrando casi por completo la corriente de conmutación.
+
+</details>
+
+![Cuadro resumen de inversores monofásicos y trifásicos: modulación cuadrada, SPWM bipolar, unipolar y tiempo muerto](/content/figures/eng-editorial/ep-m8-guia-inversores.svg)
+
+#### Ejemplos
+
+---
+
 ## Taller 8: Fabricar 120 V con una fuente continua
 
 > **Qué vas a resolver:** un puente H con 200 V debe dar 120 V eficaces a 60 Hz sobre 20 Ω. Calculas \(m_a\) y comparas la onda cuadrada con el SPWM antes y después del filtro.
@@ -189,65 +248,6 @@ El mismo filtro no arregla la onda cuadrada: su primera basura está en 180 Hz, 
 | \(m_a = 0{,}6\) | Dividiste el valor eficaz | Se usa el pico: \(120\sqrt2\). |
 | \(m_a = 1{,}13\) con fuente de 150 V | No alcanza | Sube la fuente: sobremodular trae armónicos bajos. |
 | Los dos interruptores de una rama explotan | Condujeron a la vez | Falta el tiempo muerto del módulo 2. |
-
-### Tema 3: Práctica de inversores monofásicos y trifásicos · Experto · 40 min
-
-#### Explicación
-
-**Ejercicio 1 (Nivel 1 · Puente H monofásico SPWM)**
-
-Un puente H monofásico alimentado por \(V_{DC} = 350\ \text{V}\) debe entregar una componente fundamental de \(V_{1,\text{rms}} = 220\ \text{V}\) a \(50\ \text{Hz}\) en zona lineal. Calcula \(V_{1,\text{pico}}\) y el índice de modulación \(m_a\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Tensión pico fundamental y \(m_a\):**
-   $$V_{1,\text{pico}} = 220\sqrt{2} \approx 311{,}13\ \text{V}$$
-   $$m_a = \frac{V_{1,\text{pico}}}{V_{DC}} = \frac{311{,}13}{350} \approx 0{,}8889$$
-2. **Comprobación física:** \(m_a = 0{,}889 < 1\), operando en región lineal sin sobremodulación y dejando \(\sim 11\%\) de reserva para regulación ante caídas del bus.
-
-</details>
-
-**Ejercicio 2 (Nivel 2 · Onda cuadrada y cálculo exacto de THD)**
-
-Un puente H en modo onda cuadrada (\(\pm V_{DC}\)) con \(V_{DC} = 48\ \text{V}\) alimenta una carga. Calcula \(V_{\text{rms}}\), \(V_{1,\text{rms}}\), los armónicos \(V_{3,\text{rms}}\) y \(V_{5,\text{rms}}\), y la \(\text{THD}_V\) total exacta.
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Valor RMS total y fundamental:**
-   $$V_{\text{rms}} = V_{DC} = 48{,}0\ \text{V}$$
-   $$V_{1,\text{rms}} = \frac{4 V_{DC}}{\pi \sqrt{2}} = \frac{4 \times 48}{\pi \sqrt{2}} \approx 43{,}215\ \text{V}$$
-2. **Armónicos impares y THD:**
-   $$V_{3,\text{rms}} = \frac{V_{1,\text{rms}}}{3} \approx 14{,}405\ \text{V}, \qquad V_{5,\text{rms}} = \frac{V_{1,\text{rms}}}{5} \approx 8{,}643\ \text{V}$$
-   $$\text{THD}_V = \sqrt{\left(\frac{V_{\text{rms}}}{V_{1,\text{rms}}}\right)^2 - 1} = \sqrt{\left(\frac{48{,}0}{43{,}215}\right)^2 - 1} = \sqrt{\frac{\pi^2}{8} - 1} \approx 0{,}4834 = 48{,}34\%$$
-3. **Comprobación física:** La \(\text{THD}_V\) de una onda cuadrada simétrica es una constante universal (\(48{,}34\%\)), independiente de \(V_{DC}\) o la frecuencia.
-
-</details>
-
-**Ejercicio 3 (Nivel 3 · Puente H unipolar sobre carga R-L)**
-
-Un inversor puente H con SPWM unipolar (\(V_{DC} = 400\ \text{V}\), \(m_a = 0{,}80\), \(f_1 = 50\ \text{Hz}\), \(f_s = 20\ \text{kHz}\)) alimenta una carga \(R = 10\ \Omega\) en serie con \(L = 15\ \text{mH}\). Calcula: (a) la frecuencia del primer grupo armónico dominante, (b) \(V_{1,\text{rms}}\), \(I_{1,\text{rms}}\), el factor de potencia \(\cos\phi_1\) y la potencia activa \(P\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Frecuencia armónica dominante:**
-   En SPWM unipolar los armónicos alrededor de \(f_s\) se cancelan, apareciendo el primer grupo en \(2 f_s = 40\ \text{kHz}\).
-2. **Análisis fundamental a \(50\ \text{Hz}\):**
-   $$V_{1,\text{rms}} = \frac{m_a V_{DC}}{\sqrt{2}} = \frac{0{,}80 \times 400}{\sqrt{2}} \approx 226{,}27\ \text{V}$$
-   $$X_L = 2\pi (50)(0{,}015) \approx 4{,}712\ \Omega, \qquad |Z_1| = \sqrt{10^2 + 4{,}712^2} \approx 11{,}055\ \Omega$$
-   $$I_{1,\text{rms}} = \frac{226{,}27}{11{,}055} \approx 20{,}47\ \text{A}$$
-   $$\cos\phi_1 = \frac{R}{|Z_1|} = \frac{10}{11{,}055} \approx 0{,}9046, \qquad P = I_{1,\text{rms}}^2 R = (20{,}468)^2 \times 10 \approx 4189{,}5\ \text{W}$$
-3. **Comprobación física:** \(V_{1,\text{rms}} I_{1,\text{rms}} \cos\phi_1 = 226{,}27 \times 20{,}468 \times 0{,}9046 = 4189{,}5\ \text{W}\), y la reactancia de la carga a \(40\ \text{kHz}\) es \(X_{L,40\text{k}} = 3770\ \Omega\), filtrando casi por completo la corriente de conmutación.
-
-</details>
-
-![Cuadro resumen de inversores monofásicos y trifásicos: modulación cuadrada, SPWM bipolar, unipolar y tiempo muerto](/content/figures/eng-editorial/ep-m8-guia-inversores.svg)
-
-#### Ejemplos
-
----
 
 ## 6. Resumen de fórmulas
 

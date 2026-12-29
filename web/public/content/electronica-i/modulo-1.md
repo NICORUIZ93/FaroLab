@@ -130,64 +130,6 @@ paso: La ganancia del inversor es \(-R_f/R_1\).
 paso: \(-9\cdot0{,}4=-3{,}6\) V.
 ```
 
-## Taller 1: Adaptar un sensor a un microcontrolador
-
-> **Qué vas a resolver:** un sensor entrega de 0 a 100 mV y el conversor del microcontrolador lee de 0 a 5 V. Diseñas el amplificador, calculas qué pasa si el sensor se pasa y cuánto influyen las resistencias reales.
-
-### Paso 1. La ganancia
-
-\(\frac{5}{0.1} = 50\). Se usa el **no inversor**, porque la salida debe ser positiva: \(1+\frac{R_f}{R_1} = 50\), así que \(R_f = 49R_1\). Con \(R_1 = 1\) kΩ hacen falta 49 kΩ. El valor comercial más cercano es 47 kΩ: ganancia **48**.
-
-### Paso 2. Tres puntos
-
-| Sensor | Salida | ¿Válida? |
-|---|---|---|
-| 50 mV | 2.4 V | Sí |
-| 100 mV | 4.8 V | Sí |
-| 150 mV | 7.2 V | No: con fuente de 5 V se queda en 5 V |
-
-Quedarse un poco por debajo de 5 V es bueno: deja margen antes del límite.
-
-### Paso 3. Las resistencias no son exactas
-
-Con tolerancia de 1 %, la peor ganancia es \(1+\frac{47\cdot1.01}{0.99} = 48.95\) y la menor \(1+\frac{47\cdot0.99}{1.01} = 47.07\). Casi ±2 %: el error **se suma**. Por eso se calibra por programa.
-
-### Paso 4. Compruébalo
-
-`taller1.py`
-
-```python
-import numpy as np
-
-R1, Rf, Vcc = 1e3, 47e3, 5.0
-salida = lambda v, r1=R1, rf=Rf: np.clip(v * (1 + rf / r1), 0, Vcc)
-for mv in (50, 100, 150):
-    print(f"sensor {mv:3d} mV -> {salida(mv / 1000):.2f} V   lectura de 10 bits: {round(salida(mv / 1000) / Vcc * 1023)}")
-
-azar = np.random.default_rng(0)
-g = 1 + Rf * azar.uniform(0.99, 1.01, 10_000) / (R1 * azar.uniform(0.99, 1.01, 10_000))
-print(f"10 000 placas con resistencias de 1 %: ganancia entre {g.min():.2f} y {g.max():.2f}; el 95 % entre {np.percentile(g, 2.5):.2f} y {np.percentile(g, 97.5):.2f}")
-```
-
-```bash
-python3 taller1.py
-```
-
-```salida
-sensor  50 mV -> 2.40 V   lectura de 10 bits: 491
-sensor 100 mV -> 4.80 V   lectura de 10 bits: 982
-sensor 150 mV -> 5.00 V   lectura de 10 bits: 1023
-10 000 placas con resistencias de 1 %: ganancia entre 47.08 y 48.94; el 95 % entre 47.28 y 48.73
-```
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| Ganancia 47 | Usaste la fórmula del inversor | El no inversor suma 1: \(1+\frac{R_f}{R_1}\). |
-| Salida pegada en 5 V o en 0 V | \(v_+\) y \(v_-\) intercambiadas | \(R_f\) va siempre a la entrada (−). |
-| Con 5 V de fuente solo llega a 3.5 V | Ese op-amp no alcanza sus extremos | Busca uno *rail-to-rail*, que sí llega casi a la fuente. |
-
 ### Tema 3: Práctica de amplificador inversor, no inversor y sumador · Aplicación · 60 min
 
 #### Explicación
@@ -348,6 +290,64 @@ Un alumno usó \(v_+ = v_-\) en un circuito donde la salida regresa a la entrada
 Esa igualdad no es una propiedad del amplificador: la consigue la realimentación negativa, que corrige cada diferencia. Con realimentación positiva la diferencia se **refuerza** y la salida se va a un extremo. Ese circuito es un comparador con histéresis: se analiza preguntando cuánto vale \(v_+\) con la salida arriba y con la salida abajo.
 
 </details>
+
+## Taller 1: Adaptar un sensor a un microcontrolador
+
+> **Qué vas a resolver:** un sensor entrega de 0 a 100 mV y el conversor del microcontrolador lee de 0 a 5 V. Diseñas el amplificador, calculas qué pasa si el sensor se pasa y cuánto influyen las resistencias reales.
+
+### Paso 1. La ganancia
+
+\(\frac{5}{0.1} = 50\). Se usa el **no inversor**, porque la salida debe ser positiva: \(1+\frac{R_f}{R_1} = 50\), así que \(R_f = 49R_1\). Con \(R_1 = 1\) kΩ hacen falta 49 kΩ. El valor comercial más cercano es 47 kΩ: ganancia **48**.
+
+### Paso 2. Tres puntos
+
+| Sensor | Salida | ¿Válida? |
+|---|---|---|
+| 50 mV | 2.4 V | Sí |
+| 100 mV | 4.8 V | Sí |
+| 150 mV | 7.2 V | No: con fuente de 5 V se queda en 5 V |
+
+Quedarse un poco por debajo de 5 V es bueno: deja margen antes del límite.
+
+### Paso 3. Las resistencias no son exactas
+
+Con tolerancia de 1 %, la peor ganancia es \(1+\frac{47\cdot1.01}{0.99} = 48.95\) y la menor \(1+\frac{47\cdot0.99}{1.01} = 47.07\). Casi ±2 %: el error **se suma**. Por eso se calibra por programa.
+
+### Paso 4. Compruébalo
+
+`taller1.py`
+
+```python
+import numpy as np
+
+R1, Rf, Vcc = 1e3, 47e3, 5.0
+salida = lambda v, r1=R1, rf=Rf: np.clip(v * (1 + rf / r1), 0, Vcc)
+for mv in (50, 100, 150):
+    print(f"sensor {mv:3d} mV -> {salida(mv / 1000):.2f} V   lectura de 10 bits: {round(salida(mv / 1000) / Vcc * 1023)}")
+
+azar = np.random.default_rng(0)
+g = 1 + Rf * azar.uniform(0.99, 1.01, 10_000) / (R1 * azar.uniform(0.99, 1.01, 10_000))
+print(f"10 000 placas con resistencias de 1 %: ganancia entre {g.min():.2f} y {g.max():.2f}; el 95 % entre {np.percentile(g, 2.5):.2f} y {np.percentile(g, 97.5):.2f}")
+```
+
+```bash
+python3 taller1.py
+```
+
+```salida
+sensor  50 mV -> 2.40 V   lectura de 10 bits: 491
+sensor 100 mV -> 4.80 V   lectura de 10 bits: 982
+sensor 150 mV -> 5.00 V   lectura de 10 bits: 1023
+10 000 placas con resistencias de 1 %: ganancia entre 47.08 y 48.94; el 95 % entre 47.28 y 48.73
+```
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| Ganancia 47 | Usaste la fórmula del inversor | El no inversor suma 1: \(1+\frac{R_f}{R_1}\). |
+| Salida pegada en 5 V o en 0 V | \(v_+\) y \(v_-\) intercambiadas | \(R_f\) va siempre a la entrada (−). |
+| Con 5 V de fuente solo llega a 3.5 V | Ese op-amp no alcanza sus extremos | Busca uno *rail-to-rail*, que sí llega casi a la fuente. |
 
 ## Resumen de fórmulas
 

@@ -67,79 +67,6 @@ paso: Aplica \(\lim_{s\to0}sF(s)\).
 paso: \(sF=10/(s+2)\to5\).
 ```
 
-## Taller 6: Una ecuación diferencial resuelta con álgebra
-
-> **Qué vas a resolver:** \(\ddot y + 5\dot y + 6y = 12\) con \(y(0)=1\) y \(\dot y(0)=2\). La transformas, hallas el valor final sin resolverla y ves cuándo ese atajo miente.
-
-### Paso 1. Transformar término por término
-
-| Término | Transformada |
-|---|---|
-| \(\ddot y\) | \(s^2Y - s\cdot1 - 2\) |
-| \(5\dot y\) | \(5(sY - 1) = 5sY - 5\) |
-| \(6y\) | \(6Y\) |
-| \(12\) | \(\frac{12}{s}\) |
-
-### Paso 2. Agrupar y despejar
-
-Junta lo que tiene \(Y\) y pasa lo demás al otro lado con el signo cambiado:
-
-\[
-(s^2+5s+6)Y = \frac{12}{s} + s + 2 + 5 = \frac{12}{s} + s + 7
-\]
-
-Con denominador común \(s\): \(Y = \frac{s^2+7s+12}{s(s+2)(s+3)}\). El numerador también se factoriza: \((s+3)(s+4)\). Se cancela \((s+3)\) y queda
-
-\[
-Y = \frac{s+4}{s(s+2)}
-\]
-
-### Paso 3. Valor inicial y final sin resolver
-
-- Final: \(\lim_{s\to0}sY = \frac{0+4}{0+2} = 2\). Tiene sentido: en reposo, \(6y = 12\).
-- Inicial: \(\lim_{s\to\infty}sY = \lim\frac{s+4}{s+2} = 1\). Es la condición inicial que te dieron.
-
-### Paso 4. Cuándo el atajo miente
-
-Para \(F(s) = \frac{1}{s-1}\), la fórmula da \(\lim_{s\to0}\frac{s}{s-1} = 0\). Pero \(f(t) = e^{t}\), que crece sin límite. El teorema solo vale si los polos de \(sF(s)\) están a la izquierda. **Primero se miran los polos y después se usa el atajo.**
-
-### Paso 5. Compruébalo
-
-`taller6.py`
-
-```python
-import numpy as np
-from scipy.integrate import solve_ivp
-import sympy as sp
-
-s, t = sp.symbols("s t", positive=True)
-Y = (12 / s + s + 7) / (s**2 + 5 * s + 6)
-print("Y simplificada:", sp.factor(sp.simplify(Y)))
-y = sp.inverse_laplace_transform(sp.simplify(Y), s, t)
-print("y(t) =", sp.simplify(y))
-
-num = solve_ivp(lambda q, v: [v[1], 12 - 5 * v[1] - 6 * v[0]], (0, 6), [1, 2], t_eval=[0, 0.5, 6], rtol=1e-9).y[0]
-print("simulada:", np.round(num, 4), "  fórmula:", [round(float(y.subs(t, q)), 4) for q in (1e-9, 0.5, 6)])
-```
-
-```bash
-python3 taller6.py
-```
-
-```salida
-Y simplificada: (s + 4)/(s*(s + 2))
-y(t) = 2 - exp(-2*t)
-simulada: [1.     1.6321 2.    ]   fórmula: [1.0, 1.6321, 2.0]
-```
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(\frac{12}{s} + s + 2\) a la derecha | Olvidaste el \(y(0)\) de \(5\dot y\) | Cada derivada trae su condición inicial: falta \(+5\). |
-| Valor final 12 | No dividiste entre 6 | En reposo \(6y = 12\), entonces \(y = 2\). |
-| Valor final finito para algo que crece | Usaste el teorema con un polo a la derecha | Revisa los polos antes. |
-
 ### Tema 2: Práctica de propiedades de desplazamiento, derivada y valor final · Aplicación · 60 min
 
 #### Explicación
@@ -238,6 +165,79 @@ Un compañero aplicó el teorema del valor final a \(X(s) = \frac{1}{s(s-1)}\) y
 La cuenta da \(-1\), pero \(x(t) = e^t-1\) crece sin límite. El teorema solo vale si todos los polos de \(sX(s)\) tienen parte real negativa, y aquí hay uno en \(+1\). Revisa los polos **antes** de usarlo.
 
 </details>
+
+## Taller 6: Una ecuación diferencial resuelta con álgebra
+
+> **Qué vas a resolver:** \(\ddot y + 5\dot y + 6y = 12\) con \(y(0)=1\) y \(\dot y(0)=2\). La transformas, hallas el valor final sin resolverla y ves cuándo ese atajo miente.
+
+### Paso 1. Transformar término por término
+
+| Término | Transformada |
+|---|---|
+| \(\ddot y\) | \(s^2Y - s\cdot1 - 2\) |
+| \(5\dot y\) | \(5(sY - 1) = 5sY - 5\) |
+| \(6y\) | \(6Y\) |
+| \(12\) | \(\frac{12}{s}\) |
+
+### Paso 2. Agrupar y despejar
+
+Junta lo que tiene \(Y\) y pasa lo demás al otro lado con el signo cambiado:
+
+\[
+(s^2+5s+6)Y = \frac{12}{s} + s + 2 + 5 = \frac{12}{s} + s + 7
+\]
+
+Con denominador común \(s\): \(Y = \frac{s^2+7s+12}{s(s+2)(s+3)}\). El numerador también se factoriza: \((s+3)(s+4)\). Se cancela \((s+3)\) y queda
+
+\[
+Y = \frac{s+4}{s(s+2)}
+\]
+
+### Paso 3. Valor inicial y final sin resolver
+
+- Final: \(\lim_{s\to0}sY = \frac{0+4}{0+2} = 2\). Tiene sentido: en reposo, \(6y = 12\).
+- Inicial: \(\lim_{s\to\infty}sY = \lim\frac{s+4}{s+2} = 1\). Es la condición inicial que te dieron.
+
+### Paso 4. Cuándo el atajo miente
+
+Para \(F(s) = \frac{1}{s-1}\), la fórmula da \(\lim_{s\to0}\frac{s}{s-1} = 0\). Pero \(f(t) = e^{t}\), que crece sin límite. El teorema solo vale si los polos de \(sF(s)\) están a la izquierda. **Primero se miran los polos y después se usa el atajo.**
+
+### Paso 5. Compruébalo
+
+`taller6.py`
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+import sympy as sp
+
+s, t = sp.symbols("s t", positive=True)
+Y = (12 / s + s + 7) / (s**2 + 5 * s + 6)
+print("Y simplificada:", sp.factor(sp.simplify(Y)))
+y = sp.inverse_laplace_transform(sp.simplify(Y), s, t)
+print("y(t) =", sp.simplify(y))
+
+num = solve_ivp(lambda q, v: [v[1], 12 - 5 * v[1] - 6 * v[0]], (0, 6), [1, 2], t_eval=[0, 0.5, 6], rtol=1e-9).y[0]
+print("simulada:", np.round(num, 4), "  fórmula:", [round(float(y.subs(t, q)), 4) for q in (1e-9, 0.5, 6)])
+```
+
+```bash
+python3 taller6.py
+```
+
+```salida
+Y simplificada: (s + 4)/(s*(s + 2))
+y(t) = 2 - exp(-2*t)
+simulada: [1.     1.6321 2.    ]   fórmula: [1.0, 1.6321, 2.0]
+```
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\frac{12}{s} + s + 2\) a la derecha | Olvidaste el \(y(0)\) de \(5\dot y\) | Cada derivada trae su condición inicial: falta \(+5\). |
+| Valor final 12 | No dividiste entre 6 | En reposo \(6y = 12\), entonces \(y = 2\). |
+| Valor final finito para algo que crece | Usaste el teorema con un polo a la derecha | Revisa los polos antes. |
 
 ## Resumen de fórmulas
 \(\mathcal{L}\{f'(t)\} = sF(s) - f(0^-)\), \(\mathcal{L}\{e^{-at}f(t)\} = F(s+a)\), \(f(\infty) = \lim_{s\to 0} sF(s)\).

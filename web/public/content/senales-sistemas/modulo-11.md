@@ -178,6 +178,94 @@ Con \(f_s = 8\) kHz y \(N = 1024\), ¿cada cuántos Hz hay un punto?
 
 </details>
 
+### Tema 5: Práctica de muestreo Nyquist, Transformada Z y filtros digitales · Experto · 60 min
+
+#### Explicación
+
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
+**Ejercicio 1 (Nivel 1 · Básico)**
+
+![Frecuencia mínima de muestreo](/content/figures/senales/senales-sistemas-m11-fig2-187.svg)
+
+Una señal contiene frecuencias hasta \(f_{\max} = 4\,\text{kHz}\). ¿Cuál es su frecuencia mínima de Nyquist?
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+- **Regla aplicada y por qué:** Teorema de muestreo de Nyquist-Shannon: para evitar aliasing y poder reconstruir una señal limitada en banda a \(f_{\max}\), la frecuencia de muestreo debe satisfacer \(f_s > 2 f_{\max}\).
+- **Desarrollo paso a paso:** \(f_s > 2(4\,\text{kHz}) = \mathbf{8\,\text{kHz}}\).
+- **Comprobación:** \(8\,\text{kHz} / 2 = 4\,\text{kHz} = f_{\max}\); con cualquier \(f_s \le 8\,\text{kHz}\) las réplicas espectrales se solapan o tocan en \(4\,\text{kHz}\).
+
+</details>
+
+**Ejercicio 2 (Nivel 1 · Básico)**
+
+![Transformada Z de exponencial discreta](/content/figures/senales/senales-sistemas-m11-fig3-187.svg)
+
+Calcula \(X(z)\) de \(x[n] = 3(0.5)^n u[n]\) y su polo.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+- **Regla aplicada y por qué:** Par básico de Transformada Z causal: \(\mathcal{Z}\{a^n u[n]\} = \frac{1}{1 - a z^{-1}} = \frac{z}{z - a}\) con ROC \(|z| > |a|\).
+- **Desarrollo paso a paso:** \(X(z) = \mathbf{\frac{3z}{z - 0.5}}\), polo en \(\mathbf{z = 0.5}\) (dentro del círculo unitario \(\implies\) estable).
+- **Comprobación:** \(|z_p| = 0.5 < 1\), por lo que el círculo unitario \(|z|=1\) pertenece a la ROC \(|z| > 0.5\) y la secuencia \(x[n]\) es absolutamente sumable.
+
+</details>
+
+**Ejercicio 3 (Nivel 2 · Intermedio)**
+
+![Ecuación en diferencias a H(z)](/content/figures/senales/senales-sistemas-m11-fig4-187.svg)
+
+Un filtro digital cumple \(y[n] = 0.8 y[n - 1] + 0.2 x[n]\). Halla \(H(z) = Y(z)/X(z)\) y determina si es estable.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+- **Regla aplicada y por qué:** Propiedad de desplazamiento en el tiempo de la Transformada Z (reposo inicial): \(\mathcal{Z}\{y[n - 1]\} = z^{-1} Y(z)\); un sistema causal discreto es BIBO estable si todos sus polos cumplen \(|z_k| < 1\).
+- **Desarrollo paso a paso:** \(Y(z)(1 - 0.8z^{-1}) = 0.2 X(z) \implies \mathbf{H(z) = \frac{0.2 z}{z - 0.8}}\). Polo en \(0.8 < 1 \implies\) **estable**.
+- **Comprobación:** El único polo está en \(z = 0.8\) (\(|z| < 1\)) y la ganancia DC en \(z = 1\) es \(H(1) = 0.2 / 0.2 = 1\) (filtro pasa-bajas exponencial de ganancia unitaria).
+
+</details>
+
+**Ejercicio 4 (Nivel 3 · Examen)**
+
+![Mapeo s → z](/content/figures/senales/senales-sistemas-m11-fig5-187.svg)
+
+Un polo continuo está en \(s = -2\) y se muestrea cada \(T = 0.1\,\text{s}\). ¿Dónde cae el polo discreto \(z = e^{sT}\)?
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+- **Desarrollo paso a paso:** \(z = e^{-2(0.1)} = e^{-0.2} \approx \mathbf{0.8187}\) (dentro del círculo unitario).
+
+</details>
+
+#### Comprueba que funciona
+
+**Práctica guiada (predice antes de desplegar)**
+Predice dónde cae en el plano \(z\) un polo continuo estable \(s = -2\) tras muestrear con \(T = 0.1\,\text{s}\).
+
+<details>
+<summary>Comprobar predicción</summary>
+
+\(z = e^{-0.2} \approx 0.8187\) (dentro del círculo unitario).
+
+</details>
+
+**Detecta el error**
+
+Un alumno muestreó una senoide de \(6\,\text{kHz}\) a \(8\,\text{kHz}\) y creyó que bastaba por ser mayor. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+Hace falta **más del doble**: más de 12 kHz. A 8 kHz las muestras son idénticas a las de una senoide de \(\lvert6-8\rvert = 2\) kHz, y ningún programa puede distinguirlas después. El filtro va **antes** de muestrear.
+
+</details>
+
 ## Taller 11: Un filtro digital hecho a mano
 
 > **Qué vas a resolver:** predecir a qué frecuencia falsa aparece una vibración mal muestreada, y diseñar el filtro \(y[n] = 0{,}8\,y[n-1] + 0{,}2\,x[n]\) sabiendo exactamente qué hace.
@@ -267,94 +355,6 @@ Mira el precio: la curva filtrada llega tarde al salto. Un número más cercano 
 | Frecuencia falsa de 14 kHz | Sumaste en vez de restar | Es la distancia al múltiplo más cercano: \(8-6\). |
 | Ganancia en continua 0,2 | Evaluaste \(z=0\) | La señal constante es \(z=1\). |
 | Polo en 1,25 | Dividiste 1 entre 0,8 | \(z - 0{,}8 = 0\) da \(z = 0{,}8\). |
-
-### Tema 5: Práctica de muestreo Nyquist, Transformada Z y filtros digitales · Experto · 60 min
-
-#### Explicación
-
-Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
-
-#### Ejemplos
-**Ejercicio 1 (Nivel 1 · Básico)**
-
-![Frecuencia mínima de muestreo](/content/figures/senales/senales-sistemas-m11-fig2-187.svg)
-
-Una señal contiene frecuencias hasta \(f_{\max} = 4\,\text{kHz}\). ¿Cuál es su frecuencia mínima de Nyquist?
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-- **Regla aplicada y por qué:** Teorema de muestreo de Nyquist-Shannon: para evitar aliasing y poder reconstruir una señal limitada en banda a \(f_{\max}\), la frecuencia de muestreo debe satisfacer \(f_s > 2 f_{\max}\).
-- **Desarrollo paso a paso:** \(f_s > 2(4\,\text{kHz}) = \mathbf{8\,\text{kHz}}\).
-- **Comprobación:** \(8\,\text{kHz} / 2 = 4\,\text{kHz} = f_{\max}\); con cualquier \(f_s \le 8\,\text{kHz}\) las réplicas espectrales se solapan o tocan en \(4\,\text{kHz}\).
-
-</details>
-
-**Ejercicio 2 (Nivel 1 · Básico)**
-
-![Transformada Z de exponencial discreta](/content/figures/senales/senales-sistemas-m11-fig3-187.svg)
-
-Calcula \(X(z)\) de \(x[n] = 3(0.5)^n u[n]\) y su polo.
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-- **Regla aplicada y por qué:** Par básico de Transformada Z causal: \(\mathcal{Z}\{a^n u[n]\} = \frac{1}{1 - a z^{-1}} = \frac{z}{z - a}\) con ROC \(|z| > |a|\).
-- **Desarrollo paso a paso:** \(X(z) = \mathbf{\frac{3z}{z - 0.5}}\), polo en \(\mathbf{z = 0.5}\) (dentro del círculo unitario \(\implies\) estable).
-- **Comprobación:** \(|z_p| = 0.5 < 1\), por lo que el círculo unitario \(|z|=1\) pertenece a la ROC \(|z| > 0.5\) y la secuencia \(x[n]\) es absolutamente sumable.
-
-</details>
-
-**Ejercicio 3 (Nivel 2 · Intermedio)**
-
-![Ecuación en diferencias a H(z)](/content/figures/senales/senales-sistemas-m11-fig4-187.svg)
-
-Un filtro digital cumple \(y[n] = 0.8 y[n - 1] + 0.2 x[n]\). Halla \(H(z) = Y(z)/X(z)\) y determina si es estable.
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-- **Regla aplicada y por qué:** Propiedad de desplazamiento en el tiempo de la Transformada Z (reposo inicial): \(\mathcal{Z}\{y[n - 1]\} = z^{-1} Y(z)\); un sistema causal discreto es BIBO estable si todos sus polos cumplen \(|z_k| < 1\).
-- **Desarrollo paso a paso:** \(Y(z)(1 - 0.8z^{-1}) = 0.2 X(z) \implies \mathbf{H(z) = \frac{0.2 z}{z - 0.8}}\). Polo en \(0.8 < 1 \implies\) **estable**.
-- **Comprobación:** El único polo está en \(z = 0.8\) (\(|z| < 1\)) y la ganancia DC en \(z = 1\) es \(H(1) = 0.2 / 0.2 = 1\) (filtro pasa-bajas exponencial de ganancia unitaria).
-
-</details>
-
-**Ejercicio 4 (Nivel 3 · Examen)**
-
-![Mapeo s → z](/content/figures/senales/senales-sistemas-m11-fig5-187.svg)
-
-Un polo continuo está en \(s = -2\) y se muestrea cada \(T = 0.1\,\text{s}\). ¿Dónde cae el polo discreto \(z = e^{sT}\)?
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-- **Desarrollo paso a paso:** \(z = e^{-2(0.1)} = e^{-0.2} \approx \mathbf{0.8187}\) (dentro del círculo unitario).
-
-</details>
-
-#### Comprueba que funciona
-
-**Práctica guiada (predice antes de desplegar)**
-Predice dónde cae en el plano \(z\) un polo continuo estable \(s = -2\) tras muestrear con \(T = 0.1\,\text{s}\).
-
-<details>
-<summary>Comprobar predicción</summary>
-
-\(z = e^{-0.2} \approx 0.8187\) (dentro del círculo unitario).
-
-</details>
-
-**Detecta el error**
-
-Un alumno muestreó una senoide de \(6\,\text{kHz}\) a \(8\,\text{kHz}\) y creyó que bastaba por ser mayor. ¿Dónde está el error?
-
-<details>
-<summary>Ver el error y la corrección</summary>
-
-Hace falta **más del doble**: más de 12 kHz. A 8 kHz las muestras son idénticas a las de una senoide de \(\lvert6-8\rvert = 2\) kHz, y ningún programa puede distinguirlas después. El filtro va **antes** de muestrear.
-
-</details>
 
 ## Resumen de fórmulas
 \(f_s > 2f_{\max}\); \(z = e^{sT}\); estabilidad discreta \(\iff \lvert z_k\rvert < 1\).

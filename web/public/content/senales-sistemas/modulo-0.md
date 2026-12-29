@@ -135,69 +135,6 @@ paso: Integra el cuadrado de la señal desde 0.
 paso: \(\int_0^\infty 9e^{-2t}dt=4{,}5\).
 ```
 
-## Taller 0: ¿Golpe o zumbido? Mide el tamaño de dos señales
-
-> **Qué vas a resolver:** un golpe que se apaga, \(x(t) = 4e^{-2t}u(t)\), y un zumbido que no termina, \(w(t) = 3\cos(2\pi\cdot 60t)\). Decides cuál se mide con energía y cuál con potencia.
-
-### Paso 1. El golpe
-
-La energía es el área de \(x^2\). Primero eleva al cuadrado: \((4e^{-2t})^2 = 16e^{-4t}\) (el 4 se eleva y el exponente se duplica). Después integra desde 0, porque antes no hay señal:
-
-\[
-E = \int_0^\infty 16e^{-4t}\,dt = 16\left[\frac{e^{-4t}}{-4}\right]_0^\infty = 16\left(0 - \frac{1}{-4}\right) = 4\ \text{J}
-\]
-
-Da un número finito: es una **señal de energía**. Si repartes 4 J en un tiempo infinito, la potencia media es 0.
-
-### Paso 2. El zumbido
-
-Aquí el área nunca deja de crecer: energía infinita. Se usa el promedio por segundo. Con \(\cos^2\alpha = \frac{1+\cos 2\alpha}{2}\):
-
-\[
-P = \text{promedio de } 9\cos^2(\cdot) = 9\cdot\frac12 + \underbrace{\text{promedio de }\tfrac92\cos(2\,\cdot)}_{0} = 4{,}5\ \text{W}
-\]
-
-La segunda parte es una onda que pasa el mismo tiempo arriba que abajo, y por eso promedia cero.
-
-### Paso 3. Compruébalo sumando rectángulos
-
-`taller0.py`
-
-```python
-import numpy as np
-
-dt = 1e-5
-t = np.arange(0, 10, dt)
-golpe = 4 * np.exp(-2 * t)
-zumbido = 3 * np.cos(2 * np.pi * 60 * t)
-
-for hasta in (0.5, 1, 5, 10):
-    m = t < hasta
-    eg, ez = np.sum(golpe[m] ** 2) * dt, np.sum(zumbido[m] ** 2) * dt
-    print(f"hasta {hasta:4} s:  golpe E = {eg:.3f} J  P = {eg / hasta:.3f} W   |   zumbido E = {ez:6.2f} J  P = {ez / hasta:.3f} W")
-```
-
-```bash
-python3 taller0.py
-```
-
-```salida
-hasta  0.5 s:  golpe E = 3.459 J  P = 6.917 W   |   zumbido E =   2.25 J  P = 4.500 W
-hasta    1 s:  golpe E = 3.927 J  P = 3.927 W   |   zumbido E =   4.50 J  P = 4.500 W
-hasta    5 s:  golpe E = 4.000 J  P = 0.800 W   |   zumbido E =  22.50 J  P = 4.500 W
-hasta   10 s:  golpe E = 4.000 J  P = 0.400 W   |   zumbido E =  45.00 J  P = 4.500 W
-```
-
-Lee las columnas hacia abajo. La energía del golpe se detiene en 4 y su potencia se va a 0. La energía del zumbido sigue subiendo, pero su potencia se queda en 4,5. Esa es la diferencia entre los dos tipos.
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(E = 8\) | Integraste \(16e^{-2t}\) | Al elevar al cuadrado el exponente se duplica: \(e^{-4t}\). |
-| \(E = 1\) | Olvidaste elevar el 4 | \(4^2 = 16\), y \(16/4 = 4\). |
-| \(P = 9\) | Usaste el pico al cuadrado | Falta el \(\frac12\) del promedio de \(\cos^2\). |
-
 ### Tema 4: Práctica de clasificación, energía y potencia de señales · Aplicación · 60 min
 
 #### Explicación
@@ -302,6 +239,69 @@ Un compañero calculó la energía del escalón \(u(t)\) integrando de \(0\) a \
 El escalón no se apaga en \(t = 1\). La energía hasta \(T\) es \(T\), que crece sin límite. Lo que sí es finito es su potencia media: \(\frac{1}{2T}\int_{-T}^{T}u^2\,dt = \frac12\). Es una señal de **potencia**.
 
 </details>
+
+## Taller 0: ¿Golpe o zumbido? Mide el tamaño de dos señales
+
+> **Qué vas a resolver:** un golpe que se apaga, \(x(t) = 4e^{-2t}u(t)\), y un zumbido que no termina, \(w(t) = 3\cos(2\pi\cdot 60t)\). Decides cuál se mide con energía y cuál con potencia.
+
+### Paso 1. El golpe
+
+La energía es el área de \(x^2\). Primero eleva al cuadrado: \((4e^{-2t})^2 = 16e^{-4t}\) (el 4 se eleva y el exponente se duplica). Después integra desde 0, porque antes no hay señal:
+
+\[
+E = \int_0^\infty 16e^{-4t}\,dt = 16\left[\frac{e^{-4t}}{-4}\right]_0^\infty = 16\left(0 - \frac{1}{-4}\right) = 4\ \text{J}
+\]
+
+Da un número finito: es una **señal de energía**. Si repartes 4 J en un tiempo infinito, la potencia media es 0.
+
+### Paso 2. El zumbido
+
+Aquí el área nunca deja de crecer: energía infinita. Se usa el promedio por segundo. Con \(\cos^2\alpha = \frac{1+\cos 2\alpha}{2}\):
+
+\[
+P = \text{promedio de } 9\cos^2(\cdot) = 9\cdot\frac12 + \underbrace{\text{promedio de }\tfrac92\cos(2\,\cdot)}_{0} = 4{,}5\ \text{W}
+\]
+
+La segunda parte es una onda que pasa el mismo tiempo arriba que abajo, y por eso promedia cero.
+
+### Paso 3. Compruébalo sumando rectángulos
+
+`taller0.py`
+
+```python
+import numpy as np
+
+dt = 1e-5
+t = np.arange(0, 10, dt)
+golpe = 4 * np.exp(-2 * t)
+zumbido = 3 * np.cos(2 * np.pi * 60 * t)
+
+for hasta in (0.5, 1, 5, 10):
+    m = t < hasta
+    eg, ez = np.sum(golpe[m] ** 2) * dt, np.sum(zumbido[m] ** 2) * dt
+    print(f"hasta {hasta:4} s:  golpe E = {eg:.3f} J  P = {eg / hasta:.3f} W   |   zumbido E = {ez:6.2f} J  P = {ez / hasta:.3f} W")
+```
+
+```bash
+python3 taller0.py
+```
+
+```salida
+hasta  0.5 s:  golpe E = 3.459 J  P = 6.917 W   |   zumbido E =   2.25 J  P = 4.500 W
+hasta    1 s:  golpe E = 3.927 J  P = 3.927 W   |   zumbido E =   4.50 J  P = 4.500 W
+hasta    5 s:  golpe E = 4.000 J  P = 0.800 W   |   zumbido E =  22.50 J  P = 4.500 W
+hasta   10 s:  golpe E = 4.000 J  P = 0.400 W   |   zumbido E =  45.00 J  P = 4.500 W
+```
+
+Lee las columnas hacia abajo. La energía del golpe se detiene en 4 y su potencia se va a 0. La energía del zumbido sigue subiendo, pero su potencia se queda en 4,5. Esa es la diferencia entre los dos tipos.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(E = 8\) | Integraste \(16e^{-2t}\) | Al elevar al cuadrado el exponente se duplica: \(e^{-4t}\). |
+| \(E = 1\) | Olvidaste elevar el 4 | \(4^2 = 16\), y \(16/4 = 4\). |
+| \(P = 9\) | Usaste el pico al cuadrado | Falta el \(\frac12\) del promedio de \(\cos^2\). |
 
 ## Cómo empezar aquí
 

@@ -85,78 +85,6 @@ paso: La corriente del zener es la de \(R_s\) menos la de la carga.
 paso: \(I_s=6{,}9/230=30\) mA, \(I_L=10\) mA, así que \(I_Z=20\) mA.
 ```
 
-## Taller 6: Una fuente de 12 V desde el tomacorriente
-
-> **Qué vas a resolver:** un transformador entrega 12 V eficaces a 60 Hz; siguen un puente de diodos y un capacitor. La carga pide 200 mA. Predices la tensión y el rizado, y ves cuánto se equivoca la fórmula.
-
-### Paso 1. El pico
-
-\(12\sqrt2 = 16.97\) V. Menos dos diodos: \(16.97-1.4 = 15.57\) V.
-
-### Paso 2. El capacitor
-
-Se quiere un rizado de 1.5 V. El puente da 120 picos por segundo:
-
-\[
-C = \frac{I}{f\,\Delta V} = \frac{0.2}{120\cdot1.5} = 1111\ \mu\text{F}
-\]
-
-Se usa 1000 µF: rizado estimado \(\frac{0.2}{120\cdot0.001} = 1.67\) V. La tensión baja hasta \(15.57-1.67 = 13.9\) V: suficiente para un regulador de 12 V, que pide unos 2 V de más.
-
-### Paso 3. Lo que casi nadie calcula
-
-Los diodos solo conducen un instante, cerca de cada pico. En ese ratito deben reponer toda la carga: su corriente es varias veces mayor que 200 mA.
-
-### Paso 4. Compruébalo
-
-`taller6.py`
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-C, I, Rs, dt = 1000e-6, 0.2, 0.5, 1e-6              # Rs: transformador y cables
-t = np.arange(0, 0.1, dt)
-rect = np.abs(12 * np.sqrt(2) * np.sin(2 * np.pi * 60 * t)) - 1.4
-v, vs, idio = 0.0, np.empty_like(t), np.empty_like(t)
-for k in range(len(t)):
-    i = max(0.0, (rect[k] - v) / Rs)                 # conduce solo si la entrada es mayor
-    v = max(0.0, v + (i - I) / C * dt)
-    vs[k], idio[k] = v, i
-fin = t > 0.05
-print(f"tensión entre {vs[fin].min():.2f} y {vs[fin].max():.2f} V   rizado = {np.ptp(vs[fin]):.2f} V (fórmula: 1.67)")
-print(f"los diodos conducen el {100 * np.mean(idio[fin] > 0):.0f} % del tiempo, con picos de {idio[fin].max():.1f} A")
-print(f"al conectar: pico de {idio.max():.0f} A")
-plt.plot(t * 1000, np.maximum(rect, 0), lw=1, alpha=0.6, label="después del puente")
-plt.plot(t * 1000, vs, label="con capacitor")
-plt.xlabel("tiempo (ms)")
-plt.ylabel("tensión (V)")
-plt.legend(loc="lower right")
-plt.savefig("m6-fuente.png")
-```
-
-```bash
-python3 taller6.py
-```
-
-```salida
-tensión entre 13.91 y 15.25 V   rizado = 1.34 V (fórmula: 1.67)
-los diodos conducen el 20 % del tiempo, con picos de 1.5 A
-al conectar: pico de 6 A
-```
-
-![El capacitor sostiene la tensión entre un pico y el siguiente](./figures/m6-fuente.png)
-
-La fórmula exagera un poco el rizado, porque supone que el capacitor se descarga durante todo el medio ciclo. Es un error a favor: te deja con margen.
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| 10.6 V | Restaste los diodos a los 12 eficaces | Primero el pico: por \(\sqrt2\). |
-| El doble de rizado | Usaste 60 Hz | El puente aprovecha los dos semiciclos: 120. |
-| Se queman diodos de 1 A al encender | El golpe inicial de carga | Usa diodos con más corriente de pico o una resistencia NTC en serie. |
-
 ### Tema 3: Práctica de diodos en directa, Zener y rectificación · Integración · 60 min
 
 #### Explicación
@@ -321,6 +249,78 @@ Un compañero conectó el Zener de 5.1 V con el cátodo a tierra y el ánodo a \
 Quedó al revés: en directa se comporta como un diodo común. Para que regule va en **inversa**: el cátodo (la raya) hacia el positivo y el ánodo a tierra.
 
 </details>
+
+## Taller 6: Una fuente de 12 V desde el tomacorriente
+
+> **Qué vas a resolver:** un transformador entrega 12 V eficaces a 60 Hz; siguen un puente de diodos y un capacitor. La carga pide 200 mA. Predices la tensión y el rizado, y ves cuánto se equivoca la fórmula.
+
+### Paso 1. El pico
+
+\(12\sqrt2 = 16.97\) V. Menos dos diodos: \(16.97-1.4 = 15.57\) V.
+
+### Paso 2. El capacitor
+
+Se quiere un rizado de 1.5 V. El puente da 120 picos por segundo:
+
+\[
+C = \frac{I}{f\,\Delta V} = \frac{0.2}{120\cdot1.5} = 1111\ \mu\text{F}
+\]
+
+Se usa 1000 µF: rizado estimado \(\frac{0.2}{120\cdot0.001} = 1.67\) V. La tensión baja hasta \(15.57-1.67 = 13.9\) V: suficiente para un regulador de 12 V, que pide unos 2 V de más.
+
+### Paso 3. Lo que casi nadie calcula
+
+Los diodos solo conducen un instante, cerca de cada pico. En ese ratito deben reponer toda la carga: su corriente es varias veces mayor que 200 mA.
+
+### Paso 4. Compruébalo
+
+`taller6.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+C, I, Rs, dt = 1000e-6, 0.2, 0.5, 1e-6              # Rs: transformador y cables
+t = np.arange(0, 0.1, dt)
+rect = np.abs(12 * np.sqrt(2) * np.sin(2 * np.pi * 60 * t)) - 1.4
+v, vs, idio = 0.0, np.empty_like(t), np.empty_like(t)
+for k in range(len(t)):
+    i = max(0.0, (rect[k] - v) / Rs)                 # conduce solo si la entrada es mayor
+    v = max(0.0, v + (i - I) / C * dt)
+    vs[k], idio[k] = v, i
+fin = t > 0.05
+print(f"tensión entre {vs[fin].min():.2f} y {vs[fin].max():.2f} V   rizado = {np.ptp(vs[fin]):.2f} V (fórmula: 1.67)")
+print(f"los diodos conducen el {100 * np.mean(idio[fin] > 0):.0f} % del tiempo, con picos de {idio[fin].max():.1f} A")
+print(f"al conectar: pico de {idio.max():.0f} A")
+plt.plot(t * 1000, np.maximum(rect, 0), lw=1, alpha=0.6, label="después del puente")
+plt.plot(t * 1000, vs, label="con capacitor")
+plt.xlabel("tiempo (ms)")
+plt.ylabel("tensión (V)")
+plt.legend(loc="lower right")
+plt.savefig("m6-fuente.png")
+```
+
+```bash
+python3 taller6.py
+```
+
+```salida
+tensión entre 13.91 y 15.25 V   rizado = 1.34 V (fórmula: 1.67)
+los diodos conducen el 20 % del tiempo, con picos de 1.5 A
+al conectar: pico de 6 A
+```
+
+![El capacitor sostiene la tensión entre un pico y el siguiente](./figures/m6-fuente.png)
+
+La fórmula exagera un poco el rizado, porque supone que el capacitor se descarga durante todo el medio ciclo. Es un error a favor: te deja con margen.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| 10.6 V | Restaste los diodos a los 12 eficaces | Primero el pico: por \(\sqrt2\). |
+| El doble de rizado | Usaste 60 Hz | El puente aprovecha los dos semiciclos: 120. |
+| Se queman diodos de 1 A al encender | El golpe inicial de carga | Usa diodos con más corriente de pico o una resistencia NTC en serie. |
 
 ## Resumen de fórmulas
 

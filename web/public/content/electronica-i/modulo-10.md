@@ -227,82 +227,6 @@ La amplitud crece hasta recortarse contra las fuentes y la onda deja de ser seno
 
 </details>
 
-## Taller 10: Un termostato que no tiembla
-
-> **Qué vas a resolver:** un comparador enciende un calentador a 25 °C. Con ruido en el sensor, prende y apaga decenas de veces. Con dos resistencias le das histéresis y lo calmas.
-
-### Paso 1. El problema
-
-El sensor da 10 mV por grado: 25 °C son 250 mV. Amplificado por 10, 2.5 V. El ruido es de ±0.1 V. Cerca de 2.5 V, la señal cruza el umbral una y otra vez.
-
-### Paso 2. Dos umbrales
-
-Con salida de 0 o 5 V y realimentación hacia la entrada (+) mediante \(R_1\) (a la referencia) y \(R_2\) (a la salida), la referencia se mueve:
-
-\[
-V_{umbral} = V_{ref}\frac{R_2}{R_1+R_2}+V_o\frac{R_1}{R_1+R_2}
-\]
-
-La separación entre los dos umbrales es \(5\cdot\frac{R_1}{R_1+R_2}\). Se quieren 0.5 V, bastante más que el ruido: \(\frac{R_1}{R_1+R_2} = 0.1\). Con \(R_1=10\) kΩ, \(R_2=90\) kΩ; el comercial es 91 kΩ.
-
-Con \(V_{ref}=2.5\) V, los umbrales son \(2.5\cdot0.901 = 2.25\) V y \(2.25+0.495 = 2.75\) V: de 22.5 a 27.5 °C.
-
-### Paso 3. Compruébalo
-
-`taller10.py`
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-R1, R2, Vref = 10e3, 91e3, 2.5
-bajo = Vref * R2 / (R1 + R2)
-alto = bajo + 5 * R1 / (R1 + R2)
-print(f"umbrales: {bajo:.2f} V y {alto:.2f} V  ({bajo * 10:.1f} y {alto * 10:.1f} °C)")
-
-azar = np.random.default_rng(7)
-dt = 1.0                                             # un segundo por paso
-fig, ejes = plt.subplots(2, 1, figsize=(7, 4.6), sharex=True)
-for eje, nombre, lo, hi in ((ejes[0], "sin histéresis", 2.5, 2.5), (ejes[1], "con histéresis", bajo, alto)):
-    T, prendido, cambios, Ts = 20.0, True, 0, []
-    for k in range(3600):
-        medida = T / 10 + 0.05 * azar.standard_normal()
-        nuevo = True if medida < lo else False if medida > hi else prendido
-        cambios += nuevo != prendido
-        prendido = nuevo
-        T += dt * ((20 if prendido else 0) - (T - 15)) / 300
-        Ts.append(T)
-    print(f"{nombre}: {cambios} cambios en una hora   temperatura entre {min(Ts[1200:]):.1f} y {max(Ts[1200:]):.1f} °C")
-    eje.plot(np.arange(3600) / 60, Ts)
-    eje.set_title(f"{nombre}: {cambios} cambios", fontsize=10)
-    eje.set_ylabel("°C")
-ejes[1].set_xlabel("tiempo (min)")
-plt.tight_layout()
-plt.savefig("m10-termostato.png")
-```
-
-```bash
-python3 taller10.py
-```
-
-```salida
-umbrales: 2.25 V y 2.75 V  (22.5 y 27.5 °C)
-sin histéresis: 1753 cambios en una hora   temperatura entre 24.7 y 25.3 °C
-con histéresis: 32 cambios en una hora   temperatura entre 23.0 y 27.2 °C
-```
-
-![Sin histéresis la temperatura es más pareja pero el relé cambia cientos de veces; con histéresis cambia pocas](./figures/m10-termostato.png)
-
-Es un trato: aceptas que la temperatura suba y baje un poco, a cambio de que el relé dure años.
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| La salida se queda pegada | Realimentaste a la entrada (−) | La histéresis necesita realimentación **positiva**: a la (+). |
-| Los umbrales salen iguales | \(R_2\) muy grande | La separación es \(5\frac{R_1}{R_1+R_2}\). |
-| Un integrador se va a la fuente sin señal | Integra el pequeño error propio del op-amp | Pon una resistencia grande en paralelo con el capacitor. |
-
 ### Tema 6: Práctica de integradores, filtros activos y op-amps reales · Integración · 60 min
 
 #### Explicación
@@ -424,6 +348,82 @@ Un compañero construyó un integrador sin resistencia en paralelo con el capaci
 El *offset* del amplificador es una pequeña tensión continua, y el integrador la acumula sin fin. Con 1 mV, 10 kΩ y 100 nF, sube \(\frac{0.001}{10^4\cdot10^{-7}} = 1\) V cada segundo. Una resistencia grande en paralelo con el capacitor limita la ganancia en continua.
 
 </details>
+
+## Taller 10: Un termostato que no tiembla
+
+> **Qué vas a resolver:** un comparador enciende un calentador a 25 °C. Con ruido en el sensor, prende y apaga decenas de veces. Con dos resistencias le das histéresis y lo calmas.
+
+### Paso 1. El problema
+
+El sensor da 10 mV por grado: 25 °C son 250 mV. Amplificado por 10, 2.5 V. El ruido es de ±0.1 V. Cerca de 2.5 V, la señal cruza el umbral una y otra vez.
+
+### Paso 2. Dos umbrales
+
+Con salida de 0 o 5 V y realimentación hacia la entrada (+) mediante \(R_1\) (a la referencia) y \(R_2\) (a la salida), la referencia se mueve:
+
+\[
+V_{umbral} = V_{ref}\frac{R_2}{R_1+R_2}+V_o\frac{R_1}{R_1+R_2}
+\]
+
+La separación entre los dos umbrales es \(5\cdot\frac{R_1}{R_1+R_2}\). Se quieren 0.5 V, bastante más que el ruido: \(\frac{R_1}{R_1+R_2} = 0.1\). Con \(R_1=10\) kΩ, \(R_2=90\) kΩ; el comercial es 91 kΩ.
+
+Con \(V_{ref}=2.5\) V, los umbrales son \(2.5\cdot0.901 = 2.25\) V y \(2.25+0.495 = 2.75\) V: de 22.5 a 27.5 °C.
+
+### Paso 3. Compruébalo
+
+`taller10.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+R1, R2, Vref = 10e3, 91e3, 2.5
+bajo = Vref * R2 / (R1 + R2)
+alto = bajo + 5 * R1 / (R1 + R2)
+print(f"umbrales: {bajo:.2f} V y {alto:.2f} V  ({bajo * 10:.1f} y {alto * 10:.1f} °C)")
+
+azar = np.random.default_rng(7)
+dt = 1.0                                             # un segundo por paso
+fig, ejes = plt.subplots(2, 1, figsize=(7, 4.6), sharex=True)
+for eje, nombre, lo, hi in ((ejes[0], "sin histéresis", 2.5, 2.5), (ejes[1], "con histéresis", bajo, alto)):
+    T, prendido, cambios, Ts = 20.0, True, 0, []
+    for k in range(3600):
+        medida = T / 10 + 0.05 * azar.standard_normal()
+        nuevo = True if medida < lo else False if medida > hi else prendido
+        cambios += nuevo != prendido
+        prendido = nuevo
+        T += dt * ((20 if prendido else 0) - (T - 15)) / 300
+        Ts.append(T)
+    print(f"{nombre}: {cambios} cambios en una hora   temperatura entre {min(Ts[1200:]):.1f} y {max(Ts[1200:]):.1f} °C")
+    eje.plot(np.arange(3600) / 60, Ts)
+    eje.set_title(f"{nombre}: {cambios} cambios", fontsize=10)
+    eje.set_ylabel("°C")
+ejes[1].set_xlabel("tiempo (min)")
+plt.tight_layout()
+plt.savefig("m10-termostato.png")
+```
+
+```bash
+python3 taller10.py
+```
+
+```salida
+umbrales: 2.25 V y 2.75 V  (22.5 y 27.5 °C)
+sin histéresis: 1753 cambios en una hora   temperatura entre 24.7 y 25.3 °C
+con histéresis: 32 cambios en una hora   temperatura entre 23.0 y 27.2 °C
+```
+
+![Sin histéresis la temperatura es más pareja pero el relé cambia cientos de veces; con histéresis cambia pocas](./figures/m10-termostato.png)
+
+Es un trato: aceptas que la temperatura suba y baje un poco, a cambio de que el relé dure años.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| La salida se queda pegada | Realimentaste a la entrada (−) | La histéresis necesita realimentación **positiva**: a la (+). |
+| Los umbrales salen iguales | \(R_2\) muy grande | La separación es \(5\frac{R_1}{R_1+R_2}\). |
+| Un integrador se va a la fuente sin señal | Integra el pequeño error propio del op-amp | Pon una resistencia grande en paralelo con el capacitor. |
 
 ## Resumen de fórmulas
 

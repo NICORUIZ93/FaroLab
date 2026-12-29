@@ -211,78 +211,6 @@ Para que 8 Ω se vean como 800 Ω, ¿qué relación de vueltas necesitas?
 
 </details>
 
-## Taller 4: El mismo motor en estrella y en triángulo
-
-> **Qué vas a resolver:** tres impedancias de \(6+j8\ \Omega\) en una red de 208 V de línea, primero en Y y después en Δ. Es el arranque «estrella-triángulo» que usan los motores industriales.
-
-### Paso 1. En estrella
-
-- Cada una recibe \(\frac{208}{\sqrt3} = 120.1\) V.
-- \(\lvert Z\rvert = 10\ \Omega\): \(I = 12.0\) A, que es también la corriente de línea.
-- \(P = 3I^2R = 3\cdot12.01^2\cdot6 = 2596\) W.
-
-### Paso 2. En triángulo
-
-- Cada una recibe los 208 V completos: \(I_f = 20.8\) A.
-- Por la línea pasa \(\sqrt3\cdot20.8 = 36.0\) A.
-- \(P = 3\cdot20.8^2\cdot6 = 7788\) W.
-
-### Paso 3. Qué significa
-
-En triángulo la línea lleva **3 veces** más corriente y la potencia es 3 veces mayor. Por eso un motor grande arranca en estrella (pide un tercio) y pasa a triángulo cuando ya gira.
-
-### Paso 4. Compruébalo
-
-`taller4.py`
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-VL, Z = 208, 6 + 8j
-a = np.exp(-2j * np.pi / 3)
-Van = np.array([1, a, a**2]) * VL / np.sqrt(3)
-Iy = Van / Z
-print(f"estrella : corriente de línea = {abs(Iy[0]):.1f} A   P = {sum(Van * np.conj(Iy)).real:.0f} W   neutro = {abs(sum(Iy)):.1f} A")
-
-Vab = Van - np.roll(Van, -1)                          # tensión entre dos líneas
-Id = Vab / Z
-Il = Id - np.roll(Id, 1)
-print(f"triángulo: corriente de línea = {abs(Il[0]):.1f} A   P = {sum(Vab * np.conj(Id)).real:.0f} W   razón = {abs(Il[0]) / abs(Iy[0]):.2f}")
-
-t = np.linspace(0, 2 / 60, 1000)
-onda = lambda F: np.sqrt(2) * np.real(F[:, None] * np.exp(1j * 377 * t))
-p = onda(Van) * onda(Iy)
-print(f"potencia total en el tiempo: entre {p.sum(0).min():.0f} y {p.sum(0).max():.0f} W")
-for k, n in enumerate("ABC"):
-    plt.plot(t * 1000, p[k], lw=1, label=f"fase {n}")
-plt.plot(t * 1000, p.sum(0), "k", label="total")
-plt.xlabel("tiempo (ms)")
-plt.ylabel("potencia (W)")
-plt.legend(loc="center right")
-plt.savefig("m4-trifasica.png")
-```
-
-```bash
-python3 taller4.py
-```
-
-```salida
-estrella : corriente de línea = 12.0 A   P = 2596 W   neutro = 0.0 A
-triángulo: corriente de línea = 36.0 A   P = 7788 W   razón = 3.00
-potencia total en el tiempo: entre 2596 y 2596 W
-```
-
-![Cada fase entrega a tirones, pero la suma es una línea recta](./figures/m4-trifasica.png)
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(P_Y = 7788\) W | Aplicaste 208 V a cada carga en estrella | En Y cada una recibe \(V_L/\sqrt3\). |
-| Corriente de línea 20.8 A en Δ | Diste la de fase | En Δ la de línea es \(\sqrt3\) veces mayor. |
-| \(P = 1499\) W en estrella | Multiplicaste por \(\sqrt3\) la potencia de una fase | Son **3** cargas: \(3P_f\). El \(\sqrt3\) va con \(V_LI_L\). |
-
 ### Tema 5: Práctica de sistemas trifásicos en estrella y delta · Integración · 60 min
 
 #### Explicación
@@ -432,6 +360,78 @@ Un alumno escribió \(P_{3\phi} = V_L I_L\cos\theta\) para una carga trifásica 
 Falta \(\sqrt3\). Cada fase da \(V_fI_f\cos\theta\) y son tres. En estrella \(V_f = \frac{V_L}{\sqrt3}\), así que \(3\cdot\frac{V_L}{\sqrt3}I_L\cos\theta = \sqrt3\,V_LI_L\cos\theta\). Olvidarlo deja la potencia un 42 % por debajo.
 
 </details>
+
+## Taller 4: El mismo motor en estrella y en triángulo
+
+> **Qué vas a resolver:** tres impedancias de \(6+j8\ \Omega\) en una red de 208 V de línea, primero en Y y después en Δ. Es el arranque «estrella-triángulo» que usan los motores industriales.
+
+### Paso 1. En estrella
+
+- Cada una recibe \(\frac{208}{\sqrt3} = 120.1\) V.
+- \(\lvert Z\rvert = 10\ \Omega\): \(I = 12.0\) A, que es también la corriente de línea.
+- \(P = 3I^2R = 3\cdot12.01^2\cdot6 = 2596\) W.
+
+### Paso 2. En triángulo
+
+- Cada una recibe los 208 V completos: \(I_f = 20.8\) A.
+- Por la línea pasa \(\sqrt3\cdot20.8 = 36.0\) A.
+- \(P = 3\cdot20.8^2\cdot6 = 7788\) W.
+
+### Paso 3. Qué significa
+
+En triángulo la línea lleva **3 veces** más corriente y la potencia es 3 veces mayor. Por eso un motor grande arranca en estrella (pide un tercio) y pasa a triángulo cuando ya gira.
+
+### Paso 4. Compruébalo
+
+`taller4.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+VL, Z = 208, 6 + 8j
+a = np.exp(-2j * np.pi / 3)
+Van = np.array([1, a, a**2]) * VL / np.sqrt(3)
+Iy = Van / Z
+print(f"estrella : corriente de línea = {abs(Iy[0]):.1f} A   P = {sum(Van * np.conj(Iy)).real:.0f} W   neutro = {abs(sum(Iy)):.1f} A")
+
+Vab = Van - np.roll(Van, -1)                          # tensión entre dos líneas
+Id = Vab / Z
+Il = Id - np.roll(Id, 1)
+print(f"triángulo: corriente de línea = {abs(Il[0]):.1f} A   P = {sum(Vab * np.conj(Id)).real:.0f} W   razón = {abs(Il[0]) / abs(Iy[0]):.2f}")
+
+t = np.linspace(0, 2 / 60, 1000)
+onda = lambda F: np.sqrt(2) * np.real(F[:, None] * np.exp(1j * 377 * t))
+p = onda(Van) * onda(Iy)
+print(f"potencia total en el tiempo: entre {p.sum(0).min():.0f} y {p.sum(0).max():.0f} W")
+for k, n in enumerate("ABC"):
+    plt.plot(t * 1000, p[k], lw=1, label=f"fase {n}")
+plt.plot(t * 1000, p.sum(0), "k", label="total")
+plt.xlabel("tiempo (ms)")
+plt.ylabel("potencia (W)")
+plt.legend(loc="center right")
+plt.savefig("m4-trifasica.png")
+```
+
+```bash
+python3 taller4.py
+```
+
+```salida
+estrella : corriente de línea = 12.0 A   P = 2596 W   neutro = 0.0 A
+triángulo: corriente de línea = 36.0 A   P = 7788 W   razón = 3.00
+potencia total en el tiempo: entre 2596 y 2596 W
+```
+
+![Cada fase entrega a tirones, pero la suma es una línea recta](./figures/m4-trifasica.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(P_Y = 7788\) W | Aplicaste 208 V a cada carga en estrella | En Y cada una recibe \(V_L/\sqrt3\). |
+| Corriente de línea 20.8 A en Δ | Diste la de fase | En Δ la de línea es \(\sqrt3\) veces mayor. |
+| \(P = 1499\) W en estrella | Multiplicaste por \(\sqrt3\) la potencia de una fase | Son **3** cargas: \(3P_f\). El \(\sqrt3\) va con \(V_LI_L\). |
 
 ## Resumen de fórmulas
 

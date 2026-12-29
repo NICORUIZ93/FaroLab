@@ -94,88 +94,6 @@ paso: Calcula \(\omega=2\pi f\) antes de usar \(\omega L\).
 paso: \(2\pi\cdot50\cdot0{,}2\approx62{,}83\ \Omega\).
 ```
 
-## Taller 1: Sumar dos ondas sin dibujarlas
-
-> **Qué vas a resolver:** la suma \(v = 30\cos(377t) + 40\cos(377t-90^\circ)\), y la corriente que produce en una bobina de 50 mH con 10 Ω en serie.
-
-### Paso 1. Pasar a fasores y sumar
-
-- \(30\angle0^\circ = 30\)
-- \(40\angle{-90^\circ} = -40j\)
-
-Suma: \(30-40j\). Magnitud \(\sqrt{900+1600} = 50\); ángulo \(\arctan\frac{-40}{30} = -53.13^\circ\).
-
-\[
-v(t) = 50\cos(377t-53.13^\circ)\ \text{V}
-\]
-
-Fíjate: 30 más 40 no dan 70, porque los picos no ocurren al mismo tiempo.
-
-### Paso 2. La impedancia
-
-\(Z = 10+j\,377\cdot0.05 = 10+18.85j = 21.34\angle62.05^\circ\ \Omega\).
-
-### Paso 3. La corriente
-
-Se dividen magnitudes y se restan ángulos:
-
-\[
-\mathbf{I} = \frac{50\angle{-53.13^\circ}}{21.34\angle62.05^\circ} = 2.343\angle{-115.18^\circ}\ \text{A}
-\]
-
-La corriente va 62° atrás de la tensión: la bobina la frena.
-
-### Paso 4. Compruébalo contra la ecuación diferencial
-
-`taller1.py`
-
-```python
-import cmath, math
-import numpy as np
-from scipy.integrate import solve_ivp
-import matplotlib.pyplot as plt
-
-w, R, L = 377, 10, 0.05
-V = 30 + 40 * cmath.exp(-1j * math.pi / 2)
-I = V / (R + 1j * w * L)
-polar = lambda z: f"{abs(z):.3f} con ángulo {math.degrees(cmath.phase(z)):.2f} grados"
-print("V =", polar(V))
-print("I =", polar(I))
-
-v = lambda t: 30 * np.cos(w * t) + 40 * np.cos(w * t - np.pi / 2)
-t = np.linspace(0.1, 0.1 + 2 / 60, 1000)                 # ya pasó el arranque
-i = solve_ivp(lambda s, y: (v(s) - R * y) / L, (0, t[-1]), [0], t_eval=t, rtol=1e-9, atol=1e-11).y[0]
-print("pico de corriente resolviendo la ecuación diferencial:", round(i.max(), 3))
-ms = (t - 0.1) * 1000
-plt.plot(ms, v(t), label="tensión (V)")
-plt.plot(ms, 10 * i, label="corriente × 10 (A)")
-plt.xlabel("tiempo (ms)")
-plt.legend(loc="upper right")
-plt.savefig("m1-fasores.png")
-```
-
-```bash
-python3 taller1.py
-```
-
-```salida
-V = 50.000 con ángulo -53.13 grados
-I = 2.343 con ángulo -115.18 grados
-pico de corriente resolviendo la ecuación diferencial: 2.343
-```
-
-![La corriente tiene la misma forma que la tensión pero llega después](./figures/m1-fasores.png)
-
-La ecuación diferencial da el mismo pico que el fasor. La diferencia es que el fasor lo dio en tres líneas.
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| 70 V | Sumaste las alturas | Las ondas no llegan juntas: suma complejos. |
-| \(Z = 28.85\) | Sumaste 10 y 18.85 como números reales | Son perpendiculares: \(\sqrt{10^2+18.85^2}\). |
-| Ángulo de I: +8.9° | Sumaste los ángulos al dividir | Al dividir se **restan**. |
-
 ### Tema 3: Práctica de fasores, impedancias y conversiones AC · Integración · 60 min
 
 #### Explicación
@@ -328,6 +246,88 @@ Un alumno sumó \(R = 3\,\Omega\) y \(X_L = 4\,\Omega\) y dijo que \(Z = 7\,\Ome
 Las tensiones de la resistencia y la bobina no llegan al máximo a la vez: están a 90°. Se suman como los catetos de un triángulo: \(Z = 3+j4\), con módulo \(\sqrt{9+16} = 5\ \Omega\) y ángulo \(\arctan\frac43 = 53.13^\circ\).
 
 </details>
+
+## Taller 1: Sumar dos ondas sin dibujarlas
+
+> **Qué vas a resolver:** la suma \(v = 30\cos(377t) + 40\cos(377t-90^\circ)\), y la corriente que produce en una bobina de 50 mH con 10 Ω en serie.
+
+### Paso 1. Pasar a fasores y sumar
+
+- \(30\angle0^\circ = 30\)
+- \(40\angle{-90^\circ} = -40j\)
+
+Suma: \(30-40j\). Magnitud \(\sqrt{900+1600} = 50\); ángulo \(\arctan\frac{-40}{30} = -53.13^\circ\).
+
+\[
+v(t) = 50\cos(377t-53.13^\circ)\ \text{V}
+\]
+
+Fíjate: 30 más 40 no dan 70, porque los picos no ocurren al mismo tiempo.
+
+### Paso 2. La impedancia
+
+\(Z = 10+j\,377\cdot0.05 = 10+18.85j = 21.34\angle62.05^\circ\ \Omega\).
+
+### Paso 3. La corriente
+
+Se dividen magnitudes y se restan ángulos:
+
+\[
+\mathbf{I} = \frac{50\angle{-53.13^\circ}}{21.34\angle62.05^\circ} = 2.343\angle{-115.18^\circ}\ \text{A}
+\]
+
+La corriente va 62° atrás de la tensión: la bobina la frena.
+
+### Paso 4. Compruébalo contra la ecuación diferencial
+
+`taller1.py`
+
+```python
+import cmath, math
+import numpy as np
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+
+w, R, L = 377, 10, 0.05
+V = 30 + 40 * cmath.exp(-1j * math.pi / 2)
+I = V / (R + 1j * w * L)
+polar = lambda z: f"{abs(z):.3f} con ángulo {math.degrees(cmath.phase(z)):.2f} grados"
+print("V =", polar(V))
+print("I =", polar(I))
+
+v = lambda t: 30 * np.cos(w * t) + 40 * np.cos(w * t - np.pi / 2)
+t = np.linspace(0.1, 0.1 + 2 / 60, 1000)                 # ya pasó el arranque
+i = solve_ivp(lambda s, y: (v(s) - R * y) / L, (0, t[-1]), [0], t_eval=t, rtol=1e-9, atol=1e-11).y[0]
+print("pico de corriente resolviendo la ecuación diferencial:", round(i.max(), 3))
+ms = (t - 0.1) * 1000
+plt.plot(ms, v(t), label="tensión (V)")
+plt.plot(ms, 10 * i, label="corriente × 10 (A)")
+plt.xlabel("tiempo (ms)")
+plt.legend(loc="upper right")
+plt.savefig("m1-fasores.png")
+```
+
+```bash
+python3 taller1.py
+```
+
+```salida
+V = 50.000 con ángulo -53.13 grados
+I = 2.343 con ángulo -115.18 grados
+pico de corriente resolviendo la ecuación diferencial: 2.343
+```
+
+![La corriente tiene la misma forma que la tensión pero llega después](./figures/m1-fasores.png)
+
+La ecuación diferencial da el mismo pico que el fasor. La diferencia es que el fasor lo dio en tres líneas.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| 70 V | Sumaste las alturas | Las ondas no llegan juntas: suma complejos. |
+| \(Z = 28.85\) | Sumaste 10 y 18.85 como números reales | Son perpendiculares: \(\sqrt{10^2+18.85^2}\). |
+| Ángulo de I: +8.9° | Sumaste los ángulos al dividir | Al dividir se **restan**. |
 
 ## Resumen de fórmulas
 

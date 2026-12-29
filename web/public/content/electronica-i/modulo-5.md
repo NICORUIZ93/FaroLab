@@ -122,68 +122,6 @@ paso: En paralelo \(\alpha=1/(2RC)\), distinto del serie.
 paso: \(1/(2\cdot50\cdot0{,}001)=10\ \text{s}^{-1}\).
 ```
 
-## Taller 5: El rebote en un cable largo
-
-> **Qué vas a resolver:** conectas una placa de 5 V con un cable de 1 µH y 0.1 Ω a un capacitor de 10 µF. La tensión se pasa y puede dañar la entrada. Predices cuánto y lo arreglas.
-
-### Paso 1. Los números
-
-- \(\alpha = \frac{R}{2L} = \frac{0.1}{2\cdot10^{-6}} = 50\,000\ \text{s}^{-1}\)
-- \(\omega_0 = \frac{1}{\sqrt{10^{-6}\cdot10^{-5}}} = 316\,228\) rad/s
-
-\(\alpha<\omega_0\): rebota. \(\zeta = \frac{\alpha}{\omega_0} = 0.158\).
-
-### Paso 2. ¿Cuánto se pasa?
-
-\(e^{-\pi\cdot0.158/\sqrt{1-0.025}} = e^{-0.503} = 0.605\). Llega a \(5\cdot1.605 = 8.0\) V. Una entrada que aguanta 6 V se daña **con una fuente correcta de 5 V**.
-
-### Paso 3. El arreglo
-
-Para que no rebote, \(\alpha=\omega_0\): \(R = 2\sqrt{\frac LC} = 2\sqrt{0.1} = 0.632\ \Omega\). Un electrolítico corriente trae cerca de medio ohmio de resistencia propia: puesto en paralelo ayuda a frenar el rebote. Es la razón por la que se mezclan capacitores «buenos» y «malos».
-
-### Paso 4. Compruébalo
-
-`taller5.py`
-
-```python
-import numpy as np
-from scipy.signal import lti, step
-import matplotlib.pyplot as plt
-
-L, C, V = 1e-6, 10e-6, 5
-t = np.linspace(0, 100e-6, 5000)
-for R in (0.1, 0.3, 0.632):
-    a, w0 = R / (2 * L), 1 / np.sqrt(L * C)
-    v = V * step(lti([w0**2], [1, 2 * a, w0**2]), T=t)[1]
-    print(f"R = {R:.3f}: zeta = {a / w0:.2f}   pico = {v.max():.2f} V")
-    plt.plot(t * 1e6, v, label=f"R = {R} Ω")
-plt.axhline(6, color="#dc2626", ls=":", label="máximo de la entrada")
-plt.xlabel("tiempo (µs)")
-plt.ylabel("tensión (V)")
-plt.legend()
-plt.savefig("m5-cable.png")
-```
-
-```bash
-python3 taller5.py
-```
-
-```salida
-R = 0.100: zeta = 0.16   pico = 8.02 V
-R = 0.300: zeta = 0.47   pico = 5.92 V
-R = 0.632: zeta = 1.00   pico = 5.00 V
-```
-
-![Con 0.1 Ω la tensión llega a 8 voltios; con 0.632 Ω sube sin pasarse](./figures/m5-cable.png)
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(\alpha = \frac{1}{2RC}\) | Es la del **paralelo** | En serie: \(\frac{R}{2L}\). |
-| \(\omega_0 = 10^{11}\) | Faltó la raíz | \(\frac{1}{\sqrt{LC}}\). |
-| Pico de 10 V | Supusiste \(R=0\) | Sin pérdidas llega al doble; con pérdidas, a menos. |
-
 ### Tema 3: Práctica de amortiguamiento y respuesta transitoria RLC · Integración · 60 min
 
 #### Explicación
@@ -335,6 +273,68 @@ Un compañero usó \(\alpha = \frac{R}{2L}\) en un RLC **paralelo**. ¿Dónde es
 Esa es la del RLC en serie. En paralelo es \(\alpha = \frac{1}{2RC}\). Se recuerda pensando en quién frena: en serie frena más una \(R\) **grande**; en paralelo frena más una \(R\) **pequeña**, porque deja pasar más corriente.
 
 </details>
+
+## Taller 5: El rebote en un cable largo
+
+> **Qué vas a resolver:** conectas una placa de 5 V con un cable de 1 µH y 0.1 Ω a un capacitor de 10 µF. La tensión se pasa y puede dañar la entrada. Predices cuánto y lo arreglas.
+
+### Paso 1. Los números
+
+- \(\alpha = \frac{R}{2L} = \frac{0.1}{2\cdot10^{-6}} = 50\,000\ \text{s}^{-1}\)
+- \(\omega_0 = \frac{1}{\sqrt{10^{-6}\cdot10^{-5}}} = 316\,228\) rad/s
+
+\(\alpha<\omega_0\): rebota. \(\zeta = \frac{\alpha}{\omega_0} = 0.158\).
+
+### Paso 2. ¿Cuánto se pasa?
+
+\(e^{-\pi\cdot0.158/\sqrt{1-0.025}} = e^{-0.503} = 0.605\). Llega a \(5\cdot1.605 = 8.0\) V. Una entrada que aguanta 6 V se daña **con una fuente correcta de 5 V**.
+
+### Paso 3. El arreglo
+
+Para que no rebote, \(\alpha=\omega_0\): \(R = 2\sqrt{\frac LC} = 2\sqrt{0.1} = 0.632\ \Omega\). Un electrolítico corriente trae cerca de medio ohmio de resistencia propia: puesto en paralelo ayuda a frenar el rebote. Es la razón por la que se mezclan capacitores «buenos» y «malos».
+
+### Paso 4. Compruébalo
+
+`taller5.py`
+
+```python
+import numpy as np
+from scipy.signal import lti, step
+import matplotlib.pyplot as plt
+
+L, C, V = 1e-6, 10e-6, 5
+t = np.linspace(0, 100e-6, 5000)
+for R in (0.1, 0.3, 0.632):
+    a, w0 = R / (2 * L), 1 / np.sqrt(L * C)
+    v = V * step(lti([w0**2], [1, 2 * a, w0**2]), T=t)[1]
+    print(f"R = {R:.3f}: zeta = {a / w0:.2f}   pico = {v.max():.2f} V")
+    plt.plot(t * 1e6, v, label=f"R = {R} Ω")
+plt.axhline(6, color="#dc2626", ls=":", label="máximo de la entrada")
+plt.xlabel("tiempo (µs)")
+plt.ylabel("tensión (V)")
+plt.legend()
+plt.savefig("m5-cable.png")
+```
+
+```bash
+python3 taller5.py
+```
+
+```salida
+R = 0.100: zeta = 0.16   pico = 8.02 V
+R = 0.300: zeta = 0.47   pico = 5.92 V
+R = 0.632: zeta = 1.00   pico = 5.00 V
+```
+
+![Con 0.1 Ω la tensión llega a 8 voltios; con 0.632 Ω sube sin pasarse](./figures/m5-cable.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\alpha = \frac{1}{2RC}\) | Es la del **paralelo** | En serie: \(\frac{R}{2L}\). |
+| \(\omega_0 = 10^{11}\) | Faltó la raíz | \(\frac{1}{\sqrt{LC}}\). |
+| Pico de 10 V | Supusiste \(R=0\) | Sin pérdidas llega al doble; con pérdidas, a menos. |
 
 ## Resumen de fórmulas
 

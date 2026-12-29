@@ -70,76 +70,6 @@ paso: El par de la rampa es \(1/s^2\).
 paso: \(1/16=0{,}0625\).
 ```
 
-## Taller 5: Transformar desde cero y armar señales compuestas
-
-> **Qué vas a resolver:** la transformada de \(e^{-3t}u(t)\) desde la definición, sin saltos. Luego la de una señal compuesta con la tabla, y la compruebas integrando con la computadora.
-
-### Paso 1. Desde la definición
-
-\[
-F(s) = \int_0^\infty e^{-3t}\,e^{-st}\,dt = \int_0^\infty e^{-(s+3)t}\,dt
-\]
-
-Se sumaron los exponentes. La integral de \(e^{-at}\) es \(-\frac1a e^{-at}\), con \(a = s+3\):
-
-\[
-F(s) = \left[-\frac{e^{-(s+3)t}}{s+3}\right]_0^\infty = 0 - \left(-\frac{1}{s+3}\right) = \frac{1}{s+3}
-\]
-
-El límite de arriba da 0 solo si \(s+3 > 0\). Esa condición, \(s > -3\), es la ROC. No es un adorno: con \(s = -4\) la suma sería infinita.
-
-### Paso 2. Una señal compuesta, con la tabla
-
-\(x(t) = 5 - 2e^{-3t} + 4\cos(2t)\). La transformada de una suma es la suma de las transformadas:
-
-| Término | Transformada |
-|---|---|
-| \(5\) | \(\frac5s\) |
-| \(-2e^{-3t}\) | \(\frac{-2}{s+3}\) |
-| \(4\cos(2t)\) | \(\frac{4s}{s^2+4}\) |
-
-En \(s = 2\): \(\frac52 - \frac25 + \frac88 = 2{,}5 - 0{,}4 + 1 = 3{,}1\).
-
-### Paso 3. Compruébalo integrando
-
-`taller5.py`
-
-```python
-import numpy as np
-from scipy.integrate import quad
-import sympy as sp
-
-x = lambda t: 5 - 2 * np.exp(-3 * t) + 4 * np.cos(2 * t)
-for s in (1.0, 2.0, 5.0):
-    area = quad(lambda t: x(t) * np.exp(-s * t), 0, 60, limit=500)[0]
-    tabla = 5 / s - 2 / (s + 3) + 4 * s / (s**2 + 4)
-    print(f"s = {s}: integral = {area:.4f}   tabla = {tabla:.4f}")
-
-t, S = sp.symbols("t s", positive=True)
-print("SymPy:", sp.laplace_transform(5 - 2 * sp.exp(-3 * t) + 4 * sp.cos(2 * t), t, S)[0])
-```
-
-```bash
-python3 taller5.py
-```
-
-```salida
-s = 1.0: integral = 5.3000   tabla = 5.3000
-s = 2.0: integral = 3.1000   tabla = 3.1000
-s = 5.0: integral = 1.4397   tabla = 1.4397
-SymPy: 4*s/(s**2 + 4) - 2/(s + 3) + 5/s
-```
-
-Fíjate en lo que es \(F(s)\): para cada valor de \(s\) hay **un número**, el área de la señal con ese peso. No tiene nada de misterioso.
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(\frac{1}{s-3}\) | Cambiaste el signo | \(e^{-3t}\) decae: el polo está en \(-3\) y el denominador es \(s+3\). |
-| \(\frac{8}{s^2+4}\) para \(4\cos 2t\) | Usaste la del seno | Coseno lleva \(s\) arriba; seno lleva \(\omega\). |
-| \(5\) se quedó como 5 | Una constante no es un impulso | El 5 dura para siempre: \(\frac5s\). |
-
 ### Tema 2: Práctica de pares básicos y región de convergencia de Laplace · Aplicación · 60 min
 
 #### Explicación
@@ -235,6 +165,76 @@ Un alumno escribió \(\mathcal{L}\{\cos\omega t\} = \frac{\omega}{s^2+\omega^2}\
 Esa es la del seno. La del coseno es \(\frac{s}{s^2+\omega^2}\). Para no dudar usa el valor inicial, \(\lim_{s\to\infty}sX(s)\): con \(s\) arriba da \(1 = \cos 0\); con \(\omega\) arriba da \(0 = \operatorname{sen} 0\).
 
 </details>
+
+## Taller 5: Transformar desde cero y armar señales compuestas
+
+> **Qué vas a resolver:** la transformada de \(e^{-3t}u(t)\) desde la definición, sin saltos. Luego la de una señal compuesta con la tabla, y la compruebas integrando con la computadora.
+
+### Paso 1. Desde la definición
+
+\[
+F(s) = \int_0^\infty e^{-3t}\,e^{-st}\,dt = \int_0^\infty e^{-(s+3)t}\,dt
+\]
+
+Se sumaron los exponentes. La integral de \(e^{-at}\) es \(-\frac1a e^{-at}\), con \(a = s+3\):
+
+\[
+F(s) = \left[-\frac{e^{-(s+3)t}}{s+3}\right]_0^\infty = 0 - \left(-\frac{1}{s+3}\right) = \frac{1}{s+3}
+\]
+
+El límite de arriba da 0 solo si \(s+3 > 0\). Esa condición, \(s > -3\), es la ROC. No es un adorno: con \(s = -4\) la suma sería infinita.
+
+### Paso 2. Una señal compuesta, con la tabla
+
+\(x(t) = 5 - 2e^{-3t} + 4\cos(2t)\). La transformada de una suma es la suma de las transformadas:
+
+| Término | Transformada |
+|---|---|
+| \(5\) | \(\frac5s\) |
+| \(-2e^{-3t}\) | \(\frac{-2}{s+3}\) |
+| \(4\cos(2t)\) | \(\frac{4s}{s^2+4}\) |
+
+En \(s = 2\): \(\frac52 - \frac25 + \frac88 = 2{,}5 - 0{,}4 + 1 = 3{,}1\).
+
+### Paso 3. Compruébalo integrando
+
+`taller5.py`
+
+```python
+import numpy as np
+from scipy.integrate import quad
+import sympy as sp
+
+x = lambda t: 5 - 2 * np.exp(-3 * t) + 4 * np.cos(2 * t)
+for s in (1.0, 2.0, 5.0):
+    area = quad(lambda t: x(t) * np.exp(-s * t), 0, 60, limit=500)[0]
+    tabla = 5 / s - 2 / (s + 3) + 4 * s / (s**2 + 4)
+    print(f"s = {s}: integral = {area:.4f}   tabla = {tabla:.4f}")
+
+t, S = sp.symbols("t s", positive=True)
+print("SymPy:", sp.laplace_transform(5 - 2 * sp.exp(-3 * t) + 4 * sp.cos(2 * t), t, S)[0])
+```
+
+```bash
+python3 taller5.py
+```
+
+```salida
+s = 1.0: integral = 5.3000   tabla = 5.3000
+s = 2.0: integral = 3.1000   tabla = 3.1000
+s = 5.0: integral = 1.4397   tabla = 1.4397
+SymPy: 4*s/(s**2 + 4) - 2/(s + 3) + 5/s
+```
+
+Fíjate en lo que es \(F(s)\): para cada valor de \(s\) hay **un número**, el área de la señal con ese peso. No tiene nada de misterioso.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\frac{1}{s-3}\) | Cambiaste el signo | \(e^{-3t}\) decae: el polo está en \(-3\) y el denominador es \(s+3\). |
+| \(\frac{8}{s^2+4}\) para \(4\cos 2t\) | Usaste la del seno | Coseno lleva \(s\) arriba; seno lleva \(\omega\). |
+| \(5\) se quedó como 5 | Una constante no es un impulso | El 5 dura para siempre: \(\frac5s\). |
 
 ## Resumen de fórmulas
 \(1 \leftrightarrow \frac{1}{s}\), \(e^{-at} \leftrightarrow \frac{1}{s+a}\), \(t \leftrightarrow \frac{1}{s^2}\), \(\cos\omega t \leftrightarrow \frac{s}{s^2+\omega^2}\), \(\operatorname{sen}\omega t \leftrightarrow \frac{\omega}{s^2+\omega^2}\).

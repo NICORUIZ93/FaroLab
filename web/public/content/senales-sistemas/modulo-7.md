@@ -64,90 +64,6 @@ paso: Tapa \(s+4\) y evalúa en \(s=-4\).
 paso: \(B=8/(-4)=-2\).
 ```
 
-## Taller 7: Los dos casos que más se fallan
-
-> **Qué vas a resolver:** una inversa con polo repetido y otra con polos complejos, sin saltar pasos, y comprobarlas con la computadora.
-
-### Paso 1. Polo repetido
-
-\[
-F(s) = \frac{s+5}{s\,(s+2)^2} = \frac{A}{s} + \frac{B}{s+2} + \frac{C}{(s+2)^2}
-\]
-
-- \(A\): tapa \(s\), evalúa en 0: \(\frac{5}{4} = 1{,}25\).
-- \(C\): tapa \((s+2)^2\), evalúa en −2: \(\frac{3}{-2} = -1{,}5\).
-- \(B\) no sale tapando. Truco: multiplica todo por \(s\) y haz \(s\to\infty\). A la izquierda queda 0; a la derecha, \(A + B\). Entonces \(B = -1{,}25\).
-
-\[
-f(t) = 1{,}25 - 1{,}25e^{-2t} - 1{,}5\,t\,e^{-2t}
-\]
-
-Comprueba en \(t=0\): \(1{,}25-1{,}25-0 = 0\). Debe ser 0, porque el denominador tiene dos grados más que el numerador.
-
-### Paso 2. Polos complejos
-
-\[
-G(s) = \frac{2s+10}{s^2+4s+13}
-\]
-
-1. **Completa el cuadrado:** \(s^2+4s+13 = (s+2)^2 + 9\). Entonces \(\alpha=2\) y \(\omega_d=3\).
-2. **Escribe el numerador con \((s+2)\):** \(2s+10 = 2(s+2) + 6\).
-3. **Separa:** \(\frac{2(s+2)}{(s+2)^2+9} + \frac{6}{(s+2)^2+9}\).
-4. **El seno necesita un 3 arriba:** \(\frac{6}{\cdot} = 2\cdot\frac{3}{\cdot}\).
-
-\[
-g(t) = e^{-2t}\,(2\cos 3t + 2\operatorname{sen}3t)
-\]
-
-### Paso 3. Compruébalo
-
-`taller7.py`
-
-```python
-import numpy as np
-from scipy.signal import residue, lti, impulse
-import matplotlib.pyplot as plt
-
-r, p, _ = residue([1, 5], np.polymul([1, 0], [1, 4, 4]))
-for ri, pi in zip(r.real, p.real):
-    print(f"polo {pi:+.0f}: coeficiente {ri:+.2f}")
-
-t = np.linspace(0, 3, 300)
-_, g = impulse(lti([2, 10], [1, 4, 13]), T=t)
-a_mano = np.exp(-2 * t) * (2 * np.cos(3 * t) + 2 * np.sin(3 * t))
-print("mayor diferencia en g(t):", f"{abs(g - a_mano).max():.1e}")
-
-plt.plot(t, a_mano, label="$g(t)$")
-plt.plot(t, np.sqrt(8) * np.exp(-2 * t), "--", label="envolvente $e^{-2t}$")
-plt.plot(t, -np.sqrt(8) * np.exp(-2 * t), "--", color="#ea580c")
-plt.xlabel("tiempo (s)")
-plt.legend()
-plt.savefig("m7-inversa.png")
-```
-
-```bash
-python3 taller7.py
-```
-
-```salida
-polo +0: coeficiente +1.25
-polo -2: coeficiente -1.25
-polo -2: coeficiente -1.50
-mayor diferencia en g(t): 1.8e-15
-```
-
-![La respuesta oscila dentro de una envolvente que se apaga](./figures/m7-inversa.png)
-
-`residue` da los coeficientes en orden: para el polo repetido, primero \(B\) y luego \(C\). La parte real del polo (−2) es la envolvente; la imaginaria (3) es la velocidad de la oscilación.
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(B = 0\) u omitido | Pusiste solo \(\frac{C}{(s+2)^2}\) | Un polo doble necesita los dos términos. |
-| \(6\operatorname{sen}3t\) | No ajustaste el numerador del seno | La tabla pide \(\omega_d\) arriba: \(6 = 2\cdot3\). |
-| \(10\) en lugar de \(6\) | No restaste al armar \(2(s+2)\) | \(2s+10 = 2(s+2)+6\), porque \(2\cdot2 = 4\). |
-
 ### Tema 2: Práctica de fracciones parciales y transformada inversa de Laplace · Aplicación · 60 min
 
 #### Explicación
@@ -248,6 +164,90 @@ Un alumno invirtió \(\frac{1}{(s+2)^2}\) como \(e^{-2t}\). ¿Dónde está el er
 \(e^{-2t}\) viene de \(\frac{1}{s+2}\). El polo repetido trae una \(t\): \(t\,e^{-2t}\). Comprueba en \(t = 0\): \(\lim_{s\to\infty}\frac{s}{(s+2)^2} = 0\), y \(t\,e^{-2t}\) vale 0, mientras que \(e^{-2t}\) vale 1.
 
 </details>
+
+## Taller 7: Los dos casos que más se fallan
+
+> **Qué vas a resolver:** una inversa con polo repetido y otra con polos complejos, sin saltar pasos, y comprobarlas con la computadora.
+
+### Paso 1. Polo repetido
+
+\[
+F(s) = \frac{s+5}{s\,(s+2)^2} = \frac{A}{s} + \frac{B}{s+2} + \frac{C}{(s+2)^2}
+\]
+
+- \(A\): tapa \(s\), evalúa en 0: \(\frac{5}{4} = 1{,}25\).
+- \(C\): tapa \((s+2)^2\), evalúa en −2: \(\frac{3}{-2} = -1{,}5\).
+- \(B\) no sale tapando. Truco: multiplica todo por \(s\) y haz \(s\to\infty\). A la izquierda queda 0; a la derecha, \(A + B\). Entonces \(B = -1{,}25\).
+
+\[
+f(t) = 1{,}25 - 1{,}25e^{-2t} - 1{,}5\,t\,e^{-2t}
+\]
+
+Comprueba en \(t=0\): \(1{,}25-1{,}25-0 = 0\). Debe ser 0, porque el denominador tiene dos grados más que el numerador.
+
+### Paso 2. Polos complejos
+
+\[
+G(s) = \frac{2s+10}{s^2+4s+13}
+\]
+
+1. **Completa el cuadrado:** \(s^2+4s+13 = (s+2)^2 + 9\). Entonces \(\alpha=2\) y \(\omega_d=3\).
+2. **Escribe el numerador con \((s+2)\):** \(2s+10 = 2(s+2) + 6\).
+3. **Separa:** \(\frac{2(s+2)}{(s+2)^2+9} + \frac{6}{(s+2)^2+9}\).
+4. **El seno necesita un 3 arriba:** \(\frac{6}{\cdot} = 2\cdot\frac{3}{\cdot}\).
+
+\[
+g(t) = e^{-2t}\,(2\cos 3t + 2\operatorname{sen}3t)
+\]
+
+### Paso 3. Compruébalo
+
+`taller7.py`
+
+```python
+import numpy as np
+from scipy.signal import residue, lti, impulse
+import matplotlib.pyplot as plt
+
+r, p, _ = residue([1, 5], np.polymul([1, 0], [1, 4, 4]))
+for ri, pi in zip(r.real, p.real):
+    print(f"polo {pi:+.0f}: coeficiente {ri:+.2f}")
+
+t = np.linspace(0, 3, 300)
+_, g = impulse(lti([2, 10], [1, 4, 13]), T=t)
+a_mano = np.exp(-2 * t) * (2 * np.cos(3 * t) + 2 * np.sin(3 * t))
+print("mayor diferencia en g(t):", f"{abs(g - a_mano).max():.1e}")
+
+plt.plot(t, a_mano, label="$g(t)$")
+plt.plot(t, np.sqrt(8) * np.exp(-2 * t), "--", label="envolvente $e^{-2t}$")
+plt.plot(t, -np.sqrt(8) * np.exp(-2 * t), "--", color="#ea580c")
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m7-inversa.png")
+```
+
+```bash
+python3 taller7.py
+```
+
+```salida
+polo +0: coeficiente +1.25
+polo -2: coeficiente -1.25
+polo -2: coeficiente -1.50
+mayor diferencia en g(t): 1.8e-15
+```
+
+![La respuesta oscila dentro de una envolvente que se apaga](./figures/m7-inversa.png)
+
+`residue` da los coeficientes en orden: para el polo repetido, primero \(B\) y luego \(C\). La parte real del polo (−2) es la envolvente; la imaginaria (3) es la velocidad de la oscilación.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(B = 0\) u omitido | Pusiste solo \(\frac{C}{(s+2)^2}\) | Un polo doble necesita los dos términos. |
+| \(6\operatorname{sen}3t\) | No ajustaste el numerador del seno | La tabla pide \(\omega_d\) arriba: \(6 = 2\cdot3\). |
+| \(10\) en lugar de \(6\) | No restaste al armar \(2(s+2)\) | \(2s+10 = 2(s+2)+6\), porque \(2\cdot2 = 4\). |
 
 ## Resumen de fórmulas
 \(\frac{1}{(s+a)^n} \leftrightarrow \frac{t^{n-1}}{(n-1)!}e^{-at}u(t)\).

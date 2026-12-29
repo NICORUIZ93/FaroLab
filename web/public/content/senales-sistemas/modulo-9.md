@@ -69,6 +69,90 @@ paso: Sustituye \(n=3\).
 paso: \(4/(3\pi)\approx0{,}4244\).
 ```
 
+### Tema 2: Práctica de coeficientes y espectro en Series de Fourier · Integración · 60 min
+
+#### Explicación
+
+Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
+
+#### Ejemplos
+**Ejercicio 1 (Nivel 1 · Básico)**
+
+![Componente DC (a₀)](/content/figures/senales/senales-sistemas-m9-fig2-742.svg)
+
+Calcula \(a_0\) para un tren de pulsos de periodo \(T = 4\,\text{ms}\) que vale \(12\,\text{V}\) durante \(1\,\text{ms}\) y \(0\,\text{V}\) el resto.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+- **Desarrollo paso a paso:** \(a_0 = \frac{1}{4}\int_0^1 12\,dt = \mathbf{3\,\text{V}}\) (el promedio temporal).
+
+</details>
+
+**Ejercicio 2 (Nivel 1 · Básico)**
+
+![Simetría par e impar](/content/figures/senales/senales-sistemas-m9-fig3-742.svg)
+
+La onda cuadrada impar de la figura vale \(+1\) en \((0, \pi)\) y \(-1\) en \((-\pi, 0)\). ¿Qué coeficientes valen cero sin integrar?
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+- **Desarrollo paso a paso:** Al ser **impar**, \(a_0 = 0\) y todos los \(\mathbf{a_n = 0}\) (solo hay senos \(b_n\)).
+
+</details>
+
+**Ejercicio 3 (Nivel 2 · Intermedio)**
+
+![Coeficientes b_n de la onda cuadrada](/content/figures/senales/senales-sistemas-m9-fig4-742.svg)
+
+Calcula \(b_n = \frac{2}{\pi}\int_0^\pi (1)\operatorname{sen}(nt)\,dt\) para la onda cuadrada impar.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+- **Desarrollo paso a paso:** \[b_n = \frac{2}{n\pi}(1 - \cos n\pi) = \begin{cases} \mathbf{\frac{4}{n\pi}} & n\text{ impar} \\ \mathbf{0} & n\text{ par} \end{cases}\]
+
+</details>
+
+**Ejercicio 4 (Nivel 3 · Examen)**
+
+![Respuesta de un filtro RC a señal periódica](/content/figures/senales/senales-sistemas-m9-fig5-742.svg)
+
+La onda cuadrada anterior (\(\omega_0 = 100\,\text{rad/s}\)) entra a un filtro pasa-bajas RC con \(H(j\omega) = \frac{1}{1 + j\omega/100}\). Halla la amplitud de salida del primer armónico (\(n=1\)).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+- **Regla aplicada y por qué:** Superposición en sistemas LTI: en estado estacionario sinusoidal, cada armónico de frecuencia \(n\omega_0\) de la Serie de Fourier es escalado en amplitud por la magnitud de la respuesta en frecuencia \(|H(jn\omega_0)|\).
+- **Desarrollo paso a paso:** Entrada en \(n=1\): \(b_1 = 4/\pi \approx 1.273\). Ganancia en \(\omega_0 = 100\): \(\lvert H(j100)\rvert = 1/\sqrt{2}\). Salida: \(\mathbf{\frac{4}{\pi\sqrt{2}} \approx 0.900}\).
+- **Comprobación:** \(\omega_0 = 100\,\text{rad/s}\) coincide con la frecuencia de corte (\(-3\,\text{dB}\)) del filtro, donde la ganancia es exactamente \(1/\sqrt{2} \approx 0.7071\), por lo que \(1.273 \times 0.7071 \approx 0.900\).
+
+</details>
+
+#### Comprueba que funciona
+
+**Práctica guiada (predice antes de desplegar)**
+Predice si una onda cuadrada impar tiene términos coseno \(a_n\).
+
+<details>
+<summary>Comprobar predicción</summary>
+
+No: todos los \(a_n = 0\) por simetría impar.
+
+</details>
+
+**Detecta el error**
+
+Un alumno escribió que el término constante de Fourier es cero para un tren de pulsos que vale 5 V medio periodo y 0 V el otro medio. ¿Dónde está el error?
+
+<details>
+<summary>Ver el error y la corrección</summary>
+
+El término constante es el promedio: \(\frac{5\cdot\frac T2+0}{T} = 2{,}5\) V. Solo es cero si la onda pasa tanto por encima como por debajo del eje, por ejemplo entre \(-2{,}5\) y \(+2{,}5\) V.
+
+</details>
+
 ## Taller 9: Armar una onda cuadrada y pasarla por un filtro
 
 > **Qué vas a resolver:** los coeficientes de una señal que vale 5 V medio periodo y 0 V el otro medio (la salida de un microcontrolador). Luego calculas cuánto rizado queda después de un filtro RC.
@@ -155,90 +239,6 @@ Los picos junto a cada salto no desaparecen por más armónicos que sumes; solo 
 | \(a_0 = 5\) | Dividiste entre \(T/2\) | El promedio de \(a_0\) usa \(\frac1T\), no \(\frac2T\). |
 | \(b_2 \ne 0\) | \(\cos 2\pi\) mal evaluado | \(\cos 2\pi = 1\), entonces \(1-1=0\). |
 | \(b_1 = 6{,}366\) | Integraste −5 en la otra mitad | Esta señal baja a 0, no a −5. |
-
-### Tema 2: Práctica de coeficientes y espectro en Series de Fourier · Integración · 60 min
-
-#### Explicación
-
-Resuelve cada ejercicio paso a paso antes de desplegar la solución y verifica unidades, signos y coherencia física del resultado.
-
-#### Ejemplos
-**Ejercicio 1 (Nivel 1 · Básico)**
-
-![Componente DC (a₀)](/content/figures/senales/senales-sistemas-m9-fig2-742.svg)
-
-Calcula \(a_0\) para un tren de pulsos de periodo \(T = 4\,\text{ms}\) que vale \(12\,\text{V}\) durante \(1\,\text{ms}\) y \(0\,\text{V}\) el resto.
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-- **Desarrollo paso a paso:** \(a_0 = \frac{1}{4}\int_0^1 12\,dt = \mathbf{3\,\text{V}}\) (el promedio temporal).
-
-</details>
-
-**Ejercicio 2 (Nivel 1 · Básico)**
-
-![Simetría par e impar](/content/figures/senales/senales-sistemas-m9-fig3-742.svg)
-
-La onda cuadrada impar de la figura vale \(+1\) en \((0, \pi)\) y \(-1\) en \((-\pi, 0)\). ¿Qué coeficientes valen cero sin integrar?
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-- **Desarrollo paso a paso:** Al ser **impar**, \(a_0 = 0\) y todos los \(\mathbf{a_n = 0}\) (solo hay senos \(b_n\)).
-
-</details>
-
-**Ejercicio 3 (Nivel 2 · Intermedio)**
-
-![Coeficientes b_n de la onda cuadrada](/content/figures/senales/senales-sistemas-m9-fig4-742.svg)
-
-Calcula \(b_n = \frac{2}{\pi}\int_0^\pi (1)\operatorname{sen}(nt)\,dt\) para la onda cuadrada impar.
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-- **Desarrollo paso a paso:** \[b_n = \frac{2}{n\pi}(1 - \cos n\pi) = \begin{cases} \mathbf{\frac{4}{n\pi}} & n\text{ impar} \\ \mathbf{0} & n\text{ par} \end{cases}\]
-
-</details>
-
-**Ejercicio 4 (Nivel 3 · Examen)**
-
-![Respuesta de un filtro RC a señal periódica](/content/figures/senales/senales-sistemas-m9-fig5-742.svg)
-
-La onda cuadrada anterior (\(\omega_0 = 100\,\text{rad/s}\)) entra a un filtro pasa-bajas RC con \(H(j\omega) = \frac{1}{1 + j\omega/100}\). Halla la amplitud de salida del primer armónico (\(n=1\)).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-- **Regla aplicada y por qué:** Superposición en sistemas LTI: en estado estacionario sinusoidal, cada armónico de frecuencia \(n\omega_0\) de la Serie de Fourier es escalado en amplitud por la magnitud de la respuesta en frecuencia \(|H(jn\omega_0)|\).
-- **Desarrollo paso a paso:** Entrada en \(n=1\): \(b_1 = 4/\pi \approx 1.273\). Ganancia en \(\omega_0 = 100\): \(\lvert H(j100)\rvert = 1/\sqrt{2}\). Salida: \(\mathbf{\frac{4}{\pi\sqrt{2}} \approx 0.900}\).
-- **Comprobación:** \(\omega_0 = 100\,\text{rad/s}\) coincide con la frecuencia de corte (\(-3\,\text{dB}\)) del filtro, donde la ganancia es exactamente \(1/\sqrt{2} \approx 0.7071\), por lo que \(1.273 \times 0.7071 \approx 0.900\).
-
-</details>
-
-#### Comprueba que funciona
-
-**Práctica guiada (predice antes de desplegar)**
-Predice si una onda cuadrada impar tiene términos coseno \(a_n\).
-
-<details>
-<summary>Comprobar predicción</summary>
-
-No: todos los \(a_n = 0\) por simetría impar.
-
-</details>
-
-**Detecta el error**
-
-Un alumno escribió que el término constante de Fourier es cero para un tren de pulsos que vale 5 V medio periodo y 0 V el otro medio. ¿Dónde está el error?
-
-<details>
-<summary>Ver el error y la corrección</summary>
-
-El término constante es el promedio: \(\frac{5\cdot\frac T2+0}{T} = 2{,}5\) V. Solo es cero si la onda pasa tanto por encima como por debajo del eje, por ejemplo entre \(-2{,}5\) y \(+2{,}5\) V.
-
-</details>
 
 ## Resumen de fórmulas
 \(a_0 = \frac{1}{T}\int_0^T x(t)dt\), \(a_n = \frac{2}{T}\int_0^T x(t)\cos(n\omega_0 t)dt\), \(b_n = \frac{2}{T}\int_0^T x(t)\operatorname{sen}(n\omega_0 t)dt\).

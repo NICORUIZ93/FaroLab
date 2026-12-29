@@ -168,82 +168,6 @@ El filtro deja casi solo la fundamental.
 
 </details>
 
-## Taller 5: Sintonizar una emisora
-
-> **Qué vas a resolver:** un RLC serie para captar 1000 kHz sin que se meta la emisora vecina de 1050 kHz. Bobina de 200 µH.
-
-### Paso 1. El capacitor
-
-\(\omega_0 = 2\pi\cdot10^6 = 6.283\cdot10^6\) rad/s.
-
-\[
-C = \frac{1}{\omega_0^2L} = \frac{1}{(6.283\cdot10^6)^2\cdot200\cdot10^{-6}} = 126.7\ \text{pF}
-\]
-
-### Paso 2. La resistencia
-
-Cada emisora ocupa 10 kHz: \(B = 2\pi\cdot10^4\) rad/s. \(R = BL = 12.57\ \Omega\). Y \(Q = \frac{1000}{10} = 100\).
-
-### Paso 3. ¿Cuánto queda de la vecina?
-
-En 1050 kHz: \(X = \omega L-\frac{1}{\omega C} = 1319.5-1196.8 = 122.7\ \Omega\).
-
-\[
-\lvert H\rvert = \frac{R}{\sqrt{R^2+X^2}} = \frac{12.57}{123.3} = 0.102
-\]
-
-Queda el 10 % de la tensión, y solo el 1 % de la potencia.
-
-### Paso 4. Compruébalo
-
-`taller5.py`
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-f0, B, L = 1e6, 10e3, 200e-6
-C = 1 / ((2 * np.pi * f0) ** 2 * L)
-R = 2 * np.pi * B * L
-print(f"C = {C * 1e12:.1f} pF   R = {R:.2f} ohmios   Q = {f0 / B:.0f}")
-
-f = np.linspace(900e3, 1100e3, 20_001)
-def H(f, R):
-    w = 2 * np.pi * f
-    return R / abs(R + 1j * (w * L - 1 / (w * C)))
-pasa = f[H(f, R) >= 1 / np.sqrt(2)]
-print(f"ancho de banda medido = {(pasa[-1] - pasa[0]) / 1000:.1f} kHz   vecina de 1050 kHz: queda {100 * H(1.05e6, R):.0f} %")
-print(f"tensión en el capacitor con 1 mV de antena: {abs(1 / (2 * np.pi * f0 * C)) / R:.0f} mV")
-for r, n in ((R, "Q = 100"), (10 * R, "Q = 10")):
-    plt.plot(f / 1000, H(f, r), label=n)
-plt.axvline(1050, color="gray", ls=":", label="emisora vecina")
-plt.xlabel("frecuencia (kHz)")
-plt.legend()
-plt.savefig("m5-radio.png")
-```
-
-```bash
-python3 taller5.py
-```
-
-```salida
-C = 126.7 pF   R = 12.57 ohmios   Q = 100
-ancho de banda medido = 10.0 kHz   vecina de 1050 kHz: queda 10 %
-tensión en el capacitor con 1 mV de antena: 100 mV
-```
-
-![Con Q alto la curva es una aguja y la vecina casi desaparece; con Q bajo entran las dos](./figures/m5-radio.png)
-
-La última línea de la salida sorprende: 1 mV de antena produce 100 mV en el capacitor. En resonancia, bobina y capacitor se pasan la energía uno al otro y acumulan \(Q\) veces la entrada. En un circuito de potencia eso mismo puede destruir componentes.
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(C = 5\) nF | Usaste \(f\) en vez de \(\omega\) | Falta el \(2\pi\), que además va al cuadrado. |
-| \(R = 2\ \Omega\) | \(B\) en hertz | Para \(R=BL\), \(B\) va en rad/s: por \(2\pi\). |
-| Mayor \(R\) da más selectividad | Confundiste serie con paralelo | En **serie**, menos resistencia es más \(Q\). |
-
 ### Tema 5: Práctica de filtros pasivos, Bode y resonancia RLC · Experto · 60 min
 
 #### Explicación
@@ -395,6 +319,82 @@ Lo que cae a la mitad es la **potencia**. La amplitud queda en \(10^{-3/20} = 0.
 
 </details>
 
+## Taller 5: Sintonizar una emisora
+
+> **Qué vas a resolver:** un RLC serie para captar 1000 kHz sin que se meta la emisora vecina de 1050 kHz. Bobina de 200 µH.
+
+### Paso 1. El capacitor
+
+\(\omega_0 = 2\pi\cdot10^6 = 6.283\cdot10^6\) rad/s.
+
+\[
+C = \frac{1}{\omega_0^2L} = \frac{1}{(6.283\cdot10^6)^2\cdot200\cdot10^{-6}} = 126.7\ \text{pF}
+\]
+
+### Paso 2. La resistencia
+
+Cada emisora ocupa 10 kHz: \(B = 2\pi\cdot10^4\) rad/s. \(R = BL = 12.57\ \Omega\). Y \(Q = \frac{1000}{10} = 100\).
+
+### Paso 3. ¿Cuánto queda de la vecina?
+
+En 1050 kHz: \(X = \omega L-\frac{1}{\omega C} = 1319.5-1196.8 = 122.7\ \Omega\).
+
+\[
+\lvert H\rvert = \frac{R}{\sqrt{R^2+X^2}} = \frac{12.57}{123.3} = 0.102
+\]
+
+Queda el 10 % de la tensión, y solo el 1 % de la potencia.
+
+### Paso 4. Compruébalo
+
+`taller5.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+f0, B, L = 1e6, 10e3, 200e-6
+C = 1 / ((2 * np.pi * f0) ** 2 * L)
+R = 2 * np.pi * B * L
+print(f"C = {C * 1e12:.1f} pF   R = {R:.2f} ohmios   Q = {f0 / B:.0f}")
+
+f = np.linspace(900e3, 1100e3, 20_001)
+def H(f, R):
+    w = 2 * np.pi * f
+    return R / abs(R + 1j * (w * L - 1 / (w * C)))
+pasa = f[H(f, R) >= 1 / np.sqrt(2)]
+print(f"ancho de banda medido = {(pasa[-1] - pasa[0]) / 1000:.1f} kHz   vecina de 1050 kHz: queda {100 * H(1.05e6, R):.0f} %")
+print(f"tensión en el capacitor con 1 mV de antena: {abs(1 / (2 * np.pi * f0 * C)) / R:.0f} mV")
+for r, n in ((R, "Q = 100"), (10 * R, "Q = 10")):
+    plt.plot(f / 1000, H(f, r), label=n)
+plt.axvline(1050, color="gray", ls=":", label="emisora vecina")
+plt.xlabel("frecuencia (kHz)")
+plt.legend()
+plt.savefig("m5-radio.png")
+```
+
+```bash
+python3 taller5.py
+```
+
+```salida
+C = 126.7 pF   R = 12.57 ohmios   Q = 100
+ancho de banda medido = 10.0 kHz   vecina de 1050 kHz: queda 10 %
+tensión en el capacitor con 1 mV de antena: 100 mV
+```
+
+![Con Q alto la curva es una aguja y la vecina casi desaparece; con Q bajo entran las dos](./figures/m5-radio.png)
+
+La última línea de la salida sorprende: 1 mV de antena produce 100 mV en el capacitor. En resonancia, bobina y capacitor se pasan la energía uno al otro y acumulan \(Q\) veces la entrada. En un circuito de potencia eso mismo puede destruir componentes.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(C = 5\) nF | Usaste \(f\) en vez de \(\omega\) | Falta el \(2\pi\), que además va al cuadrado. |
+| \(R = 2\ \Omega\) | \(B\) en hertz | Para \(R=BL\), \(B\) va en rad/s: por \(2\pi\). |
+| Mayor \(R\) da más selectividad | Confundiste serie con paralelo | En **serie**, menos resistencia es más \(Q\). |
+
 ## Resumen de fórmulas
 
 | Fórmula | Significado | Dónde se dedujo |
@@ -432,7 +432,7 @@ paso: Resultado comprobado: 1.
 ```
 
 ```practica
-id: ac-q
+id: ac-q-calidad
 pregunta: Factor de calidad \(Q=\omega_0 L/R\) con \(L=1\ \text{mH}\), \(C=1\ \mu\text{F}\), \(R=10\ \Omega\). ¿Cuánto vale \(Q\)?
 respuesta: 3.2
 unidad: 

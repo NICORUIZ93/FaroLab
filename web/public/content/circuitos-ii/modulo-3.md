@@ -135,78 +135,6 @@ paso: Los var a compensar son \(P\tan\theta\).
 paso: \(\tan\theta=4/3\), así que \(Q=1333\) var.
 ```
 
-## Taller 3: Medir la potencia de un motor pequeño
-
-> **Qué vas a resolver:** un motor de lavadora equivale a 24 Ω en serie con 48 mH, conectado a 120 V eficaces y 60 Hz. Calculas las tres potencias, compruebas sumando instante por instante y corriges el factor de potencia.
-
-### Paso 1. Corriente
-
-\(X = 377\cdot0.048 = 18.1\ \Omega\). \(\lvert Z\rvert = \sqrt{24^2+18.1^2} = 30.06\ \Omega\) y \(\theta = 37.0^\circ\). \(I = \frac{120}{30.06} = 3.99\) A.
-
-### Paso 2. Las tres potencias
-
-- \(P = I^2R = 3.99^2\cdot24 = 382\) W
-- \(Q = I^2X = 3.99^2\cdot18.1 = 288\) VAR
-- \(S = 120\cdot3.99 = 479\) VA
-
-Comprueba: \(\sqrt{382^2+288^2} = 478\). Factor de potencia: \(\frac{382}{479} = 0.80\).
-
-### Paso 3. Corregir a 1
-
-El capacitor debe aportar los 288 VAR: \(C = \frac{288}{377\cdot120^2} = 53\ \mu\text{F}\), en **paralelo**. La corriente de la red baja a \(\frac{382}{120} = 3.19\) A. El motor sigue recibiendo lo mismo.
-
-### Paso 4. Compruébalo instante por instante
-
-`taller3.py`
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-w, V, R, L = 2 * np.pi * 60, 120, 24, 0.048
-Z = R + 1j * w * L
-I = V / Z
-S = V * np.conj(I)
-print(f"P = {S.real:.0f} W   Q = {S.imag:.0f} VAR   S = {abs(S):.0f} VA   fp = {S.real / abs(S):.3f}")
-
-t = np.linspace(0, 1 / 60, 100_000, endpoint=False)
-v = np.sqrt(2) * V * np.cos(w * t)
-i = np.sqrt(2) * abs(I) * np.cos(w * t + np.angle(I))
-print(f"promedio de v·i en un ciclo = {np.mean(v * i):.0f} W   momentos en que devuelve energía: {100 * np.mean(v * i < 0):.0f} % del tiempo")
-C = S.imag / (w * V**2)
-print(f"C = {C * 1e6:.0f} µF   corriente de la red: {abs(I):.2f} A -> {abs(I + 1j * w * C * V):.2f} A")
-
-plt.plot(t * 1000, v * i)
-plt.fill_between(t * 1000, v * i, where=v * i < 0, color="#ea580c", alpha=0.5, label="devuelve energía a la red")
-plt.axhline(S.real, color="#059669", ls="--", label="promedio: P")
-plt.xlabel("tiempo (ms)")
-plt.ylabel("potencia (W)")
-plt.legend()
-plt.savefig("m3-potencia.png")
-```
-
-```bash
-python3 taller3.py
-```
-
-```salida
-P = 383 W   Q = 288 VAR   S = 479 VA   fp = 0.798
-promedio de v·i en un ciclo = 383 W   momentos en que devuelve energía: 21 % del tiempo
-C = 53 µF   corriente de la red: 3.99 A -> 3.19 A
-```
-
-![La potencia instantánea baja de cero dos veces por ciclo; ahí el motor devuelve energía](./figures/m3-potencia.png)
-
-Las zonas naranja son la reactiva vista de cerca: energía que el motor pide prestada y devuelve enseguida.
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(P = 600\) W | Usaste \(\frac{V^2}{R}\) con los 120 V completos | La resistencia no recibe los 120 V: usa \(I^2R\). |
-| \(P = 191\) W | Dividiste entre 2 con valores eficaces | El \(\frac12\) solo va con valores **pico**. |
-| El motor deja de recibir su tensión | Pusiste el capacitor en serie | La corrección va en paralelo. |
-
 ### Tema 3: Práctica de potencia compleja y corrección del factor de potencia · Integración · 60 min
 
 #### Explicación
@@ -343,6 +271,78 @@ Un compañero calculó la potencia media en una resistencia con \(P = \frac{V_m^
 La potencia sube y baja entre \(0\) y \(\frac{V_m^2}{R}\), y su promedio es la mitad: \(P = \frac{V_m^2}{2R} = \frac{V_{rms}^2}{R}\). Con 170 V de pico y 100 Ω son 144.5 W, no 289 W.
 
 </details>
+
+## Taller 3: Medir la potencia de un motor pequeño
+
+> **Qué vas a resolver:** un motor de lavadora equivale a 24 Ω en serie con 48 mH, conectado a 120 V eficaces y 60 Hz. Calculas las tres potencias, compruebas sumando instante por instante y corriges el factor de potencia.
+
+### Paso 1. Corriente
+
+\(X = 377\cdot0.048 = 18.1\ \Omega\). \(\lvert Z\rvert = \sqrt{24^2+18.1^2} = 30.06\ \Omega\) y \(\theta = 37.0^\circ\). \(I = \frac{120}{30.06} = 3.99\) A.
+
+### Paso 2. Las tres potencias
+
+- \(P = I^2R = 3.99^2\cdot24 = 382\) W
+- \(Q = I^2X = 3.99^2\cdot18.1 = 288\) VAR
+- \(S = 120\cdot3.99 = 479\) VA
+
+Comprueba: \(\sqrt{382^2+288^2} = 478\). Factor de potencia: \(\frac{382}{479} = 0.80\).
+
+### Paso 3. Corregir a 1
+
+El capacitor debe aportar los 288 VAR: \(C = \frac{288}{377\cdot120^2} = 53\ \mu\text{F}\), en **paralelo**. La corriente de la red baja a \(\frac{382}{120} = 3.19\) A. El motor sigue recibiendo lo mismo.
+
+### Paso 4. Compruébalo instante por instante
+
+`taller3.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+w, V, R, L = 2 * np.pi * 60, 120, 24, 0.048
+Z = R + 1j * w * L
+I = V / Z
+S = V * np.conj(I)
+print(f"P = {S.real:.0f} W   Q = {S.imag:.0f} VAR   S = {abs(S):.0f} VA   fp = {S.real / abs(S):.3f}")
+
+t = np.linspace(0, 1 / 60, 100_000, endpoint=False)
+v = np.sqrt(2) * V * np.cos(w * t)
+i = np.sqrt(2) * abs(I) * np.cos(w * t + np.angle(I))
+print(f"promedio de v·i en un ciclo = {np.mean(v * i):.0f} W   momentos en que devuelve energía: {100 * np.mean(v * i < 0):.0f} % del tiempo")
+C = S.imag / (w * V**2)
+print(f"C = {C * 1e6:.0f} µF   corriente de la red: {abs(I):.2f} A -> {abs(I + 1j * w * C * V):.2f} A")
+
+plt.plot(t * 1000, v * i)
+plt.fill_between(t * 1000, v * i, where=v * i < 0, color="#ea580c", alpha=0.5, label="devuelve energía a la red")
+plt.axhline(S.real, color="#059669", ls="--", label="promedio: P")
+plt.xlabel("tiempo (ms)")
+plt.ylabel("potencia (W)")
+plt.legend()
+plt.savefig("m3-potencia.png")
+```
+
+```bash
+python3 taller3.py
+```
+
+```salida
+P = 383 W   Q = 288 VAR   S = 479 VA   fp = 0.798
+promedio de v·i en un ciclo = 383 W   momentos en que devuelve energía: 21 % del tiempo
+C = 53 µF   corriente de la red: 3.99 A -> 3.19 A
+```
+
+![La potencia instantánea baja de cero dos veces por ciclo; ahí el motor devuelve energía](./figures/m3-potencia.png)
+
+Las zonas naranja son la reactiva vista de cerca: energía que el motor pide prestada y devuelve enseguida.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(P = 600\) W | Usaste \(\frac{V^2}{R}\) con los 120 V completos | La resistencia no recibe los 120 V: usa \(I^2R\). |
+| \(P = 191\) W | Dividiste entre 2 con valores eficaces | El \(\frac12\) solo va con valores **pico**. |
+| El motor deja de recibir su tensión | Pusiste el capacitor en serie | La corrección va en paralelo. |
 
 ## Resumen de fórmulas
 

@@ -146,73 +146,6 @@ paso: En DC la bobina es un corto, así que halla primero la corriente.
 paso: \(i=12/4=3\) A y \(w=\tfrac12\cdot2\cdot9=9\) J.
 ```
 
-## Taller 3: Por qué un relé quema transistores
-
-> **Qué vas a resolver:** un relé de 12 V tiene 100 Ω y 0.3 H. Calculas la energía que guarda, el golpe que da al apagarlo y cómo un diodo de pocos centavos lo evita.
-
-### Paso 1. Encendido
-
-Con el relé estable: \(I = \frac{12}{100} = 0.12\) A. Guarda \(\frac12\cdot0.3\cdot0.0144 = 2.16\) mJ. Parece poco.
-
-### Paso 2. Apagado sin protección
-
-El transistor corta en 1 µs: \(v = L\frac{\Delta i}{\Delta t} = 0.3\cdot\frac{0.12}{10^{-6}} = 36\,000\) V en teoría. En la práctica el transistor se rompe mucho antes, a 40 o 60 V, y la energía sale por ahí.
-
-### Paso 3. Con diodo
-
-Un diodo en paralelo, al revés de la fuente, le da a la corriente un camino. La bobina empuja solo 0.7 V. La corriente se apaga con \(\tau = \frac LR = 3\) ms, y el transistor solo ve \(12+0.7 = 12.7\) V.
-
-El precio: el relé tarda más en soltar. Si importa la rapidez, se usa un Zener en serie con el diodo.
-
-### Paso 4. Compruébalo
-
-`taller3.py`
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-L, R, Icorte, dt = 0.3, 100.0, 0.12, 1e-7
-suelta = 0.02                                        # el relé suelta por debajo de 20 mA
-for nombre, freno in (("diodo", 0.7), ("diodo + Zener de 24 V", 24.7)):
-    i, t, xs, ys = Icorte, 0.0, [], []
-    ts = None
-    while i > 0:
-        xs.append(t * 1000)
-        ys.append(i * 1000)
-        i -= (freno + R * i) / L * dt                # la corriente sigue circulando por el diodo
-        t += dt
-        if ts is None and i < suelta:
-            ts = t
-    print(f"{nombre:>22}: el transistor ve {12 + freno:.1f} V   el relé suelta en {ts * 1000:.2f} ms")
-    plt.plot(xs, ys, label=nombre)
-print(f"sin protección, cortando en 1 µs: {L * Icorte / 1e-6:.0f} V en teoría")
-plt.xlabel("tiempo (ms)")
-plt.ylabel("corriente (mA)")
-plt.legend()
-plt.savefig("m3-rele.png")
-```
-
-```bash
-python3 taller3.py
-```
-
-```salida
-                 diodo: el transistor ve 12.7 V   el relé suelta en 4.64 ms
- diodo + Zener de 24 V: el transistor ve 36.7 V   el relé suelta en 0.95 ms
-sin protección, cortando en 1 µs: 36000 V en teoría
-```
-
-![Con solo el diodo la corriente se apaga lento; con el Zener se apaga mucho más rápido](./figures/m3-rele.png)
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| El diodo se calienta apenas conectas | Lo pusiste al derecho | El cátodo (la raya) va al positivo: en marcha normal no conduce. |
-| 36 V | Olvidaste el 10⁻⁶ o los mH | Pasa todo a segundos y henrios. |
-| La corriente salta a 0 en tu dibujo | La bobina no lo permite | Cae como exponencial con \(\tau = L/R\). |
-
 ### Tema 4: Práctica de inductancia, Faraday y energía magnética · Aplicación · 60 min
 
 #### Explicación
@@ -356,6 +289,73 @@ Un alumno abrió de golpe el circuito de un relé y supuso que \(i_L\) pasa a ce
 La corriente de una bobina no puede saltar, porque \(v = L\frac{di}{dt}\) sería infinita. Con 0.1 H y 100 mA cortados en 10 µs, \(v = 0.1\cdot\frac{0.1}{10^{-5}} = 1000\) V: salta una chispa o se rompe el transistor. En el primer instante \(i_L(0^+) = i_L(0^-)\).
 
 </details>
+
+## Taller 3: Por qué un relé quema transistores
+
+> **Qué vas a resolver:** un relé de 12 V tiene 100 Ω y 0.3 H. Calculas la energía que guarda, el golpe que da al apagarlo y cómo un diodo de pocos centavos lo evita.
+
+### Paso 1. Encendido
+
+Con el relé estable: \(I = \frac{12}{100} = 0.12\) A. Guarda \(\frac12\cdot0.3\cdot0.0144 = 2.16\) mJ. Parece poco.
+
+### Paso 2. Apagado sin protección
+
+El transistor corta en 1 µs: \(v = L\frac{\Delta i}{\Delta t} = 0.3\cdot\frac{0.12}{10^{-6}} = 36\,000\) V en teoría. En la práctica el transistor se rompe mucho antes, a 40 o 60 V, y la energía sale por ahí.
+
+### Paso 3. Con diodo
+
+Un diodo en paralelo, al revés de la fuente, le da a la corriente un camino. La bobina empuja solo 0.7 V. La corriente se apaga con \(\tau = \frac LR = 3\) ms, y el transistor solo ve \(12+0.7 = 12.7\) V.
+
+El precio: el relé tarda más en soltar. Si importa la rapidez, se usa un Zener en serie con el diodo.
+
+### Paso 4. Compruébalo
+
+`taller3.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+L, R, Icorte, dt = 0.3, 100.0, 0.12, 1e-7
+suelta = 0.02                                        # el relé suelta por debajo de 20 mA
+for nombre, freno in (("diodo", 0.7), ("diodo + Zener de 24 V", 24.7)):
+    i, t, xs, ys = Icorte, 0.0, [], []
+    ts = None
+    while i > 0:
+        xs.append(t * 1000)
+        ys.append(i * 1000)
+        i -= (freno + R * i) / L * dt                # la corriente sigue circulando por el diodo
+        t += dt
+        if ts is None and i < suelta:
+            ts = t
+    print(f"{nombre:>22}: el transistor ve {12 + freno:.1f} V   el relé suelta en {ts * 1000:.2f} ms")
+    plt.plot(xs, ys, label=nombre)
+print(f"sin protección, cortando en 1 µs: {L * Icorte / 1e-6:.0f} V en teoría")
+plt.xlabel("tiempo (ms)")
+plt.ylabel("corriente (mA)")
+plt.legend()
+plt.savefig("m3-rele.png")
+```
+
+```bash
+python3 taller3.py
+```
+
+```salida
+                 diodo: el transistor ve 12.7 V   el relé suelta en 4.64 ms
+ diodo + Zener de 24 V: el transistor ve 36.7 V   el relé suelta en 0.95 ms
+sin protección, cortando en 1 µs: 36000 V en teoría
+```
+
+![Con solo el diodo la corriente se apaga lento; con el Zener se apaga mucho más rápido](./figures/m3-rele.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| El diodo se calienta apenas conectas | Lo pusiste al derecho | El cátodo (la raya) va al positivo: en marcha normal no conduce. |
+| 36 V | Olvidaste el 10⁻⁶ o los mH | Pasa todo a segundos y henrios. |
+| La corriente salta a 0 en tu dibujo | La bobina no lo permite | Cae como exponencial con \(\tau = L/R\). |
 
 ## Resumen de fórmulas
 

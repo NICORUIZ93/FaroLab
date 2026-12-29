@@ -161,6 +161,66 @@ Seguir bajando el voltaje.
 
 </details>
 
+### Tema 4: Práctica de convertidores Boost y Buck-Boost · Integración · 40 min
+
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Convertidor Buck-Boost)**
+Un convertidor Buck-Boost ideal opera con \(V_i = 15\ \text{V}\), \(V_o = -24\ \text{V}\), carga \(R = 12\ \Omega\) y \(f_s = 50\ \text{kHz}\). Calcula el ciclo útil \(D\), la corriente media del inductor \(I_L\) y la inductancia \(L\) para un rizado \(\Delta I_L = 1{,}20\ \text{A}\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Ciclo útil \(D\):**
+   $$\frac{|V_o|}{V_i} = \frac{24}{15} = 1{,}60 = \frac{D}{1 - D} \implies D = \frac{1{,}60}{2{,}60} = \frac{8}{13} \approx 0{,}6154$$
+2. **Corriente media del inductor:**
+   $$I_o = \frac{|V_o|}{R} = \frac{24}{12} = 2{,}0\ \text{A}, \qquad I_L = \frac{I_o}{1 - D} = \frac{2{,}0}{5/13} = 5{,}20\ \text{A}$$
+3. **Inductancia requerida:**
+   $$L = \frac{V_i D}{\Delta I_L f_s} = \frac{15 \times (8/13)}{1{,}20 \times 50\times 10^3} = \frac{9{,}2308}{60\,000} \approx 153{,}85\ \mu\text{H}$$
+4. **Comprobación física:** La potencia de salida es \(24 \times 2{,}0 = 48\ \text{W}\); la corriente media de entrada es \(I_i = D I_L = (8/13) \times 5{,}20 = 3{,}20\ \text{A}\), dando \(P_i = 15 \times 3{,}20 = 48\ \text{W}\).
+
+</details>
+
+**Ejercicio 2 (Nivel 2 · Boost con pérdidas parásitas)**
+Un Boost con \(V_i = 12\ \text{V}\), \(R = 20\ \Omega\) y resistencia de devanado \(R_L = 0{,}50\ \Omega\) opera primero a \(D = 0{,}75\) y luego se sube a \(D = 0{,}90\). Calcula \(V_o\) y la eficiencia \(\eta\) en ambos puntos.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Para \(D = 0{,}75\) (\((1-D) = 0{,}25\)):**
+   $$\frac{R_L}{R(1-D)^2} = \frac{0{,}50}{20 \times 0{,}25^2} = \frac{0{,}50}{1{,}25} = 0{,}40$$
+   $$V_o = 12 \cdot \frac{1}{0{,}25} \cdot \frac{1}{1 + 0{,}40} = \frac{48}{1{,}40} \approx 34{,}29\ \text{V}, \qquad \eta = \frac{1}{1{,}40} \approx 71{,}43\%$$
+2. **Para \(D = 0{,}90\) (\((1-D) = 0{,}10\)):**
+   $$\frac{R_L}{R(1-D)^2} = \frac{0{,}50}{20 \times 0{,}10^2} = \frac{0{,}50}{0{,}20} = 2{,}50$$
+   $$V_o = 12 \cdot \frac{1}{0{,}10} \cdot \frac{1}{1 + 2{,}50} = \frac{120}{3{,}50} \approx 34{,}29\ \text{V}, \qquad \eta = \frac{1}{3{,}50} \approx 28{,}57\%$$
+3. **Comprobación física:** Entre \(D = 0{,}75\) y \(D = 0{,}90\), la tensión de salida queda exactamente igual (\(34{,}29\ \text{V}\)) porque se cruzó el máximo de la curva de ganancia no ideal, mientras la eficiencia se desploma al \(28{,}57\%\).
+
+</details>
+
+**Ejercicio 3 (Nivel 3 · Frontera CCM/DCM y esfuerzos en Boost)**
+Un Boost con \(V_i = 24\ \text{V}\), \(V_o = 48\ \text{V}\), \(f_s = 100\ \text{kHz}\) y \(L = 40\ \mu\text{H}\) alimenta una carga \(I_o = 1{,}0\ \text{A}\). Calcula la corriente crítica \(I_{o,\text{crit}}\), verifica el modo de operación y determina la corriente pico \(I_{L,\text{pico}}\) y la tensión de bloqueo en MOSFET y diodo.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Ciclo útil y rizado:**
+   $$D = 1 - \frac{24}{48} = 0{,}50, \qquad \Delta I_L = \frac{24 \times 0{,}50}{40\times 10^{-6} \times 100\times 10^3} = 3{,}0\ \text{A}$$
+2. **Corriente crítica de salida:**
+   $$I_{L,\text{crit}} = \frac{\Delta I_L}{2} = 1{,}50\ \text{A} \implies I_{o,\text{crit}} = I_{L,\text{crit}}(1 - D) = 1{,}50 \times 0{,}50 = 0{,}75\ \text{A}$$
+3. **Esfuerzos con \(I_o = 1{,}0\ \text{A}\):**
+   Como \(1{,}0\ \text{A} > 0{,}75\ \text{A}\), opera en **CCM**:
+   $$I_L = \frac{I_o}{1 - D} = \frac{1{,}0}{0{,}50} = 2{,}0\ \text{A}, \qquad I_{L,\text{pico}} = 2{,}0 + \frac{3{,}0}{2} = 3{,}50\ \text{A}$$
+   Tanto el MOSFET como el diodo deben soportar \(I_{\text{pico}} = 3{,}50\ \text{A}\) y \(V_{\text{bloqueo}} = V_o = 48\ \text{V}\).
+4. **Comprobación física:** \(I_{L,\min} = 2{,}0 - 1{,}5 = 0{,}50\ \text{A} > 0\), confirmando operación en CCM cerca de la frontera.
+
+</details>
+
+![Cuadro comparativo de ecuaciones de diseño para convertidores Boost y Buck-Boost inversor](/content/figures/eng-editorial/ep-m5-guia-boost-buckboost.svg)
+
+#### Ejemplos
+
+---
+
 ## Taller 5: Hasta dónde puede subir de verdad
 
 > **Qué vas a resolver:** una batería de 3,7 V debe alimentar 12 V y 0,5 A. La bobina tiene 0,1 Ω. Hallas el ciclo útil real y la tensión máxima que se puede alcanzar.
@@ -228,66 +288,6 @@ Un control que ve la salida baja y sube \(D\) sin límite puede pasar al otro la
 | \(D = 0{,}308\) | Diste \(1-D\) | \(D = 1-\frac{V_i}{V_o}\). |
 | Bobina elegida para 0,5 A | Usaste la corriente de salida | Por la bobina pasan 1,7 A más el rizado. |
 | Sin carga la tensión sube hasta dañar algo | Cada ciclo empuja energía y nadie la gasta | Un Boost nunca se deja sin carga ni sin control. |
-
-### Tema 4: Práctica de convertidores Boost y Buck-Boost · Integración · 40 min
-
-#### Explicación
-
-**Ejercicio 1 (Nivel 1 · Convertidor Buck-Boost)**
-Un convertidor Buck-Boost ideal opera con \(V_i = 15\ \text{V}\), \(V_o = -24\ \text{V}\), carga \(R = 12\ \Omega\) y \(f_s = 50\ \text{kHz}\). Calcula el ciclo útil \(D\), la corriente media del inductor \(I_L\) y la inductancia \(L\) para un rizado \(\Delta I_L = 1{,}20\ \text{A}\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Ciclo útil \(D\):**
-   $$\frac{|V_o|}{V_i} = \frac{24}{15} = 1{,}60 = \frac{D}{1 - D} \implies D = \frac{1{,}60}{2{,}60} = \frac{8}{13} \approx 0{,}6154$$
-2. **Corriente media del inductor:**
-   $$I_o = \frac{|V_o|}{R} = \frac{24}{12} = 2{,}0\ \text{A}, \qquad I_L = \frac{I_o}{1 - D} = \frac{2{,}0}{5/13} = 5{,}20\ \text{A}$$
-3. **Inductancia requerida:**
-   $$L = \frac{V_i D}{\Delta I_L f_s} = \frac{15 \times (8/13)}{1{,}20 \times 50\times 10^3} = \frac{9{,}2308}{60\,000} \approx 153{,}85\ \mu\text{H}$$
-4. **Comprobación física:** La potencia de salida es \(24 \times 2{,}0 = 48\ \text{W}\); la corriente media de entrada es \(I_i = D I_L = (8/13) \times 5{,}20 = 3{,}20\ \text{A}\), dando \(P_i = 15 \times 3{,}20 = 48\ \text{W}\).
-
-</details>
-
-**Ejercicio 2 (Nivel 2 · Boost con pérdidas parásitas)**
-Un Boost con \(V_i = 12\ \text{V}\), \(R = 20\ \Omega\) y resistencia de devanado \(R_L = 0{,}50\ \Omega\) opera primero a \(D = 0{,}75\) y luego se sube a \(D = 0{,}90\). Calcula \(V_o\) y la eficiencia \(\eta\) en ambos puntos.
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Para \(D = 0{,}75\) (\((1-D) = 0{,}25\)):**
-   $$\frac{R_L}{R(1-D)^2} = \frac{0{,}50}{20 \times 0{,}25^2} = \frac{0{,}50}{1{,}25} = 0{,}40$$
-   $$V_o = 12 \cdot \frac{1}{0{,}25} \cdot \frac{1}{1 + 0{,}40} = \frac{48}{1{,}40} \approx 34{,}29\ \text{V}, \qquad \eta = \frac{1}{1{,}40} \approx 71{,}43\%$$
-2. **Para \(D = 0{,}90\) (\((1-D) = 0{,}10\)):**
-   $$\frac{R_L}{R(1-D)^2} = \frac{0{,}50}{20 \times 0{,}10^2} = \frac{0{,}50}{0{,}20} = 2{,}50$$
-   $$V_o = 12 \cdot \frac{1}{0{,}10} \cdot \frac{1}{1 + 2{,}50} = \frac{120}{3{,}50} \approx 34{,}29\ \text{V}, \qquad \eta = \frac{1}{3{,}50} \approx 28{,}57\%$$
-3. **Comprobación física:** Entre \(D = 0{,}75\) y \(D = 0{,}90\), la tensión de salida queda exactamente igual (\(34{,}29\ \text{V}\)) porque se cruzó el máximo de la curva de ganancia no ideal, mientras la eficiencia se desploma al \(28{,}57\%\).
-
-</details>
-
-**Ejercicio 3 (Nivel 3 · Frontera CCM/DCM y esfuerzos en Boost)**
-Un Boost con \(V_i = 24\ \text{V}\), \(V_o = 48\ \text{V}\), \(f_s = 100\ \text{kHz}\) y \(L = 40\ \mu\text{H}\) alimenta una carga \(I_o = 1{,}0\ \text{A}\). Calcula la corriente crítica \(I_{o,\text{crit}}\), verifica el modo de operación y determina la corriente pico \(I_{L,\text{pico}}\) y la tensión de bloqueo en MOSFET y diodo.
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Ciclo útil y rizado:**
-   $$D = 1 - \frac{24}{48} = 0{,}50, \qquad \Delta I_L = \frac{24 \times 0{,}50}{40\times 10^{-6} \times 100\times 10^3} = 3{,}0\ \text{A}$$
-2. **Corriente crítica de salida:**
-   $$I_{L,\text{crit}} = \frac{\Delta I_L}{2} = 1{,}50\ \text{A} \implies I_{o,\text{crit}} = I_{L,\text{crit}}(1 - D) = 1{,}50 \times 0{,}50 = 0{,}75\ \text{A}$$
-3. **Esfuerzos con \(I_o = 1{,}0\ \text{A}\):**
-   Como \(1{,}0\ \text{A} > 0{,}75\ \text{A}\), opera en **CCM**:
-   $$I_L = \frac{I_o}{1 - D} = \frac{1{,}0}{0{,}50} = 2{,}0\ \text{A}, \qquad I_{L,\text{pico}} = 2{,}0 + \frac{3{,}0}{2} = 3{,}50\ \text{A}$$
-   Tanto el MOSFET como el diodo deben soportar \(I_{\text{pico}} = 3{,}50\ \text{A}\) y \(V_{\text{bloqueo}} = V_o = 48\ \text{V}\).
-4. **Comprobación física:** \(I_{L,\min} = 2{,}0 - 1{,}5 = 0{,}50\ \text{A} > 0\), confirmando operación en CCM cerca de la frontera.
-
-</details>
-
-![Cuadro comparativo de ecuaciones de diseño para convertidores Boost y Buck-Boost inversor](/content/figures/eng-editorial/ep-m5-guia-boost-buckboost.svg)
-
-#### Ejemplos
-
----
 
 ## 6. Resumen de fórmulas
 

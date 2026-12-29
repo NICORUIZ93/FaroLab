@@ -93,78 +93,6 @@ paso: El impulso muestrea la función en el punto donde actúa.
 paso: \(2\cdot8-1=15\).
 ```
 
-## Taller 1: Mover una señal sin perderse
-
-> **Qué vas a resolver:** dibujar \(y(t) = x(6-2t)\) cuando \(x\) es una rampa que sube de 0 a 2 entre \(t=0\) y \(t=2\). Tiene atraso, velocidad e inversión a la vez.
-
-### Paso 1. El método que no falla: seguir puntos
-
-No intentes imaginar los tres movimientos. Toma los puntos importantes de \(x\) y pregunta **en qué instante** \(t\) el argumento \(6-2t\) vale eso:
-
-| Punto de \(x\) | Condición | Despeje | Valor de \(y\) |
-|---|---|---|---|
-| Comienzo: \(x(0) = 0\) | \(6-2t = 0\) | \(t = 3\) | 0 |
-| Final: \(x(2) = 2\) | \(6-2t = 2\) | \(t = 2\) | 2 |
-
-Entonces \(y\) vive entre 2 y 3: empieza en 2 y baja hasta 0. Dura la mitad (por el 2) y va al revés (por el signo menos).
-
-### Paso 2. Escribir la señal con escalones
-
-La rampa recortada es \(x(t) = t\,[u(t) - u(t-2)]\). El corchete vale 1 solo entre 0 y 2, así que funciona como un interruptor.
-
-### Paso 3. El impulso como lector
-
-\(\int x(t)\,\delta(t-1{,}5)\,dt\) lee el valor de \(x\) en 1,5. Como \(x(t)=t\) ahí, da 1,5. Para verlo sin magia, cambia el impulso por un pulso angosto de ancho \(\varepsilon\) y altura \(1/\varepsilon\) (área 1) y hazlo cada vez más angosto.
-
-### Paso 4. Compruébalo
-
-`taller1.py`
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-x = lambda t: np.where((t >= 0) & (t <= 2), t, 0.0)
-t = np.linspace(-1, 5, 6001)
-
-y = x(6 - 2 * t)
-activo = t[y > 0]
-print(f"y(t) es distinta de cero entre {activo[0]:.2f} y {activo[-1]:.2f}; empieza en {y[y > 0][0]:.2f}")
-
-for ancho in (1, 0.1, 0.001):
-    s = np.linspace(1.5, 1.5 + ancho, 10001)
-    print(f"pulso de ancho {ancho}: lee {np.mean(x(s)):.4f}")
-
-plt.plot(t, x(t), label="$x(t)$")
-plt.plot(t, y, label="$x(6-2t)$")
-plt.xlabel("tiempo (s)")
-plt.legend()
-plt.savefig("m1-mover.png")
-```
-
-```bash
-python3 taller1.py
-```
-
-```salida
-y(t) es distinta de cero entre 2.00 y 3.00; empieza en 2.00
-pulso de ancho 1: lee 0.8751
-pulso de ancho 0.1: lee 1.5500
-pulso de ancho 0.001: lee 1.5005
-```
-
-![La rampa original sube entre 0 y 2; la transformada baja entre 2 y 3](./figures/m1-mover.png)
-
-Al estrechar el pulso, la lectura se acerca a 1,5. Eso es lo que quiere decir «el impulso extrae el valor en un punto».
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| Activa entre −3 y −2 | Resolviste \(6+2t\) | Conserva el signo: \(6 - 2t = 0\) da \(t = 3\). |
-| Activa entre 2 y 6 | Dividiste solo uno de los extremos | Iguala el argumento **completo** en cada punto y despeja. |
-| Dura 4 en vez de 1 | Pensaste que \(2t\) estira | Un factor mayor que 1 comprime: el tiempo pasa más rápido. |
-
 ### Tema 3: Práctica de operaciones temporales y señales singulares · Aplicación · 60 min
 
 #### Explicación
@@ -269,6 +197,78 @@ Un alumno graficó \(x(t - 3)\) moviendo \(x(t)\) hacia la izquierda. ¿Dónde e
 Busca cuándo ocurre lo que antes pasaba en \(t = 0\): hace falta \(t-3 = 0\), o sea \(t = 3\). Pasa 3 segundos **después**: se mueve a la derecha. Restar retrasa y sumar adelanta.
 
 </details>
+
+## Taller 1: Mover una señal sin perderse
+
+> **Qué vas a resolver:** dibujar \(y(t) = x(6-2t)\) cuando \(x\) es una rampa que sube de 0 a 2 entre \(t=0\) y \(t=2\). Tiene atraso, velocidad e inversión a la vez.
+
+### Paso 1. El método que no falla: seguir puntos
+
+No intentes imaginar los tres movimientos. Toma los puntos importantes de \(x\) y pregunta **en qué instante** \(t\) el argumento \(6-2t\) vale eso:
+
+| Punto de \(x\) | Condición | Despeje | Valor de \(y\) |
+|---|---|---|---|
+| Comienzo: \(x(0) = 0\) | \(6-2t = 0\) | \(t = 3\) | 0 |
+| Final: \(x(2) = 2\) | \(6-2t = 2\) | \(t = 2\) | 2 |
+
+Entonces \(y\) vive entre 2 y 3: empieza en 2 y baja hasta 0. Dura la mitad (por el 2) y va al revés (por el signo menos).
+
+### Paso 2. Escribir la señal con escalones
+
+La rampa recortada es \(x(t) = t\,[u(t) - u(t-2)]\). El corchete vale 1 solo entre 0 y 2, así que funciona como un interruptor.
+
+### Paso 3. El impulso como lector
+
+\(\int x(t)\,\delta(t-1{,}5)\,dt\) lee el valor de \(x\) en 1,5. Como \(x(t)=t\) ahí, da 1,5. Para verlo sin magia, cambia el impulso por un pulso angosto de ancho \(\varepsilon\) y altura \(1/\varepsilon\) (área 1) y hazlo cada vez más angosto.
+
+### Paso 4. Compruébalo
+
+`taller1.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = lambda t: np.where((t >= 0) & (t <= 2), t, 0.0)
+t = np.linspace(-1, 5, 6001)
+
+y = x(6 - 2 * t)
+activo = t[y > 0]
+print(f"y(t) es distinta de cero entre {activo[0]:.2f} y {activo[-1]:.2f}; empieza en {y[y > 0][0]:.2f}")
+
+for ancho in (1, 0.1, 0.001):
+    s = np.linspace(1.5, 1.5 + ancho, 10001)
+    print(f"pulso de ancho {ancho}: lee {np.mean(x(s)):.4f}")
+
+plt.plot(t, x(t), label="$x(t)$")
+plt.plot(t, y, label="$x(6-2t)$")
+plt.xlabel("tiempo (s)")
+plt.legend()
+plt.savefig("m1-mover.png")
+```
+
+```bash
+python3 taller1.py
+```
+
+```salida
+y(t) es distinta de cero entre 2.00 y 3.00; empieza en 2.00
+pulso de ancho 1: lee 0.8751
+pulso de ancho 0.1: lee 1.5500
+pulso de ancho 0.001: lee 1.5005
+```
+
+![La rampa original sube entre 0 y 2; la transformada baja entre 2 y 3](./figures/m1-mover.png)
+
+Al estrechar el pulso, la lectura se acerca a 1,5. Eso es lo que quiere decir «el impulso extrae el valor en un punto».
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| Activa entre −3 y −2 | Resolviste \(6+2t\) | Conserva el signo: \(6 - 2t = 0\) da \(t = 3\). |
+| Activa entre 2 y 6 | Dividiste solo uno de los extremos | Iguala el argumento **completo** en cada punto y despeja. |
+| Dura 4 en vez de 1 | Pensaste que \(2t\) estira | Un factor mayor que 1 comprime: el tiempo pasa más rápido. |
 
 ## Resumen de fórmulas
 \(\int_{-\infty}^\infty f(t)\delta(t - t_0)\,dt = f(t_0)\); \(\frac{du}{dt} = \delta(t)\).

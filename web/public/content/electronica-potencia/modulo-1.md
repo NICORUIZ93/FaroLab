@@ -133,6 +133,72 @@ Un estudiante calcula las pérdidas de conducción de un MOSFET usando \(R_{DS(\
 
 ---
 
+### Tema 3: Práctica de selección de MOSFET, IGBT y SiC/GaN · Integración · 40 min
+
+#### Explicación
+
+![Mapa de selección de MOSFET Si, GaN, SiC e IGBT según frecuencia y tensión](/content/figures/eng-editorial/epot-m1-mapa-dispositivos.svg)
+
+**Ejercicio 1 (Nivel 1 · Conducción en diodo de rueda libre)**
+El diodo rápido de rueda libre de un convertidor Buck conduce una corriente constante \(I_L = 16\ \text{A}\) durante un intervalo \(1 - D = 0{,}35\). Su modelo lineal a \(125^\circ\text{C}\) es \(V_{F0} = 0{,}90\ \text{V}\) y \(r_d = 15\ \text{m}\Omega\). Calcula \(I_{D,\text{avg}}\), \(I_{D,\text{rms}}\) y \(P_{\text{cond}}\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Corrientes media y eficaz:**
+   $$I_{D,\text{avg}} = (1 - D) I_L = 0{,}35 \times 16 = 5{,}60\ \text{A}$$
+   $$I_{D,\text{rms}} = I_L \sqrt{1 - D} = 16 \sqrt{0{,}35} \approx 9{,}466\ \text{A} \implies I_{D,\text{rms}}^2 = 89{,}60\ \text{A}^2$$
+2. **Pérdida de conducción:**
+   $$P_{\text{cond}} = V_{F0} I_{D,\text{avg}} + r_d I_{D,\text{rms}}^2 = 0{,}90(5{,}60) + 0{,}015(89{,}60) = 5{,}04 + 1{,}344 = 6{,}384\ \text{W}$$
+3. **Comprobación física:** La caída directa instantánea durante conducción es \(0{,}90 + 16(0{,}015) = 1{,}14\ \text{V}\); multiplicada por \(I_{\text{avg}} = 5{,}60\ \text{A}\) da exactamente \(6{,}384\ \text{W}\).
+
+</details>
+
+**Ejercicio 2 (Nivel 2 · Impacto de la recuperación inversa \(Q_{rr}\))**
+En un convertidor Boost a \(V_{DC} = 400\ \text{V}\) y \(f_s = 80\ \text{kHz}\), un diodo ultrarrápido de silicio presenta \(Q_{rr} = 180\ \text{nC}\) y \(t_{rr} = 30\ \text{ns}\) (aproximación triangular). Calcula la corriente pico inversa \(I_{rr}\) y la potencia adicional \(P_{rr}\) disipada en el MOSFET principal al encender. Compara el resultado con un diodo Schottky de SiC (\(Q_{rr} \approx 0\)).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Corriente pico de recuperación inversa:**
+   $$Q_{rr} \approx \frac{1}{2} I_{rr} t_{rr} \implies I_{rr} = \frac{2 Q_{rr}}{t_{rr}} = \frac{2 \times 180\times 10^{-9}}{30\times 10^{-9}} = 12{,}0\ \text{A}$$
+2. **Pérdida adicional en el MOSFET:**
+   $$P_{rr} = Q_{rr} \cdot V_{DC} \cdot f_s = 180\times 10^{-9} \times 400 \times 80\times 10^3 = 5{,}76\ \text{W}$$
+3. **Comparación y comprobación física:** Al sustituir por un diodo Schottky de SiC (\(Q_{rr} \approx 0\)), se eliminan \(5{,}76\ \text{W}\) de pérdidas y desaparece el pico de \(12{,}0\ \text{A}\) que se sumaba a la corriente de carga en el MOSFET, reduciendo drásticamente el ruido EMI.
+
+</details>
+
+**Ejercicio 3 (Nivel 3 · Selección IGBT vs MOSFET SiC y frecuencia de cruce)**
+Para un inversor de \(V_{DC} = 600\ \text{V}\), \(I_L = 30\ \text{A}\), \(D = 0{,}50\) y \(f_s = 25\ \text{kHz}\), comparas dos dispositivos a \(T_J = 125^\circ\text{C}\):
+- **IGBT:** \(V_{CE0} = 1{,}2\ \text{V}\), \(r_{ce} = 20\ \text{m}\Omega\), \(E_{\text{on}} + E_{\text{off}} = 2{,}4\ \text{mJ}\).
+- **MOSFET SiC:** \(R_{DS(\text{on})} = 80\ \text{m}\Omega\), \(E_{\text{on}} + E_{\text{off}} = 0{,}45\ \text{mJ}\).
+
+Calcula las pérdidas totales de ambos a \(25\ \text{kHz}\) y determina la frecuencia de cruce \(f_{\text{cruce}}\) por encima de la cual el MOSFET SiC tiene menores pérdidas totales.
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Corrientes de trabajo:**
+   $$I_{\text{avg}} = 0{,}50 \times 30 = 15{,}0\ \text{A}, \qquad I_{\text{rms}}^2 = 0{,}50 \times 30^2 = 450\ \text{A}^2$$
+2. **Pérdidas del IGBT a \(25\ \text{kHz}\):**
+   $$P_{\text{cond,IGBT}} = 1{,}2(15{,}0) + 0{,}020(450) = 18{,}0 + 9{,}0 = 27{,}0\ \text{W}$$
+   $$P_{\text{sw,IGBT}} = 2{,}4\times 10^{-3} \times 25000 = 60{,}0\ \text{W}$$
+   $$P_{\text{total,IGBT}} = 27{,}0 + 60{,}0 = 87{,}0\ \text{W}$$
+3. **Pérdidas del MOSFET SiC a \(25\ \text{kHz}\):**
+   $$P_{\text{cond,SiC}} = 0{,}080 \times 450 = 36{,}0\ \text{W}$$
+   $$P_{\text{sw,SiC}} = 0{,}45\times 10^{-3} \times 25000 = 11{,}25\ \text{W}$$
+   $$P_{\text{total,SiC}} = 36{,}0 + 11{,}25 = 47{,}25\ \text{W}$$
+4. **Frecuencia de cruce \(f_{\text{cruce}}\):**
+   $$P_{\text{cond,IGBT}} + E_{\text{sw,IGBT}} f_{\text{cruce}} = P_{\text{cond,SiC}} + E_{\text{sw,SiC}} f_{\text{cruce}}$$
+   $$f_{\text{cruce}} = \frac{36{,}0 - 27{,}0}{(2{,}4 - 0{,}45)\times 10^{-3}} = \frac{9{,}0}{1{,}95\times 10^{-3}} \approx 4615{,}4\ \text{Hz} \approx 4{,}62\ \text{kHz}$$
+5. **Comprobación física:** En DC (\(f_s \to 0\)) el IGBT conduce mejor (\(27\ \text{W} < 36\ \text{W}\)), pero su alta energía de conmutación (\(2{,}4\ \text{mJ}\)) hace que a partir de \(4{,}62\ \text{kHz}\) el MOSFET SiC sea superior. A \(25\ \text{kHz}\), el SiC ahorra casi \(40\ \text{W}\) por interruptor.
+
+</details>
+
+#### Ejemplos
+
+---
+
 ## Taller 1: ¿MOSFET o IGBT?
 
 > **Qué vas a resolver:** un interruptor de 400 V conduce 20 A la mitad del tiempo. Comparas un MOSFET y un IGBT, y encuentras a qué frecuencia conviene cada uno.
@@ -208,72 +274,6 @@ Por eso los trenes y los variadores grandes usan IGBT a pocos kilohertz, y los c
 | Conducción del MOSFET: 0,8 W | No elevaste la corriente al cuadrado | \(I^2R\): \(400\cdot0{,}08\cdot0{,}5\). |
 | Conmutación de 0,02 W | Usaste kHz sin convertir | La energía por ciclo se multiplica por hertz. |
 | La cuenta sale bien y el equipo se calienta más | Falta la recuperación del diodo | Agrega la energía de \(Q_{rr}\), que la paga el transistor. |
-
-### Tema 3: Práctica de selección de MOSFET, IGBT y SiC/GaN · Integración · 40 min
-
-#### Explicación
-
-![Mapa de selección de MOSFET Si, GaN, SiC e IGBT según frecuencia y tensión](/content/figures/eng-editorial/epot-m1-mapa-dispositivos.svg)
-
-**Ejercicio 1 (Nivel 1 · Conducción en diodo de rueda libre)**
-El diodo rápido de rueda libre de un convertidor Buck conduce una corriente constante \(I_L = 16\ \text{A}\) durante un intervalo \(1 - D = 0{,}35\). Su modelo lineal a \(125^\circ\text{C}\) es \(V_{F0} = 0{,}90\ \text{V}\) y \(r_d = 15\ \text{m}\Omega\). Calcula \(I_{D,\text{avg}}\), \(I_{D,\text{rms}}\) y \(P_{\text{cond}}\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Corrientes media y eficaz:**
-   $$I_{D,\text{avg}} = (1 - D) I_L = 0{,}35 \times 16 = 5{,}60\ \text{A}$$
-   $$I_{D,\text{rms}} = I_L \sqrt{1 - D} = 16 \sqrt{0{,}35} \approx 9{,}466\ \text{A} \implies I_{D,\text{rms}}^2 = 89{,}60\ \text{A}^2$$
-2. **Pérdida de conducción:**
-   $$P_{\text{cond}} = V_{F0} I_{D,\text{avg}} + r_d I_{D,\text{rms}}^2 = 0{,}90(5{,}60) + 0{,}015(89{,}60) = 5{,}04 + 1{,}344 = 6{,}384\ \text{W}$$
-3. **Comprobación física:** La caída directa instantánea durante conducción es \(0{,}90 + 16(0{,}015) = 1{,}14\ \text{V}\); multiplicada por \(I_{\text{avg}} = 5{,}60\ \text{A}\) da exactamente \(6{,}384\ \text{W}\).
-
-</details>
-
-**Ejercicio 2 (Nivel 2 · Impacto de la recuperación inversa \(Q_{rr}\))**
-En un convertidor Boost a \(V_{DC} = 400\ \text{V}\) y \(f_s = 80\ \text{kHz}\), un diodo ultrarrápido de silicio presenta \(Q_{rr} = 180\ \text{nC}\) y \(t_{rr} = 30\ \text{ns}\) (aproximación triangular). Calcula la corriente pico inversa \(I_{rr}\) y la potencia adicional \(P_{rr}\) disipada en el MOSFET principal al encender. Compara el resultado con un diodo Schottky de SiC (\(Q_{rr} \approx 0\)).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Corriente pico de recuperación inversa:**
-   $$Q_{rr} \approx \frac{1}{2} I_{rr} t_{rr} \implies I_{rr} = \frac{2 Q_{rr}}{t_{rr}} = \frac{2 \times 180\times 10^{-9}}{30\times 10^{-9}} = 12{,}0\ \text{A}$$
-2. **Pérdida adicional en el MOSFET:**
-   $$P_{rr} = Q_{rr} \cdot V_{DC} \cdot f_s = 180\times 10^{-9} \times 400 \times 80\times 10^3 = 5{,}76\ \text{W}$$
-3. **Comparación y comprobación física:** Al sustituir por un diodo Schottky de SiC (\(Q_{rr} \approx 0\)), se eliminan \(5{,}76\ \text{W}\) de pérdidas y desaparece el pico de \(12{,}0\ \text{A}\) que se sumaba a la corriente de carga en el MOSFET, reduciendo drásticamente el ruido EMI.
-
-</details>
-
-**Ejercicio 3 (Nivel 3 · Selección IGBT vs MOSFET SiC y frecuencia de cruce)**
-Para un inversor de \(V_{DC} = 600\ \text{V}\), \(I_L = 30\ \text{A}\), \(D = 0{,}50\) y \(f_s = 25\ \text{kHz}\), comparas dos dispositivos a \(T_J = 125^\circ\text{C}\):
-- **IGBT:** \(V_{CE0} = 1{,}2\ \text{V}\), \(r_{ce} = 20\ \text{m}\Omega\), \(E_{\text{on}} + E_{\text{off}} = 2{,}4\ \text{mJ}\).
-- **MOSFET SiC:** \(R_{DS(\text{on})} = 80\ \text{m}\Omega\), \(E_{\text{on}} + E_{\text{off}} = 0{,}45\ \text{mJ}\).
-
-Calcula las pérdidas totales de ambos a \(25\ \text{kHz}\) y determina la frecuencia de cruce \(f_{\text{cruce}}\) por encima de la cual el MOSFET SiC tiene menores pérdidas totales.
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Corrientes de trabajo:**
-   $$I_{\text{avg}} = 0{,}50 \times 30 = 15{,}0\ \text{A}, \qquad I_{\text{rms}}^2 = 0{,}50 \times 30^2 = 450\ \text{A}^2$$
-2. **Pérdidas del IGBT a \(25\ \text{kHz}\):**
-   $$P_{\text{cond,IGBT}} = 1{,}2(15{,}0) + 0{,}020(450) = 18{,}0 + 9{,}0 = 27{,}0\ \text{W}$$
-   $$P_{\text{sw,IGBT}} = 2{,}4\times 10^{-3} \times 25000 = 60{,}0\ \text{W}$$
-   $$P_{\text{total,IGBT}} = 27{,}0 + 60{,}0 = 87{,}0\ \text{W}$$
-3. **Pérdidas del MOSFET SiC a \(25\ \text{kHz}\):**
-   $$P_{\text{cond,SiC}} = 0{,}080 \times 450 = 36{,}0\ \text{W}$$
-   $$P_{\text{sw,SiC}} = 0{,}45\times 10^{-3} \times 25000 = 11{,}25\ \text{W}$$
-   $$P_{\text{total,SiC}} = 36{,}0 + 11{,}25 = 47{,}25\ \text{W}$$
-4. **Frecuencia de cruce \(f_{\text{cruce}}\):**
-   $$P_{\text{cond,IGBT}} + E_{\text{sw,IGBT}} f_{\text{cruce}} = P_{\text{cond,SiC}} + E_{\text{sw,SiC}} f_{\text{cruce}}$$
-   $$f_{\text{cruce}} = \frac{36{,}0 - 27{,}0}{(2{,}4 - 0{,}45)\times 10^{-3}} = \frac{9{,}0}{1{,}95\times 10^{-3}} \approx 4615{,}4\ \text{Hz} \approx 4{,}62\ \text{kHz}$$
-5. **Comprobación física:** En DC (\(f_s \to 0\)) el IGBT conduce mejor (\(27\ \text{W} < 36\ \text{W}\)), pero su alta energía de conmutación (\(2{,}4\ \text{mJ}\)) hace que a partir de \(4{,}62\ \text{kHz}\) el MOSFET SiC sea superior. A \(25\ \text{kHz}\), el SiC ahorra casi \(40\ \text{W}\) por interruptor.
-
-</details>
-
-#### Ejemplos
-
----
 
 ## 6. Resumen de fórmulas
 

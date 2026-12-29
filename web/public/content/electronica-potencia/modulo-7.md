@@ -154,6 +154,67 @@ Baja a la mitad, 5 V, a cambio de más pérdidas de conmutación.
 
 </details>
 
+### Tema 4: Práctica de modulación PWM y control del convertidor · Integración · 40 min
+
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Modulador PWM analógico y resolución DPWM)**
+
+Un modulador PWM analógico usa una portadora de \(V_M = 3{,}3\ \text{V}\) y una señal de control \(v_c = 1{,}32\ \text{V}\) en un Buck de \(V_i = 20\ \text{V}\). (a) Calcula \(D\) y \(V_o\). (b) Si se implementa digitalmente con un reloj de \(f_{\text{clk}} = 80\ \text{MHz}\) a \(f_s = 200\ \text{kHz}\), calcula el número de conteos por periodo, los bits efectivos de resolución y el escalón mínimo \(\Delta V_{o,\text{paso}}\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Modulador analógico:**
+   $$D = \frac{v_c}{V_M} = \frac{1{,}32}{3{,}3} = 0{,}40, \qquad V_o = D \cdot V_i = 0{,}40 \times 20 = 8{,}0\ \text{V}$$
+2. **Resolución del DPWM digital:**
+   $$N_{\text{cnt}} = \frac{f_{\text{clk}}}{f_s} = \frac{80\times 10^6}{200\times 10^3} = 400\ \text{pasos} \implies \text{bits} = \log_2(400) \approx 8{,}64\ \text{bits}$$
+   $$\Delta V_{o,\text{paso}} = \frac{V_i}{N_{\text{cnt}}} = \frac{20}{400} = 0{,}050\ \text{V} = 50\ \text{mV}$$
+3. **Comprobación física:** Si el ADC tiene mejor resolución que \(50\ \text{mV}\), aparecerá oscilación de ciclo límite (*limit-cycle oscillation*) a menos que se use *dithering* o un DPWM de alta resolución.
+
+</details>
+
+**Ejercicio 2 (Nivel 2 · Rampa de compensación en Control Modo Corriente)**
+
+Un Buck en CMC opera con \(V_i = 12\ \text{V}\), \(V_o = 8{,}0\ \text{V}\), \(L = 10\ \mu\text{H}\) y una resistencia de sensado \(R_i = 0{,}10\ \Omega\). Calcula las pendientes \(m_1\) y \(m_2\), el factor de perturbación sin rampa, y la rampa mínima \(m_{a,\min} = 0{,}5\,m_2\) junto con el nuevo factor \(\alpha\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Pendientes vistas por el comparador:**
+   $$m_1 = \frac{V_i - V_o}{L} R_i = \frac{12 - 8}{10\times 10^{-6}} \times 0{,}10 = 40\,000\ \text{V/s} = 0{,}040\ \text{V}/\mu\text{s}$$
+   $$m_2 = \frac{V_o}{L} R_i = \frac{8}{10\times 10^{-6}} \times 0{,}10 = 80\,000\ \text{V/s} = 0{,}080\ \text{V}/\mu\text{s}$$
+2. **Sin rampa (\(m_a = 0\)):**
+   $$\alpha_0 = \frac{m_2}{m_1} = \frac{0{,}080}{0{,}040} = 2{,}0 > 1 \quad \text{(inestable)}$$
+3. **Con rampa mínima \(m_{a,\min} = 0{,}5\,m_2 = 0{,}040\ \text{V}/\mu\text{s}\):**
+   $$\alpha = \frac{m_2 - m_{a,\min}}{m_1 + m_{a,\min}} = \frac{0{,}080 - 0{,}040}{0{,}040 + 0{,}040} = 0{,}50 < 1 \quad \text{(estable)}$$
+4. **Comprobación física:** Con \(\alpha = 0{,}50\), cualquier error de corriente se reduce a la mitad en cada ciclo de reloj, amortiguando por completo la oscilación subarmónica.
+
+</details>
+
+**Ejercicio 3 (Nivel 3 · Síntesis de compensador Tipo II)**
+
+Se diseña un compensador Tipo II con el método del factor \(k\) a una frecuencia de cruce \(f_c = 15\ \text{kHz}\), con \(k = 3{,}0\) (correspondiente a un refuerzo de fase \(\phi_{\text{boost}} = 53{,}13^\circ\)), \(R_1 = 10\ \text{k}\Omega\) y ganancia requerida de \(+12\ \text{dB}\) (\(3{,}981\ \text{V/V}\)) en \(f_c\). Calcula \(R_2\), \(f_z\), \(f_p\), \(C_1\) y \(C_2\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Resistencia de realimentación \(R_2\) y frecuencias de polo y cero:**
+   $$R_2 = G_{\text{mid}} \cdot R_1 = 10^{12/20} \times 10\ \text{k}\Omega = 3{,}9811 \times 10\ \text{k}\Omega \approx 39{,}81\ \text{k}\Omega$$
+   $$f_z = \frac{f_c}{k} = \frac{15\ \text{kHz}}{3{,}0} = 5{,}0\ \text{kHz}, \qquad f_p = f_c \cdot k = 15\ \text{kHz} \times 3{,}0 = 45{,}0\ \text{kHz}$$
+2. **Capacitores \(C_1\) y \(C_2\):**
+   $$C_1 = \frac{1}{2\pi R_2 f_z} = \frac{1}{2\pi \times 39\,811 \times 5000} \approx 799{,}5\ \text{pF}$$
+   $$C_2 = \frac{1}{2\pi R_2 f_p} = \frac{1}{2\pi \times 39\,811 \times 45\,000} \approx 88{,}8\ \text{pF}$$
+3. **Comprobación física:** \(C_1 / C_2 = 799{,}5 / 88{,}83 = 9{,}0 = k^2\), y \(f_c = \sqrt{f_z f_p} = \sqrt{5 \times 45} = 15\ \text{kHz}\), asegurando que el máximo de fase cae exactamente en el cruce.
+
+</details>
+
+![Hoja de verificación para prácticas de modulación PWM, compensación en lazo cerrado y control de EMI](/content/figures/eng-editorial/ep-m7-guia-pwm-control.svg)
+
+#### Ejemplos
+
+---
+
 ## Taller 7: Por qué hace falta la rampa
 
 > **Qué vas a resolver:** en control por corriente pico, una pequeña perturbación crece sola cuando \(D>0{,}5\). La sigues a mano durante tres ciclos y la detienes con una rampa.
@@ -225,67 +286,6 @@ El promedio de salida apenas cambia, así que un multímetro no lo delata. Se no
 | Factor de 0,5 sin rampa | Dividiste al revés | Es bajada entre subida: \(\frac{m_2}{m_1}\). |
 | La rampa «arregla» pero responde lento | Pusiste demasiada | Con \(m_a\) muy grande se vuelve control por tensión: usa entre 0,5 y 1 vez \(m_2\). |
 | Con \(D = 0{,}3\) no ves el problema | Ahí \(m_2<m_1\) | Solo aparece con \(D>0{,}5\). |
-
-### Tema 4: Práctica de modulación PWM y control del convertidor · Integración · 40 min
-
-#### Explicación
-
-**Ejercicio 1 (Nivel 1 · Modulador PWM analógico y resolución DPWM)**
-
-Un modulador PWM analógico usa una portadora de \(V_M = 3{,}3\ \text{V}\) y una señal de control \(v_c = 1{,}32\ \text{V}\) en un Buck de \(V_i = 20\ \text{V}\). (a) Calcula \(D\) y \(V_o\). (b) Si se implementa digitalmente con un reloj de \(f_{\text{clk}} = 80\ \text{MHz}\) a \(f_s = 200\ \text{kHz}\), calcula el número de conteos por periodo, los bits efectivos de resolución y el escalón mínimo \(\Delta V_{o,\text{paso}}\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Modulador analógico:**
-   $$D = \frac{v_c}{V_M} = \frac{1{,}32}{3{,}3} = 0{,}40, \qquad V_o = D \cdot V_i = 0{,}40 \times 20 = 8{,}0\ \text{V}$$
-2. **Resolución del DPWM digital:**
-   $$N_{\text{cnt}} = \frac{f_{\text{clk}}}{f_s} = \frac{80\times 10^6}{200\times 10^3} = 400\ \text{pasos} \implies \text{bits} = \log_2(400) \approx 8{,}64\ \text{bits}$$
-   $$\Delta V_{o,\text{paso}} = \frac{V_i}{N_{\text{cnt}}} = \frac{20}{400} = 0{,}050\ \text{V} = 50\ \text{mV}$$
-3. **Comprobación física:** Si el ADC tiene mejor resolución que \(50\ \text{mV}\), aparecerá oscilación de ciclo límite (*limit-cycle oscillation*) a menos que se use *dithering* o un DPWM de alta resolución.
-
-</details>
-
-**Ejercicio 2 (Nivel 2 · Rampa de compensación en Control Modo Corriente)**
-
-Un Buck en CMC opera con \(V_i = 12\ \text{V}\), \(V_o = 8{,}0\ \text{V}\), \(L = 10\ \mu\text{H}\) y una resistencia de sensado \(R_i = 0{,}10\ \Omega\). Calcula las pendientes \(m_1\) y \(m_2\), el factor de perturbación sin rampa, y la rampa mínima \(m_{a,\min} = 0{,}5\,m_2\) junto con el nuevo factor \(\alpha\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Pendientes vistas por el comparador:**
-   $$m_1 = \frac{V_i - V_o}{L} R_i = \frac{12 - 8}{10\times 10^{-6}} \times 0{,}10 = 40\,000\ \text{V/s} = 0{,}040\ \text{V}/\mu\text{s}$$
-   $$m_2 = \frac{V_o}{L} R_i = \frac{8}{10\times 10^{-6}} \times 0{,}10 = 80\,000\ \text{V/s} = 0{,}080\ \text{V}/\mu\text{s}$$
-2. **Sin rampa (\(m_a = 0\)):**
-   $$\alpha_0 = \frac{m_2}{m_1} = \frac{0{,}080}{0{,}040} = 2{,}0 > 1 \quad \text{(inestable)}$$
-3. **Con rampa mínima \(m_{a,\min} = 0{,}5\,m_2 = 0{,}040\ \text{V}/\mu\text{s}\):**
-   $$\alpha = \frac{m_2 - m_{a,\min}}{m_1 + m_{a,\min}} = \frac{0{,}080 - 0{,}040}{0{,}040 + 0{,}040} = 0{,}50 < 1 \quad \text{(estable)}$$
-4. **Comprobación física:** Con \(\alpha = 0{,}50\), cualquier error de corriente se reduce a la mitad en cada ciclo de reloj, amortiguando por completo la oscilación subarmónica.
-
-</details>
-
-**Ejercicio 3 (Nivel 3 · Síntesis de compensador Tipo II)**
-
-Se diseña un compensador Tipo II con el método del factor \(k\) a una frecuencia de cruce \(f_c = 15\ \text{kHz}\), con \(k = 3{,}0\) (correspondiente a un refuerzo de fase \(\phi_{\text{boost}} = 53{,}13^\circ\)), \(R_1 = 10\ \text{k}\Omega\) y ganancia requerida de \(+12\ \text{dB}\) (\(3{,}981\ \text{V/V}\)) en \(f_c\). Calcula \(R_2\), \(f_z\), \(f_p\), \(C_1\) y \(C_2\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Resistencia de realimentación \(R_2\) y frecuencias de polo y cero:**
-   $$R_2 = G_{\text{mid}} \cdot R_1 = 10^{12/20} \times 10\ \text{k}\Omega = 3{,}9811 \times 10\ \text{k}\Omega \approx 39{,}81\ \text{k}\Omega$$
-   $$f_z = \frac{f_c}{k} = \frac{15\ \text{kHz}}{3{,}0} = 5{,}0\ \text{kHz}, \qquad f_p = f_c \cdot k = 15\ \text{kHz} \times 3{,}0 = 45{,}0\ \text{kHz}$$
-2. **Capacitores \(C_1\) y \(C_2\):**
-   $$C_1 = \frac{1}{2\pi R_2 f_z} = \frac{1}{2\pi \times 39\,811 \times 5000} \approx 799{,}5\ \text{pF}$$
-   $$C_2 = \frac{1}{2\pi R_2 f_p} = \frac{1}{2\pi \times 39\,811 \times 45\,000} \approx 88{,}8\ \text{pF}$$
-3. **Comprobación física:** \(C_1 / C_2 = 799{,}5 / 88{,}83 = 9{,}0 = k^2\), y \(f_c = \sqrt{f_z f_p} = \sqrt{5 \times 45} = 15\ \text{kHz}\), asegurando que el máximo de fase cae exactamente en el cruce.
-
-</details>
-
-![Hoja de verificación para prácticas de modulación PWM, compensación en lazo cerrado y control de EMI](/content/figures/eng-editorial/ep-m7-guia-pwm-control.svg)
-
-#### Ejemplos
-
----
 
 ## 6. Resumen de fórmulas
 

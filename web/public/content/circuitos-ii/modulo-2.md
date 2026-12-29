@@ -100,76 +100,6 @@ paso: \(Z_{eq}=5-j5\ \Omega\Rightarrow|Z_{eq}|=\sqrt{50}=7.07\ \Omega\).
 paso: Resultado comprobado: 7.071.
 ```
 
-## Taller 2: Un circuito de dos nodos, con comprobación
-
-> **Qué vas a resolver:** una fuente \(20\angle0^\circ\) V alimenta 4 Ω hasta el nodo 1; de ahí a tierra hay \(j4\) Ω; al nodo 2 va \(-j2\) Ω; y del nodo 2 a tierra, 2 Ω. Hallas las dos tensiones.
-
-### Paso 1. Una ecuación por nodo
-
-Corrientes que salen, igual a cero:
-
-\[
-\frac{V_1-20}{4}+\frac{V_1}{j4}+\frac{V_1-V_2}{-j2} = 0, \qquad \frac{V_2-V_1}{-j2}+\frac{V_2}{2} = 0
-\]
-
-### Paso 2. Quitar denominadores
-
-Recuerda \(\frac1j=-j\). La primera por 4: \(V_1-20-jV_1+2j(V_1-V_2) = 0\), o sea \((1+j)V_1-2jV_2 = 20\).
-
-La segunda por 2: \(j(V_2-V_1)+V_2 = 0\), o sea \((1+j)V_2 = jV_1\), y \(V_1 = \frac{1+j}{j}V_2 = (1-j)V_2\).
-
-### Paso 3. Sustituir
-
-\((1+j)(1-j)V_2-2jV_2 = 20\). Como \((1+j)(1-j)=2\):
-
-\[
-V_2 = \frac{20}{2-2j} = \frac{20(2+2j)}{8} = 5+5j = 7.07\angle45^\circ\ \text{V}
-\]
-
-\(V_1 = (1-j)(5+5j) = 10\angle0^\circ\) V.
-
-### Paso 4. Comprobar con corrientes
-
-Entran por 4 Ω: \(\frac{20-10}{4} = 2.5\) A. Se van por la bobina \(\frac{10}{j4} = -2.5j\) y por el capacitor \(\frac{10-(5+5j)}{-j2} = 2.5+2.5j\). Suman 2.5. Cuadra.
-
-### Paso 5. Compruébalo
-
-`taller2.py`
-
-```python
-import numpy as np
-
-# Matriz de admitancias: diagonal = suma de lo que toca el nodo; fuera = lo que los une, con signo menos
-Y = np.array([[1 / 4 + 1 / 4j + 1 / -2j, -1 / -2j], [-1 / -2j, 1 / -2j + 1 / 2]])
-V1, V2 = np.linalg.solve(Y, [20 / 4, 0])
-for nombre, v in (("V1", V1), ("V2", V2)):
-    print(f"{nombre} = {v:.3f}  ->  {abs(v):.3f} con ángulo {np.degrees(np.angle(v)):.2f} grados")
-
-entregada = (20 * np.conj((20 - V1) / 4)).real / 2
-gastada = abs((20 - V1) / 4) ** 2 * 4 / 2 + abs(V2) ** 2 / 2 / 2
-print(f"potencia entregada = {entregada:.2f} W   gastada en las dos resistencias = {gastada:.2f} W")
-```
-
-```bash
-python3 taller2.py
-```
-
-```salida
-V1 = 10.000+0.000j  ->  10.000 con ángulo 0.00 grados
-V2 = 5.000+5.000j  ->  7.071 con ángulo 45.00 grados
-potencia entregada = 25.00 W   gastada en las dos resistencias = 25.00 W
-```
-
-El balance de potencia es la mejor revisión en cualquier circuito: lo que entrega la fuente debe ser igual a lo que gastan las resistencias. Bobinas y capacitores no gastan.
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| \(\frac{1}{-j2} = -0.5j\) | Signo al invertir \(j\) | \(\frac{1}{-j2} = \frac{j}{2} = +0.5j\). |
-| \(V_2 = 5-5j\) | No conjugaste al dividir | Multiplica arriba y abajo por \(2+2j\). |
-| La potencia no cuadra | Algún nodo tiene un término de menos | Cuenta los elementos que tocan cada nodo: ese es el número de términos. |
-
 ### Tema 3: Práctica de nodos, mallas y Thévenin en régimen AC · Integración · 60 min
 
 #### Explicación
@@ -321,6 +251,76 @@ Un compañero calculó la admitancia de un capacitor con \(X_C = 20\ \Omega\) y 
 Falta invertir también la \(j\). \(\frac{1}{-j20} = \frac{j}{20} = +j0.05\) S, porque \(\frac{1}{-j} = \frac{j}{-j\cdot j} = \frac{j}{1} = j\). Regla rápida: la impedancia del capacitor es negativa y su admitancia, positiva.
 
 </details>
+
+## Taller 2: Un circuito de dos nodos, con comprobación
+
+> **Qué vas a resolver:** una fuente \(20\angle0^\circ\) V alimenta 4 Ω hasta el nodo 1; de ahí a tierra hay \(j4\) Ω; al nodo 2 va \(-j2\) Ω; y del nodo 2 a tierra, 2 Ω. Hallas las dos tensiones.
+
+### Paso 1. Una ecuación por nodo
+
+Corrientes que salen, igual a cero:
+
+\[
+\frac{V_1-20}{4}+\frac{V_1}{j4}+\frac{V_1-V_2}{-j2} = 0, \qquad \frac{V_2-V_1}{-j2}+\frac{V_2}{2} = 0
+\]
+
+### Paso 2. Quitar denominadores
+
+Recuerda \(\frac1j=-j\). La primera por 4: \(V_1-20-jV_1+2j(V_1-V_2) = 0\), o sea \((1+j)V_1-2jV_2 = 20\).
+
+La segunda por 2: \(j(V_2-V_1)+V_2 = 0\), o sea \((1+j)V_2 = jV_1\), y \(V_1 = \frac{1+j}{j}V_2 = (1-j)V_2\).
+
+### Paso 3. Sustituir
+
+\((1+j)(1-j)V_2-2jV_2 = 20\). Como \((1+j)(1-j)=2\):
+
+\[
+V_2 = \frac{20}{2-2j} = \frac{20(2+2j)}{8} = 5+5j = 7.07\angle45^\circ\ \text{V}
+\]
+
+\(V_1 = (1-j)(5+5j) = 10\angle0^\circ\) V.
+
+### Paso 4. Comprobar con corrientes
+
+Entran por 4 Ω: \(\frac{20-10}{4} = 2.5\) A. Se van por la bobina \(\frac{10}{j4} = -2.5j\) y por el capacitor \(\frac{10-(5+5j)}{-j2} = 2.5+2.5j\). Suman 2.5. Cuadra.
+
+### Paso 5. Compruébalo
+
+`taller2.py`
+
+```python
+import numpy as np
+
+# Matriz de admitancias: diagonal = suma de lo que toca el nodo; fuera = lo que los une, con signo menos
+Y = np.array([[1 / 4 + 1 / 4j + 1 / -2j, -1 / -2j], [-1 / -2j, 1 / -2j + 1 / 2]])
+V1, V2 = np.linalg.solve(Y, [20 / 4, 0])
+for nombre, v in (("V1", V1), ("V2", V2)):
+    print(f"{nombre} = {v:.3f}  ->  {abs(v):.3f} con ángulo {np.degrees(np.angle(v)):.2f} grados")
+
+entregada = (20 * np.conj((20 - V1) / 4)).real / 2
+gastada = abs((20 - V1) / 4) ** 2 * 4 / 2 + abs(V2) ** 2 / 2 / 2
+print(f"potencia entregada = {entregada:.2f} W   gastada en las dos resistencias = {gastada:.2f} W")
+```
+
+```bash
+python3 taller2.py
+```
+
+```salida
+V1 = 10.000+0.000j  ->  10.000 con ángulo 0.00 grados
+V2 = 5.000+5.000j  ->  7.071 con ángulo 45.00 grados
+potencia entregada = 25.00 W   gastada en las dos resistencias = 25.00 W
+```
+
+El balance de potencia es la mejor revisión en cualquier circuito: lo que entrega la fuente debe ser igual a lo que gastan las resistencias. Bobinas y capacitores no gastan.
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| \(\frac{1}{-j2} = -0.5j\) | Signo al invertir \(j\) | \(\frac{1}{-j2} = \frac{j}{2} = +0.5j\). |
+| \(V_2 = 5-5j\) | No conjugaste al dividir | Multiplica arriba y abajo por \(2+2j\). |
+| La potencia no cuadra | Algún nodo tiene un término de menos | Cuenta los elementos que tocan cada nodo: ese es el número de términos. |
 
 ## Resumen de fórmulas
 En régimen senoidal permanente a una sola frecuencia \(\omega\), toda ecuación DC se mantiene reemplazando \(R \to Z(j\omega)\).

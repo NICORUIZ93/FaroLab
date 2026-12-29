@@ -111,6 +111,65 @@ La ferrita tiene una permeabilidad muy alta (\(\mu_r \approx 2000\)) y una densi
 
 ---
 
+### Tema 3: Práctica de convertidores aislados Flyback y Forward · Integración · 40 min
+
+#### Explicación
+
+**Ejercicio 1 (Nivel 1 · Convertidor Forward)**
+Un convertidor Forward con \(V_i = 48\ \text{V}\), \(V_o = 5{,}0\ \text{V}\), \(I_o = 20\ \text{A}\), \(N_p/N_s = 4\), \(N_r = N_p\) y \(f_s = 150\ \text{kHz}\) requiere un rizado en el inductor de salida de \(\Delta I_{Lo} = 4{,}0\ \text{A}\). Calcula \(D\), \(V_{DS,\max}\) y \(L_o\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Ciclo útil y verificación de reset:**
+   $$V_o = V_i \frac{N_s}{N_p} D \implies 5{,}0 = 48 \times \frac{1}{4} D = 12 D \implies D = \frac{5}{12} \approx 0{,}4167 < 0{,}50$$
+2. **Tensión máxima en el MOSFET:**
+   $$V_{DS,\max} = V_i \left(1 + \frac{N_p}{N_r}\right) = 2 V_i = 96\ \text{V}$$
+3. **Inductancia de salida \(L_o\):**
+   $$L_o = \frac{(V_i \frac{N_s}{N_p} - V_o) D}{\Delta I_{Lo} f_s} = \frac{(12 - 5) \times (5/12)}{4{,}0 \times 150\times 10^3} = \frac{2{,}9167}{600\,000} \approx 4{,}86\ \mu\text{H}$$
+4. **Comprobación física:** \(D = 0{,}4167\) deja un margen de \(8{,}3\%\) respecto al límite de \(0{,}50\) para la desmagnetización completa del núcleo.
+
+</details>
+
+**Ejercicio 2 (Nivel 2 · Red Snubber RCD en Flyback)**
+Un Flyback tiene \(n V_o = 100\ \text{V}\), \(L_{lk} = 12\ \mu\text{H}\), \(I_{\text{pk}} = 4{,}5\ \text{A}\) y \(f_s = 65\ \text{kHz}\). Se diseña el *clamp* RCD para fijar \(V_{\text{clamp}} = 160\ \text{V}\) con rizado \(\Delta V_{\text{clamp}} = 8{,}0\ \text{V}\). Calcula \(P_{\text{snubber}}\), \(R_{\text{snub}}\) y \(C_{\text{snub}}\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Potencia disipada en el snubber:**
+   $$P_{\text{snubber}} = \frac{1}{2} L_{lk} I_{\text{pk}}^2 f_s \frac{V_{\text{clamp}}}{V_{\text{clamp}} - n V_o} = 0{,}5 (12\times 10^{-6})(4{,}5)^2 (65\times 10^3) \frac{160}{160 - 100} = 7{,}8975 \times \frac{160}{60} = 21{,}06\ \text{W}$$
+2. **Resistencia y capacitancia del snubber:**
+   $$R_{\text{snub}} = \frac{V_{\text{clamp}}^2}{P_{\text{snubber}}} = \frac{160^2}{21{,}06} \approx 1215{,}6\ \Omega$$
+   $$C_{\text{snub}} = \frac{V_{\text{clamp}}}{\Delta V_{\text{clamp}} R_{\text{snub}} f_s} = \frac{160}{8{,}0 \times 1215{,}6 \times 65\times 10^3} \approx 253{,}1\ \text{nF}$$
+3. **Comprobación física:** Disipar \(21{,}06\ \text{W}\) en un resistor es elevado; en diseño real indica que conviene reducir \(L_{lk}\) (devanado intercalado) o subir \(V_{\text{clamp}}\) (si la tensión del MOSFET lo permite) para disminuir el factor \(\frac{V_{\text{clamp}}}{V_{\text{clamp}} - n V_o}\).
+
+</details>
+
+**Ejercicio 3 (Nivel 3 · Núcleo magnético para Flyback en DCM)**
+Un Flyback en DCM entrega \(P_o = 25\ \text{W}\) con eficiencia \(\eta = 85\%\), \(V_{i,\min} = 100\ \text{V}\), \(D_{\max} = 0{,}45\) y \(f_s = 100\ \text{kHz}\). Se utiliza un núcleo con área efectiva \(A_e = 60\ \text{mm}^2\) y densidad de flujo pico \(B_{\text{pk}} = 0{,}25\ \text{T}\). Calcula \(P_i\), \(L_m\), \(I_{\text{pk}}\) y el número mínimo de espiras primarias \(N_{p,\min}\).
+
+<details>
+<summary>Ver solución paso a paso</summary>
+
+1. **Potencia de entrada e inductancia magnetizante en DCM:**
+   $$P_i = \frac{P_o}{\eta} = \frac{25}{0{,}85} \approx 29{,}41\ \text{W}$$
+   En DCM, toda la energía \(\frac{1}{2} L_m I_{\text{pk}}^2\) se transfiere cada ciclo y \(I_{\text{pk}} = \frac{V_{i,\min} D_{\max}}{L_m f_s}\):
+   $$P_i = \frac{(V_{i,\min} D_{\max})^2}{2 L_m f_s} \implies L_m = \frac{(100 \times 0{,}45)^2}{2 \times 29{,}412 \times 100\times 10^3} = \frac{2025}{5{,}8824\times 10^6} \approx 344{,}25\ \mu\text{H}$$
+2. **Corriente pico primaria:**
+   $$I_{\text{pk}} = \frac{100 \times 0{,}45}{344{,}25\times 10^{-6} \times 100\times 10^3} \approx 1{,}307\ \text{A}$$
+3. **Número mínimo de espiras primarias (ley de Faraday):**
+   $$N_{p,\min} = \frac{L_m I_{\text{pk}}}{A_e B_{\text{pk}}} = \frac{344{,}25\times 10^{-6} \times 1{,}3072}{60\times 10^{-6} \times 0{,}25} = \frac{450\times 10^{-6}}{15\times 10^{-6}} = 30\ \text{espiras}$$
+4. **Comprobación física:** Con \(N_p = 30\) espiras, \(V_{i,\min} D_{\max} / (N_p f_s A_e) = 0{,}25\ \text{T} < B_{\text{sat}} \approx 0{,}35\ \text{T}\) de la ferrita a \(100^\circ\text{C}\).
+
+</details>
+
+![Comparación técnica entre topologías aisladas Flyback y Forward: almacenamiento de energía, rango de potencia y reset del núcleo](/content/figures/eng-editorial/ep-m6-guia-flyback-forward.svg)
+
+#### Ejemplos
+
+---
+
 ## Taller 6: Diseñar un cargador de 5 V y 2 A
 
 > **Qué vas a resolver:** un Flyback desde 160 V continuos (120 V rectificados) hasta 5 V. Eliges \(n\) para no reventar un MOSFET de 600 V, y calculas el *snubber*.
@@ -186,65 +245,6 @@ La última parte muestra el equilibrio: con \(n\) grande sufre el MOSFET, con \(
 | \(n = 32\) | Dividiste 160 entre 5 | Un Flyback no es un transformador normal: también manda \(D\). |
 | El MOSFET se quema al encender | No contaste la dispersión | El *snubber* no es opcional. |
 | \(P\) del snubber negativa | \(V_{clamp}<nV_o\) | Debe ser mayor que \(nV_o\), o se roba la energía de la salida. |
-
-### Tema 3: Práctica de convertidores aislados Flyback y Forward · Integración · 40 min
-
-#### Explicación
-
-**Ejercicio 1 (Nivel 1 · Convertidor Forward)**
-Un convertidor Forward con \(V_i = 48\ \text{V}\), \(V_o = 5{,}0\ \text{V}\), \(I_o = 20\ \text{A}\), \(N_p/N_s = 4\), \(N_r = N_p\) y \(f_s = 150\ \text{kHz}\) requiere un rizado en el inductor de salida de \(\Delta I_{Lo} = 4{,}0\ \text{A}\). Calcula \(D\), \(V_{DS,\max}\) y \(L_o\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Ciclo útil y verificación de reset:**
-   $$V_o = V_i \frac{N_s}{N_p} D \implies 5{,}0 = 48 \times \frac{1}{4} D = 12 D \implies D = \frac{5}{12} \approx 0{,}4167 < 0{,}50$$
-2. **Tensión máxima en el MOSFET:**
-   $$V_{DS,\max} = V_i \left(1 + \frac{N_p}{N_r}\right) = 2 V_i = 96\ \text{V}$$
-3. **Inductancia de salida \(L_o\):**
-   $$L_o = \frac{(V_i \frac{N_s}{N_p} - V_o) D}{\Delta I_{Lo} f_s} = \frac{(12 - 5) \times (5/12)}{4{,}0 \times 150\times 10^3} = \frac{2{,}9167}{600\,000} \approx 4{,}86\ \mu\text{H}$$
-4. **Comprobación física:** \(D = 0{,}4167\) deja un margen de \(8{,}3\%\) respecto al límite de \(0{,}50\) para la desmagnetización completa del núcleo.
-
-</details>
-
-**Ejercicio 2 (Nivel 2 · Red Snubber RCD en Flyback)**
-Un Flyback tiene \(n V_o = 100\ \text{V}\), \(L_{lk} = 12\ \mu\text{H}\), \(I_{\text{pk}} = 4{,}5\ \text{A}\) y \(f_s = 65\ \text{kHz}\). Se diseña el *clamp* RCD para fijar \(V_{\text{clamp}} = 160\ \text{V}\) con rizado \(\Delta V_{\text{clamp}} = 8{,}0\ \text{V}\). Calcula \(P_{\text{snubber}}\), \(R_{\text{snub}}\) y \(C_{\text{snub}}\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Potencia disipada en el snubber:**
-   $$P_{\text{snubber}} = \frac{1}{2} L_{lk} I_{\text{pk}}^2 f_s \frac{V_{\text{clamp}}}{V_{\text{clamp}} - n V_o} = 0{,}5 (12\times 10^{-6})(4{,}5)^2 (65\times 10^3) \frac{160}{160 - 100} = 7{,}8975 \times \frac{160}{60} = 21{,}06\ \text{W}$$
-2. **Resistencia y capacitancia del snubber:**
-   $$R_{\text{snub}} = \frac{V_{\text{clamp}}^2}{P_{\text{snubber}}} = \frac{160^2}{21{,}06} \approx 1215{,}6\ \Omega$$
-   $$C_{\text{snub}} = \frac{V_{\text{clamp}}}{\Delta V_{\text{clamp}} R_{\text{snub}} f_s} = \frac{160}{8{,}0 \times 1215{,}6 \times 65\times 10^3} \approx 253{,}1\ \text{nF}$$
-3. **Comprobación física:** Disipar \(21{,}06\ \text{W}\) en un resistor es elevado; en diseño real indica que conviene reducir \(L_{lk}\) (devanado intercalado) o subir \(V_{\text{clamp}}\) (si la tensión del MOSFET lo permite) para disminuir el factor \(\frac{V_{\text{clamp}}}{V_{\text{clamp}} - n V_o}\).
-
-</details>
-
-**Ejercicio 3 (Nivel 3 · Núcleo magnético para Flyback en DCM)**
-Un Flyback en DCM entrega \(P_o = 25\ \text{W}\) con eficiencia \(\eta = 85\%\), \(V_{i,\min} = 100\ \text{V}\), \(D_{\max} = 0{,}45\) y \(f_s = 100\ \text{kHz}\). Se utiliza un núcleo con área efectiva \(A_e = 60\ \text{mm}^2\) y densidad de flujo pico \(B_{\text{pk}} = 0{,}25\ \text{T}\). Calcula \(P_i\), \(L_m\), \(I_{\text{pk}}\) y el número mínimo de espiras primarias \(N_{p,\min}\).
-
-<details>
-<summary>Ver solución paso a paso</summary>
-
-1. **Potencia de entrada e inductancia magnetizante en DCM:**
-   $$P_i = \frac{P_o}{\eta} = \frac{25}{0{,}85} \approx 29{,}41\ \text{W}$$
-   En DCM, toda la energía \(\frac{1}{2} L_m I_{\text{pk}}^2\) se transfiere cada ciclo y \(I_{\text{pk}} = \frac{V_{i,\min} D_{\max}}{L_m f_s}\):
-   $$P_i = \frac{(V_{i,\min} D_{\max})^2}{2 L_m f_s} \implies L_m = \frac{(100 \times 0{,}45)^2}{2 \times 29{,}412 \times 100\times 10^3} = \frac{2025}{5{,}8824\times 10^6} \approx 344{,}25\ \mu\text{H}$$
-2. **Corriente pico primaria:**
-   $$I_{\text{pk}} = \frac{100 \times 0{,}45}{344{,}25\times 10^{-6} \times 100\times 10^3} \approx 1{,}307\ \text{A}$$
-3. **Número mínimo de espiras primarias (ley de Faraday):**
-   $$N_{p,\min} = \frac{L_m I_{\text{pk}}}{A_e B_{\text{pk}}} = \frac{344{,}25\times 10^{-6} \times 1{,}3072}{60\times 10^{-6} \times 0{,}25} = \frac{450\times 10^{-6}}{15\times 10^{-6}} = 30\ \text{espiras}$$
-4. **Comprobación física:** Con \(N_p = 30\) espiras, \(V_{i,\min} D_{\max} / (N_p f_s A_e) = 0{,}25\ \text{T} < B_{\text{sat}} \approx 0{,}35\ \text{T}\) de la ferrita a \(100^\circ\text{C}\).
-
-</details>
-
-![Comparación técnica entre topologías aisladas Flyback y Forward: almacenamiento de energía, rango de potencia y reset del núcleo](/content/figures/eng-editorial/ep-m6-guia-flyback-forward.svg)
-
-#### Ejemplos
-
----
 
 ## 6. Resumen de fórmulas
 

@@ -96,77 +96,6 @@ Con esos datos, ¿qué potencia lleva la unión a 150 °C a 25 °C de ambiente?
 
 </details>
 
-## Taller 9: Elegir el MOSFET correcto para una tira LED
-
-> **Qué vas a resolver:** una tira de 12 V y 5 A controlada desde un pin de 3.3 V. Comparas dos MOSFET y calculas si hace falta disipador.
-
-### Paso 1. Los candidatos
-
-| | A (común) | B (*logic level*) |
-|---|---|---|
-| \(V_{th}\) | 3.0 V | 1.5 V |
-| \(R_{DS(on)}\) | 20 mΩ **a 10 V** | 25 mΩ **a 3.3 V** |
-
-El A parece mejor: tiene menos resistencia. Pero la da con 10 V en la compuerta.
-
-### Paso 2. El A con 3.3 V
-
-\(V_{OV} = 0.3\) V. Con \(k_n = 7\ \text{A/V}^2\), lo máximo que deja pasar es \(\frac12\cdot7\cdot0.3^2 = 0.32\) A. La tira pide 5: casi toda la tensión se queda en el MOSFET, los LED apenas alumbran y él se calienta: \(0.32\cdot\) unos 11 V = 3.5 W.
-
-### Paso 3. El B
-
-\(P = I^2R = 25\cdot0.025 = 0.63\) W. Sin disipador, un TO-220 sube unos 62 °C por vatio: \(0.63\cdot62 = 39\) °C sobre el ambiente. Con 30 °C queda en 69 °C. Aguanta.
-
-### Paso 4. Compruébalo
-
-`taller9.py`
-
-```python
-import numpy as np
-from scipy.optimize import brentq
-import matplotlib.pyplot as plt
-
-Rtira, V = 12 / 5, 12
-def trabajo(Vgs, Vth, kn):                           # equilibrio entre la tira y el MOSFET
-    ov = max(0, Vgs - Vth)
-    def ids(vds):
-        return kn * (ov * vds - vds**2 / 2) if vds < ov else kn * ov**2 / 2
-    if ov == 0:
-        return 0, V
-    vds = brentq(lambda x: (V - x) / Rtira - ids(x), 0, V)
-    return (V - vds) / Rtira, vds
-
-vg = np.linspace(0, 10, 201)
-for nombre, Vth, kn in (("A (común)", 3.0, 7.0), ("B (logic level)", 1.5, 24.0)):
-    i, vds = trabajo(3.3, Vth, kn)
-    print(f"{nombre:>15} con 3,3 V: corriente = {i:.2f} A   Vds = {vds:.2f} V   calor = {i * vds:.2f} W")
-    plt.plot(vg, [trabajo(x, Vth, kn)[0] for x in vg], label=nombre)
-plt.axvline(3.3, color="gray", ls=":", label="3,3 V del pin")
-plt.xlabel("tensión de compuerta (V)")
-plt.ylabel("corriente en la tira (A)")
-plt.legend()
-plt.savefig("m9-mosfet.png")
-```
-
-```bash
-python3 taller9.py
-```
-
-```salida
-      A (común) con 3,3 V: corriente = 0.31 A   Vds = 11.24 V   calor = 3.54 W
-B (logic level) con 3,3 V: corriente = 4.95 A   Vds = 0.12 V   calor = 0.59 W
-```
-
-![A 3.3 voltios el MOSFET común casi no conduce; el de nivel lógico ya deja pasar toda la corriente](./figures/m9-mosfet.png)
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| «\(V_{GS}>V_{th}\), así que está encendido» | \(V_{th}\) es donde **empieza** | Busca en la hoja de datos \(R_{DS(on)}\) a **tu** tensión. |
-| Queda encendido al soltar el pin | La compuerta guarda carga | Pon 10 kΩ de compuerta a tierra. |
-| \(P = 0.125\) W | No elevaste la corriente al cuadrado | \(I^2R\): 25, no 5. |
-
 ### Tema 3: Práctica de saturación, triodo y conmutación en MOSFET · Integración · 60 min
 
 #### Explicación
@@ -290,6 +219,77 @@ Un alumno controló una bobina con un MOSFET sin poner el diodo en paralelo con 
 Al apagar, la bobina empuja su corriente como sea y sube la tensión del drenador hasta que algo ceda: el MOSFET entra en avalancha a su tensión máxima (por ejemplo 60 V) y absorbe \(\frac12LI^2\) en cada apagado. Con el diodo, el drenador se queda en \(V_{CC}+0.7\) V.
 
 </details>
+
+## Taller 9: Elegir el MOSFET correcto para una tira LED
+
+> **Qué vas a resolver:** una tira de 12 V y 5 A controlada desde un pin de 3.3 V. Comparas dos MOSFET y calculas si hace falta disipador.
+
+### Paso 1. Los candidatos
+
+| | A (común) | B (*logic level*) |
+|---|---|---|
+| \(V_{th}\) | 3.0 V | 1.5 V |
+| \(R_{DS(on)}\) | 20 mΩ **a 10 V** | 25 mΩ **a 3.3 V** |
+
+El A parece mejor: tiene menos resistencia. Pero la da con 10 V en la compuerta.
+
+### Paso 2. El A con 3.3 V
+
+\(V_{OV} = 0.3\) V. Con \(k_n = 7\ \text{A/V}^2\), lo máximo que deja pasar es \(\frac12\cdot7\cdot0.3^2 = 0.32\) A. La tira pide 5: casi toda la tensión se queda en el MOSFET, los LED apenas alumbran y él se calienta: \(0.32\cdot\) unos 11 V = 3.5 W.
+
+### Paso 3. El B
+
+\(P = I^2R = 25\cdot0.025 = 0.63\) W. Sin disipador, un TO-220 sube unos 62 °C por vatio: \(0.63\cdot62 = 39\) °C sobre el ambiente. Con 30 °C queda en 69 °C. Aguanta.
+
+### Paso 4. Compruébalo
+
+`taller9.py`
+
+```python
+import numpy as np
+from scipy.optimize import brentq
+import matplotlib.pyplot as plt
+
+Rtira, V = 12 / 5, 12
+def trabajo(Vgs, Vth, kn):                           # equilibrio entre la tira y el MOSFET
+    ov = max(0, Vgs - Vth)
+    def ids(vds):
+        return kn * (ov * vds - vds**2 / 2) if vds < ov else kn * ov**2 / 2
+    if ov == 0:
+        return 0, V
+    vds = brentq(lambda x: (V - x) / Rtira - ids(x), 0, V)
+    return (V - vds) / Rtira, vds
+
+vg = np.linspace(0, 10, 201)
+for nombre, Vth, kn in (("A (común)", 3.0, 7.0), ("B (logic level)", 1.5, 24.0)):
+    i, vds = trabajo(3.3, Vth, kn)
+    print(f"{nombre:>15} con 3,3 V: corriente = {i:.2f} A   Vds = {vds:.2f} V   calor = {i * vds:.2f} W")
+    plt.plot(vg, [trabajo(x, Vth, kn)[0] for x in vg], label=nombre)
+plt.axvline(3.3, color="gray", ls=":", label="3,3 V del pin")
+plt.xlabel("tensión de compuerta (V)")
+plt.ylabel("corriente en la tira (A)")
+plt.legend()
+plt.savefig("m9-mosfet.png")
+```
+
+```bash
+python3 taller9.py
+```
+
+```salida
+      A (común) con 3,3 V: corriente = 0.31 A   Vds = 11.24 V   calor = 3.54 W
+B (logic level) con 3,3 V: corriente = 4.95 A   Vds = 0.12 V   calor = 0.59 W
+```
+
+![A 3.3 voltios el MOSFET común casi no conduce; el de nivel lógico ya deja pasar toda la corriente](./figures/m9-mosfet.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| «\(V_{GS}>V_{th}\), así que está encendido» | \(V_{th}\) es donde **empieza** | Busca en la hoja de datos \(R_{DS(on)}\) a **tu** tensión. |
+| Queda encendido al soltar el pin | La compuerta guarda carga | Pon 10 kΩ de compuerta a tierra. |
+| \(P = 0.125\) W | No elevaste la corriente al cuadrado | \(I^2R\): 25, no 5. |
 
 ## Resumen de fórmulas
 

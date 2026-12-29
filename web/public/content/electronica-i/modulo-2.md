@@ -121,75 +121,6 @@ paso: Reduce primero la pareja en serie.
 paso: La serie da \(150/25=6\ \mu\text{F}\), y \(6+4=10\ \mu\text{F}\).
 ```
 
-## Taller 2: Que no se reinicie cuando parpadea la luz
-
-> **Qué vas a resolver:** una placa consume 80 mA a 5 V y se reinicia si baja de 4.5 V. ¿Qué capacitor la mantiene viva durante un corte de 20 ms?
-
-### Paso 1. La cuenta
-
-La corriente es constante, así que la tensión baja en línea recta: \(I = C\frac{\Delta V}{\Delta t}\).
-
-\[
-C = \frac{I\,\Delta t}{\Delta V} = \frac{0.08\cdot0.02}{0.5} = 3.2\ \text{mF} = 3200\ \mu\text{F}
-\]
-
-Se usa 4700 µF. La caída queda en \(\frac{0.08\cdot0.02}{0.0047} = 0.34\) V.
-
-### Paso 2. La energía
-
-Guarda \(\frac12\cdot0.0047\cdot25 = 58.8\) mJ, pero solo puede usar la parte entre 5 y 4.5 V: \(\frac12\cdot0.0047(25-20.25) = 11.2\) mJ. El 81 % se queda adentro. Por eso los equipos buenos ponen el capacitor **antes** del regulador, donde puede bajar mucho más.
-
-### Paso 3. El lado malo
-
-Al conectar, el balde está vacío y el capacitor parece un corto. Con 0.5 Ω de cables: \(\frac{5}{0.5} = 10\) A por un instante.
-
-### Paso 4. Compruébalo
-
-`taller2.py`
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-I, dt = 0.08, 1e-5
-t = np.arange(0, 0.06, dt)
-for C in (1000e-6, 4700e-6):
-    v, vs = 5.0, []
-    for s in t:
-        if 0.01 <= s < 0.03:
-            v -= I / C * dt                        # corte: el capacitor alimenta la placa
-        else:
-            v += min((5 - v) / 0.5, 2.0) / C * dt  # vuelve la fuente (máximo 2 A)
-        v = max(v, 0)
-        vs.append(v)
-    print(f"{C * 1e6:.0f} µF: baja hasta {min(vs):.2f} V ->", "sigue viva" if min(vs) > 4.5 else "se reinicia")
-    plt.plot(t * 1000, vs, label=f"{C * 1e6:.0f} µF")
-plt.axhline(4.5, color="gray", ls=":", label="límite de reinicio")
-plt.xlabel("tiempo (ms)")
-plt.ylabel("tensión (V)")
-plt.legend()
-plt.savefig("m2-corte.png")
-```
-
-```bash
-python3 taller2.py
-```
-
-```salida
-1000 µF: baja hasta 3.40 V -> se reinicia
-4700 µF: baja hasta 4.66 V -> sigue viva
-```
-
-![Con 1000 µF la tensión cae por debajo del límite; con 4700 µF se queda por encima](./figures/m2-corte.png)
-
-### Si algo falla
-
-| Te dio | Qué pasó | Cómo se arregla |
-|---|---|---|
-| 320 µF | Usaste \(\Delta V = 5\) | Solo puede bajar 0.5 V antes de reiniciarse. |
-| Corriente con tensión fija | Usaste \(i=\frac{v}{C}\) | \(i=C\frac{dv}{dt}\): importa el cambio, no el valor. |
-| La placa se reinicia igual | Un electrolítico de 16 V viejo pierde capacidad | Mídelo, y elige uno con margen del doble. |
-
 ### Tema 4: Práctica de corriente, energía y redes de capacitores · Aplicación · 60 min
 
 #### Explicación
@@ -329,6 +260,75 @@ Un compañero conectó en serie \(3\,\mu\text{F}\) y \(6\,\mu\text{F}\) y los su
 Los capacitores van al revés que las resistencias: en serie se usa \(\frac{3\cdot6}{3+6} = 2\,\mu\text{F}\), menor que el más pequeño. Los \(9\,\mu\text{F}\) serían en paralelo, donde las placas se suman.
 
 </details>
+
+## Taller 2: Que no se reinicie cuando parpadea la luz
+
+> **Qué vas a resolver:** una placa consume 80 mA a 5 V y se reinicia si baja de 4.5 V. ¿Qué capacitor la mantiene viva durante un corte de 20 ms?
+
+### Paso 1. La cuenta
+
+La corriente es constante, así que la tensión baja en línea recta: \(I = C\frac{\Delta V}{\Delta t}\).
+
+\[
+C = \frac{I\,\Delta t}{\Delta V} = \frac{0.08\cdot0.02}{0.5} = 3.2\ \text{mF} = 3200\ \mu\text{F}
+\]
+
+Se usa 4700 µF. La caída queda en \(\frac{0.08\cdot0.02}{0.0047} = 0.34\) V.
+
+### Paso 2. La energía
+
+Guarda \(\frac12\cdot0.0047\cdot25 = 58.8\) mJ, pero solo puede usar la parte entre 5 y 4.5 V: \(\frac12\cdot0.0047(25-20.25) = 11.2\) mJ. El 81 % se queda adentro. Por eso los equipos buenos ponen el capacitor **antes** del regulador, donde puede bajar mucho más.
+
+### Paso 3. El lado malo
+
+Al conectar, el balde está vacío y el capacitor parece un corto. Con 0.5 Ω de cables: \(\frac{5}{0.5} = 10\) A por un instante.
+
+### Paso 4. Compruébalo
+
+`taller2.py`
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+I, dt = 0.08, 1e-5
+t = np.arange(0, 0.06, dt)
+for C in (1000e-6, 4700e-6):
+    v, vs = 5.0, []
+    for s in t:
+        if 0.01 <= s < 0.03:
+            v -= I / C * dt                        # corte: el capacitor alimenta la placa
+        else:
+            v += min((5 - v) / 0.5, 2.0) / C * dt  # vuelve la fuente (máximo 2 A)
+        v = max(v, 0)
+        vs.append(v)
+    print(f"{C * 1e6:.0f} µF: baja hasta {min(vs):.2f} V ->", "sigue viva" if min(vs) > 4.5 else "se reinicia")
+    plt.plot(t * 1000, vs, label=f"{C * 1e6:.0f} µF")
+plt.axhline(4.5, color="gray", ls=":", label="límite de reinicio")
+plt.xlabel("tiempo (ms)")
+plt.ylabel("tensión (V)")
+plt.legend()
+plt.savefig("m2-corte.png")
+```
+
+```bash
+python3 taller2.py
+```
+
+```salida
+1000 µF: baja hasta 3.40 V -> se reinicia
+4700 µF: baja hasta 4.66 V -> sigue viva
+```
+
+![Con 1000 µF la tensión cae por debajo del límite; con 4700 µF se queda por encima](./figures/m2-corte.png)
+
+### Si algo falla
+
+| Te dio | Qué pasó | Cómo se arregla |
+|---|---|---|
+| 320 µF | Usaste \(\Delta V = 5\) | Solo puede bajar 0.5 V antes de reiniciarse. |
+| Corriente con tensión fija | Usaste \(i=\frac{v}{C}\) | \(i=C\frac{dv}{dt}\): importa el cambio, no el valor. |
+| La placa se reinicia igual | Un electrolítico de 16 V viejo pierde capacidad | Mídelo, y elige uno con margen del doble. |
 
 ## Resumen de fórmulas
 
