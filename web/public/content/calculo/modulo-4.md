@@ -35,6 +35,8 @@ Si \(F'(u) = f(u)\) y \(u = g(x)\), por la regla de la cadena \(\frac{d}{dx}[F(g
 \boxed{\,\int f(g(x))\,g'(x)\,dx = \int f(u)\,du = F(u) + C\,}
 \]
 
+![Integración por sustitución u = g(x) como inversa exacta de la regla de la cadena, cambiando también los límites en integrales definidas](/content/figures/math-editorial/calc-m4-sustitucion-u.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto 1.1: Sustitución definida**
@@ -72,6 +74,8 @@ Partimos de la regla del producto \(\frac{d}{dx}(uv) = u\frac{dv}{dx} + v\frac{d
 uv &= \int u\,dv + \int v\,du \implies \boxed{\,\int u\,dv = uv - \int v\,du\,}
 \end{aligned}
 \]
+
+![Integración por partes ∫ u dv = u v - ∫ v du deducida de la regla del producto y prioridad LIATE para elegir u](/content/figures/math-editorial/calc-m4-integracion-partes.svg)
 
 #### Ejemplos
 
@@ -117,6 +121,8 @@ paso: \(\left[\tfrac{x}{2}e^{2x}-\tfrac14e^{2x}\right]_0^1=\tfrac{e^2+1}{4}\appr
 
 Al integrar \(I = \int e^{at}\cos(bt)\,dt\) por partes dos veces seguidas, reaparece \(I\) en el lado derecho; despejándolo algebraicamente obtenemos:
 
+![Ciclo de doble integración por partes para I = ∫ e^(at) cos(bt) dt hasta recuperar I y despejar algebraicamente](/content/figures/math-editorial/calc-m4-integrales-ciclicas.svg)
+
 #### Ejemplos
 
 \[
@@ -144,6 +150,8 @@ paso: En infinito se anula y en 0 queda \(-(-2)/13=2/13\approx 0{,}1538\).
 
 **Fundamento teórico:** Para integrar productos \(\int \sin^m x \cos^n x\,dx\), la paridad de los exponentes dicta la estrategia: si al menos un exponente es **impar**, separas un factor para formar \(du\) y conviertes el resto con \(\sin^2 x + \cos^2 x = 1\). Si ambos exponentes son **pares**, usas identidades de ángulo mitad (\(\sin^2 x = \frac{1-\cos 2x}{2}\)) para reducir el grado.
 
+![Árbol de decisión para integrar sen^m(x) cos^n(x) según si alguno de los exponentes es impar o si ambos son pares](/content/figures/math-editorial/calc-m4-potencias-seno-coseno.svg)
+
 #### Ejemplos
 
 Si el exponente es impar (ej. \(\int \operatorname{sen}^3 x\,dx\)), apartamos un factor \(\operatorname{sen} x\,dx\) y cambiamos \(\operatorname{sen}^2 x = 1 - \cos^2 x\) para sustituir \(u = \cos x\). Si ambos son pares, usamos las identidades de ángulo doble: \(\operatorname{sen}^2 x = \frac{1-\cos 2x}{2}\) y \(\cos^2 x = \frac{1+\cos 2x}{2}\).
@@ -168,6 +176,8 @@ paso: Con \(u=\cos x\): \(\int_0^1(1-u^2)\,du=2/3\).
 > 📖 Larson 8.4 (PDF 563–566). Estudia los **Ejemplos 8.4.1–8.4.4**.
 
 **Fundamento teórico:** Cuando aparecen raíces cuadradas como \(\sqrt{a^2-x^2}\), \(\sqrt{a^2+x^2}\) o \(\sqrt{x^2-a^2}\), ninguna sustitución algebraica simple elimina la raíz. Asociar la expresión al teorema de Pitágoras en un triángulo rectángulo (\(x = a\sin\theta\), \(a\tan\theta\) o \(a\sec\theta\)) convierte el binomio bajo el radical en un cuadrado perfecto y elimina la raíz.
+
+![Los tres triángulos rectángulos de sustitución trigonométrica para eliminar radicales √(a²-x²), √(a²+x²) y √(x²-a²)](/content/figures/math-editorial/calc-m4-sustitucion-trigonometrica.svg)
 
 #### Ejemplos
 
@@ -205,6 +215,8 @@ Si tenemos una fracción propia \(\frac{P(s)}{(s - p_1)(s - p_2)}\) con raíces 
 \]
 
 Es decir: **tapamos** (cubrimos) el factor \((s - p_1)\) en el denominador original y evaluamos lo que queda en \(s = p_1\).
+
+![Método de cubrimiento de Heaviside para descomponer fracciones parciales con factores lineales distintos](/content/figures/math-editorial/calc-m4-fracciones-parciales-cubrimiento.svg)
 
 #### Ejemplos
 
@@ -247,6 +259,8 @@ paso: \(B=\dfrac{4(-4)+10}{-4+1}=\dfrac{-6}{-3}=2\).
 > 📖 Larson 8.5 (PDF 575–577). Estudia los **Ejemplos 8.5.2–8.5.4** (factores repetidos y cuadráticos).
 
 **Fundamento teórico:** Todo polinomio real se factoriza en factores lineales \((x-r)^k\) y cuadráticos irreducibles \((ax^2+bx+c)^m\). Un factor lineal repetido de multiplicidad \(k\) exige \(k\) fracciones con potencias crecientes desde \(1\) hasta \(k\); un cuadrático irreducible exige numerador lineal \(Ax+B\) porque su grado es 2.
+
+![Plantillas de fracciones parciales para factores lineales repetidos (x-r)^k y factores cuadráticos irreducibles (x²+px+q)](/content/figures/math-editorial/calc-m4-factores-repetidos-cuadraticos.svg)
 
 #### Ejemplos
 

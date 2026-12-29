@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Derivadas de eˣ y ln(x): funciones inversas reflejadas en y = x">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Derivadas de eˣ y ln(x): funciones inversas reflejadas en y = x</text>
+
+  <rect x="36" y="60" width="420" height="274" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Axes origin (210, 224), scale=44 -->
+  <line x1="64" y1="224" x2="434" y2="224" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="210" y1="320" x2="210" y2="82" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <!-- y = x symmetry line -->
+  <line x1="112" y1="322" x2="366" y2="68" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <!-- e^x -->
+  <polyline points="100.0,220.4 102.7,220.2 105.4,219.9 108.0,219.7 110.7,219.4 113.4,219.1 116.1,218.8 118.7,218.5 121.4,218.1 124.1,217.8 126.8,217.4 129.4,216.9 132.1,216.5 134.8,216.0 137.5,215.5 140.2,215.0 142.8,214.4 145.5,213.8 148.2,213.2 150.9,212.5 153.5,211.8 156.2,211.0 158.9,210.2 161.6,209.4 164.2,208.4 166.9,207.5 169.6,206.4 172.3,205.3 174.9,204.2 177.6,202.9 180.3,201.6 183.0,200.2 185.7,198.7 188.3,197.1 191.0,195.4 193.7,193.6 196.4,191.7 199.0,189.7 201.7,187.6 204.4,185.3 207.1,182.8 209.7,180.3 212.4,177.5 215.1,174.6 217.8,171.5 220.4,168.2 223.1,164.7 225.8,161.0 228.5,157.0 231.2,152.8 233.8,148.4 236.5,143.6 239.2,138.6 241.9,133.2 244.5,127.5 247.2,121.5 249.9,115.1 252.6,108.2 255.2,101.0 257.9,93.2 260.6,85.0" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <!-- ln(x) -->
+  <polyline points="216.2,310.5 219.3,292.5 222.4,279.7 225.5,269.8 228.7,261.8 231.8,254.9 234.9,249.0 238.0,243.8 241.2,239.2 244.3,235.0 247.4,231.2 250.5,227.6 253.6,224.4 256.8,221.3 259.9,218.5 263.0,215.8 266.1,213.3 269.3,210.9 272.4,208.6 275.5,206.5 278.6,204.4 281.8,202.5 284.9,200.6 288.0,198.8 291.1,197.1 294.3,195.4 297.4,193.8 300.5,192.3 303.6,190.8 306.8,189.3 309.9,187.9 313.0,186.6 316.1,185.3 319.3,184.0 322.4,182.7 325.5,181.5 328.6,180.4 331.7,179.2 334.9,178.1 338.0,177.0 341.1,176.0 344.2,174.9 347.4,173.9 350.5,172.9 353.6,172.0 356.7,171.0 359.9,170.1 363.0,169.2 366.1,168.3 369.2,167.4 372.4,166.6 375.5,165.7 378.6,164.9 381.7,164.1 384.9,163.3 388.0,162.5 391.1,161.7 394.2,161.0 397.4,160.3 400.5,159.5 403.6,158.8" fill="none" stroke="#0d9488" stroke-width="3"/>
+  <circle cx="210" cy="180" r="4.5" fill="#2563eb"/>
+  <circle cx="254" cy="224" r="4.5" fill="#0d9488"/>
+  <text x="272" y="108" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#2563eb">y = eˣ (m = eˣ)</text>
+  <text x="330" y="176" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#0d9488">y = ln(x) (m = 1/x)</text>
+  <rect x="480" y="68" width="306" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="633" y="104.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Exponencial natural</text>
+  <text x="633" y="121.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">d/dx (eˣ) = eˣ   (única igual a su derivada)</text>
+  <text x="633" y="138.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Con cadena: d/dx (eᵘ) = eᵘ · u′</text>
+  <text x="633" y="155.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Base a: d/dx (aˣ) = aˣ · ln(a)</text>
+  <rect x="480" y="200" width="306" height="118" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="633" y="238.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Logaritmo natural (inversa)</text>
+  <text x="633" y="255.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">d/dx (ln x) = 1 / x   (x &gt; 0)</text>
+  <text x="633" y="272.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Con cadena: d/dx (ln u) = u′ / u</text>
+  <text x="633" y="289.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Derivación logarítmica domina u(x)^v(x)</text>
+</svg>

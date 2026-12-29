@@ -26,6 +26,8 @@ Los sistemas reales dependen de varias variables a la vez: el caudal depende del
 **Problema de apertura**
 El flujo por una válvula depende de dos variables: \(q(h, u) = K u\sqrt{h}\). ¿Cómo obtienes un modelo lineal para Ogata alrededor de \((h_0, u_0)\)?
 
+![Superficie z = f(x, y) cortada por planos y = y0 y x = x0 para obtener las pendientes parciales ∂f/∂x y ∂f/∂y](/content/figures/math-editorial/calc-m6-derivadas-parciales.svg)
+
 #### Ejemplos
 
 **Idea intuitiva**
@@ -53,6 +55,8 @@ paso: \(\partial f/\partial y=x^2+3\), que en \(x=2\) vale 7.
 **Fundamento teórico:** Si \(z = f(x,y)\) depende de variables que a su vez cambian con el tiempo \(x(t), y(t)\), la variación total combina la contribución de cada canal: \(\frac{dz}{dt} = \frac{\partial f}{\partial x}\frac{dx}{dt} + \frac{\partial f}{\partial y}\frac{dy}{dt}\). En forma infinitesimal, el diferencial total \(dz = f_x\,dx + f_y\,dy\) linealiza cualquier función suave de varias variables.
 
 Si \(z = f(x, y)\) cambia ligeramente en \(\Delta x\) y \(\Delta y\), el cambio total \(\Delta z\) se suma linealmente en primer orden:
+
+![Árbol de dependencias de la regla de la cadena multivariable dz/dt = (∂z/∂x)(dx/dt) + (∂z/∂y)(dy/dt) y diferencial total](/content/figures/math-editorial/calc-m6-cadena-multivariable.svg)
 
 #### Ejemplos
 
@@ -86,6 +90,8 @@ Alrededor de un punto de equilibrio \((x_0, u_0)\), usando el primer orden del d
 \[
 \boxed{\,f(x, u) \approx f(x_0, u_0) + \left.\frac{\partial f}{\partial x}\right|_{(x_0, u_0)} (x - x_0) + \left.\frac{\partial f}{\partial u}\right|_{(x_0, u_0)} (u - u_0)\,}
 \]
+
+![Linealización de funciones de varias variables mediante el plano tangente y la matriz jacobiana para sistemas dinámicos no lineales](/content/figures/math-editorial/calc-m6-plano-tangente-jacobiano.svg)
 
 #### Ejemplos
 
@@ -136,6 +142,8 @@ paso: \(dq/dh=1/\sqrt{h}\), que en 9 vale \(1/3\).
 
 La razón de cambio en la dirección de un vector **unitario** \(\mathbf{u}\) es \(D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u}\).
 
+![Curvas de nivel de f(x, y) mostrando que el vector gradiente ∇f es perpendicular a las curvas y apunta al máximo crecimiento](/content/figures/math-editorial/calc-m6-gradiente-direccional.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** \(f = x^2 + 3y\) en \((2, 1)\).
@@ -173,6 +181,8 @@ Halla \(\nabla f\) para \(f = xy\) en \((3, 2)\).
 
 **Por qué.** En el óptimo, moverse sobre la restricción ya no mejora \(f\). Eso ocurre cuando los dos gradientes son paralelos.
 
+![Geometría de multiplicadores de Lagrange: en el óptimo con restricción g(x,y)=c, las curvas de nivel son tangentes y ∇f = λ∇g](/content/figures/math-editorial/calc-m6-multiplicadores-lagrange.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Máximo de \(f = xy\) con \(x + y = 10\).
@@ -202,6 +212,8 @@ Halla el mínimo de \(x^2 + y^2\) con \(x + y = 4\).
 **Para qué sirve:** suman una densidad sobre un área o un volumen: la carga de una placa o la masa de un sólido.
 
 **Idea.** Se integra una variable cada vez, dejando las otras como constantes.
+
+![Integral doble ∬ f(x,y) dA como volumen bajo una superficie calculado por rebanadas iteradas (teorema de Fubini)](/content/figures/math-editorial/calc-m6-integrales-dobles-fubini.svg)
 
 #### Ejemplos
 
@@ -245,6 +257,8 @@ Dentro queda \(x + \tfrac12\). Fuera: \(\tfrac12 + \tfrac12 = 1\).
 
 **Por qué aparece la \(r\).** Un trozo de anillo de ángulo \(d\theta\) mide \(r\,d\theta\) de largo: cuanto más lejos del centro, más grande.
 
+![Elementos diferenciales de área y volumen con su factor jacobiano en coordenadas polares, cilíndricas y esféricas](/content/figures/math-editorial/calc-m6-coordenadas-polares-esfericas.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto.** Área de un círculo de radio \(R\):
@@ -283,6 +297,8 @@ Sea el campo \(\mathbf{F} = (P, Q, R)\).
 | Green | la circulación por una curva plana es \(\iint (Q_x - P_y)\,dA\) |
 | Stokes | la circulación por el borde es el flujo del rotacional |
 | Divergencia (Gauss) | el flujo por una superficie cerrada es la integral de la divergencia dentro |
+
+![Unificación de los tres grandes teoremas del cálculo vectorial: Green (2D), Stokes (superficie 3D) y Gauss de la divergencia (volumen)](/content/figures/math-editorial/calc-m6-green-stokes-gauss.svg)
 
 #### Ejemplos
 

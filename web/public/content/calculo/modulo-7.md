@@ -29,6 +29,8 @@ Una ecuación diferencial relaciona una magnitud con su ritmo de cambio: es el l
 **Problema de apertura**
 En un circuito RC o un tanque térmico aparece \(\tau \frac{dx}{dt} + x = K\). ¿Cómo llegas desde cero a la fórmula \(x(t) = x(\infty) + [x(0)-x(\infty)]e^{-t/\tau}\)?
 
+![Resolución de ecuaciones diferenciales separables dy/dx = g(x)h(y) separando variables e integrando ambos miembros](/content/figures/math-editorial/calc-m7-edo-separables.svg)
+
 #### Ejemplos
 
 Una **ecuación diferencial ordinaria (EDO)** relaciona una función desconocida \(y(t)\) con sus derivadas. Si puede escribirse separando las variables a lados opuestos, \(g(y)\,dy = f(t)\,dt\), se resuelve integrando directamente ambos lados.
@@ -62,6 +64,8 @@ Queremos resolver \(y' + P(t)y = Q(t)\). Multiplicamos toda la ecuación por una
 \]
 
 Para que coincida con \(\mu y' + \mu' y\), exigimos \(\mu' = \mu P(t) \implies \frac{d\mu}{\mu} = P(t)\,dt \implies \ln\mu = \int P(t)\,dt\):
+
+![Método del factor integrante μ(x) = e^(∫ P(x) dx) para resolver cualquier EDO lineal de primer orden y′ + P(x)y = Q(x)](/content/figures/math-editorial/calc-m7-factor-integrante.svg)
 
 #### Ejemplos
 
@@ -151,6 +155,8 @@ e^{rt}\bigl(a r^2 + b r + c\bigr) &= 0
 
 Como \(e^{rt} \neq 0\) siempre, la exponencial se cancela y queda la **ecuación característica**:
 
+![Los tres casos de la ecuación característica ar² + br + c = 0 para una EDO homogénea de segundo orden](/content/figures/math-editorial/calc-m7-ecuacion-caracteristica.svg)
+
 #### Ejemplos
 
 \[
@@ -216,6 +222,8 @@ paso: \(r=\dfrac{-4\pm\sqrt{16-52}}{2}=-2\pm 3j\), luego \(\beta=3\).
 > 📖 Zill EDO 4.4 (PDF 156–163). Estudia los **Ejemplos 4.4.1–4.4.4** y **4.4.8**.
 
 **Fundamento teórico:** Por linealidad, la solución general de \(ay'' + by' + cy = g(x)\) es la suma \(y = y_h + y_p\), donde \(y_h\) describe la respuesta natural sin entrada y \(y_p\) es cualquier solución particular forzada por \(g(x)\). Si la entrada \(g(x)\) coincide con un modo ya presente en \(y_h\) (resonancia), debes multiplicar la propuesta de \(y_p\) por \(x\) (o \(x^2\)) hasta romper la duplicación.
+
+![Estructura de la solución general y = yh + yp y tabla de formas de prueba para el método de coeficientes indeterminados](/content/figures/math-editorial/calc-m7-coeficientes-indeterminados.svg)
 
 #### Ejemplos
 

@@ -34,6 +34,8 @@ Una integral sobre \([a, \infty)\) se define reemplazando \(\infty\) por una var
 \boxed{\,\int_a^\infty f(t)\,dt = \lim_{b \to \infty} \int_a^b f(t)\,dt\,}
 \]
 
+![Comparación de áreas impropias hasta infinito: 1/x² converge a 1 mientras 1/x diverge a infinito](/content/figures/math-editorial/calc-m5-integrales-impropias-infinito.svg)
+
 #### Ejemplos
 
 Si el límite es finito, la integral **converge**; si es \(\pm\infty\) o no existe, **diverge**.
@@ -58,6 +60,8 @@ paso: \(\left[-2/x^2\right]_1^b=2-2/b^2\to 2\).
 > 📖 Larson 8.8 (PDF 602–603). Estudia los **Ejemplos 8.8.6–8.8.8** (discontinuidad infinita).
 
 **Fundamento teórico:** Si \(f(x)\) tiene una asíntota vertical en un extremo o dentro de \([a,b]\), aplicar el TFC directamente produce resultados falsos (por ejemplo, calcular \(\int_{-1}^1 x^{-2}\,dx = -2\) para una función positiva). Debes partir la integral en la discontinuidad y evaluar límites laterales hacia el punto singular.
+
+![Integral impropia con asíntota vertical en x = 0: 1/√x converge a 2 en (0, 1) mientras 1/x diverge](/content/figures/math-editorial/calc-m5-integrandos-no-acotados.svg)
 
 #### Ejemplos
 
@@ -108,6 +112,8 @@ Para que \(e^{-sb} \to 0\) cuando \(b \to \infty\), el exponente debe ser negati
 
 Por L'Hôpital (con \(s > 0\)), \(\lim_{b\to\infty} \frac{b}{e^{sb}} = \lim_{b\to\infty} \frac{1}{s e^{sb}} = 0\). Luego:
 
+![Región de convergencia Re(s) > a de la integral de Laplace ∫₀^∞ e^(-st) f(t) dt para funciones de orden exponencial](/content/figures/math-editorial/calc-m5-convergencia-laplace.svg)
+
 #### Ejemplos
 
 \[
@@ -140,6 +146,8 @@ paso: \(1/4^2=0{,}0625\).
 
 Una **serie geométrica** suma potencias sucesivas de una razón \(r\): \(S_n = a + ar + ar^2 + \dots + ar^{n-1}\). Multiplicando por \(r\) y restando: \(S_n - r S_n = a(1 - r^n) \implies S_n = \frac{a(1 - r^n)}{1 - r}\). Si \(\lvert r\rvert < 1\), \(r^n \to 0\) cuando \(n \to \infty\):
 
+![Suma parcial de la serie geométrica Σ a r^n convergiendo a a/(1-r) cuando |r| < 1](/content/figures/math-editorial/calc-m5-serie-geometrica.svg)
+
 #### Ejemplos
 
 \[
@@ -166,6 +174,8 @@ paso: \(a=5\), \(r=0{,}2\): \(5/(1-0{,}2)=6{,}25\).
 > 📖 Larson 9.6 (PDF 659–661). Estudia los **Ejemplos 9.6.1–9.6.3**.
 
 **Fundamento teórico:** El criterio de la razón compara términos consecutivos mediante \(L = \lim_{n\to\infty}|a_{n+1}/a_n|\) para ver si la serie se comporta asintóticamente como una geométrica de razón \(L\). Si \(L<1\) converge absolutamente; si \(L>1\) diverge; si \(L=1\) el criterio no decide y debes usar otro método (integral o comparación).
+
+![Criterio de la razón de D’Alembert L = lim |a_(n+1)/a_n| para decidir convergencia absoluta y hallar radio de convergencia](/content/figures/math-editorial/calc-m5-criterio-razon.svg)
 
 #### Ejemplos
 

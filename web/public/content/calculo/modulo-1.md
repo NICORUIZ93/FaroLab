@@ -63,6 +63,8 @@ La derivada se define como el límite del cociente incremental, siempre que exis
 
 Siempre parte de una forma indeterminada \(0/0\): el numerador mide el cambio infinitesimal en altura (\(\Delta y\)) y el denominador el paso horizontal (\(\Delta x = h\)). Simplificar algebraicamente el factor \(h\) del denominador antes de evaluar \(h=0\) es el corazón del cálculo diferencial.
 
+![Paso geométrico de la recta secante entre x y x+h a la recta tangente cuando h tiende a cero](/content/figures/math-editorial/calc-m1-secante-a-tangente.svg)
+
 #### Ejemplos
 
 Deriva \(f(x)=x^2\) usando solo la definición.
@@ -94,6 +96,8 @@ Para una constante \(f(x) = c\), \(f(x+h)-f(x) = c - c = 0\), luego \(c' = 0\). 
 \end{aligned}
 \]
 
+![Cuatro derivadas fundamentales obtenidas desde el límite: constante, potencia x^n, raíz cuadrada y recíproco 1/x](/content/figures/math-editorial/calc-m1-derivadas-basicas.svg)
+
 #### Ejemplos
 
 Deduce la derivada de \(f(x) = \sqrt{x}\) (\(x > 0\)) usando la definición. El truco es multiplicar por el conjugado:
@@ -120,6 +124,8 @@ En física e ingeniería, la derivada traduce cualquier variación instantánea.
 - Velocidad instantánea: \(v(t) = \dfrac{dx}{dt}\) (en \(\text{m/s}\)).
 - Aceleración: \(a(t) = \dfrac{dv}{dt}\) (en \(\text{m/s}^2\)).
 - **Corriente eléctrica:** rapidez con la que fluye la carga \(q(t)\): \(i(t) = \dfrac{dq}{dt}\) (en \(\text{C/s} = \text{A}\)).
+
+![La derivada como razón de cambio instantánea en física e ingeniería: velocidad dx/dt, aceleración dv/dt y corriente dq/dt](/content/figures/math-editorial/calc-m1-razon-cambio-fisica.svg)
 
 #### Ejemplos
 
@@ -158,6 +164,8 @@ Si aplicamos la regla del producto sobre \(f = q \cdot g\) a \(q(x) = \frac{f(x)
 \boxed{\,\frac{d}{dx}\left(\frac{f}{g}\right) = \frac{f' g - f g'}{g^2}\,}
 \]
 
+![Reglas de derivación de suma, producto (fg)′ = f′g + fg′ con interpretación de área y cociente (f/g)′](/content/figures/math-editorial/calc-m1-reglas-producto-cociente.svg)
+
 #### Ejemplos
 
 Necesitas la derivada de \(x^3 e^x\). No basta derivar cada factor por separado y multiplicar: hay que usar la regla del producto.
@@ -184,6 +192,8 @@ Cuando compones dos procesos \(y = f(g(x))\), un cambio \(\Delta x\) provoca pri
 \[
 \boxed{\,\frac{d}{dx}\bigl[f(g(x))\bigr] = f'(g(x)) \cdot g'(x)\,}
 \]
+
+![Regla de la cadena dy/dx = (dy/du)·(du/dx) vista como composición de cajas o engranajes acoplados](/content/figures/math-editorial/calc-m1-regla-cadena-engranajes.svg)
 
 #### Ejemplos
 
@@ -218,6 +228,8 @@ Como \(\ln x\) es su inversa (\(e^{\ln x} = x\)), para \(y = \ln x\) (\(x > 0\))
 e^y \frac{dy}{dx} = 1 \implies \frac{dy}{dx} = \frac{1}{e^y} = \boxed{\,\frac{1}{x}\,}
 \]
 
+![Gráficas simétricas de e^x (pendiente igual a su propia altura) y ln(x) (pendiente 1/x) respecto a la diagonal y = x](/content/figures/math-editorial/calc-m1-derivadas-exp-ln.svg)
+
 #### Ejemplos
 
 Deriva \(y=\ln(x^2+4x+5)\) combinando la derivada del logaritmo con la regla de la cadena.
@@ -250,6 +262,8 @@ Usando \(\operatorname{sen}(x+h) = \operatorname{sen} x \cos h + \cos x \operato
 
 De forma análoga se obtiene \(\boxed{\,\frac{d}{dx}(\cos x) = -\operatorname{sen} x\,}\).
 
+![Ciclo de derivadas trigonométricas sen x → cos x → -sen x → -cos x → sen x cada paso adelantando 90 grados](/content/figures/math-editorial/calc-m1-ciclo-derivadas-trig.svg)
+
 #### Ejemplos
 
 Si \(i(t) = 2\operatorname{sen}(100\pi t)\,\text{A}\) circula por un inductor de \(L = 0.05\,\text{H}\), calcula la tensión \(v_L(t) = L\frac{di}{dt}\).
@@ -272,6 +286,8 @@ Al derivar una senoide aparece un coseno: la tensión va 90° adelantada respect
 #### Explicación
 
 Muchas curvas (como \(x^2+y^2=25\)) vinculan \(x\) e \(y\) sin que puedas despejar \(y\) como una sola función explícita. En derivación implícita asumes localmente que \(y = y(x)\), derivas toda la ecuación respecto a \(x\) aplicando la regla de la cadena a cada término con \(y\) (generando un factor \(y'\)) y luego despejas \(y'\). La **segunda derivada** \(f''(x) = \frac{d^2 f}{dx^2}\) es simplemente la derivada de \(f'(x)\).
+
+![Derivación implícita en la circunferencia x² + y² = r² obteniendo la pendiente tangente dy/dx = -x/y sin despejar y](/content/figures/math-editorial/calc-m1-derivacion-implicita.svg)
 
 #### Ejemplos
 

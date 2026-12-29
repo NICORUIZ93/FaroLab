@@ -31,6 +31,8 @@ Conoces la corriente \(i(t)\) que entra a un capacitor y su voltaje inicial \(v_
 
 Una función \(F(x)\) es una **antiderivada** de \(f(x)\) si \(F'(x) = f(x)\). Como la derivada de cualquier constante \(C\) es cero, todas las antiderivadas difieren en una constante arbitraria \(+ C\):
 
+![Familia de antiderivadas F(x) + C desplazadas verticalmente con la misma pendiente en cada valor de x](/content/figures/math-editorial/calc-m3-familia-antiderivadas.svg)
+
 #### Ejemplos
 
 \[
@@ -108,6 +110,8 @@ paso: \(\left[6\sqrt{x}\right]_1^4=12-6=6\).
 
 **Fundamento teórico:** La familia \(F(x)+C\) describe infinitas trayectorias posibles con la misma dinámica; para seleccionar la única trayectoria física real necesitas una **condición inicial** (como posición inicial \(x(0)\) o carga inicial \(q(0)\) en un condensador). Al integrar la corriente \(i(t)\) desde \(t_0\) hasta \(t\), obtienes \(q(t) = q(t_0) + \int_{t_0}^t i(\tau)\,d\tau\).
 
+![Integración encadenada con condiciones iniciales desde aceleración a velocidad y posición, y desde corriente i(t) a carga q(t)](/content/figures/math-editorial/calc-m3-condiciones-iniciales.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto 3.1: Voltaje en un capacitor a partir de la corriente**
@@ -181,6 +185,8 @@ paso: \(0{,}5(0{,}25+1+2{,}25+4)=3{,}75\). El valor exacto es \(8/3\): con extre
 **De dónde sale \(\int_a^b f(x)\,dx = F(b) - F(a)\)**
 Define la función área acumulada \(A(x) = \int_a^x f(t)\,dt\). Cuando \(x\) aumenta un paso pequeño \(h\), el área extra \(A(x+h) - A(x)\) es un rectángulo delgado de ancho \(h\) y altura aproximada \(f(x)\), es decir, \(\frac{A(x+h)-A(x)}{h} \approx f(x)\). Tomando \(h \to 0\), **la derivada del área acumulada es la propia función**: \(A'(x) = f(x)\). Como \(A\) y cualquier antiderivada \(F\) difieren en una constante (\(A(x) = F(x) + C\)) y \(A(a) = 0\), entonces \(C = -F(a)\), y evaluando en \(x = b\):
 
+![Teorema Fundamental del Cálculo: puente entre la función área acumulada A(x) cuya derivada es f(x) y la regla de Barrow F(b) - F(a)](/content/figures/math-editorial/calc-m3-teorema-fundamental.svg)
+
 #### Ejemplos
 
 \[
@@ -219,6 +225,8 @@ V_{\text{rms}}^2 &= \frac{1}{T} \int_0^T V_m^2 \left(\frac{1 - \cos(2\omega t)}{
 \]
 
 Sacando raíz cuadrada a ambos lados:
+
+![Comparación entre área entre curvas, valor medio de una señal y valor eficaz RMS (√(1/T ∫ f² dt))](/content/figures/math-editorial/calc-m3-area-medio-rms.svg)
 
 #### Ejemplos
 

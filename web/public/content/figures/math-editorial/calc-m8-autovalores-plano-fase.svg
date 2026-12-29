@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Sistemas 2×2 ẋ = Ax: x(t) = c₁e^(λ₁t)v₁ + c₂e^(λ₂t)v₂ y retratos de fase">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Sistemas 2×2 ẋ = Ax: x(t) = c₁e^(λ₁t)v₁ + c₂e^(λ₂t)v₂ y retratos de fase</text>
+
+  <!-- Stable node -->
+  <rect x="34" y="64" width="236" height="258" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="152" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f766e">Nodo estable (λ₁, λ₂ &lt; 0)</text>
+  <line x1="72" y1="186" x2="232" y2="186" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="152" y1="254" x2="152" y2="114" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="82" y1="134" x2="146" y2="182" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/>
+  <line x1="222" y1="238" x2="158" y2="190" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/>
+  <line x1="82" y1="238" x2="146" y2="190" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB)"/>
+  <line x1="222" y1="134" x2="158" y2="182" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB)"/>
+  <circle cx="152" cy="186" r="4.5" fill="#0f172a"/>
+  <text x="152" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">Todo converge al origen</text>
+
+  <!-- Saddle -->
+  <rect x="292" y="64" width="236" height="258" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="410" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#b91c1c">Silla (λ₁ &lt; 0 &lt; λ₂)</text>
+  <line x1="330" y1="186" x2="490" y2="186" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="410" y1="254" x2="410" y2="114" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="340" y1="134" x2="404" y2="182" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/>
+  <line x1="480" y1="238" x2="416" y2="190" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrT)"/>
+  <line x1="416" y1="182" x2="480" y2="134" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrR)"/>
+  <line x1="404" y1="190" x2="340" y2="238" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrR)"/>
+  <circle cx="410" cy="186" r="4.5" fill="#0f172a"/>
+  <text x="410" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#b91c1c">Inestable (escapa por v₂)</text>
+
+  <!-- Spiral -->
+  <rect x="550" y="64" width="236" height="258" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="668" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">Espiral (α ± βi, α &lt; 0)</text>
+  <line x1="588" y1="186" x2="748" y2="186" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="668" y1="254" x2="668" y2="114" stroke="#cbd5e1" stroke-width="1.2"/>
+  <polyline points="736.0,186.0 733.7,179.0 730.6,172.5 726.6,166.5 721.9,161.2 716.6,156.5 710.8,152.5 704.7,149.2 698.3,146.7 691.7,144.9 685.1,143.8 678.6,143.4 672.3,143.8 666.2,144.7 660.4,146.3 655.1,148.4 650.2,151.0 645.8,154.0 642.1,157.3 638.9,160.9 636.3,164.7 634.4,168.7 633.0,172.7 632.3,176.7 632.2,180.7 632.7,184.6 633.6,188.2 635.1,191.7 637.0,194.9 639.3,197.8 641.9,200.3 644.8,202.5 647.9,204.4 651.1,205.8 654.5,206.9 657.9,207.6 661.2,207.9 664.6,207.9 667.8,207.5 670.8,206.8 673.6,205.8 676.2,204.6 678.6,203.1 680.6,201.5 682.4,199.7 683.9,197.7 685.0,195.7 685.8,193.6 686.3,191.6 686.5,189.5 686.3,187.5 685.9,185.6 685.3,183.7 684.4,182.0 683.3,180.5 682.0,179.1 680.6,177.9 679.0,176.9 677.4,176.1 675.6,175.4 673.9,175.0 672.2,174.8 670.4,174.7 668.8,174.8 667.2,175.1 665.7,175.6 664.3,176.2 663.0,176.9 661.9,177.7 660.9,178.6 660.1,179.6 659.5,180.6 659.0,181.6 658.7,182.7 658.5,183.8 658.5,184.8 658.7,185.8 659.0,186.8 659.4,187.7 659.9,188.5 660.5,189.3" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <circle cx="668" cy="186" r="4.5" fill="#0f172a"/>
+  <text x="668" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#1d4ed8">Gira y decae hacia (0,0)</text>
+</svg>

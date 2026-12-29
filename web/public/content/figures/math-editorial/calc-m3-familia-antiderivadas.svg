@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Antiderivada ∫ f(x) dx = F(x) + C: familia de curvas paralelas">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Antiderivada ∫ f(x) dx = F(x) + C: familia de curvas paralelas</text>
+
+  <rect x="36" y="60" width="420" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="68" y1="226" x2="432" y2="226" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="226" y1="312" x2="226" y2="82" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <!-- Three shifted parabolas x^2 + C -->
+  <polyline points="69.6,86.3 75.9,93.0 82.1,99.5 88.4,105.6 94.6,111.5 100.9,117.2 107.1,122.5 113.4,127.6 119.6,132.4 125.9,136.9 132.2,141.1 138.4,145.1 144.7,148.8 150.9,152.3 157.2,155.4 163.4,158.3 169.7,160.9 176.0,163.2 182.2,165.3 188.5,167.1 194.7,168.6 201.0,169.8 207.2,170.8 213.5,171.5 219.7,171.9 226.0,172.0 232.3,171.9 238.5,171.5 244.8,170.8 251.0,169.8 257.3,168.6 263.5,167.1 269.8,165.3 276.0,163.2 282.3,160.9 288.6,158.3 294.8,155.4 301.1,152.3 307.3,148.8 313.6,145.1 319.8,141.1 326.1,136.9 332.4,132.4 338.6,127.6 344.9,122.5 351.1,117.2 357.4,111.5 363.6,105.6 369.9,99.5 376.1,93.0 382.4,86.3" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="394" y="112" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">C = +1,5</text><polyline points="69.6,140.3 75.9,147.0 82.1,153.5 88.4,159.6 94.6,165.5 100.9,171.2 107.1,176.5 113.4,181.6 119.6,186.4 125.9,190.9 132.2,195.1 138.4,199.1 144.7,202.8 150.9,206.3 157.2,209.4 163.4,212.3 169.7,214.9 176.0,217.2 182.2,219.3 188.5,221.1 194.7,222.6 201.0,223.8 207.2,224.8 213.5,225.5 219.7,225.9 226.0,226.0 232.3,225.9 238.5,225.5 244.8,224.8 251.0,223.8 257.3,222.6 263.5,221.1 269.8,219.3 276.0,217.2 282.3,214.9 288.6,212.3 294.8,209.4 301.1,206.3 307.3,202.8 313.6,199.1 319.8,195.1 326.1,190.9 332.4,186.4 338.6,181.6 344.9,176.5 351.1,171.2 357.4,165.5 363.6,159.6 369.9,153.5 376.1,147.0 382.4,140.3" fill="none" stroke="#0d9488" stroke-width="2.6"/><text x="394" y="160" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">C = 0</text><polyline points="69.6,183.5 75.9,190.2 82.1,196.7 88.4,202.8 94.6,208.7 100.9,214.4 107.1,219.7 113.4,224.8 119.6,229.6 125.9,234.1 132.2,238.3 138.4,242.3 144.7,246.0 150.9,249.5 157.2,252.6 163.4,255.5 169.7,258.1 176.0,260.4 182.2,262.5 188.5,264.3 194.7,265.8 201.0,267.0 207.2,268.0 213.5,268.7 219.7,269.1 226.0,269.2 232.3,269.1 238.5,268.7 244.8,268.0 251.0,267.0 257.3,265.8 263.5,264.3 269.8,262.5 276.0,260.4 282.3,258.1 288.6,255.5 294.8,252.6 301.1,249.5 307.3,246.0 313.6,242.3 319.8,238.3 326.1,234.1 332.4,229.6 338.6,224.8 344.9,219.7 351.1,214.4 357.4,208.7 363.6,202.8 369.9,196.7 376.1,190.2 382.4,183.5" fill="none" stroke="#d97706" stroke-width="2.6"/><text x="394" y="208" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#d97706">C = −1,2</text>
+  <line x1="294" y1="306" x2="294" y2="96" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="294" y="318" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#475569">Misma pendiente en todo x</text>
+  <rect x="480" y="68" width="306" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="633" y="113" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Operación inversa de d/dx</text>
+  <text x="633" y="130" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">F′(x) = f(x)  ⟺  ∫ f(x) dx = F(x) + C</text>
+  <text x="633" y="147" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Comprueba siempre derivando tu respuesta</text>
+  <rect x="480" y="200" width="306" height="116" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="633" y="246" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">¿Por qué siempre aparece + C?</text>
+  <text x="633" y="263" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Porque d/dx(C) = 0: derivar borra la altura</text>
+  <text x="633" y="280" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">inicial. Solo una condición inicial fija C.</text>
+</svg>

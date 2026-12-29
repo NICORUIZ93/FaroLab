@@ -23,6 +23,8 @@ Con la derivada puedes encontrar el mejor valor posible de un diseño (máximos 
 
 En tasas relacionadas varias magnitudes cambian a la vez respecto al tiempo \(t\) porque están atadas por una ley geométrica o física (Pitágoras, volumen de un cono, ley de Ohm). Si dos variables \(x(t)\) e \(y(t)\) están conectadas por una ecuación, derivar ambos lados respecto a \(t\) con la regla de la cadena relaciona sus velocidades \(\frac{dx}{dt}\) y \(\frac{dy}{dt}\). El error fatal es sustituir datos instantáneos *antes* de derivar: primero escribes la ecuación general, luego derivas, y solo al final evalúas el instante concreto.
 
+![Problema clásico de tasas relacionadas: escalera deslizando contra una pared conectando dx/dt y dy/dt por Pitágoras](/content/figures/math-editorial/calc-m2-tasas-relacionadas.svg)
+
 #### Ejemplos
 
 Una escalera de \(5\,\text{m}\) resbala: su base se aleja de la pared a \(1\,\text{m/s}\). ¿A qué velocidad baja el tope cuando la base está a \(3\,\text{m}\)?
@@ -78,6 +80,8 @@ Cuando \(\lim_{x\to a} f(x)/g(x)\) produce \(0/0\) o \(\infty/\infty\), ambas fu
 \]
 
 La regla es inválida si el cociente inicial no es indeterminado: aplicarla a \(2/0\) o \(1/1\) da resultados falsos.
+
+![Flujo de decisión para aplicar la regla de L’Hôpital: solo válida tras comprobar 0/0 o ∞/∞ y reescribir otras formas](/content/figures/math-editorial/calc-m2-regla-lhopital.svg)
 
 #### Ejemplos
 

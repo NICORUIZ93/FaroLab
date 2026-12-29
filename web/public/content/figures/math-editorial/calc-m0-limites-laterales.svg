@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Límites laterales: existe lím f(x) ⟺ coinciden por izquierda y por derecha">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Límites laterales: existe lím f(x) ⟺ coinciden por izquierda y por derecha</text>
+
+  <rect x="36" y="60" width="360" height="264" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="216" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0f766e">Existe el límite (L⁻ = L⁺ = L)</text>
+  <line x1="66" y1="274" x2="366" y2="274" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="94" y1="296" x2="94" y2="104" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <polyline points="110.0,99.8 114.4,108.1 118.8,116.1 123.2,123.7 127.6,131.0 132.0,138.0 136.4,144.6 140.8,150.9 145.2,156.9 149.6,162.5 154.0,167.8 158.4,172.7 162.8,177.3 167.2,181.5 171.6,185.4 176.0,189.0 180.4,192.2 184.8,195.1 189.2,197.7 193.6,199.9 198.0,201.8 202.4,203.3 206.8,204.5 211.2,205.3 215.6,205.8 220.0,206.0 224.4,205.8 228.8,205.3 233.2,204.5 237.6,203.3 242.0,201.8 246.4,199.9 250.8,197.7 255.2,195.1 259.6,192.2 264.0,189.0 268.4,185.4 272.8,181.5 277.2,177.3 281.6,172.7 286.0,167.8 290.4,162.5 294.8,156.9 299.2,150.9 303.6,144.6 308.0,138.0 312.4,131.0 316.8,123.7 321.2,116.1 325.6,108.1 330.0,99.8" fill="none" stroke="#0d9488" stroke-width="2.8"/>
+  <circle cx="220" cy="206" r="6" fill="#ffffff" stroke="#0d9488" stroke-width="2.8"/>
+  <text x="220" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">a (aunque haya hueco)</text>
+  <text x="220" y="182" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0d9488">→ L ←</text>
+
+  <rect x="424" y="60" width="360" height="264" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="604" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#b91c1c">No existe (L⁻ ≠ L⁺: salto)</text>
+  <line x1="454" y1="274" x2="754" y2="274" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="482" y1="296" x2="482" y2="104" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="490" y1="224" x2="604" y2="224" stroke="#2563eb" stroke-width="2.8"/>
+  <circle cx="604" cy="224" r="5.5" fill="#2563eb"/>
+  <line x1="604" y1="146" x2="736" y2="146" stroke="#dc2626" stroke-width="2.8"/>
+  <circle cx="604" cy="146" r="5.5" fill="#ffffff" stroke="#dc2626" stroke-width="2.8"/>
+  <text x="604" y="294" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">a: L⁻ ≠ L⁺ ⇒ ∄ lím</text>
+</svg>

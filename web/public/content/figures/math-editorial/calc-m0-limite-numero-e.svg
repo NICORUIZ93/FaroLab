@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="El límite que define a e = lím(n→∞) (1 + 1/n)ⁿ ≈ 2,71828">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">El límite que define a e = lím(n→∞) (1 + 1/n)ⁿ ≈ 2,71828</text>
+
+  <rect x="36" y="60" width="440" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="76" y1="290" x2="452" y2="290" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="76" y1="290" x2="76" y2="84" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <!-- Asymptote y = e -->
+  <line x1="76" y1="114" x2="444" y2="114" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="368" y="104" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#dc2626">y = e ≈ 2,71828</text>
+  <!-- Points of (1 + 1/n)^n -->
+  <polyline points="94.0,218.0 99.7,203.0 105.4,191.8 111.1,183.2 116.8,176.3 122.5,170.7 128.2,166.0 133.9,162.0 139.6,158.6 145.3,155.7 151.0,153.1 156.7,150.9 162.4,148.8 168.1,147.0 173.8,145.4 179.5,143.9 185.2,142.6 190.9,141.4 196.6,140.3 202.3,139.3 208.0,138.3 213.7,137.4 219.4,136.6 225.1,135.9 230.8,135.1 236.5,134.5 242.2,133.9 247.9,133.3 253.6,132.7 259.3,132.2 265.0,131.7 270.7,131.3 276.4,130.8 282.1,130.4 287.8,130.0 293.5,129.6 299.2,129.3 304.9,128.9 310.6,128.6 316.3,128.3 322.0,128.0 327.7,127.7 333.4,127.4 339.1,127.2 344.8,126.9 350.5,126.7 356.2,126.4 361.9,126.2 367.6,126.0 373.3,125.8 379.0,125.6 384.7,125.4 390.4,125.2 396.1,125.0 401.8,124.9 407.5,124.7 413.2,124.5 418.9,124.4 424.6,124.2 430.3,124.1 436.0,123.9" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <circle cx="94" cy="218" r="4.5" fill="#0d9488"/>
+  <text x="104" y="232" font-family="system-ui,sans-serif" font-size="11" fill="#0f766e">n=1 → 2,00</text>
+  <circle cx="166" cy="147.6" r="4.5" fill="#0d9488"/>
+  <text x="176" y="160" font-family="system-ui,sans-serif" font-size="11" fill="#0f766e">n=5 → 2,49</text>
+  <circle cx="256" cy="132.4" r="4.5" fill="#0d9488"/>
+  <text x="266" y="148" font-family="system-ui,sans-serif" font-size="11" fill="#0f766e">n=10 → 2,59</text>
+  <rect x="500" y="68" width="286" height="118" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="643" y="106.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Forma general (indet. 1^∞)</text>
+  <text x="643" y="123.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">lím(x→∞) (1 + k/x)ˣ = eᵏ</text>
+  <text x="643" y="140.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">lím(u→0) (1 + u)^(1/u) = e</text>
+  <text x="643" y="157.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Base del interés compuesto continuo</text>
+  <rect x="500" y="204" width="286" height="114" rx="9" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="643" y="240.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Límites hermanos útiles</text>
+  <text x="643" y="257.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">lím(h→0) (eʰ − 1)/h = 1</text>
+  <text x="643" y="274.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">lím(h→0) ln(1 + h)/h = 1</text>
+  <text x="643" y="291.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">(clave para derivar eˣ y ln x)</text>
+</svg>

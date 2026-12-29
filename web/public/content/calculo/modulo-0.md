@@ -69,6 +69,8 @@ El límite \(\lim_{x\to a} f(x) = L\) describe el valor al que se acerca la *sal
 \boxed{\,\lim_{x \to a} f(x) = L \iff \lim_{x \to a^-} f(x) = L \;\text{ y }\; \lim_{x \to a^+} f(x) = L\,}
 \]
 
+![Gráfica de límites laterales por izquierda y por derecha: coincidencia en L frente a salto donde el límite no existe](/content/figures/math-editorial/calc-m0-limites-laterales.svg)
+
 #### Ejemplos
 
 Estudia \(\lim_{x\to 0}\frac{|x|}{x}\) con límites laterales.
@@ -91,6 +93,8 @@ Como los dos laterales difieren (\(1\neq -1\)), hay un salto en \(x=0\) y el lí
 #### Explicación
 
 El límite respeta sumas, productos y cocientes (si el denominador no tiende a cero). Cuando al sustituir \(x = a\) obtenemos \(\frac{0}{0}\), significa que numerador y denominador comparten el factor \((x - a)\) y se anulan en \(a\); para eliminarlo, **factorizamos** o **racionalizamos** (multiplicando por el conjugado).
+
+![Estrategias algebraicas para levantar la indeterminación 0/0: factorizar, racionalizar con conjugado y simplificar fracciones](/content/figures/math-editorial/calc-m0-indeterminacion-0-0.svg)
 
 #### Ejemplos
 
@@ -148,6 +152,8 @@ Una función \(f\) es **continua** en \(x = a\) si su gráfica no tiene saltos, 
 
 Si el límite existe pero difiere de \(f(a)\) (un hueco), la discontinuidad es **evitable**; si los límites laterales son distintos, es **de salto**; si tiende a \(\pm\infty\), es **infinita**.
 
+![Tres tipos de discontinuidad: evitable (hueco), de salto (laterales distintos) e infinita (asíntota vertical)](/content/figures/math-editorial/calc-m0-tipos-discontinuidad.svg)
+
 #### Ejemplos
 
 Clasifica la discontinuidad de \(f(x)=\dfrac{x^2-1}{x-1}\) en \(x=1\).
@@ -170,6 +176,8 @@ Como el límite existe (\(=2\)) pero \(f(1)\) no está definida, el hueco se «r
 #### Explicación
 
 El Teorema del Valor Intermedio (TVI) garantiza que una función continua en un intervalo cerrado \([a,b]\) no puede saltar de una altura \(f(a)\) a otra \(f(b)\) sin atravesar **todos** los valores intermedios. Su aplicación más potente es el *Teorema de Bolzano*: si \(f\) es continua en \([a,b]\) y \(f(a)\) y \(f(b)\) tienen signos opuestos, la gráfica tiene que cruzar el eje \(x\) al menos una vez, así que existe algún \(c\in(a,b)\) con \(f(c)=0\).
+
+![Teorema del valor intermedio (Bolzano): una función continua que cambia de signo entre a y b cruza obligatoriamente el eje x en algún c](/content/figures/math-editorial/calc-m0-valor-intermedio.svg)
 
 #### Ejemplos
 
@@ -244,6 +252,8 @@ La constante \(e = \lim_{n\to\infty}(1+1/n)^n \approx 2{,}71828\) surge al capit
 \[
 \boxed{\,\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e, \qquad \lim_{h \to 0} (1 + h)^{1/h} = e, \qquad \lim_{x \to \infty} \left(1 + \frac{k}{x}\right)^x = e^k\,}
 \]
+
+![Convergencia de la sucesión (1 + 1/n)^n hacia la constante e ≈ 2.71828 al aumentar n](/content/figures/math-editorial/calc-m0-limite-numero-e.svg)
 
 #### Ejemplos
 

@@ -26,6 +26,8 @@ Tienes una EDO de 2.º orden \(\ddot{y} + 5\dot{y} + 6y = u\). ¿Cómo la reescr
 
 Definimos **variables de estado** para las derivadas sucesivas: \(x_1 = y\) y \(x_2 = \dot{y}\). Entonces \(\dot{x}_1 = x_2\) y \(\dot{x}_2 = \ddot{y}\), que despejamos directamente de la EDO.
 
+![Conversión de una EDO escalar de orden n en un sistema matricial de primer orden ẋ = Ax + Bu mediante variables de estado](/content/figures/math-editorial/calc-m8-edo-a-sistema-estados.svg)
+
 #### Ejemplos
 
 **Ejemplo resuelto 1.1: De EDO de 2.º orden a \(\dot{\mathbf{x}} = A\mathbf{x} + B u\)**
@@ -59,6 +61,8 @@ paso: \(\dot x_2=-7x_1-4x_2+u\), así que \(a_{21}=-7\).
 **Fundamento teórico:** Un sistema acoplado \(\mathbf{x}' = A\mathbf{x}\) mezcla todas las variables entre sí. Encontrar los autovalores \(\lambda\) y autovectores \(\mathbf{v}\) de \(A\) equivale a encontrar las direcciones privilegiadas donde el sistema actúa como simples ecuaciones escalares desacopladas \(\mathbf{x}(t) = c_1 e^{\lambda_1 t}\mathbf{v}_1 + c_2 e^{\lambda_2 t}\mathbf{v}_2\).
 
 Proponiendo \(\mathbf{x}(t) = \mathbf{v} e^{\lambda t}\) en \(\dot{\mathbf{x}} = A\mathbf{x}\) resulta \(\lambda \mathbf{v} e^{\lambda t} = A\mathbf{v} e^{\lambda t}\), es decir, \(A\mathbf{v} = \lambda\mathbf{v}\): ¡\(\lambda\) y \(\mathbf{v}\) son exactamente los **autovalores y autovectores** del [Capítulo 5 de Álgebra Lineal](/curso/algebra-lineal/5)! Por tanto:
+
+![Solución de sistemas lineales 2×2 ẋ = Ax con autovalores y autovectores: nodo estable, punto silla y espiral estable](/content/figures/math-editorial/calc-m8-autovalores-plano-fase.svg)
 
 #### Ejemplos
 

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Continuidad en a: lím(x→a) f(x) = f(a) y los tres tipos de discontinuidad">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Continuidad en a: lím(x→a) f(x) = f(a) y los tres tipos de discontinuidad</text>
+
+  <rect x="34" y="64" width="236" height="252" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="152" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">1. Evitable (hueco)</text>
+  <line x1="60" y1="226" x2="244" y2="142" stroke="#2563eb" stroke-width="2.8"/>
+  <circle cx="152" cy="184" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="2.8"/>
+  <circle cx="152" cy="130" r="5" fill="#dc2626"/>
+  <text x="152" y="274" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">Existe el límite, pero</text>
+  <text x="152" y="292" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">f(a) falta o está movido</text>
+
+  <rect x="292" y="64" width="236" height="252" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+  <text x="410" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#b45309">2. De salto</text>
+  <line x1="316" y1="220" x2="410" y2="220" stroke="#d97706" stroke-width="2.8"/>
+  <circle cx="410" cy="220" r="5.5" fill="#d97706"/>
+  <line x1="410" y1="148" x2="504" y2="148" stroke="#d97706" stroke-width="2.8"/>
+  <circle cx="410" cy="148" r="5.5" fill="#ffffff" stroke="#d97706" stroke-width="2.8"/>
+  <text x="410" y="274" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">Límites laterales finitos</text>
+  <text x="410" y="292" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">pero distintos (escalón)</text>
+
+  <rect x="550" y="64" width="236" height="252" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="668" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#b91c1c">3. Infinita (asíntota)</text>
+  <line x1="668" y1="106" x2="668" y2="246" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <path d="M 572,226 Q 656,220 662,110" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+  <path d="M 674,244 Q 680,136 764,130" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+  <text x="668" y="274" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">La función diverge a ±∞</text>
+  <text x="668" y="292" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">al acercarse a x = a</text>
+</svg>

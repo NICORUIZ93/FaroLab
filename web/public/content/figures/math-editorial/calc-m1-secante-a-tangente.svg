@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" role="img" aria-label="Definición formal de derivada: la secante se vuelve tangente cuando h → 0">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Definición formal de derivada: la secante se vuelve tangente cuando h → 0</text>
+
+  <rect x="36" y="60" width="430" height="274" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="68" y1="296" x2="442" y2="296" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="88" y1="312" x2="88" y2="84" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <!-- Curve y = 0.25 x^2 -->
+  <polyline points="88.0,296.0 94.6,295.9 101.2,295.7 107.9,295.3 114.5,294.8 121.1,294.1 127.7,293.2 134.4,292.2 141.0,291.0 147.6,289.7 154.2,288.2 160.9,286.6 167.5,284.8 174.1,282.9 180.7,280.8 187.4,278.5 194.0,276.1 200.6,273.5 207.2,270.8 213.9,267.9 220.5,264.9 227.1,261.7 233.7,258.4 240.4,254.9 247.0,251.2 253.6,247.4 260.2,243.4 266.8,239.3 273.5,235.0 280.1,230.6 286.7,226.0 293.3,221.3 300.0,216.4 306.6,211.3 313.2,206.1 319.8,200.7 326.5,195.2 333.1,189.5 339.7,183.7 346.3,177.7 353.0,171.6 359.6,165.3 366.2,158.8 372.8,152.2 379.5,145.5 386.1,138.5 392.7,131.5 399.3,124.2 406.0,116.8 412.6,109.3 419.2,101.6" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <!-- Points x=1.2 (198.4, 274.4) and x+h=2.8 (345.6, 178.4) -->
+  <line x1="198.4" y1="274.4" x2="345.6" y2="274.4" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="345.6" y1="274.4" x2="345.6" y2="178.4" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <!-- Secant line -->
+  <line x1="154" y1="303" x2="390" y2="149" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <!-- Tangent line at x=1.2 (slope = 0.6) -->
+  <line x1="120" y1="304.8" x2="390" y2="199.4" stroke="#dc2626" stroke-width="2.6"/>
+  <circle cx="198.4" cy="274.4" r="5.5" fill="#dc2626"/>
+  <circle cx="345.6" cy="178.4" r="5.5" fill="#d97706"/>
+  <text x="272" y="290" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#475569">h → 0</text>
+  <text x="394" y="230" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#475569">Δf</text>
+  <text x="358" y="138" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#d97706">Secante</text>
+  <text x="364" y="196" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">Tangente</text>
+  <rect x="490" y="68" width="296" height="118" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="638" y="106.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Definición por límite</text>
+  <text x="638" y="123.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">f′(x) = lím(h→0) [ f(x+h) − f(x) ] / h</text>
+  <text x="638" y="140.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">Pendiente instantánea de la curva</text>
+  <text x="638" y="157.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">en el punto exacto x</text>
+  <rect x="490" y="204" width="296" height="118" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="638" y="242.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Cuándo NO existe f′(x)</text>
+  <text x="638" y="259.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• Esquina o pico (ej. |x| en 0)</text>
+  <text x="638" y="276.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• Tangente vertical (ej. ∛x en 0)</text>
+  <text x="638" y="293.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">• Cualquier discontinuidad</text>
+</svg>

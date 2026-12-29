@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="Tasas relacionadas: conecta variables por geometría y deriva respecto al tiempo t">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"/></marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#0d9488"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#d97706"/></marker>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Tasas relacionadas: conecta variables por geometría y deriva respecto al tiempo t</text>
+
+  <rect x="36" y="60" width="380" height="264" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Wall and floor -->
+  <line x1="112" y1="88" x2="112" y2="278" stroke="#0f172a" stroke-width="4"/>
+  <line x1="112" y1="278" x2="366" y2="278" stroke="#0f172a" stroke-width="4"/>
+  <!-- Ladder -->
+  <line x1="112" y1="126" x2="306" y2="278" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+  <line x1="134" y1="134" x2="134" y2="186" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrR)"/>
+  <text x="150" y="164" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">dy/dt &lt; 0</text>
+  <line x1="314" y1="260" x2="366" y2="260" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrB)"/>
+  <text x="340" y="250" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">dx/dt &gt; 0</text>
+  <text x="224" y="192" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#b45309">L (fija)</text>
+  <text x="90" y="206" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">y(t)</text>
+  <text x="210" y="298" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0f172a">x(t)</text>
+  <rect x="440" y="68" width="346" height="140" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="613" y="100.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Método infalible (orden importa)</text>
+  <text x="613" y="117.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">1. Dibuja y nombra variables que cambian</text>
+  <text x="613" y="134.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">2. Escribe la relación válida para TODO t</text>
+  <text x="613" y="151.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">   (ej.: x² + y² = L²)</text>
+  <text x="613" y="168.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">3. Deriva respecto a t: 2x·ẋ + 2y·ẏ = 0</text>
+  <text x="613" y="185.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">4. SOLO AL FINAL sustituye el instante</text>
+  <rect x="440" y="224" width="346" height="92" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="613" y="258" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#0f172a">Error fatal que debes evitar</text>
+  <text x="613" y="275" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">¡Nunca sustituyas el valor instantáneo de x</text>
+  <text x="613" y="292" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="500" fill="#0f172a">ANTES de derivar, o su derivada dará 0!</text>
+</svg>
