@@ -16,7 +16,7 @@ Al final, las ecuaciones de Maxwell unen todo el curso y predicen que un campo e
 
 > 📖 Serway 11.1 a 11.4 (PDF 318–328). Estudia los **Ejemplos 33.2** y **33.3** (circuitos completamente inductivo y capacitivo).
 
-**Fuente de CA:** \(v(t) = V_{\max}\operatorname{sen}\omega t\), con \(V_{\text{rms}} = \frac{V_{\max}}{\sqrt{2}}\) (lo demostraste en Matemáticas Base, capítulo 8).
+**Fuente de CA:** \(v(t) = V_{\max}\operatorname{sen}\omega t\), con \(V_{\text{rms}} = \frac{V_{\max}}{\sqrt{2}}\) (lo demostraste en [Cálculo, capítulo 3](/curso/calculo/3)).
 
 **Cada componente por separado:**
 
