@@ -12,7 +12,7 @@
 
 Este curso usa **Java**. Escribes el código en VS Code o **IntelliJ IDEA**, en archivos `.java` (nunca `.txt`), y lo compilas y ejecutas con el JDK.
 
-**Antes del Tema 1:** abre una terminal y escribe `java -version`. Si ves un error (`command not found`) o una versión menor a 21, instala primero el JDK siguiendo el **Tema 5: Instalar Java 25** de este mismo módulo (o desde `adoptium.net`) para poder ejecutar los ejemplos desde el primer minuto.
+**Antes del Tema 1:** abre una terminal y escribe `java -version`. Si ves un error (`command not found`) o una versión menor a 21, instala primero el JDK siguiendo el **Tema 5: Preparar el entorno (JDK 25 y el editor)** de este mismo módulo (o desde `adoptium.net`) para poder ejecutar los ejemplos desde el primer minuto.
 
 ## Aprende construyendo
 
