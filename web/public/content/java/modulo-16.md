@@ -1,6 +1,6 @@
 # Módulo 16: Proyecto final integrador: Tienda Aurora de cero a producción
 
-**Objetivo:** consolidar todo lo aprendido en **Java 25 (M0–M14)** dentro de **`TiendaAuroraFinalApp`**: dominio inmutable y sellado (`record` + `sealed interface`), persistencia transaccional en **H2 2.5**, cero sobreventa bajo concurrencia de **Virtual Threads**, API HTTP real en vivo probada con **`curl`**, empaquetado ejecutable (`jar --main-class`) e inspección con **`jcmd`** y **`SIGTERM`**, dejando el puente directo hacia **Spring Boot**.
+**Al terminar podrás** unir lo aprendido en una tienda que guarda en base de datos, atiende por HTTP y no vende más de lo que tiene.
 
 **Vienes de:** [Módulo 15: Logging profesional con SLF4J y Logback](/curso/java/15).
 
@@ -10,9 +10,11 @@
 
 #### Explicación
 
-En un proyecto real no mezclas reglas de negocio con JDBC ni con cabeceras HTTP. El dominio de **Tienda Aurora** se apoya en tipos estrictos e inmutables que ya dominas: **`Producto`** (`record`) y **`ResultadoReserva`**, una **`sealed interface`** cerrada con únicamente dos variantes posibles (`Aprobada` y `Rechazada`).
+El proyecto separa las **reglas del negocio** de lo que habla con el exterior (base de datos y HTTP).
 
-Gracias a esa jerarquía sellada, la capa HTTP maneja cualquier resultado mediante un `switch` con *pattern matching* exhaustivo verificado por el compilador: o devuelve `201 Created` con el stock restante, o devuelve `409 Conflict` sin posibilidad de olvidar casos ni recurrir a `null`.
+Las reglas usan tipos que ya conoces: `Producto` es un `record`, y `ResultadoReserva` es una `sealed interface` con dos casos, `Aprobada` y `Rechazada` (capítulo 1).
+
+Así la parte HTTP responde con un `switch`: `201 Created` si se aprobó o `409 Conflict` si no, y el compilador exige atender los dos.
 
 #### Ejemplos
 
@@ -21,14 +23,6 @@ j15-arquitectura-capas
 ```
 
 [Laboratorio visual interactivo: Arquitectura en capas y fronteras limpias](/visuals/temas/java/modulo-13-arquitectura.html)
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Curl["curl / HttpClient (:18086)"] --> Http["HttpServer + Virtual Threads"]
-  Http --> Switch["switch exhaustivo ResultadoReserva (sealed)"]
-  Switch --> Repo["JDBC Transaccional + H2 (stock >= ?)"]
-```
 
 **Contratos de dominio — `Producto.java` y `ResultadoReserva.java`:**
 
@@ -72,14 +66,15 @@ Si no imprime nada, compiló. La aplicación que los usa, `TiendaAuroraFinalApp.
 
 #### Explicación
 
-Uno de los bugs más graves en comercio electrónico es la **sobreventa** (*overselling*): hay 3 bolsas de café (`CAF-001`), entran 5 compradores simultáneos, los 5 leen `stock = 3` y los 5 reciben confirmación de compra dejando el inventario en `-2`.
+**Sobreventa**: quedan 3 bolsas, llegan 5 compradores a la vez, todos leen «3» y a todos se les vende.
 
-En `TiendaAuroraFinalApp`, combinamos tres defensas reales vistas en el curso:
-1. Restricción DDL `CHECK (stock >= 0)` en **H2 2.5**.
-2. Transacción JDBC (`conn.setAutoCommit(false)` / `commit()` / `rollback()`).
-3. Actualización condicional atómica en base de datos: **`UPDATE productos SET stock = stock - ? WHERE sku = ? AND stock >= ?`**.
+Se evita con tres cosas que ya viste:
 
-Al ejecutar **5 Virtual Threads** simultáneos liberados exactamente al mismo instante con un `CountDownLatch`, H2 serializa los bloqueos de fila y garantiza matemáticamente **`aprobadas=3, rechazadas=2, stockFinal=0`**.
+1. La tabla no admite valores negativos: `CHECK (stock >= 0)`.
+2. La venta va en una **transacción** (`commit` o `rollback`).
+3. Se comprueba y descuenta en un solo paso: **`UPDATE productos SET stock = stock - ? WHERE sku = ? AND stock >= ?`**.
+
+Para probarlo se lanzan 5 hilos virtuales a la vez. `CountDownLatch` es la señal de salida que los libera juntos. El resultado debe ser 3 aprobadas, 2 rechazadas y stock 0.
 
 #### Ejemplos
 
@@ -119,24 +114,17 @@ Prueba concurrente (5 hilos vs stock 3 CAF-001) -> aprobadas=3, rechazadas=2, st
 
 #### Explicación
 
-Tras validar el núcleo concurrente contra H2, `TiendaAuroraFinalApp` levanta un **`HttpServer`** real en `http://127.0.0.1:18086` respaldado por Virtual Threads con dos endpoints productivos:
-- `GET /api/catalogo`: lista productos vigentes y su stock real en H2 (`200 OK`).
-- `POST /api/reservas?sku=...`: ejecuta una reserva transaccional atómica y responde `201 Created` si aprueba (`PAN-002` baja de `5` a `4`) o `409 Conflict` si el SKU se agotó (`CAF-001` quedó en `0` tras la prueba concurrente).
+El programa levanta un `HttpServer` en `http://127.0.0.1:18086` con dos direcciones:
 
-Probarlo en caliente desde otra terminal con `curl -sS -i` confirma códigos HTTP, `Content-Type: application/json; charset=utf-8` y cambios reales en H2.
+- `GET /api/catalogo`: los productos y su stock.
+- `POST /api/reservas?sku=...`: reserva uno. Responde `201` si hay y `409` si se agotó.
+
+Pruébalo desde otra terminal con `curl -sS -i` y comprueba que el stock cambia.
 
 #### Ejemplos
 
 ```animacion
 j15-http-caliente
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart TD
-  Srv["TiendaAuroraFinalApp (:18086)"] -->|"GET /api/catalogo"| R200["200 OK (CAF-001 stock=0, PAN-002 stock=5)"]
-  Srv -->|"POST /api/reservas?sku=PAN-002"| R201["201 Created (stockRestante=4)"]
-  Srv -->|"POST /api/reservas?sku=CAF-001"| R409["409 Conflict (Sin stock suficiente)"]
 ```
 
 **Archivo completo en `Red de seguridad` — `TiendaAuroraFinalApp.java`:**
@@ -398,10 +386,11 @@ Content-length: 70
 
 #### Explicación
 
-Un entregable profesional de Java combina tres evidencias reproducibles antes de salir a producción:
-1. Pruebas automáticas rápidas en verde (**`./gradlew :dominio:test`** con JUnit 5 + Mockito de los módulos 6 y 7).
-2. Empaquetado limpio declarando el punto de entrada en el manifiesto mediante **`jar --create --file tienda-aurora-final.jar --main-class com.aurora.finalapp.TiendaAuroraFinalApp -C out .`**.
-3. Capacidad de ejecutarse sobre un runtime acotado (`jlink`) con memoria explícita (`-Xms64m -Xmx128m`).
+Antes de dar algo por terminado, tres comprobaciones que cualquiera puede repetir:
+
+1. Las pruebas pasan: `./gradlew :dominio:test`.
+2. Se empaqueta en un **JAR** que sabe qué clase arrancar (`--main-class`).
+3. Corre con la memoria limitada: `-Xms64m -Xmx128m`.
 
 #### Ejemplos
 
@@ -430,9 +419,16 @@ TiendaAuroraFinalApp PID=81880 escuchando en http://127.0.0.1:18086
 
 #### Explicación
 
-Mientras `TiendaAuroraFinalApp` está atendiendo peticiones HTTP en `:18086`, inspeccionamos su Heap real con **`jcmd $PID GC.heap_info`** y verificamos que al enviar **`kill -TERM $PID`** ejecuta el `ShutdownHook` cerrando el servidor HTTP limpiamente (`Apagado limpio de TiendaAuroraFinalApp (SIGTERM)`).
+Con la tienda en marcha, mira su memoria con `jcmd $PID GC.heap_info` y apágala con `kill -TERM $PID`: debe avisar que cerró limpiamente.
 
-Con todo lo construido desde cero en **Java (M0–M15)** ya dominas los mismos cimientos internos sobre los que trabaja **Spring Boot**: donde antes escribías `HttpServer` y rutas manuales usarás `@RestController` con Tomcat + Virtual Threads; donde escribías `Connection.setAutoCommit(false)` y `rollback()` usarás `@Transactional` y HikariCP; y donde devolvías `ResultadoReserva` sellado traducirás errores a `ProblemDetail` RFC 9457.
+Lo que hiciste a mano es lo que **Spring Boot** hace por ti:
+
+| Aquí | En Spring Boot |
+|---|---|
+| `HttpServer` y rutas | `@RestController` |
+| `commit` y `rollback` | `@Transactional` |
+| abrir conexiones | un grupo de conexiones (HikariCP) |
+| `ResultadoReserva` rechazada | un error HTTP estándar (`ProblemDetail`) |
 
 #### Ejemplos
 

@@ -1,6 +1,6 @@
 # Módulo 7: Dobles de prueba y aislamiento con Mockito
 
-**Objetivo:** aislar dependencias externas lentas o no deterministas (`PasarelaPago`, `NotificadorCliente`) en las pruebas unitarias de **Tienda Aurora** mediante **Mockito 5**, aplicando stubbing estricto (`when/thenReturn`, `thenThrow`), verificación de efectos secundarios (`verify`, `never`, `ArgumentCaptor`) y criterio profesional para decidir qué se mockea y qué permanece real.
+**Al terminar podrás** probar una clase sin llamar de verdad a los servicios externos que usa.
 
 **Vienes de:** [Módulo 6: Pruebas unitarias modernas con JUnit 5](/curso/java/6).
 
@@ -12,9 +12,12 @@
 
 #### Explicación
 
-`CalculadoraPedido` e `InventarioMemoria` operan en memoria y en microsegundos. Pero **`ProcesadorPedido`** necesita comunicarse con una pasarela de cobro externa (`PasarelaPago`) y un servicio de envío de correos (`NotificadorCliente`). Si tus pruebas unitarias llamaran a la pasarela bancaria o a un servidor SMTP real, fallarían cada vez que se caiga la red, cobrarían tarjetas reales o tardarían minutos.
+`ProcesadorPedido` cobra con una pasarela de pagos y envía correos. En una prueba no quieres cobrar ni enviar nada de verdad.
 
-Un **mock** (*doble de prueba*) implementa en tiempo de ejecución la interfaz (`PasarelaPago` o `NotificadorCliente`) para responder lo que cada escenario necesita y registrar cuántas veces fue invocado. En JUnit 5 activamos el motor estricto de Mockito anotando la clase de test con **`@ExtendWith(MockitoExtension.class)`** y declarando los colaboradores externos con **`@Mock`**.
+Un **mock** es un objeto falso que cumple la misma interfaz: responde lo que tú le indiques y anota las llamadas que recibió. La librería es **Mockito**.
+
+- `@ExtendWith(MockitoExtension.class)` sobre la clase de prueba activa Mockito.
+- `@Mock` sobre un campo crea el objeto falso.
 
 #### Ejemplos
 
@@ -23,16 +26,6 @@ j07-mockito-setup
 ```
 
 [Laboratorio visual interactivo: Gradle, JUnit 5 y dobles con Mockito](/visuals/temas/java/modulo-15-build-testing.html)
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Test["ProcesadorPedidoTest (@ExtendWith MockitoExtension)"] --> Proc["ProcesadorPedido (SUT real)"]
-  Proc --> Inv["InventarioMemoria (DOMINIO REAL)"]
-  Proc --> Calc["CalculadoraPedido (DOMINIO REAL)"]
-  Proc -.->|"simula respuesta/fallo"| Pay["@Mock PasarelaPago"]
-  Proc -.->|"captura recibo/never"| Mail["@Mock NotificadorCliente"]
-```
 
 #### Comprueba que funciona
 
@@ -46,11 +39,15 @@ flowchart LR
 
 #### Explicación
 
-Un `@Mock` recién creado no sabe qué devolver: por defecto retorna `null`, `0` o `false`. Programar sus respuestas para un caso concreto se conoce como **stubbing**: `when(pasarelaPago.cobrar("ana@aurora.co", 1071L)).thenReturn("TX-9001")`.
+Un mock recién creado no hace nada: devuelve `null`, `0` o `false`. Le indicas qué responder (esto se llama *stubbing*):
 
-Aún más importante que probar el éxito es comprobar qué hace tu negocio cuando el mundo exterior falla: con **`thenThrow(new PagoRechazadoException("Fondos insuficientes"))`** fuerzas a que la pasarela falle y verificas que `ProcesadorPedido` captura la caída y devuelve al inventario el stock que había descontado. Con `MockitoExtension`, el modo **estricto** vigila que no dejes stubbings sin usar ni con argumentos distintos a los reales.
+`when(pasarelaPago.cobrar("ana@aurora.co", 1071L)).thenReturn("TX-9001")`
 
-- **`when(..).thenReturn("TX-9001")`:** devuelve una referencia de pago realista para esos argumentos exactos.
+Se lee: «cuando le pidan cobrar eso, responde `TX-9001`».
+
+Con **`thenThrow(new PagoRechazadoException("Fondos insuficientes"))`** simulas que el pago falla y compruebas que tu programa devuelve el stock.
+
+Mockito avisa con un error si preparas una respuesta que nadie usa.
 
 #### Ejemplos
 
@@ -77,9 +74,13 @@ ProcesadorPedido: aislamiento de pasarela y notificador con Mockito > cuando la 
 
 #### Explicación
 
-Cuando una dependencia no retorna nada (`void`, como `NotificadorCliente.enviarRecibo(Recibo)`), no basta con comprobar el retorno de `confirmar()`: necesitas asegurarte de que **sí** se envió el recibo con los datos exactos cuando el cobro tuvo éxito, y de que **nunca** se envió correo si el pago fue rechazado o faltó stock.
+Cuando un método no devuelve nada (`void`), como enviar un recibo, compruebas **que se llamó**:
 
-**`verify(mock, times(1))`**, **`verify(mock, never())`** y **`verifyNoInteractions(...)`** comprueban la conducta real hacia el exterior. Si además necesitas inspeccionar varios campos del objeto recibido por el mock sin depender de coincidencias rígidas de instancias, **`ArgumentCaptor<Recibo>`** captura el argumento exacto para validarlo con `assertAll`.
+- `verify(mock, times(1))`: se llamó una vez.
+- `verify(mock, never())`: ese método nunca se llamó.
+- `verifyNoInteractions(mock)`: no se usó para nada.
+
+Si además quieres revisar **qué** recibió, **`ArgumentCaptor`** guarda el objeto que le pasaron para que compruebes sus datos.
 
 #### Ejemplos
 
@@ -225,21 +226,17 @@ BUILD SUCCESSFUL in 1s
 
 #### Explicación
 
-Uno de los errores más costosos al empezar con Mockito es mockearlo **todo**: el `Producto`, la `CalculadoraPedido` e incluso el `InventarioMemoria`. Cuando reemplazas tu propio dominio con mocks, las pruebas ya no validan si el descuento o la reposición de stock funcionan de verdad; solo repiten de memoria el orden en que llamaste a métodos internos y se rompen en cuanto refactorizas.
+No reemplaces todo por mocks. Si finges también el producto, la calculadora y el inventario, la prueba solo confirma que llamaste a ciertos métodos, no que el total esté bien. Y se rompe en cuanto reorganizas el código.
 
-La regla de oro en Java profesional es **mockear únicamente los puertos hacia el exterior** (pasarelas HTTP, colas, reloj del sistema, envío de correo o repositorios de red cuando haces pruebas unitarias puras) y usar **objetos reales en memoria** para toda la lógica pura del dominio.
+Regla práctica:
+
+- **Mock** para lo que sale de tu programa: pagos, correo, red, reloj.
+- **Objetos reales** para tus propias reglas.
 
 #### Ejemplos
 
 ```animacion
 j07-mockito-limites
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart TB
-  Q{"¿Debes usar @Mock aquí?"} -->|"Es lógica pura en RAM (CalculadoraPedido, InventarioMemoria)"| No["NO: usa el objeto real"]
-  Q -->|"Cruza red, banco, correo o E/S externa (PasarelaPago, Notificador)"| Yes["SÍ: usa @Mock en test unitario"]
 ```
 
 #### Comprueba que funciona

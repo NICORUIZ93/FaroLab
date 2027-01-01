@@ -1,6 +1,6 @@
 # Módulo 11: Programación de red y APIs HTTP con java.net.http.HttpClient
 
-**Objetivo:** consumir APIs REST con **`java.net.http.HttpClient`** en **Java 25** reutilizando conexiones HTTP/1.1 o HTTP/2 con timeouts estrictos, validar códigos de respuesta en peticiones `GET`/`POST` JSON, paralelizar consultas con Virtual Threads y verificarlo todo en caliente levantando un servidor `HttpServer` real probado con **`ClienteAuroraHttp` y `curl`**.
+**Al terminar podrás** llamar a un servicio web desde Java y comportarte bien cuando responde lento o con error.
 
 **Vienes de:** [Módulo 10: Concurrencia moderna: hilos, sincronización y Virtual Threads](/curso/java/10).
 
@@ -12,11 +12,14 @@
 
 #### Explicación
 
-Java estándar incluye desde Java 11 un cliente HTTP moderno no bloqueante y compatible con HTTP/2 en **`java.net.http.HttpClient`**, sin necesidad de añadir librerías pesadas para llamadas sencillas. El error más común al usarlo es instanciar un `newHttpClient()` nuevo en cada método: cada cliente abre su propio pool de sockets y selectores NIO, desperdiciando memoria y conexiones TCP.
+Una **API** es un servicio al que otro programa le pide datos. Muchas se usan por **HTTP**, el protocolo de la web, y responden en JSON. Java trae un cliente para llamarlas: **`HttpClient`**.
 
-En su lugar, construye **un único `HttpClient` reutilizable** (cerrándolo al finalizar con `try-with-resources`, disponible desde Java 21) y fija **dos timeouts obligatorios**: `connectTimeout(...)` al construir el cliente (cuánto espera el *handshake* TCP) y `.timeout(...)` en cada `HttpRequest` (cuánto espera la respuesta HTTP completa antes de lanzar `HttpTimeoutException`).
+Crea **uno solo y reutilízalo**: cada cliente nuevo abre sus propias conexiones.
 
-- **`try (HttpClient client = HttpClient.newBuilder()..)`:** reutiliza sockets y selectores y los cierra limpiamente al salir.
+Pon dos tiempos máximos (*timeouts*), para no quedarte esperando:
+
+- `connectTimeout(...)` en el cliente: cuánto esperar para conectar.
+- `.timeout(...)` en cada petición: cuánto esperar la respuesta.
 
 #### Ejemplos
 
@@ -25,15 +28,6 @@ j11-httpclient-timeouts
 ```
 
 [Laboratorio visual interactivo: Cliente HTTP moderno y timeouts de red](/visuals/temas/java/modulo-18-httpclient.html)
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Cli["HttpClient único (connectTimeout 2s)"] --> Req1["GET /api/productos (timeout 2s)"]
-  Cli --> ReqL["GET /api/lento (timeout 150 ms)"]
-  Req1 -->|"200 OK"| Json["JSON CAF-001"]
-  ReqL -->|"Servidor tarda 600 ms"| Tout["HttpTimeoutException controlada"]
-```
 
 **Bloque de timeout controlado frente a `/api/lento` (600 ms):**
 
@@ -69,9 +63,11 @@ Timeout controlado (150 ms): HttpTimeoutException
 
 #### Explicación
 
-`HttpRequest` separa limpiamente la URL, los encabezados (`Accept`, `Content-Type`), el método (`GET`, `POST`) y el cuerpo (`HttpRequest.BodyPublishers.ofString(json)`). Ten siempre presente una trampa clásica: **`HttpClient.send()` NO lanza excepción cuando el servidor responde HTTP `404` o `500`**; te devuelve un `HttpResponse<String>` válido con `statusCode() == 500`.
+Una petición (`HttpRequest`) tiene una dirección, un **método** (`GET` para pedir, `POST` para enviar), **cabeceras** (datos sobre el mensaje, como `Content-Type`) y, a veces, un cuerpo.
 
-Por eso, antes de leer o parsear `res.body()`, tu código debe verificar siempre el rango `res.statusCode()` (`200..299`) y declarar explícitamente `Content-Type: application/json` al enviar cargas JSON por `POST`.
+Cuidado: `send()` **no lanza excepción** si el servidor responde `404` (no existe) o `500` (error del servidor). Revisa siempre `res.statusCode()` antes de usar `res.body()`: del 200 al 299 es éxito.
+
+Al enviar JSON, indica `Content-Type: application/json`.
 
 #### Ejemplos
 
@@ -123,7 +119,7 @@ POST /api/pedidos -> status=201, body={"estado":"CREADO","recibido":{"sku":"CAF-
 
 #### Explicación
 
-Un único **`HttpClient` es totalmente seguro para múltiples hilos (*thread-safe*)**. Combinándolo con **`Executors.newVirtualThreadPerTaskExecutor()`** del módulo anterior, puedes lanzar en paralelo decenas de llamadas HTTP usando el código síncrono simple `client.send(...)`: cada Virtual Thread se desmonta mientras espera los paquetes de red y la latencia total pasa a ser la del servidor más lento, no la suma de todos.
+Un `HttpClient` puede usarse desde muchos hilos a la vez. Con un hilo virtual por llamada (capítulo 10) escribes `client.send(...)` normal y las llamadas esperan en paralelo: el total tarda lo que la más lenta, no la suma de todas.
 
 #### Ejemplos
 
@@ -226,21 +222,16 @@ java ClienteAuroraHttp
 
 #### Explicación
 
-Para probar clientes HTTP de verdad sin depender de APIs públicas externas ni reinventar respuestas falsas, el JDK incluye **`com.sun.net.httpserver.HttpServer`** en el módulo `jdk.httpserver`. Levantándolo en `127.0.0.1:18085` respaldado por Virtual Threads, obtienes un servidor HTTP real al que puedes pegarle tanto desde tu `ClienteAuroraHttp` como directamente en vivo con **`curl -sS -i`**.
+El JDK trae un servidor pequeño, **`HttpServer`**, para probar sin depender de internet. Lo levantas en tu computador y lo llamas desde tu cliente o desde la terminal con **`curl -sS -i`**.
 
-Al diseñar resiliencia sobre llamadas `GET` (idempotentes), puedes aplicar **reintentos acotados** (máximo 2 o 3 con espera exponencial corta) únicamente ante timeouts o `503`, evitando reintentar ciegamente `POST` de cobro o creación si no tienes llave de idempotencia.
+Si una llamada falla por tiempo o con `503` (servicio no disponible), puedes **reintentar** dos o tres veces, esperando cada vez un poco más.
+
+Hazlo con un `GET`, que solo lee. No reintentes a ciegas un `POST` de cobro: podrías cobrar dos veces.
 
 #### Ejemplos
 
 ```animacion
 j11-httpserver-vivo
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Srv["Terminal 1: java ServidorAuroraHttp (:18085)"] -->|"Atiende con Virtual Threads"| Cli["Terminal 2A: java ClienteAuroraHttp"]
-  Srv -->|"Responde HTTP/1.1 real"| Curl["Terminal 2B: curl -sS -i http://127.0.0.1:18085/..."]
 ```
 
 **Archivo completo en `Red de seguridad` — `ServidorAuroraHttp.java`:**

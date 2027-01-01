@@ -1,6 +1,6 @@
 # Módulo 14: La JVM en producción: memoria, GC, diagnóstico y empaquetado
 
-**Objetivo:** operar aplicaciones **Java 25** con criterio clínico en producción: controlar memoria (`Stack`, `Heap`, `Metaspace`, `-Xmx`, `-XX:+HeapDumpOnOutOfMemoryError`), distinguir recolectores (`G1GC` vs `ZGC`), diagnosticar procesos vivos con **`jcmd`** y **`jfr`**, manejar apagado limpio **`SIGTERM`**, entender por qué medir con **JMH** y empaquetar runtimes mínimos de **42 MB** con **`jdeps` y `jlink`**.
+**Al terminar podrás** ver cuánta memoria usa un programa Java en marcha, encontrar por qué va mal y empaquetarlo ligero.
 
 **Vienes de:** [Módulo 13: Sistema de módulos (JPMS) y extensibilidad con ServiceLoader](/curso/java/13).
 
@@ -12,14 +12,15 @@
 
 #### Explicación
 
-La JVM divide la memoria en tres regiones principales que conviene distinguir ante cualquier incidente:
-1. **Stack (por hilo):** guarda variables locales primitivas, parámetros y marcos de llamadas. Un ciclo recursivo infinito desborda esta zona con `StackOverflowError`.
-2. **Heap generacional (compartido):** aquí viven todos los objetos y `record` creados con `new`. El techo máximo se fija con **`-Xmx`**, y el inicial con **`-Xms`**.
-3. **Metaspace (nativo):** almacena metadatos de clases compiladas, lambdas e información de módulos cargados.
+La **JVM** es el programa que ejecuta tu código Java. Reparte la memoria en tres zonas:
 
-En producción nunca arranques una JVM a ciegas: fija siempre `-Xms`/`-Xmx` explícitos según tu contenedor y añade **`-XX:+HeapDumpOnOutOfMemoryError`** para conservar la foto exacta `.hprof` del Heap si algún día se agota la memoria.
+| Zona | Guarda | Si se llena |
+|---|---|---|
+| *Stack* (una por hilo) | variables locales y llamadas en curso | `StackOverflowError`, típico de una recursión sin fin |
+| *Heap* (compartida) | los objetos creados con `new` | `OutOfMemoryError` |
+| *Metaspace* | la información de las clases cargadas | `OutOfMemoryError` |
 
-- **`Runtime.getRuntime().maxMemory()`:** permite observar el presupuesto efectivo configurado por la JVM.
+**`-Xms`** fija el Heap inicial y **`-Xmx`** el máximo. Con **`-XX:+HeapDumpOnOutOfMemoryError`**, si se agota se guarda una copia en un archivo `.hprof` para estudiarla.
 
 #### Ejemplos
 
@@ -28,14 +29,6 @@ j14-jvm-memoria
 ```
 
 [Laboratorio visual interactivo: Stack, Heap generacional, GC y Metaspace](/visuals/temas/java/modulo-11-jvm.html)
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  JVM["JVM 25 (-Xms64m -Xmx128m)"] --> Stack["Stack por hilo (marcos y locales)"]
-  JVM --> Heap["Heap (-Xmx128m: objetos y arrays)"]
-  JVM --> Meta["Metaspace (clases cargadas y JIT)"]
-```
 
 **Arranque con límites reales de `ServidorDiagnostico.java`:**
 
@@ -60,9 +53,12 @@ Apagado limpio SIGTERM ejecutado (recursos liberados)
 
 #### Explicación
 
-En **Java 25**, el código recién cargado arranca siendo interpretado mientras el compilador **JIT (Just-In-Time)** perfila qué métodos son *calientes* (*hot spots*) para compilarlos a instrucciones nativas optimizadas del procesador. Al mismo tiempo, un **Garbage Collector (GC)** libera los objetos inalcanzables del Heap.
+Java empieza interpretando el código. Lo que se ejecuta muchas veces lo traduce a instrucciones del procesador el compilador **JIT**, y por eso un programa va más rápido tras «calentar».
 
-Java 25 trae por defecto **G1GC**, que divide el Heap en regiones (en nuestro caso de `1024K`) equilibrando rendimiento total y pausas cortas. Para servicios sensibles a latencia o Heaps muy grandes donde hasta 10 ms de pausa importan, **ZGC generacional (`-XX:+UseZGC`)** ejecuta casi toda la recolección concurrentemente logrando pausas por debajo de 1 milisegundo.
+El **recolector de basura** (GC) libera los objetos que ya nadie usa. Mientras trabaja puede detener el programa unos instantes.
+
+- **G1** es el normal: equilibra rapidez y pausas cortas.
+- **ZGC** (`-XX:+UseZGC`) busca pausas de menos de 1 ms, para servicios donde la demora importa.
 
 #### Ejemplos
 
@@ -93,9 +89,12 @@ garbage-first heap   total reserved 131072K, committed 67584K, used 7806K [0x000
 
 #### Explicación
 
-Cuando una aplicación Java en producción se congela o consume demasiada memoria, **no la reinicies a ciegas**: reiniciar destruye las pruebas del problema. Sin instalar nada extra, el JDK incluye **`jcmd`**, la navaja suiza oficial que se conecta al PID en vivo para consultar memoria (`GC.heap_info`) y obtener una fotografía exacta de todos los hilos y locks (`Thread.print`).
+Si la aplicación se congela, reiniciarla borra las pistas. **`jcmd`**, incluido en el JDK, se conecta al proceso en marcha usando su **PID** (el número del proceso):
 
-Igualmente crítico al desplegar actualizaciones es cerrar ordenadamente: al enviar **`kill -TERM $PID`** (la señal estándar que envían Docker y Kubernetes al parar un contenedor), la JVM dispara los ganchos registrados en **`Runtime.getRuntime().addShutdownHook(...)`** antes de morir. En cambio, `kill -9` (`SIGKILL`) mata al instante sin ejecutar ningún hook.
+- `GC.heap_info`: cuánta memoria usa.
+- `Thread.print`: qué está haciendo cada hilo.
+
+Para apagar, `kill -TERM $PID` pide terminar, y Java ejecuta lo registrado con `addShutdownHook(...)`. Es lo que hace Docker al detener un contenedor. `kill -9` lo mata de golpe, sin ejecutar nada.
 
 #### Ejemplos
 
@@ -173,9 +172,9 @@ Apagado limpio SIGTERM ejecutado (recursos liberados)
 
 #### Explicación
 
-Cuando necesitas saber qué métodos asignan más objetos o qué eventos del sistema están ocurriendo en producción sin frenar a tus usuarios, **Java Flight Recorder (`jfr`)** viene integrado en la propia JVM con un sobrecosto típico inferior al **1 %**.
+**Java Flight Recorder** (`jfr`) graba lo que hace el programa (qué métodos trabajan más, cuánta memoria se pide) casi sin frenarlo.
 
-Puedes activarlo al arranque con `-XX:StartFlightRecording=filename=aurora.jfr,duration=2s` o dispararlo dinámicamente sobre un PID vivo con `jcmd $PID JFR.start`, y después analizar el archivo binario resultante con la herramienta **`jfr summary`** o **JDK Mission Control**.
+Se activa al arrancar con `-XX:StartFlightRecording=...` o sobre un proceso en marcha con `jcmd $PID JFR.start`. El archivo se revisa con `jfr summary` o con JDK Mission Control.
 
 #### Ejemplos
 
@@ -217,11 +216,13 @@ jfr summary aurora.jfr | head -n 22
 
 #### Explicación
 
-Medir cuánto tarda un método en Java escribiendo `long t0 = System.nanoTime(); ...` dentro de `main()` casi siempre produce conclusiones falsas. Hay tres razones técnicas: primero, las iteraciones iniciales miden código aún **interpretado** (sin compilar por JIT); segundo, si no consumes el valor devuelto, el compilador JIT puede eliminar la llamada entera (*Dead-Code Elimination*) dando `0 ns`; y tercero, mezclas el costo del método con pausas esporádicas de GC.
+Medir con `System.nanoTime()` dentro de `main` suele engañar:
 
-Por eso en Java profesional las micro-mediciones se hacen con **JMH** (*Java Microbenchmark Harness*): ejecuta rondas automáticas de calentamiento (`@Warmup`) hasta estabilizar el JIT, mide en iteraciones separadas (`@Measurement`) y consume resultados vía `Blackhole` para impedir optimizaciones artificiales.
+1. Las primeras vueltas miden código todavía sin optimizar.
+2. Si no usas el resultado, el JIT puede borrar la llamada y marcar casi cero.
+3. Una pausa del recolector se mezcla en la medida.
 
-- **Comparar contra métricas reales de negocio:** evita micro-optimizar código irrelevante.
+**JMH** es la librería que lo evita: calienta antes (`@Warmup`), mide aparte (`@Measurement`) y consume el resultado (`Blackhole`). Y antes de optimizar, comprueba que esa parte importe.
 
 #### Ejemplos
 
@@ -259,9 +260,14 @@ jfr summary aurora.jfr | grep -E "Allocation|Duration"
 
 #### Explicación
 
-Al llevar Java a contenedores Docker o servidores ARM ligeros, copiar un JDK completo (con compilador, herramientas de escritorio y librerías que no usas) desperdicia más de 250 MB de disco y aumenta tu superficie de seguridad. Gracias al sistema modular JPMS (Módulo 13), **`jdeps --print-module-deps`** analiza tus JARs para listar exactamente qué módulos del JDK necesitas (`java.base`), y **`jlink`** construye un runtime a medida sin páginas man ni símbolos de depuración.
+Un JDK completo trae compilador y herramientas que tu aplicación no necesita para ejecutarse.
 
-Si además buscas arranques aún más veloces (por ejemplo en funciones *serverless* o escalado rápido), **AppCDS** (*Application Class Data Sharing*, `-XX:ArchiveClassesAtExit` / `-XX:SharedArchiveFile`) guarda pre-enlazadas las clases ya verificadas para reutilizarlas entre arranques.
+1. **`jdeps --print-module-deps`** dice qué módulos de Java usa tu JAR.
+2. **`jlink`** arma una Java reducida solo con esos módulos.
+
+El resultado ocupa mucho menos, algo útil en contenedores.
+
+**AppCDS** guarda las clases ya preparadas en un archivo para que el siguiente arranque sea más rápido.
 
 #### Ejemplos
 
@@ -303,9 +309,9 @@ Precio final Tienda Aurora: 1615 centavos
 
 #### Explicación
 
-La JVM arranca, carga clases y va optimizando mientras corre. **GraalVM Native Image** compila todo por adelantado a un **ejecutable del sistema**: arranca en milisegundos, usa menos memoria y no necesita Java instalado. Sirve para funciones en la nube y herramientas de consola.
+**GraalVM Native Image** compila todo por adelantado a un **ejecutable** del sistema: arranca en milisegundos, usa menos memoria y no necesita Java instalado. Sirve para funciones en la nube y herramientas de consola.
 
-El costo: compilar tarda más, el binario es de un solo sistema operativo (aquí Linux, por eso se ejecuta en Docker) y solo incluye lo que se puede descubrir al compilar; lo que se carga por **reflexión** hay que declararlo en la configuración.
+A cambio, compilar tarda más, el archivo solo sirve para el sistema para el que se creó (aquí Linux, por eso se usa Docker) y lo que se carga por reflexión hay que declararlo en la configuración.
 
 #### Ejemplos
 

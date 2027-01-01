@@ -1,6 +1,6 @@
 # Módulo 10: Concurrencia moderna: hilos, sincronización y Virtual Threads
 
-**Objetivo:** ejecutar trabajo paralelo en **Java 25** sin fugas de hilos, bloqueos infinitos ni condiciones de carrera: cerrar ordenadamente `ExecutorService`, acotar `CompletableFuture` con timeouts, escalar miles de esperas de E/S con **Virtual Threads**, distinguir visibilidad (`volatile`) de atomicidad (`AtomicInteger`, `ConcurrentHashMap`) y proteger invariantes compuestas.
+**Al terminar podrás** hacer varias cosas a la vez sin que los datos compartidos se dañen.
 
 **Vienes de:** [Módulo 9: Mapeo objeto-relacional con JPA e Hibernate](/curso/java/9).
 
@@ -12,9 +12,15 @@
 
 #### Explicación
 
-Crear hilos a mano con `new Thread(...).start()` para cada petición no escala ni permite acotar recursos ni recuperar resultados tipados con excepciones controladas. Por eso Java ofrece `ExecutorService` (`Executors.newFixedThreadPool(2)`), al que envías tareas `Callable<T>` y recibes un `Future<T>`.
+Un **hilo** es una línea de ejecución. Con varios, el programa hace varias cosas a la vez.
 
-El fallo más común en servicios y scripts es olvidar cerrar el pool: los hilos de un pool tradicional son hilos no-*daemon*, así que aunque termine `main()`, **la JVM nunca se apaga**. La secuencia correcta siempre va en un `finally`: `pool.shutdown()` (deja terminar lo ya enviado), `pool.awaitTermination(...)` y solo si expira el tiempo límite, `pool.shutdownNow()`.
+En lugar de crear hilos a mano se usa un **`ExecutorService`**: un grupo de hilos al que le entregas tareas. Cada una devuelve un **`Future`**, una promesa del resultado.
+
+Hay que **cerrarlo**; si no, el programa no termina nunca:
+
+1. `pool.shutdown()`: no acepta más tareas y termina las que hay.
+2. `pool.awaitTermination(...)`: espera un tiempo máximo.
+3. `pool.shutdownNow()`: si se pasa ese tiempo, las interrumpe.
 
 #### Ejemplos
 
@@ -76,9 +82,14 @@ Pool cerrado ordenadamente: true
 
 #### Explicación
 
-`Future.get()` bloquea al hilo que llama hasta que termina la tarea. Cuando necesitas consultar **dos proveedores independientes en paralelo** (por ejemplo, el precio en catálogo y la tarifa de envío express) y combinar sus resultados solo cuando ambos estén listos, **`CompletableFuture`** permite encadenar tuberías asíncronas con `supplyAsync`, `thenCombine` y manejo de fallos declarativo.
+`Future.get()` detiene a quien llama hasta que llega el resultado. Con **`CompletableFuture`** describes qué hacer cuando llegue:
 
-Toda llamada externa en un sistema productivo necesita un techo máximo de tiempo: **`orTimeout(100, TimeUnit.MILLISECONDS)`** corta la espera si el proveedor externo tarda demasiado, permitiendo que **`exceptionally(...)`** entregue una tarifa estándar de respaldo sin tumbar la compra.
+- `supplyAsync`: empieza una tarea en paralelo.
+- `thenCombine`: une dos resultados cuando ambos están.
+- `orTimeout(100, TimeUnit.MILLISECONDS)`: deja de esperar pasado ese tiempo.
+- `exceptionally`: entrega un valor de respaldo si algo falló.
+
+Toda llamada a un servicio externo necesita un tiempo máximo.
 
 #### Ejemplos
 
@@ -139,21 +150,16 @@ Total combinado con respaldo: 1790 centavos
 
 #### Explicación
 
-Los hilos tradicionales (`Platform Thread`) están ligados 1 a 1 a hilos del sistema operativo: consumen alrededor de 1 MB de stack cada uno y crear decenas de miles colapsa la memoria. Sin embargo, en microservicios Java el 95 % del tiempo cada hilo está **esperando E/S** (una respuesta de PostgreSQL o un API HTTP), no usando la CPU.
+Un hilo normal ocupa memoria del sistema operativo (del orden de 1 MB), así que no puedes tener cientos de miles. Y un servidor pasa casi todo el tiempo **esperando**: a la base de datos o a otro servicio.
 
-Los **Virtual Threads** (definitivos desde Java 21 y mejorados en Java 25) son hilos ultraligeros gestionados por la propia JVM. Cuando un Virtual Thread llega a una operación bloqueante (`Thread.sleep`, JDBC o `HttpClient.send`), la JVM lo desmonta automáticamente del hilo del sistema operativo (*carrier thread*) para que otro ejecute trabajo útil. Así escribes código imperativo fácil de depurar con capacidad para **miles de esperas simultáneas**.
+Los **hilos virtuales** son hilos muy ligeros que maneja Java. Cuando uno se queda esperando, Java lo aparta y usa ese hilo del sistema para otro trabajo. Puedes tener miles, escribiendo el código normal.
+
+Ayudan cuando se espera mucho, no cuando se calcula mucho.
 
 #### Ejemplos
 
 ```animacion
 j10-virtual-threads
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  VT["200 Virtual Threads (Thread.sleep 50 ms)"] -->|"Se desmontan al esperar E/S"| Carrier["Pocos Carrier Threads del SO"]
-  Carrier -->|"Completa casi en paralelo"| Total["Tiempo real en Java 25: ~64 ms"]
 ```
 
 **Archivo — `DemoVirtualThreads.java`:**
@@ -214,11 +220,11 @@ javac DemoVirtualThreads.java && java DemoVirtualThreads
 
 #### Explicación
 
-Cada núcleo de CPU guarda copias locales de variables en sus registros o cachés L1/L2. Si el hilo A modifica `activo = false`, el hilo B puede seguir leyendo `true` desde su caché durante milisegundos o para siempre.
+Cada procesador puede guardar su propia copia de una variable. Por eso un hilo puede cambiar `activo = false` y otro seguir viendo `true`.
 
-El modificador **`volatile`** establece una relación **`happens-before`** en el modelo de memoria de Java (JMM): toda escritura a una variable `volatile` se vacía inmediatamente a memoria principal y toda lectura posterior ve ese cambio. Sin embargo, **`volatile` NO vuelve atómica una operación compuesta** como `contador++` (que en bytecode son tres pasos: leer, sumar `1` y escribir).
+**`volatile`** obliga a que el cambio lo vean los demás hilos.
 
-- **Diferencia lectura-escritura:** `contador++` son 3 instrucciones separadas en CPU.
+Pero no basta para `contador++`, que son tres pasos: leer, sumar y escribir. Dos hilos pueden leer el mismo número y perderse una suma.
 
 #### Ejemplos
 
@@ -249,25 +255,20 @@ ConcurrentHashMap.merge CAF-001: 40000
 
 #### Explicación
 
-Para contar, acumular o coordinar estado compartido entre hilos de forma correcta y veloz, la librería `java.util.concurrent` ofrece tres herramientas principales:
+Cuando varios hilos cambian lo mismo, usa una de estas tres herramientas:
 
-1. **`AtomicInteger` / `AtomicLong`:** ejecutan `incrementAndGet()` mediante instrucciones atómicas de hardware (*Compare-And-Swap*, CAS) sin bloquear hilos.
-2. **`ConcurrentHashMap`:** permite escrituras concurrentes particionadas y actualizaciones atómicas por clave usando `merge(clave, 1, Integer::sum)` o `computeIfAbsent(...)`.
-3. **`ReentrantLock`:** cuando necesitas proteger **varios campos relacionados a la vez** (por ejemplo, comprobar stock y descontarlo junto con registrar auditoría en una invariante única), usa un lock explícito con `lock.lock()` dentro de `try { ... } finally { lock.unlock(); }` (nunca dentro de `synchronized` si vas a realizar operaciones largas con Virtual Threads en versiones previas a Java 24, aunque `ReentrantLock` siempre es limpio y flexible con `tryLock(timeout)`).
+| Herramienta | Para |
+|---|---|
+| `AtomicInteger`, `AtomicLong` | sumar a un número en un solo paso |
+| `ConcurrentHashMap` | un mapa compartido; con `merge` o `computeIfAbsent` |
+| `ReentrantLock` | proteger varios pasos juntos, como comprobar stock y descontar |
+
+Con el *lock*, llama a `lock()` antes del `try` y a `unlock()` en el `finally`, para que se libere aunque haya un error.
 
 #### Ejemplos
 
 ```animacion
 j10-atomic-lock
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart TB
-  Need{"¿Qué vas a compartir entre hilos?"} -->|"Una bandera booleana simple"| Vol["volatile boolean"]
-  Need -->|"Un contador numérico independiente"| Atom["AtomicInteger / LongAdder"]
-  Need -->|"Mapa clave -> valor / conteos"| Chm["ConcurrentHashMap.merge"]
-  Need -->|"Invariante compuesta de varios pasos"| Lock["ReentrantLock + try/finally unlock"]
 ```
 
 **Archivo — `DemoCarreraVsAtomico.java`:**
@@ -333,9 +334,11 @@ ConcurrentHashMap.merge CAF-001: 40000
 
 #### Explicación
 
-A veces un dato (el usuario de la petición, un identificador de rastreo) lo necesitan métodos muy abajo, y pasarlo como parámetro por todos ensucia el código. `ThreadLocal` lo resolvía, pero es mutable y hay que acordarse de limpiarlo.
+A veces un dato, como el usuario de la petición, lo necesitan métodos muy internos, y pasarlo como parámetro por todos ensucia el código.
 
-Un **`ScopedValue`** (estable desde Java 25) se **liga a un bloque**: `where(CLAVE, valor).run(...)`. Todo lo que se llame dentro lo lee; al salir desaparece solo y nadie puede cambiarlo a mitad de camino. Encaja con los hilos virtuales, que pueden ser miles.
+Un **`ScopedValue`** (estable desde Java 25) vale solo **dentro de un bloque**: `where(CLAVE, valor).run(...)`. Todo lo que se llame dentro puede leerlo, nadie puede cambiarlo y al salir desaparece.
+
+Antes se usaba `ThreadLocal`, que se puede modificar y hay que acordarse de limpiar.
 
 #### Ejemplos
 
@@ -382,9 +385,11 @@ fuera del alcance, ¿hay usuario? false
 
 #### Explicación
 
-Si lanzas dos tareas en paralelo y una falla, con un `ExecutorService` la otra sigue corriendo sin dueño. La **concurrencia estructurada** trata las tareas como una sola unidad: viven dentro de un bloque `try`, `join()` las espera y, si una falla, **cancela las demás**.
+Si lanzas dos tareas y una falla, con un `ExecutorService` la otra sigue corriendo aunque ya no sirva.
 
-En Java 25 sigue en **vista previa** (su API puede cambiar), por eso se ejecuta con `--enable-preview`.
+La **concurrencia estructurada** trata las dos como un solo trabajo: viven dentro de un bloque `try`, `join()` las espera y, si una falla, **se cancela la otra**.
+
+En Java 25 todavía está en **vista previa** (puede cambiar), por eso se ejecuta con `--enable-preview`.
 
 #### Ejemplos
 

@@ -1,6 +1,6 @@
 # Módulo 8: Persistencia SQL directa con JDBC y transacciones ACID
 
-**Objetivo:** conectar **Java 25** directamente con una base de datos relacional real (**H2 2.5** / PostgreSQL) mediante **JDBC**, cerrar conexiones sin fugas, bloquear inyecciones SQL con `PreparedStatement`, encapsular el SQL dentro de un DAO y ejecutar transacciones atómicas (`commit` y `rollback`) en vivo.
+**Al terminar podrás** guardar y consultar datos en una base de datos desde Java, de forma segura.
 
 **Vienes de:** [Módulo 7: Dobles de prueba y aislamiento con Mockito](/curso/java/7).
 
@@ -12,9 +12,15 @@
 
 #### Explicación
 
-Todo acceso de Java a una base de datos SQL —incluso cuando luego uses Spring Data JPA— termina hablando a través de **JDBC** (*Java Database Connectivity*). Tu código Java usa interfaces estándar de `java.sql` (`Connection`, `PreparedStatement`, `ResultSet`), y el **driver** de cada motor (H2 en desarrollo/pruebas o PostgreSQL en producción) traduce esas llamadas al protocolo binario de la base de datos.
+Una **base de datos** guarda la información en tablas y se le habla con el lenguaje **SQL**. **JDBC** es la parte de Java que envía ese SQL. El **driver** es la librería que traduce para un motor concreto: aquí **H2**, una base pequeña para practicar.
 
-En desarrollo o herramientas CLI puedes abrir conexiones con `DriverManager.getConnection(url, usuario, clave)`. En servidores web se usa un **`DataSource`** respaldado por un *pool* de conexiones reutilizables (como HikariCP). En ambos casos, `Connection`, `PreparedStatement` y `ResultSet` implementan `AutoCloseable`: deben abrirse dentro de **`try-with-resources`** para evitar fugas de descriptores si ocurre una `SQLException`.
+Tres objetos hacen el trabajo:
+
+- `Connection`: la conexión.
+- `PreparedStatement`: la orden SQL.
+- `ResultSet`: las filas que devuelve.
+
+Los tres se cierran solos si se abren con `try (...)`. Para practicar se usa `DriverManager.getConnection(...)`; en un servidor se usa un **`DataSource`**, que reutiliza conexiones ya abiertas.
 
 #### Ejemplos
 
@@ -100,25 +106,21 @@ BUILD SUCCESSFUL
 
 #### Explicación
 
-Nunca construyas sentencias SQL concatenando cadenas que llegan del usuario (`"... WHERE nombre = '" + filtro + "'"`). Si alguien escribe `' OR '1'='1`, modifica la estructura lógica de la consulta y la base de datos devuelve **toda la tabla**, o peor aún, permite manipular registros completos.
+Nunca armes el SQL pegando lo que escribió el usuario:
 
-Un **`PreparedStatement`** envía primero la plantilla SQL compilada con marcadores posicionales **`?`** (`SELECT ... WHERE sku = ?`) y después vincula los parámetros tipados (`ps.setString(1, entrada)`). El motor de base de datos trata el parámetro estrictamente como un valor literal, nunca como código SQL ejecutable, neutralizando el ataque por diseño.
+`"... WHERE nombre = '" + filtro + "'"`
 
-- **`executeQuery()` vs `executeUpdate()`:** `SELECT` devuelve cursor `ResultSet`; `INSERT/UPDATE/DELETE` devuelve conteo de filas.
+Si escribe `' OR '1'='1`, la condición pasa a ser siempre verdadera y salen todas las filas. Esto se llama **inyección SQL**.
+
+Con **`PreparedStatement`** la orden lleva huecos `?` y los datos se entregan aparte: `ps.setString(1, entrada)`. La base de datos los trata como datos, nunca como órdenes.
+
+- `executeQuery()` es para `SELECT` y devuelve filas.
+- `executeUpdate()` es para `INSERT`, `UPDATE` y `DELETE` y devuelve cuántas filas cambió.
 
 #### Ejemplos
 
 ```animacion
 j08-jdbc-sqli
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  In["Entrada maliciosa: ' OR '1'='1"] --> Stmt["Statement concatenado (INSEGURO)"]
-  In --> Prep["PreparedStatement con '?' (SEGURO)"]
-  Stmt --> Leak["Ejecuta OR '1'='1' -> expone filas=2"]
-  Prep --> Safe["Busca SKU literal -> encontrado=false"]
 ```
 
 **Comparación real incluida en `DemoJdbcTienda.java`:**
@@ -153,9 +155,9 @@ PreparedStatement con '?': encontrado=false
 
 #### Explicación
 
-Esparcir sentencias `SELECT` y `ResultSet` por toda la lógica de negocio vuelve imposible probar ni cambiar una tabla más adelante. El patrón **DAO** (*Data Access Object*, como `ProductoDao`) concentra todo el SQL de una entidad en una sola clase: recibe datos del dominio, ejecuta SQL parametrizado y **materializa** cada fila del `ResultSet` en un `record` inmutable (`Producto`) antes de cerrar el cursor.
+Si el SQL está repartido por todo el programa, cambiar una tabla obliga a buscar en muchos sitios. Un **DAO** (*Data Access Object*) es una clase que reúne todo el SQL de una cosa, como `ProductoDao`.
 
-El resto de la aplicación nunca ve un `ResultSet` ni conoce el nombre de las columnas (`precio_centavos` vs `precioCentavos`): solo trabaja con `Optional<Producto>` y `List<Producto>`.
+El DAO lee cada fila del `ResultSet` y la convierte en un `record` `Producto`. El resto del programa trabaja con productos, no con filas ni nombres de columnas.
 
 #### Ejemplos
 
@@ -201,23 +203,20 @@ CAF-001 tras rollback (debe seguir en 5): Producto[sku=CAF-001, nombre=Café de 
 
 #### Explicación
 
-Por defecto, JDBC viene con **`autoCommit = true`**: cada sentencia `UPDATE` se confirma en disco inmediatamente. Si un pedido descuenta 2 bolsas de café (`CAF-001`) y luego falla al descontar 99 panes (`PAN-002`), sin transacción el cliente pierde el stock del café aunque el pedido falló.
+Una **transacción** es un grupo de cambios que se hacen todos o ninguno. Sin ella, si un pedido descuenta el café y falla al descontar el pan, el café queda descontado.
 
-Para garantizar **atomicidad** (todo o nada), llamas a **`conn.setAutoCommit(false)`**, ejecutas todas las escrituras dentro de `try`, confirmas el lote completo con **`conn.commit()`**, deshaces todo con **`conn.rollback()`** dentro del `catch`, y restauras `autoCommit` en el bloque `finally`.
+Por defecto cada orden se guarda sola (*autocommit*). Para agruparlas:
+
+1. `conn.setAutoCommit(false)`
+2. ejecuta los cambios dentro de `try`
+3. `conn.commit()` si todo salió bien
+4. `conn.rollback()` en el `catch` para deshacer
+5. `conn.setAutoCommit(true)` en `finally`
 
 #### Ejemplos
 
 ```animacion
 j08-jdbc-tx
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart TD
-  Start["conn.setAutoCommit(false)"] --> Op1["UPDATE CAF-001 (-2)"]
-  Op1 --> Op2{"UPDATE PAN-002 (-99)"}
-  Op2 -->|"Falla sin stock"| Rb["catch -> conn.rollback() (CAF-001 vuelve a 5)"]
-  Op2 -->|"Ambas OK"| Cm["conn.commit() (cambios confirmados)"]
 ```
 
 **Archivo completo en `Red de seguridad` — `DemoJdbcTienda.java`:**
@@ -384,9 +383,9 @@ CAF-001 tras rollback (debe seguir en 5): Producto[sku=CAF-001, nombre=Café de 
 
 #### Explicación
 
-Al ejecutar operaciones contra un motor SQL real (y no contra mocks en RAM), validas restricciones reales de tabla (`CHECK (stock >= 0)`, llaves primarias `PRIMARY KEY`), la atomicidad en el motor (`UPDATE ... WHERE sku = ? AND stock >= ?` evaluado atómicamente por fila) y el comportamiento exacto de tu código JDBC.
+Ahora lo pruebas contra una base H2 real, no contra un mock. Así actúan las reglas de la tabla, como `CHECK (stock >= 0)` o la **clave primaria** (la columna que no se puede repetir).
 
-Con `AND stock >= ?` dentro del propio `UPDATE`, evitas condiciones de carrera (*race conditions*) que ocurrirían si leyeras el stock en Java con un `SELECT` antes de actualizar.
+Fíjate en `UPDATE ... WHERE sku = ? AND stock >= ?`: comprueba y descuenta en un solo paso. Si primero leyeras el stock y después descontaras, dos compras al mismo tiempo podrían vender la misma última unidad.
 
 #### Ejemplos
 

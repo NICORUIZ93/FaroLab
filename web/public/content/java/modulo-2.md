@@ -1,6 +1,6 @@
 # Módulo 2: Colecciones, genéricos y manejo de errores
 
-**Objetivo:** dominar las estructuras esenciales del Java Collections Framework (`List`, `Set` y `Map`), proteger los mapas contra claves mutables (`equals`/`hashCode`), diseñar excepciones propias de dominio con cierre automático (`try-with-resources`), y escribir código reutilizable con genéricos y comodines PECS (`? extends` / `? super`) en **Java 25**.
+**Al terminar podrás** guardar muchos datos en listas, conjuntos y mapas, y manejar los errores sin que el programa falle en silencio.
 
 **Vienes de:** [Módulo 1: Objetos y modelado del dominio: clases, records, interfaces, sealed y enum](/curso/java/1).
 
@@ -12,9 +12,15 @@
 
 #### Explicación
 
-En Java raramente trabajas con arreglos de tamaño fijo como en el módulo 0: en su lugar usas colecciones de `java.util`. Elegir la estructura incorrecta vuelve lentas tus búsquedas o permite datos duplicados sin querer.
+Un arreglo tiene tamaño fijo. Las **colecciones** crecen solas. Las tres que más se usan responden a preguntas distintas:
 
-Una **`List`** (`ArrayList`) conserva el orden de inserción y permite duplicados (ideal para líneas de un carrito). Un **`Set`** (`LinkedHashSet` / `HashSet`) impide repetidos automáticamente. Un **`Map`** (`HashMap`) asocia una clave única (como el SKU) a su valor en tiempo promedio constante **O(1)**.
+| Colección | Úsala cuando | Ejemplo |
+|---|---|---|
+| `List` (`ArrayList`) | importa el orden y puede haber repetidos | productos de un carrito |
+| `Set` (`HashSet`, `LinkedHashSet`) | no puede haber repetidos | correos registrados |
+| `Map` (`HashMap`) | buscas un valor por una clave | precio de cada código de producto |
+
+Buscar por clave en un `Map` tarda casi lo mismo con 10 datos que con un millón. En una `List` hay que revisar uno por uno.
 
 #### Ejemplos
 
@@ -22,14 +28,6 @@ Una **`List`** (`ArrayList`) conserva el orden de inserción y permite duplicado
 
 ```animacion
 j02-colecciones
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Need{"¿Cómo accedes a los datos?"} -->|"Por posición y con repetidos"| L["List (ArrayList)"]
-  Need -->|"Solo elementos únicos"| S["Set (LinkedHashSet / HashSet)"]
-  Need -->|"Por clave -> valor O(1)"| M["Map (HashMap)"]
 ```
 
 [Laboratorio visual interactivo: List, Set y Map por dentro](/visuals/temas/java/modulo-2-colecciones.html)
@@ -91,9 +89,14 @@ Map O(1) CAF-001: 1490 centavos
 
 #### Explicación
 
-`HashMap` y `HashSet` calculan primero el `hashCode()` de la clave para decidir en qué cubeta guardarla, y luego usan `equals()` para confirmar coincidencia exacta. Por contrato en Java, si dos objetos son iguales según `equals()`, **obligatoriamente** deben devolver el mismo `hashCode()`.
+Para guardar y encontrar algo, `HashMap` y `HashSet` usan dos métodos del objeto:
 
-El fallo silencioso más peligroso ocurre al usar un objeto mutable como clave: si guardas la clave y luego modificas el campo que participa en `hashCode()`, el objeto queda encerrado en la cubeta vieja y `map.get(clave)` devuelve `null` aunque la entrada sigue ahí. Usa siempre `String` o `record` inmutables como clave.
+1. **`hashCode()`** da un número que decide en qué «cajón» se guarda.
+2. **`equals()`** confirma, dentro del cajón, cuál es el objeto buscado.
+
+La regla: dos objetos iguales según `equals` deben dar el mismo `hashCode`.
+
+El error típico: usar como clave un objeto que después cambia. Su número cambia, el mapa lo busca en otro cajón y `get` devuelve `null`, aunque el dato sigue guardado. Usa como clave un `String` o un `record`, que no cambian.
 
 #### Ejemplos
 
@@ -167,9 +170,11 @@ Con record inmutable: 1490
 
 #### Explicación
 
-En aplicaciones profesionales no devuelves códigos numéricos ambiguos (`-1`) cuando falla una operación: lanzas una **excepción de dominio** con contexto preciso (`StockInsuficienteException`), y nunca capturas `Exception` solo para ignorarla en silencio.
+Cuando algo no se puede hacer, Java **lanza una excepción**: detiene lo que estaba haciendo y avisa con un objeto que describe el problema. Puedes crear las tuyas, como `StockInsuficienteException`, para que el mensaje diga exactamente qué pasó.
 
-Además, todo recurso externo (archivos, conexiones JDBC, sockets) implementa **`AutoCloseable`**. Declararlo dentro de `try (LectorInventario lector = ...)` (**try-with-resources**) garantiza que Java invoca `close()` automáticamente al salir del bloque, incluso si ocurre una excepción en mitad del proceso.
+Con `try { ... } catch (...) { ... }` la atiendes. No la atrapes para no hacer nada: el error seguiría ahí, escondido.
+
+Los archivos y las conexiones hay que **cerrarlos** al terminar. Si los declaras entre los paréntesis, `try (var lector = ...)`, Java los cierra solo, haya error o no. Se llama **try-with-resources**.
 
 #### Ejemplos
 
@@ -177,14 +182,6 @@ Además, todo recurso externo (archivos, conexiones JDBC, sockets) implementa **
 
 ```animacion
 j02-excepciones
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Open["try (LectorInventario lector)"] --> Run["lector.despachar(10, 4)"]
-  Run -->|"throw StockInsuficienteException"| Close["1. lector.close() automático"]
-  Close --> Catch["2. catch captura el mensaje exacto"]
 ```
 
 [Laboratorio visual interactivo: Flujo de excepciones y try-with-resources](/visuals/temas/java/modulo-3-excepciones.html)
@@ -253,9 +250,12 @@ Error de dominio capturado: Sin stock para CAF-001: pediste 10, disponible 4
 
 #### Explicación
 
-Los **genéricos** (`<T>`) te permiten escribir un algoritmo una vez (por ejemplo `primeroOError(List<T>)`) con seguridad de tipos comprobada al compilar, evitando casts peligrosos en tiempo de ejecución.
+Un **genérico** es un tipo que se completa después: `List<String>` es una lista de textos y `List<Integer>` una de números enteros. La letra `<T>` significa «el tipo que me digan», y así un mismo método sirve para cualquiera sin perder la revisión del compilador.
 
-Sin embargo, `List<Integer>` **no** es subtipo de `List<Number>` porque los genéricos son invariantes. Para escribir métodos flexibles aplicas la regla **PECS** (*Producer Extends, Consumer Super*): si un método solo **lee** valores numéricos de la lista usa `List<? extends Number>`; si el método solo **escribe** enteros dentro de ella usa `List<? super Integer>`.
+Un detalle que sorprende: `List<Integer>` **no** sirve donde piden `List<Number>`, aunque un entero sea un número. Para aceptar listas relacionadas se usan comodines:
+
+- `List<? extends Number>`: de esta lista solo voy a **leer** números.
+- `List<? super Integer>`: en esta lista solo voy a **escribir** enteros.
 
 #### Ejemplos
 
@@ -331,9 +331,11 @@ Suma (Double): 23.4
 
 #### Explicación
 
-`NullPointerException` es el fallo más común en Java porque el tipo `String` no dice si puede ser `null`. **JSpecify** son anotaciones estándar para decirlo: con `@NullMarked` nada es `null` salvo lo marcado con `@Nullable`.
+`null` significa «no hay objeto». Usar algo que vale `null` detiene el programa con `NullPointerException`, y mirando el tipo `String` no sabes si puede llegar así.
 
-Las anotaciones por sí solas no revisan nada: una herramienta las lee. Aquí es **NullAway**, que corre dentro del compilador y convierte el posible fallo en un error **antes de ejecutar**. En un proyecto real se configura en Gradle o Maven.
+**JSpecify** son marcas para escribirlo: con `@NullMarked` nada puede ser `null`, salvo lo marcado con `@Nullable`.
+
+Las marcas solas no revisan nada. Necesitan una herramienta que las lea: **NullAway** trabaja dentro del compilador y marca el error **antes** de ejecutar.
 
 #### Ejemplos
 

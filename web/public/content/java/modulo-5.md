@@ -1,6 +1,6 @@
 # Módulo 5: Construcción de proyectos con Gradle (y contraste con Maven)
 
-**Objetivo:** organizar el código de **Tienda Aurora** en un proyecto multi-módulo real con **Gradle 9** (`Kotlin DSL`) y **Java 25**, garantizar compilaciones reproducibles con `./gradlew`, ejecutar la aplicación en caliente desde la terminal y comprender la equivalencia exacta frente a **Maven** (`pom.xml`).
+**Al terminar podrás** organizar un programa en un proyecto que se compila, se prueba y se ejecuta con un solo comando.
 
 **Vienes de:** [Módulo 4: Archivos, fechas, dinero y texto con la librería estándar](/curso/java/4).
 
@@ -12,9 +12,18 @@
 
 #### Explicación
 
-En los módulos anteriores compilabas archivos sueltos con `javac MiClase.java`. En un proyecto real con decenas de clases, librerías externas y pruebas automáticas, ese enfoque se vuelve ingobernable: necesitas una herramienta de construcción (*build tool*) que descubra fuentes, resuelva dependencias, compile con la versión exacta del JDK y empaquete entregables reproducibles.
+Hasta ahora compilabas un archivo con `javac`. Un proyecto real tiene muchas clases, librerías de otras personas y pruebas. Una **herramienta de construcción** hace todo eso por ti. Aquí usas **Gradle**.
 
-Gradle sigue la convención de directorios estándar de Java: el código de producción vive en `src/main/java` y los recursos (archivos de configuración o plantillas) en `src/main/resources`. Con el archivo **`build.gradle.kts`** (escrito en Kotlin tipado, con autocompletado en tu IDE) declaras el plugin `java-library`, el repositorio `mavenCentral()` y un bloque **`java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }`** para que el proyecto compile siempre con Java 25 aunque el sistema tenga otro JDK predeterminado.
+Gradle espera las carpetas en un lugar fijo:
+
+- `src/main/java`: el código.
+- `src/main/resources`: archivos de configuración.
+
+En el archivo **`build.gradle.kts`** escribes qué necesita el proyecto:
+
+- `java-library`: un **plugin** (un complemento) que enseña a Gradle a compilar Java.
+- `mavenCentral()`: el **repositorio**, el sitio de internet de donde se bajan las librerías.
+- `languageVersion = JavaLanguageVersion.of(25)`: compilar siempre con Java 25.
 
 #### Ejemplos
 
@@ -258,23 +267,14 @@ BUILD SUCCESSFUL
 
 #### Explicación
 
-Instalar Gradle a mano en cada computador o servidor de integración continua falla en cuanto cambian las versiones (por ejemplo, Gradle 7 no puede leer bytecode de Java 25). Para eliminarlo, Gradle genera el **Gradle Wrapper**: dos pequeños scripts ejecutables (`gradlew` para macOS/Linux y `gradlew.bat` para Windows) acompañados de `gradle/wrapper/gradle-wrapper.properties`, donde queda fijada la URL exacta de Gradle que el proyecto descargará automáticamente si no existe en caché.
+Si cada persona instala su propia versión de Gradle, lo que compila en un computador puede fallar en otro. El **wrapper** lo evita: son dos archivos, `gradlew` (Mac y Linux) y `gradlew.bat` (Windows), que descargan la versión anotada en el proyecto. Por eso escribes `./gradlew` y no `gradle`.
 
-Cuando declaras una librería en `dependencies`, Gradle consulta los repositorios declarados (`mavenCentral()`) y descarga también sus **dependencias transitivas** (las librerías que esa librería necesita internamente), construyendo un grafo unificado sin conflictos de versiones.
+Una **dependencia** es una librería que tu proyecto usa. La declaras en `dependencies` y Gradle la descarga. También descarga las librerías que ella necesita: las **dependencias transitivas**.
 
 #### Ejemplos
 
 ```animacion
 j05-gradle-wrapper
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Dev["Equipo o CI ejecuta ./gradlew"] --> Props["Lee gradle-wrapper.properties"]
-  Props --> Cache["Usa o descarga Gradle 9.9.4"]
-  Cache --> Build["Lee settings.gradle.kts y build.gradle.kts"]
-  Build --> Maven["Resuelve dependencias transitivas en mavenCentral()"]
 ```
 
 **Generación y verificación real del wrapper (OpenJDK 25 + Gradle 9.9.4).** El tercer comando necesita el submódulo `:app`: ejecútalo después del tema 3.
@@ -317,9 +317,9 @@ runtimeClasspath - Runtime classpath of source set 'main'.
 
 #### Explicación
 
-El plugin `java-library` compila librerías reutilizables, pero no sabe cuál es la clase con el método `main` para lanzar un programa. En el submódulo ejecutable aplicamos el plugin **`application`** y declaramos `application { mainClass = "com.aurora.app.TiendaAuroraApp" }`. Con eso Gradle habilita automáticamente la tarea `:app:run` para levantar la aplicación en vivo junto con todo su `runtimeClasspath`.
+`java-library` compila, pero no sabe arrancar un programa. Para eso se usa el plugin **`application`** y se le dice qué clase tiene el `main`: `mainClass = "com.aurora.app.TiendaAuroraApp"`. Con eso aparece el comando `./gradlew :app:run`.
 
-Además, como `build.gradle.kts` es código Kotlin real, puedes registrar tus propias tareas operativas con `tasks.register("nombre")` para imprimir metadatos del proyecto, validar configuraciones o automatizar pasos repetitivos del equipo.
+Cada acción de Gradle es una **tarea** (`build`, `test`, `run`). Puedes crear las tuyas con `tasks.register("nombre")`.
 
 #### Ejemplos
 
@@ -455,24 +455,19 @@ BUILD SUCCESSFUL in 1s
 
 #### Explicación
 
-Separar el código en submódulos dentro de un mismo repositorio protege las fronteras de arquitectura desde el compilador. En **Tienda Aurora**, el submódulo **`:dominio`** contiene reglas puras (`Producto`, `CalculadoraPedido`, `InventarioMemoria`, `ProcesadorPedido`), mientras que **`:app`** ensambla la aplicación ejecutable e implementa `implementation(project(":dominio"))`.
+Un proyecto puede dividirse en **módulos**, cada uno en su carpeta:
 
-El archivo raíz **`settings.gradle.kts`** declara qué submódulos pertenecen al árbol mediante `include(":dominio", ":app")`. La regla de oro es unidireccional: `:app` puede ver `:dominio`, pero `:dominio` nunca puede depender de `:app`, porque introduciría una dependencia circular y acoplaría el negocio con la interfaz de usuario o el transporte.
+- **`:dominio`**: las reglas del negocio.
+- **`:app`**: el programa que arranca y usa esas reglas.
 
-- **Grafo acíclico (`:app → :dominio`):** obliga a que las reglas de negocio vivan libres de infraestructura.
+`settings.gradle.kts` los enumera con `include(":dominio", ":app")`, y `:app` declara que usa el otro con `implementation(project(":dominio"))`.
+
+La relación va en un solo sentido: `:app` usa `:dominio`, y `:dominio` no sabe que `:app` existe. Así las reglas se pueden probar y reutilizar solas.
 
 #### Ejemplos
 
 ```animacion
 j05-gradle-multimodulo
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart TB
-  Settings["settings.gradle.kts (tienda-aurora)"] --> App[":app (plugin application)"]
-  Settings --> Dom[":dominio (plugin java-library)"]
-  App -->|"implementation(project(':dominio'))"| Dom
 ```
 
 **Archivo — `settings.gradle.kts`:**
@@ -567,9 +562,15 @@ public class ProcesadorPedido {
 
 #### Explicación
 
-En equipos empresariales Java verás dos estándares consolidados: **Gradle** y **Apache Maven**. Ambos comparten el mismo ecosistema de paquetes (**Maven Central**), la misma estructura `src/main/java` y los mismos frameworks (`JUnit 5`, `Mockito`, `Spring Boot`). La diferencia radica en cómo se describe y optimiza el build.
+**Maven** es la otra herramienta muy usada. Usa las mismas carpetas y las mismas librerías; cambia cómo se describe el proyecto.
 
-**Maven** usa un archivo XML estrictamente declarativo (**`pom.xml`**) con un ciclo de vida fijo (`validate → compile → test → package`). Es muy predecible y difícil de complicar en proyectos estándar. **Gradle** usa un grafo de tareas incremental escrito en **Kotlin DSL** (`build.gradle.kts`), caché local de salidas y un daemon residente que vuelve mucho más rápidas las compilaciones repetidas en proyectos medianos, Android o multi-módulo.
+| | Maven | Gradle |
+|---|---|---|
+| Archivo | `pom.xml` (XML) | `build.gradle.kts` (Kotlin) |
+| Pasos | fijos: `compile`, `test`, `package` | tareas que puedes combinar |
+| A favor | predecible y común en empresas | repite compilaciones más rápido |
+
+No necesitas elegir una para siempre: conviene saber leer ambas.
 
 #### Ejemplos
 

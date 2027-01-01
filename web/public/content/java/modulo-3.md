@@ -1,6 +1,6 @@
 # Módulo 3: Lambdas, Streams y Optional
 
-**Objetivo:** transformar colecciones de manera declarativa y legible en **Java 25** usando expresiones **lambda** con las interfaces estándar de `java.util.function`, composición funcional (`and`, `negate`, `andThen`), tuberías **`Stream`** de un solo uso, agregaciones estadísticas con **`Collectors`** y retornos seguros con **`Optional`** (`orElse` vs `orElseGet`).
+**Al terminar podrás** escribir reglas cortas, filtrar y sumar listas sin bucles a mano y expresar que un dato puede no existir.
 
 **Vienes de:** [Módulo 2: Colecciones, genéricos y manejo de errores](/curso/java/2).
 
@@ -12,9 +12,16 @@
 
 #### Explicación
 
-Antes de Java 8, pasar una regla pequeña como parámetro exigía escribir clases anónimas de seis líneas. Una expresión **lambda** (`centavos -> centavos >= 10_000L`) es simplemente una implementación concisa de una **interfaz funcional** (una interfaz con un único método abstracto).
+Una **lambda** es un método corto sin nombre, que puedes guardar en una variable o entregar a otro método. `centavos -> centavos >= 10_000L` se lee «recibe `centavos` y responde si son 10 000 o más».
 
-En lugar de inventar interfaces propias, `java.util.function` ya cubre los cuatro roles fundamentales del día a día: **`Predicate<T>`** (evalúa condición booleana), **`Function<T, R>`** (transforma `T` en `R`), **`Consumer<T>`** (ejecuta acción sin retorno) y **`Supplier<T>`** (produce o calcula un valor).
+Una lambda siempre cumple una **interfaz funcional**: una interfaz con un solo método por escribir. Java ya trae las cuatro más comunes:
+
+| Interfaz | Recibe | Devuelve | Para |
+|---|---|---|---|
+| `Predicate<T>` | un dato | `true` o `false` | preguntar |
+| `Function<T, R>` | un dato | otro dato | transformar |
+| `Consumer<T>` | un dato | nada | hacer algo, como imprimir |
+| `Supplier<T>` | nada | un dato | producir un valor |
 
 #### Ejemplos
 
@@ -78,9 +85,16 @@ La coma decimal depende del idioma de tu computador: en español sale `$149,00` 
 
 #### Explicación
 
-Las interfaces funcionales traen métodos por defecto para combinarse como piezas de Lego. En `Predicate`, **`and()`**, `or()` y **`negate()`** permiten armar reglas legibles en español (`esPositivo.and(menorQueTope)`) sin duplicar condiciones booleanas.
+Puedes unir reglas pequeñas para formar una más grande.
 
-En `Function`, ten mucho cuidado con el orden: **`f1.andThen(f2).apply(x)`** ejecuta primero `f1` y luego `f2` sobre ese resultado; en cambio, **`f1.compose(f2).apply(x)`** ejecuta primero `f2` y después `f1`. En un cobro real, restar un cupón antes o después del IVA produce resultados distintos.
+Con preguntas (`Predicate`): `a.and(b)` exige las dos, `a.or(b)` una cualquiera y `a.negate()` la contraria.
+
+Con transformaciones (`Function`) importa el orden:
+
+- `f1.andThen(f2)`: primero `f1` y después `f2`.
+- `f1.compose(f2)`: primero `f2` y después `f1`.
+
+En un cobro no da igual restar el cupón antes o después del impuesto.
 
 #### Ejemplos
 
@@ -135,9 +149,13 @@ compose (primero cupón, luego IVA): 11305
 
 #### Explicación
 
-Un **`Stream`** no es una colección que guarde datos, sino una tubería declarativa de transformaciones que lee desde una fuente (`List`), aplica pasos perezosos (**operaciones intermedias** como `filter`, `sorted`, `map`) y produce el resultado final solo cuando llamas a una **operación terminal** (`toList()`, `count()`, `sum()`).
+Un **`Stream`** es una cadena de pasos que se aplica a los datos de una lista. No guarda nada y no modifica la lista original.
 
-Regla clave: un `Stream` es de **un solo uso**. Apenas ejecutas una operación terminal, el flujo queda consumido y cerrado; si intentas volver a llamarle `toList()`, lanza `IllegalStateException`. Para volver a procesar la lista llamas de nuevo `.stream()`.
+1. Empieza con `lista.stream()`.
+2. Pasos intermedios: `filter` (quedarse con algunos), `map` (transformar cada uno), `sorted` (ordenar).
+3. Un paso final que entrega el resultado: `toList()`, `count()` o `sum()`.
+
+Hasta que no llega el paso final, no se ejecuta nada. Y cada `Stream` se usa **una sola vez**: repetirlo da `IllegalStateException`. Para volver a procesar, llama otra vez a `.stream()`.
 
 #### Ejemplos
 
@@ -145,15 +163,6 @@ Regla clave: un `Stream` es de **un solo uso**. Apenas ejecutas una operación t
 
 ```animacion
 j03-streams
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Src["ventas.stream()"] --> F["filter(Bebidas)"]
-  F --> S["sorted(mayor a menor)"]
-  S --> M["map(SKU + precio)"]
-  M --> T["toList() [terminal]"]
 ```
 
 [Laboratorio visual interactivo: Pipeline funcional de Java Streams](/visuals/temas/java/modulo-4-streams.html)
@@ -216,9 +225,11 @@ Error al reutilizar Stream: stream has already been operated upon or closed
 
 #### Explicación
 
-Para generar reportes de ventas sin llenar el código de mapas mutables ni acumuladores manuales, usamos **`Collectors.groupingBy(...)`** junto con colectores de resumen (**downstream collectors**) como **`Collectors.summarizingLong(...)`**.
+Para un reporte como «ventas por categoría», **`Collectors.groupingBy`** arma los grupos: tú le dices por qué dato agrupar y devuelve un mapa de categoría a sus ventas.
 
-En una sola pasada sobre el `Stream`, obtienes agrupado y ordenado alfabéticamente (`TreeMap::new`) el conteo (`getCount()`), suma total (`getSum()`), mínimo y máximo (`getMax()`) de cada categoría de la Tienda Aurora.
+Además puedes pedirle un resumen de cada grupo. Con **`Collectors.summarizingLong`** obtienes, de una vez, cuántas hay (`getCount()`), cuánto suman (`getSum()`), la menor (`getMin()`) y la mayor (`getMax()`).
+
+`TreeMap::new` pide que el mapa salga ordenado por nombre.
 
 #### Ejemplos
 
@@ -285,9 +296,12 @@ Panadería -> ventas=2, total=11000 centavos, max=6500
 
 #### Explicación
 
-`Optional<T>` nació con un propósito claro: expresar en el **tipo de retorno** de un método (`Optional<Long> buscarPrecio(String sku)`) que el valor puede no existir, obligando a quien llama a decidir qué hacer sin provocar un `NullPointerException` sorpresa. Nunca lo uses en campos de entidades JPA ni como parámetro de métodos.
+**`Optional<Long>`** es una caja que puede traer un número o estar vacía. Se usa en lo que **devuelve** un método, como `buscarPrecio(sku)`, para que quien lo llama tenga que decidir qué hacer si no hay precio. No se usa en datos guardados de una clase ni en parámetros.
 
-Al leer un `Optional`, evita llamar `.get()` sin comprobar antes, y distingue **`orElse(valor)`** (evalúa el argumento siempre, incluso si el valor existe) de **`orElseGet(() -> ...)`** (solo evalúa el `Supplier` cuando realmente está vacío).
+Para sacar el valor no uses `.get()` sin comprobar. Usa:
+
+- `orElse(valor)`: si está vacía, ese valor. El valor se calcula siempre, aunque no se use.
+- `orElseGet(() -> ...)`: solo lo calcula si de verdad está vacía.
 
 #### Ejemplos
 
@@ -358,9 +372,11 @@ Con orElseGet (ausente): 990
 
 #### Explicación
 
-Un `Stream` trae operaciones intermedias fijas: `map`, `filter`, `sorted`. Para partir en lotes, mirar ventanas de elementos o llevar un acumulado había que salirse del stream. Desde Java 24, **`gather`** acepta operaciones intermedias propias, y **`Gatherers`** trae las más pedidas.
+`map`, `filter` y `sorted` trabajan elemento por elemento. Para trabajar por grupos está **`gather`** (desde Java 24), con operaciones listas en **`Gatherers`**:
 
-`windowFixed(n)` corta en lotes (enviar de 100 en 100), `windowSliding(n)` desliza una ventana (promedios móviles) y `scan` entrega cada acumulado parcial (el saldo tras cada venta).
+- `windowFixed(100)`: parte en lotes de 100.
+- `windowSliding(3)`: ventanas que avanzan de uno en uno, útil para promedios.
+- `scan`: entrega el acumulado después de cada elemento, como un saldo.
 
 #### Ejemplos
 

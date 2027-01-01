@@ -1,6 +1,6 @@
 # Módulo 4: Archivos, fechas, dinero y texto con la librería estándar
 
-**Objetivo:** manipular archivos de texto en **Java 25** sin depender de la codificación del sistema operativo (**NIO.2 + UTF-8**), procesar archivos grandes en memoria constante con `Files.lines`, generar contratos JSON sin romperse por comillas, calcular zonas horarias exactas con **`java.time`**, operar montos decimales con **`BigDecimal`** y validar formatos eficientemente con **`Pattern`** precompilado.
+**Al terminar podrás** leer y escribir archivos sin dañar las tildes y trabajar correctamente con texto, fechas y dinero.
 
 **Vienes de:** [Módulo 3: Lambdas, Streams y Optional](/curso/java/3).
 
@@ -12,9 +12,11 @@
 
 #### Explicación
 
-En sistemas reales un archivo creado en Windows no puede corromper las tildes (`Café Bogotá ñ`) al abrirse en un contenedor Linux. Clases antiguas como `FileWriter` usan el juego de caracteres por defecto de cada sistema operativo si no se lo indicas.
+Un archivo guarda números, y la **codificación** dice qué letra es cada número. Si escribes con una y lees con otra, `Café` aparece como `CafÃ©`. Por eso se indica siempre **UTF-8**.
 
-La API moderna **NIO.2** (`java.nio.file`) representa rutas con **`Path.of(...)`** y ofrece métodos directos y limpios en **`Files`** (`Files.writeString`, `Files.readString`) pasando siempre **`StandardCharsets.UTF_8`** de forma explícita.
+- `Path.of("datos.txt")` representa la ubicación de un archivo.
+- `Files.writeString(ruta, texto, StandardCharsets.UTF_8)` lo escribe.
+- `Files.readString(ruta, StandardCharsets.UTF_8)` lo lee completo.
 
 #### Ejemplos
 
@@ -76,9 +78,11 @@ Archivo leído en UTF-8: Café Bogotá — Pedido #1 (ñ)
 
 #### Explicación
 
-`Files.readString` y `Files.readAllLines` son cómodos para archivos pequeños, pero si intentas leer un archivo CSV de ventas de 2 GB entero en una lista dentro de un contenedor de 512 MB, el programa muere con `OutOfMemoryError`.
+`Files.readString` mete el archivo entero en la memoria. Con un archivo de 2 GB y un programa con 512 MB, se detiene con `OutOfMemoryError` (se acabó la memoria).
 
-**`Files.lines(path, StandardCharsets.UTF_8)`** devuelve un `Stream<String>` perezoso que lee una línea a la vez en memoria constante. Como abre un descriptor de archivo del sistema operativo, es **obligatorio** envolverlo en `try (Stream<String> lineas = Files.lines(...))` para cerrarlo al terminar.
+**`Files.lines`** entrega un `Stream` que lee **una línea a la vez**, así la memoria usada no crece con el archivo.
+
+Mantiene el archivo abierto mientras lee, así que va dentro de `try (Stream<String> lineas = Files.lines(...))` para que se cierre solo.
 
 #### Ejemplos
 
@@ -86,13 +90,6 @@ Archivo leído en UTF-8: Café Bogotá — Pedido #1 (ñ)
 
 ```animacion
 j04-files-lines
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  CSV["ventas.csv en disco"] -->|"try (Files.lines)"| Str["Stream<String> perezoso"]
-  Str -->|"skip(1) -> filter -> mapToLong -> sum()"| Tot["3460 centavos (RAM constante)"]
 ```
 
 **Archivo — `DemoFilesLines.java`**
@@ -141,9 +138,11 @@ Total CSV procesado en streaming: 3460 centavos
 
 #### Explicación
 
-En Java estándar (antes de usar librerías como Jackson en Spring Boot), un error clásico es construir JSON concatenando strings directamente (`"{\"cliente\":\"" + nombre + "\"}"`). Apenas un cliente se llama `Ana "La Jefe"` o incluye un salto de línea `\n`, el JSON queda corrupto y rompe al receptor.
+**JSON** es un formato de texto para intercambiar datos: `{"cliente": "Ana"}`.
 
-Si construyes JSON manualmente en utilidades sin dependencias externas, debes aplicar siempre una función dedicada que escape comillas (`\"`), barras (`\\`) y caracteres de control (`\n`, `\r`, `\t`).
+Si lo armas pegando textos, un nombre con comillas, como `Ana "La Jefe"`, corta el texto antes de tiempo y quien lo recibe no puede leerlo. Los caracteres especiales hay que **escaparlos**: anteponerles `\` (`\"`, `\\`, `\n`).
+
+En proyectos reales lo hace una librería (Jackson, incluida en Spring Boot). Aquí escribes la función para entender qué problema resuelve.
 
 #### Ejemplos
 
@@ -207,9 +206,10 @@ Contrato JSON seguro: {"cliente":"Ana \"La Jefe\"\nBogotá"}
 
 #### Explicación
 
-Guardar `LocalDateTime.now()` para un pago o una entrega es una trampa: `LocalDateTime` no sabe si son las `18:30` en Bogotá, en Madrid o en el servidor en Virginia (UTC). Cuando cruzas servidores en distintas zonas, los eventos aparecen desordenados cinco horas en el pasado o futuro.
+`LocalDateTime` guarda «18:30», pero no **dónde**. Las 18:30 de Bogotá y las de Madrid no son el mismo momento.
 
-La regla de oro en **`java.time`** es clara: persiste y transmite los instantes globales con **`Instant`** (UTC exacto, terminado en `Z`), y conviértelos a **`ZonedDateTime`** mediante un **`ZoneId`** oficial (`America/Bogota`, `Europe/Madrid`) únicamente en la interfaz del usuario.
+- **`Instant`**: un momento exacto en hora universal (UTC). Termina en `Z`. Es el que se guarda y se envía.
+- **`ZonedDateTime`**: ese momento visto en una zona, como `ZoneId.of("America/Bogota")`. Es el que se muestra a una persona.
 
 #### Ejemplos
 
@@ -217,13 +217,6 @@ La regla de oro en **`java.time`** es clara: persiste y transmite los instantes 
 
 ```animacion
 j04-java-time
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  UTC["Instant UTC: 2026-12-13T18:30:00Z"] -->|"atZone(America/Bogota)"| Bog["13:30:00-05:00"]
-  UTC -->|"atZone(Europe/Madrid)"| Mad["19:30:00+01:00"]
 ```
 
 **Archivo — `DemoFechas.java`**
@@ -269,9 +262,11 @@ Hora operador Madrid: 2026-12-13T19:30:00+01:00
 
 #### Explicación
 
-Para centavos enteros en una tienda local usamos `long`, pero cuando debes aplicar tasas porcentuales exactas (`0.19` de IVA, tipos de cambio o intereses) necesitas **`BigDecimal`**. Nunca pases un número `double` al constructor: `new BigDecimal(0.1)` hereda la aproximación binaria de IEEE 754 con decenas de decimales ocultos.
+Para sumar dinero bastan los centavos en `long`. Para aplicar porcentajes, como un impuesto del 19 %, usa **`BigDecimal`**, que calcula con decimales exactos.
 
-Construye siempre desde texto (`new BigDecimal("0.1")`) y aplica redondeo explícito con **`setScale(2, RoundingMode.HALF_EVEN)`** (redondeo bancario). Recuerda que `BigDecimal` es **inmutable**: `add()` y `multiply()` devuelven un objeto nuevo.
+- Créalo desde texto: `new BigDecimal("0.1")`. Con `new BigDecimal(0.1)` arrastra el error de `double`.
+- Redondea tú: `setScale(2, RoundingMode.HALF_EVEN)` deja 2 decimales; en un empate exacto redondea al número par.
+- No cambia: `a.add(b)` no modifica `a`, devuelve el resultado y hay que guardarlo.
 
 #### Ejemplos
 
@@ -328,9 +323,9 @@ Total exacto:          178.38
 
 #### Explicación
 
-Validar formatos como un código SKU (`^[A-Z]{3}-\d{3}$`: tres mayúsculas, guion y tres dígitos) con `texto.matches(...)` dentro de un bucle es ineficiente porque recompila la expresión regular en cada llamada.
+Una **expresión regular** describe la forma que debe tener un texto. `^[A-Z]{3}-\d{3}$` significa: empieza (`^`), tres mayúsculas, un guion, tres dígitos y termina (`$`).
 
-La forma profesional en Java es compilar el patrón una única vez en una constante **`private static final Pattern`** (que es inmutable y segura entre múltiples hilos) y reutilizar `SKU_PATTERN.matcher(candidato).matches()`.
+`texto.matches(...)` prepara la expresión cada vez que se llama. Si vas a usarla muchas veces, prepárala una sola vez con **`Pattern.compile`**, guárdala en una constante `private static final` y úsala con `.matcher(texto).matches()`.
 
 #### Ejemplos
 

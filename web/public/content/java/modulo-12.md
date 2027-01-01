@@ -1,6 +1,6 @@
 # Módulo 12: Patrones de diseño y evolución de APIs en Java moderno
 
-**Objetivo:** aplicar los patrones de diseño que realmente aportan claridad en **Java 25** (**Builder** con validación en `build()`, **Strategy + Factory** con `Map` y lambdas, **Decorator** componible), ocultar detalles internos detrás de fábricas y evolucionar interfaces públicas sin romper clientes existentes mediante `default` methods y `@Deprecated(since, forRemoval)`.
+**Al terminar podrás** usar los patrones de diseño que de verdad simplifican y cambiar una interfaz sin romper a quien ya la usa.
 
 **Vienes de:** [Módulo 11: Programación de red y APIs HTTP con java.net.http.HttpClient](/curso/java/11).
 
@@ -12,9 +12,13 @@
 
 #### Explicación
 
-Cuando una configuración de negocio tiene múltiples parámetros opcionales del mismo tipo —por ejemplo `destino`, `timeoutMs` y `reintentos`—, crear constructores telescópicos o dejar *setters* sueltos expone al sistema a objetos parcialmente configurados o inconsistentes (`timeoutMs = -100`).
+Un **patrón de diseño** es una solución conocida a un problema que se repite.
 
-El patrón **Builder fluido** separa la construcción paso a paso (`ConfiguracionEnvio.builder("Bogotá").timeoutMs(800).reintentos(3)`) de la creación final en **`build()`**. La regla clave es **validar las invariantes dentro de `build()`** antes de invocar el constructor privado: si algún parámetro es inválido, falla de inmediato antes de devolver un objeto roto.
+Cuando un objeto tiene varios datos opcionales, un constructor con muchos parámetros se presta a confundirlos. El **Builder** los nombra uno a uno:
+
+`ConfiguracionEnvio.builder("Bogotá").timeoutMs(800).reintentos(3).build()`
+
+Las comprobaciones van dentro de **`build()`**, así nunca sale un objeto con datos imposibles.
 
 #### Ejemplos
 
@@ -62,22 +66,16 @@ Builder válido: ConfiguracionEnvio[destino=Bogotá, timeoutMs=800, reintentos=3
 
 #### Explicación
 
-En Java clásico era habitual crear una interfaz `EstrategiaDescuento` y cinco archivos separados con una sola línea de lógica en cada uno. En Java 25, cuando la estrategia equivale a una transformación pura (`monto -> resultado`), **un `Map<String, UnaryOperator<Long>>` inmutable actúa como Factory y Strategy a la vez**.
+**Strategy** es poder cambiar la forma de hacer un cálculo. **Factory** es pedir el objeto correcto sin crearlo tú.
 
-Añadir o quitar una campaña comercial (`"ESTANDAR"`, `"VIP"`, `"MAYORISTA"`) se reduce a una entrada declarativa en el mapa, y `getOrDefault(...)` garantiza un comportamiento seguro ante códigos desconocidos sin cadenas interminables de `if/else`.
+Si cada estrategia es una sola línea, no hace falta una clase para cada una: basta un `Map` de nombre a lambda (`UnaryOperator<Long>`, que recibe un número y devuelve otro).
+
+Agregar una campaña es agregar una entrada, y `getOrDefault(...)` cubre los códigos desconocidos.
 
 #### Ejemplos
 
 ```animacion
 j12-strategy-factory
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Nivel["Código cliente ('VIP')"] --> Factory["Map.of(...) Factory + Strategy"]
-  Factory -->|"Clave encontrada"| Vip["m -> Math.round(m * 0.85)"]
-  Factory -->|"Clave desconocida"| Est["Fallback ESTANDAR (m -> m)"]
 ```
 
 **Uso verificado en `DemoPatronesAurora.java`:**
@@ -114,22 +112,14 @@ Strategy VIP sobre 1495: 1271
 
 #### Explicación
 
-¿Qué haces cuando un cotizador necesita a veces auditoría de logs, otras veces redondeo a decenas de centavos y otras veces reintentos? Si intentas resolverlo con herencia (`CotizadorConAuditoriaYRedondeo extends CotizadorConRedondeo`), acabas con una explosión combinatoria de subclases rígidas.
+A veces quieres agregar pasos a un cálculo, como redondear o registrar, y combinarlos a gusto. Con herencia necesitarías una clase por cada combinación.
 
-El patrón **Decorator** usa composición: cada decorador **implementa la misma interfaz** que el objeto base (`CotizadorPrecio`), guarda una referencia al `CotizadorPrecio` interno que envuelve, ejecuta su lógica adicional antes o después y delega en el interno. Así puedes apilar capas en el orden que quieras en tiempo de ejecución.
+Un **Decorator** cumple la misma interfaz que el objeto original y lo **envuelve**: hace lo suyo antes o después y delega el resto. Como cada uno envuelve a otro, puedes apilarlos en el orden que quieras.
 
 #### Ejemplos
 
 ```animacion
 j12-decorator
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Call["cadena.calcularConIva(1271)"] --> Aud["CotizadorConAuditoria"]
-  Aud -->|"Delega"| Red["CotizadorConRedondeo (1271 -> 1270)"]
-  Red -->|"Delega"| Base["CotizadorBase"]
 ```
 
 **Composición real en `DemoPatronesAurora.java`:**
@@ -160,9 +150,9 @@ Decorator con IVA: 1511
 
 #### Explicación
 
-Cada clase, constructor o método marcado como `public` se convierte en parte del contrato que otros equipos o módulos pueden invocar —y que después te costará muchísimo cambiar sin romper nada. El principio de diseño profesional es **minimizar la superficie pública**.
+Todo lo que declaras `public` lo puede usar cualquiera, y cambiarlo después rompe su código. Publica lo mínimo.
 
-En lugar de exponer `public class CotizadorBase`, declárala sin `public` (*package-private*) y expón una fábrica estática en la interfaz pública (`CotizadorPrecio.base()`). Tus clientes solo conocen el contrato `CotizadorPrecio`; mañana puedes reemplazar `CotizadorBase` o añadir caché interna sin tocar ningún código consumidor.
+Deja la clase `CotizadorBase` sin `public` (solo la ve su paquete) y ofrece un método en la interfaz pública, `CotizadorPrecio.base()`, que la crea. Así puedes reemplazarla sin que nadie lo note.
 
 #### Ejemplos
 
@@ -243,11 +233,10 @@ public class Cliente {
 
 #### Explicación
 
-Si publicas una interfaz `CotizadorPrecio` y semanas después añades un método abstracto nuevo (`long calcularConIva(long montoCentavos);`), **todas** las implementaciones existentes en otros módulos y en tests dejan de compilar inmediatamente.
+Si agregas un método a una interfaz publicada, todas las clases que la cumplen dejan de compilar.
 
-Para evolucionar APIs manteniendo compatibilidad binaria y de compilación:
-1. Añade nuevos métodos como **`default`** apoyándose en los métodos ya existentes de la interfaz.
-2. Cuando un método viejo deba retirarse (`calcularPesos` en `double`, inseguro frente a centavos), márcalo primero con **`@Deprecated(since = "2.0", forRemoval = true)`** para avisar al compilador y a tus consumidores antes de eliminarlo en la siguiente versión mayor (SemVer).
+1. Agrégalo como **`default`**: un método con cuerpo dentro de la interfaz, que usa los que ya existían.
+2. Para retirar uno viejo, márcalo primero con **`@Deprecated(since = "2.0", forRemoval = true)`**. El compilador avisa a quien lo usa, y lo quitas en una versión posterior.
 
 #### Ejemplos
 
@@ -431,9 +420,14 @@ Decorator con IVA: 1511
 
 #### Explicación
 
-Una **anotación** es una etiqueta sobre tu código (`@Override`, `@Test`). Sola no hace nada: alguien tiene que leerla. La **reflexión** permite a un programa inspeccionar sus clases mientras corre. Juntas son la base de Spring, JPA y JUnit.
+Una **anotación** es una etiqueta sobre tu código, como `@Override` o `@Test`. Sola no hace nada: alguien tiene que leerla.
 
-`@Retention(RUNTIME)` conserva la etiqueta en ejecución y `@Target` limita dónde puede ponerse. La reflexión es potente pero más lenta y el compilador no la revisa: úsala en piezas de infraestructura, no en la lógica diaria.
+La **reflexión** permite que un programa mire sus propias clases mientras corre y lea esas etiquetas. Así funcionan Spring, JPA y JUnit.
+
+- `@Retention(RUNTIME)`: la etiqueta se puede leer al ejecutar.
+- `@Target`: dónde se puede poner.
+
+La reflexión es más lenta y el compilador no la revisa; resérvala para piezas de infraestructura.
 
 #### Ejemplos
 

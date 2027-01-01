@@ -1,6 +1,6 @@
 # Módulo 6: Pruebas unitarias modernas con JUnit 5
 
-**Objetivo:** blindar el submódulo `:dominio` de **Tienda Aurora** con pruebas automáticas rápidas y expresivas en **JUnit 5** (Jupiter), dominando Arrange-Act-Assert, ciclo de vida sin estado compartido, `assertAll`, `assertThrows`, agrupación `@Nested` y pruebas parametrizadas con `@ValueSource` y `@CsvSource`.
+**Al terminar podrás** escribir pruebas automáticas que avisan cuando un cambio rompe algo.
 
 **Vienes de:** [Módulo 5: Construcción de proyectos con Gradle (y contraste con Maven)](/curso/java/5).
 
@@ -12,9 +12,15 @@
 
 #### Explicación
 
-Probar ejecutando `main` manualmente solo cubre el caso que miraste hoy: mañana cambias el porcentaje de descuento y puedes romper el cálculo del IVA sin darte cuenta. Una prueba unitaria con **JUnit 5** automatiza esa verificación en milisegundos cada vez que guardas cambios o subes código a CI.
+Una **prueba** es código que llama a tu código y comprueba el resultado. Se ejecuta sola cada vez que quieras, así que un cambio que rompe algo se nota enseguida. La librería es **JUnit 5**.
 
-Para que Gradle descubra y ejecute las anotaciones `@Test` modernas de `org.junit.jupiter.api.Test`, el archivo `dominio/build.gradle.kts` debe incluir **`tasks.test { useJUnitPlatform() }`** junto con `junit-bom` y `junit-platform-launcher`. Dentro de cada método `@Test`, el patrón **Arrange-Act-Assert** divide la lectura en tres pasos: preparas datos (*Arrange*), ejecutas una acción (*Act*) y verificas el resultado esperado (*Assert*).
+Cada prueba es un método marcado con `@Test` y se lee en tres pasos:
+
+1. **Preparar** los datos (*Arrange*).
+2. **Actuar**: llamar al método (*Act*).
+3. **Comprobar** el resultado (*Assert*).
+
+Para que Gradle las encuentre, `build.gradle.kts` necesita `tasks.test { useJUnitPlatform() }` y las dependencias de JUnit.
 
 #### Ejemplos
 
@@ -23,13 +29,6 @@ j06-junit-aaa
 ```
 
 [Laboratorio visual interactivo: Anatomía de un test JUnit 5 y ciclo de vida](/visuals/temas/java/modulo-9-testing.html)
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Arr["1. Arrange (preparar pedido y precios)"] --> Act["2. Act (calcularSubtotal + cupon + IVA)"]
-  Act --> Ass["3. Assert (verificar 3830 -> 3447 -> 4102)"]
-```
 
 **Archivo — `dominio/src/test/java/com/aurora/dominio/CalculadoraPedidoTest.java`:**
 
@@ -122,9 +121,10 @@ BUILD SUCCESSFUL
 
 #### Explicación
 
-Una batería de pruebas es confiable únicamente si cada prueba es **independiente** de las demás: el resultado nunca debe cambiar porque ejecutes una sola clase o toda la suite en orden distinto. Por defecto, JUnit 5 crea una nueva instancia de la clase de test para cada método `@Test`, evitando que los campos de instancia se contaminen entre sí.
+Cada prueba debe funcionar sola, sin depender de las demás ni del orden. JUnit ayuda: crea un objeto nuevo de la clase de prueba para cada método.
 
-El método anotado con **`@BeforeEach`** se ejecuta justo antes de cada prueba para entregar objetos recién construidos (`new InventarioMemoria()` con stock inicial conocido). Por simetría, **`@AfterEach`** sirve para liberar recursos externos si llegaras a abrir archivos o conexiones temporales.
+- **`@BeforeEach`**: se ejecuta antes de cada prueba; aquí preparas datos recién creados.
+- **`@AfterEach`**: se ejecuta después; aquí cierras lo que hayas abierto.
 
 #### Ejemplos
 
@@ -165,9 +165,11 @@ void prepararInventarioFresco() {
 
 #### Explicación
 
-Cuando una operación calcula tres campos relacionados y usas tres `assertEquals` consecutivos, si falla el primero JUnit aborta el método y te oculta si los otros dos también estaban rotos. **`assertAll(...)`** ejecuta todas las lambdas de aserción juntas y muestra en un único reporte cada propiedad que no coincidió.
+Una **aserción** es la comprobación, como `assertEquals(esperado, obtenido)`.
 
-Para validar caminos de error de dominio, nunca uses bloques `try/catch` mudos: **`assertThrows(SinStockException.class, () -> ...)`** exige que la lambda lance exactamente esa excepción y además te **devuelve la instancia capturada** para comprobar su mensaje, su SKU y verificar que el inventario quedó intacto.
+Si pones tres seguidas y falla la primera, las otras dos no se ejecutan. **`assertAll(...)`** ejecuta todas y muestra juntas las que fallaron.
+
+Para comprobar que algo **debe** fallar usa **`assertThrows(SinStockException.class, () -> ...)`**. La prueba pasa solo si se lanza esa excepción, y te la devuelve para revisar su mensaje.
 
 #### Ejemplos
 
@@ -216,21 +218,17 @@ BUILD SUCCESSFUL
 
 #### Explicación
 
-Un archivo de pruebas bien diseñado funciona como documentación ejecutable del negocio. Si nombras tus métodos como `test1()` o `testError2()`, el reporte HTML tras compilar no comunica qué comportamiento falló ni bajo qué precondición.
+Un nombre como `test1()` no dice qué se rompió. Dos anotaciones ayudan:
 
-Con **`@DisplayName`** escribes frases claras en español sobre la regla verificada, y con **`@Nested`** agrupas clases internas por contexto (*cuando hay stock suficiente* vs *cuando falta stock*). Al ejecutarse, Gradle y el reporte HTML de JUnit muestran un árbol jerárquico legible directamente por producto y desarrollo.
+- **`@DisplayName("...")`**: una frase que describe la regla que se prueba.
+- **`@Nested`**: una clase dentro de la clase de prueba para agrupar casos, como «cuando hay stock» y «cuando no hay».
+
+El reporte sale ordenado así y se lee como una lista de reglas.
 
 #### Ejemplos
 
 ```animacion
 j06-junit-nested
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart TD
-  Root["InventarioMemoria: control de existencias por SKU"] --> Hay["@Nested: cuando hay stock suficiente (2 tests)"]
-  Root --> Falta["@Nested: cuando falta stock (1 test)"]
 ```
 
 **Archivo — `dominio/src/test/java/com/aurora/dominio/InventarioMemoriaTest.java`:**
@@ -341,9 +339,13 @@ head -n 5 dominio/build/test-results/test/TEST-com.aurora.dominio.InventarioMemo
 
 #### Explicación
 
-Validar un formato de texto o una tabla de descuentos exige cubrir casos límite (`null`, cadena vacía `""`, minúsculas, cupones desconocidos y valores extremos). Duplicar el mismo método `@Test` cinco o diez veces ensucia el código y desanima a añadir nuevos casos borde.
+Para probar la misma regla con muchos datos no copies el método. Con **`@ParameterizedTest`** se escribe una vez y se repite:
 
-Con **`@ParameterizedTest`** de `junit-jupiter-params` (ya incluida dentro de `org.junit.jupiter:junit-jupiter`) escribes un solo método de prueba y lo alimentas con listas simples (**`@ValueSource`**, combinable con **`@NullAndEmptySource`**) o tablas de entradas y salidas esperadas (**`@CsvSource`**).
+- **`@ValueSource`**: una lista de valores.
+- **`@NullAndEmptySource`**: agrega `null` y el texto vacío.
+- **`@CsvSource`**: filas con varios datos, normalmente la entrada y el resultado esperado.
+
+Prueba los casos límite: vacío, cero, el máximo y lo que no debería aceptarse.
 
 #### Ejemplos
 

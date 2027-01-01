@@ -1,6 +1,6 @@
 # Módulo 9: Mapeo objeto-relacional con JPA e Hibernate
 
-**Objetivo:** comprender cómo **Jakarta Persistence (JPA)** e **Hibernate 7** mapean tablas SQL a grafos de objetos en **Java 25** sobre H2 real, distinguiendo cuándo usar clases `@Entity` mutables frente a `record` DTO, dominando el ciclo de vida del `EntityManager`, la carga perezosa `LAZY` y la eliminación real del **problema N+1** con `JOIN FETCH`.
+**Al terminar podrás** guardar objetos en tablas sin escribir cada SQL a mano y detectar cuándo se hacen consultas de más.
 
 **Vienes de:** [Módulo 8: Persistencia SQL directa con JDBC y transacciones ACID](/curso/java/8).
 
@@ -12,9 +12,11 @@
 
 #### Explicación
 
-Escribir SQL a mano con JDBC da control absoluto, pero en aplicaciones empresariales con decenas de tablas mantener docenas de DAOs y `ResultSet` se vuelve repetitivo. **JPA** es la especificación estándar de Java (`jakarta.persistence.*`) e **Hibernate** es su motor más usado: traduce clases anotadas con `@Entity` a tablas SQL y viceversa.
+En el capítulo 8 escribiste el SQL a mano. Con muchas tablas se vuelve repetitivo. **JPA** es el estándar de Java para convertir objetos en filas y filas en objetos; **Hibernate** es la librería que lo hace.
 
-Una trampa frecuente al llegar con Java moderno es intentar anotar un `record` con `@Entity`. **JPA prohíbe `record` como `@Entity`**: Hibernate necesita instanciar la clase vía un **constructor sin argumentos** (`protected ProductoEntity() {}`), crear *proxies* dinámicos para carga perezosa (*lazy loading*, lo que exige clases no `final`) y mutar atributos tras leerlos de la base de datos. Reserva `record` exclusivamente para **DTOs de solo lectura** (como verás en el Tema 5).
+Una clase marcada con **`@Entity`** representa una tabla, y **`@Id`** marca el dato que identifica cada fila.
+
+Una entidad **no puede ser un `record`**, porque Hibernate necesita crearla vacía (constructor sin datos) y cambiar sus valores después. Los `record` sirven para copias de solo lectura (tema 5), llamadas **DTO**: objetos que solo transportan datos.
 
 #### Ejemplos
 
@@ -203,12 +205,16 @@ INFO: HHH10001005: Database info: Database JDBC URL [jdbc:h2:mem:aurora_jpa;DB_C
 
 #### Explicación
 
-Toda entidad JPA atraviesa cuatro estados frente a un `EntityManager` (contexto de persistencia / caché de primer nivel):
+El **`EntityManager`** es el objeto con el que guardas y buscas. Para él, cada entidad está en uno de cuatro estados:
 
-1. **Transient:** objeto recién creado con `new` que la base de datos aún no conoce.
-2. **Managed:** objeto registrado con `em.persist(...)` o recuperado con `em.find(...)` mientras el `EntityManager` sigue abierto. Cualquier cambio a sus atributos se sincroniza automáticamente en SQL al hacer `commit()` gracias al mecanismo llamado ***dirty checking***, sin necesidad de volver a llamar `merge()`.
-3. **Detached:** una vez cerrado el `EntityManager` (`em.close()`), el objeto sigue en RAM pero Hibernate deja de vigilarlo.
-4. **Removed:** marcado con `em.remove(...)` para ejecutar `DELETE` en el próximo `commit()`.
+| Estado | Qué significa |
+|---|---|
+| *Transient* | recién creada con `new`; la base no la conoce |
+| *Managed* | la vigila: sus cambios se guardan solos al hacer `commit()` |
+| *Detached* | el `EntityManager` se cerró; ya no la vigila |
+| *Removed* | marcada para borrar en el próximo `commit()` |
+
+Guardar cambios sin pedirlo se llama *dirty checking*: Hibernate compara cómo estaba con cómo quedó.
 
 #### Ejemplos
 
@@ -260,9 +266,16 @@ Proyección DTO -> [ResumenProductoDto[sku=CAF-001, nombre=Café de Origen, cate
 
 #### Explicación
 
-En una tienda real, una categoría (`Bebidas`) agrupa varios productos (`@OneToMany`), y cada producto pertenece a una categoría (`@ManyToOne`). Una regla crítica de rendimiento en JPA: **`@OneToMany` viene por defecto en `FetchType.LAZY`** (perezoso: no carga la lista de productos hasta que alguien llama `cat.getProductos()`), mientras que **`@ManyToOne` viene por defecto en `FetchType.EAGER`** —por eso en código profesional fijamos explícitamente `@ManyToOne(fetch = FetchType.LAZY)` para nunca arrastrar grafos enormes automáticamente.
+Una categoría tiene muchos productos (`@OneToMany`) y cada producto pertenece a una categoría (`@ManyToOne`).
 
-También recuerda mantener sincronizados ambos lados de una relación bidireccional usando un método helper (`categoria.agregarProducto(p)`), porque JPA persiste la columna física `@JoinColumn(name = "categoria_id")` desde el lado propietario (`ProductoEntity`).
+Hay que decidir cuándo se traen los datos relacionados:
+
+- **`LAZY`** (perezoso): solo cuando los pides. Es lo habitual en `@OneToMany`.
+- **`EAGER`**: siempre, aunque no los uses. Es lo que trae `@ManyToOne` si no dices nada.
+
+Escribe `@ManyToOne(fetch = FetchType.LAZY)` para no cargar de más.
+
+Si la relación se ve desde los dos lados, actualiza los dos con un método como `categoria.agregarProducto(p)`. El que se guarda en la tabla es el lado del producto, que tiene la columna `categoria_id`.
 
 #### Ejemplos
 
@@ -354,11 +367,13 @@ N+1 sin JOIN FETCH -> categorías=3, productos=4, sentencias SQL=4
 
 #### Explicación
 
-`FetchType.LAZY` protege lecturas que no necesitan relaciones, pero introduce la trampa clásica de ORM: el **problema N+1**. Si ejecutas `SELECT c FROM CategoriaEntity c` (1 consulta SQL que devuelve `3` categorías) y dentro de un bucle llamas a `cat.getProductos().size()`, Hibernate lanza **1 consulta SQL adicional por cada categoría** (`1 + 3 = 4` sentencias). Con 500 categorías serían 501 viajes a la base de datos.
+Con carga perezosa aparece este problema: pides 3 categorías (1 consulta) y en un bucle pides los productos de cada una (3 consultas más). Son 4. Con 500 categorías serían 501. Se llama **problema N+1**.
 
-La solución estándar sin cambiar `FetchType.LAZY` globalmente es pedir los datos relacionados en esa consulta concreta mediante **`SELECT DISTINCT c FROM CategoriaEntity c JOIN FETCH c.productos`**, trayendo categorías y productos en **1 única sentencia SQL**.
+Se resuelve pidiendo todo junto en esa consulta:
 
-- **`hibernate.generate_statistics=true`:** expone `stats.getPrepareStatementCount()` para medir SQL real.
+`SELECT DISTINCT c FROM CategoriaEntity c JOIN FETCH c.productos`
+
+Así sale en **una sola** consulta. La propiedad `hibernate.generate_statistics=true` permite contarlas.
 
 #### Ejemplos
 
@@ -409,9 +424,13 @@ Con JOIN FETCH -> categorías=3, productos=4, sentencias SQL=1
 
 #### Explicación
 
-Cuando construyes listados o APIs de solo lectura, no necesitas que Hibernate instancie entidades pesadas, cree copias en memoria para *dirty checking* ni gestione relaciones bidireccionales. Basta con proyectar directamente las columnas necesarias desde **JPQL** hacia un **`record` DTO inmutable** (`ResumenProductoDto`) usando `SELECT new com.aurora.jpa.ResumenProductoDto(...)`.
+**JPQL** es un lenguaje parecido a SQL que habla de clases y atributos en lugar de tablas y columnas.
 
-Así combinas la seguridad de compilación de Java 25, inmutabilidad real sin boilerplate y una sola consulta SQL ligera que trae exactamente las columnas mostradas en pantalla.
+Para una lista que solo se va a mostrar no hacen falta entidades completas. Pides solo las columnas necesarias y las recibes en un `record`:
+
+`SELECT new com.aurora.jpa.ResumenProductoDto(...)`
+
+Es más ligero, porque Hibernate no tiene que vigilar esos objetos.
 
 #### Ejemplos
 

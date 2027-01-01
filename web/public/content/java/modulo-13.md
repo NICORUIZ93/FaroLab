@@ -1,6 +1,6 @@
 # Módulo 13: Sistema de módulos (JPMS) y extensibilidad con ServiceLoader
 
-**Objetivo:** aplicar encapsulación fuerte con **JPMS** (`module-info.java`: `exports`, `requires`, `uses`, `provides ... with ...`), compilar y empaquetar JARs modulares ejecutados con `--module-path` y cargar plugins en caliente mediante **`ServiceLoader`** sin recompilar el núcleo de **Tienda Aurora**.
+**Al terminar podrás** dividir un programa en módulos que solo muestran lo que quieren y agregar funciones sin recompilar el núcleo.
 
 **Vienes de:** [Módulo 12: Patrones de diseño y evolución de APIs en Java moderno](/curso/java/12).
 
@@ -12,9 +12,12 @@
 
 #### Explicación
 
-En el *classpath* tradicional de Java, cualquier clase `public` dentro de un JAR queda visible para todo el mundo: si una librería tiene un paquete `com.ejemplo.interno`, nada impide que otro equipo lo importe y se acople a él. El **Sistema de Módulos de la Plataforma Java (JPMS)** añade una barrera explícita en tiempo de compilación y de ejecución mediante el archivo **`module-info.java`** en la raíz de cada módulo.
+Un **JAR** es un archivo con clases compiladas. Sin módulos, cualquier clase `public` de un JAR la puede usar cualquiera, aunque fuera interna.
 
-Ahí declaras tres contratos verificados por el compilador y la JVM: qué paquetes compartes (**`exports`**), qué otros módulos necesitas (**`requires`**) y qué servicios consumes o provees. Todo paquete no listado en `exports` permanece encapsulado aunque sus clases lleven `public`.
+El archivo **`module-info.java`** convierte el conjunto en un **módulo** y declara:
+
+- `requires`: qué módulos necesita.
+- `exports`: qué paquetes comparte. Lo demás queda oculto, aunque sea `public`.
 
 #### Ejemplos
 
@@ -23,14 +26,6 @@ j13-jpms-module-info
 ```
 
 [Laboratorio visual interactivo: Sistema de módulos JPMS por dentro](/visuals/temas/java/modulo-10-jpms.html)
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Vip["aurora.plugin.vip (requires aurora.api, provides ReglaPrecio)"] -->|"Solo conoce el contrato"| Api["aurora.api (exports com.aurora.api)"]
-  Nav["aurora.plugin.navidad (requires aurora.api, provides ReglaPrecio)"] -->|"Solo conoce el contrato"| Api
-  App["aurora.app (requires aurora.api, uses ReglaPrecio)"] -->|"ServiceLoader.load"| Api
-```
 
 **Archivos base — `aurora.api`:**
 
@@ -125,9 +120,9 @@ public class ReglaVip implements ReglaPrecio {
 
 #### Explicación
 
-Para que Java aplique las reglas de `module-info.java` y resuelva proveedores modulares en tiempo de arranque, debes usar **`--module-path`** (abreviado `-p`) en `javac` y `java`, indicando la carpeta donde viven los JARs modulares (`mods/`) y lanzando el punto de entrada con **`--module aurora.app/com.aurora.app.MotorPreciosApp`**.
+Java solo aplica esas reglas si el módulo está en el **`--module-path`** (`-p`). Se arranca indicando módulo y clase: `--module aurora.app/com.aurora.app.MotorPreciosApp`.
 
-Si por costumbre lanzas un proyecto modular usando el antiguo `-cp mods/*`, la JVM coloca esos JARs en el *unnamed module* del classpath, ignora el grafo JPMS y `ServiceLoader` **no encuentra** las declaraciones `provides ... with ...` de los módulos.
+El **classpath** (`-cp`) es la forma antigua. Si pones allí tus JAR, se ignoran los módulos y no se encuentran los servicios del tema siguiente.
 
 #### Ejemplos
 
@@ -166,9 +161,12 @@ Precio final Tienda Aurora: 1700 centavos
 
 #### Explicación
 
-Sin `ServiceLoader`, `MotorPreciosApp` tendría que hacer `new ReglaVip()`, acoplando el núcleo a cada plugin y obligando a recompilar `aurora.app` cada vez que nazca una promoción nueva. Con JPMS **`ServiceLoader`**, el núcleo solo declara **`uses com.aurora.api.ReglaPrecio;`** y consulta en tiempo de ejecución `ServiceLoader.load(ReglaPrecio.class)`.
+El programa principal no debería tener que escribir `new ReglaVip()` para cada descuento. **`ServiceLoader`** busca las implementaciones disponibles:
 
-Por su parte, cada plugin declara **`provides com.aurora.api.ReglaPrecio with com.aurora.plugin.vip.ReglaVip;`** sin siquiera necesitar exportar el paquete donde vive `ReglaVip`: nadie fuera del plugin puede instanciar `ReglaVip` con `new`, pero `ServiceLoader` sí la descubre limpiamente a través del contrato `ReglaPrecio`.
+- El núcleo declara **`uses com.aurora.api.ReglaPrecio;`** y llama a `ServiceLoader.load(ReglaPrecio.class)`.
+- Cada **plugin** (módulo que agrega una función) declara **`provides com.aurora.api.ReglaPrecio with com.aurora.plugin.vip.ReglaVip;`**.
+
+El plugin no necesita exportar su paquete: nadie puede usar `ReglaVip` directamente, solo a través de la interfaz.
 
 #### Ejemplos
 
@@ -201,24 +199,12 @@ Precio final Tienda Aurora: 1700 centavos
 
 #### Explicación
 
-La verdadera demostración de modularidad ocurre cuando compilas y empaquetas un **segundo plugin independiente** (`aurora-plugin-navidad.jar`) y lo sueltas en la carpeta del `--module-path` **sin volver a tocar ni recompilar `aurora.api` ni `aurora.app`**.
-
-Al relanzar exactamente el mismo comando `java --module-path mods_all --module aurora.app/...`, la JVM detecta ambos proveedores, ordena por nombre (`NAVIDAD-100` y `VIP-15%`) y encadena automáticamente sus reglas sobre el precio base.
-
-- **Encadenar `actual = regla.aplicar(actual)`:** acumula descuentos sucesivos en cadena limpia.
+Ahora compruebas la ventaja. Compilas un segundo plugin, `aurora-plugin-navidad.jar`, lo copias a la carpeta de módulos y ejecutas **el mismo comando**. Sin recompilar el núcleo, aparecen las dos reglas y se aplican una tras otra sobre el precio.
 
 #### Ejemplos
 
 ```animacion
 j13-plugin-caliente
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Carp1["mods/ (1 plugin JAR)"] -->|"2000 -> VIP-15%"| P1["1700 centavos"]
-  Add["Copiar aurora-plugin-navidad.jar SIN recompilar"] --> Carp2["mods_all/ (2 plugins JAR)"]
-  Carp2 -->|"2000 -> -100 -> VIP-15%"| P2["1615 centavos"]
 ```
 
 **Archivos del nuevo plugin:**

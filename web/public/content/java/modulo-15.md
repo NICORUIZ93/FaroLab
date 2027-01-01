@@ -1,6 +1,6 @@
 # Módulo 15: Logging profesional con SLF4J y Logback
 
-**Objetivo:** dejar `System.out.println` y registrar como en producción: niveles que se cambian sin recompilar, contexto por petición y archivos que rotan.
+**Al terminar podrás** registrar lo que hace tu programa con niveles, contexto y archivos que no llenan el disco.
 
 **Vienes de:** [Módulo 14: La JVM en producción: memoria, GC, diagnóstico y empaquetado](/curso/java/14).
 
@@ -37,11 +37,11 @@ En Windows usa WSL o Git Bash. Allí el separador del *classpath* cambia: en Win
 
 #### Explicación
 
-`println` no tiene niveles, no se puede silenciar y solo escribe en la consola.
+Un **log** es el diario de lo que va pasando en el programa. Con `println` no puedes elegir qué se ve ni a dónde va.
 
-**SLF4J** es la fachada: tu código usa `Logger`. **Logback** es la implementación que decide qué se imprime y dónde.
+Aquí se usan dos piezas: **SLF4J** es lo que llamas desde tu código (`Logger`) y **Logback** es lo que decide qué se escribe y dónde.
 
-Niveles de más a menos grave: `error`, `warn`, `info`, `debug`, `trace`. Con nivel `INFO`, los `debug` se descartan sin tocar el código.
+Cada mensaje tiene un nivel, de más a menos grave: `error`, `warn`, `info`, `debug`, `trace`. Con el nivel en `INFO`, los `debug` y `trace` no salen, sin tocar el código.
 
 Escribe `log.info("monto={}", monto)`: el texto solo se arma si ese nivel está activo.
 
@@ -112,13 +112,14 @@ ERROR pedidos - stock agotado sku=A1
 
 #### Explicación
 
-Con muchas peticiones a la vez, «pago recibido» no sirve si no dice de qué pedido.
+Con muchas peticiones a la vez, «pago recibido» no sirve si no dice de qué pedido es.
 
-El **MDC** guarda pares clave y valor en el **hilo** actual. El patrón `%X{pedidoId}` los imprime en cada línea sin pasarlos a mano.
+El **MDC** guarda datos ligados al **hilo** actual, como el número de pedido. Si el formato incluye `%X{pedidoId}`, sale en cada línea sin que tengas que escribirlo.
 
-Los hilos de un *pool* se **reutilizan**: si no limpias, la siguiente petición hereda el id anterior. `try` con `MDC.putCloseable` limpia solo.
+Dos cuidados:
 
-Un hilo nuevo no hereda el MDC.
+- Los hilos se **reutilizan**: si no borras el dato, la siguiente petición hereda el anterior. `try` con `MDC.putCloseable` lo borra solo.
+- Un hilo nuevo no recibe esos datos.
 
 #### Ejemplos
 
@@ -194,13 +195,11 @@ INFO  [-] tarea sin pedido
 
 #### Explicación
 
-En un servidor los logs van a archivos que **rotan**: al llegar a un tamaño o a un día se empieza otro y se borran los viejos. Sin límite, llenan el disco.
+En un servidor los logs van a archivos que **rotan**: al llegar a cierto tamaño o al cambiar de día se empieza otro y se borran los antiguos. Sin límite, llenan el disco. En contenedores suele bastar escribir en la consola, porque la plataforma la recoge.
 
-En contenedores suele bastar la consola: la plataforma la recoge.
+Para registrar un error, pasa la excepción como **último dato**, sin `{}`: saldrá con todos los detalles de dónde ocurrió.
 
-Pasa la excepción como **último argumento**, sin `{}`: Logback imprime la traza completa.
-
-Nunca registres claves, tokens ni tarjetas. Lo que entra al log se copia a muchos sitios.
+Nunca registres contraseñas, tokens ni números de tarjeta.
 
 #### Ejemplos
 

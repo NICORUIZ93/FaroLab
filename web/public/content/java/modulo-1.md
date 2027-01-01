@@ -1,6 +1,6 @@
 # Módulo 1: Objetos y modelado del dominio: clases, records, interfaces, sealed y enum
 
-**Objetivo:** modelar el negocio de la Tienda Aurora con tipos sólidos en **Java 25**: clases encapsuladas que protegen invariantes, `record` inmutables, composición con interfaces, jerarquías cerradas (`sealed`), *pattern matching* con guardas `when`, `enum` con reglas de negocio, copias defensivas y clases anidadas estáticas sin fugas de memoria.
+**Al terminar podrás** agrupar datos y reglas en clases, crear datos que no cambian y hacer que el compilador te avise cuando olvidas un caso.
 
 **Vienes de:** [Módulo 0: Tus primeros programas: variables, decisiones, bucles y métodos](/curso/java/0).
 
@@ -12,9 +12,15 @@
 
 #### Explicación
 
-En el módulo 0 trabajaste con variables sueltas. Cuando un programa crece, necesitas agrupar datos relacionados junto con las reglas que los protegen: eso es una **clase**, y cada ejemplar creado con `new` es un **objeto**.
+En el capítulo 0 usaste variables sueltas. Cuando varias van juntas (el código, el precio y las existencias de un producto), se agrupan en una **clase**: un molde con datos y las acciones sobre esos datos. Cada producto creado con ese molde, usando `new`, es un **objeto**.
 
-Si dejas un campo como `public int stock`, cualquier línea del proyecto puede escribir `cafe.stock = -50` y romper el inventario. La **encapsulación real** consiste en declarar los campos `private`, validar las reglas (**invariantes**) en el constructor y permitir cambios únicamente mediante métodos de negocio como `descontarStock(int unidades)`.
+El problema: si cualquiera puede escribir `cafe.stock = -50`, el inventario queda mal. La solución tiene tres partes:
+
+1. Los datos se declaran `private`: solo la propia clase puede tocarlos.
+2. El **constructor** (el bloque que se ejecuta con `new`) rechaza datos imposibles.
+3. Para cambiar un dato se ofrece un método, como `descontarStock(3)`, que comprueba antes de cambiar.
+
+A esto se le llama **encapsular**.
 
 #### Ejemplos
 
@@ -22,14 +28,6 @@ Si dejas un campo como `public int stock`, cualquier línea del proyecto puede e
 
 ```animacion
 j01-encapsulacion
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Call["cafe.descontarStock(3)"] --> Val{"unidades > 0 y <= stock?"}
-  Val -->|"Sí"| Ok["stock pasa de 10 a 7"]
-  Val -->|"No"| Err["IllegalArgumentException"]
 ```
 
 [Laboratorio visual interactivo: Clases, objetos y referencias en memoria](/visuals/temas/java/modulo-1-poo.html)
@@ -93,9 +91,16 @@ CAF-001 -> stock restante: 7
 
 #### Explicación
 
-Para transportar datos que no deben cambiar (como una línea de pedido, una coordenada o una respuesta de API), escribir a mano constructores, getters, `equals`, `hashCode` y `toString` genera decenas de líneas repetitivas y propensas a olvidos.
+Muchas veces solo necesitas guardar unos datos que no van a cambiar, como una línea de pedido: producto y cantidad. Con una clase normal tendrías que escribir a mano el constructor, los métodos para leer cada dato y la comparación.
 
-Un **`record`** de Java declara un tipo inmutable en una sola línea: genera automáticamente los campos `private final`, los accesores (`sku()`, `cantidad()`), `toString()` legible y comparación real por valor (`equals`/`hashCode`). Además, su **constructor compacto** te permite validar los argumentos sin repetir las asignaciones `this.campo = campo`.
+Un **`record`** lo hace en una línea: `record Linea(String sku, int cantidad) {}`. Java crea por ti:
+
+- el constructor,
+- un método para leer cada dato: `linea.sku()` y `linea.cantidad()`,
+- un texto legible al imprimirlo,
+- la comparación por contenido: dos líneas con los mismos datos son iguales con `.equals`.
+
+Para rechazar datos malos se escribe un **constructor compacto**: el nombre del record y las comprobaciones, sin repetir la asignación de cada dato.
 
 #### Ejemplos
 
@@ -153,9 +158,13 @@ Subtotal (centavos): 2980
 
 #### Explicación
 
-Una **interfaz** define un contrato («qué sabe hacer algo») sin atarte a cómo está implementado por dentro. En vez de heredar de una clase padre rígida (`CajaVip extends Caja`, `CajaBlackFriday extends Caja`), inyectas una interfaz `ReglaDescuento` dentro de `Caja`: eso es **composición sobre herencia**.
+Una **interfaz** es una lista de acciones que una clase promete tener, sin decir cómo las hace. `ReglaDescuento` promete «dame un total y te devuelvo el total con descuento».
 
-Gracias al **polimorfismo**, `Caja.cobrar(...)` funciona con cualquier regla actual o futura (descuento por porcentaje, cupón fijo o una expresión lambda `total -> total`) sin modificar ni una sola línea de `Caja`.
+La `Caja` recibe una regla y la usa, sin saber cuál es. Puedes darle un descuento por porcentaje o un cupón, y la `Caja` no cambia. Poder usar distintas clases a través de la misma interfaz se llama **polimorfismo**.
+
+La otra forma sería crear `CajaVip`, `CajaDeNavidad`, y así una caja por cada descuento (**herencia**). Entregarle la regla como una pieza (**composición**) evita esa multiplicación.
+
+Verás reglas escritas así: `total -> total`. Es una **lambda**, una forma corta de escribir un método: recibe `total` y devuelve `total`. El capítulo 3 las explica a fondo.
 
 #### Ejemplos
 
@@ -231,9 +240,11 @@ VIP 15%: 8500
 
 #### Explicación
 
-A veces una interfaz no debería ser abierta para todo el mundo: en tu dominio de pagos existen exactamente tres medios válidos (`Efectivo`, `Tarjeta` y `Transferencia`). Con **`sealed interface ... permits ...`**, declaras explícitamente qué tipos pueden implementarla.
+Normalmente cualquier clase puede cumplir una interfaz. A veces no quieres eso: la tienda acepta exactamente efectivo, tarjeta y transferencia.
 
-La recompensa aparece al usar `switch`: como el compilador conoce el conjunto cerrado de subtipos, **no necesitas rama `default`**. Si el mes que viene agregas un cuarto medio de pago (`PSE`) a `permits`, el compilador marcará como error cada `switch` del proyecto donde olvidaste manejarlo.
+**`sealed interface MedioPago permits Efectivo, Tarjeta, Transferencia`** significa «solo estas tres pueden ser un medio de pago».
+
+La ventaja aparece en el `switch`: como Java conoce todos los casos, no hace falta `default`. Si mañana agregas un cuarto medio, cada `switch` que no lo atienda **deja de compilar**, y así no se te olvida ninguno.
 
 #### Ejemplos
 
@@ -241,14 +252,6 @@ La recompensa aparece al usar `switch`: como el compilador conoce el conjunto ce
 
 ```animacion
 j01-sealed
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart TD
-  MP["sealed interface MetodoPago"] --> Ef["record Efectivo"]
-  MP --> Ta["record Tarjeta"]
-  MP --> Tr["record Transferencia"]
 ```
 
 **Archivo — `DemoSealed.java`**
@@ -296,9 +299,13 @@ Transferencia Nequi ref TX-901
 
 #### Explicación
 
-Desde Java 21+, `switch` puede **desestructurar** directamente los componentes de un `record` dentro del `case` (`case PagoTarjeta(String f, int cuotas, long c)`) y añadir condiciones adicionales con **`when`** (guardas). Esto elimina bloques verbosos de `instanceof`, casts manuales y `if` anidados.
+En un `switch` puedes preguntar de qué tipo es un objeto y, a la vez, sacar sus datos:
 
-La regla de oro es el **orden de especificidad**: los casos con guarda `when` siempre deben ir antes del caso general del mismo tipo, o el compilador rechazará la rama inalcanzable (*dominated pattern*).
+`case Tarjeta(String franquicia, int cuotas, long monto)` se lee «si es una Tarjeta, guarda sus tres datos en estas variables».
+
+Con **`when`** agregas una condición: `case Tarjeta(...) when cuotas > 1` solo entra si además paga a varias cuotas.
+
+Java revisa los casos de arriba abajo, así que el caso con `when` va **antes** del caso sin condición. Al revés no compila, porque el segundo nunca se alcanzaría.
 
 #### Ejemplos
 
@@ -353,9 +360,11 @@ Tarjeta 3 cuotas: 2000
 
 #### Explicación
 
-Guardar estados de un pedido como `String` (`"CREADO"`, `"PAGADO"`) abre la puerta a errores tipográficos invisibles (`"ENTREGDO"`) y obliga a repartir `if` por todo el sistema para saber si un pedido puede cancelarse o reembolsarse.
+El estado de un pedido solo puede ser uno de unos pocos valores. Si lo guardas como texto, alguien puede escribir `"ENTREGDO"` y nadie avisa.
 
-En Java, un **`enum`** es una clase real con un número fijo de constantes. Puedes darle atributos `private final`, un constructor y métodos propios (`esCancelable()`, `requiereReembolso()`), concentrando la lógica de cada estado junto a su definición.
+Un **`enum`** es un tipo con una lista fija de valores: `CREADO`, `PAGADO`, `ENTREGADO`. Un valor mal escrito no compila.
+
+Además cada valor puede tener datos y métodos. Así la respuesta a «¿se puede cancelar?» vive junto a cada estado (`estado.esCancelable()`), en vez de repartirse en muchos `if` por el programa.
 
 #### Ejemplos
 
@@ -418,9 +427,9 @@ ENTREGADO -> cancelable=false, reembolso=false
 
 #### Explicación
 
-Un error muy frecuente es creer que poner `List<String>` dentro de un `record` lo vuelve automáticamente inmutable. El `record` solo hace `final` la **referencia** a la lista, no su contenido: si quien llamó al constructor conserva la referencia a su `ArrayList` y ejecuta `carrito.add("HACK-999")`, acaba de mutar tu pedido por detrás.
+Un `record` no deja reemplazar sus datos, pero si uno de ellos es una lista, **lo que hay dentro de la lista sí puede cambiar**. Quien creó el pedido conserva la lista original; si le agrega algo, el pedido también cambia.
 
-Para lograr **inmutabilidad real** (*deep/defensive copy*), reasignas el componente dentro del constructor compacto usando `List.copyOf(items)` (que crea una lista inmodificable y además rechaza `null`).
+Se arregla en el constructor compacto con `items = List.copyOf(items);`. Así el pedido se queda con su propia copia, que no admite cambios y rechaza valores `null` (vacíos, sin objeto).
 
 #### Ejemplos
 
@@ -474,9 +483,14 @@ Pedido protegido: [CAF-001, PAN-002]
 
 #### Explicación
 
-Cuando defines una clase dentro de otra en Java, tienes dos opciones: **clase anidada estática** (`static class Resumen`) o **clase interna no estática** (`class Resumen`). La diferencia parece cosmética, pero en memoria es enorme.
+Puedes declarar una clase dentro de otra. Hay dos formas:
 
-Una clase interna **sin `static`** recibe un campo oculto generado por el compilador llamado `this$0` que apunta al objeto contenedor completo. Si devuelves ese `Resumen` a una caché, retienes en RAM el objeto padre entero aunque ya no lo necesites. Por regla profesional: declara tus clases anidadas siempre como **`static`** salvo que realmente necesiten acceder a los campos de instancia del padre.
+- `static class Resumen`: es una clase normal, escrita dentro de otra para tenerlas juntas.
+- `class Resumen` (sin `static`): cada objeto `Resumen` guarda, sin que lo veas, una referencia al objeto que lo creó.
+
+Esa referencia oculta (el compilador la llama `this$0`) hace que, mientras guardes el resumen, Java no pueda liberar de la memoria el objeto grande que lo creó.
+
+Regla práctica: escribe `static`, salvo que la clase interna necesite usar los datos del objeto que la contiene.
 
 #### Ejemplos
 
