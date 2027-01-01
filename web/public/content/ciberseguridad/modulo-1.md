@@ -74,7 +74,7 @@ networks:
 ```
 
 ```bash
-cd redes && mkdir -p conf informes
+cd ~/labs/ciberseguridad/aurora-cyber/redes && mkdir -p conf informes
 docker compose build --quiet > informes/arranque.log 2>&1
 docker compose up -d >> informes/arranque.log 2>&1
 sleep 2

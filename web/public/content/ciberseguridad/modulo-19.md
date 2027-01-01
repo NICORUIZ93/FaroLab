@@ -102,7 +102,7 @@ networks:
 ```
 
 ```bash
-cd incidente && mkdir -p caso/evidencia informes
+cd ~/labs/ciberseguridad/aurora-cyber/incidente && mkdir -p caso/evidencia informes
 docker compose build --quiet > informes/arranque.log 2>&1
 docker compose up -d >> informes/arranque.log 2>&1
 sleep 2

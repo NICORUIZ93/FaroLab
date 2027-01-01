@@ -92,7 +92,7 @@ networks:
 ```
 
 ```bash
-cd registros && mkdir -p conf informes
+cd ~/labs/ciberseguridad/aurora-cyber/registros && mkdir -p conf informes
 docker compose build --quiet > informes/arranque.log 2>&1
 docker compose up -d >> informes/arranque.log 2>&1
 sleep 3

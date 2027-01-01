@@ -119,7 +119,7 @@ ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), Tienda).serve_forever()
 </details>
 
 ```bash
-cd web && mkdir -p informes
+cd ~/labs/ciberseguridad/aurora-cyber/web && mkdir -p informes
 pkill -f 'tienda.py' ; sleep 1
 (python3 tienda.py 8021 insegura > /dev/null 2>&1 &) ; (python3 tienda.py 8022 segura > /dev/null 2>&1 &) ; sleep 1
 curl -sv http://127.0.0.1:8021/productos 2>&1 | grep -E '^[<>] (GET|HTTP|User-Agent|Content-Type)|^\['

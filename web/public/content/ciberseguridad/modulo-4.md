@@ -53,7 +53,7 @@ print("mensaje original:", valido(b"pagar 500 a ana"), "· alterado:", valido(b"
 ```
 
 ```bash
-cd cripto && python3 -m venv .venv && .venv/bin/pip install --quiet --disable-pip-version-check cryptography==51.0.1
+cd ~/labs/ciberseguridad/aurora-cyber/cripto && python3 -m venv .venv && .venv/bin/pip install --quiet --disable-pip-version-check cryptography==51.0.1
 python3 basicos.py
 ```
 

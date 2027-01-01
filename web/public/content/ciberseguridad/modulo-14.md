@@ -72,7 +72,7 @@ services:
 ```
 
 ```bash
-cd hardening && mkdir -p conf informes
+cd ~/labs/ciberseguridad/aurora-cyber/hardening && mkdir -p conf informes
 docker compose up -d --build --quiet-pull > informes/arranque.log 2>&1
 sleep 3
 docker compose ps --format '{{.Service}} {{.State}}'

@@ -74,7 +74,7 @@ if __name__ == "__main__":
 ```
 
 ```bash
-cd herramientas && mkdir -p informes
+cd ~/labs/ciberseguridad/aurora-cyber/herramientas && mkdir -p informes
 pkill -f 'http.server 81' ; sleep 0.5
 (python3 -m http.server 8131 --bind 127.0.0.1 > /dev/null 2>&1 &) ; sleep 1
 python3 inventario.py 127.0.0.1 8100-8199 --guardar informes/base.json

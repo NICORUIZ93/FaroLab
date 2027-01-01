@@ -128,7 +128,7 @@ ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), API).serve_forever()
 </details>
 
 ```bash
-cd owasp && mkdir -p informes
+cd ~/labs/ciberseguridad/aurora-cyber/owasp && mkdir -p informes
 pkill -f 'api.py 80' ; sleep 0.5
 (python3 api.py 8051 insegura > /dev/null 2>&1 &) ; (python3 api.py 8052 segura > /dev/null 2> informes/errores.log &) ; sleep 1
 for p in 8051 8052; do curl -s -H 'Authorization: ficha-ana' http://127.0.0.1:$p/facturas/1; done

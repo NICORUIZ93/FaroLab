@@ -86,7 +86,7 @@ exec docker run --rm --platform linux/amd64 --network none -u "$(id -u):$(id -g)
 ```
 
 ```bash
-cd android && mkdir -p informes salida
+cd ~/labs/ciberseguridad/aurora-cyber/android && mkdir -p informes salida
 docker build --quiet --platform linux/amd64 -t aurora-android:17 entorno > /dev/null
 bash taller.sh bash -c 'aapt version | cut -d, -f1; java -version 2>&1 | head -1 | cut -d. -f1'
 ```

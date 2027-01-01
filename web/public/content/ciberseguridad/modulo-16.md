@@ -86,7 +86,7 @@ jq -r --arg i "$1" '[.Results[]?.Vulnerabilities[]?] as $v
 ```
 
 ```bash
-cd nube && mkdir -p informes
+cd ~/labs/ciberseguridad/aurora-cyber/nube && mkdir -p informes
 docker build --quiet -t aurora-facturas:mala mala > /dev/null
 bash escanear.sh aurora-facturas:mala
 ```
