@@ -221,7 +221,7 @@ Compila y funciona como siempre. Lo nuevo empieza en el tema 2: preguntarle a Sp
 
 #### Explicación
 
-**Qué es:** un edificio de oficinas donde cada empresa tiene su piso y su recepción. Para **Spring Modulith**, cada paquete directamente debajo del de la aplicación (`co.reparto.api.pedido`, `co.reparto.api.notificacion`) es un **módulo de aplicación** (application module). Lo que está en el paquete del módulo es su cara pública; los subpaquetes son internos.
+Para **Spring Modulith**, cada paquete directamente debajo del de la aplicación (`co.reparto.api.pedido`, `co.reparto.api.notificacion`) es un **módulo de aplicación** (application module). Lo que está en el paquete del módulo es su cara pública; los subpaquetes son internos.
 
 **Para qué sirve:** en Reparto, sin reglas, cualquier clase termina usando cualquier otra y cambiar el cálculo de tarifas rompe las notificaciones. Con módulos, ves qué módulos hay, qué beans tiene cada uno y de quién depende, y en el tema 3 una prueba lo vigila.
 
@@ -315,7 +315,7 @@ Siguen siendo dos módulos: un subpaquete no crea un módulo nuevo, sino una par
 
 #### Explicación
 
-**Qué es:** el inspector del edificio que revisa que nadie haya abierto puertas entre pisos. **verify()** revisa el código compilado y falla si hay **ciclos** entre módulos (A usa a B y B usa a A) o si un módulo usa algo interno de otro.
+**verify()** revisa el código compilado y falla si hay **ciclos** entre módulos (A usa a B y B usa a A) o si un módulo usa algo interno de otro.
 
 **Para qué sirve:** en Reparto, un ciclo entre `pedido` y `notificacion` significa que ya no puedes cambiar ni probar uno sin el otro. Como `verify()` es una prueba, el error aparece en `./gradlew test`, antes de llegar a producción, y dice exactamente qué método causa cada dependencia.
 
@@ -454,7 +454,7 @@ Compila y arranca, pero `verify()` encontró el ciclo `notificacion -> pedido ->
 
 #### Explicación
 
-**Qué es:** en vez de subir al piso de mensajería a pedir que avisen al cliente, `pedido` pone una nota en la cartelera: «se creó el pedido 1». Quien le interese, la lee. Un **evento** es un record que se publica con `ApplicationEventPublisher`; **@ApplicationModuleListener** marca el método de otro módulo que lo recibe después de que la transacción terminó bien.
+En vez de llamar al módulo de mensajería para avisar al cliente, `pedido` publica un evento: «se creó el pedido 1». Quien le interese, la lee. Un **evento** es un record que se publica con `ApplicationEventPublisher`; **@ApplicationModuleListener** marca el método de otro módulo que lo recibe después de que la transacción terminó bien.
 
 **Para qué sirve:** `pedido` ya no conoce a `notificacion`: solo publica `PedidoCreado`. Mañana un módulo de facturación escucha el mismo evento sin tocar `pedido`, y el ciclo del tema 3 desaparece.
 
@@ -643,7 +643,7 @@ BUILD SUCCESSFUL in 28s
 
 #### Explicación
 
-**Qué es:** empacar una mudanza poniendo lo que nunca cambia (los muebles) en cajas aparte de lo que cambia cada semana (la ropa). Una **imagen Docker** guarda la aplicación con su Java en capas. El modo **jarmode tools** del jar de Spring Boot separa el jar en cuatro capas, de la que menos cambia (`dependencies`) a la que más (`application`).
+Una **imagen Docker** guarda la aplicación con su Java en capas. El modo **jarmode tools** del jar de Spring Boot separa el jar en cuatro capas, de la que menos cambia (`dependencies`) a la que más (`application`).
 
 **Para qué sirve:** las librerías de Reparto pesan casi todo el jar y casi nunca cambian; tu código, poco y cambia siempre. Con capas, al cambiar una línea Docker reconstruye y sube solo la capa pequeña, y reutiliza las demás.
 
@@ -784,7 +784,7 @@ Las capas `dependencies`, `spring-boot-loader` y `snapshot-dependencies` salen `
 
 #### Explicación
 
-**Qué es:** el cocinero que deja picadas las verduras la noche anterior. **CDS** (Class Data Sharing) es una función de Java: en una **corrida de entrenamiento** guarda en un archivo (`.jsa`) las clases ya cargadas y analizadas, y en los arranques siguientes las lee de ahí en vez de procesarlas otra vez.
+**CDS** (Class Data Sharing) es una función de Java: en una **corrida de entrenamiento** guarda en un archivo (`.jsa`) las clases ya cargadas y analizadas, y en los arranques siguientes las lee de ahí en vez de procesarlas otra vez.
 
 **Para qué sirve:** cuando Reparto escala y levanta contenedores nuevos en horas pico, cada segundo de arranque cuenta. Spring Boot ayuda con `-Dspring.context.exit=onRefresh`: arranca la aplicación hasta el final de la configuración y se apaga sola, justo lo que necesita la corrida de entrenamiento.
 
@@ -1016,7 +1016,7 @@ hola desde nativo
 
 #### Explicación
 
-**Qué es:** entrar a la oficina de otra empresa por la puerta de servicio en vez de pasar por su recepción. Una clase en un subpaquete (`pedido.internal`) es **interna** del módulo `pedido`; si `notificacion` la usa, `verify()` falla con **depends on non-exposed type**.
+Una clase en un subpaquete (`pedido.internal`) es **interna** del módulo `pedido`; si `notificacion` la usa, `verify()` falla con **depends on non-exposed type**.
 
 **Para qué sirve reconocerlo:** Java no lo impide: la clase es `public` y compila. En Reparto pasa cuando alguien necesita la tarifa en las notificaciones y, para ir rápido, usa directamente la calculadora interna de `pedido`. El día que `pedido` cambie su cálculo, `notificacion` se rompe sin que nadie lo espere.
 

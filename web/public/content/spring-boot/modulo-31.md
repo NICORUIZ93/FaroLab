@@ -89,7 +89,7 @@ Spring Boot levantó el contenedor de PostgreSQL con Docker Compose, aplicó las
 
 #### Explicación
 
-**Qué es:** el domiciliario solo puede marcar «entregado» un paquete que lleva en la moto. Entregar es una **transición de estado** con una regla: un pedido pasa a `ENTREGADO` solo si está `ASIGNADO`. Si no, se rechaza con **409 Conflict**: la petición es válida, pero choca con el estado actual.
+Entregar es una **transición de estado** con una regla: un pedido pasa a `ENTREGADO` solo si está `ASIGNADO`. Si no, se rechaza con **409 Conflict**: la petición es válida, pero choca con el estado actual.
 
 **Para qué sirve:** sin la regla, alguien podría «entregar» un pedido que nadie ha recogido, o entregarlo dos veces, y los reportes de Reparto mentirían. Poniéndola dentro de `Pedido`, ningún controlador ni servicio se la puede saltar.
 
@@ -567,7 +567,7 @@ La primera vez pasa a `ENTREGADO`. La segunda, la regla de `Pedido` lanza la exc
 
 #### Explicación
 
-**Qué es:** cuando el domiciliario entrega, suena una campana y quien necesite saberlo se entera (el cliente, la facturación). Un **evento de aplicación** es un record que el servicio publica con `ApplicationEventPublisher`; **@TransactionalEventListener** lo recibe solo si la transacción se confirmó.
+Un **evento de aplicación** es un record que el servicio publica con `ApplicationEventPublisher`; **@TransactionalEventListener** lo recibe solo si la transacción se confirmó.
 
 **Para qué sirve:** `PedidoService` no tiene que saber a quién avisar. Y como el aviso espera al commit, en Reparto nunca se manda un SMS de «entregado» para una entrega que la base de datos deshizo.
 
@@ -856,7 +856,7 @@ BUILD SUCCESSFUL in 56s
 
 #### Explicación
 
-**Qué es:** el ensayo general antes del estreno: todo el elenco, en el escenario real. Una **prueba de punta a punta** (end-to-end) arranca la aplicación completa en un puerto libre (`RANDOM_PORT`), con PostgreSQL de verdad en Testcontainers, y le habla por HTTP como lo haría un cliente.
+Una **prueba de punta a punta** (end-to-end) arranca la aplicación completa en un puerto libre (`RANDOM_PORT`), con PostgreSQL de verdad en Testcontainers, y le habla por HTTP como lo haría un cliente.
 
 **Para qué sirve:** las pruebas de cada pieza no detectan que la seguridad bloquee un endpoint nuevo o que el JSON cambie de forma. Esta recorre el flujo de Reparto (token, conductor, pedido, asignar, entregar dos veces) y falla si cualquier eslabón se rompe.
 
@@ -980,7 +980,7 @@ Diecinueve pruebas: las quince del principio, dos del dominio, una del evento y 
 
 #### Explicación
 
-**Qué es:** después del ensayo, la función con público: tú haces de cliente con `curl`. Es el **recorrido manual** del flujo: pedir un token, crear un conductor, crear un pedido, asignarlo, entregarlo y consultar el resultado.
+Ahora tú haces de cliente con `curl`. Es el **recorrido manual** del flujo: pedir un token, crear un conductor, crear un pedido, asignarlo, entregarlo y consultar el resultado.
 
 **Para qué sirve:** ver con tus ojos cada respuesta JSON y cada línea del log ayuda a entender el sistema completo de Reparto, y es lo que harás cuando algo falle en producción y quieras reproducirlo.
 
@@ -1039,7 +1039,7 @@ El pedido 3 recorrió `CREADO` → `ASIGNADO` → `ENTREGADO`, la segunda entreg
 
 #### Explicación
 
-**Qué es:** mandar la aplicación en un contenedor sellado que funciona igual en cualquier servidor. La **imagen Docker** de `reparto-api` lleva Java 25 y el jar por capas (capítulo 22). PostgreSQL, Redis, RabbitMQ y Kafka van en otros contenedores, y una **red de Docker** los conecta por nombre.
+La **imagen Docker** de `reparto-api` lleva Java 25 y el jar por capas (capítulo 22). PostgreSQL, Redis, RabbitMQ y Kafka van en otros contenedores, y una **red de Docker** los conecta por nombre.
 
 **Para qué sirve:** en producción no hay `bootRun` ni Docker Compose de desarrollo (esa dependencia es `developmentOnly` y no entra al jar). La aplicación recibe la dirección de cada servicio con variables de entorno, como los secretos del capítulo 21.
 
@@ -1195,7 +1195,7 @@ Flyway aplicó las seis migraciones en la base nueva y la API respondió con el 
 
 #### Explicación
 
-**Qué es:** mudarte y seguir dando la dirección de la casa vieja. Con `bootRun`, Docker Compose le decía a Spring dónde estaba PostgreSQL. Dentro del contenedor esa ayuda no existe y, además, **localhost** es el propio contenedor, no tu computador.
+Con `bootRun`, Docker Compose le decía a Spring dónde estaba PostgreSQL. Dentro del contenedor esa ayuda no existe y, además, **localhost** es el propio contenedor, no tu computador.
 
 **Para qué sirve reconocerlo:** es el primer error de casi todos al llevar Reparto a Docker. Aparece de dos formas: sin URL, **Failed to configure a DataSource**; con `localhost`, **Connection to localhost:5432 refused**.
 

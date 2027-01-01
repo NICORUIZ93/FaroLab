@@ -90,7 +90,7 @@ HTTP/1.1 404
 
 #### Explicación
 
-**Qué es:** en una empresa de domicilios, la tabla de precios está pegada en la pared, no escrita en cada factura. Las **propiedades de configuración tipadas** (`@ConfigurationProperties`) son esa tabla: un record de Java cuyos campos Spring llena con los valores de `application.yml` que empiezan por un prefijo, como `reparto.`.
+Las **propiedades de configuración tipadas** (`@ConfigurationProperties`) son un record de Java cuyos campos Spring llena con los valores de `application.yml` que empiezan por un prefijo, como `reparto.`.
 
 **Para qué sirve:** si la tarifa base (5000) y el valor por kilómetro (800) están escritos en el código, subirlos exige compilar y desplegar otra vez. En el record, cambias `application.yml` (o una variable de entorno) y reinicias.
 
@@ -319,7 +319,7 @@ Ahora el tiempo máximo es 60 minutos. No compilaste nada distinto: cambió la c
 
 #### Explicación
 
-**Qué es:** antes de abrir el local, el administrador revisa que la tabla de precios no tenga un error de digitación. **`@Validated`** sobre el record de propiedades hace esa revisión al arrancar: aplica las mismas anotaciones de Bean Validation del capítulo 2 (`@Min`, `@NotBlank`…) a los valores de la configuración.
+**`@Validated`** sobre el record de propiedades revisa al arrancar: aplica las mismas anotaciones de Bean Validation del capítulo 2 (`@Min`, `@NotBlank`…) a los valores de la configuración.
 
 **Para qué sirve:** si alguien escribe `tarifa-base: 500` en vez de `5000`, sin validación Reparto cobraría mal cada envío hasta que alguien se diera cuenta. Con validación, la aplicación **no arranca** y te dice qué propiedad está mal, con su línea.
 
@@ -505,7 +505,7 @@ Las reglas siguen ahí; simplemente se cumplen.
 
 #### Explicación
 
-**Qué es:** un carro tiene tablero: velocidad, gasolina y luces de alerta, sin abrir el motor. **Spring Boot Actuator** le pone ese tablero a la aplicación: endpoints HTTP bajo `/actuator` que dicen si está sana (`/actuator/health`), qué es (`/actuator/info`) y mucho más.
+**Spring Boot Actuator** agrega a la aplicación endpoints HTTP bajo `/actuator` que dicen si está sana (`/actuator/health`), qué es (`/actuator/info`) y mucho más.
 
 **Para qué sirve:** cuando `reparto-api` corre en un servidor, el sistema que la vigila (Docker, Kubernetes o un balanceador) pregunta cada pocos segundos a `/actuator/health`. Si PostgreSQL se cae, la respuesta pasa a `DOWN` y el vigilante deja de mandarle pedidos.
 
@@ -918,7 +918,7 @@ $ curl -s localhost:8080/actuator/info
 
 #### Explicación
 
-**Qué es:** el contador de un torniquete del TransMilenio dice cuántas personas han pasado, sin que nadie las cuente a mano. **Micrometer** es la librería de métricas de Spring Boot: mide solo cuántas peticiones llegan, cuánto tardan y cuánta memoria se usa, y te deja crear tus propios contadores (`Counter`).
+**Micrometer** es la librería de métricas de Spring Boot: mide solo cuántas peticiones llegan, cuánto tardan y cuánta memoria se usa, y te deja crear tus propios contadores (`Counter`).
 
 **Para qué sirve:** a la gerencia de Reparto le importa cuántos pedidos se crean por hora. Con un contador `reparto.pedidos.creados`, ese número queda en `/actuator/metrics` (y de ahí en un tablero como Grafana), sin escribir consultas a la base de datos.
 
@@ -1130,7 +1130,7 @@ Dos pedidos, `COUNT` 2.0. El contador vive en memoria: al reiniciar la aplicaci�
 
 #### Explicación
 
-**Qué es:** una nota escrita a mano la entiende una persona; un formulario con casillas lo entiende también una máquina. Un **log estructurado** es el formulario: cada línea del log es un objeto JSON con campos fijos (`@timestamp`, `log.level`, `message`…) en vez de una frase.
+En un **log estructurado**, cada línea es un objeto JSON con campos fijos (`@timestamp`, `log.level`, `message`…) en vez de una frase.
 
 **Para qué sirve:** cuando `reparto-api` corre en varios servidores, los logs se juntan en una herramienta (Elasticsearch, Loki) que busca por campos: «todos los logs del pedido 7». Con texto libre esa búsqueda falla; con JSON es exacta.
 
@@ -1678,7 +1678,7 @@ curl -s 'localhost:16686/api/traces?service=tienda&limit=1' | grep -oE '"operati
 
 #### Explicación
 
-**Qué es:** el tablero del carro tiene el indicador, pero si está tapado con cinta no lo ves. Un endpoint de Actuator puede existir y estar **activo** (enabled) pero **no expuesto** (exposed) por HTTP; entonces la respuesta es `404 Not Found`, como si no existiera.
+Un endpoint de Actuator puede existir y estar **activo** (enabled) pero **no expuesto** (exposed) por HTTP; entonces la respuesta es `404 Not Found`, como si no existiera.
 
 **Para qué sirve:** reconocerlo evita buscar el problema donde no está (no es Spring Security: con usuario y clave también da `404`). El endpoint `loggers`, que cambia el nivel de los logs sin reiniciar, es útil para investigar un error de Reparto en producción, pero no sale en la web hasta que lo expones.
 

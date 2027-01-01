@@ -134,7 +134,7 @@ El servidor ya no es Tomcat sino **Netty**, un servidor que no bloquea hilos. Re
 
 #### Explicación
 
-**Qué es:** pedir un domicilio y recibir el número de guía: el paquete llegará después, y te avisan cuando llegue. Un **Mono** es una promesa de 0 o 1 valor que llegará más tarde; un **Flux**, de 0 a muchos valores. Ambos son de **Project Reactor**, la librería reactiva de Spring, y pueden terminar con un error.
+Un **Mono** es una promesa de 0 o 1 valor que llegará más tarde; un **Flux**, de 0 a muchos valores. Ambos son de **Project Reactor**, la librería reactiva de Spring, y pueden terminar con un error.
 
 **Para qué sirve:** en Reparto, buscar un pedido devuelve un `Mono<Pedido>` y listar devuelve un `Flux<Pedido>`. Mientras los datos llegan, el hilo queda libre para atender a otro cliente. Además, nada se ejecuta hasta que alguien se **suscribe** (subscribe): describes el trabajo y el framework decide cuándo correrlo.
 
@@ -296,7 +296,7 @@ La segunda prueba muestra que un error también es una señal: después de `5000
 
 #### Explicación
 
-**Qué es:** el mismo mesero de siempre, pero que no se queda parado junto a la cocina: toma el pedido, deja el número y atiende otra mesa. Un **controlador reactivo** es un `@RestController` cuyos métodos devuelven `Mono` o `Flux`; WebFlux se suscribe y escribe la respuesta cuando los datos están listos.
+Un **controlador reactivo** es un `@RestController` cuyos métodos devuelven `Mono` o `Flux`; WebFlux se suscribe y escribe la respuesta cuando los datos están listos.
 
 **Para qué sirve:** la API de Reparto puede atender miles de conexiones abiertas con pocos hilos, por ejemplo clientes que siguen su pedido en vivo. Con `Flux` y `text/event-stream` el servidor manda cada cambio de estado en cuanto ocurre.
 
@@ -500,7 +500,7 @@ Los tres eventos llegaron uno por segundo por la misma conexión (cada uno empie
 
 #### Explicación
 
-**Qué es:** llamar por teléfono a la transportadora para pedir un precio, sin quedarte pegado al teléfono: te devuelven la llamada. **WebClient** es el cliente HTTP reactivo de Spring: hace la petición y devuelve un `Mono` o un `Flux` con la respuesta.
+**WebClient** es el cliente HTTP reactivo de Spring: hace la petición y devuelve un `Mono` o un `Flux` con la respuesta.
 
 **Para qué sirve:** Reparto consulta la tarifa en un servicio de otra empresa. Si ese servicio se demora, un cliente bloqueante dejaría hilos esperando; WebClient no. Además, con `timeout` cortas la espera y con `onErrorResume` respondes algo útil en vez de un error 500.
 
@@ -743,7 +743,7 @@ Igual tarda 1 segundo, pero ahora la respuesta es un mensaje claro en vez de un 
 
 #### Explicación
 
-**Qué es:** dejar la orden en la ventanilla de la bodega y que te avisen cuando esté lista, en vez de esperar de pie. **R2DBC** (Reactive Relational Database Connectivity) es la forma reactiva de hablar con una base de datos SQL. **Spring Data R2DBC** te da repositorios que devuelven `Mono` y `Flux`.
+**R2DBC** (Reactive Relational Database Connectivity) es la forma reactiva de hablar con una base de datos SQL. **Spring Data R2DBC** te da repositorios que devuelven `Mono` y `Flux`.
 
 **Para qué sirve:** JDBC y JPA bloquean el hilo mientras la base responde; en WebFlux eso anula la ventaja de no bloquear. Con R2DBC, los pedidos de Reparto se leen y se guardan sin detener ningún hilo de Netty.
 
@@ -967,7 +967,7 @@ El JSON no trae `id`, así que `save` hace un `insert` y la base le pone el 3 (`
 
 #### Explicación
 
-**Qué es:** el mesero que se sienta a esperar en la cocina mientras las demás mesas no tienen quién las atienda. Llamar a **block()** convierte un `Mono` en su valor esperando de pie. Dentro de un hilo de Netty, Reactor lo prohíbe y lanza **IllegalStateException**.
+Llamar a **block()** convierte un `Mono` en su valor bloqueando el hilo. Dentro de un hilo de Netty, Reactor lo prohíbe y lanza **IllegalStateException**.
 
 **Para qué sirve reconocerlo:** es el error de quien viene de Spring MVC: «necesito la tarifa para seguir, así que la espero». En Reparto aparece al combinar el pedido de la base con la tarifa del servicio externo.
 

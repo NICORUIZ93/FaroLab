@@ -1,6 +1,6 @@
 # Módulo 27: Migraciones de base de datos con Flyway
 
-**Objetivo:** controlar el esquema de la base como controlas el código. Se abandona `ddl-auto=update` (dejar que Hibernate altere el esquema al vuelo) y se adoptan **migraciones versionadas** con **Flyway**: archivos `V1__`, `V2__` que se aplican en orden, quedan registradas en `flyway_schema_history` y hacen que desplegar sea **repetible y seguro**. Se mencionan las dos opciones del ecosistema (Flyway y Liquibase) y por qué el enfoque versionado es el estándar en producción.
+**Al terminar podrás** quitar `ddl-auto=update`, desplegar el esquema con migraciones de Flyway y comprobar que arrancar dos veces no repite ningún cambio.
 
 **Punto de partida:** un proyecto nuevo, que creas en el tema 1. Solo necesitas JDK 25 y `curl`; la base es H2, un archivo local, así que no hace falta Docker.
 
@@ -14,9 +14,11 @@
 
 #### Explicación
 
-En desarrollo es cómodo que Hibernate cree y altere las tablas solo (`spring.jpa.hibernate.ddl-auto=update`). En **producción es peligroso**: nadie sabe exactamente qué cambió, no hay forma de revisarlo antes ni de revertirlo, y dos entornos pueden acabar con esquemas distintos. La práctica profesional es tratar el esquema como código: cada cambio es un **archivo de migración versionado**.
+Lo que es una migración, cómo se nombran los archivos (`V1__`, `V2__`) y el error *checksum mismatch* ya los viste en el [capítulo 3](/curso/spring-boot/3). Aquí vas a lo nuevo: **reemplazar `ddl-auto`**.
 
-**Flyway** aplica esos archivos (`V1__crear_pedidos.sql`, `V2__agregar_estado.sql`) **en orden de versión**, una sola vez cada uno, y anota en una tabla de control (`flyway_schema_history`) cuáles ya corrieron. **Liquibase** es la alternativa equivalente (usa changelogs en XML/YAML/SQL); la idea es la misma. En Spring Boot basta la dependencia `flyway` y los scripts en `db/migration`: Boot ejecuta las migraciones al arrancar, antes de que la aplicación atienda peticiones.
+Con `spring.jpa.hibernate.ddl-auto=update`, Hibernate modifica las tablas por su cuenta al arrancar. En producción eso es peligroso: nadie revisa el cambio antes, no queda registrado y dos entornos pueden terminar con tablas distintas. La solución es apagarlo y dejar que solo las migraciones cambien el esquema.
+
+Existe otra herramienta parecida, **Liquibase**; la idea es la misma.
 
 #### Ejemplos
 
@@ -92,7 +94,9 @@ Successfully applied 2 migrations to schema "PUBLIC", now at version v2 (executi
 
 #### Explicación
 
-Un servicio real se despliega muchas veces: reinicios, varios pods en Kubernetes, rollbacks. Si cada arranque reaplicara las migraciones, la segunda vez fallaría (`CREATE TABLE` sobre una tabla que ya existe). Flyway evita eso gracias a `flyway_schema_history`: en cada arranque compara los scripts disponibles con los ya aplicados y **solo ejecuta los nuevos**. Si no hay nuevos, aplica **cero** y sigue. Esa propiedad —**idempotencia**— es lo que hace seguro automatizar `migrate()` en el arranque.
+Una aplicación se arranca muchas veces: reinicios, actualizaciones, varias copias. Si cada arranque repitiera `CREATE TABLE`, fallaría desde la segunda.
+
+No ocurre porque Flyway compara los archivos con lo anotado en `flyway_schema_history` y **ejecuta solo los nuevos**. Si no hay ninguno, no hace nada. Que repetir una operación no cambie el resultado se llama **idempotencia**. En este tema lo compruebas.
 
 #### Ejemplos
 

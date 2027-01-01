@@ -63,7 +63,7 @@ El pedido se guarda y el SMS sale en otro hilo, pero todo pasa dentro del mismo 
 
 #### Explicación
 
-**Qué es:** en una oficina de correos, las cartas llegan a una ventanilla que las reparte en casilleros según la dirección. En RabbitMQ, la ventanilla es el **exchange**, el casillero es la **cola** (queue) y la regla «las cartas con este rótulo van a este casillero» es el **binding**. El rótulo de cada mensaje se llama **routing key**.
+En RabbitMQ, el **exchange** recibe los mensajes y los reparte, la **cola** (queue) los guarda y el **binding** es la regla que dice a qué cola va cada uno. El rótulo de cada mensaje se llama **routing key**.
 
 **Para qué sirve:** quien publica no necesita saber quién lee. `reparto-api` manda los pedidos al exchange `reparto` con la clave `pedido.creado`; si mañana otro sistema también los quiere, se le crea otra cola con su binding, sin tocar el código que publica.
 
@@ -248,7 +248,7 @@ Al arrancar, la lista de colas está vacía: nadie se ha conectado todavía. Al 
 
 #### Explicación
 
-**Qué es:** `RabbitTemplate` es el buzón donde dejas las cartas: le das el exchange, la routing key y el mensaje, y él lo entrega a RabbitMQ. Su método más usado es `convertAndSend(...)`, que convierte tu objeto en bytes antes de enviarlo.
+`RabbitTemplate` envía mensajes: le das el exchange, la routing key y el mensaje, y él lo entrega a RabbitMQ. Su método más usado es `convertAndSend(...)`, que convierte tu objeto en bytes antes de enviarlo.
 
 **Para qué sirve:** cada pedido creado debe llegar a la cola del despacho. Con `RabbitTemplate`, `reparto-api` lo publica y sigue con lo suyo; el mensaje queda guardado en RabbitMQ aunque nadie lo esté leyendo todavía.
 
@@ -332,7 +332,7 @@ La cola tiene 2 mensajes: RabbitMQ los guarda hasta que alguien los lea. Si rein
 
 #### Explicación
 
-**Qué es:** **`@RabbitListener`** convierte un método en el lector de una cola: Spring se queda conectado a RabbitMQ y, cada vez que llega un mensaje, llama al método con él. Cuando el método termina sin error, Spring confirma (ack) y RabbitMQ borra el mensaje.
+**`@RabbitListener`** convierte un método en el lector de una cola: Spring se queda conectado a RabbitMQ y, cada vez que llega un mensaje, llama al método con él. Cuando el método termina sin error, Spring confirma (ack) y RabbitMQ borra el mensaje.
 
 **Para qué sirve:** el despacho de Reparto necesita enterarse de cada pedido para buscarle conductor. Con el listener, los mensajes que estaban esperando se procesan apenas arranca, y los nuevos, en cuanto llegan.
 
@@ -409,7 +409,7 @@ Al arrancar, el despacho leyó los 2 mensajes del tema 3 que esperaban en la col
 
 #### Explicación
 
-**Qué es:** un texto como «Pedido 5 de Ana Gómez» lo entiende una persona, pero el despacho tendría que recortarlo para sacar el número. Un **convertidor de mensajes** (`MessageConverter`) transforma objetos en bytes y de vuelta; el de JSON, `JacksonJsonMessageConverter`, manda el record `PedidoCreado` como JSON y lo reconstruye al otro lado.
+Un **convertidor de mensajes** (`MessageConverter`) transforma objetos en bytes y de vuelta; el de JSON, `JacksonJsonMessageConverter`, manda el record `PedidoCreado` como JSON y lo reconstruye al otro lado.
 
 **Para qué sirve:** el despacho necesita el id, el cliente y la dirección, cada uno en su campo. Con JSON, cualquier sistema (en Java o en otro lenguaje) puede leer el mensaje.
 
@@ -567,7 +567,7 @@ El despacho recibe un objeto con sus tres campos. Por dentro, el mensaje viaja c
 
 #### Explicación
 
-**Qué es:** las cartas con dirección imposible no se botan: van a un casillero de «devueltas» para que alguien las revise. Una **cola de mensajes muertos** (dead letter queue, DLQ) es ese casillero: cuando un mensaje se rechaza, RabbitMQ lo manda al **dead letter exchange** configurado en la cola, y de ahí a la DLQ.
+Una **cola de mensajes muertos** (dead letter queue, DLQ) guarda los mensajes que no se pudieron procesar: cuando un mensaje se rechaza, RabbitMQ lo manda al **dead letter exchange** configurado en la cola, y de ahí a la DLQ.
 
 **Para qué sirve:** Reparto no despacha a Soacha. Ese pedido no se puede procesar, pero tampoco se debe perder: queda en `pedidos.creados.dlq` para que una persona lo atienda, y la cola principal sigue fluyendo.
 
@@ -741,7 +741,7 @@ Ana Gómez se despachó; el pedido de Sofía Pardo se rechazó y quedó en `pedi
 
 #### Explicación
 
-**Qué es:** si el cartero no puede entregar una carta y la vuelve a poner encima de la pila, la vuelve a tomar enseguida, y otra vez, para siempre. Eso hace Spring AMQP por defecto cuando un listener lanza una excepción cualquiera: rechaza el mensaje **devolviéndolo a la cola** (requeue), y RabbitMQ se lo entrega de nuevo al instante.
+Por defecto, en Spring AMQP, cuando un listener lanza una excepción cualquiera: rechaza el mensaje **devolviéndolo a la cola** (requeue), y RabbitMQ se lo entrega de nuevo al instante.
 
 **Para qué sirve:** un solo mensaje con un dato raro llena el log con miles de errores por segundo y gasta CPU, y los mensajes que vienen detrás esperan. Reconocerlo a tiempo evita que una falla pequeña tumbe al despacho.
 

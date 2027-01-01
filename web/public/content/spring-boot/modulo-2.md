@@ -72,7 +72,7 @@ Connection: close
 
 #### Explicación
 
-**Qué es:** en un edificio, la dirección dice la calle y después el apartamento. **`@RequestMapping("/pedidos")`** sobre la clase pone la parte común de la dirección a todos sus métodos, y `@GetMapping`, `@PostMapping` o `@DeleteMapping` en cada método dicen el resto y el **método HTTP** (GET para leer, POST para crear, DELETE para borrar).
+**`@RequestMapping("/pedidos")`** sobre la clase pone la parte común de la dirección a todos sus métodos, y `@GetMapping`, `@PostMapping` o `@DeleteMapping` en cada método dicen el resto y el **método HTTP** (GET para leer, POST para crear, DELETE para borrar).
 
 **Para qué sirve:** todo lo de pedidos en `reparto-api` vive bajo `/pedidos`. Si mañana cambia a `/api/pedidos`, se cambia en un solo lugar. Y si alguien usa un método que no existe, Spring responde `405` sin que escribas nada.
 
@@ -279,7 +279,7 @@ Date: Wed, 09 Dec 2026 04:08:33 GMT
 
 #### Explicación
 
-**Qué es:** pedir «el pedido 3» o «los pedidos entregados». **`@PathVariable`** toma un valor que va dentro de la ruta (`/pedidos/3`, la ruta se declara como `/pedidos/{id}`). **`@RequestParam`** toma un valor de la **query string**, lo que va después del `?` (`/pedidos?estado=ENTREGADO`).
+**`@PathVariable`** toma un valor que va dentro de la ruta (`/pedidos/3`, la ruta se declara como `/pedidos/{id}`). **`@RequestParam`** toma un valor de la **query string**, lo que va después del `?` (`/pedidos?estado=ENTREGADO`).
 
 **Para qué sirve:** la app de Reparto necesita ver un pedido por su número y filtrar la lista por estado. Spring convierte el texto de la URL al tipo del parámetro (`long`, `EstadoPedido`) y, si no puede, responde `400` por ti.
 
@@ -551,7 +551,7 @@ Connection: close
 
 #### Explicación
 
-**Qué es:** el formulario que llenas en la ventanilla. **`@RequestBody`** le dice a Spring que convierta el **cuerpo** de la petición (el JSON que manda el cliente) en un objeto de Java. Con un **record** como `CrearPedidoRequest`, cada campo del JSON llena el campo del mismo nombre.
+**`@RequestBody`** le dice a Spring que convierta el **cuerpo** de la petición (el JSON que manda el cliente) en un objeto de Java. Con un **record** como `CrearPedidoRequest`, cada campo del JSON llena el campo del mismo nombre.
 
 **Para qué sirve:** para crear un pedido, la app manda cliente, dirección y valor. El record dice exactamente qué datos se aceptan: el cliente no puede mandar el `id` ni el `estado`, que los pone el servidor.
 
@@ -650,7 +650,7 @@ Se creó el pedido 4 sin cliente y gratis. Java solo revisa que los tipos coinci
 
 #### Explicación
 
-**Qué es:** el sobre de la respuesta, no solo la carta. **`ResponseEntity`** te deja elegir el **código de estado** y las **cabeceras**, además del cuerpo. Los más usados: `200 OK`, `201 Created` (se creó algo), `404 Not Found` (no existe) y `400 Bad Request` (la petición está mal).
+**`ResponseEntity`** te deja elegir el **código de estado** y las **cabeceras**, además del cuerpo. Los más usados: `200 OK`, `201 Created` (se creó algo), `404 Not Found` (no existe) y `400 Bad Request` (la petición está mal).
 
 **Para qué sirve:** la app de Reparto decide qué hacer según el código: con `201` lee la cabecera `Location` para saber dónde quedó el pedido nuevo, y con `404` muestra «ese pedido no existe» en vez de un error del servidor.
 
@@ -843,7 +843,7 @@ El pedido 9 ya no es un `500`: es un `404` sin cuerpo (`Content-Length: 0`). El 
 
 #### Explicación
 
-**Qué es:** el portero que revisa la boleta antes de dejar entrar. **Bean Validation** es el estándar de Java para escribir reglas sobre los campos con anotaciones: **`@NotBlank`** (texto no vacío), **`@Positive`** (número mayor que cero). **`@Valid`** delante de `@RequestBody` le pide a Spring revisar esas reglas antes de llamar a tu método.
+**Bean Validation** es el estándar de Java para escribir reglas sobre los campos con anotaciones: **`@NotBlank`** (texto no vacío), **`@Positive`** (número mayor que cero). **`@Valid`** delante de `@RequestBody` le pide a Spring revisar esas reglas antes de llamar a tu método.
 
 **Para qué sirve:** en el tema 4 entró un pedido sin cliente y gratis. Con las reglas en `CrearPedidoRequest`, un pedido así se rechaza con `400` y nunca llega a `PedidoService`.
 
@@ -1052,7 +1052,7 @@ Los mensajes en español están en el log (en la parte `default message`), pero 
 
 #### Explicación
 
-**Qué es:** una oficina de quejas con un formulario único. **`ProblemDetail`** es el formato estándar para errores de una API (el RFC 9457): un JSON con `status`, `title` y `detail`, con el tipo `application/problem+json`. Un **`@RestControllerAdvice`** es una clase que atrapa las excepciones de todos los controladores, con un método **`@ExceptionHandler`** por cada tipo.
+**`ProblemDetail`** es el formato estándar para errores de una API (el RFC 9457): un JSON con `status`, `title` y `detail`, con el tipo `application/problem+json`. Un **`@RestControllerAdvice`** es una clase que atrapa las excepciones de todos los controladores, con un método **`@ExceptionHandler`** por cada tipo.
 
 **Para qué sirve:** la app de Reparto lee los errores siempre igual: `404` con «No existe el pedido 9», `400` con la lista de campos que fallaron. El controlador queda limpio, sin `if` para cada error.
 
@@ -1525,7 +1525,7 @@ BUILD SUCCESSFUL
 
 #### Explicación
 
-**Qué es:** entregar el formulario con un renglón tachado: el portero no lo puede ni leer. Si el cuerpo no es un JSON válido (una coma de más, una comilla sin cerrar), Jackson no puede convertirlo y Spring responde **400** con «Failed to read request», antes de revisar ninguna regla. Si falta la cabecera `Content-Type: application/json`, la respuesta es **415**.
+Si el cuerpo no es un JSON válido (una coma de más, una comilla sin cerrar), Jackson no puede convertirlo y Spring responde **400** con «Failed to read request», antes de revisar ninguna regla. Si falta la cabecera `Content-Type: application/json`, la respuesta es **415**.
 
 **Para qué sirve reconocerlo:** en `reparto-api` es el error más frecuente al probar con `curl` o Postman. El código del controlador está bien: el problema es lo que se mandó.
 

@@ -118,7 +118,7 @@ Spring Boot arranca, crea la base H2 en memoria y el lanzador de jobs (`JobLaunc
 
 #### Explicación
 
-**Qué es:** piensa en la lista de tareas del cierre del día en una bodega: primero contar paquetes, después cerrar la caja. La lista completa es un **Job** (trabajo por lotes) y cada tarea es un **Step** (paso). El step más simple es un **Tasklet**: un bloque de código que se ejecuta una vez.
+Un **Job** es un trabajo por lotes completo y cada una de sus tareas es un **Step** (paso). El step más simple es un **Tasklet**: un bloque de código que se ejecuta una vez.
 
 **Para qué sirve:** Reparto necesita procesos que nadie dispara desde una pantalla: importar el archivo de la noche, cerrar el día. Con Job y Step, Spring Batch los ejecuta en orden, registra cuándo empezó y terminó cada paso y si salió bien (`COMPLETED`) o mal (`FAILED`).
 
@@ -264,7 +264,7 @@ BUILD SUCCESSFUL in 4s
 
 #### Explicación
 
-**Qué es:** cargar un camión de a 3 cajas por viaje, no de a una ni todas de golpe. Un **step por chunks** lee los datos uno por uno y, cuando junta un **chunk** (bloque) del tamaño que elegiste, los escribe todos juntos en una sola transacción.
+Un **step por chunks** lee los datos uno por uno y, cuando junta un **chunk** (bloque) del tamaño que elegiste, los escribe todos juntos en una sola transacción.
 
 **Para qué sirve:** si Reparto importara 10.000 pedidos en una sola transacción, un error en el último borraría todo el trabajo; si los guardara de a uno, sería muy lento. Con chunks de 100, cada bloque queda guardado y un error solo deshace el bloque en el que ocurrió.
 
@@ -358,7 +358,7 @@ Ahora son dos chunks: uno de 3 y otro de 2. El tamaño decide cuántos elementos
 
 #### Explicación
 
-**Qué es:** el que abre las cajas que llegan y saca los paquetes de a uno. Un **ItemReader** entrega un elemento cada vez que se le pide y `null` cuando ya no hay más. **FlatFileItemReader** es el lector de Spring Batch para archivos de texto, como un CSV: convierte cada línea en un objeto.
+Un **ItemReader** entrega un elemento cada vez que se le pide y `null` cuando ya no hay más. **FlatFileItemReader** es el lector de Spring Batch para archivos de texto, como un CSV: convierte cada línea en un objeto.
 
 **Para qué sirve:** el archivo de la empresa aliada trae una línea por pedido. Sin el lector tendrías que abrir el archivo, saltar el encabezado, partir cada línea por comas y convertir números a mano. Además, el lector recuerda en qué línea va, y eso permite reiniciar (tema 7).
 
@@ -559,7 +559,7 @@ La línea `launched with the following parameters` muestra el parámetro `archiv
 
 #### Explicación
 
-**Qué es:** la persona de la mitad de la banda que revisa cada paquete y le pega la etiqueta del precio. Un **ItemProcessor** recibe un elemento leído y devuelve otro (transformado). Si devuelve `null`, ese elemento se **filtra**: no llega al escritor.
+Un **ItemProcessor** recibe un elemento leído y devuelve otro (transformado). Si devuelve `null`, ese elemento se **filtra**: no llega al escritor.
 
 **Para qué sirve:** el CSV trae el peso pero no la tarifa, y algunos pedidos pesan más de lo que un domiciliario puede llevar. El procesador calcula la tarifa (5.000 más 2.000 por kilo) y descarta los de más de 50 kg, sin mezclar esa regla con la lectura ni con la escritura.
 
@@ -726,7 +726,7 @@ El pedido 3 no llega al escritor. Fíjate en el orden: Spring Batch primero lee 
 
 #### Explicación
 
-**Qué es:** el que sube las cajas al camión de a un viaje. Un **ItemWriter** recibe el chunk completo y lo guarda. **JdbcBatchItemWriter** lo inserta en la base de datos con una sola orden SQL repetida en lote (batch update), mucho más rápido que una por pedido.
+Un **ItemWriter** recibe el chunk completo y lo guarda. **JdbcBatchItemWriter** lo inserta en la base de datos con una sola orden SQL repetida en lote (batch update), mucho más rápido que una por pedido.
 
 **Para qué sirve:** imprimir en la consola no sirve para nada en Reparto: los pedidos deben quedar en la tabla `pedido` para poder asignarlos a un conductor. Además, Spring Batch guarda en sus tablas `BATCH_*` cuántos leyó, filtró y escribió, y así sabes qué pasó en cada ejecución.
 
@@ -993,7 +993,7 @@ BUILD SUCCESSFUL in 3s
 
 #### Explicación
 
-**Qué es:** si el camión se vara en el viaje 2, no vuelves a cargar el viaje 1: sigues desde el 2. Cuando un job termina `FAILED`, Spring Batch guarda en sus tablas hasta dónde llegó. **Reiniciar** (restart) es volver a ejecutarlo con los mismos parámetros: retoma desde el último chunk confirmado.
+Cuando un job termina `FAILED`, Spring Batch guarda en sus tablas hasta dónde llegó. **Reiniciar** (restart) es volver a ejecutarlo con los mismos parámetros: retoma desde el último chunk confirmado.
 
 **Para qué sirve:** si el archivo de la noche trae una línea dañada en el pedido 9.000, no quieres volver a insertar los 8.999 anteriores (se duplicarían). Corriges la línea, reinicias, y el job sigue donde iba.
 
@@ -1070,7 +1070,7 @@ La primera ejecución leyó 3 y escribió 2; la segunda (el reinicio) leyó solo
 
 #### Explicación
 
-**Qué es:** el sello de «pagado» en una factura: no se vuelve a cobrar. Un job con unos parámetros dados es una **JobInstance** (instancia del job). Si esa instancia ya terminó `COMPLETED`, Spring Batch no la deja correr otra vez y lanza **JobInstanceAlreadyCompleteException**.
+Un job con unos parámetros dados es una **JobInstance** (instancia del job). Si esa instancia ya terminó `COMPLETED`, Spring Batch no la deja correr otra vez y lanza **JobInstanceAlreadyCompleteException**.
 
 **Para qué sirve reconocerlo:** protege a Reparto de importar dos veces el mismo archivo. Pero sorprende cuando estás probando: ejecutas el mismo comando y la aplicación se cae en vez de importar.
 

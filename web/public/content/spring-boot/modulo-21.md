@@ -152,7 +152,7 @@ En los dos proyectos se borra `application.properties` y se usa `application.yml
 
 #### Explicación
 
-**Qué es:** en un edificio, la recepción revisa tu cédula y te entrega una manilla que dice a qué pisos puedes entrar; los guardias de cada piso solo miran la manilla. **OAuth 2.0** es ese acuerdo: un **servidor de autorización** entrega un **access token** (la manilla) con unos **scopes** (los pisos), y cada API lo revisa. **OpenID Connect** (OIDC) le agrega la identidad de la persona.
+**OAuth 2.0** funciona así: un **servidor de autorización** entrega un **access token** con unos **scopes**, y cada API lo revisa. **OpenID Connect** (OIDC) le agrega la identidad de la persona.
 
 **Para qué sirve:** las apps de Reparto ya no guardan claves de la API ni cada API maneja usuarios: piden un token a un solo servidor, que puede revocarlos, renovarlos y publicar sus llaves. En este capítulo se usa el flujo **client credentials**: una aplicación (no una persona) se identifica con su `client_id` y su secreto.
 
@@ -257,7 +257,7 @@ Una llave RSA con su identificador `kid`. Spring Authorization Server la genera 
 
 #### Explicación
 
-**Qué es:** la recepción del edificio ya instalada y funcionando. **Spring Authorization Server** es el proyecto de Spring que implementa el servidor de autorización de OAuth 2.1 y OpenID Connect: recibe las peticiones de token, revisa el cliente y su secreto, y firma un **JWT** (JSON Web Token) con su llave privada.
+**Spring Authorization Server** es el proyecto de Spring que implementa el servidor de autorización de OAuth 2.1 y OpenID Connect: recibe las peticiones de token, revisa el cliente y su secreto, y firma un **JWT** (JSON Web Token) con su llave privada.
 
 **Para qué sirve:** Reparto obtiene su propio servidor de tokens sin escribir criptografía a mano. Cada token dice quién lo pidió (`sub`), para qué API sirve, sus scopes, quién lo firmó (`iss`) y cuándo vence (`exp`).
 
@@ -329,7 +329,7 @@ El servidor no dice si falló el id o el secreto: solo `invalid_client` con esta
 
 #### Explicación
 
-**Qué es:** el guardia del piso, que no emite manillas, solo las revisa. Un **resource server** es una API que acepta un **Bearer token** en el encabezado `Authorization` y lo valida: firma, fecha de vencimiento y emisor. **issuer-uri** le dice cuál es el servidor de autorización en el que confía.
+Un **resource server** es una API que acepta un **Bearer token** en el encabezado `Authorization` y lo valida: firma, fecha de vencimiento y emisor. **issuer-uri** le dice cuál es el servidor de autorización en el que confía.
 
 **Para qué sirve:** `reparto-api` deja de manejar usuarios y claves: solo confía en los tokens firmados por `reparto-auth`. Con una sola propiedad, Spring Boot descarga las llaves públicas y protege todos los endpoints.
 
@@ -429,7 +429,7 @@ Otra vez 401, pero ahora con `error="invalid_token"` y la razón: el texto no es
 
 #### Explicación
 
-**Qué es:** dentro del piso, algunas puertas piden además una tarjeta especial. **@PreAuthorize** pone una regla sobre un método: antes de ejecutarlo, Spring evalúa una expresión, por ejemplo si el token tiene un scope. Cada scope llega como una **autoridad** con el prefijo `SCOPE_`.
+**@PreAuthorize** pone una regla sobre un método: antes de ejecutarlo, Spring evalúa una expresión, por ejemplo si el token tiene un scope. Cada scope llega como una **autoridad** con el prefijo `SCOPE_`.
 
 **Para qué sirve:** en Reparto, la app de seguimiento solo puede leer pedidos y la de ventas puede crearlos. Con `@PreAuthorize` cada método declara el permiso que necesita, al lado del código, y un token sin ese scope recibe **403 Forbidden**.
 
@@ -536,7 +536,7 @@ El mismo cliente pidió los dos scopes y el `POST` respondió **201 Created**.
 
 #### Explicación
 
-**Qué es:** no pegar la clave del cajero en la tarjeta. Un **secreto** (contraseña, clave de cliente, llave) no va escrito en los archivos del proyecto, porque esos archivos se suben a Git y los lee todo el equipo. Va en una **variable de entorno** del sistema donde corre la aplicación, y el código solo la nombra con `${...}`.
+Un **secreto** (contraseña, clave de cliente, llave) no va escrito en los archivos del proyecto, porque esos archivos se suben a Git y los lee todo el equipo. Va en una **variable de entorno** del sistema donde corre la aplicación, y el código solo la nombra con `${...}`.
 
 **Para qué sirve:** si `secreto-de-prueba` llega a GitHub, cualquiera puede pedir tokens de `app-reparto`. Con la variable de entorno, cada ambiente (tu computador, pruebas, producción) tiene su propio secreto y cambiarlo no exige tocar el código.
 
@@ -658,7 +658,7 @@ Ahora el olvido se nota al instante y con un mensaje claro, en vez de dejar abie
 
 #### Explicación
 
-**Qué es:** el guardia espera manillas de «Recepción Torre A» y la tuya dice «Recepción Torre A, entrada norte»: es la misma recepción, pero el texto no es igual y no te deja pasar. El resource server compara el `iss` del token, letra por letra, con su `issuer-uri`. Si no son idénticos, responde 401 con **The iss claim is not valid**.
+El resource server compara el `iss` del token, letra por letra, con su `issuer-uri`. Si no son idénticos, responde 401 con **The iss claim is not valid**.
 
 **Para qué sirve reconocerlo:** en Reparto pasa al escribir `127.0.0.1` en un lado y `localhost` en el otro, o al cambiar de puerto o de dominio en producción. Todo parece bien configurado y aun así cada petición da 401.
 

@@ -96,7 +96,7 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 #### Explicación
 
-**Qué es:** en la panadería, quien te atiende no se queda mirando el horno: le pasa la orden al panadero y atiende al siguiente cliente. **`@Async`** hace eso con un método: quien lo llama no espera; Spring lo pone en la fila de un **ejecutor de tareas** (task executor) y otro hilo lo corre.
+**`@Async`** se pone sobre un método: quien lo llama no espera; Spring lo pone en la fila de un **ejecutor de tareas** (task executor) y otro hilo lo corre.
 
 **Para qué sirve:** el cliente de Reparto no necesita esperar a que salga su SMS para saber que el pedido se creó. Con `@Async`, el `POST` responde enseguida y el SMS sale en paralelo.
 
@@ -222,7 +222,7 @@ Cada SMS va en su propio hilo (`task-1` y `task-2`) y los dos esperan a la vez: 
 
 #### Explicación
 
-**Qué es:** un hilo normal de Java (de **plataforma**) es caro: cada uno ocupa un hilo del sistema operativo, y por eso los servidores tienen pocos (Tomcat, 200). Un **hilo virtual** es liviano: Java crea miles y, mientras uno espera (la base de datos, el SMS, otro servicio), el hilo del sistema queda libre para otro.
+Un hilo normal de Java (de **plataforma**) es caro: cada uno ocupa un hilo del sistema operativo, y por eso los servidores tienen pocos (Tomcat, 200). Un **hilo virtual** es liviano: Java crea miles y, mientras uno espera (la base de datos, el SMS, otro servicio), el hilo del sistema queda libre para otro.
 
 **Para qué sirve:** casi todo lo que hace `reparto-api` es esperar: a PostgreSQL, a Redis, al servicio de zonas. Con hilos virtuales, esas esperas no bloquean hilos caros, y la misma máquina atiende muchas más peticiones a la vez.
 
@@ -364,7 +364,7 @@ Ahora el SMS corre en un `VirtualThread[#…,task-1]`, montado sobre un hilo del
 
 #### Explicación
 
-**Qué es:** si necesitas tres domicilios, no mandas uno, esperas que vuelva y mandas el siguiente: despachas los tres a la vez y esperas a que lleguen todos. Un **`CompletableFuture`** es la promesa de un resultado que llegará después; puedes lanzar varias y luego esperar a todas con `CompletableFuture.allOf(...)`.
+Un **`CompletableFuture`** es la promesa de un resultado que llegará después; puedes lanzar varias y luego esperar a todas con `CompletableFuture.allOf(...)`.
 
 **Para qué sirve:** comparar la tarifa en tres barrios exige tres consultas al servicio de zonas. Si cada una tarda 1 segundo y van en fila, son 3 segundos; en paralelo, poco más de 1.
 
@@ -573,7 +573,7 @@ Un poco más de 1 segundo para los tres: las consultas salieron juntas, cada una
 
 #### Explicación
 
-**Qué es:** el **MDC** (Mapped Diagnostic Context) es una libreta de notas pegada al hilo: guardas ahí un dato, como el código de la petición, y cada log de ese hilo lo puede mostrar. El problema es que la libreta es del hilo: cuando `@Async` pasa el trabajo a otro hilo, la libreta no viaja con él.
+El **MDC** (Mapped Diagnostic Context) guarda datos asociados al hilo actual: pones ahí un dato, como el código de la petición, y cada log de ese hilo lo puede mostrar. El problema es que ese dato pertenece al hilo: cuando `@Async` pasa el trabajo a otro hilo, el dato no viaja con él.
 
 **Para qué sirve:** si un cliente de Reparto dice «mi pedido falló», buscas en los logs por el código de su petición y ves todo lo que pasó. Si el log del SMS no tiene ese código, pierdes la pista justo en la parte asíncrona.
 
@@ -767,7 +767,7 @@ Ahora las tres líneas tienen el mismo código, aunque las del SMS corren en otr
 
 #### Explicación
 
-**Qué es:** es la autoinvocación del capítulo 8 otra vez. `@Async` también funciona con un proxy; si un método del bean llama a otro método `@Async` **del mismo bean** (`this.enviarSms(...)`), la llamada no pasa por el proxy y se ejecuta en el mismo hilo, esperando.
+`@Async` también funciona con un proxy; si un método del bean llama a otro método `@Async` **del mismo bean** (`this.enviarSms(...)`), la llamada no pasa por el proxy y se ejecuta en el mismo hilo, esperando.
 
 **Para qué sirve:** es fácil caer: separas el envío del SMS en un método aparte, le pones `@Async` y crees que ya es asíncrono. En Reparto, el `POST` vuelve a tardar 2 segundos y nadie entiende por qué.
 

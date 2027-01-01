@@ -65,7 +65,7 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 #### Explicación
 
-**Qué es:** cuando llamas a una empresa grande, no hablas directo con el gerente: primero contesta la secretaria, anota la llamada y luego te pasa. Un **proxy** es esa secretaria: un objeto que Spring crea con la misma forma de tu bean, se pone delante de él y hace trabajo extra antes y después de pasarle cada llamada.
+Un **proxy** es un objeto que Spring crea con la misma forma de tu bean, se pone delante de él y hace trabajo extra antes y después de pasarle cada llamada.
 
 **Para qué sirve:** así funciona `@Transactional` en `PedidoService`: el proxy abre la transacción, llama a `crear(...)` y luego confirma (commit) o deshace (rollback). Tu método no escribe ni una línea de transacciones. Los aspectos, `@Async` y `@Cacheable` usan el mismo truco.
 
@@ -207,7 +207,7 @@ Antes de entrar a `PedidoService.crear`, el proxy crea la transacción; cuando e
 
 #### Explicación
 
-**Qué es:** en un edificio, el celador anota la hora de entrada y de salida de todos, sin importar a qué oficina van. Un **aspecto** (`@Aspect`) es ese celador: código que se ejecuta alrededor de muchos métodos a la vez. Un **consejo** `@Around` envuelve la llamada: hace algo antes, la deja seguir con `proceed()` y hace algo después.
+Un **aspecto** (`@Aspect`) es código que se ejecuta alrededor de muchos métodos a la vez. Un **consejo** `@Around` envuelve la llamada: hace algo antes, la deja seguir con `proceed()` y hace algo después.
 
 **Para qué sirve:** medir cuánto tarda cada método de `PedidoService` escribiendo el cronómetro dentro de cada uno sería repetir el mismo código muchas veces. Con un aspecto, la medición está en un solo lugar y los métodos de Reparto siguen limpios.
 
@@ -589,7 +589,7 @@ Hubo tres peticiones y dos mediciones: `listar` ya no se mide porque no tiene `@
 
 #### Explicación
 
-**Qué es:** en el restaurante, el cocinero toca la campana cuando un plato está listo; no sabe quién lo va a llevar. Un **evento** de Spring es esa campana: un objeto (aquí, el record `PedidoCreado`) que un bean publica con `ApplicationEventPublisher`, y que reciben los métodos marcados con `@EventListener`.
+Un **evento** de Spring es un objeto (aquí, el record `PedidoCreado`) que un bean publica con `ApplicationEventPublisher`, y que reciben los métodos marcados con `@EventListener`.
 
 **Para qué sirve:** hoy `PedidoService` llama directo al `Notificador` para mandar el SMS; si mañana también hay que avisar a facturación y a estadísticas, cada cosa nueva lo obliga a cambiar. Con el evento, `PedidoService` solo avisa «se creó el pedido 9»; quien quiera enterarse escucha.
 
@@ -814,7 +814,7 @@ El lote falló en la base de datos y la transacción se deshizo: Marta Díaz no 
 
 #### Explicación
 
-**Qué es:** el mensajero no sale a entregar hasta que la caja confirma el pago. **`@TransactionalEventListener`** es un listener que espera: el evento se guarda y el método se ejecuta solo cuando la transacción termina bien (fase `AFTER_COMMIT`, la de por defecto). Si hay rollback, el evento se descarta.
+**`@TransactionalEventListener`** es un listener que espera: el evento se guarda y el método se ejecuta solo cuando la transacción termina bien (fase `AFTER_COMMIT`, la de por defecto). Si hay rollback, el evento se descarta.
 
 **Para qué sirve:** en Reparto no se debe avisar a un cliente de un pedido que no existe. Con este listener, el correo sale solo si el pedido de verdad quedó en PostgreSQL.
 
@@ -957,7 +957,7 @@ Primero `Committing JPA transaction` y después los dos SMS. El listener esperó
 
 #### Explicación
 
-**Qué es:** la alarma del celular suena cada mañana sin que la actives a mano. **`@Scheduled`** es esa alarma para un método: Spring lo ejecuta solo, cada cierto tiempo (`fixedRate`, `fixedDelay`) o a ciertas horas (`cron`), en un hilo aparte.
+**`@Scheduled`** hace que Spring ejecute un método solo, cada cierto tiempo (`fixedRate`, `fixedDelay`) o a ciertas horas (`cron`), en un hilo aparte.
 
 **Para qué sirve:** el jefe de despacho de Reparto quiere saber cada pocos segundos cuántos pedidos siguen sin conductor. En vez de que alguien llame a la API, la aplicación lo revisa y lo deja en el log.
 
@@ -1313,7 +1313,7 @@ BUILD SUCCESSFUL
 
 #### Explicación
 
-**Qué es:** si el gerente se llama a sí mismo por la línea interna, la secretaria no se entera y no anota nada. Cuando un método de un bean llama a otro método **del mismo bean** (`this.crear(...)`), la llamada no pasa por el proxy: es una **autoinvocación** (self-invocation). Ni aspectos, ni `@Async`, ni `@Cacheable` se aplican.
+Cuando un método de un bean llama a otro método **del mismo bean** (`this.crear(...)`), la llamada no pasa por el proxy: es una **autoinvocación** (self-invocation). Ni aspectos, ni `@Async`, ni `@Cacheable` se aplican.
 
 **Para qué sirve:** reconocerlo te ahorra horas de pensar que una anotación «no funciona». En Reparto, `crearVarios` llama a `crear` dentro de `PedidoService` (con `this::crear`), y por eso `@Medido` no mide nada en los lotes.
 

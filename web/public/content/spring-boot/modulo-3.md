@@ -68,7 +68,7 @@ No hubo SMS al arrancar: los pedidos de ejemplo ya estaban guardados de una ejec
 
 #### Explicación
 
-**Qué es:** en vez de instalar la base de datos en tu computador, la pides en una caja lista para usar. **Docker** corre programas en **contenedores** (cajas aisladas que traen todo lo que necesitan). **Docker Compose** lee un archivo `compose.yaml` que dice qué contenedores levantar. **`spring-boot-docker-compose`** hace que `bootRun` lo levante por ti y se conecte solo.
+**Docker** corre programas en **contenedores** (cajas aisladas que traen todo lo que necesitan). **Docker Compose** lee un archivo `compose.yaml` que dice qué contenedores levantar. **`spring-boot-docker-compose`** hace que `bootRun` lo levante por ti y se conecte solo.
 
 **Para qué sirve:** cualquiera que clone `reparto-api` tiene el mismo PostgreSQL 17 con un comando, sin instalar ni configurar usuario y clave a mano. Spring Boot lee el usuario, la clave y el puerto del `compose.yaml`.
 
@@ -190,7 +190,7 @@ El nombre del contenedor sale de la carpeta del proyecto (`reparto-api`) y del s
 
 #### Explicación
 
-**Qué es:** el teléfono y la llamada. Un **`DataSource`** es el objeto que entrega conexiones a la base de datos; Spring Boot crea uno con **HikariCP**, un **pool** que deja varias conexiones abiertas para reusarlas. **`JdbcClient`** es la forma moderna de Spring para mandar SQL y leer el resultado: `sql(...)`, `param(...)`, `query(...)`.
+Un **`DataSource`** es el objeto que entrega conexiones a la base de datos; Spring Boot crea uno con **HikariCP**, un **pool** que deja varias conexiones abiertas para reusarlas. **`JdbcClient`** es la forma moderna de Spring para mandar SQL y leer el resultado: `sql(...)`, `param(...)`, `query(...)`.
 
 **Para qué sirve:** `reparto-api` necesita leer y escribir pedidos con SQL. Abrir una conexión nueva por cada petición sería lento; el pool las reutiliza. Con `JdbcClient` escribes la consulta y recibes objetos de Java, sin manejar `ResultSet` a mano.
 
@@ -322,7 +322,7 @@ Tablas en el esquema public: 0
 
 #### Explicación
 
-**Qué es:** el historial de remodelaciones de una casa, con fecha y en orden. Una **migración** es un archivo SQL con un cambio a la base (crear una tabla, agregar un índice). **Flyway** ejecuta las migraciones en orden por su número (`V1__`, `V2__`) y anota en la tabla `flyway_schema_history` cuáles ya aplicó, para no repetirlas.
+Una **migración** es un archivo SQL con un cambio a la base (crear una tabla, agregar un índice). **Flyway** ejecuta las migraciones en orden por su número (`V1__`, `V2__`) y anota en la tabla `flyway_schema_history` cuáles ya aplicó, para no repetirlas.
 
 **Para qué sirve:** la base de `reparto-api` en tu computador, en el de tu compañero y en producción debe tener las mismas tablas. Con Flyway, cada uno arranca la aplicación y su base queda al día sola.
 
@@ -472,7 +472,7 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 #### Explicación
 
-**Qué es:** el archivador de la oficina: solo él sabe en qué cajón va cada papel. Un **repositorio** es la clase que guarda y busca objetos en la base. **`@Repository`** es como `@Service`, pero dice que la clase habla con la base de datos, y Spring traduce sus errores de SQL a excepciones propias.
+Un **repositorio** es la clase que guarda y busca objetos en la base. **`@Repository`** es como `@Service`, pero dice que la clase habla con la base de datos, y Spring traduce sus errores de SQL a excepciones propias.
 
 **Para qué sirve:** `PedidoService` no debe saber SQL. `PedidoRepository` lo esconde: el servicio pide `guardar` o `buscar` y recibe un `Pedido`. Ahora los pedidos de Reparto sobreviven a un reinicio.
 
@@ -708,7 +708,7 @@ No hay SMS al arrancar: `PedidosDeEjemplo` vio que la tabla ya tenía pedidos. E
 
 #### Explicación
 
-**Qué es:** una transferencia bancaria: o se descuenta de una cuenta y se suma a la otra, o no pasa nada. Una **transacción** agrupa varias operaciones de la base para que se guarden todas o ninguna. **`@Transactional`** en un método hace que Spring abra una transacción al entrar y la confirme al salir; si sale una excepción, hace **rollback** (deshace todo).
+Una **transacción** agrupa varias operaciones de la base para que se guarden todas o ninguna. **`@Transactional`** en un método hace que Spring abra una transacción al entrar y la confirme al salir; si sale una excepción, hace **rollback** (deshace todo).
 
 **Para qué sirve:** un restaurante manda un lote de pedidos a `reparto-api`. Si el segundo está mal, el primero no debe quedar guardado a medias: el restaurante reintentaría y lo duplicaría.
 
@@ -1191,7 +1191,7 @@ BUILD SUCCESSFUL
 
 #### Explicación
 
-**Qué es:** reescribir a escondidas una página del historial de la remodelación. Flyway guarda un **checksum** (un número calculado con el contenido) de cada migración aplicada. Si cambias un archivo que ya se aplicó, el número no coincide y Flyway detiene el arranque con **Migration checksum mismatch**.
+Flyway guarda un **checksum** (un número calculado con el contenido) de cada migración aplicada. Si cambias un archivo que ya se aplicó, el número no coincide y Flyway detiene el arranque con **Migration checksum mismatch**.
 
 **Para qué sirve reconocerlo:** en `reparto-api` pasa cuando agregas algo a `V1__crear_pedidos.sql` en vez de crear una migración nueva. Las bases que ya tenían la versión 1 nunca recibirían el cambio, por eso Flyway se niega a seguir.
 

@@ -120,7 +120,7 @@ Tomcat arrancó, pero `/graphql` responde 404: Spring for GraphQL solo publica e
 
 #### Explicación
 
-**Qué es:** la carta del restaurante: dice qué platos existen y qué trae cada uno, y nadie puede pedir algo que no esté ahí. El **esquema** (schema) es un archivo `.graphqls` que declara los **tipos** (como `Pedido`), sus campos y las operaciones de entrada: `type Query` para leer y `type Mutation` para cambiar datos.
+El **esquema** (schema) es un archivo `.graphqls` que declara los **tipos** (como `Pedido`), sus campos y las operaciones de entrada: `type Query` para leer y `type Mutation` para cambiar datos.
 
 **Para qué sirve:** es el contrato entre Reparto y las aplicaciones que lo usan. Con `!` dices que un campo nunca es nulo; con `[Pedido!]!`, una lista. Spring compara el esquema con tu código al arrancar y avisa qué campos no tienen quién los responda.
 
@@ -179,7 +179,7 @@ La consulta es válida (el campo existe en el esquema), pero como nadie lo resol
 
 #### Explicación
 
-**Qué es:** el cocinero encargado de un plato de la carta. **@QueryMapping** marca un método de un `@Controller` como el que responde el campo de `Query` con el mismo nombre. **@Argument** le pasa los argumentos de la consulta, como el `id`.
+**@QueryMapping** marca un método de un `@Controller` como el que responde el campo de `Query` con el mismo nombre. **@Argument** le pasa los argumentos de la consulta, como el `id`.
 
 **Para qué sirve:** cada campo de `Query` en Reparto (`pedidos`, `pedido(id)`) necesita un método que traiga los datos. Lo demás lo hace Spring: lee la consulta, llama al método y devuelve solo los campos que el cliente pidió.
 
@@ -352,7 +352,7 @@ Spring convierte el `ID` `2` en el `Long` del parámetro. El pedido 9 no existe 
 
 #### Explicación
 
-**Qué es:** en la carta, el plato trae un acompañante que prepara otra estación de la cocina. **@SchemaMapping** marca el método que resuelve un campo de un tipo (no de `Query`), por ejemplo el `conductor` de un `Pedido`. Recibe el objeto padre y devuelve el valor del campo.
+**@SchemaMapping** marca el método que resuelve un campo de un tipo (no de `Query`), por ejemplo el `conductor` de un `Pedido`. Recibe el objeto padre y devuelve el valor del campo.
 
 **Para qué sirve:** el pedido de Reparto solo guarda `conductorId`, pero el cliente quiere ver el nombre y la placa del conductor. Con `@SchemaMapping` ese dato se busca solo cuando la consulta lo pide; si no lo pide, no se consulta nada.
 
@@ -512,7 +512,7 @@ El log no tiene ninguna línea nueva de `Consulta`: el método `conductor` no se
 
 #### Explicación
 
-**Qué es:** el formulario para hacer un pedido nuevo en el restaurante. Una **mutación** (mutation) es una operación que cambia datos; se declara en `type Mutation`. **@MutationMapping** marca el método que la ejecuta. Los datos de entrada se agrupan en un tipo `input`.
+Una **mutación** (mutation) es una operación que cambia datos; se declara en `type Mutation`. **@MutationMapping** marca el método que la ejecuta. Los datos de entrada se agrupan en un tipo `input`.
 
 **Para qué sirve:** la aplicación de Reparto debe poder crear pedidos por GraphQL, no solo leerlos. Y como la mutación devuelve un `Pedido`, el cliente pide de una vez los campos que quiere del pedido recién creado.
 
@@ -651,7 +651,7 @@ La consulta queda fija y solo cambian las variables. Así se evitan errores al e
 
 #### Explicación
 
-**Qué es:** el mesero que va a la cocina una vez por cada plato de la mesa, en vez de llevar la lista completa de una vez. Eso es el **problema N+1**: una consulta trae N pedidos y después se hace una consulta más por cada uno. **@BatchMapping** junta todos los pedidos y resuelve el campo con una sola llamada.
+El **problema N+1** es este: una consulta trae N pedidos y después se hace una consulta más por cada uno. **@BatchMapping** junta todos los pedidos y resuelve el campo con una sola llamada.
 
 **Para qué sirve:** si la aplicación de Reparto lista 100 pedidos con su conductor, `@SchemaMapping` haría 100 búsquedas de conductores. Con `@BatchMapping` hace una, con todos los ids. Por dentro usa un **DataLoader**, el mecanismo de GraphQL Java para agrupar.
 
@@ -782,7 +782,7 @@ La respuesta es idéntica, pero hubo una sola consulta con los ids sin repetir, 
 
 #### Explicación
 
-**Qué es:** pedir en el restaurante un plato que no está en la carta: el mesero ni siquiera va a la cocina. Si una consulta pide un campo que el esquema no declara, GraphQL la rechaza antes de ejecutarla con un **error de validación** `FieldUndefined`.
+Si una consulta pide un campo que el esquema no declara, GraphQL la rechaza antes de ejecutarla con un **error de validación** `FieldUndefined`.
 
 **Para qué sirve reconocerlo:** en Reparto pasa cuando la aplicación móvil pide un campo nuevo (el `telefono` del conductor) que alguien agregó al record de Java pero no al esquema, o al revés. El mensaje dice el campo, el tipo y la posición exacta en la consulta.
 

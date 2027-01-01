@@ -142,7 +142,7 @@ En una terminal, `java ServicioZonas.java` lo arranca (desde la carpeta `servici
 
 #### Explicación
 
-**Qué es:** para pedir un dato a otra empresa, llamas por teléfono, dices qué necesitas y anotas la respuesta. **`RestClient`** es el teléfono de Spring para HTTP: armas la petición (`get()`, `uri(...)`), la envías (`retrieve()`) y conviertes el JSON de la respuesta en un objeto de Java (`body(Zona.class)`).
+**`RestClient`** es el cliente HTTP de Spring: armas la petición (`get()`, `uri(...)`), la envías (`retrieve()`) y conviertes el JSON de la respuesta en un objeto de Java (`body(Zona.class)`).
 
 **Para qué sirve:** `reparto-api` necesita el recargo de cada barrio, y ese dato vive en el servicio de zonas. Sin un cliente HTTP tendrías que copiar la tabla de zonas y mantenerla a mano en dos lugares.
 
@@ -418,7 +418,7 @@ El servicio de zonas respondió `404`; `RestClient` lo convierte en la excepció
 
 #### Explicación
 
-**Qué es:** si llamas y nadie contesta en diez timbres, cuelgas; si contestan pero te dejan en espera media hora, también cuelgas. Un cliente HTTP tiene dos límites así: el **connect-timeout** (cuánto esperar para conectarse) y el **read-timeout** (cuánto esperar la respuesta una vez conectado).
+Un cliente HTTP tiene dos límites así: el **connect-timeout** (cuánto esperar para conectarse) y el **read-timeout** (cuánto esperar la respuesta una vez conectado).
 
 **Para qué sirve:** si el servicio de zonas se pone lento, cada petición a `/tarifas` se queda esperando con él, y los clientes de Reparto ven la aplicación «pegada». Con un límite, `reparto-api` se rinde a tiempo y responde algo.
 
@@ -551,7 +551,7 @@ A los 2 segundos `reparto-api` deja de esperar: `ResourceAccessException` con la
 
 #### Explicación
 
-**Qué es:** si la línea está ocupada, vuelves a marcar en un momento. **`@Retryable`** hace eso con un método: si lanza ciertas excepciones, Spring lo vuelve a llamar, con una pausa entre intentos. Es nuevo en **Spring Framework 7** (paquete `org.springframework.resilience.annotation`) y se enciende con `@EnableResilientMethods`.
+**`@Retryable`** se pone sobre un método: si lanza ciertas excepciones, Spring lo vuelve a llamar, con una pausa entre intentos. Es nuevo en **Spring Framework 7** (paquete `org.springframework.resilience.annotation`) y se enciende con `@EnableResilientMethods`.
 
 **Para qué sirve:** el servicio de zonas a veces responde `503 Service Unavailable` por un instante. Sin reintentos, esa falla pasajera llega como `500` al cliente de Reparto. Con dos o tres reintentos, casi siempre la segunda llamada funciona.
 
@@ -723,7 +723,7 @@ Para Chapinero: el intento original y 3 reintentos (`maxRetries = 3`), y luego `
 
 #### Explicación
 
-**Qué es:** si cada día preguntas el mismo número de teléfono, terminas anotándolo en una libreta. Una **caché** es esa libreta: guarda el resultado de un método según sus parámetros. **`@Cacheable("zonas")`** busca primero en la caché y solo llama al método si no lo encuentra; **`@CacheEvict`** borra lo guardado.
+Una **caché** guarda el resultado de un método según sus parámetros. **`@Cacheable("zonas")`** busca primero en la caché y solo llama al método si no lo encuentra; **`@CacheEvict`** borra lo guardado.
 
 **Para qué sirve:** la zona de Chapinero no cambia cada minuto. Preguntarla en cada tarifa gasta tiempo y carga al servicio de zonas. Con caché, la primera tarifa la consulta y las siguientes la leen de memoria.
 
@@ -1012,7 +1012,7 @@ Antes de vaciar, una sola petición al servicio; después del `DELETE` (respuest
 
 #### Explicación
 
-**Qué es:** la libreta de la caché, hasta ahora, está en el bolsillo de `reparto-api`: si reinicias, se pierde, y si hay dos copias de la aplicación, cada una tiene la suya. **Redis** es una base de datos en memoria, muy rápida, que sirve de libreta compartida. Spring Boot la usa como caché solo con agregar su starter.
+Hasta ahora la caché está dentro de `reparto-api`: si reinicias, se pierde, y si hay dos copias de la aplicación, cada una tiene la suya. **Redis** es una base de datos en memoria, muy rápida, que sirve de caché compartida. Spring Boot la usa como caché solo con agregar su starter.
 
 **Para qué sirve:** con Redis, todas las copias de `reparto-api` comparten las zonas guardadas, sobreviven a un reinicio y cada entrada puede vencerse sola (TTL) para no usar recargos viejos.
 
@@ -1247,7 +1247,7 @@ La terminal del servicio de zonas sigue mostrando una sola petición: después d
 
 #### Explicación
 
-**Qué es:** si nunca decides cuántos timbres esperar, te quedas con el teléfono en la oreja para siempre. Por defecto, el `RestClient` que crea Spring Boot **no tiene read-timeout**: espera la respuesta lo que haga falta.
+Por defecto, el `RestClient` que crea Spring Boot **no tiene read-timeout**: espera la respuesta lo que haga falta.
 
 **Para qué sirve:** es un error que no se ve en desarrollo, porque todo responde rápido. Un día el servicio de zonas se pone lento y cada petición a `/tarifas` ocupa un hilo de `reparto-api` sin soltarlo; cuando se acaban, la aplicación entera deja de responder.
 

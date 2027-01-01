@@ -74,7 +74,7 @@ Date: Wed, 09 Dec 2026 03:50:43 GMT
 
 #### Explicación
 
-**Qué es:** para ver una película en un formato raro necesitas el reproductor que la entiende. El **JDK** (Java Development Kit) es el kit para programar en Java: trae `javac`, que traduce tu código, y `java`, que lo ejecuta. Spring Boot 4.2 es Java, así que sin JDK no arranca nada.
+El **JDK** (Java Development Kit) es el kit para programar en Java: trae `javac`, que traduce tu código, y `java`, que lo ejecuta. Spring Boot 4.2 es Java, así que sin JDK no arranca nada.
 
 **Para qué sirve:** `reparto-api` se compila y se ejecuta con Java 25, la versión de soporte largo (LTS) que usa este curso. Si tienes otra versión instalada, Gradle no encontrará la que pide el proyecto y el arranque falla.
 
@@ -134,11 +134,11 @@ Hola, Reparto: Java 25 funciona
 
 #### Explicación
 
-**Qué es:** en un restaurante, el comensal no entra a la cocina: le pide al mesero, el mesero va a la cocina y vuelve con el plato. Un **servidor web** es un programa que se queda escuchando en un **puerto** (una puerta numerada del computador, como la 8080) y responde peticiones **HTTP**. Una **API** es el menú de ese mesero: las direcciones que acepta y los datos que devuelve, casi siempre en **JSON**.
+Un **servidor web** es un programa que se queda escuchando en un **puerto** (una puerta numerada del computador, como la 8080) y responde peticiones **HTTP**. Una **API** es el conjunto de direcciones que acepta ese servidor y los datos que devuelve, casi siempre en **JSON**.
 
 **Para qué sirve:** la app del celular de Reparto no lee la base de datos; le pide a la API «dame los pedidos» con `GET /pedidos`. La API decide qué responder y con qué **código de estado**: `200` (todo bien) o `404` (no existe).
 
-**Cómo se hace:** primero ves un servidor que entrega un archivo, luego escribes un mesero de 20 líneas con Java puro. Ese trabajo es el que Spring Boot hará por ti.
+**Cómo se hace:** primero ves un servidor que entrega un archivo, luego escribes un servidor de 20 líneas con Java puro. Ese trabajo es el que Spring Boot hará por ti.
 
 #### Ejemplos
 
@@ -234,7 +234,7 @@ Connection: close
 
 #### Explicación
 
-**Qué es:** como pedir un mueble que llega con las piezas cortadas y los tornillos contados. **Spring Initializr** (start.spring.io) es la página oficial que arma un proyecto de Spring Boot listo para abrir: eliges el sistema de construcción, la versión de Java, el paquete y las **dependencias** (librerías), y descargas un `.zip`.
+**Spring Initializr** (start.spring.io) es la página oficial que arma un proyecto de Spring Boot listo para abrir: eliges el sistema de construcción, la versión de Java, el paquete y las **dependencias** (librerías), y descargas un `.zip`.
 
 **Para qué sirve:** armar a mano un proyecto exige saber qué versiones van juntas. Para `reparto-api`, la página entrega el `build.gradle.kts` correcto para Spring Boot 4.2.0, el wrapper de Gradle y la clase que arranca la aplicación.
 
@@ -292,7 +292,7 @@ $ unzip -q reparto-api.zip -d reparto-api && cd reparto-api && find . -type f -n
 
 #### Explicación
 
-**Qué es:** como la lista de ingredientes de una receta. **`build.gradle.kts`** es el archivo que le dice a **Gradle** (la herramienta que compila, prueba y empaqueta) qué plugins usar, qué versión de Java pedir y qué dependencias descargar. El `.kts` indica que está escrito en Kotlin.
+**`build.gradle.kts`** es el archivo que le dice a **Gradle** (la herramienta que compila, prueba y empaqueta) qué plugins usar, qué versión de Java pedir y qué dependencias descargar. El `.kts` indica que está escrito en Kotlin.
 
 **Para qué sirve:** en `reparto-api`, una sola línea (`spring-boot-starter-webmvc`) trae el servidor Tomcat, Spring MVC y Jackson para el JSON. Un **starter** es un paquete de dependencias que ya funcionan juntas. El código va en `src/main/java`, la configuración en `src/main/resources` y las pruebas en `src/test/java`.
 
@@ -398,7 +398,7 @@ Una línea en `build.gradle.kts` trajo el starter base de Spring Boot, el sistem
 
 #### Explicación
 
-**Qué es:** es el interruptor general de la casa. **`@SpringBootApplication`** marca la clase principal: le dice a Spring que busque las piezas del proyecto en ese paquete y sus subpaquetes, y que configure solo lo que encuentra (por ejemplo, un servidor web si está Spring Web). `SpringApplication.run` lo enciende todo.
+**`@SpringBootApplication`** marca la clase principal: le dice a Spring que busque las piezas del proyecto en ese paquete y sus subpaquetes, y que configure solo lo que encuentra (por ejemplo, un servidor web si está Spring Web). `SpringApplication.run` lo enciende todo.
 
 **Para qué sirve:** con esa clase y Spring Web, `reparto-api` ya es un servidor que escucha en el puerto 8080, sin escribir nada más. **`./gradlew bootRun`** compila y arranca la aplicación desde la terminal.
 
@@ -471,7 +471,7 @@ Responde `404`: el servidor funciona, pero todavía no hay ninguna dirección en
 
 #### Explicación
 
-**Qué es:** el mesero de verdad, con su menú. Un **`@RestController`** es una clase cuyos métodos responden peticiones HTTP; lo que el método devuelve es la respuesta. **`@GetMapping("/hola")`** dice qué dirección atiende ese método cuando la petición es `GET` (la de leer).
+Un **`@RestController`** es una clase cuyos métodos responden peticiones HTTP; lo que el método devuelve es la respuesta. **`@GetMapping("/hola")`** dice qué dirección atiende ese método cuando la petición es `GET` (la de leer).
 
 **Para qué sirve:** es la puerta de entrada de `reparto-api`. Lo que en el tema 3 eran 20 líneas con `HttpServer`, aquí son tres. Si el método devuelve un texto, responde texto; si devuelve una lista, Spring la convierte en JSON con Jackson.
 
@@ -582,7 +582,7 @@ Spring convirtió la `List<String>` en un arreglo JSON y puso `Content-Type: app
 
 #### Explicación
 
-**Qué es:** dos meseros no pueden pararse en la misma puerta. Un puerto solo lo puede usar un programa a la vez. Si ya hay algo escuchando en el 8080 (casi siempre, otra terminal con `bootRun` que olvidaste), el segundo arranque falla con **APPLICATION FAILED TO START** y «Port 8080 was already in use».
+Si ya hay algo escuchando en el 8080 (casi siempre, otra terminal con `bootRun` que olvidaste), el segundo arranque falla con **APPLICATION FAILED TO START** y «Port 8080 was already in use».
 
 **Para qué sirve reconocerlo:** en `reparto-api` vas a arrancar y detener la aplicación muchas veces por capítulo. Este mensaje no es un error de tu código: el código está bien, la puerta está ocupada.
 

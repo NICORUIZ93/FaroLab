@@ -70,7 +70,7 @@ Doce pruebas de cuatro tipos. Las que necesitan base de datos usan un PostgreSQL
 
 #### Explicación
 
-**Qué es:** la lista de chequeo del mecánico: cada punto se revisa y se marca bien o mal. **JUnit** es la librería que ejecuta las pruebas: cada método con **`@Test`** es una prueba. **AssertJ** escribe las revisiones como frases: `assertThat(estado).isEqualTo(ASIGNADO)`. Las dos vienen en `spring-boot-starter-webmvc-test`.
+**JUnit** es la librería que ejecuta las pruebas: cada método con **`@Test`** es una prueba. **AssertJ** escribe las revisiones como frases: `assertThat(estado).isEqualTo(ASIGNADO)`. Las dos vienen en `spring-boot-starter-webmvc-test`.
 
 **Para qué sirve:** la regla «asignar un conductor cambia el estado a ASIGNADO» está en `Pedido`. Una prueba sin Spring la revisa en milisegundos cada vez que cambias algo, y si alguien la daña, falla con un mensaje claro.
 
@@ -169,7 +169,7 @@ AssertJ dice qué esperaba (`ENTREGADO`), qué encontró (`ASIGNADO`) y en qué 
 
 #### Explicación
 
-**Qué es:** un simulacro de incendio en un edificio de verdad, no en una maqueta. **Testcontainers** es una librería que arranca contenedores de Docker desde las pruebas (aquí, PostgreSQL 17) y los borra al terminar. **`@ServiceConnection`** le dice a Spring Boot que tome de ese contenedor la URL, el usuario y la clave de la base.
+**Testcontainers** es una librería que arranca contenedores de Docker desde las pruebas (aquí, PostgreSQL 17) y los borra al terminar. **`@ServiceConnection`** le dice a Spring Boot que tome de ese contenedor la URL, el usuario y la clave de la base.
 
 **Para qué sirve:** las pruebas de `reparto-api` necesitan una base con las mismas tablas, los mismos tipos y las mismas reglas (`check (valor > 0)`) que producción. Docker Compose no se arranca en las pruebas, y una base en memoria no se comporta igual que PostgreSQL.
 
@@ -332,7 +332,7 @@ BUILD SUCCESSFUL in 25s
 
 #### Explicación
 
-**Qué es:** el ensayo general con la obra completa, escenario y luces incluidos. **`@SpringBootTest`** arranca toda la aplicación (todos los beans, la configuración y la base) dentro de la prueba. Con **`@Autowired`** en un campo, la prueba pide al contenedor los beans que va a usar.
+**`@SpringBootTest`** arranca toda la aplicación (todos los beans, la configuración y la base) dentro de la prueba. Con **`@Autowired`** en un campo, la prueba pide al contenedor los beans que va a usar.
 
 **Para qué sirve:** en `reparto-api`, crear un pedido pasa por el servicio, el repositorio, Hibernate, Flyway y PostgreSQL. Solo una prueba con todo junto demuestra que las piezas encajan: que el estado se guarda como texto, que la relación con el conductor funciona y que la excepción sale cuando debe.
 
@@ -430,7 +430,7 @@ Las tres pruebas usaron el mismo contexto de Spring y el mismo contenedor: Sprin
 
 #### Explicación
 
-**Qué es:** probar el mostrador sin abrir la cocina. **`@WebMvcTest(PedidoController.class)`** arranca solo la capa web: ese controlador, la conversión a JSON, la validación y `ManejadorDeErrores`; ni servicios ni base de datos. **`MockMvcTester`** hace peticiones de mentira al controlador, sin servidor, y revisa la respuesta con AssertJ.
+**`@WebMvcTest(PedidoController.class)`** arranca solo la capa web: ese controlador, la conversión a JSON, la validación y `ManejadorDeErrores`; ni servicios ni base de datos. **`MockMvcTester`** hace peticiones de mentira al controlador, sin servidor, y revisa la respuesta con AssertJ.
 
 **Para qué sirve:** las reglas web de `reparto-api` (que `/pedidos/1` responda JSON, que un pedido sin cliente dé `400` con el mensaje en español) se prueban en segundos, sin Docker. Como el servicio no existe en esta prueba, se reemplaza por un **mock**: un objeto de mentira que responde lo que tú le digas.
 
@@ -520,7 +520,7 @@ Las dos pruebas pasan sin base de datos ni Docker. El `400` y el mensaje «el cl
 
 #### Explicación
 
-**Qué es:** el actor de reemplazo que dice exactamente las líneas que le das. **`@MockitoBean`** pone en el contenedor de la prueba un mock de **Mockito** en lugar del bean real. Con `given(...).willReturn(...)` o `willThrow(...)` decides qué responde, y con `then(...).should()` revisas cómo lo llamaron.
+**`@MockitoBean`** pone en el contenedor de la prueba un mock de **Mockito** en lugar del bean real. Con `given(...).willReturn(...)` o `willThrow(...)` decides qué responde, y con `then(...).should()` revisas cómo lo llamaron.
 
 **Para qué sirve:** con un mock pruebas casos difíciles de armar en `reparto-api`, como que el servicio lance `PedidoNoEncontradoException`, y compruebas que el controlador le pasó al servicio los datos correctos.
 
@@ -642,7 +642,7 @@ La prueba del `404` demuestra que `ManejadorDeErrores` convierte la excepción e
 
 #### Explicación
 
-**Qué es:** probar solo el archivador, sin oficina alrededor. **`@DataJpaTest`** arranca solo la capa de datos: entidades, repositorios, Hibernate y Flyway. Cada prueba corre dentro de una transacción que se deshace al final, así que no deja datos.
+**`@DataJpaTest`** arranca solo la capa de datos: entidades, repositorios, Hibernate y Flyway. Cada prueba corre dentro de una transacción que se deshace al final, así que no deja datos.
 
 **Para qué sirve:** en `reparto-api`, las consultas derivadas y los `@Query` pueden fallar por un nombre o un JPQL mal escrito. Esta prueba los ejecuta contra PostgreSQL, más rápido que `@SpringBootTest` porque no carga la web ni los servicios.
 
@@ -713,7 +713,7 @@ La prueba usó el PostgreSQL de Testcontainers, no una base en memoria: en el re
 
 #### Explicación
 
-**Qué es:** el ensayo se cancela porque falta un actor. «Failed to load ApplicationContext» quiere decir que Spring no pudo armar el contenedor de la prueba, y ninguna prueba de esa clase se ejecuta. La causa real está más abajo, en el último **Caused by**.
+La causa real está más abajo, en el último **Caused by**.
 
 **Para qué sirve reconocerlo:** en `reparto-api` ya lo viste en el tema 3 (sin base de datos). El otro caso típico: un `@WebMvcTest` carga solo el controlador, y si el controlador pide un servicio que nadie reemplazó con `@MockitoBean`, sale `NoSuchBeanDefinitionException`.
 

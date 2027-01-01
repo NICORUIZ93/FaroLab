@@ -67,7 +67,7 @@ El perfil `dev` está activo, los pedidos de ejemplo se crearon al arrancar y ca
 
 #### Explicación
 
-**Qué es:** en un restaurante, el cocinero no va al mercado: el administrador le deja los ingredientes listos en la cocina. El **contenedor de Spring** (el `ApplicationContext`) es ese administrador: crea los objetos de tu aplicación, los guarda y se los entrega a quien los necesite. Cada objeto que maneja se llama **bean**. Que sea Spring y no tu código quien los crea se llama **inversión de control** (IoC).
+El **contenedor de Spring** (el `ApplicationContext`) crea los objetos de tu aplicación, los guarda y se los entrega a quien los necesite. Cada objeto que maneja se llama **bean**. Que sea Spring y no tu código quien los crea se llama **inversión de control** (IoC).
 
 **Para qué sirve:** en `reparto-api` nunca escribiste `new PedidoController()`, y aun así responde. El contenedor lo creó al arrancar y Tomcat le pasa las peticiones.
 
@@ -180,7 +180,7 @@ El controlador responde: [Pedido 1: Ana Gómez, Pedido 2: Luis Peña]
 
 #### Explicación
 
-**Qué es:** es la escarapela que dice «yo trabajo aquí». **`@Component`** marca una clase para que Spring la encuentre al arrancar y cree un bean con ella. **`@Service`** es lo mismo, pero dice además que la clase tiene la lógica del negocio. `@RestController` también es una de estas marcas.
+**`@Component`** marca una clase para que Spring la encuentre al arrancar y cree un bean con ella. **`@Service`** es lo mismo, pero dice además que la clase tiene la lógica del negocio. `@RestController` también es una de estas marcas.
 
 **Para qué sirve:** `reparto-api` necesita piezas que no son controladores: quien guarda los pedidos (`PedidoService`) y quien avisa al cliente (`NotificadorCorreo`). Con la anotación, Spring las crea; sin ella, la clase existe pero el contenedor no la conoce.
 
@@ -339,7 +339,7 @@ Spring creó `pedidoService` por su `@Service`, igual que con `@Component`. `lis
 
 #### Explicación
 
-**Qué es:** el mesero no cocina; el administrador le asigna un cocinero al empezar el turno. **Inyección de dependencias** (dependency injection) es eso: una clase pide en su constructor lo que necesita y Spring se lo pasa al crearla. Lo que pide se llama **dependencia**.
+Con la **inyección de dependencias** (dependency injection), una clase pide en su constructor lo que necesita y Spring se lo pasa al crearla. Lo que pide se llama **dependencia**.
 
 **Para qué sirve:** `PedidoController` necesita a `PedidoService`, y `PedidoService` necesita al notificador. Si cada uno hiciera `new`, habría dos listas de pedidos distintas y no podrías cambiar el notificador sin tocar el servicio. Con la inyección, todos comparten el mismo bean.
 
@@ -512,7 +512,7 @@ El controlador muestra los pedidos que creó `PedidosDeEjemplo`: los dos recibie
 
 #### Explicación
 
-**Qué es:** a veces la pieza viene de una fábrica externa y no le puedes poner tu escarapela. Una clase con **`@Configuration`** tiene métodos con **`@Bean`**: cada método crea un objeto con `new` (o con una fábrica) y Spring guarda lo que devuelve como bean. El nombre del bean es el del método.
+Una clase con **`@Configuration`** tiene métodos con **`@Bean`**: cada método crea un objeto con `new` (o con una fábrica) y Spring guarda lo que devuelve como bean. El nombre del bean es el del método.
 
 **Para qué sirve:** `PedidoService` necesita la hora para marcar cada pedido. `Clock` es una clase de Java: no puedes abrirla para ponerle `@Component`. Con un `@Bean`, decides en un solo lugar qué reloj usa toda la aplicación (la zona de Bogotá, o uno fijo para probar).
 
@@ -664,7 +664,7 @@ $ curl -s localhost:8080/pedidos
 
 #### Explicación
 
-**Qué es:** si pides «un domiciliario» y hay dos disponibles, alguien tiene que decidir. Cuando dos beans cumplen el mismo tipo, Spring no adivina: falla. **`@Primary`** marca el bean que se usa por defecto. **`@Qualifier("nombre")`** pide uno en particular por su nombre.
+**`@Primary`** marca el bean que se usa por defecto. **`@Qualifier("nombre")`** pide uno en particular por su nombre.
 
 **Para qué sirve:** `reparto-api` puede avisar por correo o por SMS. El servicio pide un `Notificador` (una **interfaz**: un contrato con el método `avisar`) y hay dos clases que lo cumplen. Con estas anotaciones decides cuál recibe, sin tocar las clases.
 
@@ -923,7 +923,7 @@ $ curl -s localhost:8080/pedidos
 
 #### Explicación
 
-**Qué es:** el mismo restaurante abre con la carta del día o con la carta de prueba para los meseros nuevos. **`application.yml`** es el archivo con la configuración de la aplicación, escrita en **YAML** (claves con sangría de dos espacios). Un **perfil** (profile) es un nombre, como `dev`, que activa archivos (`application-dev.yml`) y beans marcados con **`@Profile("dev")`**.
+**`application.yml`** es el archivo con la configuración de la aplicación, escrita en **YAML** (claves con sangría de dos espacios). Un **perfil** (profile) es un nombre, como `dev`, que activa archivos (`application-dev.yml`) y beans marcados con **`@Profile("dev")`**.
 
 **Para qué sirve:** el número del remitente de los SMS no debe estar escrito en el código, y los pedidos de ejemplo no deben existir en producción. Con un perfil, el mismo `reparto-api` se comporta distinto en tu computador y en el servidor real.
 
@@ -1082,7 +1082,7 @@ $ curl -s localhost:8080/pedidos
 
 #### Explicación
 
-**Qué es:** el administrador busca al cocinero de la lista y nadie lo contrató. **`NoSuchBeanDefinitionException`** es la excepción que Spring lanza cuando una clase pide una dependencia y en el contenedor no hay ningún bean de ese tipo. Al arrancar, Spring Boot la resume con «required a bean of type … that could not be found».
+**`NoSuchBeanDefinitionException`** es la excepción que Spring lanza cuando una clase pide una dependencia y en el contenedor no hay ningún bean de ese tipo. Al arrancar, Spring Boot la resume con «required a bean of type … that could not be found».
 
 **Para qué sirve reconocerlo:** en `reparto-api` pasa al olvidar `@Service` o `@Component`, o al poner una clase en un paquete que no está debajo de `co.reparto.api`. El mensaje dice qué clase pedía qué tipo.
 

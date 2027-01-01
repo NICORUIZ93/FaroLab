@@ -74,7 +74,7 @@ curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{
 
 #### Explicación
 
-**Qué es:** una ficha que se corresponde, renglón por renglón, con una fila de la tabla. **JPA** (Jakarta Persistence) es el estándar de Java para guardar objetos en bases SQL, y **Hibernate** es quien lo hace en Spring Boot. Una clase con **`@Entity`** representa una tabla; el campo con **`@Id`** es la llave primaria. Este trabajo se llama **ORM** (mapeo objeto-relacional).
+**JPA** (Jakarta Persistence) es el estándar de Java para guardar objetos en bases SQL, y **Hibernate** es quien lo hace en Spring Boot. Una clase con **`@Entity`** representa una tabla; el campo con **`@Id`** es la llave primaria. Este trabajo se llama **ORM** (mapeo objeto-relacional).
 
 **Para qué sirve:** en `reparto-api` ya no escribes `insert` ni `select`: guardas un `Pedido` y Hibernate arma el SQL. Con `ddl-auto: validate`, Hibernate revisa al arrancar que la clase coincida con la tabla que creó Flyway.
 
@@ -454,7 +454,7 @@ Hibernate no encontró la columna `precio` en la tabla `pedidos` y no dejó arra
 
 #### Explicación
 
-**Qué es:** un archivador que ya viene con sus cajones marcados. **`JpaRepository<Pedido, Long>`** es una interfaz de Spring Data: al extenderla, Spring crea en el arranque una clase que la cumple, con métodos listos como `save`, `findById`, `findAll`, `existsById`, `deleteById` y `count`.
+**`JpaRepository<Pedido, Long>`** es una interfaz de Spring Data: al extenderla, Spring crea en el arranque una clase que la cumple, con métodos listos como `save`, `findById`, `findAll`, `existsById`, `deleteById` y `count`.
 
 **Para qué sirve:** las operaciones de siempre sobre los pedidos de Reparto (crear, leer, borrar) no necesitan código. Con **`spring.jpa.show-sql`** ves en el log el SQL que Hibernate ejecuta por ti, para saber qué está pasando en la base.
 
@@ -684,7 +684,7 @@ $ curl -s -X DELETE localhost:8080/pedidos/8
 
 #### Explicación
 
-**Qué es:** pedir algo por su nombre exacto: «búsquese por estado, ordenado por id». Una **consulta derivada** (derived query) es un método del repositorio cuyo nombre Spring Data lee para armar la consulta: `findByEstadoOrderByIdAsc`. Cuando el nombre no alcanza, **`@Query`** recibe la consulta escrita en **JPQL**, un SQL que habla de clases y campos (`Pedido p`, `p.valor`) en vez de tablas.
+Una **consulta derivada** (derived query) es un método del repositorio cuyo nombre Spring Data lee para armar la consulta: `findByEstadoOrderByIdAsc`. Cuando el nombre no alcanza, **`@Query`** recibe la consulta escrita en **JPQL**, un SQL que habla de clases y campos (`Pedido p`, `p.valor`) en vez de tablas.
 
 **Para qué sirve:** el filtro por estado de Reparto debe filtrar en la base, no en Java. Y la gerencia quiere saber cuánta plata suma cada estado: eso es un `sum`, que no cabe en un nombre de método.
 
@@ -1003,7 +1003,7 @@ Hibernate tradujo `sum(p.valor)` de la clase `Pedido` a `sum(p1_0.valor)` de la 
 
 #### Explicación
 
-**Qué es:** un libro se lee por páginas, no todo de una vez. **`Pageable`** es un parámetro que Spring llena con `page` (qué página, desde 0), `size` (cuántos por página) y `sort` (orden). El repositorio devuelve un **`Page`**: los elementos de esa página más el total de elementos y de páginas.
+**`Pageable`** es un parámetro que Spring llena con `page` (qué página, desde 0), `size` (cuántos por página) y `sort` (orden). El repositorio devuelve un **`Page`**: los elementos de esa página más el total de elementos y de páginas.
 
 **Para qué sirve:** cuando Reparto tenga cien mil pedidos, `GET /pedidos` sin límite tumbaría la aplicación. La app del celular pide de a 20 y muestra «página 1 de 5000».
 
@@ -1241,7 +1241,7 @@ Ya no hay advertencia (la primera línea es solo el comando: el log no mostró n
 
 #### Explicación
 
-**Qué es:** cada pedido lleva escrito el nombre de su conductor, y cada conductor tiene su lista de pedidos. **`@ManyToOne`** dice «muchos pedidos tienen un conductor» y se guarda como la columna `conductor_id`. **`@OneToMany(mappedBy = "conductor")`** es el otro lado: la lista de pedidos del conductor, sin columna propia. Con **`FetchType.LAZY`**, el conductor se carga solo cuando lo usas.
+**`@ManyToOne`** dice «muchos pedidos tienen un conductor» y se guarda como la columna `conductor_id`. **`@OneToMany(mappedBy = "conductor")`** es el otro lado: la lista de pedidos del conductor, sin columna propia. Con **`FetchType.LAZY`**, el conductor se carga solo cuando lo usas.
 
 **Para qué sirve:** Reparto asigna cada pedido a un conductor y necesita ver qué lleva cada uno. Sin relaciones tendrías que cruzar los `id` a mano.
 
@@ -1941,7 +1941,7 @@ Carlos lleva los pedidos 1 y 2; Diana, el 3; Jorge, el 4. La respuesta es correc
 
 #### Explicación
 
-**Qué es:** el domiciliario que va a la bodega por cada paquete, en vez de cargar todos en un viaje. El **problema N+1** pasa cuando una consulta trae N filas (los conductores) y después, por cada una, sale otra consulta (sus pedidos): 1 + N consultas. **`@EntityGraph`** y **`JOIN FETCH`** le piden a Hibernate traer la relación en la misma consulta.
+El **problema N+1** pasa cuando una consulta trae N filas (los conductores) y después, por cada una, sale otra consulta (sus pedidos): 1 + N consultas. **`@EntityGraph`** y **`JOIN FETCH`** le piden a Hibernate traer la relación en la misma consulta.
 
 **Para qué sirve:** con 3 conductores son 4 consultas y no se nota; con 500 conductores serían 501 por cada `GET /conductores`. Contar las líneas `Hibernate:` del log es la forma de detectarlo antes de producción.
 
@@ -2341,7 +2341,7 @@ BUILD SUCCESSFUL
 
 #### Explicación
 
-**Qué es:** pedir un paquete a la bodega cuando ya cerró. Una relación `LAZY` se carga cuando la usas, pero solo si la **sesión** de Hibernate (la conexión con su transacción) sigue abierta. Si la usas después, sale **LazyInitializationException**: «no session».
+Una relación `LAZY` se carga cuando la usas, pero solo si la **sesión** de Hibernate (la conexión con su transacción) sigue abierta. Si la usas después, sale **LazyInitializationException**: «no session».
 
 **Para qué sirve reconocerlo:** en `reparto-api` pasa al quitar `@Transactional` de un método que recorre una relación, o al recorrerla en el controlador. Con `spring.jpa.open-in-view: false` (tema 2) la sesión no se queda abierta durante toda la petición, y el error aparece apenas lo escribes, no en producción.
 

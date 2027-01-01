@@ -62,7 +62,7 @@ El despacho lo lee de RabbitMQ y el mensaje se borra de la cola. Al final de est
 
 #### Explicación
 
-**Qué es:** un **tópico** (topic) de Kafka es como un cuaderno donde solo se escribe al final y nunca se borra una línea: cada evento queda con un número de posición, el **offset**. Para repartir el trabajo, el cuaderno se divide en **particiones**: varios cuadernos paralelos. Kafka elige la partición por la **clave** del mensaje.
+Un **tópico** (topic) de Kafka es como un cuaderno donde solo se escribe al final y nunca se borra una línea: cada evento queda con un número de posición, el **offset**. Para repartir el trabajo, el cuaderno se divide en **particiones**: varios cuadernos paralelos. Kafka elige la partición por la **clave** del mensaje.
 
 **Para qué sirve:** con la clave igual al id del pedido, todos los eventos de un mismo pedido caen en la misma partición y se leen en orden. Con tres particiones, hasta tres consumidores del mismo grupo leen en paralelo.
 
@@ -228,7 +228,7 @@ Topic: pedidos	TopicId: _qMskjtNR52b-6cOVUrTqg	PartitionCount: 3	ReplicationFact
 
 #### Explicación
 
-**Qué es:** **`KafkaTemplate`** es el lapicero que escribe al final del cuaderno: `send(tópico, clave, valor)` manda el evento y devuelve un `CompletableFuture` con el resultado, que dice en qué partición y en qué offset quedó.
+**`KafkaTemplate`** escribe al final del tópico: `send(tópico, clave, valor)` manda el evento y devuelve un `CompletableFuture` con el resultado, que dice en qué partición y en qué offset quedó.
 
 **Para qué sirve:** cada pedido creado debe quedar en el tópico `pedidos`, en JSON, con su id como clave. Así facturación y estadísticas lo encontrarán, y los eventos de un mismo pedido irán siempre a la misma partición.
 
@@ -401,7 +401,7 @@ Cada pedido quedó en una partición según su clave, con su offset. El consumid
 
 #### Explicación
 
-**Qué es:** **`@KafkaListener`** convierte un método en lector de un tópico. Cada lector pertenece a un **grupo de consumidores** (`groupId`): Kafka guarda, por grupo, hasta qué offset leyó cada partición. Dos grupos distintos reciben **todos** los eventos; dentro de un grupo, las particiones se reparten entre sus consumidores.
+**`@KafkaListener`** convierte un método en lector de un tópico. Cada lector pertenece a un **grupo de consumidores** (`groupId`): Kafka guarda, por grupo, hasta qué offset leyó cada partición. Dos grupos distintos reciben **todos** los eventos; dentro de un grupo, las particiones se reparten entre sus consumidores.
 
 **Para qué sirve:** facturación y estadísticas necesitan ver cada pedido: van en grupos distintos. Y si facturación se atrasa, le pones más consumidores (`concurrency`) en su grupo y se reparten las tres particiones.
 
@@ -627,7 +627,7 @@ facturacion     pedidos         2          -               0               -    
 
 #### Explicación
 
-**Qué es:** Kafka garantiza que cada evento llega **al menos una vez**, no exactamente una: si un consumidor se cae antes de guardar su offset, al volver lee otra vez lo mismo. Un **consumidor idempotente** es uno al que procesar dos veces el mismo evento le da el mismo resultado que procesarlo una.
+Kafka garantiza que cada evento llega **al menos una vez**, no exactamente una: si un consumidor se cae antes de guardar su offset, al volver lee otra vez lo mismo. Un **consumidor idempotente** es uno al que procesar dos veces el mismo evento le da el mismo resultado que procesarlo una.
 
 **Para qué sirve:** si facturación crea una factura por cada mensaje, un evento repetido es un cobro doble al cliente de Reparto. Con un consumidor idempotente, el repetido se reconoce y se ignora.
 
@@ -899,7 +899,7 @@ Los mismos eventos llegaron otra vez, y cada uno se reconoció como repetido. Ni
 
 #### Explicación
 
-**Qué es:** guardar el pedido en PostgreSQL y enviarlo a Kafka son dos escrituras en dos sistemas distintos; ninguna transacción las cubre a las dos. El patrón **Transactional Outbox** lo resuelve así: en la **misma transacción** del pedido se guarda el evento en una tabla, la **bandeja de salida** (outbox), y un proceso aparte (el **relay**) la lee y la envía a Kafka.
+El patrón **Transactional Outbox** lo resuelve así: en la **misma transacción** del pedido se guarda el evento en una tabla, la **bandeja de salida** (outbox), y un proceso aparte (el **relay**) la lee y la envía a Kafka.
 
 **Para qué sirve:** si Kafka está caído cuando se crea un pedido, con el envío directo el evento se pierde y facturación nunca se entera. Con la outbox, el evento queda guardado junto al pedido y sale cuando Kafka vuelva.
 
@@ -1241,7 +1241,7 @@ Con Kafka apagado, el pedido se creó y su evento quedó en `outbox_evento` con 
 
 #### Explicación
 
-**Qué es:** si en el cuaderno alguien escribe una línea en otro idioma, el lector se queda atascado en ella. Un mensaje que el deserializador no puede convertir (un **poison pill**, «píldora venenosa») hace eso: el consumidor falla **antes** de llegar a tu método, no avanza el offset y lo vuelve a leer sin fin.
+Un mensaje que el deserializador no puede convertir (un **poison pill**, «píldora venenosa») atasca al consumidor: falla al leerlo falla **antes** de llegar a tu método, no avanza el offset y lo vuelve a leer sin fin.
 
 **Para qué sirve:** basta un mensaje mal formado, enviado por un sistema viejo o por una prueba manual, para que facturación deje de procesar esa partición entera mientras el log se llena de errores. Reconocerlo y blindar al consumidor es obligatorio en producción.
 

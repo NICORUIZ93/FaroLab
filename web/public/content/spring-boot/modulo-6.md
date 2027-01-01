@@ -69,7 +69,7 @@ Sin credenciales, `401`. El operador se identificó, pero no tiene permiso: `403
 
 #### Explicación
 
-**Qué es:** el portero del edificio, con una lista de qué puertas abre a quién. Spring Security pone una cadena de **filtros** (filters) delante de los controladores: cada petición pasa por ellos antes de llegar a tu código. Un bean **`SecurityFilterChain`** dice qué hacen esos filtros: qué rutas son públicas, cuáles piden identificarse y cómo.
+Spring Security pone una cadena de **filtros** (filters) delante de los controladores: cada petición pasa por ellos antes de llegar a tu código. Un bean **`SecurityFilterChain`** dice qué hacen esos filtros: qué rutas son públicas, cuáles piden identificarse y cómo.
 
 **Para qué sirve:** al agregar el starter de seguridad, `reparto-api` se cierra completa, incluso `/hola`. Con tu propia `SecurityFilterChain` decides: `/hola` abierto, todo lo demás con usuario.
 
@@ -234,7 +234,7 @@ $ curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/pedidos
 
 #### Explicación
 
-**Qué es:** el banco no guarda tu clave, guarda una huella que no se puede devolver a la clave. Un **`PasswordEncoder`** convierte la clave en un **hash** (esa huella); **BCrypt** es el algoritmo recomendado: lento a propósito y con una **sal** al azar, así que la misma clave da un hash distinto cada vez. Un **`UserDetailsService`** es el que busca usuarios por nombre.
+Un **`PasswordEncoder`** convierte la clave en un **hash** (un texto que no permite recuperar la clave); **BCrypt** es el algoritmo recomendado: lento a propósito y con una **sal** al azar, así que la misma clave da un hash distinto cada vez. Un **`UserDetailsService`** es el que busca usuarios por nombre.
 
 **Para qué sirve:** `reparto-api` tiene un operador y un administrador. Si alguien roba la lista de usuarios, solo ve hashes. Los **roles** (`OPERADOR`, `ADMIN`) dicen qué puede hacer cada uno.
 
@@ -374,7 +374,7 @@ Un hash de BCrypt empieza con `$2a$10$` (versión y costo 10), mide 60 caractere
 
 #### Explicación
 
-**Qué es:** mostrar la cédula en cada ventanilla. Con **HTTP Basic**, el cliente manda en cada petición la cabecera `Authorization: Basic ...` con `usuario:clave` codificado en **Base64**. Base64 no cifra nada: cualquiera lo decodifica, por eso Basic solo se usa con **HTTPS**.
+Con **HTTP Basic**, el cliente manda en cada petición la cabecera `Authorization: Basic ...` con `usuario:clave` codificado en **Base64**. Base64 no cifra nada: cualquiera lo decodifica, por eso Basic solo se usa con **HTTPS**.
 
 **Para qué sirve:** es la forma más simple de probar `reparto-api` con `curl -u usuario:clave`, y la que usaremos para pedir el token JWT en el tema 6.
 
@@ -421,7 +421,7 @@ $ curl -s -H 'Authorization: Basic b3BlcmFkb3I6b3BlcmFkb3IxMjM=' localhost:8080/
 
 #### Explicación
 
-**Qué es:** alguien te hace firmar un papel escondido entre otros. Un ataque **CSRF** (Cross-Site Request Forgery) usa la sesión que tu navegador ya tiene abierta para mandar, desde otra página, una petición que tú no pediste. Spring Security lo bloquea por defecto: todo `POST`, `PUT` o `DELETE` debe traer un **token CSRF**.
+Un ataque **CSRF** (Cross-Site Request Forgery) usa la sesión que tu navegador ya tiene abierta para mandar, desde otra página, una petición que tú no pediste. Spring Security lo bloquea por defecto: todo `POST`, `PUT` o `DELETE` debe traer un **token CSRF**.
 
 **Para qué sirve:** la protección importa cuando el navegador manda credenciales solo (cookies de sesión). `reparto-api` es una API sin sesión: cada petición trae su usuario o su token. Para ella, CSRF solo estorba y se desactiva, junto con la sesión.
 
@@ -537,7 +537,7 @@ Date: Wed, 09 Dec 2026 04:45:15 GMT
 
 #### Explicación
 
-**Qué es:** la manilla de un evento: la muestras y entras, sin volver a la taquilla. Un **JWT** (JSON Web Token) es un texto en tres partes separadas por puntos: cabecera, datos (**claims**: quién es, qué roles tiene, cuándo vence) y una **firma**. Un **resource server** es una API que acepta tokens y revisa su firma antes de atender.
+Un **JWT** (JSON Web Token) es un texto en tres partes separadas por puntos: cabecera, datos (**claims**: quién es, qué roles tiene, cuándo vence) y una **firma**. Un **resource server** es una API que acepta tokens y revisa su firma antes de atender.
 
 **Para qué sirve:** la app de Reparto pide el token una vez con usuario y clave, y después manda solo el token, que vence en una hora. Aquí `reparto-api` firma sus propios tokens con una clave secreta (HS256); en el capítulo 21 los firmará un servidor de autorización aparte.
 
@@ -839,7 +839,7 @@ Los claims dicen quién es (`sub`), quién lo firmó (`iss`), cuándo vence (`ex
 
 #### Explicación
 
-**Qué es:** el navegador es un guardia desconfiado: si una página de `localhost:4200` quiere llamar a una API en `localhost:8080` (otro **origen**), primero pregunta si puede, con una petición `OPTIONS` llamada **preflight**. **CORS** (Cross-Origin Resource Sharing) son las cabeceras con las que la API responde «sí, a ese origen».
+Si una página de `localhost:4200` quiere llamar a una API en `localhost:8080` (otro **origen**), primero pregunta si puede, con una petición `OPTIONS` llamada **preflight**. **CORS** (Cross-Origin Resource Sharing) son las cabeceras con las que la API responde «sí, a ese origen».
 
 **Para qué sirve:** la app web de Reparto (hecha en Angular, en el puerto 4200) no podría leer las respuestas de `reparto-api` sin CORS. `curl` no hace esta revisión: solo los navegadores.
 
@@ -1004,7 +1004,7 @@ El origen permitido recibe `Access-Control-Allow-Origin` y los métodos aceptado
 
 #### Explicación
 
-**Qué es:** en la portería, «¿usted quién es?» no es lo mismo que «usted no puede pasar a este piso». **401 Unauthorized** significa que la API no sabe quién eres (no mandaste credenciales, o están mal o vencidas). **403 Forbidden** significa que sí sabe quién eres, pero tu rol no tiene permiso.
+**401 Unauthorized** significa que la API no sabe quién eres (no mandaste credenciales, o están mal o vencidas). **403 Forbidden** significa que sí sabe quién eres, pero tu rol no tiene permiso.
 
 **Para qué sirve reconocerlo:** en `reparto-api`, un `401` se arregla revisando el usuario, la clave o el token; un `403` se arregla con otro usuario o cambiando la regla. Confundirlos hace perder horas.
 
