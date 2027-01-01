@@ -27,6 +27,7 @@ services:
 
 ```bash
 cd ~/labs/cloud/aurora/contenedores
+docker rm -f floci > /dev/null 2>&1   # quita el Floci que haya quedado de otro módulo
 docker compose up -d > /dev/null 2>&1
 for i in $(seq 40); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
 export AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_PAGER=
@@ -514,7 +515,9 @@ export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_
 
 ```bash
 aws ec2 describe-spot-price-history --instance-types t3.micro --query 'SpotPriceHistory[0].[InstanceType,AvailabilityZone,SpotPrice]' --output text
-aws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t3.micro --instance-market-options MarketType=spot --query 'Instances[0].[InstanceLifecycle,State.Name]' --output text
+ID=$(aws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t3.micro --instance-market-options MarketType=spot --query 'Instances[0].InstanceId' --output text)
+aws ec2 wait instance-running --instance-ids $ID
+aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].[InstanceLifecycle,State.Name]' --output text
 ```
 
 ```salida

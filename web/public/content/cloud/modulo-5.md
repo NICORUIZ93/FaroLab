@@ -29,6 +29,7 @@ services:
 
 ```bash
 cd ~/labs/cloud/aurora/seguridad
+docker rm -f floci > /dev/null 2>&1   # quita el Floci que haya quedado de otro módulo
 docker compose up -d > /dev/null 2>&1
 for i in $(seq 30); do curl -sf localhost:4566/_floci/health > /dev/null && break; sleep 1; done
 export AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=us-east-1 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test

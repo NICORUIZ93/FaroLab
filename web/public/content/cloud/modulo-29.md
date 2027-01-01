@@ -56,6 +56,7 @@ os.environ.update(STORAGE_EMULATOR_HOST="http://localhost:4588",
 ```
 
 ```bash
+docker rm -f floci > /dev/null 2>&1   # quita el Floci que haya quedado de otro módulo
 docker compose up -d > /dev/null 2>&1
 for i in $(seq 40); do curl -s -o /dev/null localhost:4588 && break; sleep 1; done
 python3 -m venv venv && venv/bin/pip install -q google-cloud-storage==3.18.2 \

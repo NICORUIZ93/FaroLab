@@ -36,6 +36,7 @@ services:
 ```
 
 ```bash
+docker rm -f floci > /dev/null 2>&1   # quita el Floci que haya quedado de otro módulo
 docker compose up -d > /dev/null 2>&1
 for i in $(seq 40); do curl -sf -o /dev/null localhost:4577/_floci/health && break; sleep 1; done
 python3 -m venv entorno && entorno/bin/pip install -q azure-storage-blob==12.31.1 azure-storage-queue==12.18.2 && echo listo

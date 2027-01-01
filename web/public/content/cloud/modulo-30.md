@@ -71,6 +71,7 @@ def cliente(tipo, usuario=ADMIN):
 El emulador acepta esta clave sin registrarla. **Oracle Cloud no:** allí subes la parte pública a tu usuario.
 
 ```bash
+docker rm -f floci > /dev/null 2>&1   # quita el Floci que haya quedado de otro módulo
 docker compose up -d > /dev/null 2>&1
 for i in $(seq 40); do curl -s -o /dev/null localhost:4599/n/ && break; sleep 1; done
 python3 -m venv venv && venv/bin/pip install -q oci==2.195.1 && echo listo
