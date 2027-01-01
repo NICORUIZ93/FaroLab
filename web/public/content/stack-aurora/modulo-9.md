@@ -19,7 +19,7 @@ mkdir -p ~/labs/stack-aurora/aurora/m09 && cd ~/labs/stack-aurora/aurora/m09
 
 Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
 
-`aurora/package.json`
+`m09/package.json`
 
 ```json
 {
@@ -40,7 +40,7 @@ Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su cont
 }
 ```
 
-`aurora/tsconfig.json`
+`m09/tsconfig.json`
 
 ```json
 {
@@ -101,7 +101,7 @@ Los logs se guardan y se copian mucho: nunca escribas claves ni tokens. `redact`
 sav09-logs
 ```
 
-`aurora/src/log.ts`
+`m09/src/log.ts`
 
 ```ts
 import pino from 'pino';
@@ -114,7 +114,7 @@ export const log = pino({
 });
 ```
 
-`aurora/src/demo.ts`
+`m09/src/demo.ts`
 
 ```ts
 import { log } from './log.ts';
@@ -166,7 +166,7 @@ No uses como etiqueta valores sin límite (ids, correos): cada valor crea una se
 sav09-metricas
 ```
 
-`aurora/src/metricas.ts`
+`m09/src/metricas.ts`
 
 ```ts
 import express from 'express';
@@ -234,7 +234,7 @@ El primer servicio lo crea, cada uno lo anota en sus logs y lo **reenvía** al s
 sav09-trazas
 ```
 
-`aurora/src/traza.ts`
+`m09/src/traza.ts`
 
 ```ts
 import { AsyncLocalStorage } from 'node:async_hooks';

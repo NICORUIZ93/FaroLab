@@ -403,7 +403,26 @@ Misma salida: esas líneas comentadas no hacían nada.
 
 **Ejemplo 3 · Recuperar lo borrado con git**
 
-Si las dos versiones anteriores se guardaron en git (una en cada `git commit`), la vieja sigue ahí. `git log` lista los cambios guardados y `git show HEAD~1:Reparto.java` muestra el archivo como estaba un cambio antes del último.
+Git es un programa que guarda «fotos» de tus archivos para poder volver a ellas; cada foto se llama *commit*. Crea dos, una por cada versión:
+
+1. Guarda otra vez el `Reparto.java` del ejemplo 1 (con la fórmula comentada) y ejecuta:
+
+```bash
+git init -q                    # convierte la carpeta en un repositorio (una sola vez)
+git add Reparto.java           # elige el archivo que entra en la foto
+git commit -q -m "Tarifa con código comentado"
+```
+
+2. Reemplázalo por el del ejemplo 2 (sin comentarios) y guarda la segunda foto:
+
+```bash
+git add Reparto.java
+git commit -q -m "Borra el código comentado"
+```
+
+Si git pide tu nombre y correo, configúralos una vez con `git config --global user.name "Tu nombre"` y `git config --global user.email "tu@correo.com"`, y repite el commit.
+
+Ahora `git log` lista las fotos y `git show HEAD~1:Reparto.java` muestra el archivo como estaba una foto antes de la última.
 
 ```salida
 $ git log --format=%s
@@ -433,7 +452,7 @@ Ahí está la fórmula vieja completa. Por eso el código comentado no hace falt
 1. Guarda el ejemplo 1 (con la fórmula vieja comentada) y ejecuta `java Reparto.java`. Debes ver: `8600`.
 2. Cambia por el ejemplo 2, sin las líneas comentadas, y ejecuta. Debes ver: `8600` otra vez: lo comentado nunca se ejecutaba.
 
-**Si no ves eso:** si `git` dice `not a git repository`, la carpeta no es un repositorio → ejecuta `git init` y haz los dos commits antes. Si `HEAD~1` falla, solo hay un commit → guarda primero la versión con comentarios y luego la limpia, cada una con su `git commit`.
+**Si no ves eso:** si `git` dice `not a git repository`, estás en otra carpeta o faltó `git init` → repite los pasos del ejemplo 3 en la carpeta de `Reparto.java`. Si `HEAD~1` falla, solo hay un commit → guarda primero la versión con comentarios y luego la limpia, cada una con su `git commit`.
 
 ### Tema 6: Formato vertical · Aplicación · 10 min
 

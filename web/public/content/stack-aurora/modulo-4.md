@@ -19,7 +19,7 @@ mkdir -p ~/labs/stack-aurora/aurora/m04 && cd ~/labs/stack-aurora/aurora/m04
 
 Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
 
-`aurora/package.json`
+`m04/package.json`
 
 ```json
 {
@@ -41,7 +41,7 @@ Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su cont
 }
 ```
 
-`aurora/tsconfig.json`
+`m04/tsconfig.json`
 
 ```json
 {
@@ -103,7 +103,7 @@ Si usuarios no responde, pedidos entrega lo que sabe y avisa. Eso es **degradar*
 sav04-dominios
 ```
 
-`aurora/src/usuarios.ts`
+`m04/src/usuarios.ts`
 
 ```ts
 import express from 'express';
@@ -127,7 +127,7 @@ app.get('/inestable', (_req, res) => {
 app.listen(3001, () => console.log('usuarios en 3001'));
 ```
 
-`aurora/src/pedidos.ts`
+`m04/src/pedidos.ts`
 
 ```ts
 import express from 'express';
@@ -191,7 +191,7 @@ Solo se reintentan solas las operaciones **idempotentes** (repetirlas no cambia 
 sav04-reintentos
 ```
 
-`aurora/src/reintentos.ts`
+`m04/src/reintentos.ts`
 
 ```ts
 import axios from 'axios';
@@ -256,7 +256,7 @@ No adivines: un estado nuevo tratado como aprobado regala mercancía.
 sav04-acl
 ```
 
-`aurora/src/acl.ts`
+`m04/src/acl.ts`
 
 ```ts
 // Capa anticorrupción: el único archivo que conoce el formato del proveedor.
@@ -275,7 +275,7 @@ export function traducir(p: PagoProveedor): Pago {
 }
 ```
 
-`aurora/src/usar-acl.ts`
+`m04/src/usar-acl.ts`
 
 ```ts
 import { traducir } from './acl.ts';
@@ -312,7 +312,7 @@ tipos: sin errores
 
 Un pago traducido y dos errores. Si mañana el proveedor cambia `amt` por `amount`, solo editas `acl.ts`.
 
-**Rompe y comprueba · 2 min:** cambia temporalmente el nombre del campo `amt` en la respuesta simulada del proveedor (sin actualizar `aurora/src/acl.ts`) y ejecuta el script. El traductor debe rechazar el payload con error en vez de dejar pasar un monto inválido; luego restáuralo.
+**Rompe y comprueba · 2 min:** cambia temporalmente el nombre del campo `amt` en la respuesta simulada del proveedor (sin actualizar `m04/src/acl.ts`) y ejecuta el script. El traductor debe rechazar el payload con error en vez de dejar pasar un monto inválido; luego restáuralo.
 
 ### Tema 4: Concurrencia real: `worker_threads`, `child_process` y `cluster` · Integración · 45 min
 

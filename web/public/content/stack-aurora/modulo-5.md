@@ -19,7 +19,7 @@ mkdir -p ~/labs/stack-aurora/aurora/m05 && cd ~/labs/stack-aurora/aurora/m05
 
 Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
 
-`aurora/package.json`
+`m05/package.json`
 
 ```json
 {
@@ -39,7 +39,7 @@ Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su cont
 }
 ```
 
-`aurora/tsconfig.json`
+`m05/tsconfig.json`
 
 ```json
 {
@@ -99,7 +99,7 @@ Añadir un consumidor nuevo no toca al productor. Ese es el beneficio. El precio
 sav05-eventos
 ```
 
-`aurora/src/bus.ts`
+`m05/src/bus.ts`
 
 ```ts
 import { EventEmitter } from 'node:events';
@@ -159,14 +159,14 @@ echo "broker listo"
 broker listo
 ```
 
-`aurora/src/kafka.ts`
+`m05/src/kafka.ts`
 
 ```ts
 import { Kafka, logLevel } from 'kafkajs';
 export const kafka = new Kafka({ clientId: 'aurora', brokers: ['localhost:9092'], logLevel: logLevel.NOTHING });
 ```
 
-`aurora/src/producir.ts`
+`m05/src/producir.ts`
 
 ```ts
 import { kafka } from './kafka.ts';
@@ -187,7 +187,7 @@ console.log('4 eventos publicados');
 await productor.disconnect();
 ```
 
-`aurora/src/consumir.ts`
+`m05/src/consumir.ts`
 
 ```ts
 import { kafka } from './kafka.ts';
@@ -257,7 +257,7 @@ sav05-websocket
 
 Este ejemplo levanta el servidor y dos clientes en el mismo archivo para verlo de una vez. En una aplicación real el cliente vive en el navegador.
 
-`aurora/src/vivo.ts`
+`m05/src/vivo.ts`
 
 ```ts
 import { createServer } from 'node:http';

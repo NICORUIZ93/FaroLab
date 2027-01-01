@@ -10,6 +10,12 @@ Trabajas en `~/labs/docker/aurora`. Cada salida es la que dio Docker Engine 29.1
 
 ## Aprende construyendo
 
+**Antes de empezar:** borra los contenedores que quedaron del capítulo 4, porque aquí se vuelven a usar los mismos nombres (si no existen, no pasa nada):
+
+```bash
+docker rm -f aurora-web aurora-db web-mount > /dev/null 2>&1 || true
+```
+
 ### Tema 1: La red `bridge` por defecto · Fundamentos · 30 min
 
 #### Explicación

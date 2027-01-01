@@ -308,6 +308,7 @@ Los registros llegan con el nombre del servicio delante (`api-1 |`). Con `exec` 
 docker compose down 2>&1 | grep -E 'Container|Network'
 docker volume ls --filter name=tienda --format '{{.Name}}'
 docker compose up -d 2>&1 | grep -c Started
+sleep 3   # da tiempo a que la API empiece a escuchar
 curl -s http://localhost:3000/productos | grep -o 'Bocadillo veleño'
 ```
 
@@ -334,6 +335,7 @@ Bocadillo veleño
 ```bash
 docker compose down -v 2>&1 | grep -E 'Volume'
 docker compose up -d 2>&1 | grep -c Started
+sleep 3   # da tiempo a que la API empiece a escuchar
 curl -s http://localhost:3000/productos | grep -c 'Bocadillo' || true
 docker compose exec db psql -U postgres -d tienda -tAc 'SELECT count(*) FROM productos'
 ```
@@ -575,6 +577,7 @@ API_PORT=3000
 ```bash
 docker compose config | grep -E 'POSTGRES_PASSWORD|PGPASSWORD|published'
 docker compose up -d 2>&1 | grep -E 'api-1 +(Recreated|Started)'
+sleep 3   # da tiempo a que la API empiece a escuchar
 curl -s http://localhost:3001/salud
 ```
 

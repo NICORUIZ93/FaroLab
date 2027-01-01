@@ -116,6 +116,7 @@ services:
 
 ```bash
 cd ~/labs/docker/aurora/proxy
+docker compose -p tienda down > /dev/null 2>&1   # si la tienda del capítulo 7 sigue encendida, libera el puerto 3000
 docker compose up -d --build > /dev/null 2>&1
 sleep 2
 curl -s localhost:8080/hola

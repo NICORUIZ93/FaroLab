@@ -19,7 +19,7 @@ mkdir -p ~/labs/stack-aurora/aurora/m08 && cd ~/labs/stack-aurora/aurora/m08
 
 Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
 
-`aurora/package.json`
+`m08/package.json`
 
 ```json
 {
@@ -38,7 +38,7 @@ Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su cont
 }
 ```
 
-`aurora/tsconfig.json`
+`m08/tsconfig.json`
 
 ```json
 {
@@ -97,7 +97,7 @@ El `Dockerfile` es la receta, paso a paso. El orden importa: cada paso queda en 
 sav08-docker
 ```
 
-`aurora/src/server.ts`
+`m08/src/server.ts`
 
 ```ts
 import express from 'express';
@@ -117,7 +117,7 @@ process.on('SIGTERM', () => {
 });
 ```
 
-`aurora/Dockerfile`
+`m08/Dockerfile`
 
 ```dockerfile
 FROM node:22-alpine
@@ -132,7 +132,7 @@ EXPOSE 3000
 CMD ["node", "--experimental-strip-types", "src/server.ts"]
 ```
 
-`aurora/.dockerignore`
+`m08/.dockerignore`
 
 ```text
 node_modules
@@ -214,7 +214,7 @@ Aquí usamos **k3s**, un Kubernetes completo dentro de un contenedor. En AWS el 
 sav08-k8s
 ```
 
-`aurora/k8s.yaml`
+`m08/k8s.yaml`
 
 ```yaml
 apiVersion: apps/v1
@@ -308,7 +308,7 @@ tipos: sin errores
 
 Antes y después hay 3 réplicas, y un pod cambió de nombre. Si `rollout status` no termina, mira la causa con `kubectl describe pod`.
 
-**Rompe y comprueba · 2 min:** pon un nombre de imagen inexistente en `aurora/k8s.yaml`, aplica el cambio y revisa `kubectl describe pod`. Verás el fallo al descargar la imagen sin perder las réplicas anteriores si el rollout está protegido; luego restaura la imagen válida.
+**Rompe y comprueba · 2 min:** pon un nombre de imagen inexistente en `m08/k8s.yaml`, aplica el cambio y revisa `kubectl describe pod`. Verás el fallo al descargar la imagen sin perder las réplicas anteriores si el rollout está protegido; luego restaura la imagen válida.
 
 ### Tema 4: Integración y entrega continua (CI/CD) con GitHub Actions · Integración · 40 min
 

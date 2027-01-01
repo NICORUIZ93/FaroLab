@@ -21,7 +21,7 @@ mkdir -p ~/labs/stack-aurora/aurora/m10 && cd ~/labs/stack-aurora/aurora/m10
 
 Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
 
-`aurora/package.json`
+`m10/package.json`
 
 ```json
 {
@@ -45,7 +45,7 @@ Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su cont
 }
 ```
 
-`aurora/tsconfig.json`
+`m10/tsconfig.json`
 
 ```json
 {
@@ -110,7 +110,7 @@ React escapa el texto insertado, así que un nombre con etiquetas se muestra com
 sav10-componentes
 ```
 
-`aurora/src/Tarjeta.tsx`
+`m10/src/Tarjeta.tsx`
 
 ```tsx
 export type Pedido = { id: number; cliente: string; total: number; estado: 'nuevo' | 'pagado' };
@@ -126,7 +126,7 @@ export function Tarjeta({ pedido }: { pedido: Pedido }) {
 }
 ```
 
-`aurora/src/ver.tsx`
+`m10/src/ver.tsx`
 
 ```tsx
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -174,7 +174,7 @@ Un **selector** calcula datos derivados, como el total, sin guardarlos dos veces
 sav10-redux
 ```
 
-`aurora/src/carrito.ts`
+`m10/src/carrito.ts`
 
 ```ts
 import { configureStore, createSlice, createSelector, type PayloadAction } from '@reduxjs/toolkit';
@@ -204,7 +204,7 @@ export const totalCarrito = createSelector([(s: Estado) => s.carrito], (lineas) 
 );
 ```
 
-`aurora/src/usar-carrito.ts`
+`m10/src/usar-carrito.ts`
 
 ```ts
 import { agregar, quitar, crearStore, totalCarrito } from './carrito.ts';
@@ -254,7 +254,7 @@ En una lista, cada elemento lleva una `key` estable para que React sepa cuál es
 sav10-api
 ```
 
-`aurora/src/Lista.tsx`
+`m10/src/Lista.tsx`
 
 ```tsx
 import { Tarjeta, type Pedido } from './Tarjeta.tsx';
@@ -285,7 +285,7 @@ export function Lista({ estado }: { estado: Estado }) {
 }
 ```
 
-`aurora/src/consumir.tsx`
+`m10/src/consumir.tsx`
 
 ```tsx
 import express from 'express';

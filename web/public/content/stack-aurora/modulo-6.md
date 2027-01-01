@@ -19,7 +19,7 @@ mkdir -p ~/labs/stack-aurora/aurora/m06 && cd ~/labs/stack-aurora/aurora/m06
 
 Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
 
-`aurora/package.json`
+`m06/package.json`
 
 ```json
 {
@@ -38,7 +38,7 @@ Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su cont
 }
 ```
 
-`aurora/tsconfig.json`
+`m06/tsconfig.json`
 
 ```json
 {
@@ -97,7 +97,7 @@ Dos detalles: la clave se reserva **antes** de esperar a la pasarela, y la misma
 sav06-idempotencia
 ```
 
-`aurora/src/app.ts`
+`m06/src/app.ts`
 
 ```ts
 import express from 'express';
@@ -134,7 +134,7 @@ app.post('/cobros', async (req, res) => {
 app.get('/cobros', (_req, res) => void res.json({ total: cobros.length }));
 ```
 
-`aurora/src/server.ts`
+`m06/src/server.ts`
 
 ```ts
 import { app } from './app.ts';
@@ -187,7 +187,7 @@ La hora va dentro de la firma, para rechazar avisos viejos reenviados. Se firma 
 sav06-webhook
 ```
 
-`aurora/src/firma.ts`
+`m06/src/firma.ts`
 
 ```ts
 import { createHmac, timingSafeEqual } from 'node:crypto';
@@ -206,7 +206,7 @@ export function verificar(cuerpo: string, firma: string, secreto: string, ahora 
 }
 ```
 
-`aurora/src/probar-firma.ts`
+`m06/src/probar-firma.ts`
 
 ```ts
 import { firmar, verificar } from './firma.ts';
@@ -251,7 +251,7 @@ El último es el más urgente: al cliente le cobraron y tu sistema no lo sabe. L
 sav06-conciliacion
 ```
 
-`aurora/src/conciliar.ts`
+`m06/src/conciliar.ts`
 
 ```ts
 type Cobro = { id: string; monto: number };
@@ -295,7 +295,7 @@ tipos: sin errores
 
 Un identificador en cada grupo. Los montos son enteros en pesos: nunca guardes dinero con decimales de coma flotante.
 
-**Rompe y comprueba · 2 min:** cambia un solo carácter de la firma antes de ejecutar `aurora/src/probar-firma.ts`. La verificación debe rechazar el mensaje alterado (evitando webhooks falsificados); vuelve a poner la firma válida para verlo aprobar.
+**Rompe y comprueba · 2 min:** cambia un solo carácter de la firma antes de ejecutar `m06/src/probar-firma.ts`. La verificación debe rechazar el mensaje alterado (evitando webhooks falsificados); vuelve a poner la firma válida para verlo aprobar.
 
 ### Tema 4: Reintentos con *backoff* exponencial y cola de fallos (DLQ) en Node.js · Integración · 40 min
 

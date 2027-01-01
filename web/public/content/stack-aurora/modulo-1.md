@@ -19,7 +19,7 @@ mkdir -p ~/labs/stack-aurora/aurora/m01 && cd ~/labs/stack-aurora/aurora/m01
 
 Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
 
-`aurora/package.json`
+`m01/package.json`
 
 ```json
 {
@@ -39,7 +39,7 @@ Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su cont
 }
 ```
 
-`aurora/tsconfig.json`
+`m01/tsconfig.json`
 
 ```json
 {
@@ -99,7 +99,7 @@ El código va en dos archivos: `app.ts` define las rutas y `server.ts` abre el p
 sav01-servicio
 ```
 
-`aurora/src/app.ts`
+`m01/src/app.ts`
 
 ```ts
 import express from 'express';
@@ -121,7 +121,7 @@ app.get('/pedidos/:id', (req, res) => {
 });
 ```
 
-`aurora/src/server.ts`
+`m01/src/server.ts`
 
 ```ts
 import { app } from './app.ts';
@@ -168,7 +168,7 @@ El **contrato** de una ruta dice qué datos acepta. Los tipos de TypeScript desa
 sav01-validacion
 ```
 
-`aurora/src/validar.ts`
+`m01/src/validar.ts`
 
 ```ts
 import { body, validationResult } from 'express-validator';
@@ -190,7 +190,7 @@ export const validarPedido: RequestHandler[] = [...reglas, responder];
 
 `app.ts` añade la ruta `POST` y usa las reglas. Reemplaza el archivo:
 
-`aurora/src/app.ts`
+`m01/src/app.ts`
 
 ```ts
 import express from 'express';
@@ -255,7 +255,7 @@ Express 5 también captura los errores de funciones `async`.
 sav01-errores
 ```
 
-`aurora/src/errores.ts`
+`m01/src/errores.ts`
 
 ```ts
 import type { ErrorRequestHandler } from 'express';
@@ -278,7 +278,7 @@ export const manejarErrores: ErrorRequestHandler = (err, _req, res, _next) => {
 
 En `app.ts` la ruta del pedido ahora lanza el error, y al final se registran el `404` general y el manejador:
 
-`aurora/src/app.ts`
+`m01/src/app.ts`
 
 ```ts
 import express from 'express';
@@ -349,7 +349,7 @@ tipos: sin errores
 
 Los cuatro errores tienen la forma `{"error": ...}` y el texto "la base de datos no responde" solo aparece en `servidor.log`, nunca en la respuesta.
 
-**Rompe y comprueba · 2 min:** comenta temporalmente el middleware central de errores en `aurora/src/app.ts` y dispara la ruta que falla. Verás el stack trace completo filtrándose en la respuesta HTTP en lugar de `{"error": ...}`; restáuralo para volver a ocultarlo.
+**Rompe y comprueba · 2 min:** comenta temporalmente el middleware central de errores en `m01/src/app.ts` y dispara la ruta que falla. Verás el stack trace completo filtrándose en la respuesta HTTP en lugar de `{"error": ...}`; restáuralo para volver a ocultarlo.
 
 ### Tema 4: Documentar y validar contratos HTTP con OpenAPI · Fundamentos · 40 min
 

@@ -195,7 +195,7 @@ Total: 3 (HIGH: 3, CRITICAL: 0)
 │ busybox       │ CVE-2026-140044 │ HIGH     │ fixed  │ 1.37.0-r31        │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured │
 ```
 
-Cada fila dice el paquete, el CVE, la severidad, la versión instalada y la versión que lo corrige.
+Cada fila dice el paquete, el CVE, la severidad, la versión instalada y la versión que lo corrige. Tus números serán distintos: cada semana se publican CVE nuevos, así que probablemente verás más de los 3 de este ejemplo (y en el ejemplo 3 del tema 3, más de 1). Lo importante es la comparación: la imagen corregida debe quedar en 0.
 
 **Ejemplo 2 · Corregir actualizando los paquetes**
 

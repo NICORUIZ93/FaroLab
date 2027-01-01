@@ -19,7 +19,7 @@ mkdir -p ~/labs/stack-aurora/aurora/m02 && cd ~/labs/stack-aurora/aurora/m02
 
 Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
 
-`aurora/package.json`
+`m02/package.json`
 
 ```json
 {
@@ -37,7 +37,7 @@ Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su cont
 }
 ```
 
-`aurora/tsconfig.json`
+`m02/tsconfig.json`
 
 ```json
 {
@@ -106,7 +106,7 @@ MongoDB acepta casi cualquier cosa, así que las reglas las pone el **esquema** 
 sav02-modelo
 ```
 
-`aurora/src/modelo.ts`
+`m02/src/modelo.ts`
 
 ```ts
 import mongoose, { Schema, type InferSchemaType } from 'mongoose';
@@ -135,7 +135,7 @@ export const Pedido = mongoose.model('Pedido', pedido);
 export const conectar = () => mongoose.connect(process.env.MONGO_URL ?? 'mongodb://127.0.0.1:27017/aurora');
 ```
 
-`aurora/src/crear.ts`
+`m02/src/crear.ts`
 
 ```ts
 import mongoose from 'mongoose';
@@ -190,7 +190,7 @@ Un **índice** es una lista ordenada que evita leer toda la colección. `explain
 sav02-agregacion
 ```
 
-`aurora/src/agregar.ts`
+`m02/src/agregar.ts`
 
 ```ts
 import mongoose from 'mongoose';
@@ -251,7 +251,7 @@ Ojo: `aggregate` no pasa por este hook; ahí filtras tú.
 sav02-borrado
 ```
 
-`aurora/src/borrado.ts`
+`m02/src/borrado.ts`
 
 ```ts
 import mongoose, { Schema } from 'mongoose';
@@ -266,7 +266,7 @@ export function softDelete(schema: Schema) {
 }
 ```
 
-`aurora/src/probar.ts`
+`m02/src/probar.ts`
 
 ```ts
 import mongoose, { Schema } from 'mongoose';
@@ -322,7 +322,7 @@ aurora-mongo
 
 Se ve 1 factura pero existen 2. Quita `esquema.plugin(softDelete)` y repite: las dos volverán a aparecer.
 
-**Rompe y comprueba · 2 min:** comenta `esquema.plugin(softDelete)` en `aurora/src/probar.ts` y ejecuta `npx tsx src/probar.ts`. Sale `visibles: 2` y `findById` devuelve la factura borrada: sin el plugin, el esquema ni siquiera tiene `borradoEn`, así que la marca no se guarda (`la borró undefined`). Descomenta la línea.
+**Rompe y comprueba · 2 min:** comenta `esquema.plugin(softDelete)` en `m02/src/probar.ts` y ejecuta `npx tsx src/probar.ts`. Sale `visibles: 2` y `findById` devuelve la factura borrada: sin el plugin, el esquema ni siquiera tiene `borradoEn`, así que la marca no se guarda (`la borró undefined`). Descomenta la línea.
 
 ### Tema 4: Caché rápida con Redis y caducidad (TTL) · Aplicación · 40 min
 

@@ -1288,27 +1288,29 @@ Las 7 pruebas en verde: los seis casos de siempre siguen iguales y el código de
 
 **Ejemplo 3 · Guardar el paso en verde con git**
 
-Con todo en verde, se guarda una foto del proyecto (un commit). Los archivos quedan iguales que en el ejemplo 2. La carpeta ya era un repositorio de git (`git init`, una sola vez).
+Con todo en verde, se guarda una foto del proyecto (un commit). Los archivos quedan iguales que en el ejemplo 2. Primero la carpeta `reparto-pruebas` se convierte en repositorio (`git init`, una sola vez) y se crea `.gitignore`, la lista de lo que git no debe guardar: `build/` y `.gradle/` los genera Gradle y se pueden volver a crear.
+
+```bash
+git init -q
+printf 'build/\n.gradle/\n' > .gitignore
+git add .
+git commit -q -m "Rechazar modalidades desconocidas en Liquidador"
+git log --format=%s
+```
 
 ```salida
-$ git add .
-$ git commit -m "Rechazar modalidades desconocidas en Liquidador"
-[master (root-commit) 0f6e5c6] Rechazar modalidades desconocidas en Liquidador
- 3 files changed, 78 insertions(+)
- create mode 100644 src/main/java/co/reparto/Liquidador.java
- create mode 100644 src/main/java/co/reparto/Modalidad.java
- create mode 100644 src/test/java/co/reparto/LiquidadorTest.java
+Rechazar modalidades desconocidas en Liquidador
 ```
 
 Un commit por paso en verde. Si el paso siguiente sale mal, `git restore .` vuelve los archivos a este punto.
 
 #### Comprueba que funciona
 
-1. Ejecuta `git add .` y `git commit -m "Rechazar modalidades desconocidas en Liquidador"`. Debes ver: una línea entre corchetes que termina con `Rechazar modalidades desconocidas en Liquidador`, seguida del resumen de archivos cambiados.
+1. Ejecuta `git log --format=%s`. Debes ver: `Rechazar modalidades desconocidas en Liquidador`.
 
 **Rompe y comprueba · 2 min:** en `Modalidad.java`, cambia el `throw` del final de `desdeCodigo` por `return NORMAL;` y corre `./gradlew test`. `modalidadDesconocidaSeRechaza` queda en rojo: la prueba atrapó la regresión. Restaura el `throw`.
 
-**Si no ves eso:** si `git commit` dice `not a git repository`, falta ejecutar `git init` una vez en `reparto-pruebas`. Si git pide tu nombre y correo, configúralos con `git config --global user.name` y `git config --global user.email` y repite el commit. Si en el ejemplo 2 sigue el rojo, `desdeCodigo` todavía devuelve vacío en vez de lanzar la excepción.
+**Si no ves eso:** si `git commit` dice `not a git repository`, estás en otra carpeta o faltó `git init` en `reparto-pruebas`. Si git pide tu nombre y correo, configúralos con `git config --global user.name` y `git config --global user.email` y repite el commit. Si en el ejemplo 2 sigue el rojo, `desdeCodigo` todavía devuelve vacío en vez de lanzar la excepción.
 
 ### Tema 9: Trabajar con código heredado: costuras (seams) y estrangulador · Integración · 40 min
 

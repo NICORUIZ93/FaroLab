@@ -19,7 +19,7 @@ mkdir -p ~/labs/stack-aurora/aurora/m03 && cd ~/labs/stack-aurora/aurora/m03
 
 Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
 
-`aurora/package.json`
+`m03/package.json`
 
 ```json
 {
@@ -41,7 +41,7 @@ Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su cont
 }
 ```
 
-`aurora/tsconfig.json`
+`m03/tsconfig.json`
 
 ```json
 {
@@ -103,7 +103,7 @@ El secreto llega por una variable de entorno: código y secretos nunca viajan ju
 sav03-jwt
 ```
 
-`aurora/src/tokens.ts`
+`m03/src/tokens.ts`
 
 ```ts
 import jwt from 'jsonwebtoken';
@@ -119,7 +119,7 @@ export const firmar = (s: Sesion, vida: number = 3600) => jwt.sign(s, secreto(),
 export const verificar = (token: string) => jwt.verify(token, secreto(), { algorithms: ['HS256'] }) as Sesion;
 ```
 
-`aurora/src/demo.ts`
+`m03/src/demo.ts`
 
 ```ts
 import jwt from 'jsonwebtoken';
@@ -170,7 +170,7 @@ El rol sale del token firmado, nunca del cuerpo de la petición.
 sav03-roles
 ```
 
-`aurora/src/auth.ts`
+`m03/src/auth.ts`
 
 ```ts
 import type { RequestHandler } from 'express';
@@ -193,7 +193,7 @@ export const exigirRol = (rol: Sesion['rol']): RequestHandler => (_req, res, nex
 };
 ```
 
-`aurora/src/app.ts`
+`m03/src/app.ts`
 
 ```ts
 import express from 'express';
@@ -280,7 +280,7 @@ X-Powered-By: Express
 
 Ahora añade Helmet. Reemplaza `app.ts`:
 
-`aurora/src/app.ts`
+`m03/src/app.ts`
 
 ```ts
 import express from 'express';

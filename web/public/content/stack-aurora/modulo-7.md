@@ -19,7 +19,7 @@ mkdir -p ~/labs/stack-aurora/aurora/m07 && cd ~/labs/stack-aurora/aurora/m07
 
 Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su contenido. Las versiones van fijadas para que veas lo mismo que aquí.
 
-`aurora/package.json`
+`m07/package.json`
 
 ```json
 {
@@ -40,7 +40,7 @@ Cada capítulo es un proyecto pequeño y completo. Crea los archivos con su cont
 }
 ```
 
-`aurora/tsconfig.json`
+`m07/tsconfig.json`
 
 ```json
 {
@@ -102,7 +102,7 @@ Usamos `node:test`, que ya viene con Node. En otros proyectos verás Jest o Vite
 sav07-unitarias
 ```
 
-`aurora/src/total.ts`
+`m07/src/total.ts`
 
 ```ts
 export type Item = { precio: number; cantidad: number };
@@ -114,7 +114,7 @@ export function total(items: Item[], descuentoPct = 0) {
 }
 ```
 
-`aurora/pruebas/total.test.ts`
+`m07/pruebas/total.test.ts`
 
 ```ts
 import { test } from 'node:test';
@@ -170,7 +170,7 @@ Comprueba el código de estado y el cuerpo. No dependas de datos que dejó otra 
 sav07-integracion
 ```
 
-`aurora/src/app.ts`
+`m07/src/app.ts`
 
 ```ts
 import express from 'express';
@@ -190,7 +190,7 @@ app.post('/cotizar', (req, res) => {
 });
 ```
 
-`aurora/pruebas/api.test.ts`
+`m07/pruebas/api.test.ts`
 
 ```ts
 import { test } from 'node:test';
@@ -292,7 +292,7 @@ tipos: sin errores
 
 Con el error, salida `1` y una prueba en rojo. Reparado, vuelve a verde. En la tabla, `app.ts` tiene el 85 % de sus **ramas**: hay un camino que ninguna prueba recorre (enviar la petición sin cuerpo). La línea 1 de `total.ts` es solo la declaración del tipo, que desaparece al traducir a JavaScript: no hay nada que probar ahí.
 
-**Rompe y comprueba · 2 min:** rompe intencionalmente el cálculo en `aurora/src/total.ts` y ejecuta las pruebas de `aurora/pruebas/total.test.ts`. El comando saldrá con código distinto de `0` y la prueba en rojo; restaura la fórmula y vuelve a correrlo para verlo en verde.
+**Rompe y comprueba · 2 min:** rompe intencionalmente el cálculo en `m07/src/total.ts` y ejecuta las pruebas de `m07/pruebas/total.test.ts`. El comando saldrá con código distinto de `0` y la prueba en rojo; restaura la fórmula y vuelve a correrlo para verlo en verde.
 
 ### Tema 4: Pruebas nativas con `node:test`, `mock.fn` y temporizadores simulados · Integración · 40 min
 
