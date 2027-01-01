@@ -845,13 +845,16 @@ sudo systemctl daemon-reload && sudo systemctl restart kubelet
 kubectl uncordon nodo-1
 ```
 
-**3. Lo que sí puedes practicar en tu clúster local:** vaciar de trabajo nuevo un nodo y volver a abrirlo (usa el nombre que muestre `kubectl get nodes`).
+**3. Lo que sí puedes practicar en tu clúster local:** vaciar de trabajo nuevo un nodo y volver a abrirlo (la primera línea guarda en `NODO` el nombre de tu primer nodo, el que muestra `kubectl get nodes`).
 
 ```bash
-kubectl cordon <nodo>
-kubectl run prueba --image=alpine:3.25 --restart=Never -- sleep 60
-kubectl get pod prueba
-kubectl uncordon <nodo>
+NODO=$(kubectl get nodes -o jsonpath='{.items[0].metadata.name}')
+kubectl cordon $NODO > /dev/null
+kubectl run prueba --image=alpine:3.25 --restart=Never -- sleep 60 > /dev/null
+sleep 3
+kubectl get pod prueba --no-headers
+kubectl uncordon $NODO > /dev/null
+kubectl wait --for=condition=Ready pod/prueba --timeout=120s > /dev/null
 kubectl get pod prueba
 ```
 

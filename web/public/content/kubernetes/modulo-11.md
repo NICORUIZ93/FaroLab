@@ -470,6 +470,8 @@ spec:
 ```bash
 cd ~/labs/kubernetes/aurora/tls
 kubectl apply -f traefik-gateway.yaml > /dev/null
+# k3s tarda en activar Gateway API: espera a que la clase exista antes de preguntar por su estado
+for i in $(seq 90); do kubectl get gatewayclass traefik > /dev/null 2>&1 && break; sleep 2; done
 kubectl wait --for=condition=Accepted gatewayclass/traefik --timeout=180s > /dev/null
 kubectl apply -f gateway.yaml > /dev/null
 kubectl wait --for=condition=Programmed gateway/aurora-segura --timeout=120s > /dev/null

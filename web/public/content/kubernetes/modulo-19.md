@@ -382,7 +382,7 @@ for permiso in "create cronjobs" "delete cronjobs" "create backups" "get secrets
   echo "$permiso: $(kubectl auth can-i $permiso -n aurora-op --as=system:serviceaccount:aurora-op:operador)"
 done
 kubectl delete cronjob copia-pedidos -n aurora-op
-sleep 6
+sleep 10
 kubectl logs deployment/operador -n aurora-op
 ```
 
