@@ -1,6 +1,6 @@
 # Módulo 28: Rendimiento avanzado
 
-**Objetivo:** mostrar listas enormes sin trabar el navegador, cargar imágenes de la forma correcta, dejar para después lo pesado, reutilizar filas con `track`, medir en el navegador con un script y medir el peso de cada decisión con `ng build`.
+**Al terminar podrás** mostrar listas muy grandes sin trabar el navegador, cargar bien las imágenes y medir si cada mejora de verdad sirve.
 
 **Vienes de:** [Módulo 27: Arquitectura por features](/curso/angular/27).
 
@@ -251,7 +251,9 @@ Con `priority` la foto se pide de inmediato y con prioridad alta. Úsalo solo en
 
 #### Explicación
 
-Repaso del capítulo de `@defer`: lo que está dentro del bloque se descarga después, en un archivo aparte, y `@placeholder` se ve mientras tanto. `on idle` espera a que el navegador termine lo urgente; `on viewport`, a que el bloque aparezca en pantalla. Combinado con la virtualización, el código del catálogo grande ni siquiera viaja al abrir la página.
+`@defer` ya lo viste en el [capítulo 9](/curso/angular/9): lo de adentro se descarga después y, mientras tanto, se ve el `@placeholder`.
+
+Aquí lo **combinas con la virtualización**: así el código del catálogo grande ni siquiera viaja al abrir la página.
 
 #### Ejemplos
 
@@ -401,7 +403,9 @@ Construye sin error. Aquí el catálogo llega enseguida porque el placeholder ya
 
 #### Explicación
 
-`track` le dice a Angular cómo reconocer cada elemento de la lista. Cuando la lista cambia, Angular compara: lo que reconoce lo conserva, lo nuevo lo crea y lo que falta lo borra. Si usas `track p` (el objeto mismo) y la lista llega de nuevo del servidor, todos los objetos son nuevos y Angular rehace todas las filas. Con `track p.id`, las reconoce y las conserva.
+`track` ya lo viste en el [capítulo 7](/curso/angular/7): le dice a Angular cómo reconocer cada elemento de la lista. Aquí ves **cuánto cuesta elegirlo mal**.
+
+Con `track p` (el objeto mismo), si la lista llega de nuevo del servidor todos los objetos son nuevos y Angular rehace todas las filas. Con `track p.id` las reconoce y las conserva.
 
 #### Ejemplos
 
