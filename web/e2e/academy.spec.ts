@@ -362,7 +362,7 @@ test('biblioteca: busca cursos y temas reales y vuelve a mostrar todos', async (
   await expect(page.locator('.no-results')).toBeVisible();
   await page.getByRole('button', { name: 'Mostrar todos los cursos', exact: true }).click();
   await expect(page.locator('.card')).toHaveCount(Object.keys(topicIndex).length);
-  await query.fill('Anatomía de memoria JVM');
+  await query.fill('La memoria de Java');
   await expect(page.locator('.card')).toHaveCount(1);
   await expect(page.locator('.card')).toContainText('Java');
 });

@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Anatomía de HttpClient reutilizable: HTTP/2 y timeouts de conexión y petición · Experto · 65 min
+### Tema 1: Un HttpClient reutilizable y sus tiempos máximos de espera · Experto · 65 min
 
 #### Explicación
 
@@ -29,23 +29,116 @@ j11-httpclient-timeouts
 
 [Laboratorio visual interactivo: Cliente HTTP moderno y timeouts de red](/visuals/temas/java/modulo-18-httpclient.html)
 
-**Bloque de timeout controlado frente a `/api/lento` (600 ms):**
+**Paso 1. El servidor de práctica.** Para tener a quién llamar, crea una carpeta `aurora-http` y guarda en ella este archivo. Por ahora solo cópialo y arráncalo; en el tema 4 se explica.
+
+`ServidorAuroraHttp.java`
 
 ```java
-HttpRequest lentoReq = HttpRequest.newBuilder()
-        .uri(URI.create("http://127.0.0.1:18085/api/lento"))
-        .timeout(Duration.ofMillis(150))
-        .GET()
-        .build();
-try {
-    client.send(lentoReq, HttpResponse.BodyHandlers.ofString());
-} catch (HttpTimeoutException timeout) {
-    System.out.println("Timeout controlado (150 ms): " + timeout.getClass().getSimpleName());
+import com.sun.net.httpserver.HttpServer;
+
+import java.io.IOException;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.Executors;
+
+public class ServidorAuroraHttp {
+    public static void main(String[] args) throws IOException {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 18085), 0);
+        server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
+
+        server.createContext("/api/productos", ex -> {
+            byte[] body = "{\"sku\":\"CAF-001\",\"precioCentavos\":1490}".getBytes(StandardCharsets.UTF_8);
+            ex.getResponseHeaders().add("Content-Type", "application/json; charset=utf-8");
+            ex.sendResponseHeaders(200, body.length);
+            try (OutputStream os = ex.getResponseBody()) {
+                os.write(body);
+            }
+        });
+
+        server.createContext("/api/pedidos", ex -> {
+            if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
+                ex.sendResponseHeaders(405, -1);
+                ex.close();
+                return;
+            }
+            String req = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+            byte[] body = ("{\"estado\":\"CREADO\",\"recibido\":" + req + "}").getBytes(StandardCharsets.UTF_8);
+            ex.getResponseHeaders().add("Content-Type", "application/json; charset=utf-8");
+            ex.sendResponseHeaders(201, body.length);
+            try (OutputStream os = ex.getResponseBody()) {
+                os.write(body);
+            }
+        });
+
+        server.createContext("/api/lento", ex -> {
+            try {
+                Thread.sleep(600);
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+            byte[] body = "{\"ok\":true}".getBytes(StandardCharsets.UTF_8);
+            ex.sendResponseHeaders(200, body.length);
+            try (OutputStream os = ex.getResponseBody()) {
+                os.write(body);
+            }
+        });
+
+        server.start();
+        System.out.println("ServidorAuroraHttp listo en http://127.0.0.1:18085");
+    }
 }
 ```
 
+En una terminal (déjala abierta):
+
 ```bash
-java ClienteAuroraHttp
+java ServidorAuroraHttp.java
+```
+
+```salida
+ServidorAuroraHttp listo en http://127.0.0.1:18085
+```
+
+**Paso 2. El cliente.** Guarda este archivo en la misma carpeta. Llama a `/api/lento`, que tarda 600 ms, pero solo espera 150 ms.
+
+`ClienteAuroraHttp.java`
+
+```java
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
+import java.time.Duration;
+
+public class ClienteAuroraHttp {
+    public static void main(String[] args) throws Exception {
+        try (HttpClient client = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofSeconds(2))
+                .build()) {
+
+            HttpRequest lentoReq = HttpRequest.newBuilder()
+                    .uri(URI.create("http://127.0.0.1:18085/api/lento"))
+                    .timeout(Duration.ofMillis(150))
+                    .GET()
+                    .build();
+            try {
+                client.send(lentoReq, HttpResponse.BodyHandlers.ofString());
+            } catch (HttpTimeoutException timeout) {
+                System.out.println("Timeout controlado (150 ms): " + timeout.getClass().getSimpleName());
+            }
+
+        }
+    }
+}
+```
+
+En otra terminal:
+
+```bash
+java ClienteAuroraHttp.java
 ```
 
 ```salida
@@ -75,32 +168,48 @@ Al enviar JSON, indica `Content-Type: application/json`.
 j11-httpclient-json
 ```
 
-**Peticiones `GET` y `POST` en `ClienteAuroraHttp.java`:**
+Reemplaza todo el contenido de `ClienteAuroraHttp.java` por este (con el servidor encendido):
 
 ```java
-HttpRequest getReq = HttpRequest.newBuilder()
-        .uri(URI.create("http://127.0.0.1:18085/api/productos"))
-        .timeout(Duration.ofSeconds(2))
-        .header("Accept", "application/json")
-        .GET()
-        .build();
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
 
-HttpResponse<String> getRes = client.send(getReq, HttpResponse.BodyHandlers.ofString());
-System.out.println("GET /api/productos -> status=" + getRes.statusCode() + ", body=" + getRes.body());
+public class ClienteAuroraHttp {
+    public static void main(String[] args) throws Exception {
+        try (HttpClient client = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofSeconds(2))
+                .build()) {
 
-HttpRequest postReq = HttpRequest.newBuilder()
-        .uri(URI.create("http://127.0.0.1:18085/api/pedidos"))
-        .timeout(Duration.ofSeconds(2))
-        .header("Content-Type", "application/json")
-        .POST(HttpRequest.BodyPublishers.ofString("{\"sku\":\"CAF-001\",\"cantidad\":2}"))
-        .build();
+            HttpRequest getReq = HttpRequest.newBuilder()
+                    .uri(URI.create("http://127.0.0.1:18085/api/productos"))
+                    .timeout(Duration.ofSeconds(2))
+                    .header("Accept", "application/json")
+                    .GET()
+                    .build();
 
-HttpResponse<String> postRes = client.send(postReq, HttpResponse.BodyHandlers.ofString());
-System.out.println("POST /api/pedidos -> status=" + postRes.statusCode() + ", body=" + postRes.body());
+            HttpResponse<String> getRes = client.send(getReq, HttpResponse.BodyHandlers.ofString());
+            System.out.println("GET /api/productos -> status=" + getRes.statusCode() + ", body=" + getRes.body());
+
+            HttpRequest postReq = HttpRequest.newBuilder()
+                    .uri(URI.create("http://127.0.0.1:18085/api/pedidos"))
+                    .timeout(Duration.ofSeconds(2))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString("{\"sku\":\"CAF-001\",\"cantidad\":2}"))
+                    .build();
+
+            HttpResponse<String> postRes = client.send(postReq, HttpResponse.BodyHandlers.ofString());
+            System.out.println("POST /api/pedidos -> status=" + postRes.statusCode() + ", body=" + postRes.body());
+        }
+    }
+}
 ```
 
 ```bash
-java ClienteAuroraHttp
+java ClienteAuroraHttp.java
 ```
 
 ```salida
@@ -127,10 +236,7 @@ Un `HttpClient` puede usarse desde muchos hilos a la vez. Con un hilo virtual po
 j11-httpclient-paralelo
 ```
 
-**Archivo completo en `Red de seguridad` — `ClienteAuroraHttp.java`:**
-
-<details>
-<summary>Red de seguridad: comparar con el archivo completo — ClienteAuroraHttp.java</summary>
+Ahora el cliente junta lo de los temas 1 y 2 y, al final, lanza tres consultas a la vez. Reemplaza `ClienteAuroraHttp.java` por este:
 
 ```java
 import java.net.URI;
@@ -201,13 +307,14 @@ public class ClienteAuroraHttp {
 }
 ```
 
-</details>
-
 ```bash
-java ClienteAuroraHttp
+java ClienteAuroraHttp.java
 ```
 
 ```salida
+GET /api/productos -> status=200, body={"sku":"CAF-001","precioCentavos":1490}
+POST /api/pedidos -> status=201, body={"estado":"CREADO","recibido":{"sku":"CAF-001","cantidad":2}}
+Timeout controlado (150 ms): HttpTimeoutException
 3 consultas paralelas Virtual Threads -> statuses=[200, 200, 200]
 ```
 
@@ -218,7 +325,7 @@ java ClienteAuroraHttp
 
 ---
 
-### Tema 4: Resiliencia del cliente: reintentos acotados y prueba en caliente con HttpServer y curl · Experto · 65 min
+### Tema 4: Reintentar cuando falla y probar con HttpServer y curl · Experto · 65 min
 
 #### Explicación
 
@@ -234,73 +341,11 @@ Hazlo con un `GET`, que solo lee. No reintentes a ciegas un `POST` de cobro: pod
 j11-httpserver-vivo
 ```
 
-**Archivo completo en `Red de seguridad` — `ServidorAuroraHttp.java`:**
-
-<details>
-<summary>Red de seguridad: comparar con el archivo completo — ServidorAuroraHttp.java</summary>
-
-```java
-import com.sun.net.httpserver.HttpServer;
-
-import java.io.IOException;
-import java.io.OutputStream;
-import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
-import java.util.concurrent.Executors;
-
-public class ServidorAuroraHttp {
-    public static void main(String[] args) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 18085), 0);
-        server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
-
-        server.createContext("/api/productos", ex -> {
-            byte[] body = "{\"sku\":\"CAF-001\",\"precioCentavos\":1490}".getBytes(StandardCharsets.UTF_8);
-            ex.getResponseHeaders().add("Content-Type", "application/json; charset=utf-8");
-            ex.sendResponseHeaders(200, body.length);
-            try (OutputStream os = ex.getResponseBody()) {
-                os.write(body);
-            }
-        });
-
-        server.createContext("/api/pedidos", ex -> {
-            if (!"POST".equalsIgnoreCase(ex.getRequestMethod())) {
-                ex.sendResponseHeaders(405, -1);
-                ex.close();
-                return;
-            }
-            String req = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
-            byte[] body = ("{\"estado\":\"CREADO\",\"recibido\":" + req + "}").getBytes(StandardCharsets.UTF_8);
-            ex.getResponseHeaders().add("Content-Type", "application/json; charset=utf-8");
-            ex.sendResponseHeaders(201, body.length);
-            try (OutputStream os = ex.getResponseBody()) {
-                os.write(body);
-            }
-        });
-
-        server.createContext("/api/lento", ex -> {
-            try {
-                Thread.sleep(600);
-            } catch (InterruptedException ignored) {
-                Thread.currentThread().interrupt();
-            }
-            byte[] body = "{\"ok\":true}".getBytes(StandardCharsets.UTF_8);
-            ex.sendResponseHeaders(200, body.length);
-            try (OutputStream os = ex.getResponseBody()) {
-                os.write(body);
-            }
-        });
-
-        server.start();
-        System.out.println("ServidorAuroraHttp listo en http://127.0.0.1:18085");
-    }
-}
-```
-
-</details>
+El servidor es el `ServidorAuroraHttp.java` que creaste en el tema 1. Ahora léelo por partes: cada `createContext` atiende una dirección. Deja ese programa corriendo y pruébalo desde la terminal.
 
 ```bash
-# Terminal 1:
-java ServidorAuroraHttp
+# Terminal 1 (si no sigue corriendo):
+java ServidorAuroraHttp.java
 
 # Terminal 2:
 curl -sS -i http://127.0.0.1:18085/api/productos

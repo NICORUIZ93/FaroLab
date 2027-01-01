@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Anatomía de un test JUnit 5: Arrange-Act-Assert y useJUnitPlatform · Integración · 60 min
+### Tema 1: Tu primer test con JUnit 5: preparar, ejecutar y comprobar · Integración · 60 min
 
 #### Explicación
 
@@ -161,7 +161,7 @@ void prepararInventarioFresco() {
 
 ---
 
-### Tema 3: Aserciones expresivas (assertAll) y verificación exacta de excepciones (assertThrows) · Integración · 60 min
+### Tema 3: Comprobar varias cosas (assertAll) y excepciones (assertThrows) · Integración · 60 min
 
 #### Explicación
 
@@ -214,7 +214,7 @@ BUILD SUCCESSFUL
 
 ---
 
-### Tema 4: Organizar especificaciones vivas con @Nested y @DisplayName · Integración · 60 min
+### Tema 4: Organizar los tests con @Nested y @DisplayName · Integración · 60 min
 
 #### Explicación
 

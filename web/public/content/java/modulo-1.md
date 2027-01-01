@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Clases, objetos, constructores y encapsulación real · Aplicación · 45 min
+### Tema 1: Clases, objetos, constructores y atributos privados · Aplicación · 45 min
 
 #### Explicación
 
@@ -87,7 +87,7 @@ CAF-001 -> stock restante: 7
 2. **Si no ves eso:** recuerda que solo la clase que coincide con el nombre del archivo (`DemoProducto`) puede llevar `public`.
 
 ---
-### Tema 2: Modelos inmutables sin boilerplate con `record` · Aplicación · 40 min
+### Tema 2: Datos que no cambian, con poco código: `record` · Aplicación · 40 min
 
 #### Explicación
 
@@ -356,7 +356,7 @@ Tarjeta 3 cuotas: 2000
 1. **Si no ves eso:** revisa que usas Java 21+ (en Java 25 incluso puedes usar `_` en lugar de `String f` si no usas la variable).
 
 ---
-### Tema 6: Enums enriquecidos con atributos y reglas de negocio · Aplicación · 35 min
+### Tema 6: Enums con atributos y reglas de negocio · Aplicación · 35 min
 
 #### Explicación
 
@@ -423,7 +423,7 @@ ENTREGADO -> cancelable=false, reembolso=false
 1. **Si no ves eso:** revisa que pusiste `;` al final de la lista de constantes (`ENTREGADO(false, false);`) antes de declarar los campos.
 
 ---
-### Tema 7: Inmutabilidad real en records que contienen colecciones · Aplicación · 35 min
+### Tema 7: Que una lista dentro de un record no se pueda cambiar · Aplicación · 35 min
 
 #### Explicación
 

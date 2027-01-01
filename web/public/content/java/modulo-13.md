@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Anatomía de module-info.java: requires, exports y encapsulación fuerte · Experto · 65 min
+### Tema 1: El archivo module-info.java: requires y exports · Experto · 65 min
 
 #### Explicación
 
@@ -26,6 +26,8 @@ j13-jpms-module-info
 ```
 
 [Laboratorio visual interactivo: Sistema de módulos JPMS por dentro](/visuals/temas/java/modulo-10-jpms.html)
+
+Crea una carpeta llamada `m13` y trabaja dentro de ella: la usarás también en el capítulo 14.
 
 **Archivos base — `aurora.api`:**
 
@@ -53,7 +55,7 @@ jar --create --file mods/aurora-api.jar -C out/aurora.api .
 ```
 
 ```salida
-mods/aurora-api.jar empaquetado con descriptor module-info.class (exports com.aurora.api)
+(sin mensajes: compiló y creó mods/aurora-api.jar)
 ```
 
 #### Comprueba que funciona
@@ -157,7 +159,7 @@ Precio final Tienda Aurora: 1700 centavos
 
 ---
 
-### Tema 3: Desacoplamiento total con ServiceLoader (uses y provides ... with ...) · Experto · 70 min
+### Tema 3: Encontrar plugins con ServiceLoader (uses y provides) · Experto · 70 min
 
 #### Explicación
 
@@ -195,7 +197,7 @@ Precio final Tienda Aurora: 1700 centavos
 
 ---
 
-### Tema 4: Prueba en caliente: añadir un plugin JAR de reglas de precio sin recompilar el núcleo · Experto · 70 min
+### Tema 4: Añadir un plugin de precios sin volver a compilar la aplicación · Experto · 70 min
 
 #### Explicación
 
@@ -265,11 +267,9 @@ java --module-path mods_all --module aurora.app/com.aurora.app.MotorPreciosApp
 ```
 
 ```salida
----1 PLUGIN---
 Plugins detectados vía ServiceLoader: 1
  - Aplicada [VIP-15%] -> 1700 centavos
 Precio final Tienda Aurora: 1700 centavos
----2 PLUGINS SIN RECOMPILAR---
 Plugins detectados vía ServiceLoader: 2
  - Aplicada [NAVIDAD-100] -> 1900 centavos
  - Aplicada [VIP-15%] -> 1615 centavos

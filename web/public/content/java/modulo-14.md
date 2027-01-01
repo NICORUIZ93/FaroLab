@@ -8,7 +8,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Anatomía de memoria JVM: Stack, Heap generacional y Metaspace (-Xmx y HeapDump) · Experto · 65 min
+### Tema 1: La memoria de Java: Stack, Heap y Metaspace (-Xmx y HeapDump) · Experto · 65 min
 
 #### Explicación
 
@@ -30,79 +30,9 @@ j14-jvm-memoria
 
 [Laboratorio visual interactivo: Stack, Heap generacional, GC y Metaspace](/visuals/temas/java/modulo-11-jvm.html)
 
-**Arranque con límites reales de `ServidorDiagnostico.java`:**
+Crea una carpeta `m14`, junto a la carpeta `m13`, y guarda en ella este programa. Al arrancar escribe su número de proceso y su memoria máxima, espera unos segundos y termina.
 
-```bash
-javac ServidorDiagnostico.java
-java -Xms64m -Xmx128m -XX:+UseG1GC -XX:+HeapDumpOnOutOfMemoryError ServidorDiagnostico
-```
-
-```salida
-ServidorDiagnostico activo PID=81807, maxHeapMB=128
-Apagado limpio SIGTERM ejecutado (recursos liberados)
-```
-
-#### Comprueba que funciona
-
-1. Cambia temporalmente `-Xmx128m` por `-Xmx256m` y confirma que `maxHeapMB` sube a `256`.
-2. **Rompe y comprueba · 2 min:** pasa `-Xmx16m` e intenta asignar en bucle `bloques.add(new byte[4 * 1024 * 1024])` sin liberar; observa el `OutOfMemoryError` y el archivo `.hprof` generado por `-XX:+HeapDumpOnOutOfMemoryError` antes de borrar el volcado y restaurar el código.
-
----
-
-### Tema 2: Garbage Collectors modernos (G1 vs ZGC) y compilación JIT · Experto · 65 min
-
-#### Explicación
-
-Java empieza interpretando el código. Lo que se ejecuta muchas veces lo traduce a instrucciones del procesador el compilador **JIT**, y por eso un programa va más rápido tras «calentar».
-
-El **recolector de basura** (GC) libera los objetos que ya nadie usa. Mientras trabaja puede detener el programa unos instantes.
-
-- **G1** es el normal: equilibra rapidez y pausas cortas.
-- **ZGC** (`-XX:+UseZGC`) busca pausas de menos de 1 ms, para servicios donde la demora importa.
-
-#### Ejemplos
-
-```animacion
-j14-gc-jit
-```
-
-```bash
-# Inspección de regiones G1 en el servidor activo:
-jcmd $PID GC.heap_info
-```
-
-```salida
-81840:
-garbage-first heap   total reserved 131072K, committed 67584K, used 7806K [0x0000000120000000, 0x0000000128000000)
- region size 1024K, 7 young (7168K), 0 survivors (0K)
-```
-
-#### Comprueba que funciona
-
-1. Observa en la salida de `GC.heap_info` el colector `garbage-first heap`, el límite reservado (`131072K = 128 MB`) y las regiones de `1024K`.
-2. Arranca un momento con `-XX:+UseZGC` y ejecuta `jcmd $PID GC.heap_info` para comparar cómo reporta `ZHeap` en lugar de G1.
-3. **Rompe y comprueba · 2 min:** intenta arrancar Java 25 con `-XX:+UseConcMarkSweepGC` y confirma el rechazo inmediato `Unrecognized VM option 'UseConcMarkSweepGC'`.
-
----
-
-### Tema 3: Diagnóstico clínico en vivo sin reiniciar: jcmd, thread dumps y apagado limpio SIGTERM · Experto · 70 min
-
-#### Explicación
-
-Si la aplicación se congela, reiniciarla borra las pistas. **`jcmd`**, incluido en el JDK, se conecta al proceso en marcha usando su **PID** (el número del proceso):
-
-- `GC.heap_info`: cuánta memoria usa.
-- `Thread.print`: qué está haciendo cada hilo.
-
-Para apagar, `kill -TERM $PID` pide terminar, y Java ejecuta lo registrado con `addShutdownHook(...)`. Es lo que hace Docker al detener un contenedor. `kill -9` lo mata de golpe, sin ejecutar nada.
-
-#### Ejemplos
-
-```animacion
-j14-jcmd-sigterm
-```
-
-**Archivo completo — `ServidorDiagnostico.java`:**
+`ServidorDiagnostico.java`
 
 ```java
 import java.util.ArrayList;
@@ -141,9 +71,89 @@ public class ServidorDiagnostico {
 }
 ```
 
+**Arranque con límites de memoria:**
+
+```bash
+javac ServidorDiagnostico.java
+java -Xms64m -Xmx128m -XX:+UseG1GC -XX:+HeapDumpOnOutOfMemoryError ServidorDiagnostico
+```
+
+```salida
+ServidorDiagnostico activo PID=81807, maxHeapMB=128
+Apagado limpio SIGTERM ejecutado (recursos liberados)
+```
+
+#### Comprueba que funciona
+
+1. Cambia temporalmente `-Xmx128m` por `-Xmx256m` y confirma que `maxHeapMB` sube a `256`.
+2. **Rompe y comprueba · 2 min:** pasa `-Xmx16m` e intenta asignar en bucle `bloques.add(new byte[4 * 1024 * 1024])` sin liberar; observa el `OutOfMemoryError` y el archivo `.hprof` generado por `-XX:+HeapDumpOnOutOfMemoryError` antes de borrar el volcado y restaurar el código.
+
+---
+
+### Tema 2: Garbage Collectors modernos (G1 vs ZGC) y compilación JIT · Experto · 65 min
+
+#### Explicación
+
+Java empieza interpretando el código. Lo que se ejecuta muchas veces lo traduce a instrucciones del procesador el compilador **JIT**, y por eso un programa va más rápido tras «calentar».
+
+El **recolector de basura** (GC) libera los objetos que ya nadie usa. Mientras trabaja puede detener el programa unos instantes.
+
+- **G1** es el normal: equilibra rapidez y pausas cortas.
+- **ZGC** (`-XX:+UseZGC`) busca pausas de menos de 1 ms, para servicios donde la demora importa.
+
+#### Ejemplos
+
+```animacion
+j14-gc-jit
+```
+
+```bash
+# Arranca el programa en segundo plano y guarda su número de proceso:
+java -Xms64m -Xmx128m -XX:+UseG1GC ServidorDiagnostico --esperar > /tmp/srv_diag.log 2>&1 &
+PID=$!
+sleep 1
+# Inspección de regiones G1:
+jcmd $PID GC.heap_info
+kill $PID
+```
+
+```salida
+81840:
+garbage-first heap   total reserved 131072K, committed 67584K, used 7806K [0x0000000120000000, 0x0000000128000000)
+ region size 1024K, 7 young (7168K), 0 survivors (0K)
+```
+
+#### Comprueba que funciona
+
+1. Observa en la salida de `GC.heap_info` el colector `garbage-first heap`, el límite reservado (`131072K = 128 MB`) y las regiones de `1024K`.
+2. Arranca un momento con `-XX:+UseZGC` y ejecuta `jcmd $PID GC.heap_info` para comparar cómo reporta `ZHeap` en lugar de G1.
+3. **Rompe y comprueba · 2 min:** intenta arrancar Java 25 con `-XX:+UseConcMarkSweepGC` y confirma el rechazo inmediato `Unrecognized VM option 'UseConcMarkSweepGC'`.
+
+---
+
+### Tema 3: Mirar un programa encendido con jcmd y apagarlo bien · Experto · 70 min
+
+#### Explicación
+
+Si la aplicación se congela, reiniciarla borra las pistas. **`jcmd`**, incluido en el JDK, se conecta al proceso en marcha usando su **PID** (el número del proceso):
+
+- `GC.heap_info`: cuánta memoria usa.
+- `Thread.print`: qué está haciendo cada hilo.
+
+Para apagar, `kill -TERM $PID` pide terminar, y Java ejecuta lo registrado con `addShutdownHook(...)`. Es lo que hace Docker al detener un contenedor. `kill -9` lo mata de golpe, sin ejecutar nada.
+
+#### Ejemplos
+
+```animacion
+j14-jcmd-sigterm
+```
+
+El programa es el `ServidorDiagnostico.java` del tema 1. Con `--esperar` se queda encendido para poder inspeccionarlo.
+
 ```bash
 java -Xms64m -Xmx128m -XX:+UseG1GC ServidorDiagnostico --esperar > /tmp/srv_diag.log 2>&1 &
 PID=$!
+sleep 1
 jcmd $PID GC.heap_info
 jcmd $PID Thread.print | head -n 20
 kill -TERM $PID
@@ -168,7 +178,7 @@ Apagado limpio SIGTERM ejecutado (recursos liberados)
 
 ---
 
-### Tema 4: Profiling de bajo impacto en producción con Java Flight Recorder (jfr) · Experto · 65 min
+### Tema 4: Grabar lo que hace el programa con Java Flight Recorder (jfr) · Experto · 65 min
 
 #### Explicación
 
@@ -256,7 +266,7 @@ jfr summary aurora.jfr | grep -E "Allocation|Duration"
 
 ---
 
-### Tema 6: Empaquetado ligero para contenedores: jdeps, runtime mínimo con jlink y AppCDS · Experto · 65 min
+### Tema 6: Una Java más pequeña para contenedores: jdeps, jlink y AppCDS · Experto · 65 min
 
 #### Explicación
 
@@ -294,6 +304,8 @@ Plugins detectados vía ServiceLoader: 2
  - Aplicada [VIP-15%] -> 1615 centavos
 Precio final Tienda Aurora: 1615 centavos
 ```
+
+El tamaño que da `du` cambia según el sistema (en Mac unos 42M, en Linux unos 55M).
 
 **Nombres que aparecen aquí por primera vez:**
 
@@ -368,22 +380,24 @@ java -Xms64m -Xmx128m -XX:+UseG1GC -XX:+HeapDumpOnOutOfMemoryError \
 jfr summary aurora.jfr
 ```
 
-2. Inspecciona el proceso vivo con `jcmd`, prueba `SIGTERM` y construye el runtime mínimo de `42M` con `jlink`:
+2. Inspecciona el proceso vivo con `jcmd`, prueba `SIGTERM` y construye el runtime mínimo con `jlink` (unos 40 a 60 MB, según tu sistema):
 
 ```bash
+java -Xms64m -Xmx128m -XX:+UseG1GC ServidorDiagnostico --esperar > /tmp/srv_diag.log 2>&1 &
+PID=$!
+sleep 1
 jcmd $PID GC.heap_info
 jcmd $PID Thread.print
 kill -TERM $PID
+sleep 1
+cat /tmp/srv_diag.log
 jlink --add-modules java.base --strip-debug --no-man-pages --no-header-files --output runtime-minimo
 ./runtime-minimo/bin/java --module-path ../m13/mods_all --module aurora.app/com.aurora.app.MotorPreciosApp
 ```
 
 ```salida
----GC.heap_info---
 garbage-first heap   total reserved 131072K, committed 67584K, used 7806K
----LOG SIGTERM---
 Apagado limpio SIGTERM ejecutado (recursos liberados)
----JLINK---
  42M	runtime-minimo
 Precio final Tienda Aurora: 1615 centavos
 ```

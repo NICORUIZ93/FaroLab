@@ -62,7 +62,7 @@ Builder válido: ConfiguracionEnvio[destino=Bogotá, timeoutMs=800, reintentos=3
 
 ---
 
-### Tema 2: Strategy y Factory idiomáticos con interfaces funcionales y Map inmutable · Experto · 60 min
+### Tema 2: Strategy y Factory con lambdas y un Map · Experto · 60 min
 
 #### Explicación
 
@@ -108,7 +108,7 @@ Strategy VIP sobre 1495: 1271
 
 ---
 
-### Tema 3: Decorator componible para auditoría, reintentos y métricas sin herencia rígida · Experto · 65 min
+### Tema 3: Decorator: añadir auditoría o reintentos sin tocar la clase · Experto · 65 min
 
 #### Explicación
 
@@ -146,7 +146,7 @@ Decorator con IVA: 1511
 
 ---
 
-### Tema 4: Minimizar la superficie pública: encapsulación package-private y contratos estables · Experto · 60 min
+### Tema 4: Mostrar lo mínimo: clases visibles solo dentro del paquete · Experto · 60 min
 
 #### Explicación
 

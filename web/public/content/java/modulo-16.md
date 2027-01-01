@@ -6,7 +6,7 @@
 
 ## Aprende construyendo
 
-### Tema 1: Arquitectura limpia de Tienda Aurora: dominio inmutable, puertos e infraestructura · Experto · 60 min
+### Tema 1: Organizar la tienda en capas: reglas, interfaces y base de datos · Experto · 60 min
 
 #### Explicación
 
@@ -53,7 +53,7 @@ javac -d out src/com/aurora/finalapp/*.java
 (sin mensajes: compiló)
 ```
 
-Si no imprime nada, compiló. La aplicación que los usa, `TiendaAuroraFinalApp.java`, está completa en la «Red de seguridad» del tema 3; hace falta para ejecutar el tema 2.
+Si no imprime nada, compiló. La aplicación que los usa la copias en el tema 2.
 
 #### Comprueba que funciona
 
@@ -82,55 +82,9 @@ Para probarlo se lanzan 5 hilos virtuales a la vez. `CountDownLatch` es la seña
 j15-concurrencia-h2
 ```
 
-**Prueba concurrente integrada en `TiendaAuroraFinalApp.java`:**
+**Paso 1. La aplicación completa.** Guárdala como `src/com/aurora/finalapp/TiendaAuroraFinalApp.java`:
 
-Antes de ejecutar: copia `TiendaAuroraFinalApp.java` (tema 3), baja el driver de H2, guarda su ruta en la variable `H2` y empaqueta la aplicación:
-
-```bash
-curl -L -o h2.jar https://repo.maven.apache.org/maven2/com/h2database/h2/2.5.252/h2-2.5.252.jar
-H2=h2.jar
-javac -d out src/com/aurora/finalapp/*.java
-jar --create --file tienda-aurora-final.jar --main-class com.aurora.finalapp.TiendaAuroraFinalApp -C out .
-```
-
-En Windows usa Git Bash y separa las rutas de `-cp` con `;` en lugar de `:`. La variable `H2` vive solo en esa terminal: si abres otra, repite `H2=h2.jar`.
-
-```bash
-java -cp tienda-aurora-final.jar:$H2 com.aurora.finalapp.TiendaAuroraFinalApp --solo-concurrencia
-```
-
-```salida
-Prueba concurrente (5 hilos vs stock 3 CAF-001) -> aprobadas=3, rechazadas=2, stockFinal=0
-```
-
-#### Comprueba que funciona
-
-1. Cambia temporalmente el stock inicial de `CAF-001` a `1` y comprueba que responde `aprobadas=1, rechazadas=4, stockFinal=0`.
-2. **Rompe y comprueba · 2 min:** quita temporalmente `AND stock >= ?` del `UPDATE` dejando solo `WHERE sku = ?` y borra también la línea `ps.setInt(3, cantidad);` (ya no hay tercer `?`), ejecuta `--solo-concurrencia` y observa cómo la restricción `CHECK (stock >= 0)` de H2 atrapa los dos intentos sobrantes con `JdbcSQLIntegrityConstraintViolationException`. Restaura `AND stock >= ?`.
-
----
-
-### Tema 3: API HTTP nativa (HttpServer) y prueba en caliente con curl y HttpClient · Experto · 65 min
-
-#### Explicación
-
-El programa levanta un `HttpServer` en `http://127.0.0.1:18086` con dos direcciones:
-
-- `GET /api/catalogo`: los productos y su stock.
-- `POST /api/reservas?sku=...`: reserva uno. Responde `201` si hay y `409` si se agotó.
-
-Pruébalo desde otra terminal con `curl -sS -i` y comprueba que el stock cambia.
-
-#### Ejemplos
-
-```animacion
-j15-http-caliente
-```
-
-**Archivo completo en `Red de seguridad` — `TiendaAuroraFinalApp.java`:**
-
-<details>
-<summary>Red de seguridad: comparar con el archivo completo — TiendaAuroraFinalApp.java</summary>
+`TiendaAuroraFinalApp.java`
 
 ```java
 package com.aurora.finalapp;
@@ -346,7 +300,50 @@ public class TiendaAuroraFinalApp {
 }
 ```
 
-</details>
+**Paso 2.** Baja el driver de H2, guarda su ruta en la variable `H2`, compila y empaqueta:
+
+```bash
+curl -L -o h2.jar https://repo.maven.apache.org/maven2/com/h2database/h2/2.5.252/h2-2.5.252.jar
+H2=h2.jar
+javac -d out src/com/aurora/finalapp/*.java
+jar --create --file tienda-aurora-final.jar --main-class com.aurora.finalapp.TiendaAuroraFinalApp -C out .
+```
+
+En Windows usa Git Bash y separa las rutas de `-cp` con `;` en lugar de `:`. La variable `H2` vive solo en esa terminal: si abres otra, repite `H2=h2.jar`.
+
+```bash
+java -cp tienda-aurora-final.jar:$H2 com.aurora.finalapp.TiendaAuroraFinalApp --solo-concurrencia
+```
+
+```salida
+Prueba concurrente (5 hilos vs stock 3 CAF-001) -> aprobadas=3, rechazadas=2, stockFinal=0
+```
+
+#### Comprueba que funciona
+
+1. Cambia temporalmente el stock inicial de `CAF-001` a `1` y comprueba que responde `aprobadas=1, rechazadas=4, stockFinal=0`.
+2. **Rompe y comprueba · 2 min:** quita temporalmente `AND stock >= ?` del `UPDATE` dejando solo `WHERE sku = ?` y borra también la línea `ps.setInt(3, cantidad);` (ya no hay tercer `?`), ejecuta `--solo-concurrencia` y observa cómo la restricción `CHECK (stock >= 0)` de H2 atrapa los dos intentos sobrantes con `JdbcSQLIntegrityConstraintViolationException`. Restaura `AND stock >= ?`.
+
+---
+
+### Tema 3: La API de la tienda con HttpServer, probada con curl · Experto · 65 min
+
+#### Explicación
+
+El programa levanta un `HttpServer` en `http://127.0.0.1:18086` con dos direcciones:
+
+- `GET /api/catalogo`: los productos y su stock.
+- `POST /api/reservas?sku=...`: reserva uno. Responde `201` si hay y `409` si se agotó.
+
+Pruébalo desde otra terminal con `curl -sS -i` y comprueba que el stock cambia.
+
+#### Ejemplos
+
+```animacion
+j15-http-caliente
+```
+
+El programa es el `TiendaAuroraFinalApp.java` que copiaste en el tema 2. Déjalo corriendo y llámalo desde otra terminal:
 
 ```bash
 curl -sS -i http://127.0.0.1:18086/api/catalogo
@@ -382,13 +379,13 @@ Content-length: 70
 
 ---
 
-### Tema 4: Calidad verificable: batería JUnit 5 + Mockito, JAR ejecutable (jar --main-class) y jlink · Experto · 60 min
+### Tema 4: Comprobar antes de entregar: prueba de concurrencia, JAR ejecutable y memoria limitada · Experto · 60 min
 
 #### Explicación
 
 Antes de dar algo por terminado, tres comprobaciones que cualquiera puede repetir:
 
-1. Las pruebas pasan: `./gradlew :dominio:test`.
+1. La prueba de concurrencia da el resultado esperado (`--solo-concurrencia`).
 2. Se empaqueta en un **JAR** que sabe qué clase arrancar (`--main-class`).
 3. Corre con la memoria limitada: `-Xms64m -Xmx128m`.
 
@@ -437,16 +434,16 @@ j15-puente-spring
 ```
 
 ```bash
+# Busca el número de proceso de la tienda (debe estar corriendo):
+PID=$(jps | grep TiendaAuroraFinalApp | cut -d' ' -f1)
 jcmd $PID GC.heap_info
 kill -TERM $PID
 ```
 
 ```salida
----JCMD---
 81880:
 garbage-first heap   total reserved 131072K, committed 67584K, used 26238K [0x0000000129000000, 0x0000000131000000)
  region size 1024K, 25 young (25600K), 0 survivors (0K)
----SERVER LOG---
 Prueba concurrente (5 hilos vs stock 3 CAF-001) -> aprobadas=3, rechazadas=2, stockFinal=0
 TiendaAuroraFinalApp PID=81880 escuchando en http://127.0.0.1:18086
 Apagado limpio de TiendaAuroraFinalApp (SIGTERM)
@@ -458,7 +455,7 @@ Apagado limpio de TiendaAuroraFinalApp (SIGTERM)
 
 ---
 
-## Taller 15: Entrega final de Tienda Aurora de cero a producción
+## Taller 16: Entrega final de Tienda Aurora de cero a producción
 
 **Objetivo:** ejecutar el flujo completo de punta a punta del proyecto final integrador en **OpenJDK 25 + H2 2.5**: compilación, empaquetado JAR, estrés concurrente sin sobreventa, servidor HTTP vivo probado con `curl`, diagnóstico `jcmd` y apagado `SIGTERM`.
 
@@ -476,6 +473,8 @@ java -Xms64m -Xmx128m -cp tienda-aurora-final.jar:$H2 com.aurora.finalapp.Tienda
 curl -sS -i http://127.0.0.1:18086/api/catalogo
 curl -sS -i -X POST "http://127.0.0.1:18086/api/reservas?sku=PAN-002"
 curl -sS -i -X POST "http://127.0.0.1:18086/api/reservas?sku=CAF-001"
+# Busca el número de proceso de la tienda (debe estar corriendo):
+PID=$(jps | grep TiendaAuroraFinalApp | cut -d' ' -f1)
 jcmd $PID GC.heap_info
 kill -TERM $PID
 ```

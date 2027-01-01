@@ -24,8 +24,6 @@ Hasta ahora, cuando el cliente quería saber si su pedido ya salió, tenía que 
 
 **Cómo se hace:** vas a generar un proyecto Spring Boot nuevo con el generador oficial (`start.spring.io`) pidiendo solo la dependencia `web` (Spring Web MVC, que ya incluye `SseEmitter`). Todo el capítulo trabaja dentro de ese proyecto.
 
-**Por qué funciona:** `start.spring.io` devuelve un `.zip` con un proyecto Gradle completo (`gradlew` incluido, así que no instalas Gradle) y ya configurado para Java 25 y Spring Boot 4.2.0.
-
 #### Ejemplos
 
 ```animacion

@@ -24,8 +24,6 @@ Un cliente escribe su dirección como se le ocurre: «cll 80 # 15 20 bogota». U
 
 **Cómo se hace:** un proyecto nuevo con dos dependencias: `web` (el servidor) y `spring-restclient` (el cliente HTTP con el que se llama a Ollama). En Spring Boot 4, el cliente HTTP viene en su propio *starter*; con solo `web` no está disponible.
 
-**Por qué funciona:** el generador oficial (`start.spring.io`) devuelve el proyecto Gradle completo con ambas dependencias ya declaradas.
-
 #### Ejemplos
 
 ```animacion

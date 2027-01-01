@@ -5890,12 +5890,12 @@
     ],
     "1": [
       {
-        "title": "Clases, objetos, constructores y encapsulación real",
-        "fragment": "tema-1-clases-objetos-constructores-y-encapsulacion-real"
+        "title": "Clases, objetos, constructores y atributos privados",
+        "fragment": "tema-1-clases-objetos-constructores-y-atributos-privados"
       },
       {
-        "title": "Modelos inmutables sin boilerplate con record",
-        "fragment": "tema-2-modelos-inmutables-sin-boilerplate-con-record"
+        "title": "Datos que no cambian, con poco código: record",
+        "fragment": "tema-2-datos-que-no-cambian-con-poco-codigo-record"
       },
       {
         "title": "Interfaces, polimorfismo y composición sobre herencia",
@@ -5910,12 +5910,12 @@
         "fragment": "tema-5-pattern-matching-con-guardas-when-y-desestructuracion-de-records"
       },
       {
-        "title": "Enums enriquecidos con atributos y reglas de negocio",
-        "fragment": "tema-6-enums-enriquecidos-con-atributos-y-reglas-de-negocio"
+        "title": "Enums con atributos y reglas de negocio",
+        "fragment": "tema-6-enums-con-atributos-y-reglas-de-negocio"
       },
       {
-        "title": "Inmutabilidad real en records que contienen colecciones",
-        "fragment": "tema-7-inmutabilidad-real-en-records-que-contienen-colecciones"
+        "title": "Que una lista dentro de un record no se pueda cambiar",
+        "fragment": "tema-7-que-una-lista-dentro-de-un-record-no-se-pueda-cambiar"
       },
       {
         "title": "Clases anidadas estáticas frente a internas (fuga de this$0)",
@@ -5980,8 +5980,8 @@
         "fragment": "tema-2-procesar-archivos-grandes-en-streaming-con-files-lines"
       },
       {
-        "title": "Contratos JSON seguros: mapeo limpio y escape de caracteres",
-        "fragment": "tema-3-contratos-json-seguros-mapeo-limpio-y-escape-de-caracteres"
+        "title": "Convertir objetos a JSON y escapar caracteres",
+        "fragment": "tema-3-convertir-objetos-a-json-y-escapar-caracteres"
       },
       {
         "title": "Fechas y zonas horarias sin errores con java.time",
@@ -5992,8 +5992,8 @@
         "fragment": "tema-5-dinero-y-tasas-exactas-con-bigdecimal-y-roundingmode"
       },
       {
-        "title": "Expresiones regulares eficientes con Pattern precompilado",
-        "fragment": "tema-6-expresiones-regulares-eficientes-con-pattern-precompilado"
+        "title": "Expresiones regulares: preparar el Pattern una sola vez",
+        "fragment": "tema-6-expresiones-regulares-preparar-el-pattern-una-sola-vez"
       }
     ],
     "5": [
@@ -6020,20 +6020,20 @@
     ],
     "6": [
       {
-        "title": "Anatomía de un test JUnit 5: Arrange-Act-Assert y useJUnitPlatform",
-        "fragment": "tema-1-anatomia-de-un-test-junit-5-arrange-act-assert-y-usejunitplatform"
+        "title": "Tu primer test con JUnit 5: preparar, ejecutar y comprobar",
+        "fragment": "tema-1-tu-primer-test-con-junit-5-preparar-ejecutar-y-comprobar"
       },
       {
         "title": "Ciclo de vida (@BeforeEach, @AfterEach) y aislamiento sin estado compartido",
         "fragment": "tema-2-ciclo-de-vida-beforeeach-aftereach-y-aislamiento-sin-estado-compartido"
       },
       {
-        "title": "Aserciones expresivas (assertAll) y verificación exacta de excepciones (assertThrows)",
-        "fragment": "tema-3-aserciones-expresivas-assertall-y-verificacion-exacta-de-excepciones-assertthrows"
+        "title": "Comprobar varias cosas (assertAll) y excepciones (assertThrows)",
+        "fragment": "tema-3-comprobar-varias-cosas-assertall-y-excepciones-assertthrows"
       },
       {
-        "title": "Organizar especificaciones vivas con @Nested y @DisplayName",
-        "fragment": "tema-4-organizar-especificaciones-vivas-con-nested-y-displayname"
+        "title": "Organizar los tests con @Nested y @DisplayName",
+        "fragment": "tema-4-organizar-los-tests-con-nested-y-displayname"
       },
       {
         "title": "Pruebas parametrizadas (@ParameterizedTest) con @ValueSource y @CsvSource",
@@ -6112,8 +6112,8 @@
         "fragment": "tema-2-composicion-asincrona-con-completablefuture-y-timeouts-obligatorios"
       },
       {
-        "title": "Virtual Threads en Java 25: concurrencia masiva en E/S sin complejidad",
-        "fragment": "tema-3-virtual-threads-en-java-25-concurrencia-masiva-en-e-s-sin-complejidad"
+        "title": "Virtual Threads: miles de esperas a la vez con código normal",
+        "fragment": "tema-3-virtual-threads-miles-de-esperas-a-la-vez-con-codigo-normal"
       },
       {
         "title": "Visibilidad entre hilos: volatile y relación happens-before",
@@ -6134,8 +6134,8 @@
     ],
     "11": [
       {
-        "title": "Anatomía de HttpClient reutilizable: HTTP/2 y timeouts de conexión y petición",
-        "fragment": "tema-1-anatomia-de-httpclient-reutilizable-http-2-y-timeouts-de-conexion-y-peticion"
+        "title": "Un HttpClient reutilizable y sus tiempos máximos de espera",
+        "fragment": "tema-1-un-httpclient-reutilizable-y-sus-tiempos-maximos-de-espera"
       },
       {
         "title": "Peticiones GET y POST con JSON, cabeceras y validación de códigos HTTP",
@@ -6146,8 +6146,8 @@
         "fragment": "tema-3-consultas-paralelas-con-virtual-threads-y-presupuesto-global-de-tiempo"
       },
       {
-        "title": "Resiliencia del cliente: reintentos acotados y prueba en caliente con HttpServer y curl",
-        "fragment": "tema-4-resiliencia-del-cliente-reintentos-acotados-y-prueba-en-caliente-con-httpserver-y-curl"
+        "title": "Reintentar cuando falla y probar con HttpServer y curl",
+        "fragment": "tema-4-reintentar-cuando-falla-y-probar-con-httpserver-y-curl"
       }
     ],
     "12": [
@@ -6156,16 +6156,16 @@
         "fragment": "tema-1-builder-fluido-con-validacion-de-invariantes-en-build"
       },
       {
-        "title": "Strategy y Factory idiomáticos con interfaces funcionales y Map inmutable",
-        "fragment": "tema-2-strategy-y-factory-idiomaticos-con-interfaces-funcionales-y-map-inmutable"
+        "title": "Strategy y Factory con lambdas y un Map",
+        "fragment": "tema-2-strategy-y-factory-con-lambdas-y-un-map"
       },
       {
-        "title": "Decorator componible para auditoría, reintentos y métricas sin herencia rígida",
-        "fragment": "tema-3-decorator-componible-para-auditoria-reintentos-y-metricas-sin-herencia-rigida"
+        "title": "Decorator: añadir auditoría o reintentos sin tocar la clase",
+        "fragment": "tema-3-decorator-anadir-auditoria-o-reintentos-sin-tocar-la-clase"
       },
       {
-        "title": "Minimizar la superficie pública: encapsulación package-private y contratos estables",
-        "fragment": "tema-4-minimizar-la-superficie-publica-encapsulacion-package-private-y-contratos-estables"
+        "title": "Mostrar lo mínimo: clases visibles solo dentro del paquete",
+        "fragment": "tema-4-mostrar-lo-minimo-clases-visibles-solo-dentro-del-paquete"
       },
       {
         "title": "Evolucionar APIs sin romper clientes: default methods y @Deprecated(since, forRemoval)",
@@ -6178,46 +6178,46 @@
     ],
     "13": [
       {
-        "title": "Anatomía de module-info.java: requires, exports y encapsulación fuerte",
-        "fragment": "tema-1-anatomia-de-module-info-java-requires-exports-y-encapsulacion-fuerte"
+        "title": "El archivo module-info.java: requires y exports",
+        "fragment": "tema-1-el-archivo-module-info-java-requires-y-exports"
       },
       {
         "title": "Compilar y ejecutar módulos reales con --module-path frente al classpath",
         "fragment": "tema-2-compilar-y-ejecutar-modulos-reales-con-module-path-frente-al-classpath"
       },
       {
-        "title": "Desacoplamiento total con ServiceLoader (uses y provides ... with ...)",
-        "fragment": "tema-3-desacoplamiento-total-con-serviceloader-uses-y-provides-with"
+        "title": "Encontrar plugins con ServiceLoader (uses y provides)",
+        "fragment": "tema-3-encontrar-plugins-con-serviceloader-uses-y-provides"
       },
       {
-        "title": "Prueba en caliente: añadir un plugin JAR de reglas de precio sin recompilar el núcleo",
-        "fragment": "tema-4-prueba-en-caliente-anadir-un-plugin-jar-de-reglas-de-precio-sin-recompilar-el-nucleo"
+        "title": "Añadir un plugin de precios sin volver a compilar la aplicación",
+        "fragment": "tema-4-anadir-un-plugin-de-precios-sin-volver-a-compilar-la-aplicacion"
       }
     ],
     "14": [
       {
-        "title": "Anatomía de memoria JVM: Stack, Heap generacional y Metaspace (-Xmx y HeapDump)",
-        "fragment": "tema-1-anatomia-de-memoria-jvm-stack-heap-generacional-y-metaspace-xmx-y-heapdump"
+        "title": "La memoria de Java: Stack, Heap y Metaspace (-Xmx y HeapDump)",
+        "fragment": "tema-1-la-memoria-de-java-stack-heap-y-metaspace-xmx-y-heapdump"
       },
       {
         "title": "Garbage Collectors modernos (G1 vs ZGC) y compilación JIT",
         "fragment": "tema-2-garbage-collectors-modernos-g1-vs-zgc-y-compilacion-jit"
       },
       {
-        "title": "Diagnóstico clínico en vivo sin reiniciar: jcmd, thread dumps y apagado limpio SIGTERM",
-        "fragment": "tema-3-diagnostico-clinico-en-vivo-sin-reiniciar-jcmd-thread-dumps-y-apagado-limpio-sigterm"
+        "title": "Mirar un programa encendido con jcmd y apagarlo bien",
+        "fragment": "tema-3-mirar-un-programa-encendido-con-jcmd-y-apagarlo-bien"
       },
       {
-        "title": "Profiling de bajo impacto en producción con Java Flight Recorder (jfr)",
-        "fragment": "tema-4-profiling-de-bajo-impacto-en-produccion-con-java-flight-recorder-jfr"
+        "title": "Grabar lo que hace el programa con Java Flight Recorder (jfr)",
+        "fragment": "tema-4-grabar-lo-que-hace-el-programa-con-java-flight-recorder-jfr"
       },
       {
         "title": "Medición honesta de rendimiento: por qué System.nanoTime() engaña y el rol de JMH",
         "fragment": "tema-5-medicion-honesta-de-rendimiento-por-que-system-nanotime-engana-y-el-rol-de-jmh"
       },
       {
-        "title": "Empaquetado ligero para contenedores: jdeps, runtime mínimo con jlink y AppCDS",
-        "fragment": "tema-6-empaquetado-ligero-para-contenedores-jdeps-runtime-minimo-con-jlink-y-appcds"
+        "title": "Una Java más pequeña para contenedores: jdeps, jlink y AppCDS",
+        "fragment": "tema-6-una-java-mas-pequena-para-contenedores-jdeps-jlink-y-appcds"
       },
       {
         "title": "Binario nativo con GraalVM",
@@ -6240,20 +6240,20 @@
     ],
     "16": [
       {
-        "title": "Arquitectura limpia de Tienda Aurora: dominio inmutable, puertos e infraestructura",
-        "fragment": "tema-1-arquitectura-limpia-de-tienda-aurora-dominio-inmutable-puertos-e-infraestructura"
+        "title": "Organizar la tienda en capas: reglas, interfaces y base de datos",
+        "fragment": "tema-1-organizar-la-tienda-en-capas-reglas-interfaces-y-base-de-datos"
       },
       {
         "title": "Persistencia transaccional H2 y control concurrente de inventario sin sobreventa",
         "fragment": "tema-2-persistencia-transaccional-h2-y-control-concurrente-de-inventario-sin-sobreventa"
       },
       {
-        "title": "API HTTP nativa (HttpServer) y prueba en caliente con curl y HttpClient",
-        "fragment": "tema-3-api-http-nativa-httpserver-y-prueba-en-caliente-con-curl-y-httpclient"
+        "title": "La API de la tienda con HttpServer, probada con curl",
+        "fragment": "tema-3-la-api-de-la-tienda-con-httpserver-probada-con-curl"
       },
       {
-        "title": "Calidad verificable: batería JUnit 5 + Mockito, JAR ejecutable (jar --main-class) y jlink",
-        "fragment": "tema-4-calidad-verificable-bateria-junit-5-mockito-jar-ejecutable-jar-main-class-y-jlink"
+        "title": "Comprobar antes de entregar: prueba de concurrencia, JAR ejecutable y memoria limitada",
+        "fragment": "tema-4-comprobar-antes-de-entregar-prueba-de-concurrencia-jar-ejecutable-y-memoria-limitada"
       },
       {
         "title": "Diagnóstico en producción con jcmd y puente directo hacia Spring Boot",

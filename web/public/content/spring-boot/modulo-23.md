@@ -24,8 +24,6 @@ Un documento de Word o una colección de Postman con los endpoints queda desactu
 
 **Cómo se hace:** vas a generar un proyecto con cuatro dependencias: `web` (el servidor), `validation` (validar los datos de entrada), `security` (proteger la API con usuario y contraseña) y `springdoc-openapi` (la documentación). La seguridad no es un adorno: es lo que hace aparecer el error más común del capítulo (tema 3).
 
-**Por qué funciona:** el generador oficial (`start.spring.io`) devuelve el proyecto Gradle completo con la versión de springdoc que corresponde a Spring Boot 4.
-
 #### Ejemplos
 
 ```animacion

@@ -24,8 +24,6 @@ REST con JSON es perfecto para navegadores y APIs públicas. Pero cuando dos ser
 
 **Cómo se hace:** vas a generar un proyecto con la dependencia `spring-grpc-server`. **No** le agregas la dependencia web: un servicio gRPC no necesita Tomcat, trae su propio servidor (Netty) en el puerto 9090.
 
-**Por qué funciona:** el generador oficial (`start.spring.io`) devuelve el proyecto Gradle completo, y el plugin de protobuf ya viene configurado para compilar los `.proto` que pongas en `src/main/proto`.
-
 #### Ejemplos
 
 ```animacion

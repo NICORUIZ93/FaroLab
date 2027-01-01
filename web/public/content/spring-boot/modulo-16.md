@@ -24,8 +24,6 @@ Una petición HTTP normal es como una carta: el cliente pregunta, el servidor re
 
 **Cómo se hace:** un WebSocket solo transporta mensajes sueltos y no dice qué significan. **STOMP** es un protocolo de texto sencillo que se monta encima y agrega lo que falta: «suscríbeme a este canal» y «envía esto a este destino». Spring trae un servidor STOMP con un intermediario (broker) en memoria. Vas a generar un proyecto con las dependencias `websocket` y `web`.
 
-**Por qué funciona:** el generador oficial (`start.spring.io`) devuelve un proyecto Gradle completo, con `gradlew` incluido y configurado para Java 25 y Spring Boot 4.2.0.
-
 #### Ejemplos
 
 ```animacion

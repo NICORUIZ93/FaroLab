@@ -146,7 +146,7 @@ Total combinado con respaldo: 1790 centavos
 
 ---
 
-### Tema 3: Virtual Threads en Java 25: concurrencia masiva en E/S sin complejidad · Experto · 75 min
+### Tema 3: Virtual Threads: miles de esperas a la vez con código normal · Experto · 75 min
 
 #### Explicación
 
@@ -442,14 +442,14 @@ en menos de 500 ms: true
 1. Compila y ejecuta la batería del taller:
 
 ```bash
-javac *.java
+javac DemoExecutorShutdown.java DemoCompletableFuture.java DemoVirtualThreads.java DemoCarreraVsAtomico.java
 java DemoExecutorShutdown
 java DemoCompletableFuture
 java DemoVirtualThreads
 java DemoCarreraVsAtomico
 ```
 
-2. Verifica exactamente estas salidas observadas en OpenJDK 25:
+2. Compara con esta salida. El tiempo en milisegundos y el número de la línea con condición de carrera cambian en cada ejecución (a veces la carrera no se ve y sale 40000); el resto debe coincidir:
 
 ```salida
 CAF-001 cotizado en pool-1-thread-1

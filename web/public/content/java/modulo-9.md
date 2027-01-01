@@ -42,6 +42,8 @@ java {
 
 // Tarea propia: ejecuta la demo con `gradle runJpa`
 tasks.register<JavaExec>("runJpa") {
+    // Ejecuta con el mismo JDK 25 que compila, aunque Gradle use otro
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
     classpath = sourceSets["main"].runtimeClasspath
     mainClass = "com.aurora.jpa.DemoJpaTienda"
 }

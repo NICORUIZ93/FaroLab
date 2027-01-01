@@ -24,8 +24,6 @@
 
 **Cómo se hace:** el enfoque es *contract-first*: primero se escribe el contrato en un archivo `.xsd` (qué elementos existen y qué contienen) y de él se publica automáticamente un `.wsdl`, el documento donde el cliente descubre qué operaciones hay y dónde llamarlas. Generas un proyecto con la dependencia `web-services`.
 
-**Por qué funciona:** el generador oficial (`start.spring.io`) devuelve el proyecto Gradle completo con Spring-WS ya incluido, junto a un servidor web (Tomcat) en el puerto 8080.
-
 #### Ejemplos
 
 ```animacion

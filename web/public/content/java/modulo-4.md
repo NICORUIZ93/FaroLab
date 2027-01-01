@@ -134,7 +134,7 @@ Total CSV procesado en streaming: 3460 centavos
 2. **Si no ves eso:** revisa que `Files.lines` está dentro del paréntesis de `try (...)` para cerrar el archivo antes de borrarlo.
 
 ---
-### Tema 3: Contratos JSON seguros: mapeo limpio y escape de caracteres · Integración · 35 min
+### Tema 3: Convertir objetos a JSON y escapar caracteres · Integración · 35 min
 
 #### Explicación
 
@@ -319,7 +319,7 @@ Total exacto:          178.38
 2. **Si no ves eso:** revisa que guardas el resultado de `base.add(iva)` en una variable porque `BigDecimal` no muta `this`.
 
 ---
-### Tema 6: Expresiones regulares eficientes con Pattern precompilado · Integración · 30 min
+### Tema 6: Expresiones regulares: preparar el Pattern una sola vez · Integración · 30 min
 
 #### Explicación
 
