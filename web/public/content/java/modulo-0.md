@@ -1,21 +1,34 @@
 # Módulo 0: Tus primeros programas: variables, decisiones, bucles y métodos
 
-**Objetivo:** pasar de cero experiencia a escribir, compilar y ejecutar programas reales en **Java 25 LTS** que guardan datos tipados, operan dinero con exactitud en centavos, toman decisiones limpias, repiten tareas con bucles, organizan lógica en métodos reutilizables y protegen arreglos contra mutaciones accidentales.
+**Al terminar podrás** escribir un programa en Java, ejecutarlo y hacer que guarde datos, calcule, decida y repita tareas. No necesitas haber programado antes.
 
 **Sigues con:** [Módulo 1: Objetos y modelado del dominio: clases, records, interfaces, sealed y enum](/curso/java/1).
 
+## Prepara tu computador (una sola vez)
 
-## Cómo empezar aquí
+Necesitas dos cosas:
 
-¿Nunca has programado? Lee primero la guía **[Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#java)**: qué programa instalar, cómo crear y guardar un archivo de código (no es un `.txt`) y cómo ejecutarlo.
+1. **Un editor**, donde escribes el código: Visual Studio Code (code.visualstudio.com). Si no lo has usado, sigue la guía [Cómo empezar a programar desde cero](/visuals/guias/como-empezar.html#java).
+2. **El JDK 25**, el programa que entiende Java. Abre la terminal (en Windows se llama PowerShell; en Mac y Linux, Terminal), pega la línea de tu sistema y pulsa Enter:
 
-Este curso usa **Java**. Escribes el código en VS Code o **IntelliJ IDEA**, en archivos `.java` (nunca `.txt`), y lo compilas y ejecutas con el JDK. Lo que debes instalar está más abajo en este módulo.
+| Sistema | Línea para instalar |
+|---|---|
+| Windows 10 u 11 | `winget install -e --id EclipseAdoptium.Temurin.25.JDK` |
+| macOS (requiere Homebrew, de brew.sh) | `brew install --cask temurin@25` |
+| Linux (Ubuntu o Debian) | `sudo apt update && sudo apt install -y openjdk-25-jdk` |
 
-**Si usas Mac (una sola vez en todo el curso):** para que la Terminal ignore comentarios `#` al pegar comandos en cualquier ventana futura, ejecuta una vez:
+Cierra la terminal, ábrela de nuevo y escribe `javac --version`. Debe responder algo como `javac 25`. Si responde «comando no encontrado», repite la instalación y vuelve a abrir la terminal.
+
+**Crea la carpeta del curso.** Aquí guardarás todos los archivos:
 
 ```bash
-echo 'setopt interactivecomments' >> ~/.zshrc && source ~/.zshrc
+mkdir -p ~/labs/java/tienda-aurora
+cd ~/labs/java/tienda-aurora
 ```
+
+`mkdir -p` crea la carpeta y `cd` entra en ella. El símbolo `~` significa «tu carpeta personal». Cada vez que abras una terminal nueva, repite la línea `cd`.
+
+**Solo en Mac:** para poder pegar líneas que tengan comentarios con `#`, ejecuta una vez `echo 'setopt interactivecomments' >> ~/.zshrc && source ~/.zshrc`.
 
 ## Aprende construyendo
 
@@ -23,21 +36,18 @@ echo 'setopt interactivecomments' >> ~/.zshrc && source ~/.zshrc
 
 #### Explicación
 
-Un **programa** es una receta precisa escrita en un archivo de texto que tu computadora sigue línea por línea. En Java ese proceso ocurre en dos pasos: primero el compilador **`javac`** revisa tu archivo `.java` para detectar errores antes de arrancar, y luego la máquina virtual **`java`** (JVM) ejecuta las instrucciones traducidas.
+Un **programa** es una lista de instrucciones que escribes en un archivo de texto. El computador las sigue en orden, de arriba abajo.
 
-![Ciclo de compilación y ejecución en Java y la JVM](/content/figures/editorial/java-ciclo-jvm.svg)
+En Java son dos pasos:
 
-Observa las tres etapas: escribes .java, javac lo traduce a bytecode .class y la JVM lo ejecuta en cualquier sistema operativo.
+1. `javac Hola.java` **traduce** tu archivo y avisa si hay errores de escritura.
+2. `java Hola` **ejecuta** la traducción y ves el resultado.
 
-Regla fundamental desde el minuto uno: si dentro del archivo escribes `public class Hola`, el archivo en disco debe llamarse exactamente **`Hola.java`** (respetando mayúsculas y minúsculas). Todo lo que escribas dentro de `main` se ejecuta en orden.
+Tu primer archivo tiene tres partes. Por ahora escríbelas tal cual; las irás entendiendo en el curso:
 
-Antes de programar, instala **JDK 25 LTS (Eclipse Temurin)** según tu sistema operativo:
-
-| Sistema operativo | Comando oficial de instalación |
-|---|---|
-| **Windows 11/10** (PowerShell) | `winget install -e --id EclipseAdoptium.Temurin.25.JDK` |
-| **macOS** (Terminal + Homebrew) | `brew install --cask temurin@25` |
-| **Linux** (Ubuntu / Debian) | `sudo apt update && sudo apt install -y curl zip && curl -s "https://get.sdkman.io" \| bash` |
+- `public class Hola { ... }`: el contenedor del programa. El nombre (`Hola`) tiene que ser igual al del archivo (`Hola.java`), con la misma mayúscula.
+- `public static void main(String[] args) { ... }`: el punto de arranque. Java empieza a ejecutar aquí.
+- `System.out.println("...");`: muestra en pantalla lo que va entre comillas. Cada instrucción termina en `;`.
 
 #### Ejemplos
 
@@ -45,13 +55,6 @@ Antes de programar, instala **JDK 25 LTS (Eclipse Temurin)** según tu sistema o
 
 ```animacion
 j00-primer-saludo
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Src["1. Escribes Hola.java"] -->|"javac Hola.java"| Byte["2. Bytecode Hola.class"]
-  Byte -->|"java Hola"| Out["3. Salida en pantalla"]
 ```
 
 [Laboratorio visual interactivo: Cómo Java compila y ejecuta tu código en la JVM](/visuals/temas/java/modulo-0-jvm-pipeline.html)
@@ -69,17 +72,12 @@ public class Hola {
 ```
 
 ```bash
-mkdir -p ~/labs/java/tienda-aurora && cd ~/labs/java/tienda-aurora
 javac Hola.java && java Hola
 ```
 
 ```salida
 Hola, bienvenido a Tienda Aurora
 ```
-
-**Nombres que aparecen aquí por primera vez:**
-
-- `mkdir`: crea carpetas; con `-p` crea también las intermedias.
 
 #### Comprueba que funciona
 
@@ -91,9 +89,16 @@ Hola, bienvenido a Tienda Aurora
 
 #### Explicación
 
-Una **variable** es una caja con nombre y un **tipo estricto** que guarda un dato en memoria. Java es de **tipado estático**: si declaras una caja `int cantidad`, el compilador jamás te dejará meter un texto `"tres"` dentro por accidente, atrapando errores antes de que lleguen al usuario.
+Una **variable** es un nombre que guarda un dato para usarlo después. En Java, al crearla dices qué **tipo** de dato va a guardar, y no puede cambiar de tipo.
 
-Los cuatro tipos básicos que usarás todos los días en **Tienda Aurora** son `String` (texto entre comillas dobles), `int` (enteros pequeños como cantidades), `long` (enteros grandes con sufijo `L` para centavos o IDs) y `boolean` (`true` o `false` para condiciones).
+| Tipo | Guarda | Ejemplo |
+|---|---|---|
+| `String` | texto, entre comillas dobles | `"Ana"` |
+| `int` | número entero | `3` |
+| `long` | número entero muy grande; se escribe con `L` al final | `1490L` |
+| `boolean` | verdadero o falso | `true` |
+
+Para crearla escribes tipo, nombre, `=` y el valor: `int cantidad = 3;`. Si intentas `int cantidad = "tres";`, `javac` no te deja continuar, y así encuentras el error antes de ejecutar.
 
 #### Ejemplos
 
@@ -140,9 +145,11 @@ Total: 4470 centavos | Envío gratis: true
 
 #### Explicación
 
-Uno de los errores más costosos en software financiero es usar **`double`** para guardar dinero: los números decimales en binario no representan exactamente `0.1` ni `0.2`, por lo que `0.1 + 0.2` da `0.30000000000000004`. La solución profesional desde el primer día es operar dinero en **centavos enteros (`long`)** (o `BigDecimal`, que verás en el Módulo 4).
+**Dinero.** El tipo para números con decimales se llama `double`, y no es exacto: para Java, `0.1 + 0.2` da `0.30000000000000004`. Por eso aquí el dinero se guarda en **centavos**, con números enteros: $14.90 se guarda como `1490L`.
 
-El segundo fallo clásico de principiantes es comparar `String` con `==`: en Java `==` compara direcciones de memoria, no letras. Para comparar el contenido de dos textos usa siempre **`.equals(...)`** tras limpiar espacios con `.trim()`.
+**Textos.** Para saber si dos textos dicen lo mismo se usa `.equals(...)`, no `==`. El signo `==` pregunta si son el mismo objeto en memoria, y dos textos iguales pueden ser objetos distintos.
+
+**Limpieza.** `.trim()` quita los espacios de las puntas y `.toUpperCase()` pasa a mayúsculas. Así `"  café  "` y `"CAFÉ"` se pueden comparar.
 
 #### Ejemplos
 
@@ -190,9 +197,13 @@ Texto limpio: [CAFÉ] | ¿Igual a CAFÉ?: true
 
 #### Explicación
 
-Para elegir entre varias tarifas o estados, Java moderno ofrece **`switch` como expresión con flechas (`->`)**. A diferencia del `switch` antiguo con dos puntos (`:`), la forma con flechas **nunca cae al caso siguiente por accidente (*fall-through*)**, devuelve un valor directamente a una variable y el compilador te obliga a cubrir todos los casos con `default`.
+Un programa **decide** qué hacer según los datos.
 
-Combina `switch` expresión para tablas de reglas discretas (como zonas de envío) con `if` claros y planos para condiciones de umbral (como envío gratis a partir de `$50.00`).
+**`if`** ejecuta lo que está entre llaves solo si la condición es cierta. `if (subtotal >= 5000L)` se lee «si el subtotal es 5000 o más».
+
+**`switch`** elige un valor según varios casos. Cada caso se escribe `case "NORTE" -> 500L;`: si la zona es NORTE, el resultado es 500. `default` es la respuesta para cualquier otro valor.
+
+Usa `switch` cuando comparas un mismo dato contra una lista de valores, e `if` cuando preguntas por un rango, como «mayor que».
 
 #### Ejemplos
 
@@ -200,15 +211,6 @@ Combina `switch` expresión para tablas de reglas discretas (como zonas de enví
 
 ```animacion
 j00-decisiones
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#dbeafe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#2563eb', 'lineColor': '#475569', 'secondaryColor': '#dcfce7', 'tertiaryColor': '#fef3c7', 'edgeLabelBackground': '#ffffff'}}}%%
-flowchart LR
-  Zona["Zona = SUR"] --> Sw{"switch (zona)"}
-  Sw -->|"CENTRO"| C["300 centavos"]
-  Sw -->|"NORTE, SUR"| NS["500 centavos"]
-  Sw -->|"default"| D["800 centavos"]
 ```
 
 **Archivo — `~/labs/java/tienda-aurora/Decisiones.java`**
@@ -251,9 +253,15 @@ Zona: SUR | Envío: 500 | Total: 4700
 
 #### Explicación
 
-Cuando una lista tiene 3 o 3.000 precios, no copias y pegas sumas: usas un bucle **`for-each`** (`for (long valor : valores)`) que recorre cada elemento de forma legible sin riesgo de equivocarte con los índices.
+Un **bucle** repite instrucciones. `for (long valor : valores)` se lee «para cada valor de la lista `valores`», y funciona igual con 3 precios que con 3000.
 
-Para que `main` no se convierta en un muro ilegible, divide cada tarea en un **método** con un nombre claro, parámetros explícitos y un único resultado (`sumarCentavos`, `aplicarDescuento`, `formatearPesos`). Así puedes leer `main` como un resumen en español y reutilizar cada método donde haga falta.
+Un **método** es un bloque de instrucciones con nombre, que escribes una vez y usas cuando quieras. En `static long sumarCentavos(long[] valores)`:
+
+- `sumarCentavos` es el nombre.
+- `long[] valores` es lo que recibe: una lista de números.
+- el primer `long` es el tipo de lo que devuelve, y `return` entrega ese resultado.
+
+`static` permite llamarlo directamente desde `main`. El Módulo 1 explica la diferencia.
 
 #### Ejemplos
 
@@ -316,9 +324,11 @@ Total con 10% dto: $44.82
 
 #### Explicación
 
-Un **arreglo** (`String[]`, `long[]`) guarda una secuencia fija de elementos numerados desde **`0`** hasta **`arreglo.length - 1`**. Pedir la posición `arreglo.length` provoca inmediatamente una excepción **`ArrayIndexOutOfBoundsException`**.
+Un **arreglo** es una lista de tamaño fijo. `String[]` es una lista de textos y `long[]` una lista de números.
 
-Además, asignar `String[] otro = originales;` **no duplica** el arreglo: ambas variables apuntan a la misma memoria y modificar `otro[0]` altera `originales[0]`. Cuando quieras proteger tus datos originales, crea siempre una **copia defensiva** con **`Arrays.copyOf(originales, originales.length)`**.
+Cada elemento tiene una posición que **empieza en 0**. En una lista de 3, las posiciones son 0, 1 y 2. Pedir la posición 3 detiene el programa con el error `ArrayIndexOutOfBoundsException`.
+
+Escribir `String[] copia = originales;` **no crea otra lista**: son dos nombres para la misma, y lo que cambies en una se ve en la otra. Para tener una copia de verdad usa `Arrays.copyOf(originales, originales.length)`.
 
 #### Ejemplos
 

@@ -64,7 +64,7 @@ Doce pruebas de cuatro tipos. Las que necesitan base de datos usan un PostgreSQL
 1. Con Docker abierto, arranca el proyecto del capítulo 4 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y ejecuta `curl -s localhost:8080/conductores`. Debes ver: `[{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[1,2]},…]`.
 2. Detén la aplicación y ejecuta `./gradlew test`. Debes ver: `RepartoApiApplicationTests > contextLoads() FAILED` con `Failed to determine a suitable driver class`. Es el punto de partida: este capítulo lo arregla.
 
-**Si no ves eso:** `/conductores` responde `500` → quedó la versión rota del capítulo 4, tema 8; usa el `ConductorService` del arreglo. `./gradlew test` no muestra los nombres de las pruebas → falta el bloque `testLogging` del capítulo 1, tema 8.
+**Si no ves eso:** `/conductores` responde `500` → quedó la versión rota del capítulo 4, tema 10; usa el `ConductorService` del arreglo. `./gradlew test` no muestra los nombres de las pruebas → falta el bloque `testLogging` del capítulo 1, tema 8.
 
 ### Tema 2: JUnit 6 y AssertJ · Fundamentos · 20 min
 

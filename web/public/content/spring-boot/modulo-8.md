@@ -59,6 +59,8 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 
 **Si no ves eso:** el log dice `Pedido 7 creado para Ana Gómez` → tu `PedidoService` quedó en el ejemplo 1 del tema 6 del capítulo 7; usa la versión con `addKeyValue`. El log sale en JSON → la variable `LOGGING_STRUCTURED_FORMAT_CONSOLE` sigue en esa terminal; abre una nueva.
 
+---
+
 ### Tema 2: Los proxies de Spring · Aplicación · 15 min
 
 #### Explicación
@@ -198,6 +200,8 @@ Antes de entrar a `PedidoService.crear`, el proxy crea la transacción; cuando e
 1. Borra `MostrarProxies.java`, agrega el log `DEBUG` a `application.yml`, reinicia y crea un pedido. Debes ver: `Creating new transaction with name [co.reparto.api.pedido.PedidoService.crear]`, luego `Initiating transaction commit` y `Committing JPA transaction`.
 
 **Si no ves eso:** no salen las líneas de `MostrarProxies` → le falta `@Component` o quedó fuera de `co.reparto.api`. No salen líneas `DEBUG` → la clave quedó mal escrita; debe ser `org.springframework.orm.jpa.JpaTransactionManager: debug` dentro de `logging.level`.
+
+---
 
 ### Tema 3: @Aspect y @Around · Aplicación · 20 min
 
@@ -579,6 +583,8 @@ Hubo tres peticiones y dos mediciones: `listar` ya no se mide porque no tiene `@
 
 **Si no ves eso:** no sale ninguna línea `tardó` → al aspecto le falta `@Aspect` o `@Component`, o no reiniciaste después de cambiar `build.gradle.kts`. Se sigue midiendo `listar` → el `@Around` aún tiene la expresión `execution(...)`; cámbiala por `@annotation(co.reparto.api.aop.Medido)`.
 
+---
+
 ### Tema 4: Eventos con ApplicationEventPublisher y @EventListener · Aplicación · 20 min
 
 #### Explicación
@@ -802,6 +808,8 @@ El lote falló en la base de datos y la transacción se deshizo: Marta Díaz no 
 
 **Si no ves eso:** no sale ningún SMS → a `NotificacionListener` le falta `@Component` o su método no recibe `PedidoCreado`. Sale el SMS dos veces → `PedidoService` todavía llama al `Notificador`; quita esa llamada y deja solo `publishEvent`.
 
+---
+
 ### Tema 5: @TransactionalEventListener · Aplicación · 15 min
 
 #### Explicación
@@ -942,6 +950,8 @@ Primero `Committing JPA transaction` y después los dos SMS. El listener esperó
 2. **Rompe y comprueba · 2 min:** comenta `@Transactional` en `PedidoLoteService.crearVarios`, reinicia y manda un lote con Marta Díaz válida y Pedro Ruiz con `"valor":0`. La respuesta es `500`, pero Marta queda guardada y su log `SMS desde` sale: cada pedido se confirmó por separado. Con la anotación no se guarda ninguno ni sale SMS. Restáurala.
 
 **Si no ves eso:** sigue saliendo el SMS de Marta en el lote que falla → no reiniciaste, o la anotación no es `org.springframework.transaction.event.TransactionalEventListener`. No sale ningún SMS en el lote bueno → `crearVarios` perdió su `@Transactional`; sin transacción, este listener no se ejecuta.
+
+---
 
 ### Tema 6: Tareas programadas con @Scheduled · Aplicación · 15 min
 
@@ -1152,7 +1162,154 @@ Ahora revisa cada 5 segundos, y después del pedido de Luis Peña el número sub
 
 **Si no ves eso:** no sale ninguna línea → falta `@EnableScheduling` en la clase principal o `@Component` en `RevisionPedidos`. La aplicación no arranca por `${reparto.revision-cada}` → `revision-cada` quedó fuera de `reparto:` en `application.yml` o con otro nombre.
 
-### Tema 7: El error más común: la autoinvocación salta el proxy · Aplicación · 15 min
+---
+
+### Tema 7: Tareas programadas con Quartz · Experto · 45 min
+
+#### Explicación
+
+`@Scheduled` basta para una tarea simple en **una** instancia. **Quartz** es un planificador completo: tareas con datos propios, que se crean, pausan o reprograman mientras la app corre, con reintentos y calendarios.
+
+Sus tres piezas: **Job** (qué hacer), **JobDetail** (una tarea concreta con sus datos) y **Trigger** (cuándo). Por defecto guarda todo en memoria; con `spring.quartz.job-store-type=jdbc` lo guarda en la base de datos y, en modo clúster, solo una instancia ejecuta cada disparo.
+
+#### Ejemplos
+
+```animacion
+sbx-quartz
+```
+
+**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-api`)
+
+```bash
+mkdir -p ~/spring-extra/quartz/src/main/java/demo && cd ~/spring-extra/quartz
+cp -r ~/reparto-api/gradle ~/reparto-api/gradlew .
+```
+
+`settings.gradle.kts`
+
+```kotlin
+rootProject.name = "extra"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+    id("io.spring.dependency-management") version "1.1.7"
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    implementation("org.springframework.boot:spring-boot-starter-quartz")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { showStandardStreams = false; events("passed", "failed") }
+}
+```
+
+`src/main/java/demo/App.java`
+
+```java
+package demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class App {
+    public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+    }
+}
+```
+
+`src/main/java/demo/Tareas.java`
+
+```java
+package demo;
+
+import java.util.concurrent.atomic.AtomicInteger;
+import org.quartz.*;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.quartz.QuartzJobBean;
+
+@Configuration
+public class Tareas {
+    static final AtomicInteger EJECUCIONES = new AtomicInteger();
+
+    public static class Resumen extends QuartzJobBean {
+        @Override
+        protected void executeInternal(JobExecutionContext contexto) {
+            var sede = contexto.getMergedJobDataMap().getString("sede");
+            System.out.println("resumen de " + sede + " #" + EJECUCIONES.incrementAndGet());
+        }
+    }
+
+    @Bean
+    JobDetail resumen() {
+        return JobBuilder.newJob(Resumen.class).withIdentity("resumen")
+            .usingJobData("sede", "Bosa").storeDurably().build();
+    }
+
+    @Bean
+    Trigger cadaSegundo(JobDetail resumen) {
+        return TriggerBuilder.newTrigger().forJob(resumen)
+            .withSchedule(CronScheduleBuilder.cronSchedule("* * * * * ?"))
+            .build();
+    }
+}
+```
+
+`src/test/java/demo/TareasTest.java`
+
+```java
+package demo;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class TareasTest {
+    @Test
+    void seEjecutaSola() throws InterruptedException {
+        Thread.sleep(3500);
+        assertTrue(Tareas.EJECUCIONES.get() >= 2, "ejecuciones: " + Tareas.EJECUCIONES.get());
+    }
+}
+```
+
+```bash
+./gradlew test
+```
+
+```salida
+TareasTest > seEjecutaSola() PASSED
+
+BUILD SUCCESSFUL
+```
+
+#### Comprueba que funciona
+
+1. La prueba espera 3,5 segundos y exige al menos dos ejecuciones.
+2. **Rompe y comprueba · 3 min:** cambia la expresión por `"0 0 3 * * ?"` (las 3 a. m.): en 3 segundos no se ejecuta y la prueba falla.
+
+**Si no ves eso:** las expresiones cron de Quartz empiezan por los **segundos** y usan `?` en uno de los dos campos de día.
+
+---
+
+### Tema 8: El error más común: la autoinvocación salta el proxy · Experto · 15 min
 
 #### Explicación
 
@@ -1461,149 +1618,6 @@ BUILD SUCCESSFUL in 8s
 2. Mueve `crearVarios` a `PedidoLoteService`, cambia `PedidoController`, reinicia y manda el lote otra vez. Debes ver: dos líneas `PedidoService.crear(..) tardó` y los dos SMS.
 
 **Si no ves eso:** sigue saliendo una sola medición → `PedidoLoteService` no llama a `pedidos::crear` (el `PedidoService` que recibe por constructor) o el controlador sigue usando el `crearVarios` viejo. No compila → borraste `crearVarios` de `PedidoService` pero `PedidoController` aún lo llama.
-
-### Tema 8: Tareas programadas con Quartz · Experto · 45 min
-
-#### Explicación
-
-`@Scheduled` basta para una tarea simple en **una** instancia. **Quartz** es un planificador completo: tareas con datos propios, que se crean, pausan o reprograman mientras la app corre, con reintentos y calendarios.
-
-Sus tres piezas: **Job** (qué hacer), **JobDetail** (una tarea concreta con sus datos) y **Trigger** (cuándo). Por defecto guarda todo en memoria; con `spring.quartz.job-store-type=jdbc` lo guarda en la base de datos y, en modo clúster, solo una instancia ejecuta cada disparo.
-
-#### Ejemplos
-
-```animacion
-sbx-quartz
-```
-
-**Preparación** (proyecto aparte; usa el Gradle Wrapper de tu `reparto-api`)
-
-```bash
-mkdir -p ~/spring-extra/quartz/src/main/java/demo && cd ~/spring-extra/quartz
-cp -r ~/reparto-api/gradle ~/reparto-api/gradlew .
-```
-
-`settings.gradle.kts`
-
-```kotlin
-rootProject.name = "extra"
-```
-
-`build.gradle.kts`
-
-```kotlin
-plugins {
-    java
-    id("org.springframework.boot") version "4.2.0"
-    id("io.spring.dependency-management") version "1.1.7"
-}
-
-java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
-repositories { mavenCentral() }
-
-dependencies {
-    implementation("org.springframework.boot:spring-boot-starter-webmvc")
-    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
-    implementation("org.springframework.boot:spring-boot-starter-quartz")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-}
-
-tasks.test {
-    useJUnitPlatform()
-    testLogging { showStandardStreams = false; events("passed", "failed") }
-}
-```
-
-`src/main/java/demo/App.java`
-
-```java
-package demo;
-
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-
-@SpringBootApplication
-public class App {
-    public static void main(String[] args) {
-        SpringApplication.run(App.class, args);
-    }
-}
-```
-
-`src/main/java/demo/Tareas.java`
-
-```java
-package demo;
-
-import java.util.concurrent.atomic.AtomicInteger;
-import org.quartz.*;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.scheduling.quartz.QuartzJobBean;
-
-@Configuration
-public class Tareas {
-    static final AtomicInteger EJECUCIONES = new AtomicInteger();
-
-    public static class Resumen extends QuartzJobBean {
-        @Override
-        protected void executeInternal(JobExecutionContext contexto) {
-            var sede = contexto.getMergedJobDataMap().getString("sede");
-            System.out.println("resumen de " + sede + " #" + EJECUCIONES.incrementAndGet());
-        }
-    }
-
-    @Bean
-    JobDetail resumen() {
-        return JobBuilder.newJob(Resumen.class).withIdentity("resumen")
-            .usingJobData("sede", "Bosa").storeDurably().build();
-    }
-
-    @Bean
-    Trigger cadaSegundo(JobDetail resumen) {
-        return TriggerBuilder.newTrigger().forJob(resumen)
-            .withSchedule(CronScheduleBuilder.cronSchedule("* * * * * ?"))
-            .build();
-    }
-}
-```
-
-`src/test/java/demo/TareasTest.java`
-
-```java
-package demo;
-
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-
-@SpringBootTest
-class TareasTest {
-    @Test
-    void seEjecutaSola() throws InterruptedException {
-        Thread.sleep(3500);
-        assertTrue(Tareas.EJECUCIONES.get() >= 2, "ejecuciones: " + Tareas.EJECUCIONES.get());
-    }
-}
-```
-
-```bash
-./gradlew test
-```
-
-```salida
-TareasTest > seEjecutaSola() PASSED
-
-BUILD SUCCESSFUL
-```
-
-#### Comprueba que funciona
-
-1. La prueba espera 3,5 segundos y exige al menos dos ejecuciones.
-2. **Rompe y comprueba · 3 min:** cambia la expresión por `"0 0 3 * * ?"` (las 3 a. m.): en 3 segundos no se ejecuta y la prueba falla.
-
-**Si no ves eso:** las expresiones cron de Quartz empiezan por los **segundos** y usan `?` en uno de los dos campos de día.
 
 ## Autoevaluación del capítulo
 

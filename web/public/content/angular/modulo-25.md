@@ -104,6 +104,8 @@ styles.css.map
 
 **Si no ves eso:** `ls` dice que la carpeta no existe → tu proyecto tiene otro nombre; mira el nombre dentro de `dist/` y úsalo. `ng` no se reconoce → estás fuera de la carpeta del proyecto o no instalaste el CLI; entra con `cd` o usa `npx ng build`.
 
+---
+
 ### Tema 2: Initial chunk files y Lazy chunk files · Fundamentos · 15 min
 
 #### Explicación
@@ -247,6 +249,8 @@ En la pestaña «Red» (F12), al abrir la página se piden `chunk-XOGDBNMN.js` y
 
 **Si no ves eso:** no aparece `Lazy chunk files` → `app.ts` u otro archivo sigue importando `Pedido` directamente; con un `import { Pedido }` en cualquier parte, viaja en el inicial. `ng build` falla con un error de `then` → revisa que diga `m => m.Pedido`, con la P mayúscula como el nombre de la clase.
 
+---
+
 ### Tema 3: Budgets · Fundamentos · 15 min
 
 #### Explicación
@@ -370,6 +374,8 @@ Dice: el límite era 200 kB, la tienda pesa 207,38 kB y se pasó por 7,38 kB. Es
 
 **Si no ves eso:** no sale el aviso → cambiaste el bloque `anyComponentStyle` en lugar del `initial`, o no guardaste `angular.json`. Los números son otros → tu tienda no es exactamente la del ejemplo 2 del tema 2; lo que importa es que el total pase de 200 kB.
 
+---
+
 ### Tema 4: Entornos: ng g environments y fileReplacements · Fundamentos · 20 min
 
 #### Explicación
@@ -457,6 +463,8 @@ Producción no tiene `fileReplacements`, así que usa `environment.ts` tal cual.
 1. Ejecuta `ng build` y sirve la carpeta `dist/mi-primera-app/browser` (por ejemplo, con el Nginx del tema 5). Debes ver: «Servidor: https://api.laespiga.co».
 
 **Si no ves eso:** con `ng serve` sale `https://api.laespiga.co` → `ng serve` corría desde antes de `ng g environments` y no leyó el `angular.json` nuevo; deténlo con Ctrl+C y arráncalo otra vez. Error de que no encuentra el módulo → la ruta del import en `inicio.ts` debe ser `'../../environments/environment'`.
+
+---
 
 ### Tema 5: Servir con Nginx: try_files y el respaldo a index.html · Fundamentos · 15 min
 
@@ -562,6 +570,8 @@ Nginx entregó `index.html` (200); Angular leyó la dirección `/pedido` y mostr
 3. Cambia la línea de `try_files` como en el ejemplo 2, ejecuta `docker restart espiga` y repite el `curl`. Debes ver: `HTTP/1.1 200 OK`; al recargar en `/pedido`, «Tu pedido está vacío.»
 
 **Si no ves eso:** `docker run` dice que el nombre `espiga` ya está en uso → borra el anterior con `docker rm -f espiga` y vuelve a correrlo. Sigue el 404 después del cambio → no guardaste `nginx.conf` o no corriste `docker restart espiga`. No carga la tienda en ningún caso → no corriste `ng build` antes, o lo corriste en otra carpeta y `dist/mi-primera-app/browser` no existe.
+
+---
 
 ### Tema 6: GitHub Actions: un pipeline de CI · Fundamentos · 20 min
 
@@ -720,6 +730,8 @@ $ act push -P ubuntu-latest=mirror.gcr.io/library/node:22-bookworm-slim
 
 **Si no ves eso:** falla en «Instalar dependencias» con `npm error code EUSAGE` → falta `package-lock.json` (ejemplo 2); corre `npm install` para crearlo. `act` no encuentra el workflow → el archivo debe estar exactamente en `.github/workflows/`, con el punto inicial. Error de conexión con Docker → Docker Desktop está cerrado; ábrelo y espera a que arranque.
 
+---
+
 ### Tema 7: Actualizar con ng update · Fundamentos · 15 min
 
 #### Explicación
@@ -833,6 +845,8 @@ En Angular 22 los componentes ya no se revisan en cada ciclo por defecto; `Eager
 3. Ejecuta `git add -A`, `git commit -m "Antes de actualizar"` y repite el comando. Debes ver: `` ❯ Adds `ChangeDetectionStrategy.Eager` to all components. `` y `Migration completed (1 file modified).`; en `app.ts`, la línea `changeDetection: ChangeDetectionStrategy.Eager`, y en la página, «Panes en el carrito: 0».
 
 **Si no ves eso:** `ng update` responde `everything seems to be in order. Good work!` → tu proyecto ya está en la versión nueva; no hay nada que migrar. Sigue el error del paso 2 después del commit → quedan archivos nuevos sin `git add`; mira con `git status`.
+
+---
 
 ### Tema 8: ESLint y Prettier: ng lint y formato automático · Fundamentos · 20 min
 
@@ -992,7 +1006,77 @@ Prettier siguió el `.prettierrc` que dejó `ng new`: comillas simples (`"single
 
 **Si no ves eso:** `ng lint` dice `Cannot find "lint" target for the specified project.` → no corriste `ng add angular-eslint` o falló la instalación; vuelve a correrlo. Prettier dice `command not found` o descarga algo nuevo cada vez → no lo instalaste en el proyecto: ejecuta `npm install -D prettier` en la carpeta que tiene `package.json`.
 
-### Tema 9: El error más común: bundle initial exceeded maximum budget · Fundamentos · 10 min
+---
+
+### Tema 9: PWA con Angular · Experto · 45 min
+
+#### Explicación
+
+Una **PWA** (aplicación web progresiva) es tu misma página, pero **instalable** y capaz de abrir **sin internet**. Lo logra con dos piezas: el **manifiesto** (`manifest.webmanifest`: nombre e iconos) y un **service worker**, un programa del navegador que se pone entre la app y la red y guarda los archivos.
+
+`ng add @angular/pwa` crea ambas. El service worker solo actúa en la compilación de producción, sobre HTTPS o en `localhost`. Ojo: guarda los archivos de tu app; los datos de tu API no, salvo que lo configures en `ngsw-config.json`.
+
+#### Ejemplos
+
+```animacion
+ng-pwa
+```
+
+**Preparación** (proyecto aparte; responde `Y` si pide confirmar)
+
+```bash
+npx -y @angular/cli@22 new pwa --defaults --skip-git --style=css --ssr=false
+cd pwa
+npx ng add @angular/pwa --skip-confirmation
+npm i -D @playwright/test@1.58.2
+npx playwright install chromium
+```
+
+El script abre la app, deja que se guarde, corta la red y recarga:
+
+`sin-red.mjs`
+
+```js
+import { chromium } from '@playwright/test';
+
+const navegador = await chromium.launch();
+const contexto = await navegador.newContext();
+const pagina = await contexto.newPage();
+await pagina.goto('http://localhost:8085/');
+await pagina.waitForTimeout(5000);   // el service worker guarda los archivos
+await pagina.reload();
+await contexto.setOffline(true);
+try {
+  await pagina.reload();
+  console.log('sin red, título:', await pagina.title());
+} catch {
+  console.log('sin red: no abre');
+}
+await navegador.close();
+```
+
+```bash
+npx ng build
+npx -y http-server@14.1.1 -p 8085 -c-1 -s dist/pwa/browser &
+sleep 4
+node sin-red.mjs
+kill %1
+```
+
+```salida
+sin red, título: Pwa
+```
+
+#### Comprueba que funciona
+
+1. La última línea muestra el título aun sin red.
+2. **Rompe y comprueba · 3 min:** en `src/app/app.config.ts` cambia `enabled: !isDevMode()` por `enabled: false`, compila y repite: imprime `sin red: no abre`.
+
+**Si no ves eso:** si conservas un service worker viejo, borra los datos del sitio en DevTools → Application.
+
+---
+
+### Tema 10: El error más común: bundle initial exceeded maximum budget · Experto · 10 min
 
 #### Explicación
 
@@ -1135,72 +1219,6 @@ Sin aviso ni error, y la carpeta `browser` vuelve a tener los archivos.
 2. Vuelve a `"500kB"` y `"1MB"`, guarda y ejecuta `ng build`. Debes ver: `Application bundle generation complete.` sin ningún `WARNING` ni `ERROR`, y la carpeta `browser` otra vez con sus archivos.
 
 **Si no ves eso:** en el ejemplo 1 solo sale el `WARNING` → cambiaste el `maximumError` del bloque `anyComponentStyle` y no el del `initial`. En el paso 2 sigue el error → `angular.json` no se guardó; guárdalo y corre `ng build` otra vez.
-
-### Tema 10: PWA con Angular · Experto · 45 min
-
-#### Explicación
-
-Una **PWA** (aplicación web progresiva) es tu misma página, pero **instalable** y capaz de abrir **sin internet**. Lo logra con dos piezas: el **manifiesto** (`manifest.webmanifest`: nombre e iconos) y un **service worker**, un programa del navegador que se pone entre la app y la red y guarda los archivos.
-
-`ng add @angular/pwa` crea ambas. El service worker solo actúa en la compilación de producción, sobre HTTPS o en `localhost`. Ojo: guarda los archivos de tu app; los datos de tu API no, salvo que lo configures en `ngsw-config.json`.
-
-#### Ejemplos
-
-```animacion
-ng-pwa
-```
-
-**Preparación** (proyecto aparte; responde `Y` si pide confirmar)
-
-```bash
-npx -y @angular/cli@22 new pwa --defaults --skip-git --style=css --ssr=false
-cd pwa
-npx ng add @angular/pwa --skip-confirmation
-npm i -D @playwright/test@1.58.2
-npx playwright install chromium
-```
-
-El script abre la app, deja que se guarde, corta la red y recarga:
-
-`sin-red.mjs`
-
-```js
-import { chromium } from '@playwright/test';
-
-const navegador = await chromium.launch();
-const contexto = await navegador.newContext();
-const pagina = await contexto.newPage();
-await pagina.goto('http://localhost:8085/');
-await pagina.waitForTimeout(5000);   // el service worker guarda los archivos
-await pagina.reload();
-await contexto.setOffline(true);
-try {
-  await pagina.reload();
-  console.log('sin red, título:', await pagina.title());
-} catch {
-  console.log('sin red: no abre');
-}
-await navegador.close();
-```
-
-```bash
-npx ng build
-npx -y http-server@14.1.1 -p 8085 -c-1 -s dist/pwa/browser &
-sleep 4
-node sin-red.mjs
-kill %1
-```
-
-```salida
-sin red, título: Pwa
-```
-
-#### Comprueba que funciona
-
-1. La última línea muestra el título aun sin red.
-2. **Rompe y comprueba · 3 min:** en `src/app/app.config.ts` cambia `enabled: !isDevMode()` por `enabled: false`, compila y repite: imprime `sin red: no abre`.
-
-**Si no ves eso:** si conservas un service worker viejo, borra los datos del sitio en DevTools → Application.
 
 ## Autoevaluación del capítulo
 

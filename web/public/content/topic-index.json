@@ -282,16 +282,16 @@
         "fragment": "tema-7-variables-css-custom-properties"
       },
       {
-        "title": "El error más común",
-        "fragment": "tema-8-el-error-mas-comun"
-      },
-      {
         "title": "Angular Material",
-        "fragment": "tema-9-angular-material"
+        "fragment": "tema-8-angular-material"
       },
       {
         "title": "Tailwind CSS en Angular",
-        "fragment": "tema-10-tailwind-css-en-angular"
+        "fragment": "tema-9-tailwind-css-en-angular"
+      },
+      {
+        "title": "El error más común",
+        "fragment": "tema-10-el-error-mas-comun"
       }
     ],
     "6": [
@@ -536,12 +536,12 @@
         "fragment": "tema-8-rxjs-para-flujos-signals-para-estado"
       },
       {
-        "title": "El error más común: toSignal() sin initialValue",
-        "fragment": "tema-9-el-error-mas-comun-tosignal-sin-initialvalue"
+        "title": "WebSocket con RxJS",
+        "fragment": "tema-9-websocket-con-rxjs"
       },
       {
-        "title": "WebSocket con RxJS",
-        "fragment": "tema-10-websocket-con-rxjs"
+        "title": "El error más común: toSignal() sin initialValue",
+        "fragment": "tema-10-el-error-mas-comun-tosignal-sin-initialvalue"
       }
     ],
     "13": [
@@ -978,12 +978,12 @@
         "fragment": "tema-8-eslint-y-prettier-ng-lint-y-formato-automatico"
       },
       {
-        "title": "El error más común: bundle initial exceeded maximum budget",
-        "fragment": "tema-9-el-error-mas-comun-bundle-initial-exceeded-maximum-budget"
+        "title": "PWA con Angular",
+        "fragment": "tema-9-pwa-con-angular"
       },
       {
-        "title": "PWA con Angular",
-        "fragment": "tema-10-pwa-con-angular"
+        "title": "El error más común: bundle initial exceeded maximum budget",
+        "fragment": "tema-10-el-error-mas-comun-bundle-initial-exceeded-maximum-budget"
       }
     ],
     "26": [
@@ -7926,12 +7926,12 @@
         "fragment": "tema-7-restcontrolleradvice-y-problemdetail-rfc-9457"
       },
       {
-        "title": "El error más común: 400 por JSON mal formado",
-        "fragment": "tema-8-el-error-mas-comun-400-por-json-mal-formado"
+        "title": "Versionado de API",
+        "fragment": "tema-8-versionado-de-api"
       },
       {
-        "title": "Versionado de API",
-        "fragment": "tema-9-versionado-de-api"
+        "title": "El error más común: 400 por JSON mal formado",
+        "fragment": "tema-9-el-error-mas-comun-400-por-json-mal-formado"
       }
     ],
     "3": [
@@ -7960,12 +7960,12 @@
         "fragment": "tema-6-transactional-y-el-rollback"
       },
       {
-        "title": "El error más común: Flyway «checksum mismatch»",
-        "fragment": "tema-7-el-error-mas-comun-flyway-checksum-mismatch"
+        "title": "Multi-empresa (multi-tenant)",
+        "fragment": "tema-7-multi-empresa-multi-tenant"
       },
       {
-        "title": "Multi-empresa (multi-tenant)",
-        "fragment": "tema-8-multi-empresa-multi-tenant"
+        "title": "El error más común: Flyway «checksum mismatch»",
+        "fragment": "tema-8-el-error-mas-comun-flyway-checksum-mismatch"
       }
     ],
     "4": [
@@ -7998,16 +7998,16 @@
         "fragment": "tema-7-el-problema-n-1-y-entitygraph-join-fetch"
       },
       {
-        "title": "El error más común: LazyInitializationException",
-        "fragment": "tema-8-el-error-mas-comun-lazyinitializationexception"
-      },
-      {
         "title": "Spring Data MongoDB",
-        "fragment": "tema-9-spring-data-mongodb"
+        "fragment": "tema-8-spring-data-mongodb"
       },
       {
         "title": "Búsqueda con Elasticsearch",
-        "fragment": "tema-10-busqueda-con-elasticsearch"
+        "fragment": "tema-9-busqueda-con-elasticsearch"
+      },
+      {
+        "title": "El error más común: LazyInitializationException",
+        "fragment": "tema-10-el-error-mas-comun-lazyinitializationexception"
       }
     ],
     "5": [
@@ -8104,12 +8104,12 @@
         "fragment": "tema-6-logs-estructurados-logging-structured-format-console"
       },
       {
-        "title": "El error más común: el endpoint de Actuator no está expuesto",
-        "fragment": "tema-7-el-error-mas-comun-el-endpoint-de-actuator-no-esta-expuesto"
+        "title": "Trazas con OpenTelemetry",
+        "fragment": "tema-7-trazas-con-opentelemetry"
       },
       {
-        "title": "Trazas con OpenTelemetry",
-        "fragment": "tema-8-trazas-con-opentelemetry"
+        "title": "El error más común: el endpoint de Actuator no está expuesto",
+        "fragment": "tema-8-el-error-mas-comun-el-endpoint-de-actuator-no-esta-expuesto"
       }
     ],
     "8": [
@@ -8138,12 +8138,12 @@
         "fragment": "tema-6-tareas-programadas-con-scheduled"
       },
       {
-        "title": "El error más común: la autoinvocación salta el proxy",
-        "fragment": "tema-7-el-error-mas-comun-la-autoinvocacion-salta-el-proxy"
+        "title": "Tareas programadas con Quartz",
+        "fragment": "tema-7-tareas-programadas-con-quartz"
       },
       {
-        "title": "Tareas programadas con Quartz",
-        "fragment": "tema-8-tareas-programadas-con-quartz"
+        "title": "El error más común: la autoinvocación salta el proxy",
+        "fragment": "tema-8-el-error-mas-comun-la-autoinvocacion-salta-el-proxy"
       }
     ],
     "9": [
@@ -8374,12 +8374,12 @@
         "fragment": "tema-5-prueba-automatica-de-regresion-con-websocketstompclient"
       },
       {
-        "title": "El error más común: aceptar cualquier origen (*)",
-        "fragment": "tema-6-el-error-mas-comun-aceptar-cualquier-origen"
+        "title": "Varias copias y broker externo con enableStompBrokerRelay",
+        "fragment": "tema-6-varias-copias-y-broker-externo-con-enablestompbrokerrelay"
       },
       {
-        "title": "Varias copias y broker externo con enableStompBrokerRelay",
-        "fragment": "tema-7-varias-copias-y-broker-externo-con-enablestompbrokerrelay"
+        "title": "El error más común: aceptar cualquier origen (*)",
+        "fragment": "tema-7-el-error-mas-comun-aceptar-cualquier-origen"
       }
     ],
     "17": [
@@ -8546,12 +8546,12 @@
         "fragment": "tema-6-arranque-mas-rapido-con-cds"
       },
       {
-        "title": "El error más común: un módulo usa una clase interna de otro",
-        "fragment": "tema-7-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
+        "title": "Imagen nativa de Spring Boot",
+        "fragment": "tema-7-imagen-nativa-de-spring-boot"
       },
       {
-        "title": "Imagen nativa de Spring Boot",
-        "fragment": "tema-8-imagen-nativa-de-spring-boot"
+        "title": "El error más común: un módulo usa una clase interna de otro",
+        "fragment": "tema-8-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
       }
     ],
     "23": [

@@ -278,23 +278,23 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: 400 por JSON mal formado",
+     "title": "Versionado de API",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 8,
-      "fragment": "tema-8-el-error-mas-comun-400-por-json-mal-formado"
+      "fragment": "tema-8-versionado-de-api"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Versionado de API",
+     "title": "El error más común: 400 por JSON mal formado",
      "status": "actual",
      "current": {
       "module": "2",
       "order": 9,
-      "fragment": "tema-9-versionado-de-api"
+      "fragment": "tema-9-el-error-mas-comun-400-por-json-mal-formado"
      },
      "sources": [],
      "courseSources": []
@@ -374,23 +374,23 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: Flyway «checksum mismatch»",
+     "title": "Multi-empresa (multi-tenant)",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 7,
-      "fragment": "tema-7-el-error-mas-comun-flyway-checksum-mismatch"
+      "fragment": "tema-7-multi-empresa-multi-tenant"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Multi-empresa (multi-tenant)",
+     "title": "El error más común: Flyway «checksum mismatch»",
      "status": "actual",
      "current": {
       "module": "3",
       "order": 8,
-      "fragment": "tema-8-multi-empresa-multi-tenant"
+      "fragment": "tema-8-el-error-mas-comun-flyway-checksum-mismatch"
      },
      "sources": [],
      "courseSources": []
@@ -481,23 +481,12 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: LazyInitializationException",
-     "status": "actual",
-     "current": {
-      "module": "4",
-      "order": 8,
-      "fragment": "tema-8-el-error-mas-comun-lazyinitializationexception"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
      "title": "Spring Data MongoDB",
      "status": "actual",
      "current": {
       "module": "4",
-      "order": 9,
-      "fragment": "tema-9-spring-data-mongodb"
+      "order": 8,
+      "fragment": "tema-8-spring-data-mongodb"
      },
      "sources": [],
      "courseSources": []
@@ -507,8 +496,19 @@
      "status": "actual",
      "current": {
       "module": "4",
+      "order": 9,
+      "fragment": "tema-9-busqueda-con-elasticsearch"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común: LazyInitializationException",
+     "status": "actual",
+     "current": {
+      "module": "4",
       "order": 10,
-      "fragment": "tema-10-busqueda-con-elasticsearch"
+      "fragment": "tema-10-el-error-mas-comun-lazyinitializationexception"
      },
      "sources": [],
      "courseSources": []
@@ -780,23 +780,23 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: el endpoint de Actuator no está expuesto",
+     "title": "Trazas con OpenTelemetry",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 7,
-      "fragment": "tema-7-el-error-mas-comun-el-endpoint-de-actuator-no-esta-expuesto"
+      "fragment": "tema-7-trazas-con-opentelemetry"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Trazas con OpenTelemetry",
+     "title": "El error más común: el endpoint de Actuator no está expuesto",
      "status": "actual",
      "current": {
       "module": "7",
       "order": 8,
-      "fragment": "tema-8-trazas-con-opentelemetry"
+      "fragment": "tema-8-el-error-mas-comun-el-endpoint-de-actuator-no-esta-expuesto"
      },
      "sources": [],
      "courseSources": []
@@ -876,23 +876,23 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: la autoinvocación salta el proxy",
+     "title": "Tareas programadas con Quartz",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 7,
-      "fragment": "tema-7-el-error-mas-comun-la-autoinvocacion-salta-el-proxy"
+      "fragment": "tema-7-tareas-programadas-con-quartz"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Tareas programadas con Quartz",
+     "title": "El error más común: la autoinvocación salta el proxy",
      "status": "actual",
      "current": {
       "module": "8",
       "order": 8,
-      "fragment": "tema-8-tareas-programadas-con-quartz"
+      "fragment": "tema-8-el-error-mas-comun-la-autoinvocacion-salta-el-proxy"
      },
      "sources": [],
      "courseSources": []
@@ -1545,23 +1545,23 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: aceptar cualquier origen (*)",
+     "title": "Varias copias y broker externo con enableStompBrokerRelay",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 6,
-      "fragment": "tema-6-el-error-mas-comun-aceptar-cualquier-origen"
+      "fragment": "tema-6-varias-copias-y-broker-externo-con-enablestompbrokerrelay"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Varias copias y broker externo con enableStompBrokerRelay",
+     "title": "El error más común: aceptar cualquier origen (*)",
      "status": "actual",
      "current": {
       "module": "16",
       "order": 7,
-      "fragment": "tema-7-varias-copias-y-broker-externo-con-enablestompbrokerrelay"
+      "fragment": "tema-7-el-error-mas-comun-aceptar-cualquier-origen"
      },
      "sources": [],
      "courseSources": []
@@ -2033,23 +2033,23 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: un módulo usa una clase interna de otro",
+     "title": "Imagen nativa de Spring Boot",
      "status": "actual",
      "current": {
       "module": "22",
       "order": 7,
-      "fragment": "tema-7-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
+      "fragment": "tema-7-imagen-nativa-de-spring-boot"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "Imagen nativa de Spring Boot",
+     "title": "El error más común: un módulo usa una clase interna de otro",
      "status": "actual",
      "current": {
       "module": "22",
       "order": 8,
-      "fragment": "tema-8-imagen-nativa-de-spring-boot"
+      "fragment": "tema-8-el-error-mas-comun-un-modulo-usa-una-clase-interna-de-otro"
      },
      "sources": [],
      "courseSources": []

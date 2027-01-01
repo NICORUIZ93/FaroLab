@@ -66,6 +66,8 @@ Connection: close
 
 **Si no ves eso:** `curl` responde `[]` → arrancaste sin el perfil `dev`; usa el comando con `--args`. No aparece la línea de SMS → `PedidoService` aún tiene `@Qualifier("notificadorSms")` mal escrito o falta; revisa el capítulo 1, tema 6.
 
+---
+
 ### Tema 2: @RestController y @RequestMapping · Fundamentos · 20 min
 
 #### Explicación
@@ -270,6 +272,8 @@ Date: Wed, 09 Dec 2026 04:08:33 GMT
 1. Guarda `EstadoPedido`, `Pedido`, `CrearPedidoRequest`, el nuevo `PedidoService`, `PedidosDeEjemplo` y `PedidoController`, y arranca con el perfil `dev`. Ejecuta `curl -s localhost:8080/pedidos`. Debes ver: objetos JSON que empiezan con `{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO"`.
 
 **Si no ves eso:** sigue saliendo `"Pedido 1: Ana Gómez (…)"` como texto → no reiniciaste o el servicio todavía guarda `String`; reemplázalo completo. Responde `404` en `/pedidos` → el `@RequestMapping("/pedidos")` de la clase quedó con otra ruta, o el `@GetMapping` repite `/pedidos` y suma `/pedidos/pedidos`.
+
+---
 
 ### Tema 3: @PathVariable y @RequestParam · Fundamentos · 20 min
 
@@ -541,6 +545,8 @@ Connection: close
 
 **Si no ves eso:** con `?estado=` la terminal se queda esperando o ignora el filtro → olvidaste las comillas simples alrededor de la URL. `?estado=ENTREGADO` devuelve los dos pedidos → el controlador no pasa `estado` al servicio; llama a `listarPorEstado`.
 
+---
+
 ### Tema 4: @RequestBody con records · Fundamentos · 20 min
 
 #### Explicación
@@ -637,6 +643,8 @@ Se creó el pedido 4 sin cliente y gratis. Java solo revisa que los tipos coinci
 2. Manda el pedido con `"cliente":""` y `"valor":0` del Ejemplo 2. Debes ver: que también se crea, `{"id":4,"cliente":"","direccion":"Calle 13 # 7-40","valor":0,…}`. Eso confirma que todavía no hay validación.
 
 **Si no ves eso:** responde `415` → olvidaste `-H 'Content-Type: application/json'`. Responde `405` con `Allow: GET` → no reiniciaste después de agregar `@PostMapping`. Los campos llegan en `null` o `0` → los nombres del JSON no coinciden con los del record (`cliente`, `direccion`, `valor`).
+
+---
 
 ### Tema 5: ResponseEntity y códigos de estado · Aplicación · 20 min
 
@@ -828,6 +836,8 @@ El pedido 9 ya no es un `500`: es un `404` sin cuerpo (`Content-Length: 0`). El 
 1. Cambia `crear` para que devuelva `ResponseEntity.created(...)`, reinicia con `dev` y manda el `POST` de Marta Ruiz. Debes ver: `HTTP/1.1 201` y `Location: /pedidos/3`.
 
 **Si no ves eso:** sigue saliendo `200` en el `POST` → el método aún devuelve `Pedido`; cambia el tipo a `ResponseEntity<Pedido>`. `/pedidos/3` responde `404` → reiniciaste entre el `POST` y el `GET`: los pedidos viven en memoria y se pierden al reiniciar; crea el pedido otra vez.
+
+---
 
 ### Tema 6: Bean Validation con @Valid · Aplicación · 20 min
 
@@ -1035,6 +1045,8 @@ Los mensajes en español están en el log (en la parte `default message`), pero 
 2. **Rompe y comprueba · 2 min:** quita temporalmente `@Valid` del parámetro `datos` en `PedidoController.crear`, reinicia y reenvía el JSON con `"cliente":""` y `"valor":0`; el controlador omitirá las anotaciones del record, creará el pedido inválido y devolverá `201`. Vuelve a añadir `@Valid` y reinicia.
 
 **Si no ves eso:** el pedido inválido sigue creándose → falta `@Valid` antes de `@RequestBody`, o no reiniciaste la aplicación tras agregar el starter. No compila `jakarta.validation` → la dependencia no quedó en `dependencies` o tiene un error de escritura; cópiala del ejemplo.
+
+---
 
 ### Tema 7: @RestControllerAdvice y ProblemDetail (RFC 9457) · Aplicación · 25 min
 
@@ -1358,85 +1370,9 @@ El cliente ya sabe qué corregir: `cliente` y `valor`, con los mensajes en espa�
 
 **Si no ves eso:** `/pedidos/9` sigue respondiendo `404` sin cuerpo → `ManejadorDeErrores` no tiene `@RestControllerAdvice` o quedó fuera de `co.reparto.api`. La respuesta no trae `errores` → el método reemplazado no tiene `@Override` con la firma exacta del ejemplo; cópialo completo.
 
-### Tema 8: El error más común: 400 por JSON mal formado · Aplicación · 15 min
+---
 
-#### Explicación
-
-**Qué es:** entregar el formulario con un renglón tachado: el portero no lo puede ni leer. Si el cuerpo no es un JSON válido (una coma de más, una comilla sin cerrar), Jackson no puede convertirlo y Spring responde **400** con «Failed to read request», antes de revisar ninguna regla. Si falta la cabecera `Content-Type: application/json`, la respuesta es **415**.
-
-**Para qué sirve reconocerlo:** en `reparto-api` es el error más frecuente al probar con `curl` o Postman. El código del controlador está bien: el problema es lo que se mandó.
-
-**Cómo se hace:** mandas un JSON con una coma de más, luego uno bueno sin la cabecera, y al final la petición correcta.
-
-#### Ejemplos
-
-```animacion
-sb02-json-mal-formado
-```
-
-**Ejemplo 1 · Una coma de más**
-
-No cambia ningún archivo. Mira el final del JSON: `32000,}`.
-
-```salida
-$ curl -s -i -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000,}'
-HTTP/1.1 400 
-Content-Type: application/problem+json
-Transfer-Encoding: chunked
-Date: Wed, 09 Dec 2026 04:12:48 GMT
-Connection: close
-
-{"detail":"Failed to read request","status":400,"title":"Bad Request"}
-```
-
-`Failed to read request`: Jackson encontró `}` donde esperaba otro campo. Ni la validación ni el controlador llegaron a ejecutarse. Revisa comas, comillas y llaves.
-
-**Ejemplo 2 · Falta la cabecera Content-Type**
-
-El JSON está bien, pero falta `-H 'Content-Type: application/json'`. Sin ella, `curl -d` dice que manda un formulario web.
-
-```salida
-$ curl -s -i -X POST localhost:8080/pedidos -d '{"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000}'
-HTTP/1.1 415 
-Accept: application/json, application/*+json
-Content-Type: application/problem+json
-Transfer-Encoding: chunked
-Date: Wed, 09 Dec 2026 04:12:48 GMT
-
-{"detail":"Content-Type 'application/x-www-form-urlencoded;charset=UTF-8' is not supported.","status":415,"title":"Unsupported Media Type"}
-```
-
-`415 Unsupported Media Type`: el controlador solo acepta JSON. La cabecera `Accept` de la respuesta dice qué tipos sí recibe.
-
-**Ejemplo 3 · La petición correcta**
-
-JSON válido y con su cabecera. Al final, las pruebas siguen en verde.
-
-```salida
-$ curl -s -i -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000}'
-HTTP/1.1 201 
-Location: /pedidos/3
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 09 Dec 2026 04:12:48 GMT
-
-{"id":3,"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000,"estado":"CREADO","creadoEn":"2026-12-08T23:12:48"}
-
-$ ./gradlew test
-RepartoApiApplicationTests > contextLoads() PASSED
-
-BUILD SUCCESSFUL in 11s
-```
-
-`201` con el pedido creado. Este es el proyecto con el que empieza el capítulo 3, donde los pedidos dejan la memoria y pasan a PostgreSQL.
-
-#### Comprueba que funciona
-
-1. Manda el `POST` con la coma de más (`32000,}`). Debes ver: `HTTP/1.1 400` y `{"detail":"Failed to read request","status":400,"title":"Bad Request"}`.
-
-**Si no ves eso:** en Windows (PowerShell) el JSON llega roto → usa Git Bash, o `curl.exe` con el JSON en un archivo (`-d '@pedido.json'`), como dice el «Para practicar» del capítulo. Sale `Location: /pedidos/4` u otro número → ya habías creado pedidos; reinicia con `dev` para empezar desde el 3.
-
-### Tema 9: Versionado de API · Experto · 40 min
+### Tema 8: Versionado de API · Experto · 40 min
 
 #### Explicación
 
@@ -1582,6 +1518,86 @@ BUILD SUCCESSFUL
 2. **Rompe y comprueba · 3 min:** cambia `spring.mvc.apiversion.default=1` por `2`: quien no envía cabecera recibe el formato nuevo y la prueba falla.
 
 **Si no ves eso:** si responde 404, revisa que la propiedad `spring.mvc.apiversion.use.header` esté escrita igual.
+
+---
+
+### Tema 9: El error más común: 400 por JSON mal formado · Experto · 15 min
+
+#### Explicación
+
+**Qué es:** entregar el formulario con un renglón tachado: el portero no lo puede ni leer. Si el cuerpo no es un JSON válido (una coma de más, una comilla sin cerrar), Jackson no puede convertirlo y Spring responde **400** con «Failed to read request», antes de revisar ninguna regla. Si falta la cabecera `Content-Type: application/json`, la respuesta es **415**.
+
+**Para qué sirve reconocerlo:** en `reparto-api` es el error más frecuente al probar con `curl` o Postman. El código del controlador está bien: el problema es lo que se mandó.
+
+**Cómo se hace:** mandas un JSON con una coma de más, luego uno bueno sin la cabecera, y al final la petición correcta.
+
+#### Ejemplos
+
+```animacion
+sb02-json-mal-formado
+```
+
+**Ejemplo 1 · Una coma de más**
+
+No cambia ningún archivo. Mira el final del JSON: `32000,}`.
+
+```salida
+$ curl -s -i -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000,}'
+HTTP/1.1 400 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 04:12:48 GMT
+Connection: close
+
+{"detail":"Failed to read request","status":400,"title":"Bad Request"}
+```
+
+`Failed to read request`: Jackson encontró `}` donde esperaba otro campo. Ni la validación ni el controlador llegaron a ejecutarse. Revisa comas, comillas y llaves.
+
+**Ejemplo 2 · Falta la cabecera Content-Type**
+
+El JSON está bien, pero falta `-H 'Content-Type: application/json'`. Sin ella, `curl -d` dice que manda un formulario web.
+
+```salida
+$ curl -s -i -X POST localhost:8080/pedidos -d '{"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000}'
+HTTP/1.1 415 
+Accept: application/json, application/*+json
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 04:12:48 GMT
+
+{"detail":"Content-Type 'application/x-www-form-urlencoded;charset=UTF-8' is not supported.","status":415,"title":"Unsupported Media Type"}
+```
+
+`415 Unsupported Media Type`: el controlador solo acepta JSON. La cabecera `Accept` de la respuesta dice qué tipos sí recibe.
+
+**Ejemplo 3 · La petición correcta**
+
+JSON válido y con su cabecera. Al final, las pruebas siguen en verde.
+
+```salida
+$ curl -s -i -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000}'
+HTTP/1.1 201 
+Location: /pedidos/3
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 04:12:48 GMT
+
+{"id":3,"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000,"estado":"CREADO","creadoEn":"2026-12-08T23:12:48"}
+
+$ ./gradlew test
+RepartoApiApplicationTests > contextLoads() PASSED
+
+BUILD SUCCESSFUL in 11s
+```
+
+`201` con el pedido creado. Este es el proyecto con el que empieza el capítulo 3, donde los pedidos dejan la memoria y pasan a PostgreSQL.
+
+#### Comprueba que funciona
+
+1. Manda el `POST` con la coma de más (`32000,}`). Debes ver: `HTTP/1.1 400` y `{"detail":"Failed to read request","status":400,"title":"Bad Request"}`.
+
+**Si no ves eso:** en Windows (PowerShell) el JSON llega roto → usa Git Bash, o `curl.exe` con el JSON en un archivo (`-d '@pedido.json'`), como dice el «Para practicar» del capítulo. Sale `Location: /pedidos/4` u otro número → ya habías creado pedidos; reinicia con `dev` para empezar desde el 3.
 
 ## Autoevaluación del capítulo
 

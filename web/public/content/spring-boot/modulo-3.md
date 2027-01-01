@@ -60,7 +60,9 @@ No hubo SMS al arrancar: los pedidos de ejemplo ya estaban guardados de una ejec
 1. Arranca el proyecto del capítulo 2 con `./gradlew bootRun --args='--spring.profiles.active=dev'` y crea el pedido de Marta Ruiz con el `POST` del capítulo 2. Debes ver: `HTTP/1.1 201` y `Location: /pedidos/3`.
 2. Detén la aplicación con `Ctrl+C`, arráncala otra vez y ejecuta `curl -s -i localhost:8080/pedidos/3`. Debes ver: `HTTP/1.1 404` con el `"title":"Pedido no encontrado"` del capítulo 2: con el mapa en memoria, el pedido se perdió. Eso es lo que este capítulo arregla.
 
-**Si no ves eso:** `/pedidos/3` responde `200` → ya estás usando una base de datos; sigue al tema 2. El `POST` responde `400` → revisa las comillas del JSON como en el capítulo 2, tema 8.
+**Si no ves eso:** `/pedidos/3` responde `200` → ya estás usando una base de datos; sigue al tema 2. El `POST` responde `400` → revisa las comillas del JSON como en el capítulo 2, tema 9.
+
+---
 
 ### Tema 2: PostgreSQL con Docker Compose y spring-boot-docker-compose · Fundamentos · 20 min
 
@@ -181,6 +183,8 @@ El nombre del contenedor sale de la carpeta del proyecto (`reparto-api`) y del s
 2. Detén la aplicación con `Ctrl+C` y repite `docker compose ps`. Debes ver: la tabla sin la fila de `postgres`: el contenedor se detuvo con la aplicación.
 
 **Si no ves eso:** el arranque falla al llamar a `docker` → Docker Desktop está cerrado; ábrelo, espera a que diga que está corriendo y arranca otra vez. Spring no menciona `compose.yaml` → el archivo quedó dentro de `src/` o con otro nombre; muévelo a `~/reparto-api/compose.yaml`.
+
+---
 
 ### Tema 3: DataSource y JdbcClient · Fundamentos · 20 min
 
@@ -311,6 +315,8 @@ Tablas en el esquema public: 0
 3. Borra `InfoBaseDeDatos.java` y arranca otra vez. Debes ver: que esas líneas ya no salen y la aplicación arranca normal.
 
 **Si no ves eso:** el puerto de la URL no es `32858` → es normal: Docker elige uno libre en cada arranque. No aparece ninguna de las líneas → la clase no tiene `@Component` o quedó fuera de `co.reparto.api`; revisa la línea `package`.
+
+---
 
 ### Tema 4: Migraciones con Flyway · Aplicación · 20 min
 
@@ -459,6 +465,8 @@ $ ./gradlew bootRun --args='--spring.profiles.active=dev'
 2. Detén y arranca otra vez. Debes ver: `Schema "public" is up to date. No migration necessary.`
 
 **Si no ves eso:** Flyway no aplica nada ni menciona migraciones → el archivo está en otra carpeta o el nombre tiene un solo guion bajo (`V1_crear`); debe ser `V1__crear_pedidos.sql`. `psql` dice que no encuentra el servicio → ejecuta el comando desde `~/reparto-api`, donde está `compose.yaml`.
+
+---
 
 ### Tema 5: Consultas con JdbcClient: el repositorio de pedidos · Aplicación · 25 min
 
@@ -693,6 +701,8 @@ No hay SMS al arrancar: `PedidosDeEjemplo` vio que la tabla ya tenía pedidos. E
 2. Detén la aplicación, arráncala otra vez y ejecuta `curl -s localhost:8080/pedidos/3`. Debes ver: el pedido de `"Marta Ruiz"`, y ningún SMS al arrancar.
 
 **Si no ves eso:** después de reiniciar, `/pedidos/3` da `404` → el servicio todavía usa el mapa en memoria; reemplázalo completo por la versión que recibe `PedidoRepository`. Al arrancar salen otra vez los SMS de Ana y Luis → `PedidosDeEjemplo` no revisa si la tabla está vacía; usa la versión del Ejemplo 1.
+
+---
 
 ### Tema 6: @Transactional y el rollback · Aplicación · 25 min
 
@@ -981,100 +991,9 @@ Nora Vélez no está en la tabla: al fallar el segundo `insert`, Spring deshizo 
 
 **Si no ves eso:** Nora Vélez sí quedó guardada → falta el `import org.springframework.transaction.annotation.Transactional`, el método no es `public`, o lo llamaste desde otro método de la misma clase; llámalo desde el controlador como en el ejemplo. Responde `400` en vez de `500` → pusiste `@Valid` en el lote; quítalo para este ejemplo.
 
-### Tema 7: El error más común: Flyway «checksum mismatch» · Aplicación · 15 min
+---
 
-#### Explicación
-
-**Qué es:** reescribir a escondidas una página del historial de la remodelación. Flyway guarda un **checksum** (un número calculado con el contenido) de cada migración aplicada. Si cambias un archivo que ya se aplicó, el número no coincide y Flyway detiene el arranque con **Migration checksum mismatch**.
-
-**Para qué sirve reconocerlo:** en `reparto-api` pasa cuando agregas algo a `V1__crear_pedidos.sql` en vez de crear una migración nueva. Las bases que ya tenían la versión 1 nunca recibirían el cambio, por eso Flyway se niega a seguir.
-
-**Cómo se hace:** editas `V1`, lees el error, devuelves `V1` como estaba y pones el cambio en `V2__indice_estado.sql`.
-
-#### Ejemplos
-
-```animacion
-sb03-checksum
-```
-
-**Ejemplo 1 · Editar una migración ya aplicada**
-
-Se agrega un índice al final de `V1__crear_pedidos.sql` (un **índice** acelera las búsquedas por esa columna).
-
-`src/main/resources/db/migration/V1__crear_pedidos.sql`
-
-```sql
-/* Esquema inicial administrado por Flyway: nunca debe editarse una vez aplicado */
-create table pedidos (
-    /* La base asigna el id automáticamente para evitar colisiones entre instancias */
-    id         bigint generated always as identity primary key,
-    cliente    varchar(100) not null,
-    direccion  varchar(200) not null,
-    /* Regla de integridad en BD como última defensa si falla la validación HTTP */
-    valor      integer      not null check (valor > 0),
-    estado     varchar(20)  not null,
-    creado_en  timestamp    not null
-);
-
-/* Editado sobre V1 ya aplicado: provoca checksum mismatch porque cambia su huella */
-create index pedidos_estado_idx on pedidos (estado);
-```
-
-```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-2026-12-08T23:24:59.808-05:00 ERROR 25776 --- [reparto-api] [           main] o.s.boot.SpringApplication               : Application run failed
-Caused by: org.flywaydb.core.api.exception.FlywayValidateException: Validate failed: Migrations have failed validation
-Migration checksum mismatch for migration version 1
--> Applied to database : 229376540
--> Resolved locally    : -97438911
-Either revert the changes to the migration, or run repair to update the schema history.
-BUILD FAILED in 10s
-```
-
-El checksum guardado en la base (`Applied to database`) no es el del archivo (`Resolved locally`). La última línea da las dos salidas: devolver el archivo o `repair`. `repair` solo sirve si el cambio no importa: le dice a Flyway que acepte el archivo nuevo sin ejecutarlo.
-
-**Ejemplo 2 · El arreglo: una migración nueva**
-
-`V1__crear_pedidos.sql` vuelve a ser el del tema 4 y el índice va en un archivo nuevo:
-
-`src/main/resources/db/migration/V2__indice_estado.sql`
-
-```sql
-create index pedidos_estado_idx on pedidos (estado);
-```
-
-```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
- :: Spring Boot ::                (v4.2.0)
-2026-12-08T23:25:11.810-05:00  INFO 28437 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : The following 1 profile is active: "dev"
-2026-12-08T23:25:18.800-05:00  INFO 28437 --- [reparto-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.071s)
-2026-12-08T23:25:18.873-05:00  INFO 28437 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 1
-2026-12-08T23:25:18.896-05:00  INFO 28437 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
-2026-12-08T23:25:18.943-05:00  INFO 28437 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v2 (execution time 00:00.026s)
-2026-12-08T23:25:19.691-05:00  INFO 28437 --- [reparto-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
-2026-12-08T23:25:19.700-05:00  INFO 28437 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 9.044 seconds (process running for 9.93)
-
-$ docker compose exec postgres psql -U reparto -c 'select version, description, success from flyway_schema_history order by installed_rank'
- version |  description  | success 
----------+---------------+---------
- 1       | crear pedidos | t
- 2       | indice estado | t
-(2 rows)
-
-
-$ curl -s 'localhost:8080/pedidos?estado=CREADO'
-[{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-08T23:23:55"},{"id":2,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10","valor":25000,"estado":"CREADO","creadoEn":"2026-12-08T23:23:55"},{"id":3,"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000,"estado":"CREADO","creadoEn":"2026-12-08T23:23:58"},{"id":4,"cliente":"Pedro Gil","direccion":"Calle 45 # 13-20","valor":15000,"estado":"CREADO","creadoEn":"2026-12-08T23:24:29"}]
-```
-
-Flyway validó la versión 1 (otra vez coincide) y aplicó la 2. Regla de oro: una migración aplicada no se toca; cada cambio es una migración nueva. Este es el proyecto con el que empieza el capítulo 4. Si ejecutas `./gradlew test` ahora, la prueba `contextLoads` falla («Failed to determine a suitable driver class»): en las pruebas Docker Compose no se arranca. Lo resuelves en el capítulo 5.
-
-#### Comprueba que funciona
-
-1. Agrega el índice al final de `V1__crear_pedidos.sql` y arranca. Debes ver: `Migration checksum mismatch for migration version 1` y `BUILD FAILED`.
-
-**Si no ves eso:** el error de checksum sigue después de devolver `V1` → el archivo no quedó idéntico (un espacio o una línea en blanco de más también cuenta); cópialo otra vez del tema 4. `V2` no se aplica → revisa los dos guiones bajos del nombre y que esté en la misma carpeta que `V1`.
-
-### Tema 8: Multi-empresa (multi-tenant) · Experto · 50 min
+### Tema 7: Multi-empresa (multi-tenant) · Experto · 50 min
 
 #### Explicación
 
@@ -1265,6 +1184,101 @@ BUILD SUCCESSFUL
 2. **Rompe y comprueba · 3 min:** en `PedidoController` cambia `WHERE empresa = ?` por `WHERE ? IS NOT NULL`: `acme` ve pedidos ajenos y la prueba lo detecta.
 
 **Si no ves eso:** `schema.sql` y `data.sql` van en `src/main/resources`.
+
+---
+
+### Tema 8: El error más común: Flyway «checksum mismatch» · Experto · 15 min
+
+#### Explicación
+
+**Qué es:** reescribir a escondidas una página del historial de la remodelación. Flyway guarda un **checksum** (un número calculado con el contenido) de cada migración aplicada. Si cambias un archivo que ya se aplicó, el número no coincide y Flyway detiene el arranque con **Migration checksum mismatch**.
+
+**Para qué sirve reconocerlo:** en `reparto-api` pasa cuando agregas algo a `V1__crear_pedidos.sql` en vez de crear una migración nueva. Las bases que ya tenían la versión 1 nunca recibirían el cambio, por eso Flyway se niega a seguir.
+
+**Cómo se hace:** editas `V1`, lees el error, devuelves `V1` como estaba y pones el cambio en `V2__indice_estado.sql`.
+
+#### Ejemplos
+
+```animacion
+sb03-checksum
+```
+
+**Ejemplo 1 · Editar una migración ya aplicada**
+
+Se agrega un índice al final de `V1__crear_pedidos.sql` (un **índice** acelera las búsquedas por esa columna).
+
+`src/main/resources/db/migration/V1__crear_pedidos.sql`
+
+```sql
+/* Esquema inicial administrado por Flyway: nunca debe editarse una vez aplicado */
+create table pedidos (
+    /* La base asigna el id automáticamente para evitar colisiones entre instancias */
+    id         bigint generated always as identity primary key,
+    cliente    varchar(100) not null,
+    direccion  varchar(200) not null,
+    /* Regla de integridad en BD como última defensa si falla la validación HTTP */
+    valor      integer      not null check (valor > 0),
+    estado     varchar(20)  not null,
+    creado_en  timestamp    not null
+);
+
+/* Editado sobre V1 ya aplicado: provoca checksum mismatch porque cambia su huella */
+create index pedidos_estado_idx on pedidos (estado);
+```
+
+```salida
+$ ./gradlew bootRun --args='--spring.profiles.active=dev'
+2026-12-08T23:24:59.808-05:00 ERROR 25776 --- [reparto-api] [           main] o.s.boot.SpringApplication               : Application run failed
+Caused by: org.flywaydb.core.api.exception.FlywayValidateException: Validate failed: Migrations have failed validation
+Migration checksum mismatch for migration version 1
+-> Applied to database : 229376540
+-> Resolved locally    : -97438911
+Either revert the changes to the migration, or run repair to update the schema history.
+BUILD FAILED in 10s
+```
+
+El checksum guardado en la base (`Applied to database`) no es el del archivo (`Resolved locally`). La última línea da las dos salidas: devolver el archivo o `repair`. `repair` solo sirve si el cambio no importa: le dice a Flyway que acepte el archivo nuevo sin ejecutarlo.
+
+**Ejemplo 2 · El arreglo: una migración nueva**
+
+`V1__crear_pedidos.sql` vuelve a ser el del tema 4 y el índice va en un archivo nuevo:
+
+`src/main/resources/db/migration/V2__indice_estado.sql`
+
+```sql
+create index pedidos_estado_idx on pedidos (estado);
+```
+
+```salida
+$ ./gradlew bootRun --args='--spring.profiles.active=dev'
+ :: Spring Boot ::                (v4.2.0)
+2026-12-08T23:25:11.810-05:00  INFO 28437 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : The following 1 profile is active: "dev"
+2026-12-08T23:25:18.800-05:00  INFO 28437 --- [reparto-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.071s)
+2026-12-08T23:25:18.873-05:00  INFO 28437 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 1
+2026-12-08T23:25:18.896-05:00  INFO 28437 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indice estado"
+2026-12-08T23:25:18.943-05:00  INFO 28437 --- [reparto-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v2 (execution time 00:00.026s)
+2026-12-08T23:25:19.691-05:00  INFO 28437 --- [reparto-api] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-08T23:25:19.700-05:00  INFO 28437 --- [reparto-api] [           main] co.reparto.api.RepartoApiApplication     : Started RepartoApiApplication in 9.044 seconds (process running for 9.93)
+
+$ docker compose exec postgres psql -U reparto -c 'select version, description, success from flyway_schema_history order by installed_rank'
+ version |  description  | success 
+---------+---------------+---------
+ 1       | crear pedidos | t
+ 2       | indice estado | t
+(2 rows)
+
+
+$ curl -s 'localhost:8080/pedidos?estado=CREADO'
+[{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"CREADO","creadoEn":"2026-12-08T23:23:55"},{"id":2,"cliente":"Luis Peña","direccion":"Carrera 7 # 72-10","valor":25000,"estado":"CREADO","creadoEn":"2026-12-08T23:23:55"},{"id":3,"cliente":"Marta Ruiz","direccion":"Calle 26 # 68-35","valor":32000,"estado":"CREADO","creadoEn":"2026-12-08T23:23:58"},{"id":4,"cliente":"Pedro Gil","direccion":"Calle 45 # 13-20","valor":15000,"estado":"CREADO","creadoEn":"2026-12-08T23:24:29"}]
+```
+
+Flyway validó la versión 1 (otra vez coincide) y aplicó la 2. Regla de oro: una migración aplicada no se toca; cada cambio es una migración nueva. Este es el proyecto con el que empieza el capítulo 4. Si ejecutas `./gradlew test` ahora, la prueba `contextLoads` falla («Failed to determine a suitable driver class»): en las pruebas Docker Compose no se arranca. Lo resuelves en el capítulo 5.
+
+#### Comprueba que funciona
+
+1. Agrega el índice al final de `V1__crear_pedidos.sql` y arranca. Debes ver: `Migration checksum mismatch for migration version 1` y `BUILD FAILED`.
+
+**Si no ves eso:** el error de checksum sigue después de devolver `V1` → el archivo no quedó idéntico (un espacio o una línea en blanco de más también cuenta); cópialo otra vez del tema 4. `V2` no se aplica → revisa los dos guiones bajos del nombre y que esté en la misma carpeta que `V1`.
 
 ## Autoevaluación del capítulo
 

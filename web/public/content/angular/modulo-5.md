@@ -124,6 +124,8 @@ Entre las dos cajas quedan 24 px, no 48: cuando una caja va encima de otra, sus 
 
 **Si no ves eso:** la caja ocupa todo el ancho de la página → el CSS no se aplica: revisa que `app.ts` tenga `styleUrl: './app.css'` y que la clase en el HTML diga `caja`, igual que en el CSS. En el ejemplo 2 sigue en 240 → la línea quedó fuera de las llaves de `.caja`.
 
+---
+
 ### Tema 2: Flexbox: display: flex y flex-direction · Fundamentos · 20 min
 
 #### Explicación
@@ -247,6 +249,8 @@ Dos productos quedan arriba y la Mantecada baja a una segunda fila; los tres con
 
 **Si no ves eso:** los tres salen uno debajo del otro en el ejemplo 1 → `display: flex` quedó en `.producto` y no en `.vitrina`; va en el contenedor. En el ejemplo 3 los tres siguen en una fila → falta `flex-wrap: wrap` o la ventana es más ancha que 400 px.
 
+---
+
 ### Tema 3: Flexbox: justify-content y align-items · Fundamentos · 20 min
 
 #### Explicación
@@ -337,6 +341,8 @@ El nombre queda pegado a la izquierda y el menú pegado a la derecha. `space-bet
 3. **Rompe y comprueba · 2 min:** en el ejemplo 1 borra `height: 200px;` y guarda. Debes ver: la franja crema se encoge a la altura del título (en el navegador, 80 px en vez de 200): `align-items: center` sigue ahí, pero ya no hay espacio que repartir. Devuelve la altura y el título queda otra vez en el medio.
 
 **Si no ves eso:** en el ejemplo 1 el título queda centrado a lo ancho pero pegado arriba → falta `height: 200px` (sin altura extra no hay dónde centrar) o `align-items: center`. En el ejemplo 2 el menú sale debajo del nombre → la clase del `<header>` no coincide con `.encabezado`.
+
+---
 
 ### Tema 4: CSS Grid · Fundamentos · 20 min
 
@@ -433,6 +439,8 @@ Solo cambia la línea de columnas. `app.html` queda igual que en el ejemplo 1.
 
 **Si no ves eso:** salen los cuatro uno debajo del otro → falta `display: grid` en `.catalogo` o la clase del `div` está mal escrita. En el ejemplo 2 nada cambia → escribiste `auto-fill` o `minmax` con un error; cópialos tal cual, con la coma dentro de `minmax(150px, 1fr)`.
 
+---
+
 ### Tema 5: Unidades: px, %, rem y vw · Fundamentos · 15 min
 
 #### Explicación
@@ -524,6 +532,8 @@ La de `50%` mide 200 px, la mitad de la columna. La de `50vw` mide 500 px, la mi
 3. **Rompe y comprueba · 2 min:** en el ejemplo 2 cambia `50vw` por `50%` en `.ventana` y guarda. Debes ver: las dos cajas miden lo mismo, `200` px. Ahora las dos se miden contra la columna de 400 px y ninguna contra la ventana. Vuelve a `50vw` y la segunda se ensancha otra vez.
 
 **Si no ves eso:** el aviso ocupa todo el ancho → el `%` quedó pegado a otra cosa o falta; debe ser `width: 50%;`. En el ejemplo 2 las dos cajas miden igual → la segunda dice `50%` en vez de `50vw`.
+
+---
 
 ### Tema 6: Media queries (diseño responsive) · Aplicación · 20 min
 
@@ -635,6 +645,8 @@ Se ve igual que el ejemplo 1: tres columnas a 601 px o más, una a 600 px o meno
 2. **Rompe y comprueba · 2 min:** en el ejemplo 1 cambia `max-width` por `min-width` y guarda, con la ventana ancha. Debes ver: una sola columna en la pantalla ancha (en el navegador, a 1000 px, quedó 1 columna en vez de 3): la regla ahora se aplica de 600 px para arriba. Vuelve a `max-width` y regresan las tres.
 
 **Si no ves eso:** a 400 px siguen las tres columnas → la media query quedó con un error (falta una llave de cierre o el paréntesis de `(max-width: 600px)`); revisa que cada `{` tenga su `}`. Sigue igual → el modo celular no está activo: el ícono debe verse azul.
+
+---
 
 ### Tema 7: Variables CSS (custom properties) · Aplicación · 15 min
 
@@ -781,7 +793,151 @@ El primer «Pan de bono» sale café y el segundo verde. La regla `.verde` es de
 
 **Si no ves eso:** el título sale negro en el ejemplo 1 → el nombre de la variable no coincide; deben ser dos guiones y el mismo nombre en `:root` y en `var()`. En el ejemplo 3 los dos salen verdes → olvidaste quitar la variable de `styles.css` o pusiste la clase `verde` en las dos etiquetas.
 
-### Tema 8: El error más común · Aplicación · 15 min
+---
+
+### Tema 8: Angular Material · Integración · 35 min
+
+#### Explicación
+
+**Angular Material** es la librería oficial de componentes ya hechos (botones, tablas, diálogos, menús) que siguen **Material Design**. Traen resuelto lo difícil: teclado, lectores de pantalla y temas.
+
+Cada componente se importa por separado (`MatButtonModule`), así solo viaja lo que usas. Los colores y la tipografía se cambian en `src/material-theme.scss`, no sobrescribiendo sus clases internas.
+
+#### Ejemplos
+
+```animacion
+ng-material
+```
+
+**Preparación** (proyecto aparte; responde `Y` si pide confirmar)
+
+```bash
+npx -y @angular/cli@22 new mat --defaults --skip-git --style=css --ssr=false
+cd mat
+npx ng add @angular/material --skip-confirmation --defaults
+```
+
+`src/app/app.ts`
+
+```ts
+import { Component, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';  // cada pieza de Material se importa por separado
+import { MatToolbarModule } from '@angular/material/toolbar';
+
+@Component({
+  selector: 'app-root',
+  imports: [MatButtonModule, MatToolbarModule],
+  template: `
+    <mat-toolbar>Tienda</mat-toolbar>
+    <button matButton="filled" (click)="sumar()">Agregar</button>
+    <p>Carrito: {{ unidades() }}</p>
+  `,
+})
+export class App {
+  protected readonly unidades = signal(0);
+  sumar() {
+    this.unidades.update((n) => n + 1);  // update calcula el valor nuevo a partir del anterior
+  }
+}
+```
+
+`src/app/app.spec.ts`
+
+```ts
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+it('suma al pulsar el botón de Material', async () => {
+  const vista = TestBed.createComponent(App);
+  await vista.whenStable();
+  const html: HTMLElement = vista.nativeElement;
+  html.querySelector('button')!.click();  // simula el clic de una persona
+  await vista.whenStable();
+  console.log(html.querySelector('button')!.className.includes('mat-mdc-button-base'));  // confirma que Material sí transformó el botón
+  expect(html.querySelector('p')!.textContent).toContain('Carrito: 1');
+});
+```
+
+```bash
+npx ng test --watch=false
+```
+
+```salida
+true
+Test Files  1 passed (1)
+     Tests  1 passed (1)
+```
+
+#### Comprueba que funciona
+
+1. La prueba pulsa el botón de Material y lee «Carrito: 1».
+2. **Rompe y comprueba · 3 min:** cambia `n + 1` por `n + 2`: la prueba falla y muestra `Carrito: 2`.
+
+**Si no ves eso:** si sale `'mat-toolbar' is not a known element`, falta el módulo en `imports`.
+
+---
+
+### Tema 9: Tailwind CSS en Angular · Integración · 35 min
+
+#### Explicación
+
+**Tailwind** da estilo con **clases de utilidad** escritas en la plantilla: `p-4` es relleno, `text-xl` tamaño de letra, `rounded-xl` esquinas. No inventas nombres de clases ni saltas entre archivos.
+
+Los prefijos aplican estilos según la situación: `md:` desde pantallas medianas y `hover:` al pasar el puntero. Al compilar solo se genera el CSS de las clases que aparecen en tu código, por eso no debes armar nombres a trozos (`'bg-' + color`).
+
+#### Ejemplos
+
+```animacion
+ng-tailwind
+```
+
+**Preparación** (otro proyecto nuevo, para no mezclar Tailwind con Material)
+
+```bash
+npx -y @angular/cli@22 new tw --defaults --skip-git --style=css --ssr=false
+cd tw
+npx ng add tailwindcss --skip-confirmation
+rm src/app/app.spec.ts
+```
+
+`src/app/app.ts`
+
+```ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <article class="mx-auto max-w-sm rounded-xl border p-4 md:p-8">
+      <h2 class="text-xl font-bold">Caja</h2>
+      <button class="mt-3 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Agregar</button>
+    </article>
+  `,
+})
+export class App {}
+```
+
+```bash
+npx ng build
+grep -oE 'md\\:p-8|bg-blue-600|max-w-sm' dist/tw/browser/*.css | sort -u
+```
+
+```salida
+bg-blue-600
+max-w-sm
+md\:p-8
+```
+
+#### Comprueba que funciona
+
+1. El `grep` encuentra en el CSS final las clases que usaste.
+2. **Rompe y comprueba · 3 min:** borra `md:p-8` de la plantilla y repite: esa regla desaparece del CSS.
+
+**Si no ves eso:** revisa que `src/styles.css` tenga `@import 'tailwindcss';` y que exista `.postcssrc.json`.
+
+---
+
+### Tema 10: El error más común · Integración · 15 min
 
 #### Explicación
 
@@ -903,144 +1059,6 @@ Dentro de un `display: flex` (o `grid`), cada hijo pasa a ser una caja: la tarje
 3. Quita `display: block` y pon la tarjeta dentro de `.fila` como en el ejemplo 3. Debes ver: una sola caja otra vez, aunque falte `display: block`.
 
 **Si no ves eso:** la consola responde `null` o un error al leer → la etiqueta no está en la página o se llama distinto; revisa `<app-tarjeta-producto />` en `app.html`. Nada cambia en el paso 2 → `tarjeta-producto.css` no se guardó.
-
-### Tema 9: Angular Material · Integración · 35 min
-
-#### Explicación
-
-**Angular Material** es la librería oficial de componentes ya hechos (botones, tablas, diálogos, menús) que siguen **Material Design**. Traen resuelto lo difícil: teclado, lectores de pantalla y temas.
-
-Cada componente se importa por separado (`MatButtonModule`), así solo viaja lo que usas. Los colores y la tipografía se cambian en `src/material-theme.scss`, no sobrescribiendo sus clases internas.
-
-#### Ejemplos
-
-```animacion
-ng-material
-```
-
-**Preparación** (proyecto aparte; responde `Y` si pide confirmar)
-
-```bash
-npx -y @angular/cli@22 new mat --defaults --skip-git --style=css --ssr=false
-cd mat
-npx ng add @angular/material --skip-confirmation --defaults
-```
-
-`src/app/app.ts`
-
-```ts
-import { Component, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';  // cada pieza de Material se importa por separado
-import { MatToolbarModule } from '@angular/material/toolbar';
-
-@Component({
-  selector: 'app-root',
-  imports: [MatButtonModule, MatToolbarModule],
-  template: `
-    <mat-toolbar>Tienda</mat-toolbar>
-    <button matButton="filled" (click)="sumar()">Agregar</button>
-    <p>Carrito: {{ unidades() }}</p>
-  `,
-})
-export class App {
-  protected readonly unidades = signal(0);
-  sumar() {
-    this.unidades.update((n) => n + 1);  // update calcula el valor nuevo a partir del anterior
-  }
-}
-```
-
-`src/app/app.spec.ts`
-
-```ts
-import { TestBed } from '@angular/core/testing';
-import { App } from './app';
-
-it('suma al pulsar el botón de Material', async () => {
-  const vista = TestBed.createComponent(App);
-  await vista.whenStable();
-  const html: HTMLElement = vista.nativeElement;
-  html.querySelector('button')!.click();  // simula el clic de una persona
-  await vista.whenStable();
-  console.log(html.querySelector('button')!.className.includes('mat-mdc-button-base'));  // confirma que Material sí transformó el botón
-  expect(html.querySelector('p')!.textContent).toContain('Carrito: 1');
-});
-```
-
-```bash
-npx ng test --watch=false
-```
-
-```salida
-true
-Test Files  1 passed (1)
-     Tests  1 passed (1)
-```
-
-#### Comprueba que funciona
-
-1. La prueba pulsa el botón de Material y lee «Carrito: 1».
-2. **Rompe y comprueba · 3 min:** cambia `n + 1` por `n + 2`: la prueba falla y muestra `Carrito: 2`.
-
-**Si no ves eso:** si sale `'mat-toolbar' is not a known element`, falta el módulo en `imports`.
-
-### Tema 10: Tailwind CSS en Angular · Integración · 35 min
-
-#### Explicación
-
-**Tailwind** da estilo con **clases de utilidad** escritas en la plantilla: `p-4` es relleno, `text-xl` tamaño de letra, `rounded-xl` esquinas. No inventas nombres de clases ni saltas entre archivos.
-
-Los prefijos aplican estilos según la situación: `md:` desde pantallas medianas y `hover:` al pasar el puntero. Al compilar solo se genera el CSS de las clases que aparecen en tu código, por eso no debes armar nombres a trozos (`'bg-' + color`).
-
-#### Ejemplos
-
-```animacion
-ng-tailwind
-```
-
-**Preparación** (otro proyecto nuevo, para no mezclar Tailwind con Material)
-
-```bash
-npx -y @angular/cli@22 new tw --defaults --skip-git --style=css --ssr=false
-cd tw
-npx ng add tailwindcss --skip-confirmation
-rm src/app/app.spec.ts
-```
-
-`src/app/app.ts`
-
-```ts
-import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-root',
-  template: `
-    <article class="mx-auto max-w-sm rounded-xl border p-4 md:p-8">
-      <h2 class="text-xl font-bold">Caja</h2>
-      <button class="mt-3 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Agregar</button>
-    </article>
-  `,
-})
-export class App {}
-```
-
-```bash
-npx ng build
-grep -oE 'md\\:p-8|bg-blue-600|max-w-sm' dist/tw/browser/*.css | sort -u
-```
-
-```salida
-bg-blue-600
-max-w-sm
-md\:p-8
-```
-
-#### Comprueba que funciona
-
-1. El `grep` encuentra en el CSS final las clases que usaste.
-2. **Rompe y comprueba · 3 min:** borra `md:p-8` de la plantilla y repite: esa regla desaparece del CSS.
-
-**Si no ves eso:** revisa que `src/styles.css` tenga `@import 'tailwindcss';` y que exista `.postcssrc.json`.
 
 ## Autoevaluación del capítulo
 

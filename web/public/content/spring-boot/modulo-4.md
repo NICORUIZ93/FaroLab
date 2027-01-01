@@ -68,6 +68,8 @@ curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d '{
 
 **Si no ves eso:** el arranque falla al llamar a `docker` → abre Docker Desktop y espera a que esté corriendo. `/pedidos/3` da `404` → en tu base el pedido de Marta tiene otro número; búscalo con `curl -s localhost:8080/pedidos` y usa el tuyo.
 
+---
+
 ### Tema 2: @Entity e @Id · Aplicación · 25 min
 
 #### Explicación
@@ -347,7 +349,7 @@ $ curl -s -X POST localhost:8080/pedidos -H 'Content-Type: application/json' -d 
 {"cliente":"Camilo Ortiz","direccion":"Avenida 19 # 98-03","valor":21000,"creadoEn":"2026-12-08T23:30:02","estado":"CREADO","id":8}
 ```
 
-Hibernate 7.4 arrancó y la API responde igual que antes, ahora con los datos que ya estaban en PostgreSQL. El pedido nuevo es el 8 porque la base gastó números en los lotes fallidos del capítulo 3; si empezaste con el zip es el 5, y ese es el que borras en el tema 3. `open-in-view: false` se explica en el tema 8.
+Hibernate 7.4 arrancó y la API responde igual que antes, ahora con los datos que ya estaban en PostgreSQL. El pedido nuevo es el 8 porque la base gastó números en los lotes fallidos del capítulo 3; si empezaste con el zip es el 5, y ese es el que borras en el tema 3. `open-in-view: false` se explica en el tema 10.
 
 **Ejemplo 2 · validate encuentra una diferencia**
 
@@ -445,6 +447,8 @@ Hibernate no encontró la columna `precio` en la tabla `pedidos` y no dejó arra
 2. Renombra el campo `valor` a `precio` en `Pedido` y arranca. Debes ver: `Schema validation: missing column [precio] in table [pedidos]`. Devuélvelo a `valor` y la aplicación arranca otra vez.
 
 **Si no ves eso:** falla con un error de que la entidad no tiene constructor por defecto → `Pedido` necesita un constructor vacío (`protected Pedido()`); cópialo del ejemplo. No sale el error de `precio` → `ddl-auto` no quedó en `validate` dentro de `spring.jpa.hibernate` en `application.yml`; revisa la sangría.
+
+---
 
 ### Tema 3: JpaRepository · Aplicación · 20 min
 
@@ -673,6 +677,8 @@ $ curl -s -X DELETE localhost:8080/pedidos/8
 3. Repite el mismo `DELETE`. Debes ver: `{"detail":"No existe el pedido 8","status":404,"title":"Pedido no encontrado"}` (con tu número).
 
 **Si no ves eso:** no aparece ninguna línea `Hibernate:` → `show-sql` quedó fuera de `spring.jpa` o con tabulaciones; usa dos espacios. El `DELETE` responde `405` → no reiniciaste después de agregar `@DeleteMapping`.
+
+---
 
 ### Tema 4: Consultas derivadas y @Query · Aplicación · 25 min
 
@@ -991,6 +997,8 @@ Hibernate tradujo `sum(p.valor)` de la clase `Pedido` a `sum(p1_0.valor)` de la 
 
 **Si no ves eso:** la aplicación no arranca y el error menciona una propiedad que no existe → escribiste mal el nombre del método (por ejemplo `findByEstad`); debe coincidir con el campo `estado`. El SQL sigue sin `where` → el servicio aún filtra en Java; cambia `listarPorEstado` para que llame al método nuevo.
 
+---
+
 ### Tema 5: Paginación con Pageable · Aplicación · 20 min
 
 #### Explicación
@@ -1226,6 +1234,8 @@ Ya no hay advertencia (la primera línea es solo el comando: el log no mostró n
 4. **Rompe y comprueba · 2 min:** reemplaza `sort=valor,desc` por `sort=precio,desc` en la URL del `curl` hacia `/pedidos/pagina`; Spring Data lanzará `PropertyReferenceException` al no existir ese atributo en la entidad `Pedido` y recibirás un error `500` en la respuesta. Restaura `sort=valor,desc` para obtener la página ordenada.
 
 **Si no ves eso:** la terminal ignora `&size=2` y trae todo → faltan las comillas simples alrededor de la URL; sin ellas, `&` corta el comando. La advertencia no se va → `PaginacionConfig` no tiene `@Configuration` o quedó fuera de `co.reparto.api`.
+
+---
 
 ### Tema 6: Relaciones @ManyToOne y @OneToMany · Aplicación · 30 min
 
@@ -1925,6 +1935,8 @@ Carlos lleva los pedidos 1 y 2; Diana, el 3; Jorge, el 4. La respuesta es correc
 
 **Si no ves eso:** al arrancar sale `Schema validation: missing column` (como en el tema 2) con la columna `conductor_id` → Flyway no aplicó `V3`; revisa el nombre del archivo y los dos guiones bajos. Un pedido sale con `"pedidos":[]` en su conductor → el `PUT` usó otro número; repítelo con los `id` que te devolvieron.
 
+---
+
 ### Tema 7: El problema N+1 y @EntityGraph / JOIN FETCH · Integración · 25 min
 
 #### Explicación
@@ -2026,139 +2038,9 @@ Otra vez una sola consulta. Las dos formas sirven; `@EntityGraph` evita escribir
 
 **Si no ves eso:** siguen saliendo cuatro consultas → el servicio todavía llama `findAll`; cámbialo por el método nuevo y reinicia. Conductor 1 aparece dos veces con `JOIN FETCH` → falta `distinct` en la consulta.
 
-### Tema 8: El error más común: LazyInitializationException · Integración · 15 min
+---
 
-#### Explicación
-
-**Qué es:** pedir un paquete a la bodega cuando ya cerró. Una relación `LAZY` se carga cuando la usas, pero solo si la **sesión** de Hibernate (la conexión con su transacción) sigue abierta. Si la usas después, sale **LazyInitializationException**: «no session».
-
-**Para qué sirve reconocerlo:** en `reparto-api` pasa al quitar `@Transactional` de un método que recorre una relación, o al recorrerla en el controlador. Con `spring.jpa.open-in-view: false` (tema 2) la sesión no se queda abierta durante toda la petición, y el error aparece apenas lo escribes, no en producción.
-
-**Cómo se hace:** quitas la transacción y el `@EntityGraph` de `listar`, ves el error, y lo arreglas trayendo los pedidos en la misma consulta.
-
-#### Ejemplos
-
-```animacion
-sb04-lazy
-```
-
-**Ejemplo 1 · Sin transacción y sin EntityGraph**
-
-`listar` pierde `@Transactional` y vuelve a usar `findAll`.
-
-`src/main/java/co/reparto/api/conductor/ConductorService.java` <!-- c4-lazy -->
-
-```java
-package co.reparto.api.conductor;
-
-import java.util.List;
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-@Service
-public class ConductorService {
-
-    private final ConductorRepository repositorio;
-
-    public ConductorService(ConductorRepository repositorio) {
-        this.repositorio = repositorio;
-    }
-
-    @Transactional
-    public ConductorRespuesta crear(CrearConductorRequest datos) {
-        return ConductorRespuesta.desde(repositorio.save(new Conductor(datos.nombre(), datos.placa())));
-    }
-
-    // Sin @Transactional ni @EntityGraph: al cerrar findAll la sesión se cierra (open-in-view: false)
-    // y getPedidos() falla con LazyInitializationException al mapear a ConductorRespuesta
-    public List<ConductorRespuesta> listar() {
-        return repositorio.findAll(Sort.by("id")).stream()
-                .map(ConductorRespuesta::desde)
-                .toList();
-    }
-}
-```
-
-```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-2026-12-08T23:35:20.745-05:00 ERROR 5506 --- [reparto-api] [nio-8080-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.hibernate.LazyInitializationException: Cannot lazily initialize collection of role 'co.reparto.api.conductor.Conductor.pedidos' with key '1' (no session)] with root cause
-org.hibernate.LazyInitializationException: Cannot lazily initialize collection of role 'co.reparto.api.conductor.Conductor.pedidos' with key '1' (no session)
-
-$ curl -s -i localhost:8080/conductores
-HTTP/1.1 500 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Wed, 09 Dec 2026 04:35:20 GMT
-Connection: close
-
-{"timestamp":"2026-12-09T04:35:20.762Z","status":500,"error":"Internal Server Error","path":"/conductores"}
-```
-
-`findAll` terminó y cerró su sesión. Después, `getPedidos()` quiso cargar la lista del conductor 1 y ya no había sesión: «Cannot lazily initialize collection … (no session)». El cliente recibe un `500`.
-
-**Ejemplo 2 · El arreglo**
-
-`listar` usa `findAllByOrderByIdAsc` (con `@EntityGraph`, los pedidos llegan en la misma consulta) y vuelve a tener `@Transactional(readOnly = true)`.
-
-`src/main/java/co/reparto/api/conductor/ConductorService.java` <!-- c4-final -->
-
-```java
-package co.reparto.api.conductor;
-
-import java.util.List;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-@Service
-public class ConductorService {
-
-    private final ConductorRepository repositorio;
-
-    public ConductorService(ConductorRepository repositorio) {
-        this.repositorio = repositorio;
-    }
-
-    @Transactional
-    public ConductorRespuesta crear(CrearConductorRequest datos) {
-        return ConductorRespuesta.desde(repositorio.save(new Conductor(datos.nombre(), datos.placa())));
-    }
-
-    // Combina @Transactional(readOnly = true) con @EntityGraph: evita LazyInitializationException y N+1
-    @Transactional(readOnly = true)
-    public List<ConductorRespuesta> listar() {
-        // Trae conductores y pedidos en una sola consulta antes de mapear el DTO
-        return repositorio.findAllByOrderByIdAsc().stream()
-                .map(ConductorRespuesta::desde)
-                .toList();
-    }
-}
-```
-
-```salida
-$ ./gradlew bootRun --args='--spring.profiles.active=dev'
-Hibernate: select c1_0.id,c1_0.nombre,p1_0.conductor_id,p1_0.id,p1_0.cliente,p1_0.creado_en,p1_0.direccion,p1_0.estado,p1_0.valor,c1_0.placa from conductores c1_0 left join pedidos p1_0 on c1_0.id=p1_0.conductor_id order by c1_0.id
-Hibernate: select p1_0.id,p1_0.cliente,p1_0.conductor_id,p1_0.creado_en,p1_0.direccion,p1_0.estado,p1_0.valor from pedidos p1_0 where p1_0.id=?
-Hibernate: select c1_0.id,c1_0.nombre,c1_0.placa from conductores c1_0 where c1_0.id=?
-
-$ curl -s localhost:8080/conductores
-[{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[1,2]},{"id":2,"nombre":"Diana Mora","placa":"XYZ789","pedidos":[3]},{"id":3,"nombre":"Jorge Peña","placa":"KLM456","pedidos":[4]}]
-
-$ curl -s localhost:8080/pedidos/1
-{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","creadoEn":"2026-12-08T23:23:55","conductor":"Carlos Rojas"}
-```
-
-Responde bien con una consulta para los conductores. Regla práctica: recorre las relaciones dentro del servicio, en una transacción, y trae juntas las que vas a usar. Este es el proyecto con el que empieza el capítulo 5.
-
-#### Comprueba que funciona
-
-1. Quita `@Transactional` de `listar` y vuelve a `findAll`, reinicia y ejecuta `curl -s -i localhost:8080/conductores`. Debes ver: `HTTP/1.1 500` y en el log `LazyInitializationException: Cannot lazily initialize collection of role 'co.reparto.api.conductor.Conductor.pedidos' with key '1' (no session)`.
-
-2. Ejecuta `curl -s localhost:8080/pedidos/1`. Debes ver: `"conductor":"Carlos Rojas"`.
-
-**Si no ves eso:** el error no sale en el paso 1 → `open-in-view` no está en `false` en `application.yml`, y la sesión sigue abierta; revísalo (tema 2). Sigue el `500` después del arreglo → el `import` de `@Transactional` es de `jakarta.transaction` y no de `org.springframework.transaction.annotation`; cámbialo.
-
-### Tema 9: Spring Data MongoDB · Integración · 40 min
+### Tema 8: Spring Data MongoDB · Integración · 40 min
 
 #### Explicación
 
@@ -2300,7 +2182,9 @@ BUILD SUCCESSFUL
 
 **Si no ves eso:** en Spring Boot 4 la propiedad es `spring.mongodb.uri` (antes `spring.data.mongodb.uri`).
 
-### Tema 10: Búsqueda con Elasticsearch · Experto · 50 min
+---
+
+### Tema 9: Búsqueda con Elasticsearch · Experto · 50 min
 
 #### Explicación
 
@@ -2450,6 +2334,140 @@ BUILD SUCCESSFUL
 2. **Rompe y comprueba · 3 min:** cambia `analyzer = "spanish"` por `"standard"`: ya no reduce a la raíz y no encuentra nada.
 
 **Si no ves eso:** la seguridad está apagada solo para practicar; en un servidor real nunca se expone así.
+
+---
+
+### Tema 10: El error más común: LazyInitializationException · Experto · 15 min
+
+#### Explicación
+
+**Qué es:** pedir un paquete a la bodega cuando ya cerró. Una relación `LAZY` se carga cuando la usas, pero solo si la **sesión** de Hibernate (la conexión con su transacción) sigue abierta. Si la usas después, sale **LazyInitializationException**: «no session».
+
+**Para qué sirve reconocerlo:** en `reparto-api` pasa al quitar `@Transactional` de un método que recorre una relación, o al recorrerla en el controlador. Con `spring.jpa.open-in-view: false` (tema 2) la sesión no se queda abierta durante toda la petición, y el error aparece apenas lo escribes, no en producción.
+
+**Cómo se hace:** quitas la transacción y el `@EntityGraph` de `listar`, ves el error, y lo arreglas trayendo los pedidos en la misma consulta.
+
+#### Ejemplos
+
+```animacion
+sb04-lazy
+```
+
+**Ejemplo 1 · Sin transacción y sin EntityGraph**
+
+`listar` pierde `@Transactional` y vuelve a usar `findAll`.
+
+`src/main/java/co/reparto/api/conductor/ConductorService.java` <!-- c4-lazy -->
+
+```java
+package co.reparto.api.conductor;
+
+import java.util.List;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class ConductorService {
+
+    private final ConductorRepository repositorio;
+
+    public ConductorService(ConductorRepository repositorio) {
+        this.repositorio = repositorio;
+    }
+
+    @Transactional
+    public ConductorRespuesta crear(CrearConductorRequest datos) {
+        return ConductorRespuesta.desde(repositorio.save(new Conductor(datos.nombre(), datos.placa())));
+    }
+
+    // Sin @Transactional ni @EntityGraph: al cerrar findAll la sesión se cierra (open-in-view: false)
+    // y getPedidos() falla con LazyInitializationException al mapear a ConductorRespuesta
+    public List<ConductorRespuesta> listar() {
+        return repositorio.findAll(Sort.by("id")).stream()
+                .map(ConductorRespuesta::desde)
+                .toList();
+    }
+}
+```
+
+```salida
+$ ./gradlew bootRun --args='--spring.profiles.active=dev'
+2026-12-08T23:35:20.745-05:00 ERROR 5506 --- [reparto-api] [nio-8080-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.hibernate.LazyInitializationException: Cannot lazily initialize collection of role 'co.reparto.api.conductor.Conductor.pedidos' with key '1' (no session)] with root cause
+org.hibernate.LazyInitializationException: Cannot lazily initialize collection of role 'co.reparto.api.conductor.Conductor.pedidos' with key '1' (no session)
+
+$ curl -s -i localhost:8080/conductores
+HTTP/1.1 500 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 04:35:20 GMT
+Connection: close
+
+{"timestamp":"2026-12-09T04:35:20.762Z","status":500,"error":"Internal Server Error","path":"/conductores"}
+```
+
+`findAll` terminó y cerró su sesión. Después, `getPedidos()` quiso cargar la lista del conductor 1 y ya no había sesión: «Cannot lazily initialize collection … (no session)». El cliente recibe un `500`.
+
+**Ejemplo 2 · El arreglo**
+
+`listar` usa `findAllByOrderByIdAsc` (con `@EntityGraph`, los pedidos llegan en la misma consulta) y vuelve a tener `@Transactional(readOnly = true)`.
+
+`src/main/java/co/reparto/api/conductor/ConductorService.java` <!-- c4-final -->
+
+```java
+package co.reparto.api.conductor;
+
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class ConductorService {
+
+    private final ConductorRepository repositorio;
+
+    public ConductorService(ConductorRepository repositorio) {
+        this.repositorio = repositorio;
+    }
+
+    @Transactional
+    public ConductorRespuesta crear(CrearConductorRequest datos) {
+        return ConductorRespuesta.desde(repositorio.save(new Conductor(datos.nombre(), datos.placa())));
+    }
+
+    // Combina @Transactional(readOnly = true) con @EntityGraph: evita LazyInitializationException y N+1
+    @Transactional(readOnly = true)
+    public List<ConductorRespuesta> listar() {
+        // Trae conductores y pedidos en una sola consulta antes de mapear el DTO
+        return repositorio.findAllByOrderByIdAsc().stream()
+                .map(ConductorRespuesta::desde)
+                .toList();
+    }
+}
+```
+
+```salida
+$ ./gradlew bootRun --args='--spring.profiles.active=dev'
+Hibernate: select c1_0.id,c1_0.nombre,p1_0.conductor_id,p1_0.id,p1_0.cliente,p1_0.creado_en,p1_0.direccion,p1_0.estado,p1_0.valor,c1_0.placa from conductores c1_0 left join pedidos p1_0 on c1_0.id=p1_0.conductor_id order by c1_0.id
+Hibernate: select p1_0.id,p1_0.cliente,p1_0.conductor_id,p1_0.creado_en,p1_0.direccion,p1_0.estado,p1_0.valor from pedidos p1_0 where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.nombre,c1_0.placa from conductores c1_0 where c1_0.id=?
+
+$ curl -s localhost:8080/conductores
+[{"id":1,"nombre":"Carlos Rojas","placa":"ABC123","pedidos":[1,2]},{"id":2,"nombre":"Diana Mora","placa":"XYZ789","pedidos":[3]},{"id":3,"nombre":"Jorge Peña","placa":"KLM456","pedidos":[4]}]
+
+$ curl -s localhost:8080/pedidos/1
+{"id":1,"cliente":"Ana Gómez","direccion":"Calle 80 # 15-20","valor":18000,"estado":"ASIGNADO","creadoEn":"2026-12-08T23:23:55","conductor":"Carlos Rojas"}
+```
+
+Responde bien con una consulta para los conductores. Regla práctica: recorre las relaciones dentro del servicio, en una transacción, y trae juntas las que vas a usar. Este es el proyecto con el que empieza el capítulo 5.
+
+#### Comprueba que funciona
+
+1. Quita `@Transactional` de `listar` y vuelve a `findAll`, reinicia y ejecuta `curl -s -i localhost:8080/conductores`. Debes ver: `HTTP/1.1 500` y en el log `LazyInitializationException: Cannot lazily initialize collection of role 'co.reparto.api.conductor.Conductor.pedidos' with key '1' (no session)`.
+
+2. Ejecuta `curl -s localhost:8080/pedidos/1`. Debes ver: `"conductor":"Carlos Rojas"`.
+
+**Si no ves eso:** el error no sale en el paso 1 → `open-in-view` no está en `false` en `application.yml`, y la sesión sigue abierta; revísalo (tema 2). Sigue el `500` después del arreglo → el `import` de `@Transactional` es de `jakarta.transaction` y no de `org.springframework.transaction.annotation`; cámbialo.
 
 ## Autoevaluación del capítulo
 

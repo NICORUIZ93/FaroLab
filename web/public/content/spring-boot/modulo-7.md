@@ -84,6 +84,8 @@ HTTP/1.1 404
 
 **Si no ves eso:** la aplicación no arranca y habla de PostgreSQL o de Docker → Docker está cerrado; ábrelo y vuelve a arrancar. El `POST` responde `401` → la clave quedó mal escrita; es `-u operador:operador123`, el usuario del capítulo 6.
 
+---
+
 ### Tema 2: @ConfigurationProperties con records · Fundamentos · 15 min
 
 #### Explicación
@@ -311,6 +313,8 @@ Ahora el tiempo máximo es 60 minutos. No compilaste nada distinto: cambió la c
 
 **Si no ves eso:** la aplicación no arranca porque no encuentra un bean `RepartoProperties` → falta `@ConfigurationPropertiesScan` en la clase principal. Sigue saliendo `45` → no reiniciaste (el YAML se lee al arrancar) o `tiempo-maximo` quedó fuera de `reparto:` por la sangría; debe ir dos espacios a la derecha, como `tarifa-base`.
 
+---
+
 ### Tema 3: Validar la configuración con @Validated · Fundamentos · 10 min
 
 #### Explicación
@@ -494,6 +498,8 @@ Las reglas siguen ahí; simplemente se cumplen.
 3. **Rompe y comprueba · 2 min:** escribe `tiempo-maximo: una-hora` en `application.yml` y arranca la aplicación; el enlace de `RepartoProperties` fallará con `APPLICATION FAILED TO START` y `Failed to convert from type [java.lang.String] to type [java.time.Duration]` al no poder interpretar ese texto como duración. Restaura `tiempo-maximo: 1h` y arranca de nuevo.
 
 **Si no ves eso:** con `500` la aplicación arranca igual → falta `@Validated` en el record, o importaste `Validated` de otro paquete; debe ser `org.springframework.validation.annotation.Validated`. Las reglas no se aplican → `@Min` debe venir de `jakarta.validation.constraints.Min`.
+
+---
 
 ### Tema 4: Spring Boot Actuator: /actuator/health e /actuator/info · Fundamentos · 20 min
 
@@ -906,6 +912,8 @@ $ curl -s localhost:8080/actuator/info
 
 **Si no ves eso:** `/actuator/health` sigue en `401` → no reiniciaste, o la ruta en `requestMatchers` quedó mal escrita. `/actuator/info` responde `404` → falta `info` en `management.endpoints.web.exposure.include`. El `status` sale `DOWN` → PostgreSQL está apagado; abre Docker y reinicia.
 
+---
+
 ### Tema 5: Métricas con Micrometer · Aplicación · 15 min
 
 #### Explicación
@@ -1115,6 +1123,8 @@ Dos pedidos, `COUNT` 2.0. El contador vive en memoria: al reiniciar la aplicaci�
 1. Agrega `metrics` a `include`, reinicia, crea un pedido y ejecuta `curl -s -u operador:operador123 "localhost:8080/actuator/metrics/http.server.requests?tag=uri:/pedidos&tag=method:POST"`. Debes ver: `{"tag":"status","values":["201"]}` y `{"statistic":"COUNT","value":1.0}`.
 
 **Si no ves eso:** `/actuator/metrics` responde `404` → falta `metrics` en la lista `include`, o no reiniciaste. El `COUNT` es mayor → ya habías creado pedidos desde el último arranque; el contador vive en memoria, así que reinicia y repite solo los dos `POST`.
+
+---
 
 ### Tema 6: Logs estructurados (logging.structured.format.console) · Aplicación · 10 min
 
@@ -1524,125 +1534,9 @@ Sin la variable, el log es texto y dice solo `Pedido creado`: los campos de `add
 
 **Si no ves eso:** sigue saliendo texto en el paso 1 → no reiniciaste, o `structured` quedó mal sangrado debajo de `logging:`. En el paso 2 sale JSON aun sin la variable → la dejaste con `export` en esa terminal; abre una nueva.
 
-### Tema 7: El error más común: el endpoint de Actuator no está expuesto · Aplicación · 10 min
+---
 
-#### Explicación
-
-**Qué es:** el tablero del carro tiene el indicador, pero si está tapado con cinta no lo ves. Un endpoint de Actuator puede existir y estar **activo** (enabled) pero **no expuesto** (exposed) por HTTP; entonces la respuesta es `404 Not Found`, como si no existiera.
-
-**Para qué sirve:** reconocerlo evita buscar el problema donde no está (no es Spring Security: con usuario y clave también da `404`). El endpoint `loggers`, que cambia el nivel de los logs sin reiniciar, es útil para investigar un error de Reparto en producción, pero no sale en la web hasta que lo expones.
-
-**Cómo se hace:** si `/actuator/<algo>` responde `404`, mira `/actuator` (la lista de lo expuesto) y agrega el nombre en `management.endpoints.web.exposure.include`.
-
-#### Ejemplos
-
-```animacion
-sb07-error-expuesto
-```
-
-**Ejemplo 1 · /actuator/loggers responde 404**
-
-Con el código del tema 6, pide el nivel de log del paquete `co.reparto.api`:
-
-```salida
-$ curl -si -u operador:operador123 localhost:8080/actuator/loggers/co.reparto.api
-HTTP/1.1 404 
-Vary: Origin
-Vary: Access-Control-Request-Method
-Vary: Access-Control-Request-Headers
-Content-Disposition: inline;filename=f.txt
-X-Content-Type-Options: nosniff
-X-XSS-Protection: 0
-Cache-Control: no-cache, no-store, max-age=0, must-revalidate
-Pragma: no-cache
-Expires: 0
-X-Frame-Options: DENY
-Content-Type: application/problem+json
-Transfer-Encoding: chunked
-Date: Wed, 09 Dec 2026 05:09:37 GMT
-
-{"detail":"No static resource actuator/loggers/co.reparto.api.","status":404,"title":"Not Found"}
-```
-
-`404`, el mismo que para una ruta que no existe. Pero `loggers` sí existe: falta exponerlo.
-
-**Ejemplo 2 · Exponerlo y cambiar el nivel en caliente**
-
-Solo cambia una línea de `application.yml`: `loggers` se suma a `include`.
-
-`src/main/resources/application.yml` <!-- v12 -->
-
-```yaml
-spring:
-  application:
-    name: reparto-api
-  mvc:
-    problemdetails:
-      enabled: true
-  jpa:
-    hibernate:
-      ddl-auto: validate
-    open-in-view: false
-    show-sql: true
-
-reparto:
-  tarifa-base: 5000
-  valor-km: 800
-  tiempo-maximo: 1h
-  jwt:
-    secreto: "clave-de-desarrollo-de-reparto-api-con-32-bytes-o-mas"
-  sms:
-    remitente: "85432"
-
-info:
-  app:
-    nombre: Reparto API
-    descripcion: Pedidos de la empresa de domicilios
-
-management:
-  endpoint:
-    health:
-      show-details: when-authorized
-  endpoints:
-    web:
-      exposure:
-        # Expone loggers para ajustar niveles en caliente sin reiniciar el servicio
-        # Requiere estar protegido tras autenticación en SeguridadConfig para evitar abusos
-        include: health,info,metrics,loggers
-  info:
-    env:
-      enabled: true
-```
-
-```salida
-$ curl -s -u operador:operador123 localhost:8080/actuator/loggers/co.reparto.api
-{"effectiveLevel":"INFO"}
-$ curl -si -u operador:operador123 -X POST localhost:8080/actuator/loggers/co.reparto.api -H 'Content-Type: application/json' -d '{"configuredLevel":"DEBUG"}'
-HTTP/1.1 204 
-Vary: Origin
-Vary: Access-Control-Request-Method
-Vary: Access-Control-Request-Headers
-X-Content-Type-Options: nosniff
-X-XSS-Protection: 0
-Cache-Control: no-cache, no-store, max-age=0, must-revalidate
-Pragma: no-cache
-Expires: 0
-X-Frame-Options: DENY
-Date: Wed, 09 Dec 2026 05:09:54 GMT
-$ curl -s -u operador:operador123 localhost:8080/actuator/loggers/co.reparto.api
-{"configuredLevel":"DEBUG","effectiveLevel":"DEBUG"}
-```
-
-Ahora responde. El primer `curl` dice que el nivel efectivo es `INFO`; el `POST` lo cambia a `DEBUG` (respuesta `204`, sin cuerpo) y el último lo confirma, sin reiniciar. Por eso `loggers` no está en la lista pública de `SeguridadConfig`: solo un usuario con sesión puede cambiar la aplicación por HTTP.
-
-#### Comprueba que funciona
-
-1. Con el código del tema 6, ejecuta `curl -si -u operador:operador123 localhost:8080/actuator/loggers/co.reparto.api`. Debes ver: `HTTP/1.1 404` y `"detail":"No static resource actuator/loggers/co.reparto.api."`.
-2. Agrega `loggers` a `include`, reinicia y repite sin `-i`. Debes ver: `{"effectiveLevel":"INFO"}`.
-
-**Si no ves eso:** sigue el `404` → escribiste `logger` en vez de `loggers`, o lo pusiste fuera de `management.endpoints.web.exposure.include`. Responde `401` → olvidaste `-u operador:operador123`: `loggers` no es público en `SeguridadConfig`.
-
-### Tema 8: Trazas con OpenTelemetry · Experto · 50 min
+### Tema 7: Trazas con OpenTelemetry · Experto · 50 min
 
 #### Explicación
 
@@ -1777,6 +1671,126 @@ curl -s 'localhost:16686/api/traces?service=tienda&limit=1' | grep -oE '"operati
 2. **Rompe y comprueba · 3 min:** sube el `Thread.sleep(120)` a `900`, reinicia y repite: el tramo del inventario crece y señala al culpable.
 
 **Si no ves eso:** las trazas se envían por lotes; espera unos segundos y revisa que Jaeger siga corriendo con `docker ps`. Al terminar: `docker stop ex-jaeger`.
+
+---
+
+### Tema 8: El error más común: el endpoint de Actuator no está expuesto · Experto · 10 min
+
+#### Explicación
+
+**Qué es:** el tablero del carro tiene el indicador, pero si está tapado con cinta no lo ves. Un endpoint de Actuator puede existir y estar **activo** (enabled) pero **no expuesto** (exposed) por HTTP; entonces la respuesta es `404 Not Found`, como si no existiera.
+
+**Para qué sirve:** reconocerlo evita buscar el problema donde no está (no es Spring Security: con usuario y clave también da `404`). El endpoint `loggers`, que cambia el nivel de los logs sin reiniciar, es útil para investigar un error de Reparto en producción, pero no sale en la web hasta que lo expones.
+
+**Cómo se hace:** si `/actuator/<algo>` responde `404`, mira `/actuator` (la lista de lo expuesto) y agrega el nombre en `management.endpoints.web.exposure.include`.
+
+#### Ejemplos
+
+```animacion
+sb07-error-expuesto
+```
+
+**Ejemplo 1 · /actuator/loggers responde 404**
+
+Con el código del tema 6, pide el nivel de log del paquete `co.reparto.api`:
+
+```salida
+$ curl -si -u operador:operador123 localhost:8080/actuator/loggers/co.reparto.api
+HTTP/1.1 404 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Disposition: inline;filename=f.txt
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 05:09:37 GMT
+
+{"detail":"No static resource actuator/loggers/co.reparto.api.","status":404,"title":"Not Found"}
+```
+
+`404`, el mismo que para una ruta que no existe. Pero `loggers` sí existe: falta exponerlo.
+
+**Ejemplo 2 · Exponerlo y cambiar el nivel en caliente**
+
+Solo cambia una línea de `application.yml`: `loggers` se suma a `include`.
+
+`src/main/resources/application.yml` <!-- v12 -->
+
+```yaml
+spring:
+  application:
+    name: reparto-api
+  mvc:
+    problemdetails:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: true
+
+reparto:
+  tarifa-base: 5000
+  valor-km: 800
+  tiempo-maximo: 1h
+  jwt:
+    secreto: "clave-de-desarrollo-de-reparto-api-con-32-bytes-o-mas"
+  sms:
+    remitente: "85432"
+
+info:
+  app:
+    nombre: Reparto API
+    descripcion: Pedidos de la empresa de domicilios
+
+management:
+  endpoint:
+    health:
+      show-details: when-authorized
+  endpoints:
+    web:
+      exposure:
+        # Expone loggers para ajustar niveles en caliente sin reiniciar el servicio
+        # Requiere estar protegido tras autenticación en SeguridadConfig para evitar abusos
+        include: health,info,metrics,loggers
+  info:
+    env:
+      enabled: true
+```
+
+```salida
+$ curl -s -u operador:operador123 localhost:8080/actuator/loggers/co.reparto.api
+{"effectiveLevel":"INFO"}
+$ curl -si -u operador:operador123 -X POST localhost:8080/actuator/loggers/co.reparto.api -H 'Content-Type: application/json' -d '{"configuredLevel":"DEBUG"}'
+HTTP/1.1 204 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Date: Wed, 09 Dec 2026 05:09:54 GMT
+$ curl -s -u operador:operador123 localhost:8080/actuator/loggers/co.reparto.api
+{"configuredLevel":"DEBUG","effectiveLevel":"DEBUG"}
+```
+
+Ahora responde. El primer `curl` dice que el nivel efectivo es `INFO`; el `POST` lo cambia a `DEBUG` (respuesta `204`, sin cuerpo) y el último lo confirma, sin reiniciar. Por eso `loggers` no está en la lista pública de `SeguridadConfig`: solo un usuario con sesión puede cambiar la aplicación por HTTP.
+
+#### Comprueba que funciona
+
+1. Con el código del tema 6, ejecuta `curl -si -u operador:operador123 localhost:8080/actuator/loggers/co.reparto.api`. Debes ver: `HTTP/1.1 404` y `"detail":"No static resource actuator/loggers/co.reparto.api."`.
+2. Agrega `loggers` a `include`, reinicia y repite sin `-i`. Debes ver: `{"effectiveLevel":"INFO"}`.
+
+**Si no ves eso:** sigue el `404` → escribiste `logger` en vez de `loggers`, o lo pusiste fuera de `management.endpoints.web.exposure.include`. Responde `401` → olvidaste `-u operador:operador123`: `loggers` no es público en `SeguridadConfig`.
 
 ## Autoevaluación del capítulo
 

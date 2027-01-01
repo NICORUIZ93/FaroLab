@@ -489,23 +489,12 @@
      "courseSources": []
     },
     {
-     "title": "El error más común",
-     "status": "actual",
-     "current": {
-      "module": "5",
-      "order": 8,
-      "fragment": "tema-8-el-error-mas-comun"
-     },
-     "sources": [],
-     "courseSources": []
-    },
-    {
      "title": "Angular Material",
      "status": "actual",
      "current": {
       "module": "5",
-      "order": 9,
-      "fragment": "tema-9-angular-material"
+      "order": 8,
+      "fragment": "tema-8-angular-material"
      },
      "sources": [],
      "courseSources": []
@@ -515,8 +504,19 @@
      "status": "actual",
      "current": {
       "module": "5",
+      "order": 9,
+      "fragment": "tema-9-tailwind-css-en-angular"
+     },
+     "sources": [],
+     "courseSources": []
+    },
+    {
+     "title": "El error más común",
+     "status": "actual",
+     "current": {
+      "module": "5",
       "order": 10,
-      "fragment": "tema-10-tailwind-css-en-angular"
+      "fragment": "tema-10-el-error-mas-comun"
      },
      "sources": [],
      "courseSources": []
@@ -1205,23 +1205,23 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: toSignal() sin initialValue",
+     "title": "WebSocket con RxJS",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 9,
-      "fragment": "tema-9-el-error-mas-comun-tosignal-sin-initialvalue"
+      "fragment": "tema-9-websocket-con-rxjs"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "WebSocket con RxJS",
+     "title": "El error más común: toSignal() sin initialValue",
      "status": "actual",
      "current": {
       "module": "12",
       "order": 10,
-      "fragment": "tema-10-websocket-con-rxjs"
+      "fragment": "tema-10-el-error-mas-comun-tosignal-sin-initialvalue"
      },
      "sources": [],
      "courseSources": []
@@ -2453,23 +2453,23 @@
      "courseSources": []
     },
     {
-     "title": "El error más común: bundle initial exceeded maximum budget",
+     "title": "PWA con Angular",
      "status": "actual",
      "current": {
       "module": "25",
       "order": 9,
-      "fragment": "tema-9-el-error-mas-comun-bundle-initial-exceeded-maximum-budget"
+      "fragment": "tema-9-pwa-con-angular"
      },
      "sources": [],
      "courseSources": []
     },
     {
-     "title": "PWA con Angular",
+     "title": "El error más común: bundle initial exceeded maximum budget",
      "status": "actual",
      "current": {
       "module": "25",
       "order": 10,
-      "fragment": "tema-10-pwa-con-angular"
+      "fragment": "tema-10-el-error-mas-comun-bundle-initial-exceeded-maximum-budget"
      },
      "sources": [],
      "courseSources": []

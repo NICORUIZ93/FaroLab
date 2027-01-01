@@ -90,6 +90,8 @@ compila bien
 
 **Si no ves eso:** `unzip: command not found` → instala `unzip` o abre el zip con tu explorador de archivos. Gradle se queja de la versión de Java → ejecuta `java -version`; debe decir 25, y si no, apunta `JAVA_HOME` al JDK 25. Falta `spring-boot-starter-websocket` → pusiste `dependencies=web` sin `websocket`; vuelve a generar con `dependencies=websocket,web`.
 
+---
+
 ### Tema 2: Configurar el servidor STOMP (`/ws-reparto`) · Aplicación · 20 min
 
 #### Explicación
@@ -128,7 +130,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 	@Override
 	public void registerStompEndpoints(StompEndpointRegistry registry) {
 		// La URL donde los clientes abren el WebSocket. Solo se aceptan páginas servidas desde localhost
-		// (el tema 6 explica por qué no se deja abierto a cualquier origen).
+		// (el tema 7 explica por qué no se deja abierto a cualquier origen).
 		registry.addEndpoint("/ws-reparto").setAllowedOriginPatterns("http://localhost:*");
 	}
 
@@ -167,13 +169,15 @@ arrancó
 
 **Si no ves eso:** `404` en `/ws-reparto` → la clase de configuración no está en `co.reparto.api` (Spring solo lee de ahí hacia abajo) o falta `@Configuration`. `Port 8080 was already in use` → otra aplicación usa el puerto; ciérrala o agrega `server.port=8081` a `application.properties` y cambia el puerto en los comandos.
 
+---
+
 ### Tema 3: `@MessageMapping` y `@SendTo`: la telemetría GPS · Aplicación · 20 min
 
 #### Explicación
 
 Ya hay puerta; falta quién atienda lo que llegue por ella. Con `@MessageMapping` un método recibe lo que el cliente envía a un destino `/app/...`, y con `@SendTo` lo que devuelve se reenvía a todos los suscritos a un canal `/topic/...`. Es como un controlador REST, pero para mensajes.
 
-**Para qué sirve:** el conductor envía `{"lat":4.711,"lng":-74.0721}` a `/app/gps/7`; el método lo recibe, le agrega el número de pedido y lo publica en `/topic/pedidos.7`. Todos los que escuchan el pedido 7 lo reciben; los que escuchan el 8, no. El número va separado con punto y no con barra porque en el tema 7 estos destinos pasan por RabbitMQ, que rechaza `/topic/pedidos/7` con `Invalid destination`.
+**Para qué sirve:** el conductor envía `{"lat":4.711,"lng":-74.0721}` a `/app/gps/7`; el método lo recibe, le agrega el número de pedido y lo publica en `/topic/pedidos.7`. Todos los que escuchan el pedido 7 lo reciben; los que escuchan el 8, no. El número va separado con punto y no con barra porque en el tema 6 estos destinos pasan por RabbitMQ, que rechaza `/topic/pedidos/7` con `Invalid destination`.
 
 **Cómo se hace:** `{pedidoId}` en la ruta es una variable (como en REST), que se lee con `@DestinationVariable`. El cuerpo JSON se convierte solo en un `record`.
 
@@ -239,6 +243,8 @@ compila bien
 2. Rompe y comprueba: cambia `@SendTo("/topic/pedidos.{pedidoId}")` por `@SendTo("/queue/pedidos.{pedidoId}")` y arranca otra vez; en el tema 4 los observadores no recibirán nada (el broker solo conoce `/topic`). Vuelve a ponerlo.
 
 **Si no ves eso:** `cannot find symbol` en `DestinationVariable` → falta el `import` del paquete `org.springframework.messaging.handler.annotation`. El tema 4 mostrará los mensajes de verdad; aquí solo se compila.
+
+---
 
 ### Tema 4: Prueba en caliente: observadores y conductor reales · Aplicación · 25 min
 
@@ -357,6 +363,8 @@ c.txt:0
 1. Rompe y comprueba: pon el conductor en un pedido distinto (`node clientes/conductor.mjs 9`) con un observador en el 7. Debes ver: el observador no imprime ningún `recibido`.
 
 **Si no ves eso:** `WebSocket is not defined` → tu Node es anterior a la versión 22; actualízalo. `ECONNREFUSED` → la aplicación no está corriendo o usa otro puerto. El observador no recibe nada → arrancó después del conductor (se suscribe tarde) o el número de pedido no coincide.
+
+---
 
 ### Tema 5: Prueba automática de regresión con `WebSocketStompClient` · Aplicación · 25 min
 
@@ -482,81 +490,9 @@ las pruebas pasan otra vez
 
 **Si no ves eso:** `cannot find symbol` en `JacksonJsonMessageConverter` → falta `spring-boot-starter-websocket-test` o la dependencia de Jackson; mira el tema 1. La prueba falla a veces con `null` → la suscripción tardó más que el `Thread.sleep(300)`; en un computador lento sube a 1000.
 
-### Tema 6: El error más común: aceptar cualquier origen (`*`) · Integración · 20 min
+---
 
-#### Explicación
-
-Un WebSocket **no** tiene la protección de «mismo origen» que sí tienen las peticiones `fetch` de los navegadores: cualquier página web puede abrir una conexión a tu servidor desde el navegador de **tu usuario**, con sus cookies. Lo único que lo impide es que el servidor mire la cabecera `Origin` (quién es la página que pide la conexión) y rechace los que no conoce.
-
-**Para qué sirve reconocerlo:** si por comodidad se configura `setAllowedOriginPatterns("*")`, cualquier página maliciosa que el usuario visite podría conectarse a `reparto-api` en su nombre y leer o enviar mensajes. Es el atajo de «con `*` funciona todo» que se queda en producción.
-
-**Cómo se hace:** probamos los dos casos a mano: una página legítima (`http://localhost:8080`) y una ajena (`http://malo.example`), primero con la configuración del tema 2 y después con `*`.
-
-**Por qué funciona la defensa:** con la lista cerrada, Spring responde `403` a los orígenes que no están, antes de abrir la conexión.
-
-#### Ejemplos
-
-```animacion
-sb18-rt-error-fugas
-```
-
-**Ejemplo 1 · Con la lista cerrada (la correcta)**
-
-```bash
-nohup ./gradlew bootRun > ../app3.log 2>&1 &
-until curl -s -o /dev/null localhost:8080/; do sleep 2; done; echo "arrancó"
-curl -s -o /dev/null -w 'propio: %{http_code}\n' --max-time 2 -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" -H "Origin: http://localhost:8080" http://localhost:8080/ws-reparto
-curl -s -o /dev/null -w 'ajeno: %{http_code}\n' --max-time 2 -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" -H "Origin: http://malo.example" http://localhost:8080/ws-reparto
-```
-
-```salida
-arrancó
-propio: 101
-ajeno: 403
-```
-
-**Ejemplo 2 · Con `*` (el atajo peligroso)**
-
-Se cambia una línea de la configuración, se reinicia y se repite la prueba con el origen ajeno:
-
-```bash
-pkill -f '[R]epartoApiApplication'; sleep 2
-sed -i 's|setAllowedOriginPatterns("http://localhost:\*")|setAllowedOriginPatterns("*")|' src/main/java/co/reparto/api/WebSocketConfig.java
-grep -c 'setAllowedOriginPatterns("\*")' src/main/java/co/reparto/api/WebSocketConfig.java
-nohup ./gradlew bootRun > ../app4.log 2>&1 &
-until curl -s -o /dev/null localhost:8080/; do sleep 2; done; echo "arrancó"
-curl -s -o /dev/null -w 'ajeno con *: %{http_code}\n' --max-time 2 -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" -H "Origin: http://malo.example" http://localhost:8080/ws-reparto
-```
-
-```salida
-1
-arrancó
-ajeno con *: 101
-```
-
-La página ajena ahora sí se conecta (`101`). Se deja todo como estaba:
-
-```bash
-pkill -f '[R]epartoApiApplication'; sleep 2
-sed -i 's|setAllowedOriginPatterns("\*")|setAllowedOriginPatterns("http://localhost:*")|' src/main/java/co/reparto/api/WebSocketConfig.java
-grep -c 'setAllowedOriginPatterns("http://localhost:\*")' src/main/java/co/reparto/api/WebSocketConfig.java
-```
-
-```salida
-1
-```
-
-#### Comprueba que funciona
-
-1. Con la lista cerrada, pide la conexión con `Origin: http://localhost:8080` y con `Origin: http://malo.example`. Debes ver: `101` la primera y `403` la segunda.
-2. Cambia a `"*"`, reinicia y repite la del origen ajeno. Debes ver: `101`: ya cualquiera se conecta.
-3. Rompe y comprueba: vuelve a la lista cerrada y agrega tu dominio real en producción (por ejemplo `https://reparto.example`) en vez de `*`. Debes ver: `403` para los demás.
-
-**Si no ves eso:** el origen ajeno da `101` con la lista cerrada → olvidaste reiniciar la aplicación después de cambiar la configuración. En producción la lista debe tener los dominios reales con `https`, nunca `*`.
-
-**Para ir más allá:** [WebSocket en la documentación de Spring](https://docs.spring.io/spring-framework/reference/web/websocket.html) · [El protocolo STOMP](https://stomp.github.io/stomp-specification-1.2.html) · [Seguridad de WebSocket y el origen (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#websocket-implementation-hints)
-
-### Tema 7: Varias copias y broker externo con enableStompBrokerRelay · Integración · 25 min
+### Tema 6: Varias copias y broker externo con enableStompBrokerRelay · Integración · 25 min
 
 #### Explicación
 
@@ -753,6 +689,82 @@ recibido: {"pedidoId":7,"lat":4.711,"lng":-74.0721}
 **Si no ves eso:** `NoClassDefFoundError` de Netty al usar `enableStompBrokerRelay` → falta `implementation("io.projectreactor.netty:reactor-netty")` en `build.gradle.kts`. Si en Docker RabbitMQ rechaza la conexión desde `localhost`, confirma que `rabbitmq_stomp` quedó habilitado y que el puerto `61613` está publicado.
 
 **Para ir más allá:** [Broker relay externo en Spring WebSocket](https://docs.spring.io/spring-framework/reference/web/websocket/stomp/handle-broker-relay.html) · [Plugin STOMP de RabbitMQ](https://www.rabbitmq.com/docs/stomp)
+
+---
+
+### Tema 7: El error más común: aceptar cualquier origen (`*`) · Integración · 20 min
+
+#### Explicación
+
+Un WebSocket **no** tiene la protección de «mismo origen» que sí tienen las peticiones `fetch` de los navegadores: cualquier página web puede abrir una conexión a tu servidor desde el navegador de **tu usuario**, con sus cookies. Lo único que lo impide es que el servidor mire la cabecera `Origin` (quién es la página que pide la conexión) y rechace los que no conoce.
+
+**Para qué sirve reconocerlo:** si por comodidad se configura `setAllowedOriginPatterns("*")`, cualquier página maliciosa que el usuario visite podría conectarse a `reparto-api` en su nombre y leer o enviar mensajes. Es el atajo de «con `*` funciona todo» que se queda en producción.
+
+**Cómo se hace:** probamos los dos casos a mano: una página legítima (`http://localhost:8080`) y una ajena (`http://malo.example`), primero con la configuración del tema 2 y después con `*`.
+
+**Por qué funciona la defensa:** con la lista cerrada, Spring responde `403` a los orígenes que no están, antes de abrir la conexión.
+
+#### Ejemplos
+
+```animacion
+sb18-rt-error-fugas
+```
+
+**Ejemplo 1 · Con la lista cerrada (la correcta)**
+
+```bash
+nohup ./gradlew bootRun > ../app3.log 2>&1 &
+until curl -s -o /dev/null localhost:8080/; do sleep 2; done; echo "arrancó"
+curl -s -o /dev/null -w 'propio: %{http_code}\n' --max-time 2 -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" -H "Origin: http://localhost:8080" http://localhost:8080/ws-reparto
+curl -s -o /dev/null -w 'ajeno: %{http_code}\n' --max-time 2 -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" -H "Origin: http://malo.example" http://localhost:8080/ws-reparto
+```
+
+```salida
+arrancó
+propio: 101
+ajeno: 403
+```
+
+**Ejemplo 2 · Con `*` (el atajo peligroso)**
+
+Se cambia una línea de la configuración, se reinicia y se repite la prueba con el origen ajeno:
+
+```bash
+pkill -f '[R]epartoApiApplication'; sleep 2
+sed -i 's|setAllowedOriginPatterns("http://localhost:\*")|setAllowedOriginPatterns("*")|' src/main/java/co/reparto/api/WebSocketConfig.java
+grep -c 'setAllowedOriginPatterns("\*")' src/main/java/co/reparto/api/WebSocketConfig.java
+nohup ./gradlew bootRun > ../app4.log 2>&1 &
+until curl -s -o /dev/null localhost:8080/; do sleep 2; done; echo "arrancó"
+curl -s -o /dev/null -w 'ajeno con *: %{http_code}\n' --max-time 2 -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" -H "Origin: http://malo.example" http://localhost:8080/ws-reparto
+```
+
+```salida
+1
+arrancó
+ajeno con *: 101
+```
+
+La página ajena ahora sí se conecta (`101`). Se deja todo como estaba:
+
+```bash
+pkill -f '[R]epartoApiApplication'; sleep 2
+sed -i 's|setAllowedOriginPatterns("\*")|setAllowedOriginPatterns("http://localhost:*")|' src/main/java/co/reparto/api/WebSocketConfig.java
+grep -c 'setAllowedOriginPatterns("http://localhost:\*")' src/main/java/co/reparto/api/WebSocketConfig.java
+```
+
+```salida
+1
+```
+
+#### Comprueba que funciona
+
+1. Con la lista cerrada, pide la conexión con `Origin: http://localhost:8080` y con `Origin: http://malo.example`. Debes ver: `101` la primera y `403` la segunda.
+2. Cambia a `"*"`, reinicia y repite la del origen ajeno. Debes ver: `101`: ya cualquiera se conecta.
+3. Rompe y comprueba: vuelve a la lista cerrada y agrega tu dominio real en producción (por ejemplo `https://reparto.example`) en vez de `*`. Debes ver: `403` para los demás.
+
+**Si no ves eso:** el origen ajeno da `101` con la lista cerrada → olvidaste reiniciar la aplicación después de cambiar la configuración. En producción la lista debe tener los dominios reales con `https`, nunca `*`.
+
+**Para ir más allá:** [WebSocket en la documentación de Spring](https://docs.spring.io/spring-framework/reference/web/websocket.html) · [El protocolo STOMP](https://stomp.github.io/stomp-specification-1.2.html) · [Seguridad de WebSocket y el origen (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#websocket-implementation-hints)
 
 ## Autoevaluación del capítulo
 
